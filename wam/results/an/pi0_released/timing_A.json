@@ -1,0 +1,24 @@
+{
+ "protocol": "A",
+ "n_trainings": 30,
+ "n_run_now": 30,
+ "workers": 12,
+ "wall_seconds_this_invocation": 293.97706478182226,
+ "train_seconds_sum": 3130.8736082799733,
+ "train_seconds_mean": 104.36245360933245,
+ "train_seconds_median": 91.55225360486656,
+ "train_seconds_max": 205.39952565170825,
+ "epochs_run_mean": 96.33333333333333,
+ "flush_denormal": [
+  "True"
+ ],
+ "per_detector": {
+  "actprobe": 112.81404600292444,
+  "lang_time": 79.59765146517505,
+  "feat_time": 119.13600294850767,
+  "tce_only": 101.12437734147534,
+  "acm_only": 109.14019028857972
+ },
+ "partition_notes": [],
+ "total_wall_seconds_invocation": 642.9226797008887
+}

@@ -1,0 +1,19 @@
+{
+ "head": "b020a26",
+ "items": [
+  "levels_v2"
+ ],
+ "start": 1795139480.8714063,
+ "end": 1795139807.6560457,
+ "settings": [
+  "pi0_libero",
+  "openvla_libero",
+  "groot_robocasa",
+  "pi05_robocasa",
+  "pi05_robocasa_multistage"
+ ],
+ "protocols": [
+  "seen",
+  "unseen"
+ ]
+}

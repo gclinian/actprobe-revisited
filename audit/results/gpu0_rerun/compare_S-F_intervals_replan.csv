@@ -1,0 +1,171 @@
+file,row,col,before,after,zero_before,zero_after,flips,difference
+S1_failure_rate.csv,scope=KITCHEN/STUDY (5 tasks),diff_r5_minus_r10_exact_init,"[-0.010940000000000005, 0.04453333333333331]","[-0.009866666666666664, 0.04586666666666665]",includes 0,includes 0,False,True
+S1_failure_rate.csv,scope=KITCHEN/STUDY (5 tasks),diff_r5_minus_r10_exact_task,"[-0.05646222222222222, 0.09182888888888883]","[-0.05644444444444444, 0.09388888888888877]",includes 0,includes 0,False,True
+S1_failure_rate.csv,scope=KITCHEN/STUDY (5 tasks),diff_r5_minus_r10_matched_init,"[-0.009366666666666674, 0.04533333333333334]","[-0.006666666666666666, 0.048]",includes 0,includes 0,False,True
+S1_failure_rate.csv,scope=KITCHEN/STUDY (5 tasks),diff_r5_minus_r10_matched_task,"[-0.055555555555555546, 0.09571111111111097]","[-0.055555555555555546, 0.10455555555555544]",includes 0,includes 0,False,True
+S1_failure_rate.csv,scope=KITCHEN/STUDY (5 tasks),fail_r10_exact_init,"[0.18400000000000002, 0.25439999999999996]","[0.184, 0.25360000000000005]",excludes 0,excludes 0,False,False
+S1_failure_rate.csv,scope=KITCHEN/STUDY (5 tasks),fail_r10_exact_task,"[0.06399999999999999, 0.40811999999999987]","[0.06399999999999999, 0.40673333333333334]",excludes 0,excludes 0,False,False
+S1_failure_rate.csv,scope=KITCHEN/STUDY (5 tasks),fail_r10_matched_init,"[0.1813333333333334, 0.2546666666666666]","[0.17866666666666675, 0.25199999999999995]",excludes 0,excludes 0,False,False
+S1_failure_rate.csv,scope=KITCHEN/STUDY (5 tasks),fail_r10_matched_task,"[0.06666666666666667, 0.4001999999999997]","[0.06666666666666667, 0.39557777777777775]",excludes 0,excludes 0,False,False
+S1_failure_rate.csv,scope=KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,diff_r5_minus_r10_exact_init,"[0.05199999999999999, 0.23333333333333328]","[0.05866666666666667, 0.2359999999999999]",excludes 0,excludes 0,False,True
+S1_failure_rate.csv,scope=KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,diff_r5_minus_r10_exact_task,"[0.14266666666666666, 0.1426666666666667]","[0.14666666666666664, 0.14666666666666667]",excludes 0,excludes 0,False,True
+S1_failure_rate.csv,scope=KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,diff_r5_minus_r10_matched_init,"[0.06000000000000001, 0.24000000000000005]","[0.07333333333333336, 0.25333333333333335]",excludes 0,excludes 0,False,True
+S1_failure_rate.csv,scope=KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,diff_r5_minus_r10_matched_task,"[0.15333333333333332, 0.15333333333333332]","[0.16666666666666663, 0.16666666666666666]",excludes 0,excludes 0,False,True
+S1_failure_rate.csv,scope=KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,fail_r10_exact_init,"[0.44400000000000006, 0.64]","[0.44, 0.6360000000000001]",excludes 0,excludes 0,False,False
+S1_failure_rate.csv,scope=KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,fail_r10_exact_task,"[0.544, 0.5440000000000002]","[0.54, 0.5400000000000001]",excludes 0,excludes 0,False,False
+S1_failure_rate.csv,scope=KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,fail_r10_matched_init,"[0.4333333333333333, 0.6333333333333333]","[0.42, 0.6199999999999999]",excludes 0,excludes 0,False,False
+S1_failure_rate.csv,scope=KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,fail_r10_matched_task,"[0.5333333333333332, 0.5333333333333333]","[0.5199999999999999, 0.52]",excludes 0,excludes 0,False,False
+S1_failure_rate.csv,scope=pooled,diff_r5_minus_r10_exact_init,"[-0.016136666666666685, 0.03053833333333331]","[-0.016138333333333334, 0.03100333333333331]",includes 0,includes 0,False,True
+S1_failure_rate.csv,scope=pooled,diff_r5_minus_r10_exact_task,"[-0.0302, 0.04607]","[-0.0302, 0.047406666666666625]",includes 0,includes 0,False,True
+S1_failure_rate.csv,scope=pooled,diff_r5_minus_r10_matched_init,"[-0.00933333333333333, 0.03933333333333334]","[-0.007999999999999998, 0.04066666666666666]",includes 0,includes 0,False,True
+S1_failure_rate.csv,scope=pooled,diff_r5_minus_r10_matched_task,"[-0.022666666666666665, 0.05666666666666664]","[-0.022666666666666665, 0.06001666666666656]",includes 0,includes 0,False,True
+S1_failure_rate.csv,scope=pooled,fail_r10_exact_init,"[0.29159833333333335, 0.3466716666666667]","[0.29112833333333327, 0.34626666666666667]",excludes 0,excludes 0,False,False
+S1_failure_rate.csv,scope=pooled,fail_r10_exact_task,"[0.194865, 0.44480499999999995]","[0.19479666666666667, 0.44400666666666666]",excludes 0,excludes 0,False,False
+S1_failure_rate.csv,scope=pooled,fail_r10_matched_init,"[0.2813333333333336, 0.33933333333333315]","[0.28000000000000025, 0.33735000000000015]",excludes 0,excludes 0,False,False
+S1_failure_rate.csv,scope=pooled,fail_r10_matched_task,"[0.19466666666666668, 0.43]","[0.1926666666666667, 0.42735000000000006]",excludes 0,excludes 0,False,False
+S2_icc.csv,scope=KITCHEN/STUDY (5 tasks),diff_r5_minus_r10_exact_init,"[-0.14294130780928146, 0.1103074718269154]","[-0.14011118072366086, 0.11008334619554164]",includes 0,includes 0,False,True
+S2_icc.csv,scope=KITCHEN/STUDY (5 tasks),diff_r5_minus_r10_exact_task,"[-0.08954196077533805, 0.038867557638340065]","[-0.08954196077533805, 0.0382652987265008]",includes 0,includes 0,False,True
+S2_icc.csv,scope=KITCHEN/STUDY (5 tasks),diff_r5_minus_r10_matched_init,"[-0.0836657301614249, 0.1913079608035429]","[-0.08390124475099452, 0.18961529624364973]",includes 0,includes 0,False,True
+S2_icc.csv,scope=KITCHEN/STUDY (5 tasks),diff_r5_minus_r10_matched_task,"[-0.02929939703554224, 0.13633078473886406]","[-0.02929939703554224, 0.1357496078443285]",includes 0,includes 0,False,True
+S2_icc.csv,scope=KITCHEN/STUDY (5 tasks),icc_r10_exact_init,"[0.41461080015567514, 0.6027541580687507]","[0.4164792258975893, 0.6041503513586884]",excludes 0,excludes 0,False,False
+S2_icc.csv,scope=KITCHEN/STUDY (5 tasks),icc_r10_matched_init,"[0.33356781871024893, 0.5595519129209086]","[0.3363237379157106, 0.5601502586908528]",excludes 0,excludes 0,False,False
+S2_icc.csv,scope=KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,diff_r5_minus_r10_exact_init,"[-0.18965824319772204, 0.2042271903867802]","[-0.19646437909624864, 0.20221071920560388]",includes 0,includes 0,False,True
+S2_icc.csv,scope=KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,diff_r5_minus_r10_exact_task,"[0.014696915578982228, 0.01469691557898245]","[0.013922610179222639, 0.01392261017922275]",excludes 0,excludes 0,False,True
+S2_icc.csv,scope=KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,diff_r5_minus_r10_matched_init,"[-0.15088566514266333, 0.3064264949579909]","[-0.15254503690495524, 0.30424719747470796]",includes 0,includes 0,False,True
+S2_icc.csv,scope=KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,diff_r5_minus_r10_matched_task,"[0.0851211378994895, 0.08512113789948966]","[0.08328963606798756, 0.08328963606798767]",excludes 0,excludes 0,False,True
+S2_icc.csv,scope=KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,icc_r10_exact_init,"[0.2743538537852152, 0.563997825632859]","[0.274290225340915, 0.5646432056804414]",excludes 0,excludes 0,False,False
+S2_icc.csv,scope=KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,icc_r10_matched_init,"[0.1660688665710186, 0.5384615384615384]","[0.1696020004217467, 0.541449379607984]",excludes 0,excludes 0,False,False
+S2_icc.csv,scope=pooled,diff_r5_minus_r10_exact_init,"[-0.0831113140020366, 0.06571606898512973]","[-0.08408697623663905, 0.06556366114821388]",includes 0,includes 0,False,True
+S2_icc.csv,scope=pooled,diff_r5_minus_r10_exact_task,"[-0.08918918228716732, 0.06004870454468888]","[-0.08927197453424056, 0.059931037970658844]",includes 0,includes 0,False,True
+S2_icc.csv,scope=pooled,diff_r5_minus_r10_matched_init,"[-0.06273694898651576, 0.11329945848094819]","[-0.06273243381854303, 0.11282008976345095]",includes 0,includes 0,False,True
+S2_icc.csv,scope=pooled,diff_r5_minus_r10_matched_task,"[-0.06429477382011613, 0.10651207593492847]","[-0.06429477382011613, 0.10650345406021153]",includes 0,includes 0,False,True
+S2_icc.csv,scope=pooled,icc_r10_exact_init,"[0.4146426990872993, 0.5291779150351155]","[0.41425248969560236, 0.5292543208289748]",excludes 0,excludes 0,False,False
+S2_icc.csv,scope=pooled,icc_r10_matched_init,"[0.3691166672844596, 0.5092735908796402]","[0.36877424300332584, 0.5095088392737835]",excludes 0,excludes 0,False,False
+S2_icc.csv,scope=reference r10 exact all 500 scenes,icc_r10_exact_init,"[0.4146426990872993, 0.5291779150351155]","[0.41425248969560236, 0.5292543208289748]",excludes 0,excludes 0,False,False
+S3_reference_auroc.csv,scored=r10 matched episodes | pool=other r10 matched rollouts (same seeds as r5) | m=1,init,"[0.6845583336422297, 0.7546367954398201]","[0.6843871215016629, 0.7547544196368917]",excludes 0,excludes 0,False,False
+S3_reference_auroc.csv,scored=r10 matched episodes | pool=other r10 matched rollouts (same seeds as r5) | m=1,task,"[0.6764895417741789, 0.7755621883348877]","[0.6766030326019522, 0.7756395956280494]",excludes 0,excludes 0,False,False
+S3_reference_auroc.csv,scored=r10 matched episodes | pool=other r10 matched rollouts (same seeds as r5) | m=2,init,"[0.7393582415188086, 0.8157989837006843]","[0.7395163497570568, 0.8164774686992079]",excludes 0,excludes 0,False,False
+S3_reference_auroc.csv,scored=r10 matched episodes | pool=other r10 matched rollouts (same seeds as r5) | m=2,task,"[0.7338839864677026, 0.8426894655497098]","[0.7342171307504565, 0.8426894655497098]",excludes 0,excludes 0,False,False
+S3_reference_auroc.csv,scored=r10 matched episodes | pool=r10 exact replicates except itself | m=1,init,"[0.7034638938550172, 0.7627290422461475]","[0.7035518224632867, 0.7627074219765528]",excludes 0,excludes 0,False,False
+S3_reference_auroc.csv,scored=r10 matched episodes | pool=r10 exact replicates except itself | m=1,task,"[0.6922401645475166, 0.7835978334694995]","[0.6921272657349817, 0.7835033053093516]",excludes 0,excludes 0,False,False
+S3_reference_auroc.csv,scored=r10 matched episodes | pool=r10 exact replicates except itself | m=2,init,"[0.7609196070018148, 0.8228517331430228]","[0.7608483864604195, 0.8227334982151704]",excludes 0,excludes 0,False,False
+S3_reference_auroc.csv,scored=r10 matched episodes | pool=r10 exact replicates except itself | m=2,task,"[0.7488464800616909, 0.8466832620801693]","[0.7487071505322614, 0.8466732515623542]",excludes 0,excludes 0,False,False
+S3_reference_auroc.csv,scored=r10 matched episodes | pool=r10 exact replicates except itself | m=all,init,"[0.8079435480127292, 0.8692897996979179]","[0.8075669024775535, 0.8693150575761142]",excludes 0,excludes 0,False,False
+S3_reference_auroc.csv,scored=r10 matched episodes | pool=r10 exact replicates except itself | m=all,task,"[0.7963784950806994, 0.8959272187878784]","[0.7963169058342935, 0.8958640361918563]",excludes 0,excludes 0,False,False
+S3_reference_auroc.csv,"scored=r10 matched episodes | pool=r10 rollouts with noise seeds [4, 5] | m=1",init,"[0.7064689749506768, 0.7704487438167699]","[0.7067726459226235, 0.769818644287634]",excludes 0,excludes 0,False,False
+S3_reference_auroc.csv,"scored=r10 matched episodes | pool=r10 rollouts with noise seeds [4, 5] | m=1",task,"[0.6934703384321734, 0.7861401322174083]","[0.693390270465293, 0.7861401322174083]",excludes 0,excludes 0,False,False
+S3_reference_auroc.csv,"scored=r10 matched episodes | pool=r10 rollouts with noise seeds [4, 5] | m=2",init,"[0.7635362744761672, 0.8321830526676666]","[0.7630913714539342, 0.8312401390356713]",excludes 0,excludes 0,False,False
+S3_reference_auroc.csv,"scored=r10 matched episodes | pool=r10 rollouts with noise seeds [4, 5] | m=2",task,"[0.7464957082462809, 0.8551700500257665]","[0.7457712676874291, 0.8547238137211755]",excludes 0,excludes 0,False,False
+S3_reference_auroc.csv,"scored=r10 matched episodes | pool=r10 rollouts with noise seeds [4, 5] | m=all",init,"[0.7635362744761672, 0.8321830526676666]","[0.7630913714539342, 0.8312401390356713]",excludes 0,excludes 0,False,False
+S3_reference_auroc.csv,"scored=r10 matched episodes | pool=r10 rollouts with noise seeds [4, 5] | m=all",task,"[0.7464957082462809, 0.8551700500257665]","[0.7457712676874291, 0.8547238137211755]",excludes 0,excludes 0,False,False
+S3_reference_auroc.csv,scored=r5 episodes | pool=r10 exact replicates except the same noise seed | m=1,init,"[0.6747417088190166, 0.7303214804689129]","[0.6752081446617388, 0.7303851317899395]",excludes 0,excludes 0,False,False
+S3_reference_auroc.csv,scored=r5 episodes | pool=r10 exact replicates except the same noise seed | m=1,task,"[0.6712806789879693, 0.741117118485731]","[0.6715066440155402, 0.7411180448766107]",excludes 0,excludes 0,False,False
+S3_reference_auroc.csv,scored=r5 episodes | pool=r10 exact replicates except the same noise seed | m=2,init,"[0.7241886604780485, 0.7857073027957981]","[0.7245650914726613, 0.785921993614161]",excludes 0,excludes 0,False,False
+S3_reference_auroc.csv,scored=r5 episodes | pool=r10 exact replicates except the same noise seed | m=2,task,"[0.7221123046159903, 0.7998361488594011]","[0.7222155156024492, 0.7999779503649953]",excludes 0,excludes 0,False,False
+S3_reference_auroc.csv,scored=r5 episodes | pool=r10 exact replicates except the same noise seed | m=all,init,"[0.7654793875417759, 0.8345716256858521]","[0.7664129587056379, 0.8353235549686836]",excludes 0,excludes 0,False,False
+S3_reference_auroc.csv,scored=r5 episodes | pool=r10 exact replicates except the same noise seed | m=all,task,"[0.7694766025859897, 0.8487533520437179]","[0.7695422913387217, 0.848865815335908]",excludes 0,excludes 0,False,False
+S3_reference_auroc.csv,"scored=r5 episodes | pool=r10 rollouts with noise seeds [4, 5] | m=1",init,"[0.6645452958028102, 0.7319891867571977]","[0.6644245875862433, 0.7321263999823584]",excludes 0,excludes 0,False,False
+S3_reference_auroc.csv,"scored=r5 episodes | pool=r10 rollouts with noise seeds [4, 5] | m=2",init,"[0.7121526234139113, 0.7870246072092645]","[0.7121526234139113, 0.7862668342131769]",excludes 0,excludes 0,False,False
+S3_reference_auroc.csv,"scored=r5 episodes | pool=r10 rollouts with noise seeds [4, 5] | m=2",task,"[0.7117231047147253, 0.8049322379015911]","[0.711377478885911, 0.8044832613687273]",excludes 0,excludes 0,False,False
+S3_reference_auroc.csv,"scored=r5 episodes | pool=r10 rollouts with noise seeds [4, 5] | m=all",init,"[0.7121526234139113, 0.7870246072092645]","[0.7121526234139113, 0.7862668342131769]",excludes 0,excludes 0,False,False
+S3_reference_auroc.csv,"scored=r5 episodes | pool=r10 rollouts with noise seeds [4, 5] | m=all",task,"[0.7117231047147253, 0.8049322379015911]","[0.711377478885911, 0.8044832613687273]",excludes 0,excludes 0,False,False
+S3_reference_auroc.csv,scored=reference r10 exact all scenes | pool=other exact replicates | m=1,init,"[0.7076928463662716, 0.7648699271332958]","[0.7075597348941095, 0.7648108911936969]",excludes 0,excludes 0,False,False
+S4_cross_setting.csv,scope=KITCHEN/STUDY (5 tasks),disagree_diff_minus_among_init,"[0.002531666666666667, 0.04673499999999999]","[0.0022, 0.04706833333333334]",excludes 0,excludes 0,False,True
+S4_cross_setting.csv,scope=KITCHEN/STUDY (5 tasks),disagree_diff_minus_among_task,"[0.010118749999999998, 0.03867222222222222]","[0.009999999999999998, 0.038333333333333344]",excludes 0,excludes 0,False,True
+S4_cross_setting.csv,scope=KITCHEN/STUDY (5 tasks),disagree_diff_noise_init,"[0.12465833333333332, 0.17933333333333334]","[0.12433333333333335, 0.178675]",excludes 0,excludes 0,False,True
+S4_cross_setting.csv,scope=KITCHEN/STUDY (5 tasks),disagree_diff_noise_task,"[0.06099166666666666, 0.2571291666666666]","[0.06099166666666666, 0.25668333333333326]",excludes 0,excludes 0,False,True
+S4_cross_setting.csv,scope=KITCHEN/STUDY (5 tasks),disagree_r10_among_init,"[0.1024, 0.15279999999999996]","[0.10237999999999998, 0.15200000000000002]",excludes 0,excludes 0,False,False
+S4_cross_setting.csv,scope=KITCHEN/STUDY (5 tasks),disagree_same_minus_among_init,"[-0.01386666666666667, 0.03759999999999999]","[-0.010933333333333338, 0.040799999999999996]",includes 0,includes 0,False,True
+S4_cross_setting.csv,scope=KITCHEN/STUDY (5 tasks),disagree_same_minus_among_task,"[-0.0024000000000000093, 0.028799999999999992]","[0.004666666666666661, 0.029113888888888866]",includes 0,excludes 0,True,True
+S4_cross_setting.csv,scope=KITCHEN/STUDY (5 tasks),disagree_same_noise_init,"[0.11199999999999997, 0.16799999999999998]","[0.11333333333333333, 0.17066666666666672]",excludes 0,excludes 0,False,False
+S4_cross_setting.csv,scope=KITCHEN/STUDY (5 tasks),disagree_same_noise_task,"[0.05833333333333335, 0.23227777777777778]","[0.05833333333333335, 0.23333333333333336]",excludes 0,excludes 0,False,False
+S4_cross_setting.csv,scope=KITCHEN/STUDY (5 tasks),icc_diff_minus_among_init,"[-0.1937361123518683, -0.016760450426726033]","[-0.19273030579637626, -0.01616252766236695]",excludes 0,excludes 0,False,True
+S4_cross_setting.csv,scope=KITCHEN/STUDY (5 tasks),icc_diff_minus_among_task,"[-0.13426721968515754, -0.04496159997681726]","[-0.13336478655454653, -0.04496159997681726]",excludes 0,excludes 0,False,True
+S4_cross_setting.csv,scope=KITCHEN/STUDY (5 tasks),icc_diff_noise_init,"[0.314504782199685, 0.5077714347090275]","[0.3168019795914787, 0.5098366074437258]",excludes 0,excludes 0,False,True
+S4_cross_setting.csv,scope=KITCHEN/STUDY (5 tasks),icc_r10_among_init,"[0.41461080015567514, 0.6027541580687507]","[0.4164792258975893, 0.6041503513586884]",excludes 0,excludes 0,False,False
+S4_cross_setting.csv,scope=KITCHEN/STUDY (5 tasks),icc_same_minus_among_init,"[-0.15025139070914575, 0.05193795621436036]","[-0.16023320585403036, 0.043262103334234275]",includes 0,includes 0,False,True
+S4_cross_setting.csv,scope=KITCHEN/STUDY (5 tasks),icc_same_minus_among_task,"[-0.1353524359347939, 0.032084303661882196]","[-0.1353524359347939, 0.01960772246686566]",includes 0,includes 0,False,True
+S4_cross_setting.csv,scope=KITCHEN/STUDY (5 tasks),icc_same_noise_init,"[0.3658790842951579, 0.5597527742242953]","[0.3560185185312704, 0.5524778163503743]",excludes 0,excludes 0,False,False
+S4_cross_setting.csv,scope=KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,disagree_diff_minus_among_init,"[-0.025691666666666665, 0.11034999999999989]","[-0.02733333333333333, 0.10701666666666658]",includes 0,includes 0,False,True
+S4_cross_setting.csv,scope=KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,disagree_diff_minus_among_task,"[0.039333333333333324, 0.03933333333333333]","[0.037666666666666654, 0.03766666666666666]",excludes 0,excludes 0,False,True
+S4_cross_setting.csv,scope=KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,disagree_diff_noise_init,"[0.24666666666666665, 0.405]","[0.245, 0.4016666666666667]",excludes 0,excludes 0,False,True
+S4_cross_setting.csv,scope=KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,disagree_diff_noise_task,"[0.3233333333333333, 0.3233333333333333]","[0.32166666666666666, 0.32166666666666666]",excludes 0,excludes 0,False,True
+S4_cross_setting.csv,scope=KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,disagree_r10_among_init,"[0.21599999999999997, 0.35600000000000004]","[0.21589999999999998, 0.3559999999999999]",excludes 0,excludes 0,False,False
+S4_cross_setting.csv,scope=KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,disagree_same_minus_among_init,"[-0.084, 0.06803333333333315]","[-0.07066666666666668, 0.08133333333333331]",includes 0,includes 0,False,True
+S4_cross_setting.csv,scope=KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,disagree_same_minus_among_task,"[-0.010666666666666682, -0.010666666666666668]","[0.0026666666666666514, 0.002666666666666657]",excludes 0,excludes 0,False,True
+S4_cross_setting.csv,scope=KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,disagree_same_noise_init,"[0.2, 0.34666666666666673]","[0.21333333333333332, 0.3600000000000001]",excludes 0,excludes 0,False,False
+S4_cross_setting.csv,scope=KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,disagree_same_noise_task,"[0.2733333333333333, 0.2733333333333334]","[0.2866666666666667, 0.2866666666666667]",excludes 0,excludes 0,False,False
+S4_cross_setting.csv,scope=KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,icc_diff_minus_among_init,"[-0.2594261377162057, 0.028039810333450182]","[-0.2507339038059309, 0.028800101076621537]",includes 0,includes 0,False,True
+S4_cross_setting.csv,scope=KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,icc_diff_minus_among_task,"[-0.11040720160023143, -0.11040720160023143]","[-0.10691532481108817, -0.10691532481108812]",excludes 0,excludes 0,False,True
+S4_cross_setting.csv,scope=KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,icc_diff_noise_init,"[0.1561895040435013, 0.4697548457705353]","[0.15827897679870806, 0.4744925030210704]",excludes 0,excludes 0,False,True
+S4_cross_setting.csv,scope=KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,icc_r10_among_init,"[0.2743538537852152, 0.563997825632859]","[0.274290225340915, 0.5646432056804414]",excludes 0,excludes 0,False,False
+S4_cross_setting.csv,scope=KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,icc_same_minus_among_init,"[-0.16787362873056602, 0.1558233475867153]","[-0.19376224450868992, 0.12641070651635825]",includes 0,includes 0,False,True
+S4_cross_setting.csv,scope=KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,icc_same_minus_among_task,"[-0.002038145737709496, -0.002038145737709385]","[-0.027254983451730497, -0.02725498345173044]",excludes 0,excludes 0,False,True
+S4_cross_setting.csv,scope=KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,icc_same_noise_init,"[0.2691030644561296, 0.5696089598008794]","[0.23626752319347832, 0.5496607146224025]",excludes 0,excludes 0,False,False
+S4_cross_setting.csv,scope=pooled,disagree_diff_minus_among_init,"[0.013998333333333342, 0.047833333333333346]","[0.013865833333333345, 0.04806750000000002]",excludes 0,excludes 0,False,True
+S4_cross_setting.csv,scope=pooled,disagree_diff_minus_among_task,"[0.01973333333333336, 0.040767500000000026]","[0.01956666666666669, 0.04056750000000001]",excludes 0,excludes 0,False,True
+S4_cross_setting.csv,scope=pooled,disagree_diff_noise_init,"[0.18906500000000004, 0.22973500000000024]","[0.18906500000000007, 0.22973583333333344]",excludes 0,excludes 0,False,True
+S4_cross_setting.csv,scope=pooled,disagree_diff_noise_task,"[0.1439225, 0.2731366666666665]","[0.14391833333333334, 0.2726366666666665]",excludes 0,excludes 0,False,True
+S4_cross_setting.csv,scope=pooled,disagree_r10_among_init,"[0.15959999999999996, 0.19893333333333316]","[0.15973333333333334, 0.19893333333333318]",excludes 0,excludes 0,False,False
+S4_cross_setting.csv,scope=pooled,disagree_r10_among_task,"[0.11852333333333338, 0.2414733333333332]","[0.11852333333333337, 0.2414733333333332]",excludes 0,excludes 0,False,False
+S4_cross_setting.csv,scope=pooled,disagree_same_minus_among_init,"[0.005999999999999998, 0.047343333333333286]","[0.007726666666666659, 0.04893666666666663]",excludes 0,excludes 0,False,True
+S4_cross_setting.csv,scope=pooled,disagree_same_minus_among_task,"[0.005999999999999998, 0.04786666666666665]","[0.008123333333333326, 0.04800333333333331]",excludes 0,excludes 0,False,True
+S4_cross_setting.csv,scope=pooled,disagree_same_noise_init,"[0.18333333333333343, 0.2293333333333333]","[0.1853333333333333, 0.23066666666666655]",excludes 0,excludes 0,False,False
+S4_cross_setting.csv,scope=pooled,disagree_same_noise_task,"[0.13998333333333335, 0.27200000000000013]","[0.14000000000000004, 0.2740166666666667]",excludes 0,excludes 0,False,False
+S4_cross_setting.csv,scope=pooled,icc_diff_minus_among_init,"[-0.13508899162755864, -0.039132113940636336]","[-0.1359345799153278, -0.03902616727663734]",excludes 0,excludes 0,False,True
+S4_cross_setting.csv,scope=pooled,icc_diff_minus_among_task,"[-0.12789766350087298, -0.05165383373488546]","[-0.1272425314297993, -0.05152632237114547]",excludes 0,excludes 0,False,True
+S4_cross_setting.csv,scope=pooled,icc_diff_noise_init,"[0.3311605918128021, 0.443717582173311]","[0.3317243636330492, 0.44378942642317337]",excludes 0,excludes 0,False,True
+S4_cross_setting.csv,scope=pooled,icc_r10_among_init,"[0.4146426990872993, 0.5291779150351155]","[0.41425248969560236, 0.5292543208289748]",excludes 0,excludes 0,False,False
+S4_cross_setting.csv,scope=pooled,icc_same_minus_among_init,"[-0.12924862037187915, -0.011519150031792979]","[-0.13375235004360955, -0.01603439912345089]",excludes 0,excludes 0,False,True
+S4_cross_setting.csv,scope=pooled,icc_same_minus_among_task,"[-0.13356051132589228, -0.004718032297464808]","[-0.13513908990081225, -0.008190711211930603]",excludes 0,excludes 0,False,True
+S4_cross_setting.csv,scope=pooled,icc_same_noise_init,"[0.34218775616549896, 0.46417056521589445]","[0.3378788074099233, 0.4614517214267053]",excludes 0,excludes 0,False,False
+S5_stac_single.csv,set=r10 exact (all 500 scenes; reference) | kind=matched_pairs | cutoff=q=0.25,init,"[0.5597780771648394, 0.6483994307855971]","[0.5613294102852409, 0.6499567847882455]",excludes 0,excludes 0,False,False
+S5_stac_single.csv,set=r10 exact (all 500 scenes; reference) | kind=matched_pairs | cutoff=q=0.50,init,"[0.6998810650970368, 0.7932383605179486]","[0.7075043327147115, 0.8004929218291287]",excludes 0,excludes 0,False,False
+S5_stac_single.csv,set=r10 exact (all 500 scenes; reference) | kind=same_task | cutoff=q=0.25,init,"[0.6706927668088827, 0.7462694665059079]","[0.6685439891711727, 0.7440890332819927]",excludes 0,excludes 0,False,False
+S5_stac_single.csv,set=r10 exact (same scenes) | kind=matched_pairs | cutoff=q=0.25,init,"[0.5597780771648394, 0.6483994307855971]","[0.5613294102852409, 0.6499567847882455]",excludes 0,excludes 0,False,False
+S5_stac_single.csv,set=r10 exact (same scenes) | kind=matched_pairs | cutoff=q=0.50,init,"[0.6998810650970368, 0.7932383605179486]","[0.7075043327147115, 0.8004929218291287]",excludes 0,excludes 0,False,False
+S5_stac_single.csv,set=r10 exact (same scenes) | kind=same_task | cutoff=q=0.25,init,"[0.6706927668088827, 0.7462694665059079]","[0.6685439891711727, 0.7440890332819927]",excludes 0,excludes 0,False,False
+S5_stac_single.csv,set=r10 matched (same cells and seeds) | kind=matched_pairs | cutoff=q=0.25,init,"[0.5111899143985953, 0.641573207724515]","[0.5156075093283582, 0.6456801564577154]",excludes 0,excludes 0,False,False
+S5_stac_single.csv,set=r10 matched (same cells and seeds) | kind=matched_pairs | cutoff=q=0.50,init,"[0.6272727272727273, 0.7674568448813234]","[0.6351335340079416, 0.775241147217697]",excludes 0,excludes 0,False,False
+S5_stac_single.csv,set=r10 matched (same cells and seeds) | kind=same_task | cutoff=q=0.25,init,"[0.6550004109077704, 0.7405670546930199]","[0.6542085345585305, 0.7397266823003861]",excludes 0,excludes 0,False,False
+summary.md,"S1. Failure rate, re-plan 5 vs re-plan 10 (same scenes) / table 1 / - | - #4",[init],"[5.2, 23.3]","[5.9, 23.6]",excludes 0,excludes 0,False,False
+summary.md,"S1. Failure rate, re-plan 5 vs re-plan 10 (same scenes) / table 1 / KITCHEN/STUDY (5 tasks)",[init],"[-1.1, 4.5]","[-1.0, 4.6]",includes 0,includes 0,False,False
+summary.md,"S1. Failure rate, re-plan 5 vs re-plan 10 (same scenes) / table 1 / KITCHEN/STUDY (5 tasks)",[task],"[-5.6, 9.2]","[-5.6, 9.4]",includes 0,includes 0,False,False
+summary.md,"S1. Failure rate, re-plan 5 vs re-plan 10 (same scenes) / table 1 / pooled",[task],"[-3.0, 4.6]","[-3.0, 4.7]",includes 0,includes 0,False,False
+summary.md,S2. Within-task outcome correlation among the rollouts of a scene (pooled pairwi / table 1 / - | - | - #4,[init],"[-0.190, 0.204]","[-0.196, 0.202]",includes 0,includes 0,False,False
+summary.md,S2. Within-task outcome correlation among the rollouts of a scene (pooled pairwi / table 1 / KITCHEN/STUDY (5 tasks),[init],"[-0.143, 0.110]","[-0.140, 0.110]",includes 0,includes 0,False,False
+summary.md,S2. Within-task outcome correlation among the rollouts of a scene (pooled pairwi / table 1 / KITCHEN/STUDY (5 tasks),[task],"[-0.090, 0.039]","[-0.090, 0.038]",includes 0,includes 0,False,False
+summary.md,S2. Within-task outcome correlation among the rollouts of a scene (pooled pairwi / table 1 / pooled,[init],"[-0.083, 0.066]","[-0.084, 0.066]",includes 0,includes 0,False,False
+summary.md,S3. Replicate reference: an episode scored by the failure fraction of other roll / table 1 / all #2,[init],"[76.4, 83.2]","[76.3, 83.1]",excludes 0,excludes 0,False,False
+summary.md,S3. Replicate reference: an episode scored by the failure fraction of other roll / table 1 / all #3,[init],"[76.5, 83.5]","[76.6, 83.5]",excludes 0,excludes 0,False,False
+summary.md,S3. Replicate reference: an episode scored by the failure fraction of other roll / table 1 / all #3,[task],"[76.9, 84.9]","[77.0, 84.9]",excludes 0,excludes 0,False,False
+summary.md,S3. Replicate reference: an episode scored by the failure fraction of other roll / table 1 / all,[init],"[71.2, 78.7]","[71.2, 78.6]",excludes 0,excludes 0,False,False
+summary.md,S3. Replicate reference: an episode scored by the failure fraction of other roll / table 1 / all,[task],"[71.2, 80.5]","[71.1, 80.4]",excludes 0,excludes 0,False,False
+summary.md,S3. Replicate reference: an episode scored by the failure fraction of other roll / table 1 / r10 matched episodes #2,[init],"[73.9, 81.6]","[74.0, 81.6]",excludes 0,excludes 0,False,False
+summary.md,S3. Replicate reference: an episode scored by the failure fraction of other roll / table 1 / r10 matched episodes #3,[init],"[70.6, 77.0]","[70.7, 77.0]",excludes 0,excludes 0,False,False
+summary.md,S3. Replicate reference: an episode scored by the failure fraction of other roll / table 1 / r10 matched episodes #4,[init],"[76.4, 83.2]","[76.3, 83.1]",excludes 0,excludes 0,False,False
+summary.md,S3. Replicate reference: an episode scored by the failure fraction of other roll / table 1 / r10 matched episodes #5,[init],"[70.3, 76.3]","[70.4, 76.3]",excludes 0,excludes 0,False,False
+summary.md,S3. Replicate reference: an episode scored by the failure fraction of other roll / table 1 / r10 matched episodes,[init],"[68.5, 75.5]","[68.4, 75.5]",excludes 0,excludes 0,False,False
+summary.md,S3. Replicate reference: an episode scored by the failure fraction of other roll / table 1 / r10 matched episodes,[task],"[67.6, 77.6]","[67.7, 77.6]",excludes 0,excludes 0,False,False
+summary.md,S3. Replicate reference: an episode scored by the failure fraction of other roll / table 1 / r5 episodes #3,[init],"[66.5, 73.2]","[66.4, 73.2]",excludes 0,excludes 0,False,False
+summary.md,S3. Replicate reference: an episode scored by the failure fraction of other roll / table 1 / r5 episodes #4,[init],"[71.2, 78.7]","[71.2, 78.6]",excludes 0,excludes 0,False,False
+summary.md,S3. Replicate reference: an episode scored by the failure fraction of other roll / table 1 / r5 episodes #4,[task],"[71.2, 80.5]","[71.1, 80.4]",excludes 0,excludes 0,False,False
+summary.md,S3. Replicate reference: an episode scored by the failure fraction of other roll / table 1 / r5 episodes #5,[task],"[67.1, 74.1]","[67.2, 74.1]",excludes 0,excludes 0,False,False
+summary.md,S3. Replicate reference: an episode scored by the failure fraction of other roll / table 1 / r5 episodes #6,[init],"[72.4, 78.6]","[72.5, 78.6]",excludes 0,excludes 0,False,False
+summary.md,S4. Cross-setting: r5 outcome against r10 outcomes of the same scene / table 1 / - #4,[init],"[-0.259, 0.028]","[-0.251, 0.029]",includes 0,includes 0,False,True
+summary.md,S4. Cross-setting: r5 outcome against r10 outcomes of the same scene / table 1 / KITCHEN/STUDY (5 tasks),[init],"[-0.194, -0.017]","[-0.193, -0.016]",excludes 0,excludes 0,False,True
+summary.md,S4. Cross-setting: r5 outcome against r10 outcomes of the same scene / table 1 / KITCHEN/STUDY (5 tasks),[task],"[-0.134, -0.045]","[-0.133, -0.045]",excludes 0,excludes 0,False,True
+summary.md,S4. Cross-setting: r5 outcome against r10 outcomes of the same scene / table 1 / pooled,[init],"[-0.135, -0.039]","[-0.136, -0.039]",excludes 0,excludes 0,False,True
+summary.md,S4. Cross-setting: r5 outcome against r10 outcomes of the same scene / table 1 / pooled,[task],"[-0.128, -0.052]","[-0.127, -0.052]",excludes 0,excludes 0,False,True
+summary.md,S4. Cross-setting: r5 outcome against r10 outcomes of the same scene / table 2 / - | - #4,[init],"[-2.6, 11.0]","[-2.7, 10.7]",includes 0,includes 0,False,True
+summary.md,S4. Cross-setting: r5 outcome against r10 outcomes of the same scene / table 2 / KITCHEN/STUDY (5 tasks),[init],"[0.3, 4.7]","[0.2, 4.7]",excludes 0,excludes 0,False,True
+summary.md,S4. Cross-setting: r5 outcome against r10 outcomes of the same scene / table 2 / KITCHEN/STUDY (5 tasks),[task],"[1.0, 3.9]","[1.0, 3.8]",excludes 0,excludes 0,False,True
+summary.md,S5. STAC-Single (cumulative chunk-overlap error) among same-task rollouts and on / table 1 / matched pairs | - #3,[init],"[51.1, 64.2]","[51.6, 64.6]",excludes 0,excludes 0,False,False
+summary.md,S5. STAC-Single (cumulative chunk-overlap error) among same-task rollouts and on / table 1 / matched pairs | - #4,[init],"[62.7, 76.7]","[63.5, 77.5]",excludes 0,excludes 0,False,False
+summary.md,S5. STAC-Single (cumulative chunk-overlap error) among same-task rollouts and on / table 1 / matched pairs | - #5,[init],"[56.0, 64.8]","[56.1, 65.0]",excludes 0,excludes 0,False,False
+summary.md,S5. STAC-Single (cumulative chunk-overlap error) among same-task rollouts and on / table 1 / matched pairs | - #6,[init],"[70.0, 79.3]","[70.8, 80.0]",excludes 0,excludes 0,False,False
+summary.md,S5. STAC-Single (cumulative chunk-overlap error) among same-task rollouts and on / table 1 / matched pairs | - #7,[init],"[56.0, 64.8]","[56.1, 65.0]",excludes 0,excludes 0,False,False
+summary.md,S5. STAC-Single (cumulative chunk-overlap error) among same-task rollouts and on / table 1 / matched pairs | - #8,[init],"[70.0, 79.3]","[70.8, 80.0]",excludes 0,excludes 0,False,False
+summary.md,S5. STAC-Single (cumulative chunk-overlap error) among same-task rollouts and on / table 1 / same-task #3,[init],"[65.5, 74.1]","[65.4, 74.0]",excludes 0,excludes 0,False,False
+summary.md,S5. STAC-Single (cumulative chunk-overlap error) among same-task rollouts and on / table 1 / same-task #4,[init],"[67.1, 74.6]","[66.9, 74.4]",excludes 0,excludes 0,False,False
+summary.md,S5. STAC-Single (cumulative chunk-overlap error) among same-task rollouts and on / table 1 / same-task #5,[init],"[67.1, 74.6]","[66.9, 74.4]",excludes 0,excludes 0,False,False

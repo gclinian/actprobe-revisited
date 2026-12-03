@@ -1,0 +1,68 @@
+{
+ "mon": "data/c3_verify_mon8_nas16",
+ "plain": "data/c3_verify_plain_nas16",
+ "all_identical": true,
+ "episodes": [
+  {
+   "key": "libero_10/0|seed0|init0",
+   "n_calls_mon": 33,
+   "n_exec_mon": 17,
+   "n_calls_plain": 17,
+   "call_t_equal": true,
+   "actions_identical": true,
+   "md5_equal": true,
+   "chunk_env_identical": true,
+   "chunk_env_maxabs": 0.0,
+   "chunk_unnorm_identical": true,
+   "chunk_unnorm_maxabs": 0.0,
+   "chunk_raw_identical": true,
+   "chunk_raw_maxabs": 0.0
+  },
+  {
+   "key": "libero_10/3|seed0|init0",
+   "n_calls_mon": 28,
+   "n_exec_mon": 14,
+   "n_calls_plain": 14,
+   "call_t_equal": true,
+   "actions_identical": true,
+   "md5_equal": true,
+   "chunk_env_identical": true,
+   "chunk_env_maxabs": 0.0,
+   "chunk_unnorm_identical": true,
+   "chunk_unnorm_maxabs": 0.0,
+   "chunk_raw_identical": true,
+   "chunk_raw_maxabs": 0.0
+  },
+  {
+   "key": "libero_10/5|seed0|init0",
+   "n_calls_mon": 23,
+   "n_exec_mon": 12,
+   "n_calls_plain": 12,
+   "call_t_equal": true,
+   "actions_identical": true,
+   "md5_equal": true,
+   "chunk_env_identical": true,
+   "chunk_env_maxabs": 0.0,
+   "chunk_unnorm_identical": true,
+   "chunk_unnorm_maxabs": 0.0,
+   "chunk_raw_identical": true,
+   "chunk_raw_maxabs": 0.0
+  },
+  {
+   "key": "libero_10/8|seed0|init0",
+   "n_calls_mon": 50,
+   "n_exec_mon": 25,
+   "n_calls_plain": 25,
+   "call_t_equal": true,
+   "actions_identical": true,
+   "md5_equal": true,
+   "chunk_env_identical": true,
+   "chunk_env_maxabs": 0.0,
+   "chunk_unnorm_identical": true,
+   "chunk_unnorm_maxabs": 0.0,
+   "chunk_raw_identical": true,
+   "chunk_raw_maxabs": 0.0
+  }
+ ],
+ "checked": "2026-11-20 15:13 CST"
+}

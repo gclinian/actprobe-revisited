@@ -1,0 +1,20 @@
+{
+ "rerun_dir": "data/smolvla_nominal/campaign2_gpu1",
+ "src": "data/smolvla_nominal/campaign2",
+ "planned": 1030,
+ "checked": 1030,
+ "missing": 0,
+ "crashed_last_record": 0,
+ "scene_identical": 1030,
+ "scene_not_identical": 0,
+ "not_identical_keys": [],
+ "noise_seed_mismatch": 0,
+ "noise_mismatch_keys": [],
+ "rerun_not_on_gpu1": [],
+ "xml_differs_mod_content_type": 0,
+ "first_chunk_exec_zero": 1029,
+ "all_chunks_identical": 971,
+ "outcome_differs": 4,
+ "complete": true,
+ "time": "2026-11-20 23:02:44"
+}

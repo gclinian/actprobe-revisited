@@ -1,0 +1,56 @@
+[
+ {
+  "split": "allseen",
+  "run": "run_1",
+  "n_test": 223,
+  "n_fail": 53,
+  "stac_cumsum": 59.988901220865706,
+  "stac_perstep": 58.00221975582686,
+  "cosine_knn": 55.860155382907884
+ },
+ {
+  "split": "allseen",
+  "run": "run_2",
+  "n_test": 223,
+  "n_fail": 53,
+  "stac_cumsum": 64.55049944506104,
+  "stac_perstep": 64.11764705882352,
+  "cosine_knn": 58.11320754716981
+ },
+ {
+  "split": "allseen",
+  "run": "run_3",
+  "n_test": 223,
+  "n_fail": 53,
+  "stac_cumsum": 64.10654827968924,
+  "stac_perstep": 64.26193118756937,
+  "cosine_knn": 60.521642619311876
+ },
+ {
+  "split": "unseen",
+  "run": "run_1",
+  "n_test": 300,
+  "n_fail": 46,
+  "stac_cumsum": 62.30742896268402,
+  "stac_perstep": 61.98219787743924,
+  "cosine_knn": 34.78260869565217
+ },
+ {
+  "split": "unseen",
+  "run": "run_2",
+  "n_test": 299,
+  "n_fail": 27,
+  "stac_cumsum": 75.54466230936818,
+  "stac_perstep": 76.7020697167756,
+  "cosine_knn": 42.83769063180828
+ },
+ {
+  "split": "unseen",
+  "run": "run_3",
+  "n_test": 300,
+  "n_fail": 50,
+  "stac_cumsum": 69.336,
+  "stac_perstep": 64.928,
+  "cosine_knn": 52.071999999999996
+ }
+]

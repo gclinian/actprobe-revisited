@@ -1,0 +1,61 @@
+{
+ "version": "dataset_v1",
+ "built": "2026-11-20 10:50:29",
+ "campaign": "<AUDIT_ROOT>/scratch/g0b/out/real_S-C1/root/data/smolvla_nominal/campaign1",
+ "n_episodes": 4000,
+ "n_failed_loads": 0,
+ "n_crashed": 0,
+ "suites": {
+  "libero_10": {
+   "episodes": 1000,
+   "calls": 33456,
+   "steps": 331433,
+   "n_obj_max": 8,
+   "successes": 688,
+   "emb_vec3_eq_vec4_maxdiff": 0.0,
+   "any_obj_nan": false,
+   "shard_MB": 44.0,
+   "emb_MB": 192.7
+  },
+  "libero_spatial": {
+   "episodes": 1000,
+   "calls": 13334,
+   "steps": 129865,
+   "n_obj_max": 5,
+   "successes": 786,
+   "emb_vec3_eq_vec4_maxdiff": 0.0,
+   "any_obj_nan": false,
+   "shard_MB": 14.7,
+   "emb_MB": 76.8
+  },
+  "libero_goal": {
+   "episodes": 1000,
+   "calls": 13821,
+   "steps": 134250,
+   "n_obj_max": 4,
+   "successes": 874,
+   "emb_vec3_eq_vec4_maxdiff": 0.0,
+   "any_obj_nan": false,
+   "shard_MB": 13.3,
+   "emb_MB": 79.6
+  },
+  "libero_object": {
+   "episodes": 1000,
+   "calls": 15074,
+   "steps": 146745,
+   "n_obj_max": 7,
+   "successes": 930,
+   "emb_vec3_eq_vec4_maxdiff": 0.0,
+   "any_obj_nan": false,
+   "shard_MB": 19.0,
+   "emb_MB": 86.8
+  }
+ },
+ "layout": {
+  "shard": "<bench>.npz: ep_* (one row per episode), c_* (per policy call, concatenated; episode i = call_off[i]:call_off[i+1]), s_* (per env step, step_off), obj arrays padded to n_obj_max (names in ep_objects, '' = padding, NaN/False values)",
+  "emb": "<bench>_emb_req.npy: (n_calls, 3, 960) float16, rows aligned with c_*: [agent-view image tokens, wrist image tokens, language tokens] mean-pooled prefix output of row 0",
+  "feature_suffix": "_n = normalised policy chunks, _e = real action units (chunks_env)",
+  "steps": "s_eef float32 (m), s_grip/s_action/s_obj_pos float16, s_touch* bool (gripper body contact with each tracked object; _l/_r = left/right finger), s_cond = full goal holds"
+ },
+ "build_seconds": 23.7
+}

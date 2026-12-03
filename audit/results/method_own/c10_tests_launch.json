@@ -1,0 +1,57 @@
+{
+ "created": "2026-11-21 05:18:46 +0800",
+ "tests": [
+  {
+   "test": "real call: refused because results/gpu0_rerun/RERUNS_DONE does not exist (exit 2)",
+   "ok": true,
+   "rc": 2,
+   "err": "<AUDIT_ROOT>/results/gpu0_rerun/RERUNS_DONE does not exist (the GPU-0 re-runs are not declared finished; no new campaign before that)"
+  },
+  {
+   "test": "9 workers -> refused",
+   "ok": true
+  },
+  {
+   "test": "test overrides without C10_DRYRUN=1 are ignored (still refused on the real RERUNS_DONE)",
+   "ok": true
+  },
+  {
+   "test": "dry run, STOP present -> refused",
+   "ok": true,
+   "err": "nch_camp/STOP exists (it was created with the plan so that nothing starts by accident; remove it deliberately to launch)"
+  },
+  {
+   "test": "dry run, edited plan line -> refused (hash vs LOCK)",
+   "ok": true,
+   "err": "jsonl']\n[c10_launch] REFUSED: plan / base-file hashes do not match <AUDIT_ROOT>/scratch/c10/tests/launch_camp/LOCK.json"
+  },
+  {
+   "test": "dry run, tmux session exists -> refused",
+   "ok": true,
+   "err": "[c10_launch] REFUSED: tmux session ap-c10p-test-sess already exists"
+  },
+  {
+   "test": "dry run, MIN_FREE_MIB above GPU 1's free memory -> refused",
+   "ok": true,
+   "err": "[c10_launch] REFUSED: GPU 1 has 13714 MiB free < 999999 MiB needed for the first worker (t7_worker_loop.sh guard)"
+  },
+  {
+   "test": "dry run, all checks pass -> prints 7 tmux commands, starts nothing",
+   "ok": true,
+   "out": "<AUDIT_ROOT>/scratch/c10/tests/launch_camp w5 1 20261121-051839 aprollout.c10_branch >> <AUDIT_ROOT>/logs/rollout/campaign_campaign10_w5.log 2>&1\"\n  tmux new-window -t ap-c10p-test-sess -n w6 \"MIN_FREE_MIB=7000 bash <AUDIT_ROOT>/scripts/t7_worker_loop.sh <AUDIT_ROOT>/scratch/c10/tests/launch_camp w6 1 20261121-051839 aprollout.c10_branch >> <AUDIT_ROOT>/logs/rollout/campaign_campaign10_w6.log 2>&1\"",
+   "err": ""
+  },
+  {
+   "test": "c10_smoke.sh: refused without RERUNS_DONE (exit 2), _smoke_c10/STOP still present",
+   "ok": true,
+   "rc": 2
+  },
+  {
+   "test": "c10_smoke.sh (copy, tmux -> echo): checks pass, STOP removed only in the copy, command parses",
+   "ok": true,
+   "cmd": " \"source <AUDIT_ROOT>/env_rollout.sh >/dev/null; cd <AUDIT_ROOT>; CUDA_VISIBLE_DEVICES='' nice -n 15 python -B scripts/c10_check_episodes.py <AUDIT_ROOT>/scratch/c10/tests/smoke_copy > <AUDIT_ROOT>/logs/rollout/smoke_c10_check.log 2>&1\"",
+   "err": ""
+  }
+ ],
+ "all_ok": true
+}

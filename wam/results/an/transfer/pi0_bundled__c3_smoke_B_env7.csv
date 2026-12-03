@@ -1,0 +1,7 @@
+src,dst,model,detector,norm,s_src,s_dst,n_dst,n_fail_dst,zs_tau,zs_false_alarm_any,zs_false_alarm_window,dh_tau,dh_tau_sd_reps,dh_false_alarm_any,dh_false_alarm_any_sd_reps,dh_false_alarm_window,dh_false_alarm_window_sd_reps,dst_status,src_space,dst_space,note,wall_seconds
+pi0_bundled,c3_smoke_B_env7,run_1,actprobe,src,5,8,20,3,0.261603,0.235294,0.235294,0.338728,0.0169065,0.109861,0.0771726,0.0522222,0.0929149,"completeness unknown, 20 episodes",env7,env7,n/a (3 failures),4.21604
+pi0_bundled,c3_smoke_B_env7,run_1,actprobe,dst,5,8,20,3,0.261603,0.764706,0.588235,0.43855,0.0341089,0.138472,0.128363,0.0529167,0.0968504,"completeness unknown, 20 episodes",env7,env7,n/a (3 failures),4.21604
+pi0_bundled,c3_smoke_B_env7,run_2,actprobe,src,5,8,20,3,0.451766,0.352941,0.176471,0.852817,0.134943,0.120972,0.115184,0.0522222,0.0929149,"completeness unknown, 20 episodes",env7,env7,n/a (3 failures),4.21604
+pi0_bundled,c3_smoke_B_env7,run_2,actprobe,dst,5,8,20,3,0.451766,0.529412,0.529412,0.887778,0.00925616,0.299028,0.11739,0.08125,0.111741,"completeness unknown, 20 episodes",env7,env7,n/a (3 failures),4.21604
+pi0_bundled,c3_smoke_B_env7,run_3,actprobe,src,5,8,20,3,0.275991,0.235294,0.235294,0.767544,0.110381,0.109861,0.0771726,0.0868056,0.0883747,"completeness unknown, 20 episodes",env7,env7,n/a (3 failures),4.21604
+pi0_bundled,c3_smoke_B_env7,run_3,actprobe,dst,5,8,20,3,0.275991,0.470588,0.470588,0.8147,0.0519114,0.115417,0.0950003,0.0868056,0.0883747,"completeness unknown, 20 episodes",env7,env7,n/a (3 failures),4.21604

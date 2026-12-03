@@ -1,0 +1,24 @@
+{
+ "name": "abl_no_gbt",
+ "cls": "StackShrunkAbl",
+ "module": "method.variants.v3",
+ "direction": "abl",
+ "description": "stack without the boosted member",
+ "config": {
+  "members": [
+   "ref_stac",
+   "d7_self_tce"
+  ],
+  "K": 3,
+  "n_pairs": 30000,
+  "lams": [
+   0.0,
+   10.0,
+   100.0,
+   1000.0,
+   10000.0
+  ],
+  "weight_loss": "rank",
+  "prior": "shrunk"
+ }
+}

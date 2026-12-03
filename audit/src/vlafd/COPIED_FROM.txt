@@ -1,0 +1,31 @@
+Copied verbatim (rsync -a, __pycache__ excluded) from <SIBLING_RUN>/src/vlafd/ at 2026-11-18 00:46:33 +0800 by [exp-R].
+S has no git repo for src/ (no commit hash); files were being edited live by the sibling run. Per-file mtime + md5 at copy time:
+a7d834becb2bd0144440671a01a3d317  2026-11-17 21:45:43  analyze.py
+b7ee250897d27dc77f55c211882d5390  2026-11-18 00:43:18  consistency.py
+91b5e3773a0812c22d45898aea5ab5db  2026-11-18 00:32:51  decode_default.py
+a395be891ec98821544830ea79818ad7  2026-11-17 20:43:09  early_conformal.py
+ab60f13e7cd2cbaa7df44069b54634c1  2026-11-18 00:20:20  features.py
+fe62829a0e095d27f8db5916997ca43f  2026-11-18 00:46:08  fill_judge_cache.py
+3944d4d4843f069097ae3301c041c700  2026-11-18 00:32:49  first_frames.py
+78bf722bff15cd89530c09b26c0587e8  2026-11-18 00:13:52  interim_counts.py
+64a38ba5b2025855b5d1c35d5b551cf8  2026-11-18 00:38:41  llm7_sensitivity.py
+f63f4b7c86e6dd1fa22e5acafab9d72c  2026-11-17 23:52:00  llm_judge_eval.py
+62651c13cc5b81c4f73046fae4ad50ac  2026-11-17 20:02:13  metrics.py
+7ef0ae69b258e6ba7f388458ca9dc68e  2026-11-17 21:20:20  plots.py
+1a44ea2f686d187fd6e8b73d3e9af6b5  2026-11-17 23:14:09  policy_pi0.py
+4abc78185e6b122be3680fc06600eca7  2026-11-17 23:14:09  policy.py
+32cff0725510c95c59d5b68f193485ef  2026-11-17 15:57:11  policy_smolvla.py
+535006480f6c73e147d49a8958f4494b  2026-11-18 00:21:32  reach_target.py
+0ecbed4f1adcc19b8c9b44f7fa20c4dc  2026-11-18 00:33:10  rollout.py
+480bfe02c1e72d522026174366150b57  2026-11-18 00:42:10  round2.py
+3d1b719e696522f052049b974640190c  2026-11-17 20:04:54  scene_features.py
+e9a3a213178848023a044c21e9929f66  2026-11-18 00:42:05  semantic_gate.py
+027cd36a8e67a7271fb366323f297071  2026-11-18 00:11:37  semgate_calib.py
+97f07d59277b867e093d55822d3465c1  2026-11-18 00:32:46  specs.py
+c5ea029b299b5e0597c026f8e14fbd70  2026-11-17 19:41:23  summarize.py
+0fcaf7c43f471a2c515bf97e7886898f  2026-11-18 00:29:48  time_resolved.py
+65b209c1a1db8489341af928e156055f  2026-11-18 00:39:19  within_task_r3.py
+Also copied: <SIBLING_RUN>/src/cf_task_map.json, <SIBLING_RUN>/src/paraphrases_v2.json -> src/ (specs.py reads $RUN_DIR/src/*.json)
+a600ec70be40a5c4fd4e2dda515293bf  cf_task_map.json
+5f941b3cb39070c50c665d40a1f19a55  paraphrases_v2.json
+third_party/VLA-CF: rsync of <SIBLING_RUN>/third_party/VLA-CF (official LIBERO-CF repo, git commit 8280a500a01f7f7d45efe202cb416ca362aa8c1a).

@@ -1,0 +1,501 @@
+gi,task,init,group,n_ref,y1,k_ref,D1,DE,d,fixture_disp_max_m
+0,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,0,shifted,5,0,0,0.0,0.0,0.0,0.0114938
+1,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,1,shifted,5,1,0,1.0,0.0,1.0,0.00449608
+2,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,2,shifted,5,0,0,0.0,0.0,0.0,0.00977738
+3,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,3,shifted,5,0,0,0.0,0.0,0.0,0.00648325
+4,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,4,shifted,5,0,0,0.0,0.0,0.0,0.00329034
+5,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,5,shifted,5,0,0,0.0,0.0,0.0,0.0192419
+6,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,6,shifted,5,0,0,0.0,0.0,0.0,0.00829594
+7,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,7,shifted,5,0,0,0.0,0.0,0.0,0.017901
+8,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,8,shifted,5,0,0,0.0,0.0,0.0,0.00334723
+9,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,9,shifted,5,1,0,1.0,0.0,1.0,0.0143807
+10,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,10,shifted,5,1,0,1.0,0.0,1.0,0.0141746
+11,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,11,shifted,5,0,0,0.0,0.0,0.0,0.0045705
+12,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,12,shifted,5,0,0,0.0,0.0,0.0,0.0169609
+13,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,13,shifted,5,0,0,0.0,0.0,0.0,0.00191541
+14,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,14,shifted,5,0,5,1.0,0.0,1.0,0.0138331
+15,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,15,shifted,5,0,0,0.0,0.0,0.0,0.0124305
+16,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,16,shifted,5,0,0,0.0,0.0,0.0,0.0107104
+17,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,17,shifted,5,0,0,0.0,0.0,0.0,0.00459793
+18,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,18,shifted,5,0,0,0.0,0.0,0.0,0.0136136
+19,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,19,shifted,5,0,0,0.0,0.0,0.0,0.00180931
+20,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,20,shifted,5,0,0,0.0,0.0,0.0,0.00998903
+21,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,21,shifted,5,0,0,0.0,0.0,0.0,0.00229452
+22,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,22,shifted,5,0,0,0.0,0.0,0.0,0.00238106
+23,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,23,shifted,5,0,0,0.0,0.0,0.0,0.0077957
+24,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,24,shifted,5,0,0,0.0,0.0,0.0,0.0125756
+25,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,25,shifted,5,0,0,0.0,0.0,0.0,0.0102789
+26,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,26,shifted,5,0,0,0.0,0.0,0.0,0.01535
+27,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,27,shifted,5,0,0,0.0,0.0,0.0,0.00615339
+28,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,28,shifted,5,0,0,0.0,0.0,0.0,0.00446509
+29,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,29,shifted,5,0,5,1.0,0.0,1.0,0.00701012
+30,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,30,shifted,5,0,0,0.0,0.0,0.0,0.011998
+31,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,31,shifted,5,0,0,0.0,0.0,0.0,0.00429698
+32,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,32,shifted,5,0,0,0.0,0.0,0.0,0.00905201
+33,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,33,shifted,5,0,1,0.2,0.4,-0.2,0.00490041
+34,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,34,shifted,5,0,2,0.4,0.6,-0.19999999999999996,0.0140579
+35,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,35,shifted,5,0,0,0.0,0.0,0.0,0.0187502
+36,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,36,shifted,5,0,1,0.2,0.4,-0.2,0.0115648
+37,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,37,shifted,5,0,2,0.4,0.6,-0.19999999999999996,0.0143261
+38,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,38,shifted,5,0,0,0.0,0.0,0.0,0.0047839
+39,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,39,shifted,5,0,1,0.2,0.4,-0.2,0.0140258
+40,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,40,shifted,5,0,0,0.0,0.0,0.0,0.0102973
+41,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,41,shifted,5,0,0,0.0,0.0,0.0,0.00534476
+42,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,42,shifted,5,0,0,0.0,0.0,0.0,0.0126493
+43,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,43,shifted,5,0,3,0.6,0.6,0.0,0.0128596
+44,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,44,shifted,5,0,0,0.0,0.0,0.0,0.00679803
+45,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,45,shifted,5,0,0,0.0,0.0,0.0,0.00727778
+46,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,46,shifted,5,0,0,0.0,0.0,0.0,0.00575308
+47,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,47,shifted,5,0,0,0.0,0.0,0.0,0.0126758
+48,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,48,shifted,5,0,0,0.0,0.0,0.0,0.00458338
+49,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,49,shifted,5,0,0,0.0,0.0,0.0,0.0160511
+50,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,0,shifted,5,0,0,0.0,0.0,0.0,0.00944375
+51,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,1,shifted,5,0,0,0.0,0.0,0.0,0.0127036
+52,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,2,shifted,5,0,1,0.2,0.4,-0.2,0.0101679
+53,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,3,shifted,5,0,0,0.0,0.0,0.0,0.00808223
+54,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,4,shifted,5,0,0,0.0,0.0,0.0,0.0130306
+55,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,5,shifted,5,0,0,0.0,0.0,0.0,0.0142499
+56,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,6,shifted,5,0,0,0.0,0.0,0.0,0.0156218
+57,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,7,shifted,5,0,0,0.0,0.0,0.0,0.0131961
+58,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,8,shifted,5,0,0,0.0,0.0,0.0,0.00928498
+59,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,9,shifted,5,0,0,0.0,0.0,0.0,0.00983186
+60,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,10,shifted,5,0,0,0.0,0.0,0.0,0.011913
+61,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,11,shifted,5,0,0,0.0,0.0,0.0,0.0183404
+62,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,12,shifted,5,0,0,0.0,0.0,0.0,0.0154769
+63,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,13,shifted,5,0,0,0.0,0.0,0.0,0.0122393
+64,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,14,shifted,5,0,1,0.2,0.4,-0.2,0.0165979
+65,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,15,shifted,5,0,0,0.0,0.0,0.0,0.016174
+66,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,16,shifted,5,0,0,0.0,0.0,0.0,0.0160926
+67,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,17,shifted,5,0,0,0.0,0.0,0.0,0.0135967
+68,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,18,shifted,5,0,0,0.0,0.0,0.0,0.0168858
+69,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,19,shifted,5,0,0,0.0,0.0,0.0,0.00801002
+70,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,20,shifted,5,0,0,0.0,0.0,0.0,0.0108356
+71,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,21,shifted,5,0,1,0.2,0.4,-0.2,0.00707456
+72,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,22,shifted,5,0,0,0.0,0.0,0.0,0.0157568
+73,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,23,shifted,5,1,0,1.0,0.0,1.0,0.0129162
+74,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,24,shifted,5,1,1,0.8,0.4,0.4,0.00918352
+75,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,25,shifted,5,0,0,0.0,0.0,0.0,0.00996628
+76,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,26,shifted,5,0,0,0.0,0.0,0.0,0.00369545
+77,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,27,shifted,5,0,0,0.0,0.0,0.0,0.0142575
+78,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,28,shifted,5,0,0,0.0,0.0,0.0,0.012935
+79,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,29,shifted,5,0,0,0.0,0.0,0.0,0.0141547
+80,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,30,shifted,5,0,0,0.0,0.0,0.0,0.00670711
+81,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,31,shifted,5,0,0,0.0,0.0,0.0,0.00737013
+82,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,32,shifted,5,0,0,0.0,0.0,0.0,0.0145371
+83,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,33,shifted,5,0,0,0.0,0.0,0.0,0.0196933
+84,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,34,shifted,5,0,0,0.0,0.0,0.0,0.0123323
+85,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,35,shifted,5,0,0,0.0,0.0,0.0,0.0138308
+86,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,36,shifted,5,0,0,0.0,0.0,0.0,0.0168973
+87,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,37,shifted,5,0,0,0.0,0.0,0.0,0.0126531
+88,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,38,shifted,5,0,0,0.0,0.0,0.0,0.0156581
+89,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,39,shifted,5,0,0,0.0,0.0,0.0,0.0182633
+90,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,40,shifted,5,0,0,0.0,0.0,0.0,0.0132773
+91,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,41,shifted,5,0,0,0.0,0.0,0.0,0.0159424
+92,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,42,shifted,5,0,0,0.0,0.0,0.0,0.00698577
+93,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,43,shifted,5,1,4,0.2,0.4,-0.2,0.00617069
+94,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,44,shifted,5,0,0,0.0,0.0,0.0,0.0135624
+95,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,45,shifted,5,0,0,0.0,0.0,0.0,0.00957417
+96,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,46,shifted,5,0,0,0.0,0.0,0.0,0.0102787
+97,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,47,shifted,5,0,0,0.0,0.0,0.0,0.0124896
+98,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,48,shifted,5,0,0,0.0,0.0,0.0,0.0107255
+99,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,49,shifted,5,0,0,0.0,0.0,0.0,0.0145331
+100,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,0,shifted,5,0,0,0.0,0.0,0.0,0.00201279
+101,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,1,shifted,5,0,0,0.0,0.0,0.0,0.011023
+102,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,2,shifted,5,1,1,0.8,0.4,0.4,0.00144666
+103,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,3,shifted,5,0,0,0.0,0.0,0.0,0.0131899
+104,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,4,shifted,5,0,2,0.4,0.6,-0.19999999999999996,0.00140403
+105,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,5,shifted,5,0,0,0.0,0.0,0.0,0.0140905
+106,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,6,shifted,5,0,0,0.0,0.0,0.0,0.0153184
+107,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,7,shifted,5,0,2,0.4,0.6,-0.19999999999999996,0.0140323
+108,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,8,shifted,5,0,0,0.0,0.0,0.0,0.0129151
+109,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,9,shifted,5,0,4,0.8,0.4,0.4,0.00324178
+110,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,10,shifted,5,0,1,0.2,0.4,-0.2,0.0130955
+111,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,11,shifted,5,0,0,0.0,0.0,0.0,0.00538447
+112,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,12,shifted,5,1,5,0.0,0.0,0.0,0.00491331
+113,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,13,shifted,5,0,0,0.0,0.0,0.0,0.0139577
+114,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,14,shifted,5,0,3,0.6,0.6,0.0,0.0103468
+115,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,15,shifted,5,1,0,1.0,0.0,1.0,0.00977673
+116,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,16,shifted,5,0,0,0.0,0.0,0.0,0.00823644
+117,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,17,shifted,5,0,3,0.6,0.6,0.0,0.014203
+118,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,18,shifted,5,0,4,0.8,0.4,0.4,0.0155057
+119,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,19,shifted,5,0,2,0.4,0.6,-0.19999999999999996,0.0163055
+120,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,20,shifted,5,1,5,0.0,0.0,0.0,0.0062098
+121,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,21,shifted,5,0,0,0.0,0.0,0.0,0.00475061
+122,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,22,shifted,5,1,4,0.2,0.4,-0.2,0.0042051
+123,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,23,shifted,5,0,0,0.0,0.0,0.0,0.0154986
+124,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,24,shifted,5,0,0,0.0,0.0,0.0,0.0098133
+125,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,25,shifted,5,1,0,1.0,0.0,1.0,0.0105214
+126,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,26,shifted,5,0,0,0.0,0.0,0.0,0.00719586
+127,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,27,shifted,5,0,1,0.2,0.4,-0.2,0.0100771
+128,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,28,shifted,5,0,0,0.0,0.0,0.0,0.0152508
+129,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,29,shifted,5,0,5,1.0,0.0,1.0,0.0065211
+130,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,30,shifted,5,1,1,0.8,0.4,0.4,0.0152772
+131,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,31,shifted,5,0,0,0.0,0.0,0.0,0.0156948
+132,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,32,shifted,5,1,5,0.0,0.0,0.0,0.00345905
+133,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,33,shifted,5,0,0,0.0,0.0,0.0,0.00863141
+134,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,34,shifted,5,0,5,1.0,0.0,1.0,0.0056395
+135,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,35,shifted,5,0,4,0.8,0.4,0.4,0.0068153
+136,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,36,shifted,5,1,5,0.0,0.0,0.0,0.0135814
+137,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,37,shifted,5,0,0,0.0,0.0,0.0,0.0145948
+138,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,38,shifted,5,0,0,0.0,0.0,0.0,0.0155093
+139,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,39,shifted,5,1,5,0.0,0.0,0.0,0.00954254
+140,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,40,shifted,5,0,0,0.0,0.0,0.0,0.0144753
+141,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,41,shifted,5,1,4,0.2,0.4,-0.2,0.0163982
+142,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,42,shifted,5,0,3,0.6,0.6,0.0,0.00859894
+143,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,43,shifted,5,0,3,0.6,0.6,0.0,0.0135082
+144,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,44,shifted,5,0,3,0.6,0.6,0.0,0.0180435
+145,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,45,shifted,5,0,0,0.0,0.0,0.0,0.00987499
+146,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,46,shifted,5,1,2,0.6,0.6,0.0,0.00835326
+147,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,47,shifted,5,0,0,0.0,0.0,0.0,0.0108691
+148,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,48,shifted,5,0,3,0.6,0.6,0.0,0.00997859
+149,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,49,shifted,5,0,0,0.0,0.0,0.0,0.00281073
+150,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,0,shifted,5,1,1,0.8,0.4,0.4,0.00577793
+151,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,1,shifted,5,1,1,0.8,0.4,0.4,0.00854653
+152,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,2,shifted,5,1,5,0.0,0.0,0.0,0.00186231
+153,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,3,shifted,5,1,5,0.0,0.0,0.0,0.00678004
+154,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,4,shifted,5,1,5,0.0,0.0,0.0,0.00960078
+155,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,5,shifted,5,1,4,0.2,0.4,-0.2,0.0167828
+156,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,6,shifted,5,0,3,0.6,0.6,0.0,0.0156737
+157,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,7,shifted,5,0,0,0.0,0.0,0.0,0.0160265
+158,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,8,shifted,5,1,3,0.4,0.6,-0.19999999999999996,0.00704679
+159,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,9,shifted,5,1,1,0.8,0.4,0.4,0.0107274
+160,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,10,shifted,5,1,5,0.0,0.0,0.0,0.0121765
+161,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,11,shifted,5,1,0,1.0,0.0,1.0,0.00997728
+162,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,12,shifted,5,1,1,0.8,0.4,0.4,0.0120869
+163,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,13,shifted,5,1,5,0.0,0.0,0.0,0.00118735
+164,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,14,shifted,5,1,2,0.6,0.6,0.0,0.0144613
+165,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,15,shifted,5,0,2,0.4,0.6,-0.19999999999999996,0.0129388
+166,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,16,shifted,5,0,3,0.6,0.6,0.0,0.00866438
+167,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,17,shifted,5,0,2,0.4,0.6,-0.19999999999999996,0.00875277
+168,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,18,shifted,5,1,3,0.4,0.6,-0.19999999999999996,0.0108076
+169,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,19,shifted,5,0,0,0.0,0.0,0.0,0.00478583
+170,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,20,shifted,5,1,4,0.2,0.4,-0.2,0.0132698
+171,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,21,shifted,5,1,4,0.2,0.4,-0.2,0.0167261
+172,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,22,shifted,5,1,5,0.0,0.0,0.0,0.00390839
+173,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,23,shifted,5,1,5,0.0,0.0,0.0,0.018721
+174,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,24,shifted,5,1,0,1.0,0.0,1.0,0.0100555
+175,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,25,shifted,5,1,3,0.4,0.6,-0.19999999999999996,0.0128396
+176,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,26,shifted,5,1,4,0.2,0.4,-0.2,0.0140835
+177,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,27,shifted,5,0,1,0.2,0.4,-0.2,0.0131011
+178,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,28,shifted,5,0,0,0.0,0.0,0.0,0.0167818
+179,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,29,shifted,5,0,1,0.2,0.4,-0.2,0.0171398
+180,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,30,shifted,5,1,2,0.6,0.6,0.0,0.00712474
+181,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,31,shifted,5,0,1,0.2,0.4,-0.2,0.0160791
+182,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,32,shifted,5,1,1,0.8,0.4,0.4,0.00294311
+183,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,33,shifted,5,0,3,0.6,0.6,0.0,0.00956127
+184,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,34,shifted,5,0,3,0.6,0.6,0.0,0.012024
+185,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,35,shifted,5,1,0,1.0,0.0,1.0,0.0122409
+186,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,36,shifted,5,0,3,0.6,0.6,0.0,0.00191217
+187,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,37,shifted,5,1,4,0.2,0.4,-0.2,0.00780841
+188,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,38,shifted,5,1,4,0.2,0.4,-0.2,0.00647732
+189,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,39,shifted,5,1,5,0.0,0.0,0.0,0.00785465
+190,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,40,shifted,5,1,5,0.0,0.0,0.0,0.00884182
+191,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,41,shifted,5,0,5,1.0,0.0,1.0,0.00316095
+192,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,42,shifted,5,0,0,0.0,0.0,0.0,0.0059093
+193,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,43,shifted,5,0,4,0.8,0.4,0.4,0.0076598
+194,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,44,shifted,5,1,5,0.0,0.0,0.0,0.017108
+195,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,45,shifted,5,0,4,0.8,0.4,0.4,0.0120752
+196,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,46,shifted,5,0,5,1.0,0.0,1.0,0.0114068
+197,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,47,shifted,5,1,3,0.4,0.6,-0.19999999999999996,0.00696689
+198,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,48,shifted,5,0,0,0.0,0.0,0.0,0.0159125
+199,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,49,shifted,5,0,0,0.0,0.0,0.0,0.00346899
+200,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,0,control (exact),5,0,3,0.6,0.6,0.0,0.0
+201,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,1,control (exact),5,0,0,0.0,0.0,0.0,0.0
+202,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,2,control (exact),5,1,4,0.2,0.4,-0.2,0.0
+203,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,3,control (exact),5,0,3,0.6,0.6,0.0,0.0
+204,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,4,control (exact),5,1,3,0.4,0.6,-0.19999999999999996,0.0
+205,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,5,control (exact),5,1,5,0.0,0.0,0.0,0.0
+206,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,6,control (exact),5,0,0,0.0,0.0,0.0,0.0
+207,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,7,control (exact),5,0,0,0.0,0.0,0.0,0.0
+208,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,8,control (exact),5,0,5,1.0,0.0,1.0,0.0
+209,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,9,control (exact),5,0,0,0.0,0.0,0.0,0.0
+210,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,10,control (exact),5,1,2,0.6,0.6,0.0,0.0
+211,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,11,control (exact),5,0,1,0.2,0.4,-0.2,0.0
+212,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,12,control (exact),5,1,5,0.0,0.0,0.0,0.0
+213,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,13,control (exact),5,0,2,0.4,0.6,-0.19999999999999996,0.0
+214,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,14,control (exact),5,1,1,0.8,0.4,0.4,0.0
+215,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,15,control (exact),5,0,0,0.0,0.0,0.0,0.0
+216,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,16,control (exact),5,1,2,0.6,0.6,0.0,0.0
+217,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,17,control (exact),5,0,2,0.4,0.6,-0.19999999999999996,0.0
+218,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,18,control (exact),5,0,0,0.0,0.0,0.0,0.0
+219,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,19,control (exact),5,0,0,0.0,0.0,0.0,0.0
+220,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,20,control (exact),5,1,2,0.6,0.6,0.0,0.0
+221,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,21,control (exact),5,1,3,0.4,0.6,-0.19999999999999996,0.0
+222,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,22,control (exact),5,1,5,0.0,0.0,0.0,0.0
+223,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,23,control (exact),5,0,0,0.0,0.0,0.0,0.0
+224,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,24,control (exact),5,0,0,0.0,0.0,0.0,0.0
+225,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,25,control (exact),5,0,0,0.0,0.0,0.0,0.0
+226,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,26,control (exact),5,0,0,0.0,0.0,0.0,0.0
+227,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,27,control (exact),5,1,1,0.8,0.4,0.4,0.0
+228,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,28,control (exact),5,0,0,0.0,0.0,0.0,0.0
+229,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,29,control (exact),5,1,5,0.0,0.0,0.0,0.0
+230,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,30,control (exact),5,0,2,0.4,0.6,-0.19999999999999996,0.0
+231,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,31,control (exact),5,0,0,0.0,0.0,0.0,0.0
+232,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,32,control (exact),5,1,2,0.6,0.6,0.0,0.0
+233,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,33,control (exact),5,1,5,0.0,0.0,0.0,0.0
+234,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,34,control (exact),5,1,5,0.0,0.0,0.0,0.0
+235,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,35,control (exact),5,0,0,0.0,0.0,0.0,0.0
+236,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,36,control (exact),5,0,1,0.2,0.4,-0.2,0.0
+237,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,37,control (exact),5,1,2,0.6,0.6,0.0,0.0
+238,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,38,control (exact),5,1,5,0.0,0.0,0.0,0.0
+239,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,39,control (exact),5,0,1,0.2,0.4,-0.2,0.0
+240,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,40,control (exact),5,0,1,0.2,0.4,-0.2,0.0
+241,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,41,control (exact),5,1,0,1.0,0.0,1.0,0.0
+242,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,42,control (exact),5,1,0,1.0,0.0,1.0,0.0
+243,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,43,control (exact),5,0,0,0.0,0.0,0.0,0.0
+244,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,44,control (exact),5,1,1,0.8,0.4,0.4,0.0
+245,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,45,control (exact),5,0,0,0.0,0.0,0.0,0.0
+246,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,46,control (exact),5,0,0,0.0,0.0,0.0,0.0
+247,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,47,control (exact),5,1,5,0.0,0.0,0.0,0.0
+248,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,48,control (exact),5,0,0,0.0,0.0,0.0,0.0
+249,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,49,control (exact),5,0,0,0.0,0.0,0.0,0.0
+250,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,0,control (exact),5,1,5,0.0,0.0,0.0,0.0
+251,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,1,control (exact),5,0,1,0.2,0.4,-0.2,0.0
+252,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,2,control (exact),5,1,5,0.0,0.0,0.0,0.0
+253,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,3,control (exact),5,0,0,0.0,0.0,0.0,0.0
+254,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,4,control (exact),5,0,4,0.8,0.4,0.4,0.0
+255,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,5,control (exact),5,1,5,0.0,0.0,0.0,0.0
+256,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,6,control (exact),5,1,5,0.0,0.0,0.0,0.0
+257,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,7,control (exact),5,1,5,0.0,0.0,0.0,0.0
+258,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,8,control (exact),5,1,5,0.0,0.0,0.0,0.0
+259,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,9,control (exact),5,1,4,0.2,0.4,-0.2,0.0
+260,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,10,control (exact),5,0,1,0.2,0.4,-0.2,0.0
+261,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,11,control (exact),5,1,5,0.0,0.0,0.0,0.0
+262,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,12,control (exact),5,0,0,0.0,0.0,0.0,0.0
+263,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,13,control (exact),5,1,5,0.0,0.0,0.0,0.0
+264,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,14,control (exact),5,1,5,0.0,0.0,0.0,0.0
+265,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,15,control (exact),5,1,5,0.0,0.0,0.0,0.0
+266,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,16,control (exact),5,0,1,0.2,0.4,-0.2,0.0
+267,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,17,control (exact),5,0,3,0.6,0.6,0.0,0.0
+268,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,18,control (exact),5,1,5,0.0,0.0,0.0,0.0
+269,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,19,control (exact),5,0,3,0.6,0.6,0.0,0.0
+270,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,20,control (exact),5,0,0,0.0,0.0,0.0,0.0
+271,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,21,control (exact),5,0,0,0.0,0.0,0.0,0.0
+272,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,22,control (exact),5,1,4,0.2,0.4,-0.2,0.0
+273,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,23,control (exact),5,1,5,0.0,0.0,0.0,0.0
+274,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,24,control (exact),5,0,5,1.0,0.0,1.0,0.0
+275,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,25,control (exact),5,1,5,0.0,0.0,0.0,0.0
+276,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,26,control (exact),5,0,0,0.0,0.0,0.0,0.0
+277,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,27,control (exact),5,1,5,0.0,0.0,0.0,0.0
+278,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,28,control (exact),5,1,4,0.2,0.4,-0.2,0.0
+279,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,29,control (exact),5,0,0,0.0,0.0,0.0,0.0
+280,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,30,control (exact),5,0,2,0.4,0.6,-0.19999999999999996,0.0
+281,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,31,control (exact),5,0,3,0.6,0.6,0.0,0.0
+282,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,32,control (exact),5,0,2,0.4,0.6,-0.19999999999999996,0.0
+283,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,33,control (exact),5,1,5,0.0,0.0,0.0,0.0
+284,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,34,control (exact),5,0,1,0.2,0.4,-0.2,0.0
+285,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,35,control (exact),5,1,5,0.0,0.0,0.0,0.0
+286,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,36,control (exact),5,1,4,0.2,0.4,-0.2,0.0
+287,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,37,control (exact),5,0,5,1.0,0.0,1.0,0.0
+288,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,38,control (exact),5,0,3,0.6,0.6,0.0,0.0
+289,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,39,control (exact),5,1,5,0.0,0.0,0.0,0.0
+290,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,40,control (exact),5,0,0,0.0,0.0,0.0,0.0
+291,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,41,control (exact),5,1,3,0.4,0.6,-0.19999999999999996,0.0
+292,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,42,control (exact),5,1,5,0.0,0.0,0.0,0.0
+293,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,43,control (exact),5,0,3,0.6,0.6,0.0,0.0
+294,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,44,control (exact),5,0,0,0.0,0.0,0.0,0.0
+295,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,45,control (exact),5,1,5,0.0,0.0,0.0,0.0
+296,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,46,control (exact),5,0,0,0.0,0.0,0.0,0.0
+297,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,47,control (exact),5,0,1,0.2,0.4,-0.2,0.0
+298,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,48,control (exact),5,1,3,0.4,0.6,-0.19999999999999996,0.0
+299,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,49,control (exact),5,1,5,0.0,0.0,0.0,0.0
+300,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,0,control (exact),5,0,0,0.0,0.0,0.0,0.0
+301,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,1,control (exact),5,0,0,0.0,0.0,0.0,0.0
+302,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,2,control (exact),5,0,0,0.0,0.0,0.0,0.0
+303,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,3,control (exact),5,0,0,0.0,0.0,0.0,0.0
+304,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,4,control (exact),5,1,0,1.0,0.0,1.0,0.0
+305,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,5,control (exact),5,0,0,0.0,0.0,0.0,0.0
+306,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,6,control (exact),5,0,0,0.0,0.0,0.0,0.0
+307,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,7,control (exact),5,0,0,0.0,0.0,0.0,0.0
+308,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,8,control (exact),5,0,0,0.0,0.0,0.0,0.0
+309,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,9,control (exact),5,0,0,0.0,0.0,0.0,0.0
+310,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,10,control (exact),5,0,0,0.0,0.0,0.0,0.0
+311,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,11,control (exact),5,0,0,0.0,0.0,0.0,0.0
+312,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,12,control (exact),5,0,1,0.2,0.4,-0.2,0.0
+313,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,13,control (exact),5,0,0,0.0,0.0,0.0,0.0
+314,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,14,control (exact),5,0,2,0.4,0.6,-0.19999999999999996,0.0
+315,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,15,control (exact),5,0,0,0.0,0.0,0.0,0.0
+316,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,16,control (exact),5,1,5,0.0,0.0,0.0,0.0
+317,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,17,control (exact),5,0,0,0.0,0.0,0.0,0.0
+318,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,18,control (exact),5,1,2,0.6,0.6,0.0,0.0
+319,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,19,control (exact),5,1,5,0.0,0.0,0.0,0.0
+320,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,20,control (exact),5,0,0,0.0,0.0,0.0,0.0
+321,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,21,control (exact),5,0,0,0.0,0.0,0.0,0.0
+322,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,22,control (exact),5,0,4,0.8,0.4,0.4,0.0
+323,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,23,control (exact),5,0,0,0.0,0.0,0.0,0.0
+324,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,24,control (exact),5,0,0,0.0,0.0,0.0,0.0
+325,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,25,control (exact),5,1,1,0.8,0.4,0.4,0.0
+326,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,26,control (exact),5,0,0,0.0,0.0,0.0,0.0
+327,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,27,control (exact),5,0,0,0.0,0.0,0.0,0.0
+328,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,28,control (exact),5,0,0,0.0,0.0,0.0,0.0
+329,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,29,control (exact),5,0,0,0.0,0.0,0.0,0.0
+330,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,30,control (exact),5,0,0,0.0,0.0,0.0,0.0
+331,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,31,control (exact),5,1,2,0.6,0.6,0.0,0.0
+332,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,32,control (exact),5,0,0,0.0,0.0,0.0,0.0
+333,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,33,control (exact),5,1,4,0.2,0.4,-0.2,0.0
+334,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,34,control (exact),5,1,2,0.6,0.6,0.0,0.0
+335,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,35,control (exact),5,0,0,0.0,0.0,0.0,0.0
+336,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,36,control (exact),5,0,0,0.0,0.0,0.0,0.0
+337,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,37,control (exact),5,0,0,0.0,0.0,0.0,0.0
+338,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,38,control (exact),5,0,0,0.0,0.0,0.0,0.0
+339,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,39,control (exact),5,0,0,0.0,0.0,0.0,0.0
+340,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,40,control (exact),5,0,0,0.0,0.0,0.0,0.0
+341,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,41,control (exact),5,0,2,0.4,0.6,-0.19999999999999996,0.0
+342,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,42,control (exact),5,0,0,0.0,0.0,0.0,0.0
+343,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,43,control (exact),5,0,0,0.0,0.0,0.0,0.0
+344,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,44,control (exact),5,0,0,0.0,0.0,0.0,0.0
+345,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,45,control (exact),5,0,1,0.2,0.4,-0.2,0.0
+346,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,46,control (exact),5,1,3,0.4,0.6,-0.19999999999999996,0.0
+347,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,47,control (exact),5,0,0,0.0,0.0,0.0,0.0
+348,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,48,control (exact),5,0,0,0.0,0.0,0.0,0.0
+349,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,49,control (exact),5,0,0,0.0,0.0,0.0,0.0
+350,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,0,control (exact),5,1,2,0.6,0.6,0.0,0.0
+351,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,1,control (exact),5,1,4,0.2,0.4,-0.2,0.0
+352,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,2,control (exact),5,1,3,0.4,0.6,-0.19999999999999996,0.0
+353,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,3,control (exact),5,0,0,0.0,0.0,0.0,0.0
+354,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,4,control (exact),5,1,0,1.0,0.0,1.0,0.0
+355,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,5,control (exact),5,1,1,0.8,0.4,0.4,0.0
+356,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,6,control (exact),5,1,5,0.0,0.0,0.0,0.0
+357,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,7,control (exact),5,0,3,0.6,0.6,0.0,0.0
+358,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,8,control (exact),5,1,3,0.4,0.6,-0.19999999999999996,0.0
+359,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,9,control (exact),5,1,3,0.4,0.6,-0.19999999999999996,0.0
+360,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,10,control (exact),5,0,0,0.0,0.0,0.0,0.0
+361,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,11,control (exact),5,1,5,0.0,0.0,0.0,0.0
+362,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,12,control (exact),5,1,2,0.6,0.6,0.0,0.0
+363,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,13,control (exact),5,1,3,0.4,0.6,-0.19999999999999996,0.0
+364,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,14,control (exact),5,0,0,0.0,0.0,0.0,0.0
+365,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,15,control (exact),5,1,1,0.8,0.4,0.4,0.0
+366,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,16,control (exact),5,0,0,0.0,0.0,0.0,0.0
+367,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,17,control (exact),5,0,5,1.0,0.0,1.0,0.0
+368,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,18,control (exact),5,1,5,0.0,0.0,0.0,0.0
+369,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,19,control (exact),5,1,4,0.2,0.4,-0.2,0.0
+370,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,20,control (exact),5,0,0,0.0,0.0,0.0,0.0
+371,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,21,control (exact),5,0,1,0.2,0.4,-0.2,0.0
+372,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,22,control (exact),5,0,0,0.0,0.0,0.0,0.0
+373,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,23,control (exact),5,1,3,0.4,0.6,-0.19999999999999996,0.0
+374,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,24,control (exact),5,1,3,0.4,0.6,-0.19999999999999996,0.0
+375,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,25,control (exact),5,0,0,0.0,0.0,0.0,0.0
+376,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,26,control (exact),5,1,5,0.0,0.0,0.0,0.0
+377,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,27,control (exact),5,0,0,0.0,0.0,0.0,0.0
+378,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,28,control (exact),5,0,1,0.2,0.4,-0.2,0.0
+379,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,29,control (exact),5,1,1,0.8,0.4,0.4,0.0
+380,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,30,control (exact),5,0,0,0.0,0.0,0.0,0.0
+381,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,31,control (exact),5,0,3,0.6,0.6,0.0,0.0
+382,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,32,control (exact),5,1,5,0.0,0.0,0.0,0.0
+383,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,33,control (exact),5,1,4,0.2,0.4,-0.2,0.0
+384,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,34,control (exact),5,1,2,0.6,0.6,0.0,0.0
+385,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,35,control (exact),5,0,2,0.4,0.6,-0.19999999999999996,0.0
+386,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,36,control (exact),5,1,4,0.2,0.4,-0.2,0.0
+387,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,37,control (exact),5,0,1,0.2,0.4,-0.2,0.0
+388,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,38,control (exact),5,0,3,0.6,0.6,0.0,0.0
+389,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,39,control (exact),5,1,4,0.2,0.4,-0.2,0.0
+390,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,40,control (exact),5,1,1,0.8,0.4,0.4,0.0
+391,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,41,control (exact),5,0,2,0.4,0.6,-0.19999999999999996,0.0
+392,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,42,control (exact),5,0,0,0.0,0.0,0.0,0.0
+393,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,43,control (exact),5,1,3,0.4,0.6,-0.19999999999999996,0.0
+394,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,44,control (exact),5,0,0,0.0,0.0,0.0,0.0
+395,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,45,control (exact),5,0,2,0.4,0.6,-0.19999999999999996,0.0
+396,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,46,control (exact),5,0,1,0.2,0.4,-0.2,0.0
+397,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,47,control (exact),5,0,2,0.4,0.6,-0.19999999999999996,0.0
+398,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,48,control (exact),5,0,2,0.4,0.6,-0.19999999999999996,0.0
+399,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,49,control (exact),5,0,4,0.8,0.4,0.4,0.0
+400,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,0,control (exact),5,1,3,0.4,0.6,-0.19999999999999996,0.0
+401,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,1,control (exact),5,1,3,0.4,0.6,-0.19999999999999996,0.0
+402,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,2,control (exact),5,0,1,0.2,0.4,-0.2,0.0
+403,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,3,control (exact),5,1,4,0.2,0.4,-0.2,0.0
+404,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,4,control (exact),5,1,2,0.6,0.6,0.0,0.0
+405,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,5,control (exact),5,0,0,0.0,0.0,0.0,0.0
+406,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,6,control (exact),5,1,1,0.8,0.4,0.4,0.0
+407,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,7,control (exact),5,0,1,0.2,0.4,-0.2,0.0
+408,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,8,control (exact),5,1,5,0.0,0.0,0.0,0.0
+409,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,9,control (exact),5,1,4,0.2,0.4,-0.2,0.0
+410,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,10,control (exact),5,1,5,0.0,0.0,0.0,0.0
+411,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,11,control (exact),5,1,5,0.0,0.0,0.0,0.0
+412,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,12,control (exact),5,1,5,0.0,0.0,0.0,0.0
+413,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,13,control (exact),5,1,1,0.8,0.4,0.4,0.0
+414,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,14,control (exact),5,1,5,0.0,0.0,0.0,0.0
+415,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,15,control (exact),5,1,3,0.4,0.6,-0.19999999999999996,0.0
+416,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,16,control (exact),5,0,2,0.4,0.6,-0.19999999999999996,0.0
+417,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,17,control (exact),5,0,1,0.2,0.4,-0.2,0.0
+418,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,18,control (exact),5,0,0,0.0,0.0,0.0,0.0
+419,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,19,control (exact),5,0,2,0.4,0.6,-0.19999999999999996,0.0
+420,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,20,control (exact),5,1,5,0.0,0.0,0.0,0.0
+421,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,21,control (exact),5,1,4,0.2,0.4,-0.2,0.0
+422,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,22,control (exact),5,1,3,0.4,0.6,-0.19999999999999996,0.0
+423,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,23,control (exact),5,0,1,0.2,0.4,-0.2,0.0
+424,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,24,control (exact),5,1,2,0.6,0.6,0.0,0.0
+425,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,25,control (exact),5,1,5,0.0,0.0,0.0,0.0
+426,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,26,control (exact),5,0,4,0.8,0.4,0.4,0.0
+427,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,27,control (exact),5,1,2,0.6,0.6,0.0,0.0
+428,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,28,control (exact),5,1,4,0.2,0.4,-0.2,0.0
+429,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,29,control (exact),5,1,5,0.0,0.0,0.0,0.0
+430,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,30,control (exact),5,0,0,0.0,0.0,0.0,0.0
+431,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,31,control (exact),5,1,3,0.4,0.6,-0.19999999999999996,0.0
+432,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,32,control (exact),5,1,3,0.4,0.6,-0.19999999999999996,0.0
+433,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,33,control (exact),5,0,0,0.0,0.0,0.0,0.0
+434,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,34,control (exact),5,0,1,0.2,0.4,-0.2,0.0
+435,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,35,control (exact),5,1,5,0.0,0.0,0.0,0.0
+436,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,36,control (exact),5,0,0,0.0,0.0,0.0,0.0
+437,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,37,control (exact),5,1,3,0.4,0.6,-0.19999999999999996,0.0
+438,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,38,control (exact),5,0,1,0.2,0.4,-0.2,0.0
+439,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,39,control (exact),5,0,4,0.8,0.4,0.4,0.0
+440,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,40,control (exact),5,1,1,0.8,0.4,0.4,0.0
+441,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,41,control (exact),5,0,2,0.4,0.6,-0.19999999999999996,0.0
+442,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,42,control (exact),5,1,2,0.6,0.6,0.0,0.0
+443,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,43,control (exact),5,1,4,0.2,0.4,-0.2,0.0
+444,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,44,control (exact),5,1,3,0.4,0.6,-0.19999999999999996,0.0
+445,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,45,control (exact),5,0,3,0.6,0.6,0.0,0.0
+446,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,46,control (exact),5,1,5,0.0,0.0,0.0,0.0
+447,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,47,control (exact),5,0,0,0.0,0.0,0.0,0.0
+448,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,48,control (exact),5,0,0,0.0,0.0,0.0,0.0
+449,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,49,control (exact),5,1,4,0.2,0.4,-0.2,0.0
+450,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,0,shifted,5,0,0,0.0,0.0,0.0,0.0122139
+451,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,1,shifted,5,0,4,0.8,0.4,0.4,0.00780277
+452,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,2,shifted,5,0,0,0.0,0.0,0.0,0.0089397
+453,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,3,shifted,5,0,0,0.0,0.0,0.0,0.016476
+454,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,4,shifted,5,0,0,0.0,0.0,0.0,0.00832242
+455,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,5,shifted,5,1,0,1.0,0.0,1.0,0.0120752
+456,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,6,shifted,5,0,0,0.0,0.0,0.0,0.0090471
+457,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,7,shifted,5,0,0,0.0,0.0,0.0,0.00620737
+458,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,8,shifted,5,0,0,0.0,0.0,0.0,0.00412682
+459,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,9,shifted,5,0,0,0.0,0.0,0.0,0.0154655
+460,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,10,shifted,5,0,0,0.0,0.0,0.0,0.0164529
+461,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,11,shifted,5,0,0,0.0,0.0,0.0,0.0168417
+462,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,12,shifted,5,0,0,0.0,0.0,0.0,0.00537742
+463,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,13,shifted,5,0,0,0.0,0.0,0.0,0.00451639
+464,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,14,shifted,5,0,0,0.0,0.0,0.0,0.00546065
+465,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,15,shifted,5,0,0,0.0,0.0,0.0,0.00583311
+466,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,16,shifted,5,1,3,0.4,0.6,-0.19999999999999996,0.00686579
+467,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,17,shifted,5,0,0,0.0,0.0,0.0,0.00968222
+468,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,18,shifted,5,0,0,0.0,0.0,0.0,0.00578088
+469,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,19,shifted,5,0,2,0.4,0.6,-0.19999999999999996,0.00976017
+470,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,20,shifted,5,1,5,0.0,0.0,0.0,0.00452809
+471,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,21,shifted,5,0,0,0.0,0.0,0.0,0.00116858
+472,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,22,shifted,5,0,0,0.0,0.0,0.0,0.0104068
+473,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,23,shifted,5,1,3,0.4,0.6,-0.19999999999999996,0.0119748
+474,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,24,shifted,5,0,0,0.0,0.0,0.0,0.018062
+475,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,25,shifted,5,0,0,0.0,0.0,0.0,0.0127445
+476,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,26,shifted,5,1,5,0.0,0.0,0.0,0.0151587
+477,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,27,shifted,5,0,0,0.0,0.0,0.0,0.00444654
+478,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,28,shifted,5,0,0,0.0,0.0,0.0,0.00311592
+479,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,29,shifted,5,0,0,0.0,0.0,0.0,0.0140651
+480,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,30,shifted,5,0,0,0.0,0.0,0.0,0.00943525
+481,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,31,shifted,5,0,0,0.0,0.0,0.0,0.00434641
+482,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,32,shifted,5,0,0,0.0,0.0,0.0,0.0114681
+483,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,33,shifted,5,0,0,0.0,0.0,0.0,0.00694256
+484,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,34,shifted,5,0,0,0.0,0.0,0.0,0.0147965
+485,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,35,shifted,5,0,0,0.0,0.0,0.0,0.0103498
+486,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,36,shifted,5,1,1,0.8,0.4,0.4,0.00590194
+487,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,37,shifted,5,0,0,0.0,0.0,0.0,0.00842791
+488,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,38,shifted,5,0,0,0.0,0.0,0.0,0.00283309
+489,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,39,shifted,5,0,0,0.0,0.0,0.0,0.00616454
+490,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,40,shifted,5,0,0,0.0,0.0,0.0,0.0101296
+491,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,41,shifted,5,0,0,0.0,0.0,0.0,0.00869401
+492,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,42,shifted,5,0,0,0.0,0.0,0.0,0.00410627
+493,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,43,shifted,5,0,0,0.0,0.0,0.0,0.00954836
+494,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,44,shifted,5,0,0,0.0,0.0,0.0,0.00573182
+495,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,45,shifted,5,0,0,0.0,0.0,0.0,0.0166211
+496,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,46,shifted,5,0,1,0.2,0.4,-0.2,0.0102465
+497,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,47,shifted,5,0,0,0.0,0.0,0.0,0.0121824
+498,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,48,shifted,5,0,0,0.0,0.0,0.0,0.0117004
+499,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,49,shifted,5,0,0,0.0,0.0,0.0,0.00495062

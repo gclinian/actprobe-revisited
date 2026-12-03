@@ -1,0 +1,6 @@
+{
+ "trained": false,
+ "message": "in-domain training skipped: n failures 14 < 30",
+ "n_fail": 14,
+ "checked": "2026-11-21 10:51 CST"
+}

@@ -1,0 +1,2 @@
+tag,policy,H,s,overlap,tce_defined,overlap_fraction,action_dim,n_episodes,n_fail,success_rate,calls_mean,calls_mean_fail,calls_mean_succ,env_steps_mean,env_steps_source,max_env_steps
+pi0_released,"pi0 (openpi, released ActProbe features)",50,5,45,True,0.9,7,500,134,0.732,62.114,91.8284,51.235,310.57,approx = calls x s (not in the released features),520

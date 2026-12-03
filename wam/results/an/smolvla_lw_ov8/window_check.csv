@@ -1,0 +1,4 @@
+tag,protocol,kind,window,n_runs,actprobe_pooled,actprobe_same_task,task_prior_pooled,task_prior_same_task,stac_pooled,stac_same_task,clock_pooled,clock_same_task,actprobe_minus_lookup,same_task_actprobe_minus_stac,actprobe_minus_lookup_lo,actprobe_minus_lookup_hi,same_task_actprobe_minus_stac_lo,same_task_actprobe_minus_stac_hi,f1_mean,f1_std,tdet_mean,tdet_std
+smolvla_lw_ov8,B,seen,official,15,80.8509,66.4692,75.7463,50,70.4395,63.9903,53.6597,50,5.10455,2.47888,2.66224,7.56844,-1.27008,5.93132,57.9245,7.29751,0.299409,0.0516343
+smolvla_lw_ov8,B,seen,train,15,80.8334,66.4692,75.7463,50,69.9342,63.9903,50,50,5.08705,2.47888,2.65408,7.54624,-1.27008,5.93132,57.9245,7.29751,0.299409,0.0516343
+smolvla_lw_ov8,B,seen,all,15,80.8334,66.4692,75.7463,50,69.9342,63.9903,50,50,5.08705,2.47888,,,,,,,,

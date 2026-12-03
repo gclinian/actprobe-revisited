@@ -1,0 +1,14 @@
+setting,protocol,clusters_task_bootstrap,tasks_with_same_task_pairs_RUN,source
+pi0_libero,seen,10,9,"results/audit_CV/folds/pi0_libero/folds_meta.json (episodes -> task); metrics_summary.csv n_tasks_within (full, q025, atrisk, within)"
+pi0_libero,unseen,10,9,"results/audit_CV/folds/pi0_libero/folds_meta.json (episodes -> task); metrics_summary.csv n_tasks_within (full, q025, atrisk, within)"
+openvla_libero,seen,10,10,"results/audit_CV/folds/openvla_libero/folds_meta.json (episodes -> task); metrics_summary.csv n_tasks_within (full, q025, atrisk, within)"
+openvla_libero,unseen,10,10,"results/audit_CV/folds/openvla_libero/folds_meta.json (episodes -> task); metrics_summary.csv n_tasks_within (full, q025, atrisk, within)"
+groot_robocasa,seen,22,22,"results/audit_CV/folds/groot_robocasa/folds_meta.json (episodes -> task); metrics_summary.csv n_tasks_within (full, q025, atrisk, within)"
+groot_robocasa,unseen,22,22,"results/audit_CV/folds/groot_robocasa/folds_meta.json (episodes -> task); metrics_summary.csv n_tasks_within (full, q025, atrisk, within)"
+pi05_robocasa,seen,24,22,"results/audit_CV/folds/pi05_robocasa/folds_meta.json (episodes -> task); metrics_summary.csv n_tasks_within (full, q025, atrisk, within)"
+pi05_robocasa,unseen,24,22,"results/audit_CV/folds/pi05_robocasa/folds_meta.json (episodes -> task); metrics_summary.csv n_tasks_within (full, q025, atrisk, within)"
+pi05_robocasa_multistage,seen,5,5,"results/audit_CV/folds/pi05_robocasa_multistage/folds_meta.json (episodes -> task); metrics_summary.csv n_tasks_within (full, q025, atrisk, within)"
+pi05_robocasa_multistage,unseen,5,5,"results/audit_CV/folds/pi05_robocasa_multistage/folds_meta.json (episodes -> task); metrics_summary.csv n_tasks_within (full, q025, atrisk, within)"
+SAFE pi0-FAST LIBERO-10 (SAFE splits),seen / unseen,7 / 3 per seed split,see g4 files,SAFE split: 7 seen + 3 unseen tasks per seed (results/safe_own/inventory.md G1)
+own rollouts (SmolVLA),all40 / libero_10,40 / 10,,results/opvalue_own/summary.md
+replicated scenes (rep_decision),LIBERO-10,10 tasks (500 scenes),,results/rep_decision/summary.md (Design)

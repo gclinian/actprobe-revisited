@@ -1,0 +1,62 @@
+{
+ "pi0_libero": {
+  "best10": [
+   "gate+stac_cumsum_tasknorm_global OR timer",
+   "gate+stac_cumsum_tasknorm_global",
+   "gate+stac_cumsum_global OR timer"
+  ],
+  "best_auc": [
+   "gate+feat_only_global OR timer",
+   "gate+stac_cumsum_tasknorm_global OR timer",
+   "gate+stac_cumsum_global OR timer"
+  ]
+ },
+ "openvla_libero": {
+  "best10": [
+   "gate+full_global OR timer",
+   "gate+full_global",
+   "gate+feat_only_global OR timer"
+  ],
+  "best_auc": [
+   "gate+feat_only_global OR timer",
+   "gate+feat_only_global",
+   "gate+full_global OR timer"
+  ]
+ },
+ "groot_robocasa": {
+  "best10": [
+   "gate+full_global OR timer",
+   "gate+full_global",
+   "full_global OR timer"
+  ],
+  "best_auc": [
+   "gate+full_global OR timer",
+   "gate+full_global",
+   "gate+feat_only_global OR timer"
+  ]
+ },
+ "pi05_robocasa": {
+  "best10": [
+   "gate+stac_cumsum_global OR timer",
+   "gate+feat_only_global OR timer",
+   "gate+full_global OR timer"
+  ],
+  "best_auc": [
+   "gate+stac_cumsum_global OR timer",
+   "gate+full_global OR timer",
+   "gate+feat_only_global OR timer"
+  ]
+ },
+ "pi05_robocasa_multistage": {
+  "best10": [
+   "stac_cumsum_tasknorm_global OR timer",
+   "gate+stac_cumsum_tasknorm_global OR timer",
+   "gate+stac_cumsum_tasknorm_global"
+  ],
+  "best_auc": [
+   "gate+stac_cumsum_tasknorm_global OR timer",
+   "gate+stac_cumsum_tasknorm_global",
+   "gate+feat_only_global OR timer"
+  ]
+ }
+}

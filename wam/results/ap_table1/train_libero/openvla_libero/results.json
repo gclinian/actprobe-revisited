@@ -1,0 +1,81 @@
+{
+  "rows": [
+    {
+      "benchmark": "openvla_libero",
+      "split": "allseen",
+      "run": "run_1",
+      "auc": 75.75046904315197,
+      "checkpoint_sha256": "c207a49c254f37355a744569c19c62f36b8d38e7fdb3dc0cea67396e863e2036",
+      "counts": {
+        "train": 342,
+        "val": 65,
+        "test": 93
+      }
+    },
+    {
+      "benchmark": "openvla_libero",
+      "split": "allseen",
+      "run": "run_2",
+      "auc": 72.8424015009381,
+      "checkpoint_sha256": "f0521907bde0e84c5ca2d62ceceef877f1832b4ed02e3af7144972aa644c526b",
+      "counts": {
+        "train": 342,
+        "val": 65,
+        "test": 93
+      }
+    },
+    {
+      "benchmark": "openvla_libero",
+      "split": "allseen",
+      "run": "run_3",
+      "auc": 74.20262664165104,
+      "checkpoint_sha256": "a55baf0fb1821f59106fa25bd1a0bb37ac9811f4b5913be0396693f93237abe3",
+      "counts": {
+        "train": 342,
+        "val": 65,
+        "test": 93
+      }
+    },
+    {
+      "benchmark": "openvla_libero",
+      "split": "unseen",
+      "run": "run_1",
+      "auc": 75.89867759359285,
+      "checkpoint_sha256": "469aa0409d661e722fae3af1bf919dd149f4303bc6e4988841e8016db437c9b8",
+      "counts": {
+        "train": 238,
+        "val": 112,
+        "test": 150
+      }
+    },
+    {
+      "benchmark": "openvla_libero",
+      "split": "unseen",
+      "run": "run_2",
+      "auc": 75.89867759359285,
+      "checkpoint_sha256": "71230f4ce7de077391dea30d86994c7a6d156d08818b0fb7a108566d9574e468",
+      "counts": {
+        "train": 238,
+        "val": 112,
+        "test": 150
+      }
+    },
+    {
+      "benchmark": "openvla_libero",
+      "split": "unseen",
+      "run": "run_3",
+      "auc": 69.78,
+      "checkpoint_sha256": "2fe67a96b3a50c30d3868b5d7797cc95618727ac8741ba5db85d2cdaa9ad11d6",
+      "counts": {
+        "train": 240,
+        "val": 110,
+        "test": 150
+      }
+    }
+  ],
+  "versions": {
+    "python": "3.11.15",
+    "torch": "2.10.0+cpu",
+    "numpy": "2.1.3"
+  }
+}

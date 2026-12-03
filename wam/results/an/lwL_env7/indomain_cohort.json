@@ -1,0 +1,12 @@
+{
+ "B": {
+  "stamp": "0de6c84c5e074f5acec433ea13dbe5cd",
+  "n_episodes": 500,
+  "n_fail": 50
+ },
+ "A": {
+  "stamp": "0de6c84c5e074f5acec433ea13dbe5cd",
+  "n_episodes": 500,
+  "n_fail": 50
+ }
+}

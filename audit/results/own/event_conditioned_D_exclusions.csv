@@ -1,0 +1,31 @@
+variant,item,count
+in-sample (task references; Table E),failures,722
+in-sample (task references; Table E),excluded: no t_event; type articulation_fail,25
+in-sample (task references; Table E),excluded: no t_event; type carry_no_place,25
+in-sample (task references; Table E),excluded: no t_event; type grasp_fail,33
+in-sample (task references; Table E),excluded: no t_event; type misplace,3
+in-sample (task references; Table E),excluded: no t_event; type no_engage,11
+in-sample (task references; Table E),excluded: no t_event; type other,6
+in-sample (task references; Table E),excluded: no t_event; type slow,17
+in-sample (task references; Table E),excluded: t_event but group with < 10 successes; type grasp_fail,50
+in-sample (task references; Table E),excluded: t_event but group with < 10 successes; type lost_object,3
+in-sample (task references; Table E),excluded: t_event but group with < 10 successes; type misplace,13
+in-sample (task references; Table E),excluded: t_event but group with < 10 successes; type wrong_object,26
+in-sample (task references; Table E),skipped groups (< 10 successes),pick_up_the_black_bowl_on_the_ramekin_and_pla (5 succ)
+in-sample (task references; Table E),entering,510
+test-fold (task AND test-fold references),failures,722
+test-fold (task AND test-fold references),excluded: no t_event; type articulation_fail,25
+test-fold (task AND test-fold references),excluded: no t_event; type carry_no_place,25
+test-fold (task AND test-fold references),excluded: no t_event; type grasp_fail,33
+test-fold (task AND test-fold references),excluded: no t_event; type misplace,3
+test-fold (task AND test-fold references),excluded: no t_event; type no_engage,11
+test-fold (task AND test-fold references),excluded: no t_event; type other,6
+test-fold (task AND test-fold references),excluded: no t_event; type slow,17
+test-fold (task AND test-fold references),excluded: t_event but group with < 10 successes; type grasp_fail,100
+test-fold (task AND test-fold references),excluded: t_event but group with < 10 successes; type lost_object,8
+test-fold (task AND test-fold references),excluded: t_event but group with < 10 successes; type misplace,26
+test-fold (task AND test-fold references),excluded: t_event but group with < 10 successes; type stall,5
+test-fold (task AND test-fold references),excluded: t_event but group with < 10 successes; type undone,4
+test-fold (task AND test-fold references),excluded: t_event but group with < 10 successes; type wrong_object,32
+test-fold (task AND test-fold references),skipped groups (< 10 successes),KITCHEN_SCENE8_put_both_moka_pots_on_the_stov seen_4 (9 succ); LIVING_ROOM_SCENE2_put_both_the_alphabet_soup seen_1 (8 succ); LIVING_ROOM_SCENE2_put_both_the_alphabet_soup seen_3 (8 succ); LIVING_ROOM_SCENE2_put_both_the_alphabet_soup seen_2 (8 succ); LIVING_ROOM_SCENE2_put_both_the_alphabet_soup seen_0 (8 succ); LIVING_ROOM_SCENE6_put_the_white_mug_on_the_p seen_0 (9 succ); LIVING_ROOM_SCENE6_put_the_white_mug_on_the_p seen_2 (8 succ); LIVING_ROOM_SCENE6_put_the_white_mug_on_the_p seen_1 (8 succ); pick_up_the_black_bowl_on_the_ramekin_and_pla seen_1 (1 succ); pick_up_the_black_bowl_on_the_ramekin_and_pla seen_3 (1 succ); pick_up_the_black_bowl_on_the_ramekin_and_pla seen_0 (1 succ); pick_up_the_black_bowl_on_the_ramekin_and_pla seen_4 (1 succ); pick_up_the_black_bowl_on_the_ramekin_and_pla seen_2 (1 succ)
+test-fold (task AND test-fold references),entering,427

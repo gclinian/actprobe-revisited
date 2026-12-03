@@ -1,0 +1,229 @@
+file,row,col,before,after,zero_before,zero_after,flips,difference
+equal_budget_diffs.csv,model=M1 | comparison=10x4 - 40x1,(interval),"[-2.4227954203724344, 1.6373194030027047]","[-2.483472585779539, 1.5404124860332111]",includes 0,includes 0,False,True
+equal_budget_diffs.csv,model=M1 | comparison=20x2 - 40x1,(interval),"[-1.7321665755331666, 1.4991724971587836]","[-1.8504544151907103, 1.3566284698123705]",includes 0,includes 0,False,True
+equal_budget_diffs.csv,model=M1 | comparison=8x5 - 40x1,(interval),"[-3.4786354335989005, 0.8389198994271235]","[-3.8643522368548053, 0.48562251443620763]",includes 0,includes 0,False,True
+equal_budget_diffs.csv,model=M2 | comparison=10x4 - 40x1,(interval),"[-4.859771934966884, -0.12540630891930213]","[-4.578795323310126, 0.07604821669178115]",excludes 0,includes 0,True,True
+equal_budget_diffs.csv,model=M2 | comparison=20x2 - 40x1,(interval),"[-3.044848892341213, 0.4387382195128202]","[-2.9783512814373747, 0.4580166483642581]",includes 0,includes 0,False,True
+equal_budget_diffs.csv,model=M2 | comparison=8x5 - 40x1,(interval),"[-5.649313645643575, -0.6765741198961139]","[-5.604452164824733, -0.6831710817615335]",excludes 0,excludes 0,False,True
+equal_budget_diffs.csv,model=M3 | comparison=10x4 - 40x1,(interval),"[-4.2631517296100565, -0.1829022262912914]","[-4.481677039186239, -0.3360217526945711]",excludes 0,excludes 0,False,True
+equal_budget_diffs.csv,model=M3 | comparison=20x2 - 40x1,(interval),"[-2.7238653714464514, 0.14939703092748963]","[-2.721857154217705, 0.30161075992593045]",includes 0,includes 0,False,True
+equal_budget_diffs.csv,model=M3 | comparison=8x5 - 40x1,(interval),"[-5.1211200975738915, -0.49591888703612047]","[-5.252855050523865, -0.5443911122224494]",excludes 0,excludes 0,False,True
+equal_budget_diffs.csv,model=M3+plan | comparison=10x4 - 40x1,(interval),"[-5.138198982946812, -0.9724052947673466]","[-5.051550939565219, -0.9111887782718797]",excludes 0,excludes 0,False,True
+equal_budget_diffs.csv,model=M3+plan | comparison=20x2 - 40x1,(interval),"[-2.921473458355244, -0.0012598463473206816]","[-2.988143028781374, -0.046499401341186276]",excludes 0,excludes 0,False,True
+equal_budget_diffs.csv,model=M3+plan | comparison=8x5 - 40x1,(interval),"[-5.841994256648467, -1.478590421796749]","[-5.728539747600716, -1.4378924122499233]",excludes 0,excludes 0,False,True
+points.csv,"curve=N | x=5 | model=M1 | cfg_counts={""{\""k\"": 3}"": 75}",init,"[50.39046600064153, 53.125254190308524]","[50.24940119571325, 52.95759347946567]",excludes 0,excludes 0,False,False
+points.csv,"curve=N | x=5 | model=M1 | cfg_counts={""{\""k\"": 3}"": 75}",task,"[49.19038095477369, 54.379863834574934]","[49.0523099290882, 54.23354494293555]",excludes 0,excludes 0,False,False
+repro_check.csv,point=N=40 | signal=b | model=M1,curve_init,"[52.36970034081225, 59.74817973224095]","[51.80220349221967, 59.33656206414535]",excludes 0,excludes 0,False,False
+repro_check.csv,point=N=40 | signal=b | model=M1,pipeline_init,"[52.36970034081225, 59.74817973224095]","[51.80220349221967, 59.33656206414535]",excludes 0,excludes 0,False,False
+repro_check.csv,point=N=40 | signal=b | model=M2,curve_init,"[54.40557555927188, 62.24259426862785]","[53.956274779593514, 61.830201522607]",excludes 0,excludes 0,False,False
+repro_check.csv,point=N=40 | signal=b | model=M2,pipeline_init,"[54.40557555927188, 62.24259426862785]","[53.956274779593514, 61.830201522607]",excludes 0,excludes 0,False,False
+repro_check.csv,point=N=40 | signal=b | model=M3,curve_init,"[54.621993948688974, 62.80539633036707]","[54.192108760885624, 62.34265019876856]",excludes 0,excludes 0,False,False
+repro_check.csv,point=N=40 | signal=b | model=M3,pipeline_init,"[54.621993948688974, 62.80539633036707]","[54.192108760885624, 62.34265019876856]",excludes 0,excludes 0,False,False
+repro_check.csv,point=N=40 | signal=b | model=M3+plan,curve_init,"[56.230316776745084, 64.11015806778346]","[56.26518520045364, 64.21648297956294]",excludes 0,excludes 0,False,False
+repro_check.csv,point=N=40 | signal=b | model=M3+plan,pipeline_init,"[56.230316776745084, 64.11015806778346]","[56.26518520045364, 64.21648297956294]",excludes 0,excludes 0,False,False
+repro_check.csv,point=R=seed0 | signal=a | model=M1,curve_init,"[49.751070761955916, 56.56769135401042]","[49.796389309242194, 56.586980553151086]",excludes 0,excludes 0,False,False
+repro_check.csv,point=R=seed0 | signal=a | model=M1,pipeline_init,"[49.751070761955916, 56.56769135401042]","[49.79638930924219, 56.586980553151086]",excludes 0,excludes 0,False,False
+repro_check.csv,point=R=seed0 | signal=a | model=M2,curve_init,"[51.84005502882021, 59.64114057224273]","[51.659549819868644, 59.59910242630107]",excludes 0,excludes 0,False,False
+repro_check.csv,point=R=seed0 | signal=a | model=M2,pipeline_init,"[51.84005502882021, 59.64114057224273]","[51.659549819868644, 59.59910242630107]",excludes 0,excludes 0,False,False
+repro_check.csv,point=R=seed0 | signal=a | model=M3,curve_init,"[52.606519332229674, 60.263055271493705]","[52.45275751148768, 60.19525069905662]",excludes 0,excludes 0,False,False
+repro_check.csv,point=R=seed0 | signal=a | model=M3,pipeline_init,"[52.606519332229674, 60.263055271493705]","[52.45275751148768, 60.19525069905662]",excludes 0,excludes 0,False,False
+repro_check.csv,point=R=seed0 | signal=a | model=M3+plan,curve_init,"[53.80249617481638, 61.34156949425408]","[53.33823062382258, 60.92019335524633]",excludes 0,excludes 0,False,False
+repro_check.csv,point=R=seed0 | signal=a | model=M3+plan,pipeline_init,"[53.80249617481638, 61.34156949425408]","[53.33823062382258, 60.92019335524633]",excludes 0,excludes 0,False,False
+summary.md,0. Reproduction check (n = 40 / r = all vs results/pre signal b; r = 'seed 0' vs / table 1 / a #2,results/pre [init],"[51.8, 59.6]","[51.7, 59.6]",excludes 0,excludes 0,False,False
+summary.md,0. Reproduction check (n = 40 / r = all vs results/pre signal b; r = 'seed 0' vs / table 1 / a #2,this run [init],"[51.8, 59.6]","[51.7, 59.6]",excludes 0,excludes 0,False,False
+summary.md,0. Reproduction check (n = 40 / r = all vs results/pre signal b; r = 'seed 0' vs / table 1 / a #3,results/pre [init],"[52.6, 60.3]","[52.5, 60.2]",excludes 0,excludes 0,False,False
+summary.md,0. Reproduction check (n = 40 / r = all vs results/pre signal b; r = 'seed 0' vs / table 1 / a #3,this run [init],"[52.6, 60.3]","[52.5, 60.2]",excludes 0,excludes 0,False,False
+summary.md,0. Reproduction check (n = 40 / r = all vs results/pre signal b; r = 'seed 0' vs / table 1 / a #4,results/pre [init],"[53.8, 61.3]","[53.3, 60.9]",excludes 0,excludes 0,False,False
+summary.md,0. Reproduction check (n = 40 / r = all vs results/pre signal b; r = 'seed 0' vs / table 1 / a #4,this run [init],"[53.8, 61.3]","[53.3, 60.9]",excludes 0,excludes 0,False,False
+summary.md,0. Reproduction check (n = 40 / r = all vs results/pre signal b; r = 'seed 0' vs / table 1 / b #2,results/pre [init],"[54.4, 62.2]","[54.0, 61.8]",excludes 0,excludes 0,False,False
+summary.md,0. Reproduction check (n = 40 / r = all vs results/pre signal b; r = 'seed 0' vs / table 1 / b #2,this run [init],"[54.4, 62.2]","[54.0, 61.8]",excludes 0,excludes 0,False,False
+summary.md,0. Reproduction check (n = 40 / r = all vs results/pre signal b; r = 'seed 0' vs / table 1 / b #3,results/pre [init],"[54.6, 62.8]","[54.2, 62.3]",excludes 0,excludes 0,False,False
+summary.md,0. Reproduction check (n = 40 / r = all vs results/pre signal b; r = 'seed 0' vs / table 1 / b #3,this run [init],"[54.6, 62.8]","[54.2, 62.3]",excludes 0,excludes 0,False,False
+summary.md,0. Reproduction check (n = 40 / r = all vs results/pre signal b; r = 'seed 0' vs / table 1 / b #4,results/pre [init],"[56.2, 64.1]","[56.3, 64.2]",excludes 0,excludes 0,False,False
+summary.md,0. Reproduction check (n = 40 / r = all vs results/pre signal b; r = 'seed 0' vs / table 1 / b #4,this run [init],"[56.2, 64.1]","[56.3, 64.2]",excludes 0,excludes 0,False,False
+summary.md,0. Reproduction check (n = 40 / r = all vs results/pre signal b; r = 'seed 0' vs / table 1 / b,results/pre [init],"[52.4, 59.7]","[51.8, 59.3]",excludes 0,excludes 0,False,False
+summary.md,0. Reproduction check (n = 40 / r = all vs results/pre signal b; r = 'seed 0' vs / table 1 / b,this run [init],"[52.4, 59.7]","[51.8, 59.3]",excludes 0,excludes 0,False,False
+summary.md,1. Curve N: number of training scenes per task (all replicates of the chosen sce / table 1 / M1,n = 10,"**53.8** (sd 1.0) [52.0, 55.4]","**53.7** (sd 1.1) [51.9, 55.2]",excludes 0,excludes 0,False,False
+summary.md,1. Curve N: number of training scenes per task (all replicates of the chosen sce / table 1 / M1,n = 20,"**56.3** (sd 0.6) [53.4, 58.5]","**56.1** (sd 0.4) [53.3, 58.4]",excludes 0,excludes 0,False,False
+summary.md,1. Curve N: number of training scenes per task (all replicates of the chosen sce / table 1 / M1,n = 30,"**57.2** (sd 1.0) [53.8, 60.0]","**57.1** (sd 1.0) [53.7, 59.8]",excludes 0,excludes 0,False,False
+summary.md,1. Curve N: number of training scenes per task (all replicates of the chosen sce / table 1 / M1,n = 40 (all),"**56.3** [52.4, 59.7]","**55.8** [51.8, 59.3]",excludes 0,excludes 0,False,False
+summary.md,1. Curve N: number of training scenes per task (all replicates of the chosen sce / table 1 / M1,n = 5,"**51.8** (sd 0.9) [50.4, 53.1]","**51.7** (sd 1.0) [50.2, 53.0]",excludes 0,excludes 0,False,False
+summary.md,1. Curve N: number of training scenes per task (all replicates of the chosen sce / table 1 / M2,n = 10,"**54.6** (sd 0.9) [52.2, 56.6]","**54.4** (sd 1.2) [52.0, 56.5]",excludes 0,excludes 0,False,False
+summary.md,1. Curve N: number of training scenes per task (all replicates of the chosen sce / table 1 / M2,n = 20,"**57.1** (sd 0.6) [54.0, 59.8]","**56.9** (sd 0.7) [53.7, 59.4]",excludes 0,excludes 0,False,False
+summary.md,1. Curve N: number of training scenes per task (all replicates of the chosen sce / table 1 / M2,n = 30,"**57.9** (sd 0.5) [54.1, 60.8]","**57.8** (sd 0.5) [54.0, 60.7]",excludes 0,excludes 0,False,False
+summary.md,1. Curve N: number of training scenes per task (all replicates of the chosen sce / table 1 / M2,n = 40 (all),"**58.7** [54.4, 62.2]","**58.3** [54.0, 61.8]",excludes 0,excludes 0,False,False
+summary.md,1. Curve N: number of training scenes per task (all replicates of the chosen sce / table 1 / M2,n = 5,"**53.1** (sd 0.5) [51.3, 54.8]","**53.0** (sd 0.4) [51.2, 54.7]",excludes 0,excludes 0,False,False
+summary.md,1. Curve N: number of training scenes per task (all replicates of the chosen sce / table 1 / M3,n = 10,"**55.2** (sd 0.3) [52.8, 57.2]","**55.1** (sd 0.3) [52.7, 57.2]",excludes 0,excludes 0,False,False
+summary.md,1. Curve N: number of training scenes per task (all replicates of the chosen sce / table 1 / M3,n = 20,"**57.4** (sd 1.0) [54.1, 60.0]","**57.2** (sd 0.6) [53.9, 59.9]",excludes 0,excludes 0,False,False
+summary.md,1. Curve N: number of training scenes per task (all replicates of the chosen sce / table 1 / M3,n = 30,"**58.8** (sd 0.0) [54.8, 62.0]","**58.7** (sd 0.2) [54.7, 61.9]",excludes 0,excludes 0,False,False
+summary.md,1. Curve N: number of training scenes per task (all replicates of the chosen sce / table 1 / M3,n = 40 (all),"**59.2** [54.6, 62.8]","**58.7** [54.2, 62.3]",excludes 0,excludes 0,False,False
+summary.md,1. Curve N: number of training scenes per task (all replicates of the chosen sce / table 1 / M3,n = 5,"**53.1** (sd 0.4) [51.2, 54.7]","**53.1** (sd 0.6) [51.3, 54.8]",excludes 0,excludes 0,False,False
+summary.md,1. Curve N: number of training scenes per task (all replicates of the chosen sce / table 1 / M3+plan,n = 10,"**54.5** (sd 1.4) [52.1, 56.4]","**54.5** (sd 1.3) [52.1, 56.5]",excludes 0,excludes 0,False,False
+summary.md,1. Curve N: number of training scenes per task (all replicates of the chosen sce / table 1 / M3+plan,n = 20,"**57.4** (sd 0.5) [54.0, 59.9]","**57.2** (sd 0.5) [53.9, 59.8]",excludes 0,excludes 0,False,False
+summary.md,1. Curve N: number of training scenes per task (all replicates of the chosen sce / table 1 / M3+plan,n = 30,"**59.1** (sd 0.1) [55.4, 62.2]","**58.9** (sd 0.2) [55.3, 62.0]",excludes 0,excludes 0,False,False
+summary.md,1. Curve N: number of training scenes per task (all replicates of the chosen sce / table 1 / M3+plan,n = 40 (all),"**60.7** [56.2, 64.1]","**60.7** [56.3, 64.2]",excludes 0,excludes 0,False,False
+summary.md,1. Curve N: number of training scenes per task (all replicates of the chosen sce / table 1 / M3+plan,n = 5,"**52.3** (sd 0.3) [50.6, 53.8]","**52.4** (sd 0.3) [50.8, 53.9]",excludes 0,excludes 0,False,False
+summary.md,2. Curve R: replicates per training scene (all 40 training scenes per task) / table 1 / M1,all (signal b),"**56.3** [52.4, 59.7]","**55.8** [51.8, 59.3]",excludes 0,excludes 0,False,False
+summary.md,2. Curve R: replicates per training scene (all 40 training scenes per task) / table 1 / M1,r = 1,"**54.3** (sd 0.6) [51.5, 56.8]","**54.4** (sd 0.9) [51.6, 56.8]",excludes 0,excludes 0,False,False
+summary.md,2. Curve R: replicates per training scene (all 40 training scenes per task) / table 1 / M1,r = 2,"**55.1** (sd 1.0) [51.7, 58.1]","**55.0** (sd 1.0) [51.6, 58.1]",excludes 0,excludes 0,False,False
+summary.md,2. Curve R: replicates per training scene (all 40 training scenes per task) / table 1 / M1,r = 3,"**55.5** (sd 0.5) [51.8, 58.8]","**55.3** (sd 0.5) [51.6, 58.5]",excludes 0,excludes 0,False,False
+summary.md,2. Curve R: replicates per training scene (all 40 training scenes per task) / table 1 / M1,r = 5,"**56.1** (sd 0.4) [52.1, 59.6]","**55.8** (sd 0.1) [51.8, 59.4]",excludes 0,excludes 0,False,False
+summary.md,2. Curve R: replicates per training scene (all 40 training scenes per task) / table 1 / M2,all (signal b),"**58.7** [54.4, 62.2]","**58.3** [54.0, 61.8]",excludes 0,excludes 0,False,False
+summary.md,2. Curve R: replicates per training scene (all 40 training scenes per task) / table 1 / M2,r = 1,"**56.8** (sd 0.3) [53.3, 59.7]","**56.6** (sd 0.2) [53.1, 59.5]",excludes 0,excludes 0,False,False
+summary.md,2. Curve R: replicates per training scene (all 40 training scenes per task) / table 1 / M2,r = 2,"**57.5** (sd 0.5) [53.6, 60.5]","**57.1** (sd 0.4) [53.3, 60.2]",excludes 0,excludes 0,False,False
+summary.md,2. Curve R: replicates per training scene (all 40 training scenes per task) / table 1 / M2,r = 3,"**57.9** (sd 0.8) [53.8, 61.2]","**57.6** (sd 0.7) [53.5, 60.9]",excludes 0,excludes 0,False,False
+summary.md,2. Curve R: replicates per training scene (all 40 training scenes per task) / table 1 / M2,r = 5,"**58.8** (sd 0.3) [54.5, 62.3]","**58.7** (sd 0.2) [54.3, 62.2]",excludes 0,excludes 0,False,False
+summary.md,2. Curve R: replicates per training scene (all 40 training scenes per task) / table 1 / M2,seed 0 (signal a),"**56.0** [51.8, 59.6]","**55.9** [51.7, 59.6]",excludes 0,excludes 0,False,False
+summary.md,2. Curve R: replicates per training scene (all 40 training scenes per task) / table 1 / M3,all (signal b),"**59.2** [54.6, 62.8]","**58.7** [54.2, 62.3]",excludes 0,excludes 0,False,False
+summary.md,2. Curve R: replicates per training scene (all 40 training scenes per task) / table 1 / M3,r = 1,"**57.0** (sd 0.9) [53.6, 59.8]","**56.9** (sd 0.7) [53.5, 59.7]",excludes 0,excludes 0,False,False
+summary.md,2. Curve R: replicates per training scene (all 40 training scenes per task) / table 1 / M3,r = 2,"**57.6** (sd 1.2) [53.8, 60.6]","**57.5** (sd 1.1) [53.7, 60.5]",excludes 0,excludes 0,False,False
+summary.md,2. Curve R: replicates per training scene (all 40 training scenes per task) / table 1 / M3,r = 3,"**58.5** (sd 0.2) [54.4, 61.7]","**58.1** (sd 0.1) [54.1, 61.3]",excludes 0,excludes 0,False,False
+summary.md,2. Curve R: replicates per training scene (all 40 training scenes per task) / table 1 / M3,r = 5,"**59.0** (sd 0.4) [54.8, 62.4]","**58.9** (sd 0.2) [54.7, 62.3]",excludes 0,excludes 0,False,False
+summary.md,2. Curve R: replicates per training scene (all 40 training scenes per task) / table 1 / M3,seed 0 (signal a),"**56.7** [52.6, 60.3]","**56.5** [52.5, 60.2]",excludes 0,excludes 0,False,False
+summary.md,2. Curve R: replicates per training scene (all 40 training scenes per task) / table 1 / M3+plan,all (signal b),"**60.7** [56.2, 64.1]","**60.7** [56.3, 64.2]",excludes 0,excludes 0,False,False
+summary.md,2. Curve R: replicates per training scene (all 40 training scenes per task) / table 1 / M3+plan,r = 1,"**57.7** (sd 0.6) [54.4, 60.4]","**57.5** (sd 0.5) [54.2, 60.1]",excludes 0,excludes 0,False,False
+summary.md,2. Curve R: replicates per training scene (all 40 training scenes per task) / table 1 / M3+plan,r = 2,"**58.6** (sd 1.1) [54.8, 61.5]","**58.5** (sd 1.2) [54.7, 61.5]",excludes 0,excludes 0,False,False
+summary.md,2. Curve R: replicates per training scene (all 40 training scenes per task) / table 1 / M3+plan,r = 3,"**59.2** (sd 0.7) [55.1, 62.3]","**59.1** (sd 0.6) [55.0, 62.2]",excludes 0,excludes 0,False,False
+summary.md,2. Curve R: replicates per training scene (all 40 training scenes per task) / table 1 / M3+plan,r = 5,"**60.2** (sd 0.3) [55.9, 63.6]","**60.1** (sd 0.2) [55.8, 63.5]",excludes 0,excludes 0,False,False
+summary.md,2. Curve R: replicates per training scene (all 40 training scenes per task) / table 1 / M3+plan,seed 0 (signal a),"**57.8** [53.8, 61.3]","**57.4** [53.3, 60.9]",excludes 0,excludes 0,False,False
+summary.md,3. Equal budget: 40 training rollouts per task / table 1 / M1,20 x 2,"**54.3** (sd 1.1) [52.0, 56.2]","**54.2** (sd 1.3) [51.9, 56.1]",excludes 0,excludes 0,False,False
+summary.md,3. Equal budget: 40 training rollouts per task / table 1 / M1,40 scenes x 1,"**54.3** (sd 0.6) [51.5, 56.8]","**54.4** (sd 0.9) [51.6, 56.8]",excludes 0,excludes 0,False,False
+summary.md,3. Equal budget: 40 training rollouts per task / table 1 / M1,8 x 5,"**53.0** (sd 1.0) [51.4, 54.3]","**52.7** (sd 1.1) [51.2, 54.0]",excludes 0,excludes 0,False,False
+summary.md,3. Equal budget: 40 training rollouts per task / table 1 / M2,10 x 4,"**54.3** (sd 0.9) [52.0, 56.2]","**54.2** (sd 0.9) [51.9, 56.2]",excludes 0,excludes 0,False,False
+summary.md,3. Equal budget: 40 training rollouts per task / table 1 / M2,20 x 2,"**55.5** (sd 0.1) [52.5, 58.0]","**55.3** (sd 0.2) [52.3, 57.7]",excludes 0,excludes 0,False,False
+summary.md,3. Equal budget: 40 training rollouts per task / table 1 / M2,40 scenes x 1,"**56.8** (sd 0.3) [53.3, 59.7]","**56.6** (sd 0.2) [53.1, 59.5]",excludes 0,excludes 0,False,False
+summary.md,3. Equal budget: 40 training rollouts per task / table 1 / M2,8 x 5,"**53.5** (sd 1.0) [51.4, 55.5]","**53.3** (sd 1.0) [51.2, 55.2]",excludes 0,excludes 0,False,False
+summary.md,3. Equal budget: 40 training rollouts per task / table 1 / M3,10 x 4,"**54.7** (sd 0.4) [52.4, 56.6]","**54.5** (sd 0.6) [52.3, 56.5]",excludes 0,excludes 0,False,False
+summary.md,3. Equal budget: 40 training rollouts per task / table 1 / M3,40 scenes x 1,"**57.0** (sd 0.9) [53.6, 59.8]","**56.9** (sd 0.7) [53.5, 59.7]",excludes 0,excludes 0,False,False
+summary.md,3. Equal budget: 40 training rollouts per task / table 1 / M3,8 x 5,"**54.0** (sd 0.9) [51.8, 55.9]","**53.9** (sd 0.9) [51.7, 55.8]",excludes 0,excludes 0,False,False
+summary.md,3. Equal budget: 40 training rollouts per task / table 1 / M3+plan,10 x 4,"**54.5** (sd 1.1) [52.3, 56.4]","**54.4** (sd 1.3) [52.3, 56.2]",excludes 0,excludes 0,False,False
+summary.md,3. Equal budget: 40 training rollouts per task / table 1 / M3+plan,20 x 2,"**56.2** (sd 0.9) [53.3, 58.5]","**55.9** (sd 0.8) [53.1, 58.2]",excludes 0,excludes 0,False,False
+summary.md,3. Equal budget: 40 training rollouts per task / table 1 / M3+plan,40 scenes x 1,"**57.7** (sd 0.6) [54.4, 60.4]","**57.5** (sd 0.5) [54.2, 60.1]",excludes 0,excludes 0,False,False
+summary.md,3. Equal budget: 40 training rollouts per task / table 1 / M3+plan,8 x 5,"**53.9** (sd 0.7) [51.8, 55.7]","**53.7** (sd 0.7) [51.6, 55.5]",excludes 0,excludes 0,False,False
+summary.md,3. Equal budget: 40 training rollouts per task / table 2 / M1 #2,95 % [init],"[-2.4, +1.6]","[-2.5, +1.5]",includes 0,includes 0,False,False
+summary.md,3. Equal budget: 40 training rollouts per task / table 2 / M1 #3,95 % [init],"[-3.5, +0.8]","[-3.9, +0.5]",includes 0,includes 0,False,False
+summary.md,3. Equal budget: 40 training rollouts per task / table 2 / M1,95 % [init],"[-1.7, +1.5]","[-1.9, +1.4]",includes 0,includes 0,False,False
+summary.md,3. Equal budget: 40 training rollouts per task / table 2 / M2 #2,95 % [init],"[-4.9, -0.1]","[-4.6, +0.1]",excludes 0,includes 0,True,False
+summary.md,3. Equal budget: 40 training rollouts per task / table 2 / M2,95 % [init],"[-3.0, +0.4]","[-3.0, +0.5]",includes 0,includes 0,False,False
+summary.md,3. Equal budget: 40 training rollouts per task / table 2 / M3 #2,95 % [init],"[-4.3, -0.2]","[-4.5, -0.3]",excludes 0,excludes 0,False,False
+summary.md,3. Equal budget: 40 training rollouts per task / table 2 / M3 #3,95 % [init],"[-5.1, -0.5]","[-5.3, -0.5]",excludes 0,excludes 0,False,False
+summary.md,3. Equal budget: 40 training rollouts per task / table 2 / M3,95 % [init],"[-2.7, +0.1]","[-2.7, +0.3]",includes 0,includes 0,False,False
+summary.md,3. Equal budget: 40 training rollouts per task / table 2 / M3+plan #2,95 % [init],"[-5.1, -1.0]","[-5.1, -0.9]",excludes 0,excludes 0,False,False
+summary.md,3. Equal budget: 40 training rollouts per task / table 2 / M3+plan #3,95 % [init],"[-5.8, -1.5]","[-5.7, -1.4]",excludes 0,excludes 0,False,False
+summary.md,3. Equal budget: 40 training rollouts per task / table 2 / M3+plan,95 % [init],"[-2.9, -0.0]","[-3.0, -0.0]",includes 0,includes 0,False,False
+summary.md,4. Details (every point) / table 1 / - #2,[init],"[54.4, 62.2]","[54.0, 61.8]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 1 / - #2,[task],"[52.0, 64.9]","[51.6, 64.5]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 1 / - #3,[init],"[54.6, 62.8]","[54.2, 62.3]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 1 / - #3,[task],"[53.0, 65.5]","[52.1, 65.3]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 1 / - #4,[init],"[56.2, 64.1]","[56.3, 64.2]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 1 / - #4,[task],"[55.6, 65.8]","[55.7, 65.8]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 1 / -,[init],"[52.4, 59.7]","[51.8, 59.3]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 1 / -,[task],"[50.5, 61.6]","[49.7, 61.3]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 1 / 10 #2,[init],"[52.2, 56.6]","[52.0, 56.5]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 1 / 10 #2,[task],"[50.9, 58.5]","[50.7, 58.3]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 1 / 10 #3,[init],"[52.8, 57.2]","[52.7, 57.2]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 1 / 10 #3,[task],"[52.3, 58.2]","[52.2, 58.3]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 1 / 10 #4,[init],"[52.1, 56.4]","[52.1, 56.5]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 1 / 10 #4,[task],"[52.1, 56.9]","[52.2, 56.9]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 1 / 10,[init],"[52.0, 55.4]","[51.9, 55.2]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 1 / 10,[task],"[51.8, 56.1]","[51.7, 56.0]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 1 / 20 #2,[init],"[54.0, 59.8]","[53.7, 59.4]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 1 / 20 #2,[task],"[52.5, 61.9]","[52.1, 61.6]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 1 / 20 #3,[init],"[54.1, 60.0]","[53.9, 59.9]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 1 / 20 #3,[task],"[53.1, 61.8]","[53.1, 61.4]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 1 / 20 #4,[init],"[54.0, 59.9]","[53.9, 59.8]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 1 / 20 #4,[task],"[54.0, 61.0]","[53.8, 61.0]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 1 / 20,[init],"[53.4, 58.5]","[53.3, 58.4]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 1 / 20,[task],"[53.1, 59.4]","[52.9, 59.4]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 1 / 30 #2,[init],"[54.1, 60.8]","[54.0, 60.7]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 1 / 30 #2,[task],"[51.8, 63.8]","[51.8, 63.7]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 1 / 30 #3,[init],"[54.8, 62.0]","[54.7, 61.9]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 1 / 30 #3,[task],"[53.8, 63.9]","[53.7, 64.1]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 1 / 30 #4,[init],"[55.4, 62.2]","[55.3, 62.0]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 1 / 30 #4,[task],"[54.6, 63.7]","[54.4, 63.5]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 1 / 30,[init],"[53.8, 60.0]","[53.7, 59.8]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 1 / 30,[task],"[53.0, 61.4]","[53.1, 61.2]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 1 / 5 #2,[init],"[51.3, 54.8]","[51.2, 54.7]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 1 / 5 #2,[task],"[50.0, 56.2]","[49.8, 56.1]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 1 / 5 #3,[init],"[51.2, 54.7]","[51.3, 54.8]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 1 / 5 #4,[init],"[50.6, 53.8]","[50.8, 53.9]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 1 / 5 #4,[task],"[50.3, 54.5]","[50.5, 54.4]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 1 / 5,[init],"[50.4, 53.1]","[50.2, 53.0]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 1 / 5,[task],"[49.2, 54.4]","[49.1, 54.2]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 2 / - #2,[init],"[51.8, 59.6]","[51.7, 59.6]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 2 / - #2,[task],"[51.2, 60.8]","[50.9, 61.0]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 2 / - #3,[init],"[52.6, 60.3]","[52.5, 60.2]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 2 / - #3,[task],"[52.5, 61.7]","[52.2, 61.6]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 2 / - #4,[init],"[53.8, 61.3]","[53.3, 60.9]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 2 / - #4,[task],"[54.5, 61.8]","[53.9, 61.5]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 2 / -,[task],"[49.2, 57.6]","[49.3, 57.8]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 2 / 1 #2,[init],"[53.3, 59.7]","[53.1, 59.5]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 2 / 1 #2,[task],"[51.7, 62.0]","[51.6, 61.7]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 2 / 1 #3,[init],"[53.6, 59.8]","[53.5, 59.7]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 2 / 1 #3,[task],"[52.3, 61.7]","[52.3, 61.3]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 2 / 1 #4,[init],"[54.4, 60.4]","[54.2, 60.1]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 2 / 1 #4,[task],"[53.6, 61.6]","[53.4, 61.2]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 2 / 1,[init],"[51.5, 56.8]","[51.6, 56.8]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 2 / 1,[task],"[50.2, 58.1]","[50.3, 58.2]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 2 / 2 #2,[init],"[53.6, 60.5]","[53.3, 60.2]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 2 / 2 #2,[task],"[51.4, 63.6]","[51.3, 63.1]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 2 / 2 #3,[init],"[53.8, 60.6]","[53.7, 60.5]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 2 / 2 #3,[task],"[52.6, 62.8]","[52.8, 62.7]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 2 / 2 #4,[init],"[54.8, 61.5]","[54.7, 61.5]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 2 / 2 #4,[task],"[54.3, 62.9]","[54.3, 62.8]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 2 / 2,[init],"[51.7, 58.1]","[51.6, 58.1]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 2 / 2,[task],"[49.8, 60.1]","[49.8, 60.0]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 2 / 3 #2,[init],"[53.8, 61.2]","[53.5, 60.9]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 2 / 3 #2,[task],"[51.5, 64.2]","[51.1, 63.8]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 2 / 3 #3,[init],"[54.4, 61.7]","[54.1, 61.3]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 2 / 3 #3,[task],"[52.5, 64.7]","[52.3, 64.2]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 2 / 3 #4,[init],"[55.1, 62.3]","[55.0, 62.2]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 2 / 3 #4,[task],"[54.3, 63.8]","[54.3, 63.7]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 2 / 3,[init],"[51.8, 58.8]","[51.6, 58.5]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 2 / 3,[task],"[50.1, 60.5]","[49.8, 60.5]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 2 / 5 #2,[init],"[54.5, 62.3]","[54.3, 62.2]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 2 / 5 #2,[task],"[52.3, 65.0]","[52.2, 64.8]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 2 / 5 #3,[init],"[54.8, 62.4]","[54.7, 62.3]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 2 / 5 #3,[task],"[53.1, 65.2]","[53.0, 64.9]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 2 / 5 #4,[init],"[55.9, 63.6]","[55.8, 63.5]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 2 / 5 #4,[task],"[55.4, 65.1]","[55.3, 65.0]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 2 / 5,[init],"[52.1, 59.6]","[51.8, 59.4]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 2 / 5,[task],"[50.4, 61.4]","[50.1, 61.2]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 2 / all | - #2,[init],"[54.4, 62.2]","[54.0, 61.8]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 2 / all | - #2,[task],"[52.0, 64.9]","[51.6, 64.5]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 2 / all | - #3,[init],"[54.6, 62.8]","[54.2, 62.3]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 2 / all | - #3,[task],"[53.0, 65.5]","[52.1, 65.3]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 2 / all | - #4,[init],"[56.2, 64.1]","[56.3, 64.2]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 2 / all | - #4,[task],"[55.6, 65.8]","[55.7, 65.8]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 2 / all | -,[init],"[52.4, 59.7]","[51.8, 59.3]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 2 / all | -,[task],"[50.5, 61.6]","[49.7, 61.3]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 3 / 10x4 #2,[init],"[52.0, 56.2]","[51.9, 56.2]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 3 / 10x4 #2,[task],"[50.5, 58.1]","[50.4, 58.2]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 3 / 10x4 #3,[init],"[52.4, 56.6]","[52.3, 56.5]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 3 / 10x4 #3,[task],"[51.9, 57.7]","[51.7, 57.5]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 3 / 10x4 #4,[init],"[52.3, 56.4]","[52.3, 56.2]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 3 / 10x4 #4,[task],"[52.4, 56.8]","[52.3, 56.6]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 3 / 10x4,[task],"[51.9, 56.4]","[51.8, 56.5]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 3 / 20x2 #2,[init],"[52.5, 58.0]","[52.3, 57.7]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 3 / 20x2 #2,[task],"[51.3, 59.9]","[51.1, 59.8]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 3 / 20x2 #3,[task],"[52.2, 59.6]","[52.2, 59.8]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 3 / 20x2 #4,[init],"[53.3, 58.5]","[53.1, 58.2]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 3 / 20x2 #4,[task],"[53.3, 59.4]","[53.1, 59.1]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 3 / 20x2,[init],"[52.0, 56.2]","[51.9, 56.1]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 3 / 20x2,[task],"[51.8, 56.9]","[51.5, 57.1]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 3 / 40x1 #2,[init],"[53.3, 59.7]","[53.1, 59.5]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 3 / 40x1 #2,[task],"[51.7, 62.0]","[51.6, 61.7]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 3 / 40x1 #3,[init],"[53.6, 59.8]","[53.5, 59.7]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 3 / 40x1 #3,[task],"[52.3, 61.7]","[52.3, 61.3]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 3 / 40x1 #4,[init],"[54.4, 60.4]","[54.2, 60.1]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 3 / 40x1 #4,[task],"[53.6, 61.6]","[53.4, 61.2]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 3 / 40x1,[init],"[51.5, 56.8]","[51.6, 56.8]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 3 / 40x1,[task],"[50.2, 58.1]","[50.3, 58.2]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 3 / 8x5 #2,[init],"[51.4, 55.5]","[51.2, 55.2]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 3 / 8x5 #2,[task],"[50.2, 56.8]","[50.0, 56.7]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 3 / 8x5 #3,[init],"[51.8, 55.9]","[51.7, 55.8]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 3 / 8x5 #3,[task],"[51.2, 56.9]","[51.3, 56.8]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 3 / 8x5 #4,[init],"[51.8, 55.7]","[51.6, 55.5]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 3 / 8x5 #4,[task],"[52.0, 55.8]","[51.8, 55.5]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 3 / 8x5,[init],"[51.4, 54.3]","[51.2, 54.0]",excludes 0,excludes 0,False,False
+summary.md,4. Details (every point) / table 3 / 8x5,[task],"[51.2, 55.0]","[51.1, 54.6]",excludes 0,excludes 0,False,False

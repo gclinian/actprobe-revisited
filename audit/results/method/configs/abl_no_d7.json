@@ -1,0 +1,24 @@
+{
+ "name": "abl_no_d7",
+ "cls": "StackShrunkAbl",
+ "module": "method.variants.v3",
+ "direction": "abl",
+ "description": "stack without the self-referenced member",
+ "config": {
+  "members": [
+   "ref_stac",
+   "d1_gbt_all_tstd"
+  ],
+  "K": 3,
+  "n_pairs": 30000,
+  "lams": [
+   0.0,
+   10.0,
+   100.0,
+   1000.0,
+   10000.0
+  ],
+  "weight_loss": "rank",
+  "prior": "shrunk"
+ }
+}

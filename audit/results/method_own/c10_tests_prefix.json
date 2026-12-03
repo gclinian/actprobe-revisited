@@ -1,0 +1,73 @@
+{
+ "created": "2026-11-21 05:15:49 +0800",
+ "tests": [
+  {
+   "test": "real base vs itself: prefix identical, no first diff",
+   "ok": true
+  },
+  {
+   "test": "real base vs itself: full identical",
+   "ok": true
+  },
+  {
+   "test": "real base vs itself: scene identical",
+   "ok": true
+  },
+  {
+   "test": "change after the branch: prefix identical, full not, full first diff call 20",
+   "ok": true
+  },
+  {
+   "test": "diverged chunk of call 7: prefix not identical, first diff call 7",
+   "ok": true,
+   "got": 7,
+   "chunk_maxabs": 0.250030517578125,
+   "action_maxabs": 0.0
+  },
+  {
+   "test": "diverged env chunk of call 3: prefix not identical, first diff call 3",
+   "ok": true,
+   "got": 3,
+   "chunk_maxabs": 0.0,
+   "action_maxabs": 0.0
+  },
+  {
+   "test": "diverged action at step 95: prefix not identical, first diff call 9",
+   "ok": true,
+   "got": 9,
+   "chunk_maxabs": 0.0,
+   "action_maxabs": 9.98377799987793e-07
+  },
+  {
+   "test": "diverged sim state at step 129: prefix not identical, first diff call 12",
+   "ok": true,
+   "got": 12,
+   "chunk_maxabs": 0.0,
+   "action_maxabs": 0.0
+  },
+  {
+   "test": "diverged proprio state at the branch call: prefix not identical, first diff call 13",
+   "ok": true,
+   "got": 13,
+   "chunk_maxabs": 0.0,
+   "action_maxabs": 0.0
+  },
+  {
+   "test": "replay ended before the branch: prefix not identical, length flag false",
+   "ok": true
+  },
+  {
+   "test": "NaN at the same place counts as equal",
+   "ok": true
+  },
+  {
+   "test": "scene: body pose differing by 1e-9 -> not identical",
+   "ok": true
+  },
+  {
+   "test": "q .50 branch on the base itself: identical",
+   "ok": true
+  }
+ ],
+ "all_ok": true
+}

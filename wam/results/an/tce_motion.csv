@@ -1,0 +1,8 @@
+tag,n_success,n_failure,median_rho_success,median_rho_failure,pooled_rho_success,pooled_rho_failure,note
+pi0_released,,,,,,,no channel fields (features only)
+smolvla_lw,2044,956,-0.131,-0.347,-0.104,-0.209,
+smS_env7,348,152,-0.092,-0.337,-0.071,-0.194,
+lwL_env7,450,50,0.244,0.387,0.342,0.351,
+c3A_env7,486,14,-0.154,-0.096,-0.064,-0.187,
+c3B_env7,468,32,-0.15,-0.224,-0.072,-0.173,
+pi05_full,1359,141,-0.141,-0.3,-0.065,-0.218,

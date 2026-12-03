@@ -1,0 +1,25 @@
+{
+ "name": "abl_pooledw",
+ "cls": "StackShrunkAbl",
+ "module": "method.variants.v3",
+ "direction": "abl",
+ "description": "stack weights fitted with a pooled per-step logistic loss instead of the same-task ranking loss",
+ "config": {
+  "members": [
+   "ref_stac",
+   "d1_gbt_all_tstd",
+   "d7_self_tce"
+  ],
+  "K": 3,
+  "n_pairs": 30000,
+  "lams": [
+   0.0,
+   10.0,
+   100.0,
+   1000.0,
+   10000.0
+  ],
+  "weight_loss": "pooled",
+  "prior": "shrunk"
+ }
+}

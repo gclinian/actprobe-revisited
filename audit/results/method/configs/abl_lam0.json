@@ -1,0 +1,21 @@
+{
+ "name": "abl_lam0",
+ "cls": "StackShrunkAbl",
+ "module": "method.variants.v3",
+ "direction": "abl",
+ "description": "stack without shrinkage (lambda = 0)",
+ "config": {
+  "members": [
+   "ref_stac",
+   "d1_gbt_all_tstd",
+   "d7_self_tce"
+  ],
+  "K": 3,
+  "n_pairs": 30000,
+  "lams": [
+   0.0
+  ],
+  "weight_loss": "rank",
+  "prior": "shrunk"
+ }
+}

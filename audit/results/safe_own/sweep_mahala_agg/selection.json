@@ -1,0 +1,33 @@
+{
+ "embed": {
+  "n_configs": 12,
+  "selected": {
+   "config": "embed-mahala_pre_logits_mean_cumsumfalse",
+   "model": "embed",
+   "feat": "pre_logits",
+   "pool": "mean",
+   "lr": 0.001,
+   "lambda_reg": 1.0,
+   "distance": "mahala",
+   "cumsum": "false",
+   "paper_val_seen_mean": 0.935925188940561,
+   "within_val_seen_mean": 0.8493099592561958,
+   "n_within_pairs_val_seen_mean": 352.3333333333333,
+   "paper_val_unseen_mean": 0.8385028701037855,
+   "within_val_unseen_mean": 0.6661958275749366,
+   "n_within_pairs_val_unseen_mean": 1058.6666666666667,
+   "paper_val_seen_sd": 0.02791865390069889,
+   "paper_val_unseen_sd": 0.08777153818595076,
+   "within_val_seen_sd": 0.05217422355324476,
+   "n_seeds": 3
+  },
+  "pearson_paper_vs_within_val_seen": 0.9871604794000208,
+  "spearman_paper_vs_within_val_seen": 0.9720279720279721,
+  "best_within_val_seen": {
+   "config": "embed-mahala_pre_logits_mean_cumsumfalse",
+   "paper_val_seen_mean": 0.935925188940561,
+   "within_val_seen_mean": 0.8493099592561958
+  },
+  "n_collapsed": null
+ }
+}

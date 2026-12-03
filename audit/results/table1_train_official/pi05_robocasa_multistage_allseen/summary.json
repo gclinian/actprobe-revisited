@@ -1,0 +1,26 @@
+{
+  "mode": "train",
+  "training_epochs_limit": null,
+  "metric": {
+    "name": "AUROC",
+    "mode": "taskmax",
+    "q": 0.25,
+    "positive_label": "failure",
+    "timestamp": "absolute step index / 100",
+    "std_ddof": 0
+  },
+  "rows": [
+    {
+      "benchmark": "pi05_robocasa_multistage",
+      "split": "allseen",
+      "runs": [
+        "run_1",
+        "run_2",
+        "run_3"
+      ],
+      "mean": 82.89141414141415,
+      "std_population": 0.9820927516479838,
+      "paper_target": 82.7
+    }
+  ]
+}

@@ -1,0 +1,311 @@
+row,seed,split,task,n_success,far
+consistency (STAC-Single),0,val_seen,task1,19,0.10526315789473684
+consistency (STAC-Single),0,val_seen,task2,8,0.125
+consistency (STAC-Single),0,val_seen,task4,18,0.2222222222222222
+consistency (STAC-Single),0,val_seen,task6,18,0.05555555555555555
+consistency (STAC-Single),0,val_seen,task7,19,0.10526315789473684
+consistency (STAC-Single),0,val_seen,task9,4,0.5
+consistency (STAC-Single),0,val_unseen,task0,42,0.21428571428571427
+consistency (STAC-Single),0,val_unseen,task3,19,0.3157894736842105
+consistency (STAC-Single),0,val_unseen,task5,24,0.0
+consistency (STAC-Single),1,val_seen,task0,16,0.125
+consistency (STAC-Single),1,val_seen,task1,19,0.15789473684210525
+consistency (STAC-Single),1,val_seen,task2,6,0.0
+consistency (STAC-Single),1,val_seen,task3,7,0.14285714285714285
+consistency (STAC-Single),1,val_seen,task4,19,0.15789473684210525
+consistency (STAC-Single),1,val_seen,task6,17,0.17647058823529413
+consistency (STAC-Single),1,val_seen,task9,5,0.0
+consistency (STAC-Single),1,val_unseen,task5,24,0.041666666666666664
+consistency (STAC-Single),1,val_unseen,task7,49,0.2857142857142857
+consistency (STAC-Single),2,val_seen,task0,18,0.1111111111111111
+consistency (STAC-Single),2,val_seen,task1,20,0.05
+consistency (STAC-Single),2,val_seen,task2,7,0.0
+consistency (STAC-Single),2,val_seen,task3,7,0.42857142857142855
+consistency (STAC-Single),2,val_seen,task4,17,0.058823529411764705
+consistency (STAC-Single),2,val_seen,task5,12,0.0
+consistency (STAC-Single),2,val_seen,task7,19,0.10526315789473684
+consistency (STAC-Single),2,val_unseen,task6,39,0.1282051282051282
+consistency (STAC-Single),2,val_unseen,task9,15,0.3333333333333333
+lookup + STAC (round 4 composed),0,val_seen,task1,19,0.0
+lookup + STAC (round 4 composed),0,val_seen,task2,8,1.0
+lookup + STAC (round 4 composed),0,val_seen,task4,18,0.05555555555555555
+lookup + STAC (round 4 composed),0,val_seen,task6,18,0.4444444444444444
+lookup + STAC (round 4 composed),0,val_seen,task7,19,0.0
+lookup + STAC (round 4 composed),0,val_seen,task9,4,1.0
+lookup + STAC (round 4 composed),1,val_seen,task0,16,0.0
+lookup + STAC (round 4 composed),1,val_seen,task1,19,0.0
+lookup + STAC (round 4 composed),1,val_seen,task2,6,0.5
+lookup + STAC (round 4 composed),1,val_seen,task3,7,0.5714285714285714
+lookup + STAC (round 4 composed),1,val_seen,task4,19,0.0
+lookup + STAC (round 4 composed),1,val_seen,task6,17,0.17647058823529413
+lookup + STAC (round 4 composed),1,val_seen,task9,5,0.8
+lookup + STAC (round 4 composed),2,val_seen,task0,18,0.0
+lookup + STAC (round 4 composed),2,val_seen,task1,20,0.0
+lookup + STAC (round 4 composed),2,val_seen,task2,7,1.0
+lookup + STAC (round 4 composed),2,val_seen,task3,7,1.0
+lookup + STAC (round 4 composed),2,val_seen,task4,17,0.0
+lookup + STAC (round 4 composed),2,val_seen,task5,12,1.0
+lookup + STAC (round 4 composed),2,val_seen,task7,19,0.0
+lookup table,0,val_seen,task1,19,0.0
+lookup table,0,val_seen,task2,8,1.0
+lookup table,0,val_seen,task4,18,0.0
+lookup table,0,val_seen,task6,18,1.0
+lookup table,0,val_seen,task7,19,0.0
+lookup table,0,val_seen,task9,4,1.0
+lookup table,1,val_seen,task0,16,0.0
+lookup table,1,val_seen,task1,19,0.0
+lookup table,1,val_seen,task2,6,1.0
+lookup table,1,val_seen,task3,7,1.0
+lookup table,1,val_seen,task4,19,0.0
+lookup table,1,val_seen,task6,17,0.0
+lookup table,1,val_seen,task9,5,1.0
+lookup table,2,val_seen,task0,18,0.0
+lookup table,2,val_seen,task1,20,0.0
+lookup table,2,val_seen,task2,7,1.0
+lookup table,2,val_seen,task3,7,1.0
+lookup table,2,val_seen,task4,17,0.0
+lookup table,2,val_seen,task5,12,1.0
+lookup table,2,val_seen,task7,19,0.0
+mahala,0,val_seen,task1,19,0.0
+mahala,0,val_seen,task2,8,1.0
+mahala,0,val_seen,task4,18,0.16666666666666666
+mahala,0,val_seen,task6,18,0.16666666666666666
+mahala,0,val_seen,task7,19,0.0
+mahala,0,val_seen,task9,4,1.0
+mahala,0,val_unseen,task0,42,0.09523809523809523
+mahala,0,val_unseen,task3,19,1.0
+mahala,0,val_unseen,task5,24,1.0
+mahala,1,val_seen,task0,16,0.0
+mahala,1,val_seen,task1,19,0.05263157894736842
+mahala,1,val_seen,task2,6,0.3333333333333333
+mahala,1,val_seen,task3,7,0.42857142857142855
+mahala,1,val_seen,task4,19,0.0
+mahala,1,val_seen,task6,17,0.0
+mahala,1,val_seen,task9,5,0.6
+mahala,1,val_unseen,task5,24,0.0
+mahala,1,val_unseen,task7,49,0.24489795918367346
+mahala,2,val_seen,task0,18,0.1111111111111111
+mahala,2,val_seen,task1,20,0.0
+mahala,2,val_seen,task2,7,0.2857142857142857
+mahala,2,val_seen,task3,7,0.14285714285714285
+mahala,2,val_seen,task4,17,0.0
+mahala,2,val_seen,task5,12,0.3333333333333333
+mahala,2,val_seen,task7,19,0.0
+mahala,2,val_unseen,task6,39,0.0
+mahala,2,val_unseen,task9,15,0.7333333333333333
+safe_lstm,0,val_seen,task1,19,0.0
+safe_lstm,0,val_seen,task2,8,1.0
+safe_lstm,0,val_seen,task4,18,0.05555555555555555
+safe_lstm,0,val_seen,task6,18,0.05555555555555555
+safe_lstm,0,val_seen,task7,19,0.05263157894736842
+safe_lstm,0,val_seen,task9,4,1.0
+safe_lstm,0,val_unseen,task0,42,0.14285714285714285
+safe_lstm,0,val_unseen,task3,19,1.0
+safe_lstm,0,val_unseen,task5,24,0.9166666666666666
+safe_lstm,1,val_seen,task0,16,0.0625
+safe_lstm,1,val_seen,task1,19,0.05263157894736842
+safe_lstm,1,val_seen,task2,6,0.6666666666666666
+safe_lstm,1,val_seen,task3,7,0.5714285714285714
+safe_lstm,1,val_seen,task4,19,0.0
+safe_lstm,1,val_seen,task6,17,0.0
+safe_lstm,1,val_seen,task9,5,0.8
+safe_lstm,1,val_unseen,task5,24,0.2916666666666667
+safe_lstm,1,val_unseen,task7,49,0.16326530612244897
+safe_lstm,2,val_seen,task0,18,0.0
+safe_lstm,2,val_seen,task1,20,0.0
+safe_lstm,2,val_seen,task2,7,0.42857142857142855
+safe_lstm,2,val_seen,task3,7,0.2857142857142857
+safe_lstm,2,val_seen,task4,17,0.0
+safe_lstm,2,val_seen,task5,12,0.5833333333333334
+safe_lstm,2,val_seen,task7,19,0.0
+safe_lstm,2,val_unseen,task6,39,0.0
+safe_lstm,2,val_unseen,task9,15,0.6
+safe_mlp,0,val_seen,task1,19,0.0
+safe_mlp,0,val_seen,task2,8,1.0
+safe_mlp,0,val_seen,task4,18,0.05555555555555555
+safe_mlp,0,val_seen,task6,18,0.3333333333333333
+safe_mlp,0,val_seen,task7,19,0.0
+safe_mlp,0,val_seen,task9,4,1.0
+safe_mlp,0,val_unseen,task0,42,0.0
+safe_mlp,0,val_unseen,task3,19,1.0
+safe_mlp,0,val_unseen,task5,24,0.9583333333333334
+safe_mlp,1,val_seen,task0,16,0.0
+safe_mlp,1,val_seen,task1,19,0.0
+safe_mlp,1,val_seen,task2,6,0.6666666666666666
+safe_mlp,1,val_seen,task3,7,0.8571428571428571
+safe_mlp,1,val_seen,task4,19,0.0
+safe_mlp,1,val_seen,task6,17,0.058823529411764705
+safe_mlp,1,val_seen,task9,5,1.0
+safe_mlp,1,val_unseen,task5,24,0.2916666666666667
+safe_mlp,1,val_unseen,task7,49,0.0
+safe_mlp,2,val_seen,task0,18,0.0
+safe_mlp,2,val_seen,task1,20,0.0
+safe_mlp,2,val_seen,task2,7,0.8571428571428571
+safe_mlp,2,val_seen,task3,7,0.42857142857142855
+safe_mlp,2,val_seen,task4,17,0.0
+safe_mlp,2,val_seen,task5,12,0.16666666666666666
+safe_mlp,2,val_seen,task7,19,0.0
+safe_mlp,2,val_unseen,task6,39,0.0
+safe_mlp,2,val_unseen,task9,15,0.8666666666666667
+stack_lstm_target|composed,0,val_seen,task1,19,0.0
+stack_lstm_target|composed,0,val_seen,task2,8,1.0
+stack_lstm_target|composed,0,val_seen,task4,18,0.0
+stack_lstm_target|composed,0,val_seen,task6,18,0.16666666666666666
+stack_lstm_target|composed,0,val_seen,task7,19,0.0
+stack_lstm_target|composed,0,val_seen,task9,4,1.0
+stack_lstm_target|composed,0,val_unseen,task0,42,0.0
+stack_lstm_target|composed,0,val_unseen,task3,19,1.0
+stack_lstm_target|composed,0,val_unseen,task5,24,0.041666666666666664
+stack_lstm_target|composed,1,val_seen,task0,16,0.0
+stack_lstm_target|composed,1,val_seen,task1,19,0.0
+stack_lstm_target|composed,1,val_seen,task2,6,0.6666666666666666
+stack_lstm_target|composed,1,val_seen,task3,7,1.0
+stack_lstm_target|composed,1,val_seen,task4,19,0.0
+stack_lstm_target|composed,1,val_seen,task6,17,0.0
+stack_lstm_target|composed,1,val_seen,task9,5,1.0
+stack_lstm_target|composed,1,val_unseen,task5,24,0.041666666666666664
+stack_lstm_target|composed,1,val_unseen,task7,49,0.02040816326530612
+stack_lstm_target|composed,2,val_seen,task0,18,0.0
+stack_lstm_target|composed,2,val_seen,task1,20,0.0
+stack_lstm_target|composed,2,val_seen,task2,7,0.7142857142857143
+stack_lstm_target|composed,2,val_seen,task3,7,0.5714285714285714
+stack_lstm_target|composed,2,val_seen,task4,17,0.0
+stack_lstm_target|composed,2,val_seen,task5,12,0.3333333333333333
+stack_lstm_target|composed,2,val_seen,task7,19,0.0
+stack_lstm_target|composed,2,val_unseen,task6,39,0.0
+stack_lstm_target|composed,2,val_unseen,task9,15,0.06666666666666667
+stack_lstm_target|evidence,0,val_seen,task1,19,0.0
+stack_lstm_target|evidence,0,val_seen,task2,8,1.0
+stack_lstm_target|evidence,0,val_seen,task4,18,0.0
+stack_lstm_target|evidence,0,val_seen,task6,18,0.05555555555555555
+stack_lstm_target|evidence,0,val_seen,task7,19,0.10526315789473684
+stack_lstm_target|evidence,0,val_seen,task9,4,1.0
+stack_lstm_target|evidence,0,val_unseen,task0,42,0.11904761904761904
+stack_lstm_target|evidence,0,val_unseen,task3,19,1.0
+stack_lstm_target|evidence,0,val_unseen,task5,24,0.9583333333333334
+stack_lstm_target|evidence,1,val_seen,task0,16,0.0
+stack_lstm_target|evidence,1,val_seen,task1,19,0.0
+stack_lstm_target|evidence,1,val_seen,task2,6,0.6666666666666666
+stack_lstm_target|evidence,1,val_seen,task3,7,0.8571428571428571
+stack_lstm_target|evidence,1,val_seen,task4,19,0.0
+stack_lstm_target|evidence,1,val_seen,task6,17,0.058823529411764705
+stack_lstm_target|evidence,1,val_seen,task9,5,0.8
+stack_lstm_target|evidence,1,val_unseen,task5,24,0.5416666666666666
+stack_lstm_target|evidence,1,val_unseen,task7,49,0.2857142857142857
+stack_lstm_target|evidence,2,val_seen,task0,18,0.1111111111111111
+stack_lstm_target|evidence,2,val_seen,task1,20,0.0
+stack_lstm_target|evidence,2,val_seen,task2,7,0.7142857142857143
+stack_lstm_target|evidence,2,val_seen,task3,7,0.5714285714285714
+stack_lstm_target|evidence,2,val_seen,task4,17,0.0
+stack_lstm_target|evidence,2,val_seen,task5,12,0.3333333333333333
+stack_lstm_target|evidence,2,val_seen,task7,19,0.05263157894736842
+stack_lstm_target|evidence,2,val_unseen,task6,39,0.0
+stack_lstm_target|evidence,2,val_unseen,task9,15,0.7333333333333333
+stack_shrunk_hs|composed,0,val_seen,task1,19,0.0
+stack_shrunk_hs|composed,0,val_seen,task2,8,1.0
+stack_shrunk_hs|composed,0,val_seen,task4,18,0.0
+stack_shrunk_hs|composed,0,val_seen,task6,18,0.16666666666666666
+stack_shrunk_hs|composed,0,val_seen,task7,19,0.0
+stack_shrunk_hs|composed,0,val_seen,task9,4,1.0
+stack_shrunk_hs|composed,0,val_unseen,task0,42,0.0
+stack_shrunk_hs|composed,0,val_unseen,task3,19,0.3684210526315789
+stack_shrunk_hs|composed,0,val_unseen,task5,24,0.0
+stack_shrunk_hs|composed,1,val_seen,task0,16,0.0
+stack_shrunk_hs|composed,1,val_seen,task1,19,0.0
+stack_shrunk_hs|composed,1,val_seen,task2,6,0.8333333333333334
+stack_shrunk_hs|composed,1,val_seen,task3,7,0.8571428571428571
+stack_shrunk_hs|composed,1,val_seen,task4,19,0.0
+stack_shrunk_hs|composed,1,val_seen,task6,17,0.0
+stack_shrunk_hs|composed,1,val_seen,task9,5,1.0
+stack_shrunk_hs|composed,1,val_unseen,task5,24,0.5833333333333334
+stack_shrunk_hs|composed,1,val_unseen,task7,49,0.02040816326530612
+stack_shrunk_hs|composed,2,val_seen,task0,18,0.0
+stack_shrunk_hs|composed,2,val_seen,task1,20,0.0
+stack_shrunk_hs|composed,2,val_seen,task2,7,0.5714285714285714
+stack_shrunk_hs|composed,2,val_seen,task3,7,0.7142857142857143
+stack_shrunk_hs|composed,2,val_seen,task4,17,0.0
+stack_shrunk_hs|composed,2,val_seen,task5,12,0.4166666666666667
+stack_shrunk_hs|composed,2,val_seen,task7,19,0.0
+stack_shrunk_hs|composed,2,val_unseen,task6,39,0.0
+stack_shrunk_hs|composed,2,val_unseen,task9,15,0.0
+stack_shrunk_hs|evidence,0,val_seen,task1,19,0.0
+stack_shrunk_hs|evidence,0,val_seen,task2,8,1.0
+stack_shrunk_hs|evidence,0,val_seen,task4,18,0.16666666666666666
+stack_shrunk_hs|evidence,0,val_seen,task6,18,0.16666666666666666
+stack_shrunk_hs|evidence,0,val_seen,task7,19,0.05263157894736842
+stack_shrunk_hs|evidence,0,val_seen,task9,4,1.0
+stack_shrunk_hs|evidence,0,val_unseen,task0,42,0.07142857142857142
+stack_shrunk_hs|evidence,0,val_unseen,task3,19,0.5789473684210527
+stack_shrunk_hs|evidence,0,val_unseen,task5,24,0.125
+stack_shrunk_hs|evidence,1,val_seen,task0,16,0.0
+stack_shrunk_hs|evidence,1,val_seen,task1,19,0.0
+stack_shrunk_hs|evidence,1,val_seen,task2,6,0.5
+stack_shrunk_hs|evidence,1,val_seen,task3,7,0.42857142857142855
+stack_shrunk_hs|evidence,1,val_seen,task4,19,0.0
+stack_shrunk_hs|evidence,1,val_seen,task6,17,0.11764705882352941
+stack_shrunk_hs|evidence,1,val_seen,task9,5,0.6
+stack_shrunk_hs|evidence,1,val_unseen,task5,24,0.16666666666666666
+stack_shrunk_hs|evidence,1,val_unseen,task7,49,0.061224489795918366
+stack_shrunk_hs|evidence,2,val_seen,task0,18,0.1111111111111111
+stack_shrunk_hs|evidence,2,val_seen,task1,20,0.0
+stack_shrunk_hs|evidence,2,val_seen,task2,7,0.5714285714285714
+stack_shrunk_hs|evidence,2,val_seen,task3,7,0.7142857142857143
+stack_shrunk_hs|evidence,2,val_seen,task4,17,0.0
+stack_shrunk_hs|evidence,2,val_seen,task5,12,0.25
+stack_shrunk_hs|evidence,2,val_seen,task7,19,0.05263157894736842
+stack_shrunk_hs|evidence,2,val_unseen,task6,39,0.10256410256410256
+stack_shrunk_hs|evidence,2,val_unseen,task9,15,0.3333333333333333
+stack_shrunk|composed,0,val_seen,task1,19,0.0
+stack_shrunk|composed,0,val_seen,task2,8,1.0
+stack_shrunk|composed,0,val_seen,task4,18,0.0
+stack_shrunk|composed,0,val_seen,task6,18,0.3888888888888889
+stack_shrunk|composed,0,val_seen,task7,19,0.0
+stack_shrunk|composed,0,val_seen,task9,4,1.0
+stack_shrunk|composed,0,val_unseen,task0,42,0.0
+stack_shrunk|composed,0,val_unseen,task3,19,0.8421052631578947
+stack_shrunk|composed,0,val_unseen,task5,24,0.20833333333333334
+stack_shrunk|composed,1,val_seen,task0,16,0.0
+stack_shrunk|composed,1,val_seen,task1,19,0.0
+stack_shrunk|composed,1,val_seen,task2,6,0.6666666666666666
+stack_shrunk|composed,1,val_seen,task3,7,0.7142857142857143
+stack_shrunk|composed,1,val_seen,task4,19,0.0
+stack_shrunk|composed,1,val_seen,task6,17,0.0
+stack_shrunk|composed,1,val_seen,task9,5,0.6
+stack_shrunk|composed,1,val_unseen,task5,24,0.4583333333333333
+stack_shrunk|composed,1,val_unseen,task7,49,0.02040816326530612
+stack_shrunk|composed,2,val_seen,task0,18,0.0
+stack_shrunk|composed,2,val_seen,task1,20,0.0
+stack_shrunk|composed,2,val_seen,task2,7,0.8571428571428571
+stack_shrunk|composed,2,val_seen,task3,7,0.5714285714285714
+stack_shrunk|composed,2,val_seen,task4,17,0.0
+stack_shrunk|composed,2,val_seen,task5,12,0.4166666666666667
+stack_shrunk|composed,2,val_seen,task7,19,0.0
+stack_shrunk|composed,2,val_unseen,task6,39,0.0
+stack_shrunk|composed,2,val_unseen,task9,15,0.0
+stack_shrunk|evidence,0,val_seen,task1,19,0.10526315789473684
+stack_shrunk|evidence,0,val_seen,task2,8,0.625
+stack_shrunk|evidence,0,val_seen,task4,18,0.2222222222222222
+stack_shrunk|evidence,0,val_seen,task6,18,0.1111111111111111
+stack_shrunk|evidence,0,val_seen,task7,19,0.10526315789473684
+stack_shrunk|evidence,0,val_seen,task9,4,0.5
+stack_shrunk|evidence,0,val_unseen,task0,42,0.07142857142857142
+stack_shrunk|evidence,0,val_unseen,task3,19,0.6842105263157895
+stack_shrunk|evidence,0,val_unseen,task5,24,0.4166666666666667
+stack_shrunk|evidence,1,val_seen,task0,16,0.0625
+stack_shrunk|evidence,1,val_seen,task1,19,0.0
+stack_shrunk|evidence,1,val_seen,task2,6,0.5
+stack_shrunk|evidence,1,val_seen,task3,7,0.5714285714285714
+stack_shrunk|evidence,1,val_seen,task4,19,0.0
+stack_shrunk|evidence,1,val_seen,task6,17,0.058823529411764705
+stack_shrunk|evidence,1,val_seen,task9,5,0.4
+stack_shrunk|evidence,1,val_unseen,task5,24,0.5833333333333334
+stack_shrunk|evidence,1,val_unseen,task7,49,0.04081632653061224
+stack_shrunk|evidence,2,val_seen,task0,18,0.16666666666666666
+stack_shrunk|evidence,2,val_seen,task1,20,0.0
+stack_shrunk|evidence,2,val_seen,task2,7,0.5714285714285714
+stack_shrunk|evidence,2,val_seen,task3,7,0.42857142857142855
+stack_shrunk|evidence,2,val_seen,task4,17,0.11764705882352941
+stack_shrunk|evidence,2,val_seen,task5,12,0.16666666666666666
+stack_shrunk|evidence,2,val_seen,task7,19,0.10526315789473684
+stack_shrunk|evidence,2,val_unseen,task6,39,0.3076923076923077
+stack_shrunk|evidence,2,val_unseen,task9,15,0.7333333333333333

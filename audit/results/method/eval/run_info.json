@@ -1,0 +1,21 @@
+{
+ "head": "ec64ef7",
+ "items": [
+  "stack_shrunk",
+  "d1_gbt_all_tstd",
+  "rule_rc+d1_gbt_all_tstd"
+ ],
+ "start": 1795125262.4391236,
+ "end": 1795125784.0014238,
+ "settings": [
+  "pi0_libero",
+  "openvla_libero",
+  "groot_robocasa",
+  "pi05_robocasa",
+  "pi05_robocasa_multistage"
+ ],
+ "protocols": [
+  "seen",
+  "unseen"
+ ]
+}

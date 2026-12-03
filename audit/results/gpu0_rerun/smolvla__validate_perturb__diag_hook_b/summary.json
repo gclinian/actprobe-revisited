@@ -1,0 +1,20 @@
+{
+ "rerun_dir": "data/smolvla_nominal/_validate_perturb/diag_hook_b_gpu1",
+ "src": "data/smolvla_nominal/_validate_perturb/diag_hook_b",
+ "planned": 1,
+ "checked": 1,
+ "missing": 0,
+ "crashed_last_record": 0,
+ "scene_identical": 1,
+ "scene_not_identical": 0,
+ "not_identical_keys": [],
+ "noise_seed_mismatch": 0,
+ "noise_mismatch_keys": [],
+ "rerun_not_on_gpu1": [],
+ "xml_differs_mod_content_type": 0,
+ "first_chunk_exec_zero": 1,
+ "all_chunks_identical": 1,
+ "outcome_differs": 0,
+ "complete": true,
+ "time": "2026-11-21 01:32:58"
+}

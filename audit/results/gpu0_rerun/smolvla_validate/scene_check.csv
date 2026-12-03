@@ -1,0 +1,5 @@
+key,max_abs_diff_initial_state,identical,noise_seed_equal
+nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket|seed0|init0,0.0,yes,True
+nom_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate|seed0|init1,0.0,yes,True
+nom_goal/put_the_wine_bottle_on_the_rack|seed0|init1,0.0,yes,True
+nom_object/pick_up_the_orange_juice_and_place_it_in_the_basket|seed0|init1,0.0,yes,True

@@ -1,0 +1,10 @@
+{
+ "name": "r3_ev_bal10",
+ "kind": "saved_ref",
+ "description": "round 3 best evidence model (10 features, task-balanced; no prior), saved val scores",
+ "saved": [
+  "ev_bal10",
+  "ev_bal10",
+  "round 3 best evidence model (10 features, task-balanced; no prior), saved val scores"
+ ]
+}

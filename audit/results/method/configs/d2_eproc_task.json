@@ -1,0 +1,17 @@
+{
+ "name": "d2_eproc_task",
+ "cls": "EProcess",
+ "module": "method.variants.stats",
+ "direction": "D2",
+ "description": "betting e-process: log-wealth of bets on conformal p-values of the chunk error at the same call index",
+ "config": {
+  "compose": "platt",
+  "ref": "task",
+  "k": 5.0,
+  "cols": [
+   "tce"
+  ],
+  "lam": 0.5,
+  "min_ref": 5
+ }
+}

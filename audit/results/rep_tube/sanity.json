@@ -1,0 +1,125 @@
+{
+ "pairs": {
+  "a4_repro_cells": 198,
+  "a4_repro_maxdiff": 0.0,
+  "own_vs_pair_stats_maxdiff": 0.0,
+  "own_vs_event_aligned_maxdiff": 0.0,
+  "refset_size_counts": {
+   "1": 308,
+   "2": 300,
+   "3": 292,
+   "4": 125
+  },
+  "n_succ_with_loo_ref": 1812
+ },
+ "decision": {
+  "R3@0.1": {
+   "max_abs_diff": 0.0,
+   "params_equal": true,
+   "n_fields": 23
+  },
+  "R3@0.05": {
+   "max_abs_diff": 0.0,
+   "params_equal": true,
+   "n_fields": 23
+  },
+  "R4@0.1": {
+   "max_abs_diff": 0.0,
+   "params_equal": true,
+   "n_fields": 23
+  },
+  "R4@0.05": {
+   "max_abs_diff": 0.0,
+   "params_equal": true,
+   "n_fields": 23
+  }
+ },
+ "decision_info": {
+  "val_succ_lost_by_forced_k2_refusal": {
+   "seen_0": "10/169 = 5.9 %",
+   "seen_1": "10/170 = 5.9 %",
+   "seen_2": "5/157 = 3.2 %",
+   "seen_3": "8/164 = 4.9 %",
+   "seen_4": "7/161 = 4.3 %"
+  },
+  "refs_by_k": {
+   "k=0, |R|=2": 897,
+   "k=1, |R|=1": 300,
+   "k=2, |R|=0": 303
+  },
+  "t4_table_checks": {
+   "n": 36,
+   "bad": 0
+  },
+  "decision_counts": {
+   "k=0": {
+    "fail": 77,
+    "succ": 820
+   },
+   "k=1": {
+    "fail": 155,
+    "succ": 145
+   },
+   "k=2": {
+    "fail": 256,
+    "succ": 47
+   }
+  }
+ },
+ "state": {
+  "n_eps": 2750,
+  "n_calls": 93021,
+  "dims": [
+   "eef_x",
+   "eef_y",
+   "eef_z",
+   "aa_x",
+   "aa_y",
+   "aa_z",
+   "grip_q1",
+   "grip_q2"
+  ],
+  "min": [
+   -0.6111,
+   -0.5838,
+   0.4456,
+   -1.1382,
+   -4.0029,
+   -2.0365,
+   -0.0018,
+   -0.0413
+  ],
+  "max": [
+   0.2341,
+   0.8911,
+   1.3108,
+   4.1168,
+   3.7303,
+   2.0159,
+   0.0425,
+   0.0015
+  ],
+  "sd": [
+   0.1102,
+   0.1751,
+   0.2641,
+   0.3769,
+   1.2359,
+   0.3116,
+   0.0141,
+   0.0141
+  ],
+  "axis_angle_norm_min": 1.3553854471937592,
+  "axis_angle_norm_max": 4.2968678979694275,
+  "axis_angle_norm_gt_3": 0.9446469076875115,
+  "consecutive_calls_with_orientation_jump_gt_1rad": 0,
+  "consecutive_call_pairs": 90271,
+  "first_call_state_identical_to_first_replicate": "2250/2250",
+  "source": {
+   "source": "episode files",
+   "n": 2750
+  }
+ },
+ "n_boot": 2000,
+ "t_s": 19.8
+}

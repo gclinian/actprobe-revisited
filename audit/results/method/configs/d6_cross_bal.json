@@ -1,0 +1,23 @@
+{
+ "name": "d6_cross_bal",
+ "cls": "CrossSetting",
+ "module": "method.variants.multi",
+ "direction": "D6",
+ "description": "one task-balanced logistic evidence model over the 5 settings' fit parts, setting-standardised integrated 2 features",
+ "config": {
+  "ops": [
+   "cum",
+   "mean",
+   "max",
+   "last",
+   "slope"
+  ],
+  "std": "both",
+  "k": 5.0,
+  "time_feats": true,
+  "loss": "balanced",
+  "l2": 1.0,
+  "max_rows": 30000,
+  "n_pairs": 30000
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "tag": "pi0_released",
+ "n_episodes": 500,
+ "n_fail": 134,
+ "success_rate": 0.732,
+ "H": 50,
+ "s": 5,
+ "overlap": 45,
+ "tce_defined": true,
+ "complete": true,
+ "built": "2026-11-20 15:14 CST",
+ "seconds": 1.7440917491912842,
+ "loaded_via_official_loader": 500,
+ "counts": null,
+ "identical_to_release_via_official_loader": 500
+}

@@ -1,0 +1,733 @@
+{
+ "benchmark": "pi0_libero",
+ "n_tasks": 10,
+ "n_episodes": 500,
+ "n_fail": 134,
+ "success_rate": 0.732,
+ "n_features_raw": 10,
+ "per_task": {
+  "task_0": {
+   "n": 50,
+   "n_succ": 40,
+   "n_fail": 10,
+   "succ_rate": 0.8,
+   "max_len": 104,
+   "fail_at_max": 10,
+   "succ_len": {
+    "n": 40,
+    "min": 49,
+    "p25": 52.0,
+    "median": 54.0,
+    "mean": 55.27,
+    "p75": 58.0,
+    "max": 74
+   },
+   "fail_len": {
+    "n": 10,
+    "min": 104,
+    "p25": 104.0,
+    "median": 104.0,
+    "mean": 104.0,
+    "p75": 104.0,
+    "max": 104
+   }
+  },
+  "task_1": {
+   "n": 50,
+   "n_succ": 49,
+   "n_fail": 1,
+   "succ_rate": 0.98,
+   "max_len": 104,
+   "fail_at_max": 1,
+   "succ_len": {
+    "n": 49,
+    "min": 45,
+    "p25": 49.0,
+    "median": 51.0,
+    "mean": 53.31,
+    "p75": 54.0,
+    "max": 79
+   },
+   "fail_len": {
+    "n": 1,
+    "min": 104,
+    "p25": 104.0,
+    "median": 104.0,
+    "mean": 104.0,
+    "p75": 104.0,
+    "max": 104
+   }
+  },
+  "task_2": {
+   "n": 50,
+   "n_succ": 29,
+   "n_fail": 21,
+   "succ_rate": 0.58,
+   "max_len": 104,
+   "fail_at_max": 9,
+   "succ_len": {
+    "n": 29,
+    "min": 41,
+    "p25": 48.0,
+    "median": 50.0,
+    "mean": 52.31,
+    "p75": 54.0,
+    "max": 103
+   },
+   "fail_len": {
+    "n": 21,
+    "min": 47,
+    "p25": 54.0,
+    "median": 75.0,
+    "mean": 76.52,
+    "p75": 104.0,
+    "max": 104
+   }
+  },
+  "task_3": {
+   "n": 50,
+   "n_succ": 47,
+   "n_fail": 3,
+   "succ_rate": 0.94,
+   "max_len": 104,
+   "fail_at_max": 2,
+   "succ_len": {
+    "n": 47,
+    "min": 40,
+    "p25": 43.5,
+    "median": 45.0,
+    "mean": 47.04,
+    "p75": 48.0,
+    "max": 78
+   },
+   "fail_len": {
+    "n": 3,
+    "min": 54,
+    "p25": 79.0,
+    "median": 104.0,
+    "mean": 87.33,
+    "p75": 104.0,
+    "max": 104
+   }
+  },
+  "task_4": {
+   "n": 50,
+   "n_succ": 36,
+   "n_fail": 14,
+   "succ_rate": 0.72,
+   "max_len": 104,
+   "fail_at_max": 9,
+   "succ_len": {
+    "n": 36,
+    "min": 43,
+    "p25": 47.0,
+    "median": 49.0,
+    "mean": 53.78,
+    "p75": 55.0,
+    "max": 93
+   },
+   "fail_len": {
+    "n": 14,
+    "min": 48,
+    "p25": 59.75,
+    "median": 104.0,
+    "mean": 86.86,
+    "p75": 104.0,
+    "max": 104
+   }
+  },
+  "task_5": {
+   "n": 50,
+   "n_succ": 42,
+   "n_fail": 8,
+   "succ_rate": 0.84,
+   "max_len": 104,
+   "fail_at_max": 6,
+   "succ_len": {
+    "n": 42,
+    "min": 27,
+    "p25": 33.0,
+    "median": 36.0,
+    "mean": 38.43,
+    "p75": 43.0,
+    "max": 59
+   },
+   "fail_len": {
+    "n": 8,
+    "min": 35,
+    "p25": 88.5,
+    "median": 104.0,
+    "mean": 87.62,
+    "p75": 104.0,
+    "max": 104
+   }
+  },
+  "task_6": {
+   "n": 50,
+   "n_succ": 32,
+   "n_fail": 18,
+   "succ_rate": 0.64,
+   "max_len": 104,
+   "fail_at_max": 11,
+   "succ_len": {
+    "n": 32,
+    "min": 42,
+    "p25": 45.75,
+    "median": 48.5,
+    "mean": 51.0,
+    "p75": 51.25,
+    "max": 98
+   },
+   "fail_len": {
+    "n": 18,
+    "min": 42,
+    "p25": 48.5,
+    "median": 104.0,
+    "mean": 82.5,
+    "p75": 104.0,
+    "max": 104
+   }
+  },
+  "task_7": {
+   "n": 50,
+   "n_succ": 50,
+   "n_fail": 0,
+   "succ_rate": 1.0,
+   "max_len": 97,
+   "fail_at_max": 0,
+   "succ_len": {
+    "n": 50,
+    "min": 43,
+    "p25": 49.0,
+    "median": 50.0,
+    "mean": 53.06,
+    "p75": 53.0,
+    "max": 97
+   },
+   "fail_len": null
+  },
+  "task_8": {
+   "n": 50,
+   "n_succ": 3,
+   "n_fail": 47,
+   "succ_rate": 0.06,
+   "max_len": 104,
+   "fail_at_max": 44,
+   "succ_len": {
+    "n": 3,
+    "min": 76,
+    "p25": 79.0,
+    "median": 82.0,
+    "mean": 82.0,
+    "p75": 85.0,
+    "max": 88
+   },
+   "fail_len": {
+    "n": 47,
+    "min": 84,
+    "p25": 104.0,
+    "median": 104.0,
+    "mean": 102.85,
+    "p75": 104.0,
+    "max": 104
+   }
+  },
+  "task_9": {
+   "n": 50,
+   "n_succ": 38,
+   "n_fail": 12,
+   "succ_rate": 0.76,
+   "max_len": 104,
+   "fail_at_max": 8,
+   "succ_len": {
+    "n": 38,
+    "min": 47,
+    "p25": 52.0,
+    "median": 54.5,
+    "mean": 55.79,
+    "p75": 57.0,
+    "max": 75
+   },
+   "fail_len": {
+    "n": 12,
+    "min": 51,
+    "p25": 64.0,
+    "median": 104.0,
+    "mean": 88.0,
+    "p75": 104.0,
+    "max": 104
+   }
+  }
+ },
+ "len_success": {
+  "n": 366,
+  "min": 27,
+  "p25": 46.0,
+  "median": 50.0,
+  "mean": 51.23,
+  "p75": 54.0,
+  "max": 103
+ },
+ "len_failure": {
+  "n": 134,
+  "min": 35,
+  "p25": 92.75,
+  "median": 104.0,
+  "mean": 91.83,
+  "p75": 104.0,
+  "max": 104
+ },
+ "len_failure_counts_top": [
+  [
+   104,
+   100
+  ],
+  [
+   54,
+   5
+  ],
+  [
+   51,
+   4
+  ],
+  [
+   48,
+   3
+  ],
+  [
+   50,
+   2
+  ],
+  [
+   56,
+   2
+  ],
+  [
+   42,
+   2
+  ],
+  [
+   44,
+   2
+  ]
+ ],
+ "len_success_counts_top": [
+  [
+   49,
+   34
+  ],
+  [
+   50,
+   23
+  ],
+  [
+   52,
+   23
+  ],
+  [
+   48,
+   23
+  ],
+  [
+   51,
+   21
+  ]
+ ],
+ "paper_feat_idx": [
+  0,
+  1
+ ],
+ "paper_feat_names": [
+  "action_norm",
+  "chunk_mse"
+ ],
+ "episodes_with_last_step_both_feats_zero": 0,
+ "first_step_tce_zero_frac": 1.0,
+ "partitions": [
+  {
+   "split": "allseen",
+   "run": "run_1",
+   "reference_auc": 77.47695852534562,
+   "train": {
+    "n": 342,
+    "n_fail": 89,
+    "n_succ": 253,
+    "tasks": 10
+   },
+   "val": {
+    "n": 68,
+    "n_fail": 17,
+    "n_succ": 51,
+    "tasks": 10
+   },
+   "test": {
+    "n": 90,
+    "n_fail": 28,
+    "n_succ": 62,
+    "tasks": 10
+   },
+   "taskmax_cutoff_steps": {
+    "n": 90,
+    "min": 14,
+    "p25": 26.0,
+    "median": 26.0,
+    "mean": 24.71,
+    "p75": 26.0,
+    "max": 26
+   },
+   "test_task_max_vs_cohort_max": {
+    "task_0": [
+     104,
+     104
+    ],
+    "task_1": [
+     104,
+     104
+    ],
+    "task_2": [
+     104,
+     104
+    ],
+    "task_3": [
+     54,
+     104
+    ],
+    "task_4": [
+     104,
+     104
+    ],
+    "task_5": [
+     104,
+     104
+    ],
+    "task_6": [
+     104,
+     104
+    ],
+    "task_7": [
+     97,
+     97
+    ],
+    "task_8": [
+     104,
+     104
+    ],
+    "task_9": [
+     104,
+     104
+    ]
+   },
+   "frac_test_eps_shorter_than_cutoff_target": 0.0,
+   "matches_repo_split_fn_seed": 0
+  },
+  {
+   "split": "allseen",
+   "run": "run_2",
+   "reference_auc": 80.47235023041475,
+   "train": {
+    "n": 342,
+    "n_fail": 89,
+    "n_succ": 253,
+    "tasks": 10
+   },
+   "val": {
+    "n": 68,
+    "n_fail": 17,
+    "n_succ": 51,
+    "tasks": 10
+   },
+   "test": {
+    "n": 90,
+    "n_fail": 28,
+    "n_succ": 62,
+    "tasks": 10
+   },
+   "taskmax_cutoff_steps": {
+    "n": 90,
+    "min": 19,
+    "p25": 26.0,
+    "median": 26.0,
+    "mean": 25.38,
+    "p75": 26.0,
+    "max": 26
+   },
+   "test_task_max_vs_cohort_max": {
+    "task_0": [
+     104,
+     104
+    ],
+    "task_1": [
+     104,
+     104
+    ],
+    "task_2": [
+     104,
+     104
+    ],
+    "task_3": [
+     104,
+     104
+    ],
+    "task_4": [
+     104,
+     104
+    ],
+    "task_5": [
+     104,
+     104
+    ],
+    "task_6": [
+     104,
+     104
+    ],
+    "task_7": [
+     75,
+     97
+    ],
+    "task_8": [
+     104,
+     104
+    ],
+    "task_9": [
+     104,
+     104
+    ]
+   },
+   "frac_test_eps_shorter_than_cutoff_target": 0.0,
+   "matches_repo_split_fn_seed": 2
+  },
+  {
+   "split": "allseen",
+   "run": "run_3",
+   "reference_auc": 79.78110599078342,
+   "train": {
+    "n": 342,
+    "n_fail": 89,
+    "n_succ": 253,
+    "tasks": 10
+   },
+   "val": {
+    "n": 68,
+    "n_fail": 17,
+    "n_succ": 51,
+    "tasks": 10
+   },
+   "test": {
+    "n": 90,
+    "n_fail": 28,
+    "n_succ": 62,
+    "tasks": 10
+   },
+   "taskmax_cutoff_steps": {
+    "n": 90,
+    "min": 15,
+    "p25": 26.0,
+    "median": 26.0,
+    "mean": 24.72,
+    "p75": 26.0,
+    "max": 26
+   },
+   "test_task_max_vs_cohort_max": {
+    "task_0": [
+     104,
+     104
+    ],
+    "task_1": [
+     104,
+     104
+    ],
+    "task_2": [
+     104,
+     104
+    ],
+    "task_3": [
+     57,
+     104
+    ],
+    "task_4": [
+     104,
+     104
+    ],
+    "task_5": [
+     104,
+     104
+    ],
+    "task_6": [
+     104,
+     104
+    ],
+    "task_7": [
+     96,
+     97
+    ],
+    "task_8": [
+     104,
+     104
+    ],
+    "task_9": [
+     104,
+     104
+    ]
+   },
+   "frac_test_eps_shorter_than_cutoff_target": 0.0,
+   "matches_repo_split_fn_seed": 4
+  },
+  {
+   "split": "unseen",
+   "run": "run_1",
+   "reference_auc": 77.8409090909091,
+   "train": {
+    "n": 239,
+    "n_fail": 75,
+    "n_succ": 164,
+    "tasks": 7
+   },
+   "val": {
+    "n": 111,
+    "n_fail": 37,
+    "n_succ": 74,
+    "tasks": 7
+   },
+   "test": {
+    "n": 150,
+    "n_fail": 22,
+    "n_succ": 128,
+    "tasks": [
+     "task_4",
+     "task_5",
+     "task_7"
+    ]
+   },
+   "taskmax_cutoff_steps": {
+    "n": 150,
+    "min": 25,
+    "p25": 25.0,
+    "median": 26.0,
+    "mean": 25.67,
+    "p75": 26.0,
+    "max": 26
+   },
+   "test_task_max_vs_cohort_max": {
+    "task_4": [
+     104,
+     104
+    ],
+    "task_5": [
+     104,
+     104
+    ],
+    "task_7": [
+     97,
+     97
+    ]
+   },
+   "frac_test_eps_shorter_than_cutoff_target": 0.0,
+   "matches_repo_split_fn_seed": 0
+  },
+  {
+   "split": "unseen",
+   "run": "run_2",
+   "reference_auc": 58.31567796610169,
+   "train": {
+    "n": 239,
+    "n_fail": 68,
+    "n_succ": 171,
+    "tasks": 7
+   },
+   "val": {
+    "n": 111,
+    "n_fail": 34,
+    "n_succ": 77,
+    "tasks": 7
+   },
+   "test": {
+    "n": 150,
+    "n_fail": 32,
+    "n_succ": 118,
+    "tasks": [
+     "task_0",
+     "task_4",
+     "task_5"
+    ]
+   },
+   "taskmax_cutoff_steps": {
+    "n": 150,
+    "min": 26,
+    "p25": 26.0,
+    "median": 26.0,
+    "mean": 26.0,
+    "p75": 26.0,
+    "max": 26
+   },
+   "test_task_max_vs_cohort_max": {
+    "task_0": [
+     104,
+     104
+    ],
+    "task_4": [
+     104,
+     104
+    ],
+    "task_5": [
+     104,
+     104
+    ]
+   },
+   "frac_test_eps_shorter_than_cutoff_target": 0.0,
+   "matches_repo_split_fn_seed": 2
+  },
+  {
+   "split": "unseen",
+   "run": "run_3",
+   "reference_auc": 78.0184659090909,
+   "train": {
+    "n": 239,
+    "n_fail": 75,
+    "n_succ": 164,
+    "tasks": 7
+   },
+   "val": {
+    "n": 111,
+    "n_fail": 37,
+    "n_succ": 74,
+    "tasks": 7
+   },
+   "test": {
+    "n": 150,
+    "n_fail": 22,
+    "n_succ": 128,
+    "tasks": [
+     "task_4",
+     "task_5",
+     "task_7"
+    ]
+   },
+   "taskmax_cutoff_steps": {
+    "n": 150,
+    "min": 25,
+    "p25": 25.0,
+    "median": 26.0,
+    "mean": 25.67,
+    "p75": 26.0,
+    "max": 26
+   },
+   "test_task_max_vs_cohort_max": {
+    "task_4": [
+     104,
+     104
+    ],
+    "task_5": [
+     104,
+     104
+    ],
+    "task_7": [
+     97,
+     97
+    ]
+   },
+   "frac_test_eps_shorter_than_cutoff_target": 0.0,
+   "unseen_task_set_matches_split_seed": 0,
+   "matches_repo_split_fn_seed": 4
+  }
+ ]
+}

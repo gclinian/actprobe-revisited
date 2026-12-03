@@ -1,0 +1,48 @@
+{
+ "created": "2026-11-21 04:15:58 +0800",
+ "tests": [
+  {
+   "test": "schema: every campaign-1 array present with the same dtype / ndim",
+   "ok": true,
+   "extra": [
+    "c9_fixture_pos",
+    "c9_fixture_pos_reset_drawn",
+    "c9_fixture_quat",
+    "c9_fixture_quat_reset_drawn",
+    "c9_obj_xpos_t0",
+    "c9_obj_xquat_t0",
+    "c9_scene_state",
+    "c9_sim_state_t0",
+    "first_img_agentview",
+    "first_img_wrist"
+   ]
+  },
+  {
+   "test": "schema: every campaign-1 meta_json key present",
+   "ok": true,
+   "extra_meta": [
+    "c9_check",
+    "c9_scene_index",
+    "c9_scene_meta_file",
+    "c9_scene_row",
+    "c9_scene_seed",
+    "c9_scene_split",
+    "provenance"
+   ]
+  },
+  {
+   "test": "schema: first frames uint8 (256, 256, 3) x 2; t0 state float64 == sim_state_settled",
+   "ok": true
+  },
+  {
+   "test": "size of the dummy record measured",
+   "ok": true,
+   "src_bytes": 526569,
+   "c9_bytes": 655759,
+   "added_bytes": 129190,
+   "frames_only_compressed_bytes": 126612,
+   "T": 242
+  }
+ ],
+ "all_ok": true
+}

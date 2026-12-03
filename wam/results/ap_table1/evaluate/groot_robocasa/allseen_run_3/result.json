@@ -1,0 +1,13 @@
+{
+  "benchmark": "groot_robocasa",
+  "split": "allseen",
+  "run": "run_3",
+  "auc": 81.54542290288896,
+  "checkpoint_sha256": "eca438c5de097100587788edae7eb81da32b34d22abd8fb78fbc2e041edab834",
+  "counts": {
+    "train": 3051,
+    "val": 637,
+    "test": 702
+  },
+  "reference_auc": 81.54542290288896
+}

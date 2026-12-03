@@ -1,0 +1,27 @@
+item,q,reviewer,reviewer_ci,mine,mine_ci,mine_pairs
+all same-task,0.25,71.1,,70.8759060973325,"(np.float64(66.9), np.float64(74.5))",138782.0
+all same-task,0.5,84.6,,84.25688469189656,"(np.float64(81.2), np.float64(87.1))",83446.0
+inside one scene,0.25,60.5,"(56.1, 65.1)",60.67226890756302,"(np.float64(56.1), np.float64(65.0))",1190.0
+inside one scene,0.5,74.7,"(69.7, 79.6)",75.4601226993865,"(np.float64(70.8), np.float64(80.0))",815.0
+between scenes,0.25,71.2,,70.96415489272631,"(np.float64(67.0), np.float64(74.6))",137592.0
+between scenes,0.5,84.7,,84.34364826759932,"(np.float64(81.3), np.float64(87.2))",82631.0
+F mixed x S other scenes,0.25,65.0,,64.74698467957977,"(np.float64(59.8), np.float64(69.2))",81003.0
+F mixed x S other scenes,0.5,81.0,,80.45283698318741,"(np.float64(76.5), np.float64(84.0))",44431.0
+F always-fail x S other scenes,0.25,80.0,,79.86357772712012,"(np.float64(74.0), np.float64(86.2))",56589.0
+F always-fail x S other scenes,0.5,89.0,,88.86910994764398,"(np.float64(84.7), np.float64(93.0))",38200.0
+F mixed x S other mixed,0.25,60.6,,60.10404812225655,"(np.float64(55.0), np.float64(64.8))",36906.0
+F mixed x S other mixed,0.5,73.1,,72.1837549933422,"(np.float64(67.1), np.float64(77.2))",22530.0
+S mixed vs S never-fail,0.25,58.1,"(51.0, 64.9)",58.198031624968706,"(np.float64(51.9), np.float64(64.6))",51921.0
+S mixed vs S never-fail,0.5,67.8,"(60.3, 75.4)",68.07613996874852,"(np.float64(60.3), np.float64(75.3))",21119.0
+F always-fail vs F mixed (script output),0.25,64.2,,64.36090786919516,"(np.float64(56.1), np.float64(73.1))",26788.0
+F always-fail vs F mixed (script output),0.5,65.0,,65.24189935792147,"(np.float64(57.1), np.float64(73.9))",26788.0
+"within, scene-weighted (script output)",0.25,60.0,,60.29403073286051,"(np.float64(55.7), np.float64(64.7))",1190.0
+"within, scene-weighted (script output)",0.5,73.1,,73.76747608535688,"(np.float64(68.8), np.float64(78.4))",815.0
+"within, task-weighted (script output)",0.25,63.3,,63.44483835885657,"(np.float64(57.4), np.float64(68.9))",1190.0
+"within, task-weighted (script output)",0.5,77.2,,78.11693837962382,"(np.float64(71.6), np.float64(82.3))",815.0
+between - within,0.25,10.7,"(5.6, 15.8)",10.291885985163296,"(5.2, 15.6)",
+between - within,0.5,10.0,"(5.0, 14.4)",8.883525568212825,"(4.1, 14.0)",
+(d) - within,0.25,4.5,"(-0.1, 9.4)",4.074715772016746,"(-1.0, 9.1)",
+(d) - within,0.5,6.2,"(1.2, 10.7)",4.992714283800915,"(-0.0, 9.9)",
+(e) - (d),0.25,15.0,"(7.3, 22.4)",15.11659304754035,"(7.5, 23.2)",
+(e) - (d),0.5,8.0,"(2.6, 13.5)",8.416272964456562,"(3.0, 13.9)",

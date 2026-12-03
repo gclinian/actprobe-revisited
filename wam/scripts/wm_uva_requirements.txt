@@ -1,0 +1,61 @@
+# [exp-uva] pip requirements of $WM_RUN/env_uva (UVA, github.com/ShuangLI59/unified_video_action @ fe3dec8).
+# Source of the pins: the authors' conda_environment.yml (python 3.9, pytorch 2.1.0 + pytorch-cuda 12.1,
+# torchvision 0.16.0, and its pip section verbatim where a package is on the eval path).
+# Substitutions / omissions (all documented in rounds/04/uva_feasibility.md):
+#   * torch / torchvision from PyPI (the PyPI 2.1.0 wheel IS the CUDA 12.1 build) instead of the conda pytorch channel;
+#   * conda-only items of the yml are pinned here to the yml's version when they are on the eval path
+#     (numpy, scipy, matplotlib, av, pyyaml, tqdm, zarr, numcodecs, hydra-core, dill, einops, diffusers, gym, timm,
+#     accelerate, numba, pandas, h5py) and left out otherwise (ipykernel, cython, boto3, exiftool, aiohttp,
+#     aiofiles, deepspeed: deepspeed is training-only and needs a CUDA build; `from accelerate.utils import
+#     DeepSpeedPlugin` works without it);
+#   * the yml has NO simulator: robosuite / robomimic / LIBERO / MuJoCo are not pinned by the authors. Used here:
+#     robosuite 1.4.0, robomimic 0.2.0, bddl 1.0.1, easydict 1.9, future 0.18.2 (LIBERO's requirements.txt pins),
+#     mujoco 3.3.2 (as env_lw: robosuite 1.4.0 + official LIBERO verified on this machine), official LIBERO
+#     @ 8f1084e3 on PYTHONPATH (third_party/LIBERO, the clone env_lw used);
+#   * pytorch3d (imported by unified_video_action/model/common/rotation_transformer.py, missing from the yml) comes
+#     from the official conda channel `pytorch3d` (0.7.5 py39_cu121_pyt210, --no-deps), see wm_uva_build_env.sh.
+torch==2.1.0
+torchvision==0.16.0
+numpy==1.26.4
+scipy==1.13.1
+numba==0.60.0
+pandas==2.1.4
+matplotlib==3.7.5
+# av: the yml's conda-forge av=10.0 has no cp39 Linux wheel on PyPI (sdist needs system ffmpeg dev files); 12.0.0 is
+# the oldest PyPI wheel for cp39. av only writes rollout videos (gym_util/video_recorder.py), never on the action path.
+av==12.0.0
+pyyaml==6.0.1
+tqdm==4.65.0
+zarr==2.16.1
+numcodecs==0.11.0
+hydra-core==1.2.0
+dill==0.3.7
+einops==0.6.1
+diffusers==0.18.2
+timm==0.9.7
+accelerate==1.0.1
+lz4==4.3.3
+h5py==3.11.0
+# pip section of the yml, verbatim
+gdown==5.2.0
+imagecodecs==2024.12.30
+kornia==0.8.0
+kornia-rs==0.1.8
+opencv-python==4.11.0.86
+scikit-image==0.24.0
+shapely==2.0.7
+transformers==4.28.0
+huggingface_hub==0.25.2
+wandb==0.18.3
+# simulator (not pinned by the authors; LIBERO's pins)
+robosuite==1.4.0
+bddl==1.0.1
+easydict==1.9
+future==0.18.2
+mujoco==3.3.2
+cloudpickle==2.1.0
+termcolor
+psutil
+imageio
+imageio-ffmpeg
+click

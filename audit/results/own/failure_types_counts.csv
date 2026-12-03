@@ -1,0 +1,6 @@
+suite,episodes,successes,failures,grasp_fail,misplace,lost_object,wrong_object,articulation_fail,carry_no_place,slow,other
+libero_10,1000,688,312,179,42,26,12,7,14,9,23
+libero_spatial,1000,786,214,98,54,7,30,0,3,6,16
+libero_goal,1000,874,126,47,26,15,3,18,6,1,10
+libero_object,1000,930,70,60,0,6,1,0,2,1,0
+ALL,4000,3278,722,384,122,54,46,25,25,17,49

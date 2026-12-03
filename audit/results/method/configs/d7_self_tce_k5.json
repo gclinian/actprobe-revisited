@@ -1,0 +1,12 @@
+{
+ "name": "d7_self_tce_k5",
+ "cls": "SelfRef",
+ "module": "method.variants.stats",
+ "direction": "D7",
+ "description": "as d7_self_tce with the first 5 calls as reference",
+ "config": {
+  "compose": "platt",
+  "kk": 5,
+  "which": "two"
+ }
+}

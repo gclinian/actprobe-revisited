@@ -1,0 +1,158 @@
+{
+ "pi05_robocasa": {
+  "info": {
+   "folds": [
+    "seen_0",
+    "seen_1",
+    "seen_2",
+    "seen_3",
+    "seen_4"
+   ],
+   "n_test_total": 1197,
+   "n_test_unique": 1197,
+   "n_episodes": 1197,
+   "n_fail": 214,
+   "n_tasks": 24,
+   "succ_len_median_per_task": {
+    "min": 6.0,
+    "median": 12.0,
+    "max": 37.0
+   },
+   "succ_len_pooled_q90": 21.0,
+   "fail_len_median": 25.0,
+   "n_tasks_without_success": 0,
+   "n_val_succ_per_fold": [
+    120,
+    120,
+    120,
+    118,
+    118
+   ],
+   "n_test_tasks_per_fold": [
+    24,
+    24,
+    24,
+    24,
+    24
+   ]
+  },
+  "kinds": {
+   "full": [
+    "probe",
+    [
+     "seed0",
+     "seed1",
+     "seed2"
+    ]
+   ],
+   "feat_only": [
+    "probe",
+    [
+     "seed0",
+     "seed1",
+     "seed2"
+    ]
+   ],
+   "safe_mlp": [
+    "probe",
+    [
+     "seed0",
+     "seed1",
+     "seed2"
+    ]
+   ],
+   "safe_lstm": [
+    "probe",
+    [
+     "seed0",
+     "seed1",
+     "seed2"
+    ]
+   ],
+   "hs0_logreg": [
+    "det",
+    [
+     "det"
+    ]
+   ]
+  }
+ },
+ "pi05_robocasa_multistage": {
+  "info": {
+   "folds": [
+    "seen_0",
+    "seen_1",
+    "seen_2",
+    "seen_3",
+    "seen_4"
+   ],
+   "n_test_total": 250,
+   "n_test_unique": 250,
+   "n_episodes": 250,
+   "n_fail": 128,
+   "n_tasks": 5,
+   "succ_len_median_per_task": {
+    "min": 26.0,
+    "median": 34.0,
+    "max": 57.0
+   },
+   "succ_len_pooled_q90": 60.0,
+   "fail_len_median": 71.0,
+   "n_tasks_without_success": 0,
+   "n_val_succ_per_fold": [
+    14,
+    14,
+    14,
+    14,
+    14
+   ],
+   "n_test_tasks_per_fold": [
+    5,
+    5,
+    5,
+    5,
+    5
+   ]
+  },
+  "kinds": {
+   "full": [
+    "probe",
+    [
+     "seed0",
+     "seed1",
+     "seed2"
+    ]
+   ],
+   "feat_only": [
+    "probe",
+    [
+     "seed0",
+     "seed1",
+     "seed2"
+    ]
+   ],
+   "safe_mlp": [
+    "probe",
+    [
+     "seed0",
+     "seed1",
+     "seed2"
+    ]
+   ],
+   "safe_lstm": [
+    "probe",
+    [
+     "seed0",
+     "seed1",
+     "seed2"
+    ]
+   ],
+   "hs0_logreg": [
+    "det",
+    [
+     "det"
+    ]
+   ]
+  }
+ }
+}

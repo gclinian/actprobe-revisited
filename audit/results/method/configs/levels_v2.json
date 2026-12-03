@@ -1,0 +1,18 @@
+{
+ "name": "levels_v2",
+ "cls": "LevelsV2",
+ "module": "method.variants.m1_levels",
+ "direction": "M1",
+ "description": "FROZEN second version of the method (Q44): non-negative stack (pooled logistic weights, no shrinkage) of STAC-Single + d1_gbt2_tstd, member scores cross-fitted K=3; prior as v1; clock term t / median task success length (pooled for unseen tasks) in the pooled score, coefficient fitted with the calibration on cross-fitted scores; no hidden-state member; fitted on train + validation in the test evaluations",
+ "config": {
+  "members": [
+   "ref_stac",
+   "d1_gbt2_tstd"
+  ],
+  "K": 3,
+  "clock": true,
+  "min_succ_task": 5,
+  "hs_settings": [],
+  "hs_member": "m1_hs_pca_gbt"
+ }
+}

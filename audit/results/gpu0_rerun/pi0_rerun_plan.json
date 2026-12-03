@@ -1,0 +1,108 @@
+[
+ {
+  "target": "campaign3b_gpu1",
+  "source": "campaign3b",
+  "keys": 1074,
+  "plan_msg": "wrote plan: 1074 episodes, 1074 units -> <AUDIT_ROOT>/data/pi0_nominal/campaign3b_gpu1  (weights sha256 31633cfa2131c058ac1a00fddec9f5731ca17842af46d802cc75fea0f725a386)",
+  "settings_equal": {
+   "policy": true,
+   "replan": true,
+   "n_samples": true,
+   "row_layout": true,
+   "mode": true,
+   "max_steps": true,
+   "camera": true,
+   "diag": true,
+   "dtype": true
+  },
+  "gpu0_records": 1073,
+  "error_key_rerun_on_gpu0": [
+   "nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket|seed1|init20"
+  ]
+ },
+ {
+  "target": "_diag_fp32_gpu1",
+  "source": "_diag_fp32",
+  "keys": 51,
+  "plan_msg": "wrote plan: 51 episodes, 51 units -> <AUDIT_ROOT>/data/pi0_nominal/_diag_fp32_gpu1  (weights sha256 31633cfa2131c058ac1a00fddec9f5731ca17842af46d802cc75fea0f725a386)",
+  "settings_equal": {
+   "policy": true,
+   "replan": true,
+   "n_samples": true,
+   "row_layout": true,
+   "mode": true,
+   "max_steps": true,
+   "camera": true,
+   "diag": true,
+   "dtype": true
+  }
+ },
+ {
+  "target": "_diag_replan10_gpu1",
+  "source": "_diag_replan10",
+  "keys": 100,
+  "plan_msg": "wrote plan: 100 episodes, 100 units -> <AUDIT_ROOT>/data/pi0_nominal/_diag_replan10_gpu1  (weights sha256 31633cfa2131c058ac1a00fddec9f5731ca17842af46d802cc75fea0f725a386)",
+  "settings_equal": {
+   "policy": true,
+   "replan": true,
+   "n_samples": true,
+   "row_layout": true,
+   "mode": true,
+   "max_steps": true,
+   "camera": true,
+   "diag": true,
+   "dtype": true
+  }
+ },
+ {
+  "target": "_diag_replan50_gpu1",
+  "source": "_diag_replan50",
+  "keys": 100,
+  "plan_msg": "wrote plan: 100 episodes, 100 units -> <AUDIT_ROOT>/data/pi0_nominal/_diag_replan50_gpu1  (weights sha256 31633cfa2131c058ac1a00fddec9f5731ca17842af46d802cc75fea0f725a386)",
+  "settings_equal": {
+   "policy": true,
+   "replan": true,
+   "n_samples": true,
+   "row_layout": true,
+   "mode": true,
+   "max_steps": true,
+   "camera": true,
+   "diag": true,
+   "dtype": true
+  }
+ },
+ {
+  "target": "_validate_gpu1",
+  "source": "_validate",
+  "keys": 20,
+  "plan_msg": "wrote plan: 20 episodes, 20 units -> <AUDIT_ROOT>/data/pi0_nominal/_validate_gpu1  (weights sha256 31633cfa2131c058ac1a00fddec9f5731ca17842af46d802cc75fea0f725a386)",
+  "settings_equal": {
+   "policy": true,
+   "replan": true,
+   "n_samples": true,
+   "row_layout": true,
+   "mode": true,
+   "max_steps": true,
+   "camera": true,
+   "diag": true,
+   "dtype": true
+  }
+ },
+ {
+  "target": "_validate_rerun_gpu1",
+  "source": "_validate",
+  "keys": 2,
+  "plan_msg": "wrote plan: 2 episodes, 2 units -> <AUDIT_ROOT>/data/pi0_nominal/_validate_rerun_gpu1  (weights sha256 31633cfa2131c058ac1a00fddec9f5731ca17842af46d802cc75fea0f725a386)",
+  "settings_equal": {
+   "policy": true,
+   "replan": true,
+   "n_samples": true,
+   "row_layout": true,
+   "mode": true,
+   "max_steps": true,
+   "camera": true,
+   "diag": true,
+   "dtype": true
+  }
+ }
+]

@@ -1,0 +1,1 @@
+{"complete": true, "pass_": false, "checks": {"1": true, "2": true, "3": true, "4": false, "5": true, "6": true}, "written": "2026-11-21 05:34", "f_rule": "amended by the lead after the first evaluation: campaign-2 0.01-99.99 percentile span x 1.5 per dimension; first gate kept as validation_gate_v1_20261119-1637.json"}

@@ -1,0 +1,118 @@
+{
+ "bundled": [
+  {
+   "tau": 0.26160290136056785,
+   "src": {
+    "succ_win": 0.20781893004115226,
+    "succ_any": 0.21604938271604937,
+    "fail_any": [
+     "task_0/loader_row_39",
+     "task_4/loader_row_40",
+     "task_4/loader_row_42",
+     "task_6/loader_row_25",
+     "task_7/loader_row_23",
+     "task_8/loader_row_49",
+     "task_9/loader_row_35",
+     "task_9/loader_row_49"
+    ]
+   },
+   "dst": {
+    "succ_win": 0.6975308641975309,
+    "succ_any": 0.8662551440329218,
+    "fail_any": [
+     "task_0/loader_row_39",
+     "task_0/loader_row_49",
+     "task_3/loader_row_2",
+     "task_3/loader_row_21",
+     "task_3/loader_row_24",
+     "task_3/loader_row_34",
+     "task_4/loader_row_40",
+     "task_4/loader_row_42",
+     "task_6/loader_row_25",
+     "task_7/loader_row_23",
+     "task_8/loader_row_49",
+     "task_9/loader_row_13",
+     "task_9/loader_row_35",
+     "task_9/loader_row_49"
+    ]
+   }
+  },
+  {
+   "tau": 0.4517662630361669,
+   "src": {
+    "succ_win": 0.2777777777777778,
+    "succ_any": 0.3004115226337449,
+    "fail_any": [
+     "task_0/loader_row_39",
+     "task_0/loader_row_49",
+     "task_4/loader_row_40",
+     "task_4/loader_row_42",
+     "task_6/loader_row_25",
+     "task_7/loader_row_23",
+     "task_8/loader_row_49",
+     "task_9/loader_row_35",
+     "task_9/loader_row_49"
+    ]
+   },
+   "dst": {
+    "succ_win": 0.668724279835391,
+    "succ_any": 0.7757201646090535,
+    "fail_any": [
+     "task_0/loader_row_39",
+     "task_0/loader_row_49",
+     "task_3/loader_row_2",
+     "task_3/loader_row_21",
+     "task_3/loader_row_24",
+     "task_3/loader_row_34",
+     "task_4/loader_row_40",
+     "task_4/loader_row_42",
+     "task_6/loader_row_25",
+     "task_7/loader_row_23",
+     "task_8/loader_row_49",
+     "task_9/loader_row_13",
+     "task_9/loader_row_35",
+     "task_9/loader_row_49"
+    ]
+   }
+  },
+  {
+   "tau": 0.2759905913296868,
+   "src": {
+    "succ_win": 0.25308641975308643,
+    "succ_any": 0.26954732510288065,
+    "fail_any": [
+     "task_0/loader_row_39",
+     "task_0/loader_row_49",
+     "task_4/loader_row_40",
+     "task_4/loader_row_42",
+     "task_6/loader_row_25",
+     "task_7/loader_row_23",
+     "task_8/loader_row_49",
+     "task_9/loader_row_13",
+     "task_9/loader_row_35",
+     "task_9/loader_row_49"
+    ]
+   },
+   "dst": {
+    "succ_win": 0.6049382716049383,
+    "succ_any": 0.6893004115226338,
+    "fail_any": [
+     "task_0/loader_row_39",
+     "task_0/loader_row_49",
+     "task_3/loader_row_2",
+     "task_3/loader_row_21",
+     "task_3/loader_row_24",
+     "task_3/loader_row_34",
+     "task_4/loader_row_40",
+     "task_4/loader_row_42",
+     "task_6/loader_row_25",
+     "task_7/loader_row_23",
+     "task_8/loader_row_49",
+     "task_9/loader_row_13",
+     "task_9/loader_row_35",
+     "task_9/loader_row_49"
+    ]
+   }
+  }
+ ]
+}

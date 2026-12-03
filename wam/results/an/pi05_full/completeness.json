@@ -1,0 +1,26 @@
+{
+ "tag": "pi05_full",
+ "status": "complete, 1500 of 1500",
+ "n_present": 1500,
+ "n_planned": 1500,
+ "complete": true,
+ "n_missing": 0,
+ "n_error_records_skipped": null,
+ "n_unparsable_lines": null,
+ "by_task_id": {
+  "0": 150,
+  "1": 150,
+  "2": 150,
+  "3": 150,
+  "4": 150,
+  "5": 150,
+  "6": 150,
+  "7": 150,
+  "8": 150,
+  "9": 150
+ },
+ "origin": [
+  "<AUDIT_ROOT>/data/pi05_nominal/campaign6"
+ ],
+ "checked": "2026-11-21 10:56 CST"
+}

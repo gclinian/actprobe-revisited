@@ -1,0 +1,4635 @@
+{
+ "meta": {
+  "token": "c29f1a9",
+  "head": "c29f1a9472997382061208de5f1dff8796fb1f64",
+  "date": "2026-11-21 13:16",
+  "checks": {
+   "C_stac_test_eq_saved_max_abs_diff": 0.0,
+   "T_stac_test_eq_saved_max_abs_diff": 0.0,
+   "all_gbt_C_vs_T_same_training_test_max_abs_diff": 0.0
+  },
+  "actprobe_runs": {
+   "C": {
+    "unseen_0/seed0": {
+     "selected_epoch": 20,
+     "epochs_run": 70,
+     "train_seconds": 22.7,
+     "best_val_auc": 83.31490478583792
+    },
+    "unseen_0/seed1": {
+     "selected_epoch": 25,
+     "epochs_run": 75,
+     "train_seconds": 24.2,
+     "best_val_auc": 83.86105992070141
+    },
+    "unseen_0/seed2": {
+     "selected_epoch": 60,
+     "epochs_run": 110,
+     "train_seconds": 35.5,
+     "best_val_auc": 84.32344893058581
+    },
+    "unseen_1/seed0": {
+     "selected_epoch": 165,
+     "epochs_run": 215,
+     "train_seconds": 67.3,
+     "best_val_auc": 85.4470664234686
+    },
+    "unseen_1/seed1": {
+     "selected_epoch": 65,
+     "epochs_run": 115,
+     "train_seconds": 36.3,
+     "best_val_auc": 84.55692354461165
+    },
+    "unseen_1/seed2": {
+     "selected_epoch": 185,
+     "epochs_run": 235,
+     "train_seconds": 73.4,
+     "best_val_auc": 85.09271925824594
+    },
+    "unseen_2/seed0": {
+     "selected_epoch": 100,
+     "epochs_run": 150,
+     "train_seconds": 46.3,
+     "best_val_auc": 82.95725617759516
+    },
+    "unseen_2/seed1": {
+     "selected_epoch": 60,
+     "epochs_run": 110,
+     "train_seconds": 34.4,
+     "best_val_auc": 82.82714147120926
+    },
+    "unseen_2/seed2": {
+     "selected_epoch": 55,
+     "epochs_run": 105,
+     "train_seconds": 34.0,
+     "best_val_auc": 82.63653483992466
+    },
+    "unseen_3/seed0": {
+     "selected_epoch": 115,
+     "epochs_run": 165,
+     "train_seconds": 54.3,
+     "best_val_auc": 84.64250604960677
+    },
+    "unseen_3/seed1": {
+     "selected_epoch": 175,
+     "epochs_run": 225,
+     "train_seconds": 77.2,
+     "best_val_auc": 85.17184664246824
+    },
+    "unseen_3/seed2": {
+     "selected_epoch": 105,
+     "epochs_run": 155,
+     "train_seconds": 54.3,
+     "best_val_auc": 84.79752722323049
+    },
+    "unseen_4/seed0": {
+     "selected_epoch": 35,
+     "epochs_run": 85,
+     "train_seconds": 30.6,
+     "best_val_auc": 87.80574516496019
+    },
+    "unseen_4/seed1": {
+     "selected_epoch": 35,
+     "epochs_run": 85,
+     "train_seconds": 30.0,
+     "best_val_auc": 88.28036120591582
+    },
+    "unseen_4/seed2": {
+     "selected_epoch": 140,
+     "epochs_run": 190,
+     "train_seconds": 65.7,
+     "best_val_auc": 88.72742463026165
+    }
+   },
+   "T": {
+    "unseen_0/seed0": {
+     "selected_epoch": 35,
+     "epochs_run": 85,
+     "train_seconds": 29.6,
+     "best_val_auc": 69.04684450227717
+    },
+    "unseen_0/seed1": {
+     "selected_epoch": 65,
+     "epochs_run": 115,
+     "train_seconds": 39.3,
+     "best_val_auc": 67.85714285714286
+    },
+    "unseen_0/seed2": {
+     "selected_epoch": 235,
+     "epochs_run": 285,
+     "train_seconds": 97.9,
+     "best_val_auc": 73.63370201691608
+    },
+    "unseen_1/seed0": {
+     "selected_epoch": 15,
+     "epochs_run": 65,
+     "train_seconds": 22.0,
+     "best_val_auc": 74.42397065705984
+    },
+    "unseen_1/seed1": {
+     "selected_epoch": 15,
+     "epochs_run": 65,
+     "train_seconds": 22.1,
+     "best_val_auc": 74.67756505839202
+    },
+    "unseen_1/seed2": {
+     "selected_epoch": 25,
+     "epochs_run": 75,
+     "train_seconds": 26.9,
+     "best_val_auc": 76.13927012701488
+    },
+    "unseen_2/seed0": {
+     "selected_epoch": 10,
+     "epochs_run": 60,
+     "train_seconds": 21.9,
+     "best_val_auc": 85.4836996114619
+    },
+    "unseen_2/seed1": {
+     "selected_epoch": 15,
+     "epochs_run": 65,
+     "train_seconds": 23.8,
+     "best_val_auc": 83.86352598348715
+    },
+    "unseen_2/seed2": {
+     "selected_epoch": 5,
+     "epochs_run": 55,
+     "train_seconds": 19.6,
+     "best_val_auc": 85.69011049052938
+    },
+    "unseen_3/seed0": {
+     "selected_epoch": 20,
+     "epochs_run": 70,
+     "train_seconds": 25.6,
+     "best_val_auc": 82.11707347563834
+    },
+    "unseen_3/seed1": {
+     "selected_epoch": 10,
+     "epochs_run": 60,
+     "train_seconds": 21.8,
+     "best_val_auc": 82.74317383921408
+    },
+    "unseen_3/seed2": {
+     "selected_epoch": 30,
+     "epochs_run": 80,
+     "train_seconds": 27.7,
+     "best_val_auc": 82.72129678824056
+    },
+    "unseen_4/seed0": {
+     "selected_epoch": 20,
+     "epochs_run": 70,
+     "train_seconds": 24.3,
+     "best_val_auc": 62.721907240449845
+    },
+    "unseen_4/seed1": {
+     "selected_epoch": 35,
+     "epochs_run": 85,
+     "train_seconds": 28.4,
+     "best_val_auc": 67.17167022957523
+    },
+    "unseen_4/seed2": {
+     "selected_epoch": 25,
+     "epochs_run": 75,
+     "train_seconds": 24.1,
+     "best_val_auc": 63.98596523840505
+    }
+   }
+  },
+  "rule": {
+   "rule": "for unseen fold f, suite g: training tasks of g sorted by name; validation tasks = positions (2f) mod 8 and (2f+1) mod 8 (quarter rounded, from 2f, if the count is not 8)",
+   "folds": {
+    "unseen_0": {
+     "suites": {
+      "libero_10": {
+       "n_training_tasks": 8,
+       "count_deviates_from_8": false,
+       "positions": [
+        0,
+        1
+       ],
+       "validation_tasks": [
+        "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+        "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it"
+       ],
+       "remaining_training_tasks": [
+        "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it",
+        "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove",
+        "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket",
+        "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket",
+        "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket",
+        "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy"
+       ],
+       "test_tasks": [
+        "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate",
+        "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate"
+       ]
+      },
+      "libero_spatial": {
+       "n_training_tasks": 8,
+       "count_deviates_from_8": false,
+       "positions": [
+        0,
+        1
+       ],
+       "validation_tasks": [
+        "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+        "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate"
+       ],
+       "remaining_training_tasks": [
+        "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate",
+        "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+        "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate",
+        "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate",
+        "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate",
+        "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate"
+       ],
+       "test_tasks": [
+        "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate",
+        "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate"
+       ]
+      },
+      "libero_goal": {
+       "n_training_tasks": 8,
+       "count_deviates_from_8": false,
+       "positions": [
+        0,
+        1
+       ],
+       "validation_tasks": [
+        "open_the_middle_drawer_of_the_cabinet",
+        "open_the_top_drawer_and_put_the_bowl_inside"
+       ],
+       "remaining_training_tasks": [
+        "push_the_plate_to_the_front_of_the_stove",
+        "put_the_bowl_on_the_plate",
+        "put_the_bowl_on_the_stove",
+        "put_the_bowl_on_top_of_the_cabinet",
+        "put_the_cream_cheese_in_the_bowl",
+        "turn_on_the_stove"
+       ],
+       "test_tasks": [
+        "put_the_wine_bottle_on_the_rack",
+        "put_the_wine_bottle_on_top_of_the_cabinet"
+       ]
+      },
+      "libero_object": {
+       "n_training_tasks": 8,
+       "count_deviates_from_8": false,
+       "positions": [
+        0,
+        1
+       ],
+       "validation_tasks": [
+        "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+        "pick_up_the_bbq_sauce_and_place_it_in_the_basket"
+       ],
+       "remaining_training_tasks": [
+        "pick_up_the_butter_and_place_it_in_the_basket",
+        "pick_up_the_chocolate_pudding_and_place_it_in_the_basket",
+        "pick_up_the_cream_cheese_and_place_it_in_the_basket",
+        "pick_up_the_ketchup_and_place_it_in_the_basket",
+        "pick_up_the_milk_and_place_it_in_the_basket",
+        "pick_up_the_tomato_sauce_and_place_it_in_the_basket"
+       ],
+       "test_tasks": [
+        "pick_up_the_orange_juice_and_place_it_in_the_basket",
+        "pick_up_the_salad_dressing_and_place_it_in_the_basket"
+       ]
+      }
+     },
+     "counts": {
+      "R": {
+       "train": {
+        "n": 2160,
+        "f": 278,
+        "tasks": 32
+       },
+       "val": {
+        "n": 1040,
+        "f": 170,
+        "tasks": 32
+       },
+       "test": {
+        "n": 800,
+        "f": 274,
+        "tasks": 8
+       }
+      },
+      "C": {
+       "train": {
+        "n": 1624,
+        "f": 249,
+        "tasks": 24
+       },
+       "val": {
+        "n": 776,
+        "f": 141,
+        "tasks": 24
+       },
+       "test": {
+        "n": 800,
+        "f": 274,
+        "tasks": 8
+       }
+      },
+      "T": {
+       "train": {
+        "n": 1624,
+        "f": 249,
+        "tasks": 24
+       },
+       "val": {
+        "n": 800,
+        "f": 58,
+        "tasks": 8
+       },
+       "test": {
+        "n": 800,
+        "f": 274,
+        "tasks": 8
+       }
+      }
+     }
+    },
+    "unseen_1": {
+     "suites": {
+      "libero_10": {
+       "n_training_tasks": 8,
+       "count_deviates_from_8": false,
+       "positions": [
+        2,
+        3
+       ],
+       "validation_tasks": [
+        "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove",
+        "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket"
+       ],
+       "remaining_training_tasks": [
+        "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+        "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it",
+        "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket",
+        "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate",
+        "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate",
+        "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy"
+       ],
+       "test_tasks": [
+        "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it",
+        "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket"
+       ]
+      },
+      "libero_spatial": {
+       "n_training_tasks": 8,
+       "count_deviates_from_8": false,
+       "positions": [
+        2,
+        3
+       ],
+       "validation_tasks": [
+        "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+        "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate"
+       ],
+       "remaining_training_tasks": [
+        "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+        "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate",
+        "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate",
+        "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate",
+        "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate",
+        "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate"
+       ],
+       "test_tasks": [
+        "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+        "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate"
+       ]
+      },
+      "libero_goal": {
+       "n_training_tasks": 8,
+       "count_deviates_from_8": false,
+       "positions": [
+        2,
+        3
+       ],
+       "validation_tasks": [
+        "put_the_bowl_on_the_plate",
+        "put_the_bowl_on_the_stove"
+       ],
+       "remaining_training_tasks": [
+        "open_the_middle_drawer_of_the_cabinet",
+        "push_the_plate_to_the_front_of_the_stove",
+        "put_the_cream_cheese_in_the_bowl",
+        "put_the_wine_bottle_on_the_rack",
+        "put_the_wine_bottle_on_top_of_the_cabinet",
+        "turn_on_the_stove"
+       ],
+       "test_tasks": [
+        "open_the_top_drawer_and_put_the_bowl_inside",
+        "put_the_bowl_on_top_of_the_cabinet"
+       ]
+      },
+      "libero_object": {
+       "n_training_tasks": 8,
+       "count_deviates_from_8": false,
+       "positions": [
+        2,
+        3
+       ],
+       "validation_tasks": [
+        "pick_up_the_chocolate_pudding_and_place_it_in_the_basket",
+        "pick_up_the_cream_cheese_and_place_it_in_the_basket"
+       ],
+       "remaining_training_tasks": [
+        "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+        "pick_up_the_butter_and_place_it_in_the_basket",
+        "pick_up_the_milk_and_place_it_in_the_basket",
+        "pick_up_the_orange_juice_and_place_it_in_the_basket",
+        "pick_up_the_salad_dressing_and_place_it_in_the_basket",
+        "pick_up_the_tomato_sauce_and_place_it_in_the_basket"
+       ],
+       "test_tasks": [
+        "pick_up_the_bbq_sauce_and_place_it_in_the_basket",
+        "pick_up_the_ketchup_and_place_it_in_the_basket"
+       ]
+      }
+     },
+     "counts": {
+      "R": {
+       "train": {
+        "n": 2162,
+        "f": 393,
+        "tasks": 32
+       },
+       "val": {
+        "n": 1038,
+        "f": 217,
+        "tasks": 32
+       },
+       "test": {
+        "n": 800,
+        "f": 112,
+        "tasks": 8
+       }
+      },
+      "C": {
+       "train": {
+        "n": 1616,
+        "f": 299,
+        "tasks": 24
+       },
+       "val": {
+        "n": 784,
+        "f": 172,
+        "tasks": 24
+       },
+       "test": {
+        "n": 800,
+        "f": 112,
+        "tasks": 8
+       }
+      },
+      "T": {
+       "train": {
+        "n": 1616,
+        "f": 299,
+        "tasks": 24
+       },
+       "val": {
+        "n": 800,
+        "f": 139,
+        "tasks": 8
+       },
+       "test": {
+        "n": 800,
+        "f": 112,
+        "tasks": 8
+       }
+      }
+     }
+    },
+    "unseen_2": {
+     "suites": {
+      "libero_10": {
+       "n_training_tasks": 8,
+       "count_deviates_from_8": false,
+       "positions": [
+        4,
+        5
+       ],
+       "validation_tasks": [
+        "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket",
+        "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate"
+       ],
+       "remaining_training_tasks": [
+        "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+        "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it",
+        "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it",
+        "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket",
+        "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate",
+        "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy"
+       ],
+       "test_tasks": [
+        "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove",
+        "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket"
+       ]
+      },
+      "libero_spatial": {
+       "n_training_tasks": 8,
+       "count_deviates_from_8": false,
+       "positions": [
+        4,
+        5
+       ],
+       "validation_tasks": [
+        "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate",
+        "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate"
+       ],
+       "remaining_training_tasks": [
+        "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+        "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+        "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate",
+        "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate",
+        "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate",
+        "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate"
+       ],
+       "test_tasks": [
+        "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+        "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate"
+       ]
+      },
+      "libero_goal": {
+       "n_training_tasks": 8,
+       "count_deviates_from_8": false,
+       "positions": [
+        4,
+        5
+       ],
+       "validation_tasks": [
+        "put_the_cream_cheese_in_the_bowl",
+        "put_the_wine_bottle_on_the_rack"
+       ],
+       "remaining_training_tasks": [
+        "open_the_middle_drawer_of_the_cabinet",
+        "open_the_top_drawer_and_put_the_bowl_inside",
+        "push_the_plate_to_the_front_of_the_stove",
+        "put_the_bowl_on_top_of_the_cabinet",
+        "put_the_wine_bottle_on_top_of_the_cabinet",
+        "turn_on_the_stove"
+       ],
+       "test_tasks": [
+        "put_the_bowl_on_the_plate",
+        "put_the_bowl_on_the_stove"
+       ]
+      },
+      "libero_object": {
+       "n_training_tasks": 8,
+       "count_deviates_from_8": false,
+       "positions": [
+        4,
+        5
+       ],
+       "validation_tasks": [
+        "pick_up_the_milk_and_place_it_in_the_basket",
+        "pick_up_the_orange_juice_and_place_it_in_the_basket"
+       ],
+       "remaining_training_tasks": [
+        "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+        "pick_up_the_bbq_sauce_and_place_it_in_the_basket",
+        "pick_up_the_butter_and_place_it_in_the_basket",
+        "pick_up_the_ketchup_and_place_it_in_the_basket",
+        "pick_up_the_salad_dressing_and_place_it_in_the_basket",
+        "pick_up_the_tomato_sauce_and_place_it_in_the_basket"
+       ],
+       "test_tasks": [
+        "pick_up_the_chocolate_pudding_and_place_it_in_the_basket",
+        "pick_up_the_cream_cheese_and_place_it_in_the_basket"
+       ]
+      }
+     },
+     "counts": {
+      "R": {
+       "train": {
+        "n": 2152,
+        "f": 365,
+        "tasks": 32
+       },
+       "val": {
+        "n": 1048,
+        "f": 218,
+        "tasks": 32
+       },
+       "test": {
+        "n": 800,
+        "f": 139,
+        "tasks": 8
+       }
+      },
+      "C": {
+       "train": {
+        "n": 1616,
+        "f": 216,
+        "tasks": 24
+       },
+       "val": {
+        "n": 784,
+        "f": 135,
+        "tasks": 24
+       },
+       "test": {
+        "n": 800,
+        "f": 139,
+        "tasks": 8
+       }
+      },
+      "T": {
+       "train": {
+        "n": 1616,
+        "f": 216,
+        "tasks": 24
+       },
+       "val": {
+        "n": 800,
+        "f": 232,
+        "tasks": 8
+       },
+       "test": {
+        "n": 800,
+        "f": 139,
+        "tasks": 8
+       }
+      }
+     }
+    },
+    "unseen_3": {
+     "suites": {
+      "libero_10": {
+       "n_training_tasks": 8,
+       "count_deviates_from_8": false,
+       "positions": [
+        6,
+        7
+       ],
+       "validation_tasks": [
+        "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate",
+        "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy"
+       ],
+       "remaining_training_tasks": [
+        "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it",
+        "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove",
+        "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket",
+        "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket",
+        "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket",
+        "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate"
+       ],
+       "test_tasks": [
+        "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+        "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it"
+       ]
+      },
+      "libero_spatial": {
+       "n_training_tasks": 8,
+       "count_deviates_from_8": false,
+       "positions": [
+        6,
+        7
+       ],
+       "validation_tasks": [
+        "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate",
+        "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate"
+       ],
+       "remaining_training_tasks": [
+        "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+        "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+        "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate",
+        "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate",
+        "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate",
+        "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate"
+       ],
+       "test_tasks": [
+        "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+        "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate"
+       ]
+      },
+      "libero_goal": {
+       "n_training_tasks": 8,
+       "count_deviates_from_8": false,
+       "positions": [
+        6,
+        7
+       ],
+       "validation_tasks": [
+        "put_the_wine_bottle_on_top_of_the_cabinet",
+        "turn_on_the_stove"
+       ],
+       "remaining_training_tasks": [
+        "open_the_top_drawer_and_put_the_bowl_inside",
+        "put_the_bowl_on_the_plate",
+        "put_the_bowl_on_the_stove",
+        "put_the_bowl_on_top_of_the_cabinet",
+        "put_the_cream_cheese_in_the_bowl",
+        "put_the_wine_bottle_on_the_rack"
+       ],
+       "test_tasks": [
+        "open_the_middle_drawer_of_the_cabinet",
+        "push_the_plate_to_the_front_of_the_stove"
+       ]
+      },
+      "libero_object": {
+       "n_training_tasks": 8,
+       "count_deviates_from_8": false,
+       "positions": [
+        6,
+        7
+       ],
+       "validation_tasks": [
+        "pick_up_the_salad_dressing_and_place_it_in_the_basket",
+        "pick_up_the_tomato_sauce_and_place_it_in_the_basket"
+       ],
+       "remaining_training_tasks": [
+        "pick_up_the_bbq_sauce_and_place_it_in_the_basket",
+        "pick_up_the_chocolate_pudding_and_place_it_in_the_basket",
+        "pick_up_the_cream_cheese_and_place_it_in_the_basket",
+        "pick_up_the_ketchup_and_place_it_in_the_basket",
+        "pick_up_the_milk_and_place_it_in_the_basket",
+        "pick_up_the_orange_juice_and_place_it_in_the_basket"
+       ],
+       "test_tasks": [
+        "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+        "pick_up_the_butter_and_place_it_in_the_basket"
+       ]
+      }
+     },
+     "counts": {
+      "R": {
+       "train": {
+        "n": 2160,
+        "f": 404,
+        "tasks": 32
+       },
+       "val": {
+        "n": 1040,
+        "f": 226,
+        "tasks": 32
+       },
+       "test": {
+        "n": 800,
+        "f": 92,
+        "tasks": 8
+       }
+      },
+      "C": {
+       "train": {
+        "n": 1618,
+        "f": 309,
+        "tasks": 24
+       },
+       "val": {
+        "n": 782,
+        "f": 174,
+        "tasks": 24
+       },
+       "test": {
+        "n": 800,
+        "f": 92,
+        "tasks": 8
+       }
+      },
+      "T": {
+       "train": {
+        "n": 1618,
+        "f": 309,
+        "tasks": 24
+       },
+       "val": {
+        "n": 800,
+        "f": 147,
+        "tasks": 8
+       },
+       "test": {
+        "n": 800,
+        "f": 92,
+        "tasks": 8
+       }
+      }
+     }
+    },
+    "unseen_4": {
+     "suites": {
+      "libero_10": {
+       "n_training_tasks": 8,
+       "count_deviates_from_8": false,
+       "positions": [
+        0,
+        1
+       ],
+       "validation_tasks": [
+        "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+        "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it"
+       ],
+       "remaining_training_tasks": [
+        "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it",
+        "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove",
+        "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket",
+        "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket",
+        "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate",
+        "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate"
+       ],
+       "test_tasks": [
+        "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket",
+        "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy"
+       ]
+      },
+      "libero_spatial": {
+       "n_training_tasks": 8,
+       "count_deviates_from_8": false,
+       "positions": [
+        0,
+        1
+       ],
+       "validation_tasks": [
+        "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+        "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate"
+       ],
+       "remaining_training_tasks": [
+        "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate",
+        "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+        "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate",
+        "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate",
+        "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate",
+        "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate"
+       ],
+       "test_tasks": [
+        "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate",
+        "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate"
+       ]
+      },
+      "libero_goal": {
+       "n_training_tasks": 8,
+       "count_deviates_from_8": false,
+       "positions": [
+        0,
+        1
+       ],
+       "validation_tasks": [
+        "open_the_middle_drawer_of_the_cabinet",
+        "open_the_top_drawer_and_put_the_bowl_inside"
+       ],
+       "remaining_training_tasks": [
+        "push_the_plate_to_the_front_of_the_stove",
+        "put_the_bowl_on_the_plate",
+        "put_the_bowl_on_the_stove",
+        "put_the_bowl_on_top_of_the_cabinet",
+        "put_the_wine_bottle_on_the_rack",
+        "put_the_wine_bottle_on_top_of_the_cabinet"
+       ],
+       "test_tasks": [
+        "put_the_cream_cheese_in_the_bowl",
+        "turn_on_the_stove"
+       ]
+      },
+      "libero_object": {
+       "n_training_tasks": 8,
+       "count_deviates_from_8": false,
+       "positions": [
+        0,
+        1
+       ],
+       "validation_tasks": [
+        "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+        "pick_up_the_bbq_sauce_and_place_it_in_the_basket"
+       ],
+       "remaining_training_tasks": [
+        "pick_up_the_butter_and_place_it_in_the_basket",
+        "pick_up_the_chocolate_pudding_and_place_it_in_the_basket",
+        "pick_up_the_cream_cheese_and_place_it_in_the_basket",
+        "pick_up_the_ketchup_and_place_it_in_the_basket",
+        "pick_up_the_orange_juice_and_place_it_in_the_basket",
+        "pick_up_the_salad_dressing_and_place_it_in_the_basket"
+       ],
+       "test_tasks": [
+        "pick_up_the_milk_and_place_it_in_the_basket",
+        "pick_up_the_tomato_sauce_and_place_it_in_the_basket"
+       ]
+      }
+     },
+     "counts": {
+      "R": {
+       "train": {
+        "n": 2158,
+        "f": 396,
+        "tasks": 32
+       },
+       "val": {
+        "n": 1042,
+        "f": 221,
+        "tasks": 32
+       },
+       "test": {
+        "n": 800,
+        "f": 105,
+        "tasks": 8
+       }
+      },
+      "C": {
+       "train": {
+        "n": 1622,
+        "f": 367,
+        "tasks": 24
+       },
+       "val": {
+        "n": 778,
+        "f": 192,
+        "tasks": 24
+       },
+       "test": {
+        "n": 800,
+        "f": 105,
+        "tasks": 8
+       }
+      },
+      "T": {
+       "train": {
+        "n": 1622,
+        "f": 367,
+        "tasks": 24
+       },
+       "val": {
+        "n": 800,
+        "f": 58,
+        "tasks": 8
+       },
+       "test": {
+        "n": 800,
+        "f": 105,
+        "tasks": 8
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "summary": {
+  "R": {
+   "all_gbt": {
+    "libero_10": {
+     "level": 45.134565405729354,
+     "vs_actprobe": {
+      "primary": 4.609376805469329,
+      "primary_task_ci": [
+       0.7627980070110145,
+       15.640864738734361
+      ],
+      "primary_scene_ci": [
+       1.6417696539283317,
+       10.91906063338248
+      ],
+      "at5": 7.2765089987570235,
+      "at5_task_ci": [
+       -3.970327584590016,
+       18.99654302957016
+      ],
+      "at10": 13.377247588933578,
+      "at10_task_ci": [
+       -3.5021290893122314,
+       16.23689918846121
+      ]
+     },
+     "vs_stac_single": {
+      "primary": 4.069436757337705,
+      "primary_task_ci": [
+       -2.0403219829424,
+       7.978195951536554
+      ],
+      "primary_scene_ci": [
+       -0.5078354268537236,
+       7.625184150313368
+      ],
+      "at5": 7.543956044242023,
+      "at5_task_ci": [
+       -11.10536279561913,
+       10.726444795975237
+      ],
+      "at10": 5.62230392095605,
+      "at10_task_ci": [
+       -7.726367678794743,
+       10.571603711781952
+      ]
+     },
+     "vs_gate_timer": {
+      "primary": 26.102342485369874,
+      "primary_task_ci": [
+       15.48029413181009,
+       34.903283797382464
+      ],
+      "primary_scene_ci": [
+       21.88956584690432,
+       31.858938061214783
+      ],
+      "at5": 29.86491479612976,
+      "at5_task_ci": [
+       13.608608358432654,
+       35.00796341502005
+      ],
+      "at10": 30.973314768015207,
+      "at10_task_ci": [
+       12.47698447528489,
+       37.655584866017975
+      ]
+     },
+     "loss_at_budget10": 9.30232558139535,
+     "saved_at_budget10": 55.67307692307692,
+     "fpr": 38.372093023255815,
+     "tpr": 63.14102564102564,
+     "far_sd": 30.112678043021518,
+     "far_max": 88.52459016393442,
+     "n_tasks_far": 10,
+     "run25": 68.44458366556556,
+     "paper": 69.0647202198828
+    },
+    "libero_spatial": {
+     "level": 62.083559498578815,
+     "vs_actprobe": {
+      "primary": 19.49434964290529,
+      "primary_task_ci": [
+       2.254463103530709,
+       28.01953937892274
+      ],
+      "primary_scene_ci": [
+       14.460297424257952,
+       22.35312825537635
+      ],
+      "at5": 24.070104350247092,
+      "at5_task_ci": [
+       0.4607947981188064,
+       31.53223211139497
+      ],
+      "at10": 15.8287170773091,
+      "at10_task_ci": [
+       2.168456068590241,
+       28.02092045276117
+      ]
+     },
+     "vs_stac_single": {
+      "primary": 1.7466335251511012,
+      "primary_task_ci": [
+       -1.3428920786597334,
+       7.586854263349656
+      ],
+      "primary_scene_ci": [
+       -2.8875316519489695,
+       4.7505612981760725
+      ],
+      "at5": 2.487054222984135,
+      "at5_task_ci": [
+       -5.339491567240042,
+       11.242984692624455
+      ],
+      "at10": 0.07059669297304083,
+      "at10_task_ci": [
+       -0.5856099705593987,
+       7.992658319840175
+      ]
+     },
+     "vs_gate_timer": {
+      "primary": 29.87145909580608,
+      "primary_task_ci": [
+       13.545346920088667,
+       37.54036899122919
+      ],
+      "primary_scene_ci": [
+       24.345871941121118,
+       32.22019257890756
+      ],
+      "at5": 34.14403916441972,
+      "at5_task_ci": [
+       12.509155310023248,
+       41.17894760958067
+      ],
+      "at10": 26.33135447356981,
+      "at10_task_ci": [
+       14.570940404029946,
+       38.62645762956513
+      ]
+     },
+     "loss_at_budget10": 13.61323155216285,
+     "saved_at_budget10": 65.67544604927782,
+     "fpr": 14.376590330788805,
+     "tpr": 51.401869158878505,
+     "far_sd": 34.16950916519928,
+     "far_max": 100.0,
+     "n_tasks_far": 10,
+     "run25": 59.55159705159705,
+     "paper": 65.36585365853658
+    },
+    "libero_goal": {
+     "level": 56.286206939479676,
+     "vs_actprobe": {
+      "primary": -0.6548327649536189,
+      "primary_task_ci": [
+       -12.28011319985183,
+       12.234905086995704
+      ],
+      "primary_scene_ci": [
+       -4.324274797081377,
+       3.6753214081480814
+      ],
+      "at5": -0.6537860581244601,
+      "at5_task_ci": [
+       -15.099334645359892,
+       17.839280774468723
+      ],
+      "at10": -2.1517845392496042,
+      "at10_task_ci": [
+       -10.980694554992445,
+       13.329135638634526
+      ]
+     },
+     "vs_stac_single": {
+      "primary": -2.7538878115340997,
+      "primary_task_ci": [
+       -15.223517599869705,
+       4.927884606069588
+      ],
+      "primary_scene_ci": [
+       -5.307485775508423,
+       0.6352851545551359
+      ],
+      "at5": -0.11193042627942873,
+      "at5_task_ci": [
+       -17.263919724355183,
+       6.847791791395464
+      ],
+      "at10": -6.232981381384931,
+      "at10_task_ci": [
+       -15.16472922427002,
+       5.0864866910965185
+      ]
+     },
+     "vs_gate_timer": {
+      "primary": 24.982824228629067,
+      "primary_task_ci": [
+       2.1317410946758506,
+       38.64415186689797
+      ],
+      "primary_scene_ci": [
+       19.850171376305468,
+       28.8332631078751
+      ],
+      "at5": 28.161535181446855,
+      "at5_task_ci": [
+       -0.757100971268148,
+       38.06504205058966
+      ],
+      "at10": 24.499795203190807,
+      "at10_task_ci": [
+       3.930277677310581,
+       42.2738081744208
+      ]
+     },
+     "loss_at_budget10": 22.54004576659039,
+     "saved_at_budget10": 71.05820105820106,
+     "fpr": 19.221967963386728,
+     "tpr": 68.25396825396825,
+     "far_sd": 29.13509345074684,
+     "far_max": 98.96907216494846,
+     "n_tasks_far": 10,
+     "run25": 79.87879405174169,
+     "paper": 82.68716577540107
+    },
+    "libero_object": {
+     "level": 65.3420223190918,
+     "vs_actprobe": {
+      "primary": 5.70195427301527,
+      "primary_task_ci": [
+       -1.4619976542810038,
+       19.0267541517245
+      ],
+      "primary_scene_ci": [
+       2.383108842608866,
+       9.957350616258955
+      ],
+      "at5": 7.664965986234293,
+      "at5_task_ci": [
+       -2.533027228330097,
+       27.449774772080595
+      ],
+      "at10": 3.341023365274438,
+      "at10_task_ci": [
+       -1.1202360051830194,
+       12.034987953217954
+      ]
+     },
+     "vs_stac_single": {
+      "primary": 3.756244604706631,
+      "primary_task_ci": [
+       0.9342349533050152,
+       5.348965313835813
+      ],
+      "primary_scene_ci": [
+       1.9783178544407831,
+       5.348263735119769
+      ],
+      "at5": 3.217186874397534,
+      "at5_task_ci": [
+       -0.749781325741942,
+       6.1829444227723815
+      ],
+      "at10": 4.350340136064958,
+      "at10_task_ci": [
+       -0.2820204086474408,
+       6.102701851628679
+      ]
+     },
+     "vs_gate_timer": {
+      "primary": 29.056391652290216,
+      "primary_task_ci": [
+       23.849657470974257,
+       32.00684536355189
+      ],
+      "primary_scene_ci": [
+       26.071318853563813,
+       31.739288646348598
+      ],
+      "at5": 28.528911564456443,
+      "at5_task_ci": [
+       22.566849808607696,
+       32.63245371048428
+      ],
+      "at10": 29.26007325970449,
+      "at10_task_ci": [
+       24.67125914871096,
+       32.56077236209543
+      ]
+     },
+     "loss_at_budget10": 9.78494623655914,
+     "saved_at_budget10": 67.70408163265306,
+     "fpr": 9.03225806451613,
+     "tpr": 50.0,
+     "far_sd": 10.753497672149084,
+     "far_max": 29.545454545454547,
+     "n_tasks_far": 10,
+     "run25": 84.34118395926161,
+     "paper": 83.19139052338186
+    },
+    "mean4": {
+     "level": 57.21158854071991,
+     "vs_actprobe": {
+      "primary": 7.287711989109068,
+      "primary_task_ci": [
+       0.8000697972222905,
+       13.239170054354956
+      ],
+      "primary_scene_ci": [
+       5.701141790480909,
+       9.856433991776413
+      ],
+      "at5": 9.589448319278482,
+      "at5_task_ci": [
+       0.013068586748918075,
+       16.393852888824153
+      ],
+      "at10": 7.598800873066878,
+      "at10_task_ci": [
+       0.05166401696317513,
+       11.87142894336155
+      ]
+     },
+     "vs_stac_single": {
+      "primary": 1.7046067689153337,
+      "primary_task_ci": [
+       -1.86827942251209,
+       4.423708697182977
+      ],
+      "primary_scene_ci": [
+       0.0016834884637336983,
+       3.0856767635965925
+      ],
+      "at5": 3.284066678836062,
+      "at5_task_ci": [
+       -3.162938312460346,
+       5.847544410012587
+      ],
+      "at10": 0.9525648421522774,
+      "at10_task_ci": [
+       -2.8179118680647846,
+       4.660826192367306
+      ]
+     },
+     "vs_gate_timer": {
+      "primary": 27.50325436552381,
+      "primary_task_ci": [
+       19.054149037532024,
+       31.725749285984175
+      ],
+      "primary_scene_ci": [
+       25.18703654749434,
+       29.260484144775255
+      ],
+      "at5": 30.17485017661319,
+      "at5_task_ci": [
+       18.3395268460883,
+       32.708722566310605
+      ],
+      "at10": 27.766134426120075,
+      "at10_task_ci": [
+       19.30689231751399,
+       32.82017704136247
+      ]
+     },
+     "fpr": 20.25072734548687,
+     "tpr": 58.1992157634681,
+     "far_sd": 26.042694582779177,
+     "far_max": 79.25977921858436,
+     "run25": 73.05403968204148,
+     "run25_task_ci": [
+      67.87335786878457,
+      77.57433901071552
+     ],
+     "paper": 75.07728254430057,
+     "paper_task_ci": [
+      63.99070546941431,
+      81.02954730165267
+     ],
+     "loss_at_budget10": 13.810137284176932,
+     "saved_at_budget10": 65.02770141580221
+    }
+   },
+   "actprobe": {
+    "libero_10": {
+     "level": 40.52518860026003,
+     "vs_stac_single": {
+      "primary": -0.5399400481316243,
+      "primary_task_ci": [
+       -12.321265645397377,
+       2.477768317508725
+      ],
+      "primary_scene_ci": [
+       -8.000368948823517,
+       1.9520239911787587
+      ],
+      "at5": 0.26744704548499953,
+      "at5_task_ci": [
+       -15.503482293730958,
+       3.5636250974567907
+      ],
+      "at10": -7.754943667977528,
+      "at10_task_ci": [
+       -12.557189341491002,
+       6.721179287520833
+      ]
+     },
+     "vs_gate_timer": {
+      "primary": 21.49296567990054,
+      "primary_task_ci": [
+       11.226891370451776,
+       25.840965904431815
+      ],
+      "primary_scene_ci": [
+       14.982162343669051,
+       25.828003084528273
+      ],
+      "at5": 22.588405797372737,
+      "at5_task_ci": [
+       9.307073492960681,
+       25.73750540980695
+      ],
+      "at10": 17.59606717908163,
+      "at10_task_ci": [
+       9.459005781572026,
+       28.921091448302622
+      ]
+     },
+     "loss_at_budget10": 17.441860465116278,
+     "saved_at_budget10": 57.14102564102564,
+     "fpr": 63.08139534883721,
+     "tpr": 78.2051282051282,
+     "far_sd": 46.708014559475956,
+     "far_max": 100.0,
+     "n_tasks_far": 10,
+     "run25": 70.21870372479782,
+     "paper": 67.59062386558108
+    },
+    "libero_spatial": {
+     "level": 42.589209855673516,
+     "vs_stac_single": {
+      "primary": -17.747716117754194,
+      "primary_task_ci": [
+       -26.635896200011043,
+       1.9688833726193358
+      ],
+      "primary_scene_ci": [
+       -20.82817511158723,
+       -14.061755759811518
+      ],
+      "at5": -21.583050127262958,
+      "at5_task_ci": [
+       -29.3923080975863,
+       4.199283530221645
+      ],
+      "at10": -15.75812038433606,
+      "at10_task_ci": [
+       -27.051868828224322,
+       2.2832951342527155
+      ]
+     },
+     "vs_gate_timer": {
+      "primary": 10.377109452900788,
+      "primary_task_ci": [
+       -1.1333510523237653,
+       30.721322098172447
+      ],
+      "primary_scene_ci": [
+       6.73744575731218,
+       13.155860940448479
+      ],
+      "at5": 10.073934814172631,
+      "at5_task_ci": [
+       -3.789323357654098,
+       34.456545367122914
+      ],
+      "at10": 10.50263739626071,
+      "at10_task_ci": [
+       -0.13726109616714177,
+       31.91910345030275
+      ]
+     },
+     "loss_at_budget10": 31.424936386768447,
+     "saved_at_budget10": 64.61342395921835,
+     "fpr": 41.475826972010175,
+     "tpr": 54.205607476635514,
+     "far_sd": 48.30860945548255,
+     "far_max": 100.0,
+     "n_tasks_far": 10,
+     "run25": 59.02436527436527,
+     "paper": 67.66814486326682
+    },
+    "libero_goal": {
+     "level": 56.9410397044333,
+     "vs_stac_single": {
+      "primary": -2.099055046580481,
+      "primary_task_ci": [
+       -11.433672132438288,
+       6.20881138548529
+      ],
+      "primary_scene_ci": [
+       -6.344145882406589,
+       2.153335593693253
+      ],
+      "at5": 0.5418556318450314,
+      "at5_task_ci": [
+       -14.644634959405277,
+       11.55173895326962
+      ],
+      "at10": -4.081196842135327,
+      "at10_task_ci": [
+       -13.218299894755848,
+       3.922178286291646
+      ]
+     },
+     "vs_gate_timer": {
+      "primary": 25.637656993582688,
+      "primary_task_ci": [
+       4.902831167066526,
+       39.05825955551045
+      ],
+      "primary_scene_ci": [
+       19.177298618666878,
+       29.835916391524023
+      ],
+      "at5": 28.815321239571315,
+      "at5_task_ci": [
+       1.6242010320477862,
+       40.92921576793101
+      ],
+      "at10": 26.65157974244041,
+      "at10_task_ci": [
+       6.239181435233517,
+       41.57838301163094
+      ]
+     },
+     "loss_at_budget10": 6.407322654462242,
+     "saved_at_budget10": 60.026455026455025,
+     "fpr": 14.302059496567505,
+     "tpr": 46.03174603174603,
+     "far_sd": 30.722936857834565,
+     "far_max": 100.0,
+     "n_tasks_far": 10,
+     "run25": 79.15563251171318,
+     "paper": 71.43812070282658
+    },
+    "libero_object": {
+     "level": 59.64006804607652,
+     "vs_stac_single": {
+      "primary": -1.945709668308638,
+      "primary_task_ci": [
+       -15.507111718238605,
+       3.8105993508035776
+      ],
+      "primary_scene_ci": [
+       -6.350479624772212,
+       1.2472471450933622
+      ],
+      "at5": -4.447779111836759,
+      "at5_task_ci": [
+       -25.199933208578603,
+       4.772905837955399
+      ],
+      "at10": 1.0093167707905195,
+      "at10_task_ci": [
+       -7.645549436755703,
+       4.450765445267635
+      ]
+     },
+     "vs_gate_timer": {
+      "primary": 23.35443737927495,
+      "primary_task_ci": [
+       9.209008857081235,
+       30.214505389858388
+      ],
+      "primary_scene_ci": [
+       18.310790772305317,
+       27.41800716112264
+      ],
+      "at5": 20.86394557822215,
+      "at5_task_ci": [
+       0.01211814121273394,
+       29.937235371503863
+      ],
+      "at10": 25.919049894430053,
+      "at10_task_ci": [
+       17.602331517934815,
+       31.022123677793424
+      ]
+     },
+     "loss_at_budget10": 28.172043010752688,
+     "saved_at_budget10": 75.61224489795919,
+     "fpr": 31.29032258064516,
+     "tpr": 54.285714285714285,
+     "far_sd": 42.33452267620939,
+     "far_max": 100.0,
+     "n_tasks_far": 10,
+     "run25": 73.54392106938256,
+     "paper": 74.76772994735212
+    },
+    "mean4": {
+     "level": 49.92387655161083,
+     "vs_stac_single": {
+      "primary": -5.583105220193734,
+      "primary_task_ci": [
+       -11.282530109447592,
+       0.23526861316900644
+      ],
+      "primary_scene_ci": [
+       -8.278084962479763,
+       -4.172605591051218
+      ],
+      "at5": -6.30538164044242,
+      "at5_task_ci": [
+       -14.141023590689134,
+       0.8504263258937191
+      ],
+      "at10": -6.646236030914601,
+      "at10_task_ci": [
+       -10.375826067870628,
+       0.6554740907798625
+      ]
+     },
+     "vs_gate_timer": {
+      "primary": 20.21554237641474,
+      "primary_task_ci": [
+       11.97409558216932,
+       26.18720236660637
+      ],
+      "primary_scene_ci": [
+       17.17306376539116,
+       21.90032227698301
+      ],
+      "at5": 20.58540185733471,
+      "at5_task_ci": [
+       9.553430829789505,
+       26.735897979139853
+      ],
+      "at10": 20.167333553053197,
+      "at10_task_ci": [
+       13.496451881395764,
+       27.613075949857805
+      ]
+     },
+     "fpr": 37.537401099515016,
+     "tpr": 58.18204899980601,
+     "far_sd": 42.01852088725062,
+     "far_max": 100.0,
+     "run25": 70.48565564506471,
+     "run25_task_ci": [
+      65.40646083294374,
+      75.79232661768302
+     ],
+     "paper": 70.36615484475665,
+     "paper_task_ci": [
+      62.38744855701498,
+      74.85973089175266
+     ],
+     "loss_at_budget10": 20.861540629274913,
+     "saved_at_budget10": 64.34828738116454
+    }
+   },
+   "stac_single": {
+    "libero_10": {
+     "level": 41.065128648391656,
+     "vs_actprobe": {
+      "primary": 0.5399400481316243,
+      "primary_task_ci": [
+       -2.4777683175087346,
+       12.321265645397364
+      ],
+      "primary_scene_ci": [
+       -1.9520239911787693,
+       8.000368948823512
+      ],
+      "at5": -0.26744704548499953,
+      "at5_task_ci": [
+       -3.563625097456791,
+       15.503482293730952
+      ],
+      "at10": 7.754943667977528,
+      "at10_task_ci": [
+       -6.721179287520841,
+       12.557189341490998
+      ]
+     },
+     "vs_gate_timer": {
+      "primary": 22.032905728032166,
+      "primary_task_ci": [
+       11.359038367601363,
+       31.791375529523847
+      ],
+      "primary_scene_ci": [
+       18.123463427782646,
+       28.860243220738273
+      ],
+      "at5": 22.320958751887737,
+      "at5_task_ci": [
+       11.382228307266471,
+       32.01101134099909
+      ],
+      "at10": 25.351010847059158,
+      "at10_task_ci": [
+       8.685524712055946,
+       34.83820018381082
+      ]
+     },
+     "loss_at_budget10": 8.430232558139535,
+     "saved_at_budget10": 51.1474358974359,
+     "fpr": 40.55232558139535,
+     "tpr": 73.71794871794872,
+     "far_sd": 30.611376514504222,
+     "far_max": 83.63636363636363,
+     "n_tasks_far": 10,
+     "run25": 69.71181227930288,
+     "paper": 70.43250531556293
+    },
+    "libero_spatial": {
+     "level": 60.336925973427704,
+     "vs_actprobe": {
+      "primary": 17.747716117754194,
+      "primary_task_ci": [
+       -1.9688833726193424,
+       26.635896200011043
+      ],
+      "primary_scene_ci": [
+       14.061755759811517,
+       20.828175111587225
+      ],
+      "at5": 21.583050127262958,
+      "at5_task_ci": [
+       -4.1992835302216465,
+       29.3923080975863
+      ],
+      "at10": 15.75812038433606,
+      "at10_task_ci": [
+       -2.28329513425272,
+       27.05186882822431
+      ]
+     },
+     "vs_gate_timer": {
+      "primary": 28.124825570654984,
+      "primary_task_ci": [
+       12.481205089228576,
+       35.5340736233577
+      ],
+      "primary_scene_ci": [
+       24.10596554589157,
+       30.43316055387387
+      ],
+      "at5": 31.65698494143559,
+      "at5_task_ci": [
+       11.734212297381744,
+       38.731192146350246
+      ],
+      "at10": 26.26075778059677,
+      "at10_task_ci": [
+       14.04067652946767,
+       35.797536576586296
+      ]
+     },
+     "loss_at_budget10": 9.923664122137405,
+     "saved_at_budget10": 63.06287170773152,
+     "fpr": 1.1450381679389312,
+     "tpr": 45.794392523364486,
+     "far_sd": 31.486344218293432,
+     "far_max": 100.0,
+     "n_tasks_far": 10,
+     "run25": 62.633087633087634,
+     "paper": 72.02512934220252
+    },
+    "libero_goal": {
+     "level": 59.040094751013775,
+     "vs_actprobe": {
+      "primary": 2.099055046580481,
+      "primary_task_ci": [
+       -6.208811385485298,
+       11.433672132438268
+      ],
+      "primary_scene_ci": [
+       -2.153335593693254,
+       6.344145882406583
+      ],
+      "at5": -0.5418556318450314,
+      "at5_task_ci": [
+       -11.551738953269624,
+       14.644634959405275
+      ],
+      "at10": 4.081196842135327,
+      "at10_task_ci": [
+       -3.9221782862916523,
+       13.218299894755825
+      ]
+     },
+     "vs_gate_timer": {
+      "primary": 27.736712040163162,
+      "primary_task_ci": [
+       11.054037857856219,
+       36.4973445669933
+      ],
+      "primary_scene_ci": [
+       21.432995821524734,
+       31.691929028972815
+      ],
+      "at5": 28.273465607726283,
+      "at5_task_ci": [
+       7.168280698901299,
+       37.599838626677816
+      ],
+      "at10": 30.73277658457574,
+      "at10_task_ci": [
+       13.005980687226476,
+       40.359510244848394
+      ]
+     },
+     "loss_at_budget10": 10.183066361556063,
+     "saved_at_budget10": 66.48148148148148,
+     "fpr": 10.983981693363845,
+     "tpr": 66.66666666666667,
+     "far_sd": 12.184008265639026,
+     "far_max": 36.45833333333333,
+     "n_tasks_far": 10,
+     "run25": 79.74129150539825,
+     "paper": 80.50038197097021
+    },
+    "libero_object": {
+     "level": 61.585777714385166,
+     "vs_actprobe": {
+      "primary": 1.945709668308638,
+      "primary_task_ci": [
+       -3.8105993508035807,
+       15.50711171823858
+      ],
+      "primary_scene_ci": [
+       -1.2472471450933678,
+       6.350479624772211
+      ],
+      "at5": 4.447779111836759,
+      "at5_task_ci": [
+       -4.772905837955399,
+       25.19993320857859
+      ],
+      "at10": -1.0093167707905195,
+      "at10_task_ci": [
+       -4.450765445267638,
+       7.6455494367557
+      ]
+     },
+     "vs_gate_timer": {
+      "primary": 25.300147047583582,
+      "primary_task_ci": [
+       20.914297650093978,
+       28.76459788789465
+      ],
+      "primary_scene_ci": [
+       22.63745326116178,
+       28.00006305885005
+      ],
+      "at5": 25.31172469005891,
+      "at5_task_ci": [
+       21.141516749659075,
+       28.97230281358698
+      ],
+      "at10": 24.909733123639533,
+      "at10_task_ci": [
+       20.456643232914978,
+       30.083549161333174
+      ]
+     },
+     "loss_at_budget10": 9.78494623655914,
+     "saved_at_budget10": 63.36734693877551,
+     "fpr": 11.720430107526882,
+     "tpr": 54.285714285714285,
+     "far_sd": 12.646723615259992,
+     "far_max": 32.95454545454545,
+     "n_tasks_far": 10,
+     "run25": 78.24633991088479,
+     "paper": 75.15484670176525
+    },
+    "mean4": {
+     "level": 55.50698177180457,
+     "vs_actprobe": {
+      "primary": 5.583105220193734,
+      "primary_task_ci": [
+       -0.2352686131690071,
+       11.28253010944759
+      ],
+      "primary_scene_ci": [
+       4.172605591051217,
+       8.278084962479763
+      ],
+      "at5": 6.30538164044242,
+      "at5_task_ci": [
+       -0.8504263258937211,
+       14.141023590689134
+      ],
+      "at10": 6.646236030914601,
+      "at10_task_ci": [
+       -0.6554740907798633,
+       10.375826067870623
+      ]
+     },
+     "vs_gate_timer": {
+      "primary": 25.79864759660847,
+      "primary_task_ci": [
+       18.977264574364636,
+       29.238544674126572
+      ],
+      "primary_scene_ci": [
+       23.53003019359569,
+       27.653980728472686
+      ],
+      "at5": 26.89078349777713,
+      "at5_task_ci": [
+       18.221127874972886,
+       30.039677733968343
+      ],
+      "at10": 26.813569583967798,
+      "at10_task_ci": [
+       18.949377152514888,
+       30.490748287794034
+      ]
+     },
+     "fpr": 16.100443887556253,
+     "tpr": 60.11618054842354,
+     "far_sd": 21.732113153424166,
+     "far_max": 63.262310606060595,
+     "run25": 72.58313283216839,
+     "run25_task_ci": [
+      67.83152853534034,
+      76.77438328496082
+     ],
+     "paper": 74.52821583262522,
+     "paper_task_ci": [
+      65.71287173864987,
+      79.79986259967993
+     ],
+     "loss_at_budget10": 9.580477319598035,
+     "saved_at_budget10": 61.0147840063561
+    }
+   },
+   "gate_timer": {
+    "libero_10": {
+     "level": 19.03222292035949,
+     "vs_actprobe": {
+      "primary": -21.49296567990054,
+      "primary_task_ci": [
+       -25.840965904431815,
+       -11.226891370451815
+      ],
+      "primary_scene_ci": [
+       -25.828003084528273,
+       -14.982162343669055
+      ],
+      "at5": -22.588405797372737,
+      "at5_task_ci": [
+       -25.737505409806953,
+       -9.307073492960697
+      ],
+      "at10": -17.59606717908163,
+      "at10_task_ci": [
+       -28.921091448302622,
+       -9.459005781572044
+      ]
+     },
+     "vs_stac_single": {
+      "primary": -22.032905728032166,
+      "primary_task_ci": [
+       -31.79137552952385,
+       -11.359038367601364
+      ],
+      "primary_scene_ci": [
+       -28.86024322073828,
+       -18.123463427782653
+      ],
+      "at5": -22.320958751887737,
+      "at5_task_ci": [
+       -32.0110113409991,
+       -11.38222830726648
+      ],
+      "at10": -25.351010847059158,
+      "at10_task_ci": [
+       -34.83820018381082,
+       -8.685524712055953
+      ]
+     },
+     "loss_at_budget10": 11.773255813953488,
+     "saved_at_budget10": 28.237179487179485
+    },
+    "libero_spatial": {
+     "level": 32.21210040277273,
+     "vs_actprobe": {
+      "primary": -10.377109452900788,
+      "primary_task_ci": [
+       -30.721322098172447,
+       1.1333510523237478
+      ],
+      "primary_scene_ci": [
+       -13.15586094044848,
+       -6.737445757312185
+      ],
+      "at5": -10.073934814172631,
+      "at5_task_ci": [
+       -34.456545367122914,
+       3.7893233576540912
+      ],
+      "at10": -10.50263739626071,
+      "at10_task_ci": [
+       -31.919103450302757,
+       0.1372610961671403
+      ]
+     },
+     "vs_stac_single": {
+      "primary": -28.124825570654984,
+      "primary_task_ci": [
+       -35.5340736233577,
+       -12.48120508922858
+      ],
+      "primary_scene_ci": [
+       -30.43316055387387,
+       -24.10596554589157
+      ],
+      "at5": -31.65698494143559,
+      "at5_task_ci": [
+       -38.731192146350246,
+       -11.734212297381745
+      ],
+      "at10": -26.26075778059677,
+      "at10_task_ci": [
+       -35.797536576586296,
+       -14.040676529467676
+      ]
+     },
+     "loss_at_budget10": 8.524173027989821,
+     "saved_at_budget10": 36.36363636363637
+    },
+    "libero_goal": {
+     "level": 31.303382710850617,
+     "vs_actprobe": {
+      "primary": -25.637656993582688,
+      "primary_task_ci": [
+       -39.05825955551045,
+       -4.902831167066531
+      ],
+      "primary_scene_ci": [
+       -29.835916391524023,
+       -19.177298618666878
+      ],
+      "at5": -28.815321239571315,
+      "at5_task_ci": [
+       -40.929215767931034,
+       -1.624201032047791
+      ],
+      "at10": -26.65157974244041,
+      "at10_task_ci": [
+       -41.57838301163095,
+       -6.239181435233521
+      ]
+     },
+     "vs_stac_single": {
+      "primary": -27.736712040163162,
+      "primary_task_ci": [
+       -36.4973445669933,
+       -11.054037857856224
+      ],
+      "primary_scene_ci": [
+       -31.691929028972815,
+       -21.432995821524738
+      ],
+      "at5": -28.273465607726283,
+      "at5_task_ci": [
+       -37.599838626677816,
+       -7.168280698901303
+      ],
+      "at10": -30.73277658457574,
+      "at10_task_ci": [
+       -40.359510244848394,
+       -13.005980687226478
+      ]
+     },
+     "loss_at_budget10": 10.983981693363845,
+     "saved_at_budget10": 39.735449735449734
+    },
+    "libero_object": {
+     "level": 36.28563066680159,
+     "vs_actprobe": {
+      "primary": -23.35443737927495,
+      "primary_task_ci": [
+       -30.214505389858388,
+       -9.209008857081246
+      ],
+      "primary_scene_ci": [
+       -27.418007161122645,
+       -18.310790772305324
+      ],
+      "at5": -20.86394557822215,
+      "at5_task_ci": [
+       -29.937235371503874,
+       -0.01211814121275969
+      ],
+      "at10": -25.919049894430053,
+      "at10_task_ci": [
+       -31.022123677793424,
+       -17.602331517934818
+      ]
+     },
+     "vs_stac_single": {
+      "primary": -25.300147047583582,
+      "primary_task_ci": [
+       -28.76459788789465,
+       -20.91429765009398
+      ],
+      "primary_scene_ci": [
+       -28.00006305885005,
+       -22.63745326116178
+      ],
+      "at5": -25.31172469005891,
+      "at5_task_ci": [
+       -28.97230281358698,
+       -21.14151674965908
+      ],
+      "at10": -24.909733123639533,
+      "at10_task_ci": [
+       -30.083549161333174,
+       -20.456643232914978
+      ]
+     },
+     "loss_at_budget10": 4.623655913978495,
+     "saved_at_budget10": 34.285714285714285
+    },
+    "mean4": {
+     "level": 29.708334175196107,
+     "vs_actprobe": {
+      "primary": -20.21554237641474,
+      "primary_task_ci": [
+       -26.18720236660637,
+       -11.974095582169326
+      ],
+      "primary_scene_ci": [
+       -21.90032227698301,
+       -17.173063765391163
+      ],
+      "at5": -20.58540185733471,
+      "at5_task_ci": [
+       -26.73589797913986,
+       -9.553430829789512
+      ],
+      "at10": -20.167333553053197,
+      "at10_task_ci": [
+       -27.61307594985781,
+       -13.496451881395767
+      ]
+     },
+     "vs_stac_single": {
+      "primary": -25.79864759660847,
+      "primary_task_ci": [
+       -29.238544674126572,
+       -18.977264574364646
+      ],
+      "primary_scene_ci": [
+       -27.65398072847269,
+       -23.53003019359569
+      ],
+      "at5": -26.89078349777713,
+      "at5_task_ci": [
+       -30.039677733968347,
+       -18.22112787497289
+      ],
+      "at10": -26.813569583967798,
+      "at10_task_ci": [
+       -30.490748287794037,
+       -18.949377152514888
+      ]
+     },
+     "loss_at_budget10": 8.976266612321412,
+     "saved_at_budget10": 34.65549496799497
+    }
+   }
+  },
+  "C": {
+   "all_gbt": {
+    "libero_10": {
+     "level": 42.41687190584248,
+     "vs_actprobe": {
+      "primary": 2.0685944591665435,
+      "primary_task_ci": [
+       -3.6180612469564966,
+       8.426805929545202
+      ],
+      "primary_scene_ci": [
+       -5.229802144269873,
+       8.806070656424085
+      ],
+      "at5": 1.1969186371207599,
+      "at5_task_ci": [
+       -4.148893392736803,
+       12.33646925875834
+      ],
+      "at10": 16.925659431920216,
+      "at10_task_ci": [
+       -9.60413161195663,
+       11.441959563971915
+      ]
+     },
+     "vs_stac_single": {
+      "primary": 6.761632480441393,
+      "primary_task_ci": [
+       -3.6077419680293175,
+       11.4219788748598
+      ],
+      "primary_scene_ci": [
+       -3.8221006715053165,
+       12.64952450835681
+      ],
+      "at5": 5.140408129755528,
+      "at5_task_ci": [
+       -4.692899886539553,
+       13.18435263436373
+      ],
+      "at10": 17.410755249865467,
+      "at10_task_ci": [
+       -9.199605893246916,
+       16.112407318273487
+      ]
+     },
+     "vs_gate_timer": {
+      "primary": 26.26955956147301,
+      "primary_task_ci": [
+       17.030086259016407,
+       35.408621876224295
+      ],
+      "primary_scene_ci": [
+       22.154628646452803,
+       34.3556556460828
+      ],
+      "at5": 28.181747337731405,
+      "at5_task_ci": [
+       15.002148414830993,
+       36.81317696569125
+      ],
+      "at10": 33.38655928025713,
+      "at10_task_ci": [
+       13.533739495826271,
+       38.084757275921284
+      ]
+     },
+     "loss_at_budget10": 10.029069767441861,
+     "saved_at_budget10": 54.333333333333336,
+     "fpr": 32.122093023255815,
+     "tpr": 53.205128205128204,
+     "far_sd": 36.10874650201503,
+     "far_max": 100.0,
+     "n_tasks_far": 10,
+     "run25": 68.38762957056612,
+     "paper": 67.929004822901
+    },
+    "libero_spatial": {
+     "level": 60.779198204802206,
+     "vs_actprobe": {
+      "primary": 13.01214724439668,
+      "primary_task_ci": [
+       2.1697717437302964,
+       28.092592857373752
+      ],
+      "primary_scene_ci": [
+       8.659206428143436,
+       20.127946866529566
+      ],
+      "at5": 14.489066629202654,
+      "at5_task_ci": [
+       1.7869588675491477,
+       30.655693441559
+      ],
+      "at10": 11.329886728527228,
+      "at10_task_ci": [
+       1.116552253341412,
+       26.82498496748833
+      ]
+     },
+     "vs_stac_single": {
+      "primary": 2.2616957489764267,
+      "primary_task_ci": [
+       -1.772701035029381,
+       11.514257865570613
+      ],
+      "primary_scene_ci": [
+       -1.7550237592715117,
+       7.842214054012903
+      ],
+      "at5": 2.148616208958984,
+      "at5_task_ci": [
+       -4.5715108442963945,
+       13.780738549767708
+      ],
+      "at10": 1.8445210853256881,
+      "at10_task_ci": [
+       -1.516649710889802,
+       11.874549974591744
+      ]
+     },
+     "vs_gate_timer": {
+      "primary": 31.66116812987774,
+      "primary_task_ci": [
+       13.071392005292678,
+       37.772543539192085
+      ],
+      "primary_scene_ci": [
+       26.66889569559522,
+       33.83226586565366
+      ],
+      "at5": 34.43404413684545,
+      "at5_task_ci": [
+       11.897543781413196,
+       40.626619782592094
+      ],
+      "at10": 29.503542219063785,
+      "at10_task_ci": [
+       12.231909790954665,
+       38.640892808910536
+      ]
+     },
+     "loss_at_budget10": 23.02798982188295,
+     "saved_at_budget10": 66.37638062871707,
+     "fpr": 25.19083969465649,
+     "tpr": 53.271028037383175,
+     "far_sd": 36.910399187970896,
+     "far_max": 100.0,
+     "n_tasks_far": 10,
+     "run25": 61.41994266994267,
+     "paper": 63.5070214338507
+    },
+    "libero_goal": {
+     "level": 61.75645426316185,
+     "vs_actprobe": {
+      "primary": 13.250117851091058,
+      "primary_task_ci": [
+       -1.328062865912604,
+       33.937018100336275
+      ],
+      "primary_scene_ci": [
+       7.4478569238182635,
+       16.413181583728615
+      ],
+      "at5": 7.188297542120054,
+      "at5_task_ci": [
+       -2.9125864240042905,
+       36.30932398389882
+      ],
+      "at10": 15.659479717914358,
+      "at10_task_ci": [
+       -2.1697812003508408,
+       34.52334790900543
+      ]
+     },
+     "vs_stac_single": {
+      "primary": 4.481127417168687,
+      "primary_task_ci": [
+       -3.1507559462241668,
+       8.125633747358343
+      ],
+      "primary_scene_ci": [
+       -1.4020233702039435,
+       7.345211157261575
+      ],
+      "at5": 0.3825396826414149,
+      "at5_task_ci": [
+       -8.08222806742083,
+       10.187537397541247
+      ],
+      "at10": 5.5838813305004535,
+      "at10_task_ci": [
+       -4.190413418429427,
+       12.277585884708612
+      ]
+     },
+     "vs_gate_timer": {
+      "primary": 23.518961228974703,
+      "primary_task_ci": [
+       8.97454064377436,
+       34.59738924605083
+      ],
+      "primary_scene_ci": [
+       16.900801497451866,
+       27.25780461786664
+      ],
+      "at5": 21.58602552059105,
+      "at5_task_ci": [
+       2.720193327152718,
+       34.180865604117535
+      ],
+      "at10": 25.93726268276191,
+      "at10_task_ci": [
+       13.03389935726991,
+       38.15136713461407
+      ]
+     },
+     "loss_at_budget10": 18.64988558352403,
+     "saved_at_budget10": 74.02116402116403,
+     "fpr": 10.869565217391305,
+     "tpr": 73.01587301587301,
+     "far_sd": 10.720380541186698,
+     "far_max": 37.66233766233766,
+     "n_tasks_far": 10,
+     "run25": 79.96536972906905,
+     "paper": 82.9235103132162
+    },
+    "libero_object": {
+     "level": 64.53952985678475,
+     "vs_actprobe": {
+      "primary": 0.7105113613401229,
+      "primary_task_ci": [
+       -2.2117927152404318,
+       4.693797753121071
+      ],
+      "primary_scene_ci": [
+       -1.8813761273140883,
+       3.277353488370453
+      ],
+      "at5": 0.845119297570136,
+      "at5_task_ci": [
+       -3.68712596520212,
+       6.668584721110389
+      ],
+      "at10": 0.47941702095037897,
+      "at10_task_ci": [
+       -1.7689410049225176,
+       4.975592701268093
+      ]
+     },
+     "vs_stac_single": {
+      "primary": 3.212072186896655,
+      "primary_task_ci": [
+       1.0972176963330038,
+       5.234525841279279
+      ],
+      "primary_scene_ci": [
+       0.7667424686075613,
+       4.998056840838323
+      ],
+      "at5": 1.964485794279689,
+      "at5_task_ci": [
+       -0.9720127871093657,
+       6.108621853438867
+      ],
+      "at10": 3.889030612604529,
+      "at10_task_ci": [
+       1.8959264582787663,
+       6.392386824584598
+      ]
+     },
+     "vs_gate_timer": {
+      "primary": 27.92808401955547,
+      "primary_task_ci": [
+       23.6352120165887,
+       31.91863497519724
+      ],
+      "primary_scene_ci": [
+       24.0414646928214,
+       31.027119899619098
+      ],
+      "at5": 26.603153456585915,
+      "at5_task_ci": [
+       21.57064611953154,
+       31.399107166054605
+      ],
+      "at10": 28.68704212457584,
+      "at10_task_ci": [
+       24.705908767806797,
+       33.29516229596439
+      ]
+     },
+     "loss_at_budget10": 12.688172043010752,
+     "saved_at_budget10": 70.25510204081633,
+     "fpr": 10.53763440860215,
+     "tpr": 58.57142857142857,
+     "far_sd": 11.826434502866052,
+     "far_max": 37.0,
+     "n_tasks_far": 10,
+     "run25": 82.57479312539783,
+     "paper": 81.8364818829359
+    },
+    "mean4": {
+     "level": 57.373013557647816,
+     "vs_actprobe": {
+      "primary": 7.260342728998598,
+      "primary_task_ci": [
+       2.464549902556522,
+       13.479303126821822
+      ],
+      "primary_scene_ci": [
+       4.414900642732097,
+       9.71433199026242
+      ],
+      "at5": 5.929850526503401,
+      "at5_task_ci": [
+       2.0690374982982207,
+       14.994210434572391
+      ],
+      "at10": 11.098610724828042,
+      "at10_task_ci": [
+       1.3785382017767502,
+       13.194943094984476
+      ]
+     },
+     "vs_stac_single": {
+      "primary": 4.179131958370789,
+      "primary_task_ci": [
+       0.3894483948819894,
+       6.072097167971572
+      ],
+      "primary_scene_ci": [
+       0.6840461894627035,
+       5.8583341576859915
+      ],
+      "at5": 2.4090124539089075,
+      "at5_task_ci": [
+       -1.046861140395486,
+       7.133249412674823
+      ],
+      "at10": 7.182047069574033,
+      "at10_task_ci": [
+       -0.4167973576235573,
+       7.2564842275963715
+      ]
+     },
+     "vs_gate_timer": {
+      "primary": 27.34444323497023,
+      "primary_task_ci": [
+       20.638653575270656,
+       30.75182060602897
+      ],
+      "primary_scene_ci": [
+       24.691459804515915,
+       29.402121515176347
+      ],
+      "at5": 27.701242612938458,
+      "at5_task_ci": [
+       19.217002378243684,
+       31.257648109698135
+      ],
+      "at10": 29.378601576664657,
+      "at10_task_ci": [
+       20.581918817812216,
+       32.11073576578714
+      ]
+     },
+     "fpr": 19.68003308597644,
+     "tpr": 59.51586445745323,
+     "far_sd": 23.891490183509667,
+     "far_max": 68.66558441558442,
+     "run25": 73.08693377374392,
+     "run25_task_ci": [
+      69.00463204446642,
+      76.84623262927454
+     ],
+     "paper": 74.04900461322596,
+     "paper_task_ci": [
+      65.13927198577197,
+      80.80868832891532
+     ],
+     "loss_at_budget10": 16.098779303964896,
+     "saved_at_budget10": 66.24649500600769
+    }
+   },
+   "actprobe": {
+    "libero_10": {
+     "level": 40.34827744667594,
+     "vs_stac_single": {
+      "primary": 4.693038021274848,
+      "primary_task_ci": [
+       -6.442587478787832,
+       8.209568585864847
+      ],
+      "primary_scene_ci": [
+       -6.121963182281041,
+       10.978308274336435
+      ],
+      "at5": 3.943489492634768,
+      "at5_task_ci": [
+       -10.528112796080837,
+       8.583235360773232
+      ],
+      "at10": 0.4850958179452505,
+      "at10_task_ci": [
+       -8.220401810596737,
+       13.932236047994392
+      ]
+     },
+     "vs_gate_timer": {
+      "primary": 24.200965102306462,
+      "primary_task_ci": [
+       14.731618539239376,
+       31.544305239886903
+      ],
+      "primary_scene_ci": [
+       19.436405906388448,
+       32.71237040859418
+      ],
+      "at5": 26.984828700610645,
+      "at5_task_ci": [
+       10.690916725494661,
+       31.580570971942286
+      ],
+      "at10": 16.46089984833691,
+      "at10_task_ci": [
+       13.029031029646065,
+       34.9226692515693
+      ]
+     },
+     "loss_at_budget10": 12.645348837209303,
+     "saved_at_budget10": 55.19871794871795,
+     "fpr": 65.11627906976744,
+     "tpr": 84.2948717948718,
+     "far_sd": 46.05073513917289,
+     "far_max": 100.0,
+     "n_tasks_far": 10,
+     "run25": 69.75737555530243,
+     "paper": 66.8931182907224
+    },
+    "libero_spatial": {
+     "level": 47.76705096040554,
+     "vs_stac_single": {
+      "primary": -10.750451495420254,
+      "primary_task_ci": [
+       -26.536442788221112,
+       1.1284072638183043
+      ],
+      "primary_scene_ci": [
+       -18.390439848900087,
+       -4.882129650921987
+      ],
+      "at5": -12.34045042024367,
+      "at5_task_ci": [
+       -29.33443878764992,
+       2.543188158891794
+      ],
+      "at10": -9.48536564320154,
+      "at10_task_ci": [
+       -25.676728228996975,
+       2.714897255090675
+      ]
+     },
+     "vs_gate_timer": {
+      "primary": 18.649020885481065,
+      "primary_task_ci": [
+       -3.6506655680419637,
+       29.908039661684803
+      ],
+      "primary_scene_ci": [
+       10.36324467470921,
+       21.68214328717822
+      ],
+      "at5": 19.944977507642797,
+      "at5_task_ci": [
+       -6.781392819500571,
+       29.814427252872516
+      ],
+      "at10": 18.173655490536557,
+      "at10_task_ci": [
+       -1.9891805349122083,
+       31.478594839000877
+      ]
+     },
+     "loss_at_budget10": 35.75063613231552,
+     "saved_at_budget10": 66.05777400169923,
+     "fpr": 35.24173027989822,
+     "tpr": 50.467289719626166,
+     "far_sd": 50.525918765775224,
+     "far_max": 100.0,
+     "n_tasks_far": 10,
+     "run25": 56.30118755118755,
+     "paper": 65.48410938654841
+    },
+    "libero_goal": {
+     "level": 48.50633641207079,
+     "vs_stac_single": {
+      "primary": -8.768990433922365,
+      "primary_task_ci": [
+       -31.80924522258976,
+       2.5092112566754006
+      ],
+      "primary_scene_ci": [
+       -13.847058427225704,
+       -3.655430790960895
+      ],
+      "at5": -6.805757859478639,
+      "at5_task_ci": [
+       -34.01563373061705,
+       6.2721285558955175
+      ],
+      "at10": -10.075598387413905,
+      "at10_task_ci": [
+       -31.905487746592772,
+       3.128696660118395
+      ]
+     },
+     "vs_gate_timer": {
+      "primary": 10.26884337788365,
+      "primary_task_ci": [
+       -17.610426331926046,
+       28.32565992635819
+      ],
+      "primary_scene_ci": [
+       5.387772049374161,
+       15.338632379910003
+      ],
+      "at5": 14.397727978470996,
+      "at5_task_ci": [
+       -21.13284390932096,
+       28.60466234361553
+      ],
+      "at10": 10.277782964847553,
+      "at10_task_ci": [
+       -15.782777041648117,
+       30.803052294155517
+      ]
+     },
+     "loss_at_budget10": 28.14645308924485,
+     "saved_at_budget10": 66.66666666666667,
+     "fpr": 24.37070938215103,
+     "tpr": 43.65079365079365,
+     "far_sd": 40.87377605682182,
+     "far_max": 100.0,
+     "n_tasks_far": 10,
+     "run25": 77.50050926869017,
+     "paper": 63.746180290297936
+    },
+    "libero_object": {
+     "level": 63.82901849544463,
+     "vs_stac_single": {
+      "primary": 2.501560825556533,
+      "primary_task_ci": [
+       -1.579738631303753,
+       6.093543031211771
+      ],
+      "primary_scene_ci": [
+       -0.34095596646393017,
+       4.754571628751176
+      ],
+      "at5": 1.119366496709553,
+      "at5_task_ci": [
+       -4.268737023233466,
+       6.834470298264938
+      ],
+      "at10": 3.40961359165415,
+      "at10_task_ci": [
+       -1.7449596250109285,
+       6.455425419670584
+      ]
+     },
+     "vs_gate_timer": {
+      "primary": 27.21757265821535,
+      "primary_task_ci": [
+       22.205244916573495,
+       31.263124966482955
+      ],
+      "primary_scene_ci": [
+       23.091832655923994,
+       30.57382081017973
+      ],
+      "at5": 25.75803415901578,
+      "at5_task_ci": [
+       19.59327926383706,
+       30.92348936860227
+      ],
+      "at10": 28.20762510362546,
+      "at10_task_ci": [
+       23.696421918570095,
+       31.7758825142654
+      ]
+     },
+     "loss_at_budget10": 30.86021505376344,
+     "saved_at_budget10": 77.44897959183673,
+     "fpr": 16.774193548387096,
+     "tpr": 44.285714285714285,
+     "far_sd": 30.13575754829865,
+     "far_max": 100.0,
+     "n_tasks_far": 10,
+     "run25": 71.05346912794398,
+     "paper": 74.92257664911737
+    },
+    "mean4": {
+     "level": 50.11267082864922,
+     "vs_stac_single": {
+      "primary": -3.0812107706278105,
+      "primary_task_ci": [
+       -10.661235804426134,
+       0.798540164414338
+      ],
+      "primary_scene_ci": [
+       -6.797760971291354,
+       -0.746636352545565
+      ],
+      "at5": -3.5208380725944934,
+      "at5_task_ci": [
+       -11.989206923803978,
+       1.321347382351212
+      ],
+      "at10": -3.9165636552540093,
+      "at10_task_ci": [
+       -10.061912330710328,
+       1.8210465434119907
+      ]
+     },
+     "vs_gate_timer": {
+      "primary": 20.08410050597163,
+      "primary_task_ci": [
+       10.715677274030373,
+       25.353777545189182
+      ],
+      "primary_scene_ci": [
+       17.344949912808605,
+       22.702937139928455
+      ],
+      "at5": 21.771392086435057,
+      "at5_task_ci": [
+       8.872825348987407,
+       25.048292840528404
+      ],
+      "at10": 18.279990851836615,
+      "at10_task_ci": [
+       11.68112584087212,
+       26.908528845407755
+      ]
+     },
+     "fpr": 35.37572807005095,
+     "tpr": 55.67466736275147,
+     "far_sd": 41.896546877517146,
+     "far_max": 100.0,
+     "run25": 68.65313537578103,
+     "run25_task_ci": [
+      63.702851799934535,
+      74.01627037382123
+     ],
+     "paper": 67.76149615417152,
+     "paper_task_ci": [
+      59.48555440637964,
+      75.11009899859258
+     ],
+     "loss_at_budget10": 26.85066327813328,
+     "saved_at_budget10": 66.34303455223015
+    }
+   },
+   "stac_single": {
+    "libero_10": {
+     "level": 35.65523942540109,
+     "vs_actprobe": {
+      "primary": -4.693038021274848,
+      "primary_task_ci": [
+       -8.20956858586486,
+       6.4425874787878294
+      ],
+      "primary_scene_ci": [
+       -10.978308274336435,
+       6.12196318228104
+      ],
+      "at5": -3.943489492634768,
+      "at5_task_ci": [
+       -8.583235360773248,
+       10.528112796080828
+      ],
+      "at10": -0.4850958179452505,
+      "at10_task_ci": [
+       -13.932236047994397,
+       8.220401810596732
+      ]
+     },
+     "vs_gate_timer": {
+      "primary": 19.50792708103162,
+      "primary_task_ci": [
+       13.429587481204504,
+       34.743074557302194
+      ],
+      "primary_scene_ci": [
+       16.74464313368936,
+       32.40608146840962
+      ],
+      "at5": 23.041339207975877,
+      "at5_task_ci": [
+       12.482283272310482,
+       34.88845784324062
+      ],
+      "at10": 15.97580403039166,
+      "at10_task_ci": [
+       11.139732300846207,
+       37.53363884604556
+      ]
+     },
+     "loss_at_budget10": 15.116279069767442,
+     "saved_at_budget10": 49.68589743589744,
+     "fpr": 41.27906976744186,
+     "tpr": 73.71794871794872,
+     "far_sd": 30.992780856756173,
+     "far_max": 83.63636363636363,
+     "n_tasks_far": 10,
+     "run25": 69.71181227930288,
+     "paper": 70.43250531556293
+    },
+    "libero_spatial": {
+     "level": 58.51750245582578,
+     "vs_actprobe": {
+      "primary": 10.750451495420254,
+      "primary_task_ci": [
+       -1.1284072638183207,
+       26.536442788221095
+      ],
+      "primary_scene_ci": [
+       4.882129650921986,
+       18.390439848900087
+      ],
+      "at5": 12.34045042024367,
+      "at5_task_ci": [
+       -2.543188158891805,
+       29.334438787649916
+      ],
+      "at10": 9.48536564320154,
+      "at10_task_ci": [
+       -2.714897255090679,
+       25.676728228996964
+      ]
+     },
+     "vs_gate_timer": {
+      "primary": 29.39947238090132,
+      "primary_task_ci": [
+       10.820342427866098,
+       36.430231462245814
+      ],
+      "primary_scene_ci": [
+       22.869743347885304,
+       31.97139845885105
+      ],
+      "at5": 32.28542792788647,
+      "at5_task_ci": [
+       9.972546328993625,
+       38.98762739494169
+      ],
+      "at10": 27.659021133738097,
+      "at10_task_ci": [
+       9.17442381730211,
+       37.57917585365344
+      ]
+     },
+     "loss_at_budget10": 13.358778625954198,
+     "saved_at_budget10": 63.14783347493628,
+     "fpr": 1.272264631043257,
+     "tpr": 45.794392523364486,
+     "far_sd": 31.449363722243746,
+     "far_max": 100.0,
+     "n_tasks_far": 10,
+     "run25": 62.633087633087634,
+     "paper": 72.02512934220252
+    },
+    "libero_goal": {
+     "level": 57.27532684599316,
+     "vs_actprobe": {
+      "primary": 8.768990433922365,
+      "primary_task_ci": [
+       -2.5092112566754015,
+       31.80924522258971
+      ],
+      "primary_scene_ci": [
+       3.655430790960889,
+       13.847058427225699
+      ],
+      "at5": 6.805757859478639,
+      "at5_task_ci": [
+       -6.272128555895526,
+       34.015633730617026
+      ],
+      "at10": 10.075598387413905,
+      "at10_task_ci": [
+       -3.128696660118409,
+       31.905487746592726
+      ]
+     },
+     "vs_gate_timer": {
+      "primary": 19.03783381180602,
+      "primary_task_ci": [
+       8.891311286828774,
+       31.56181557221104
+      ],
+      "primary_scene_ci": [
+       12.708664329665089,
+       24.893672437331492
+      ],
+      "at5": 21.203485837949636,
+      "at5_task_ci": [
+       2.0578573955451,
+       31.86311734820586
+      ],
+      "at10": 20.353381352261458,
+      "at10_task_ci": [
+       7.780312309967782,
+       35.84536354403283
+      ]
+     },
+     "loss_at_budget10": 17.734553775743706,
+     "saved_at_budget10": 68.41269841269842,
+     "fpr": 10.755148741418765,
+     "tpr": 66.66666666666667,
+     "far_sd": 11.655563052328654,
+     "far_max": 35.41666666666667,
+     "n_tasks_far": 10,
+     "run25": 79.74129150539825,
+     "paper": 80.50038197097021
+    },
+    "libero_object": {
+     "level": 61.327457669888105,
+     "vs_actprobe": {
+      "primary": -2.501560825556533,
+      "primary_task_ci": [
+       -6.093543031211775,
+       1.5797386313037496
+      ],
+      "primary_scene_ci": [
+       -4.754571628751177,
+       0.3409559664639266
+      ],
+      "at5": -1.119366496709553,
+      "at5_task_ci": [
+       -6.834470298264939,
+       4.26873702323346
+      ],
+      "at10": -3.40961359165415,
+      "at10_task_ci": [
+       -6.455425419670585,
+       1.7449596250109247
+      ]
+     },
+     "vs_gate_timer": {
+      "primary": 24.716011832658822,
+      "primary_task_ci": [
+       21.158212189035286,
+       27.918254855527277
+      ],
+      "primary_scene_ci": [
+       21.85388612877962,
+       27.43268367323598
+      ],
+      "at5": 24.638667662306226,
+      "at5_task_ci": [
+       20.41811722535108,
+       27.568384437148538
+      ],
+      "at10": 24.79801151197131,
+      "at10_task_ci": [
+       21.16179608361219,
+       29.385517432925322
+      ]
+     },
+     "loss_at_budget10": 11.290322580645162,
+     "saved_at_budget10": 64.08163265306122,
+     "fpr": 11.720430107526882,
+     "tpr": 54.285714285714285,
+     "far_sd": 12.646723615259992,
+     "far_max": 32.95454545454545,
+     "n_tasks_far": 10,
+     "run25": 78.24633991088479,
+     "paper": 75.15484670176525
+    },
+    "mean4": {
+     "level": 53.19388159927704,
+     "vs_actprobe": {
+      "primary": 3.0812107706278105,
+      "primary_task_ci": [
+       -0.7985401644143411,
+       10.661235804426132
+      ],
+      "primary_scene_ci": [
+       0.7466363525455644,
+       6.797760971291352
+      ],
+      "at5": 3.5208380725944934,
+      "at5_task_ci": [
+       -1.3213473823512139,
+       11.989206923803977
+      ],
+      "at10": 3.9165636552540093,
+      "at10_task_ci": [
+       -1.8210465434119911,
+       10.061912330710319
+      ]
+     },
+     "vs_gate_timer": {
+      "primary": 23.16531127659945,
+      "primary_task_ci": [
+       17.639282091926418,
+       27.79356417776442
+      ],
+      "primary_scene_ci": [
+       20.964317029443873,
+       26.800142730833823
+      ],
+      "at5": 25.29223015902955,
+      "at5_task_ci": [
+       16.186926303190813,
+       28.570044408682065
+      ],
+      "at10": 22.196554507090624,
+      "at10_task_ci": [
+       17.237624154050657,
+       29.573118349522122
+      ]
+     },
+     "fpr": 16.256728311857692,
+     "tpr": 60.11618054842354,
+     "far_sd": 21.68610781164714,
+     "far_max": 63.00189393939394,
+     "run25": 72.58313283216839,
+     "run25_task_ci": [
+      67.83152853534034,
+      76.77438328496082
+     ],
+     "paper": 74.52821583262522,
+     "paper_task_ci": [
+      65.71287173864987,
+      79.79986259967993
+     ],
+     "loss_at_budget10": 14.374983513027626,
+     "saved_at_budget10": 61.33201549414834
+    }
+   },
+   "gate_timer": {
+    "libero_10": {
+     "level": 16.147312344369467,
+     "vs_actprobe": {
+      "primary": -24.200965102306462,
+      "primary_task_ci": [
+       -31.544305239886903,
+       -14.731618539239381
+      ],
+      "primary_scene_ci": [
+       -32.71237040859418,
+       -19.436405906388448
+      ],
+      "at5": -26.984828700610645,
+      "at5_task_ci": [
+       -31.58057097194229,
+       -10.690916725494679
+      ],
+      "at10": -16.46089984833691,
+      "at10_task_ci": [
+       -34.9226692515693,
+       -13.029031029646074
+      ]
+     },
+     "vs_stac_single": {
+      "primary": -19.50792708103162,
+      "primary_task_ci": [
+       -34.74307455730221,
+       -13.42958748120452
+      ],
+      "primary_scene_ci": [
+       -32.406081468409624,
+       -16.74464313368937
+      ],
+      "at5": -23.041339207975877,
+      "at5_task_ci": [
+       -34.88845784324062,
+       -12.482283272310488
+      ],
+      "at10": -15.97580403039166,
+      "at10_task_ci": [
+       -37.53363884604556,
+       -11.139732300846216
+      ]
+     },
+     "loss_at_budget10": 13.226744186046512,
+     "saved_at_budget10": 29.66025641025641
+    },
+    "libero_spatial": {
+     "level": 29.118030074924473,
+     "vs_actprobe": {
+      "primary": -18.649020885481065,
+      "primary_task_ci": [
+       -29.908039661684807,
+       3.6506655680418754
+      ],
+      "primary_scene_ci": [
+       -21.682143287178224,
+       -10.363244674709218
+      ],
+      "at5": -19.944977507642797,
+      "at5_task_ci": [
+       -29.814427252872523,
+       6.78139281950057
+      ],
+      "at10": -18.173655490536557,
+      "at10_task_ci": [
+       -31.47859483900089,
+       1.989180534912204
+      ]
+     },
+     "vs_stac_single": {
+      "primary": -29.39947238090132,
+      "primary_task_ci": [
+       -36.430231462245814,
+       -10.820342427866102
+      ],
+      "primary_scene_ci": [
+       -31.971398458851052,
+       -22.869743347885304
+      ],
+      "at5": -32.28542792788647,
+      "at5_task_ci": [
+       -38.9876273949417,
+       -9.972546328993632
+      ],
+      "at10": -27.659021133738097,
+      "at10_task_ci": [
+       -37.57917585365348,
+       -9.174423817302111
+      ]
+     },
+     "loss_at_budget10": 11.959287531806616,
+     "saved_at_budget10": 36.066270178419714
+    },
+    "libero_goal": {
+     "level": 38.237493034187146,
+     "vs_actprobe": {
+      "primary": -10.26884337788365,
+      "primary_task_ci": [
+       -28.32565992635819,
+       17.610426331926014
+      ],
+      "primary_scene_ci": [
+       -15.338632379910006,
+       -5.387772049374163
+      ],
+      "at5": -14.397727978470996,
+      "at5_task_ci": [
+       -28.604662343615562,
+       21.13284390932093
+      ],
+      "at10": -10.277782964847553,
+      "at10_task_ci": [
+       -30.803052294155528,
+       15.78277704164811
+      ]
+     },
+     "vs_stac_single": {
+      "primary": -19.03783381180602,
+      "primary_task_ci": [
+       -31.561815572211053,
+       -8.89131128682878
+      ],
+      "primary_scene_ci": [
+       -24.893672437331492,
+       -12.708664329665115
+      ],
+      "at5": -21.203485837949636,
+      "at5_task_ci": [
+       -31.863117348205872,
+       -2.0578573955451107
+      ],
+      "at10": -20.353381352261458,
+      "at10_task_ci": [
+       -35.845363544032836,
+       -7.780312309967792
+      ]
+     },
+     "loss_at_budget10": 15.903890160183066,
+     "saved_at_budget10": 49.41798941798942
+    },
+    "libero_object": {
+     "level": 36.61144583722928,
+     "vs_actprobe": {
+      "primary": -27.21757265821535,
+      "primary_task_ci": [
+       -31.263124966482955,
+       -22.205244916573495
+      ],
+      "primary_scene_ci": [
+       -30.57382081017973,
+       -23.091832655923998
+      ],
+      "at5": -25.75803415901578,
+      "at5_task_ci": [
+       -30.92348936860227,
+       -19.593279263837065
+      ],
+      "at10": -28.20762510362546,
+      "at10_task_ci": [
+       -31.7758825142654,
+       -23.696421918570095
+      ]
+     },
+     "vs_stac_single": {
+      "primary": -24.716011832658822,
+      "primary_task_ci": [
+       -27.91825485552728,
+       -21.158212189035286
+      ],
+      "primary_scene_ci": [
+       -27.43268367323598,
+       -21.85388612877962
+      ],
+      "at5": -24.638667662306226,
+      "at5_task_ci": [
+       -27.568384437148538,
+       -20.41811722535108
+      ],
+      "at10": -24.79801151197131,
+      "at10_task_ci": [
+       -29.385517432925322,
+       -21.16179608361219
+      ]
+     },
+     "loss_at_budget10": 9.13978494623656,
+     "saved_at_budget10": 37.857142857142854
+    },
+    "mean4": {
+     "level": 30.028570322677595,
+     "vs_actprobe": {
+      "primary": -20.08410050597163,
+      "primary_task_ci": [
+       -25.353777545189185,
+       -10.715677274030373
+      ],
+      "primary_scene_ci": [
+       -22.702937139928455,
+       -17.344949912808612
+      ],
+      "at5": -21.771392086435057,
+      "at5_task_ci": [
+       -25.048292840528404,
+       -8.87282534898741
+      ],
+      "at10": -18.279990851836615,
+      "at10_task_ci": [
+       -26.90852884540777,
+       -11.681125840872125
+      ]
+     },
+     "vs_stac_single": {
+      "primary": -23.16531127659945,
+      "primary_task_ci": [
+       -27.793564177764424,
+       -17.63928209192642
+      ],
+      "primary_scene_ci": [
+       -26.800142730833826,
+       -20.964317029443876
+      ],
+      "at5": -25.29223015902955,
+      "at5_task_ci": [
+       -28.57004440868207,
+       -16.186926303190813
+      ],
+      "at10": -22.196554507090624,
+      "at10_task_ci": [
+       -29.573118349522122,
+       -17.23762415405066
+      ]
+     },
+     "loss_at_budget10": 12.557426706068188,
+     "saved_at_budget10": 38.2504147159521
+    }
+   }
+  },
+  "T": {
+   "all_gbt": {
+    "libero_10": {
+     "level": 45.851278795703976,
+     "vs_actprobe": {
+      "primary": 2.6775582165818377,
+      "primary_task_ci": [
+       -5.49842138449995,
+       10.28034059536946
+      ],
+      "primary_scene_ci": [
+       -1.0656875918978383,
+       6.85170304980736
+      ],
+      "at5": 8.229018427531017,
+      "at5_task_ci": [
+       -2.084393762522008,
+       16.92836987158396
+      ],
+      "at10": -2.1898589055304214,
+      "at10_task_ci": [
+       -9.755871646096816,
+       7.394089999778301
+      ]
+     },
+     "vs_stac_single": {
+      "primary": 0.6014675910792808,
+      "primary_task_ci": [
+       -3.9751389273234983,
+       8.486924155287674
+      ],
+      "primary_scene_ci": [
+       -1.7315520556671233,
+       7.2179857984744045
+      ],
+      "at5": 2.305826891052405,
+      "at5_task_ci": [
+       -4.239773916034215,
+       11.432257212109635
+      ],
+      "at10": -1.033444850811918,
+      "at10_task_ci": [
+       -6.756679568040852,
+       12.671823616577726
+      ]
+     },
+     "vs_gate_timer": {
+      "primary": 29.703966451334498,
+      "primary_task_ci": [
+       10.584505871951228,
+       38.65650446432574
+      ],
+      "primary_scene_ci": [
+       24.656074851409088,
+       33.8714494181473
+      ],
+      "at5": 31.82777538434112,
+      "at5_task_ci": [
+       11.955408731085186,
+       36.65044717820829
+      ],
+      "at10": 28.082666871532613,
+      "at10_task_ci": [
+       8.884972599169922,
+       42.540265787216455
+      ]
+     },
+     "loss_at_budget10": 13.517441860465116,
+     "saved_at_budget10": 52.12179487179487,
+     "fpr": 34.593023255813954,
+     "tpr": 52.243589743589745,
+     "far_sd": 30.118249792350827,
+     "far_max": 100.0,
+     "n_tasks_far": 10,
+     "run25": 68.38762957056612,
+     "paper": 67.929004822901
+    },
+    "libero_spatial": {
+     "level": 58.44737137789301,
+     "vs_actprobe": {
+      "primary": 7.956432239660395,
+      "primary_task_ci": [
+       -2.289718911360481,
+       21.233501591811503
+      ],
+      "primary_scene_ci": [
+       4.866093290074166,
+       10.786356618256693
+      ],
+      "at5": 4.1893811110984345,
+      "at5_task_ci": [
+       -7.55246877752104,
+       21.58663711163768
+      ],
+      "at10": 11.102541618438046,
+      "at10_task_ci": [
+       0.4351888350797797,
+       22.43675871547703
+      ]
+     },
+     "vs_stac_single": {
+      "primary": 0.8181277234017047,
+      "primary_task_ci": [
+       -6.60755733537365,
+       15.470086129295655
+      ],
+      "primary_scene_ci": [
+       -1.7028102267085967,
+       3.630172026182469
+      ],
+      "at5": -0.5526185462939637,
+      "at5_task_ci": [
+       -13.478254527314993,
+       18.9914962117733
+      ],
+      "at10": 1.735728298817591,
+      "at10_task_ci": [
+       -4.358863691940123,
+       17.713317470862307
+      ]
+     },
+     "vs_gate_timer": {
+      "primary": 28.35613241812685,
+      "primary_task_ci": [
+       12.698492215722027,
+       38.5015277290194
+      ],
+      "primary_scene_ci": [
+       25.299186685875164,
+       32.04212077584554
+      ],
+      "at5": 26.102143766842378,
+      "at5_task_ci": [
+       8.86904050578242,
+       35.98095434093723
+      ],
+      "at10": 29.987980518433986,
+      "at10_task_ci": [
+       13.601380377736819,
+       45.56200141795956
+      ]
+     },
+     "loss_at_budget10": 29.770992366412212,
+     "saved_at_budget10": 67.50212404418012,
+     "fpr": 22.264631043256998,
+     "tpr": 51.86915887850467,
+     "far_sd": 37.70711428602132,
+     "far_max": 100.0,
+     "n_tasks_far": 10,
+     "run25": 61.41994266994267,
+     "paper": 63.5070214338507
+    },
+    "libero_goal": {
+     "level": 52.55631521111452,
+     "vs_actprobe": {
+      "primary": -9.77015679319312,
+      "primary_task_ci": [
+       -15.870752211254176,
+       4.73416478635507
+      ],
+      "primary_scene_ci": [
+       -14.571353837981142,
+       -4.066154962162036
+      ],
+      "at5": -16.96053080789057,
+      "at5_task_ci": [
+       -21.403057596552955,
+       5.267410316244946
+      ],
+      "at10": -3.908963585637906,
+      "at10_task_ci": [
+       -14.513816332781133,
+       7.995812356475556
+      ]
+     },
+     "vs_stac_single": {
+      "primary": -4.495873980449511,
+      "primary_task_ci": [
+       -8.96687400468759,
+       3.2101216767993024
+      ],
+      "primary_scene_ci": [
+       -8.402575862295443,
+       -1.5651813858855523
+      ],
+      "at5": -5.20805064927945,
+      "at5_task_ci": [
+       -10.656473199306237,
+       6.442654406786176
+      ],
+      "at10": -3.4045927554210564,
+      "at10_task_ci": [
+       -8.817203597011279,
+       3.603676456692787
+      ]
+     },
+     "vs_gate_timer": {
+      "primary": 21.55102420582352,
+      "primary_task_ci": [
+       8.609835141714997,
+       45.13189733404347
+      ],
+      "primary_scene_ci": [
+       17.283005026633425,
+       34.81196945020614
+      ],
+      "at5": 15.050051202691442,
+      "at5_task_ci": [
+       4.510991328874004,
+       40.14973602422969
+      ],
+      "at10": 28.101618424944107,
+      "at10_task_ci": [
+       5.5212441689271445,
+       50.54373878537838
+      ]
+     },
+     "loss_at_budget10": 12.585812356979405,
+     "saved_at_budget10": 67.24867724867725,
+     "fpr": 12.700228832951945,
+     "tpr": 76.19047619047619,
+     "far_sd": 18.014306666493002,
+     "far_max": 63.63636363636363,
+     "n_tasks_far": 10,
+     "run25": 79.96536972906905,
+     "paper": 82.9235103132162
+    },
+    "libero_object": {
+     "level": 62.92368881225011,
+     "vs_actprobe": {
+      "primary": 1.2333606135751751,
+      "primary_task_ci": [
+       -6.153529494477761,
+       5.063852192409513
+      ],
+      "primary_scene_ci": [
+       -2.9141589520690796,
+       3.8492487447872716
+      ],
+      "at5": -2.250939846157763,
+      "at5_task_ci": [
+       -14.432454257101508,
+       12.65645243390467
+      ],
+      "at10": 2.371100163671798,
+      "at10_task_ci": [
+       -1.6439976158608332,
+       6.625391189215206
+      ]
+     },
+     "vs_stac_single": {
+      "primary": 1.7448872464704412,
+      "primary_task_ci": [
+       -3.1403157759543165,
+       4.395893099363823
+      ],
+      "primary_scene_ci": [
+       -0.589830202582261,
+       4.528644819226201
+      ],
+      "at5": 2.345521542050953,
+      "at5_task_ci": [
+       -9.986690918213082,
+       6.515925304136512
+      ],
+      "at10": 4.292625916939869,
+      "at10_task_ci": [
+       -0.6705706755707066,
+       5.441177148544377
+      ]
+     },
+     "vs_gate_timer": {
+      "primary": 26.708551794479913,
+      "primary_task_ci": [
+       18.932594094521317,
+       31.77465626156434
+      ],
+      "primary_scene_ci": [
+       22.915104587464306,
+       30.279222228353742
+      ],
+      "at5": 25.903123444858352,
+      "at5_task_ci": [
+       12.618844458099076,
+       32.19612439284942
+      ],
+      "at10": 29.55137227266858,
+      "at10_task_ci": [
+       23.17050788890422,
+       33.89528064224127
+      ]
+     },
+     "loss_at_budget10": 8.602150537634408,
+     "saved_at_budget10": 65.40816326530613,
+     "fpr": 7.956989247311828,
+     "tpr": 48.57142857142857,
+     "far_sd": 8.05755178883469,
+     "far_max": 20.0,
+     "n_tasks_far": 10,
+     "run25": 82.57479312539783,
+     "paper": 81.8364818829359
+    },
+    "mean4": {
+     "level": 54.94466354924039,
+     "vs_actprobe": {
+      "primary": 0.5242985691560733,
+      "primary_task_ci": [
+       -3.021289047850373,
+       6.10908881830779
+      ],
+      "primary_scene_ci": [
+       -1.5054058584419405,
+       2.622405166067575
+      ],
+      "at5": -1.6982677788547207,
+      "at5_task_ci": [
+       -5.466817462342165,
+       7.307216103957408
+      ],
+      "at10": 1.8437048227353756,
+      "at10_task_ci": [
+       -2.6646041250166568,
+       7.000688422963824
+      ]
+     },
+     "vs_stac_single": {
+      "primary": -0.3328478548745201,
+      "primary_task_ci": [
+       -2.790612237445265,
+       4.440025195216674
+      ],
+      "primary_scene_ci": [
+       -1.6412863890289178,
+       1.7985421017138425
+      ],
+      "at5": -0.27733019061750497,
+      "at5_task_ci": [
+       -4.828983708659032,
+       5.807735233025687
+      ],
+      "at10": 0.3975791523811196,
+      "at10_task_ci": [
+       -2.2811575643846886,
+       5.470331445940619
+      ]
+     },
+     "vs_gate_timer": {
+      "primary": 26.579918717441195,
+      "primary_task_ci": [
+       19.33235413092144,
+       33.276613881085616
+      ],
+      "primary_scene_ci": [
+       24.96663902841986,
+       30.647377806655765
+      ],
+      "at5": 24.72077344968333,
+      "at5_task_ci": [
+       17.054687497034607,
+       30.890486554931424
+      ],
+      "at10": 28.93090952189482,
+      "at10_task_ci": [
+       20.044452147713056,
+       36.63466577880276
+      ]
+     },
+     "fpr": 19.37871809483368,
+     "tpr": 57.218663345999786,
+     "far_sd": 23.474305633424958,
+     "far_max": 70.9090909090909,
+     "run25": 73.08693377374392,
+     "run25_task_ci": [
+      69.00463204446642,
+      76.84623262927454
+     ],
+     "paper": 74.04900461322596,
+     "paper_task_ci": [
+      65.13927198577197,
+      80.80868832891532
+     ],
+     "loss_at_budget10": 16.119099280372787,
+     "saved_at_budget10": 63.070189857489595
+    }
+   },
+   "actprobe": {
+    "libero_10": {
+     "level": 43.17372057912214,
+     "vs_stac_single": {
+      "primary": -2.0760906255025566,
+      "primary_task_ci": [
+       -6.4891350524973,
+       4.022034495097472
+      ],
+      "primary_scene_ci": [
+       -5.1370877694204955,
+       4.202887488795897
+      ],
+      "at5": -5.923191536478612,
+      "at5_task_ci": [
+       -12.24649104105918,
+       2.5576258325102192
+      ],
+      "at10": 1.1564140547185033,
+      "at10_task_ci": [
+       -4.098900367341349,
+       12.437501062920862
+      ]
+     },
+     "vs_gate_timer": {
+      "primary": 27.02640823475267,
+      "primary_task_ci": [
+       9.515611787692762,
+       35.255589455406366
+      ],
+      "primary_scene_ci": [
+       20.286711353530926,
+       32.924281322390144
+      ],
+      "at5": 23.598756956810103,
+      "at5_task_ci": [
+       3.8531514191098344,
+       31.146692187276564
+      ],
+      "at10": 30.272525777063034,
+      "at10_task_ci": [
+       11.430248278178562,
+       41.62126297184987
+      ]
+     },
+     "loss_at_budget10": 10.901162790697674,
+     "saved_at_budget10": 53.34615384615385,
+     "fpr": 56.83139534883721,
+     "tpr": 75.64102564102564,
+     "far_sd": 46.4598935670913,
+     "far_max": 100.0,
+     "n_tasks_far": 10,
+     "run25": 70.90500056954095,
+     "paper": 68.03142664523155
+    },
+    "libero_spatial": {
+     "level": 50.49093913823259,
+     "vs_stac_single": {
+      "primary": -7.138304516258691,
+      "primary_task_ci": [
+       -15.09478656553555,
+       5.494417239860956
+      ],
+      "primary_scene_ci": [
+       -9.531162617357017,
+       -4.57320910131396
+      ],
+      "at5": -4.741999657392398,
+      "at5_task_ci": [
+       -16.60766693030641,
+       8.910247700378306
+      ],
+      "at10": -9.366813319620455,
+      "at10_task_ci": [
+       -17.70740030170235,
+       3.17824920273496
+      ]
+     },
+     "vs_gate_timer": {
+      "primary": 20.39970017846646,
+      "primary_task_ci": [
+       0.42513159625291813,
+       36.53576556285892
+      ],
+      "primary_scene_ci": [
+       18.098218906879953,
+       23.577786044000277
+      ],
+      "at5": 21.912762655743943,
+      "at5_task_ci": [
+       0.10018366903921323,
+       35.17228198555998
+      ],
+      "at10": 18.88543889999594,
+      "at10_task_ci": [
+       0.2112137831730699,
+       40.66242157293064
+      ]
+     },
+     "loss_at_budget10": 29.389312977099237,
+     "saved_at_budget10": 63.08411214953271,
+     "fpr": 31.552162849872772,
+     "tpr": 29.906542056074766,
+     "far_sd": 41.989545129676074,
+     "far_max": 100.0,
+     "n_tasks_far": 10,
+     "run25": 59.30077805077805,
+     "paper": 65.62084257206209
+    },
+    "libero_goal": {
+     "level": 62.32647200430764,
+     "vs_stac_single": {
+      "primary": 5.274282812743608,
+      "primary_task_ci": [
+       -4.712373056023768,
+       11.19334236648333
+      ],
+      "primary_scene_ci": [
+       1.0176684700463676,
+       8.238850730859436
+      ],
+      "at5": 11.752480158611121,
+      "at5_task_ci": [
+       -4.5911116364848885,
+       16.18797073536702
+      ],
+      "at10": 0.5043708302168497,
+      "at10_task_ci": [
+       -7.8893642531407915,
+       9.700174742748864
+      ]
+     },
+     "vs_gate_timer": {
+      "primary": 31.321180999016637,
+      "primary_task_ci": [
+       7.425059462302686,
+       50.24794790442994
+      ],
+      "primary_scene_ci": [
+       27.753747346398455,
+       44.129589946265384
+      ],
+      "at5": 32.01058201058201,
+      "at5_task_ci": [
+       5.225343476179974,
+       50.62760409381072
+      ],
+      "at10": 32.01058201058201,
+      "at10_task_ci": [
+       4.998693020580832,
+       51.57726685758581
+      ]
+     },
+     "loss_at_budget10": 4.118993135011442,
+     "saved_at_budget10": 61.904761904761905,
+     "fpr": 4.919908466819222,
+     "tpr": 40.476190476190474,
+     "far_sd": 7.84627415517532,
+     "far_max": 24.742268041237114,
+     "n_tasks_far": 10,
+     "run25": 79.74129150539825,
+     "paper": 67.19346829640948
+    },
+    "libero_object": {
+     "level": 61.69032819867493,
+     "vs_stac_single": {
+      "primary": 0.5115266328952666,
+      "primary_task_ci": [
+       -3.0507617052577314,
+       4.091697896517151
+      ],
+      "primary_scene_ci": [
+       -1.233797187999408,
+       3.792756664631263
+      ],
+      "at5": 4.596461388208716,
+      "at5_task_ci": [
+       -9.339514000055795,
+       6.129724975421636
+      ],
+      "at10": 1.921525753268071,
+      "at10_task_ci": [
+       -5.174202446465953,
+       4.268112013555874
+      ]
+     },
+     "vs_gate_timer": {
+      "primary": 25.475191180904734,
+      "primary_task_ci": [
+       19.452616366527323,
+       30.06914271686088
+      ],
+      "primary_scene_ci": [
+       22.366762468392,
+       29.306947580206174
+      ],
+      "at5": 28.154063291016115,
+      "at5_task_ci": [
+       13.959251764389762,
+       30.950352909893237
+      ],
+      "at10": 27.180272108996782,
+      "at10_task_ci": [
+       18.836214603420615,
+       30.81124081696905
+      ]
+     },
+     "loss_at_budget10": 5.161290322580645,
+     "saved_at_budget10": 64.94897959183673,
+     "fpr": 4.301075268817204,
+     "tpr": 17.142857142857142,
+     "far_sd": 4.837006269967584,
+     "far_max": 12.5,
+     "n_tasks_far": 10,
+     "run25": 64.35391470401018,
+     "paper": 71.08237844533912
+    },
+    "mean4": {
+     "level": 54.42036498008433,
+     "vs_stac_single": {
+      "primary": -0.8571464240305935,
+      "primary_task_ci": [
+       -4.560993873020623,
+       2.9792996585726774
+      ],
+      "primary_scene_ci": [
+       -2.3757970183822676,
+       1.1735628698131695
+      ],
+      "at5": 1.4209375882372157,
+      "at5_task_ci": [
+       -5.88368376604018,
+       4.396158122379379
+      ],
+      "at10": -1.446125670354256,
+      "at10_task_ci": [
+       -5.533147342479014,
+       3.2964798682583707
+      ]
+     },
+     "vs_gate_timer": {
+      "primary": 26.055620148285122,
+      "primary_task_ci": [
+       15.911875996509636,
+       32.594435271734646
+      ],
+      "primary_scene_ci": [
+       24.225261148544174,
+       30.219666728948976
+      ],
+      "at5": 26.41904122853805,
+      "at5_task_ci": [
+       14.163159993343791,
+       31.546834557669925
+      ],
+      "at10": 27.087204699159443,
+      "at10_task_ci": [
+       16.731741949943093,
+       34.9906945246632
+      ]
+     },
+     "fpr": 24.4011354835866,
+     "tpr": 40.791653829037,
+     "far_sd": 25.28317978047757,
+     "far_max": 59.31056701030928,
+     "run25": 68.57524620743186,
+     "run25_task_ci": [
+      63.548772445514054,
+      74.1844368787741
+     ],
+     "paper": 67.98202898976055,
+     "paper_task_ci": [
+      59.84541810391344,
+      75.34017294768216
+     ],
+     "loss_at_budget10": 12.392689806347251,
+     "saved_at_budget10": 60.821001873071296
+    }
+   },
+   "stac_single": {
+    "libero_10": {
+     "level": 45.249811204624685,
+     "vs_actprobe": {
+      "primary": 2.0760906255025566,
+      "primary_task_ci": [
+       -4.022034495097473,
+       6.489135052497295
+      ],
+      "primary_scene_ci": [
+       -4.2028874887958985,
+       5.137087769420495
+      ],
+      "at5": 5.923191536478612,
+      "at5_task_ci": [
+       -2.5576258325102206,
+       12.246491041059175
+      ],
+      "at10": -1.1564140547185033,
+      "at10_task_ci": [
+       -12.437501062920882,
+       4.098900367341348
+      ]
+     },
+     "vs_gate_timer": {
+      "primary": 29.102498860255224,
+      "primary_task_ci": [
+       10.748587398202261,
+       35.57958815183764
+      ],
+      "primary_scene_ci": [
+       19.484956132747246,
+       33.84433058963736
+      ],
+      "at5": 29.521948493288715,
+      "at5_task_ci": [
+       6.7308754383910205,
+       32.74849943103653
+      ],
+      "at10": 29.11611172234453,
+      "at10_task_ci": [
+       9.159744746864474,
+       39.699518396456526
+      ]
+     },
+     "loss_at_budget10": 12.5,
+     "saved_at_budget10": 53.58974358974359,
+     "fpr": 41.424418604651166,
+     "tpr": 74.03846153846153,
+     "far_sd": 32.726144684648354,
+     "far_max": 96.36363636363636,
+     "n_tasks_far": 10,
+     "run25": 69.71181227930288,
+     "paper": 70.43250531556293
+    },
+    "libero_spatial": {
+     "level": 57.62924365449129,
+     "vs_actprobe": {
+      "primary": 7.138304516258691,
+      "primary_task_ci": [
+       -5.494417239860957,
+       15.09478656553555
+      ],
+      "primary_scene_ci": [
+       4.573209101313958,
+       9.531162617357015
+      ],
+      "at5": 4.741999657392398,
+      "at5_task_ci": [
+       -8.910247700378315,
+       16.607666930306408
+      ],
+      "at10": 9.366813319620455,
+      "at10_task_ci": [
+       -3.178249202734964,
+       17.70740030170235
+      ]
+     },
+     "vs_gate_timer": {
+      "primary": 27.538004694725146,
+      "primary_task_ci": [
+       6.743267912316066,
+       40.19675420459818
+      ],
+      "primary_scene_ci": [
+       24.700512688858968,
+       30.991966118591858
+      ],
+      "at5": 26.65476231313634,
+      "at5_task_ci": [
+       3.787897701211718,
+       39.452940555762005
+      ],
+      "at10": 28.252252219616395,
+      "at10_task_ci": [
+       4.7750957572362696,
+       44.60025047404816
+      ]
+     },
+     "loss_at_budget10": 10.178117048346056,
+     "saved_at_budget10": 61.83092608326253,
+     "fpr": 1.272264631043257,
+     "tpr": 46.26168224299065,
+     "far_sd": 31.44430510833352,
+     "far_max": 100.0,
+     "n_tasks_far": 10,
+     "run25": 62.633087633087634,
+     "paper": 72.02512934220252
+    },
+    "libero_goal": {
+     "level": 57.05218919156405,
+     "vs_actprobe": {
+      "primary": -5.274282812743608,
+      "primary_task_ci": [
+       -11.193342366483332,
+       4.7123730560237655
+      ],
+      "primary_scene_ci": [
+       -8.238850730859438,
+       -1.0176684700463703
+      ],
+      "at5": -11.752480158611121,
+      "at5_task_ci": [
+       -16.187970735367024,
+       4.591111636484883
+      ],
+      "at10": -0.5043708302168497,
+      "at10_task_ci": [
+       -9.700174742748883,
+       7.889364253140771
+      ]
+     },
+     "vs_gate_timer": {
+      "primary": 26.046898186273037,
+      "primary_task_ci": [
+       8.332672807302696,
+       46.49114684110897
+      ],
+      "primary_scene_ci": [
+       22.634338889813943,
+       39.41779088547115
+      ],
+      "at5": 20.258101851970892,
+      "at5_task_ci": [
+       5.304137148390581,
+       40.75807663974528
+      ],
+      "at10": 31.506211180365163,
+      "at10_task_ci": [
+       7.802348232345967,
+       53.32548945050478
+      ]
+     },
+     "loss_at_budget10": 12.356979405034325,
+     "saved_at_budget10": 66.24338624338624,
+     "fpr": 12.929061784897025,
+     "tpr": 69.04761904761905,
+     "far_sd": 13.02142176606233,
+     "far_max": 39.58333333333333,
+     "n_tasks_far": 10,
+     "run25": 79.74129150539825,
+     "paper": 80.50038197097021
+    },
+    "libero_object": {
+     "level": 61.178801565779665,
+     "vs_actprobe": {
+      "primary": -0.5115266328952666,
+      "primary_task_ci": [
+       -4.091697896517155,
+       3.0507617052577314
+      ],
+      "primary_scene_ci": [
+       -3.792756664631264,
+       1.2337971879994052
+      ],
+      "at5": -4.596461388208716,
+      "at5_task_ci": [
+       -6.129724975421638,
+       9.339514000055795
+      ],
+      "at10": -1.921525753268071,
+      "at10_task_ci": [
+       -4.268112013555876,
+       5.174202446465953
+      ]
+     },
+     "vs_gate_timer": {
+      "primary": 24.96366454800946,
+      "primary_task_ci": [
+       20.147559023649247,
+       28.234061789200535
+      ],
+      "primary_scene_ci": [
+       21.830004203070242,
+       27.359127629228205
+      ],
+      "at5": 23.5576019028074,
+      "at5_task_ci": [
+       19.513217278324536,
+       27.53056637045694
+      ],
+      "at10": 25.25874635572871,
+      "at10_task_ci": [
+       20.701370626152652,
+       30.643901975378764
+      ]
+     },
+     "loss_at_budget10": 7.311827956989247,
+     "saved_at_budget10": 62.295918367346935,
+     "fpr": 11.720430107526882,
+     "tpr": 51.42857142857143,
+     "far_sd": 12.305569269087762,
+     "far_max": 32.95454545454545,
+     "n_tasks_far": 10,
+     "run25": 78.24633991088479,
+     "paper": 75.15484670176525
+    },
+    "mean4": {
+     "level": 55.27751140411493,
+     "vs_actprobe": {
+      "primary": 0.8571464240305935,
+      "primary_task_ci": [
+       -2.9792996585726828,
+       4.560993873020623
+      ],
+      "primary_scene_ci": [
+       -1.173562869813172,
+       2.375797018382267
+      ],
+      "at5": -1.4209375882372157,
+      "at5_task_ci": [
+       -4.396158122379386,
+       5.8836837660401775
+      ],
+      "at10": 1.446125670354256,
+      "at10_task_ci": [
+       -3.296479868258371,
+       5.533147342479013
+      ]
+     },
+     "vs_gate_timer": {
+      "primary": 26.91276657231572,
+      "primary_task_ci": [
+       17.971909332150645,
+       32.479463068077315
+      ],
+      "primary_scene_ci": [
+       24.744734278733212,
+       30.900149799552228
+      ],
+      "at5": 24.998103640300833,
+      "at5_task_ci": [
+       16.730248132346073,
+       30.524213734212715
+      ],
+      "at10": 28.5333303695137,
+      "at10_task_ci": [
+       18.29462778143463,
+       35.75895867254211
+      ]
+     },
+     "fpr": 16.836543782029583,
+     "tpr": 60.194083564410676,
+     "far_sd": 22.374360207032993,
+     "far_max": 67.22537878787878,
+     "run25": 72.58313283216839,
+     "run25_task_ci": [
+      67.83152853534034,
+      76.77438328496082
+     ],
+     "paper": 74.52821583262522,
+     "paper_task_ci": [
+      65.71287173864987,
+      79.79986259967993
+     ],
+     "loss_at_budget10": 10.586731102592408,
+     "saved_at_budget10": 60.98999357093483
+    }
+   },
+   "gate_timer": {
+    "libero_10": {
+     "level": 16.147312344369467,
+     "vs_actprobe": {
+      "primary": -27.02640823475267,
+      "primary_task_ci": [
+       -35.25558945540639,
+       -9.515611787692768
+      ],
+      "primary_scene_ci": [
+       -32.92428132239015,
+       -20.286711353530926
+      ],
+      "at5": -23.598756956810103,
+      "at5_task_ci": [
+       -31.146692187276567,
+       -3.85315141910987
+      ],
+      "at10": -30.272525777063034,
+      "at10_task_ci": [
+       -41.62126297184988,
+       -11.430248278178574
+      ]
+     },
+     "vs_stac_single": {
+      "primary": -29.102498860255224,
+      "primary_task_ci": [
+       -35.57958815183764,
+       -10.74858739820228
+      ],
+      "primary_scene_ci": [
+       -33.84433058963736,
+       -19.48495613274725
+      ],
+      "at5": -29.521948493288715,
+      "at5_task_ci": [
+       -32.74849943103655,
+       -6.7308754383910285
+      ],
+      "at10": -29.11611172234453,
+      "at10_task_ci": [
+       -39.69951839645653,
+       -9.159744746864481
+      ]
+     },
+     "loss_at_budget10": 11.482558139534884,
+     "saved_at_budget10": 24.108974358974358
+    },
+    "libero_spatial": {
+     "level": 30.091238959766148,
+     "vs_actprobe": {
+      "primary": -20.39970017846646,
+      "primary_task_ci": [
+       -36.53576556285893,
+       -0.42513159625291974
+      ],
+      "primary_scene_ci": [
+       -23.577786044000277,
+       -18.098218906879953
+      ],
+      "at5": -21.912762655743943,
+      "at5_task_ci": [
+       -35.17228198556,
+       -0.10018366903921745
+      ],
+      "at10": -18.88543889999594,
+      "at10_task_ci": [
+       -40.66242157293064,
+       -0.2112137831730703
+      ]
+     },
+     "vs_stac_single": {
+      "primary": -27.538004694725146,
+      "primary_task_ci": [
+       -40.19675420459819,
+       -6.743267912316074
+      ],
+      "primary_scene_ci": [
+       -30.99196611859186,
+       -24.700512688858968
+      ],
+      "at5": -26.65476231313634,
+      "at5_task_ci": [
+       -39.45294055576201,
+       -3.7878977012117385
+      ],
+      "at10": -28.252252219616395,
+      "at10_task_ci": [
+       -44.60025047404816,
+       -4.775095757236302
+      ]
+     },
+     "loss_at_budget10": 1.7811704834605597,
+     "saved_at_budget10": 22.429906542056074
+    },
+    "libero_goal": {
+     "level": 31.005291005291003,
+     "vs_actprobe": {
+      "primary": -31.321180999016637,
+      "primary_task_ci": [
+       -50.24794790442994,
+       -7.4250594623026895
+      ],
+      "primary_scene_ci": [
+       -44.129589946265384,
+       -27.75374734639846
+      ],
+      "at5": -32.01058201058201,
+      "at5_task_ci": [
+       -50.62760409381072,
+       -5.225343476179983
+      ],
+      "at10": -32.01058201058201,
+      "at10_task_ci": [
+       -51.57726685758582,
+       -4.99869302058086
+      ]
+     },
+     "vs_stac_single": {
+      "primary": -26.046898186273037,
+      "primary_task_ci": [
+       -46.49114684110897,
+       -8.3326728073027
+      ],
+      "primary_scene_ci": [
+       -39.41779088547115,
+       -22.634338889813943
+      ],
+      "at5": -20.258101851970892,
+      "at5_task_ci": [
+       -40.75807663974529,
+       -5.304137148390583
+      ],
+      "at10": -31.506211180365163,
+      "at10_task_ci": [
+       -53.32548945050478,
+       -7.802348232346004
+      ]
+     },
+     "loss_at_budget10": 1.3729977116704806,
+     "saved_at_budget10": 20.767195767195766
+    },
+    "libero_object": {
+     "level": 36.21513701777018,
+     "vs_actprobe": {
+      "primary": -25.475191180904734,
+      "primary_task_ci": [
+       -30.069142716860885,
+       -19.452616366527323
+      ],
+      "primary_scene_ci": [
+       -29.306947580206174,
+       -22.366762468392
+      ],
+      "at5": -28.154063291016115,
+      "at5_task_ci": [
+       -30.95035290989324,
+       -13.959251764389789
+      ],
+      "at10": -27.180272108996782,
+      "at10_task_ci": [
+       -30.81124081696905,
+       -18.836214603420615
+      ]
+     },
+     "vs_stac_single": {
+      "primary": -24.96366454800946,
+      "primary_task_ci": [
+       -28.234061789200535,
+       -20.14755902364925
+      ],
+      "primary_scene_ci": [
+       -27.359127629228208,
+       -21.830004203070242
+      ],
+      "at5": -23.5576019028074,
+      "at5_task_ci": [
+       -27.53056637045694,
+       -19.51321727832454
+      ],
+      "at10": -25.25874635572871,
+      "at10_task_ci": [
+       -30.643901975378775,
+       -20.701370626152656
+      ]
+     },
+     "loss_at_budget10": 9.13978494623656,
+     "saved_at_budget10": 37.857142857142854
+    },
+    "mean4": {
+     "level": 28.364744831799207,
+     "vs_actprobe": {
+      "primary": -26.055620148285122,
+      "primary_task_ci": [
+       -32.59443527173466,
+       -15.91187599650964
+      ],
+      "primary_scene_ci": [
+       -30.21966672894898,
+       -24.225261148544178
+      ],
+      "at5": -26.41904122853805,
+      "at5_task_ci": [
+       -31.546834557669932,
+       -14.163159993343799
+      ],
+      "at10": -27.087204699159443,
+      "at10_task_ci": [
+       -34.9906945246632,
+       -16.731741949943093
+      ]
+     },
+     "vs_stac_single": {
+      "primary": -26.91276657231572,
+      "primary_task_ci": [
+       -32.479463068077315,
+       -17.971909332150645
+      ],
+      "primary_scene_ci": [
+       -30.90014979955223,
+       -24.744734278733212
+      ],
+      "at5": -24.998103640300833,
+      "at5_task_ci": [
+       -30.524213734212726,
+       -16.730248132346077
+      ],
+      "at10": -28.5333303695137,
+      "at10_task_ci": [
+       -35.75895867254211,
+       -18.294627781434635
+      ]
+     },
+     "loss_at_budget10": 5.944127820225621,
+     "saved_at_budget10": 26.29080488134226
+    }
+   }
+  }
+ },
+ "q58": [
+  {
+   "protocol": "T",
+   "part": "a",
+   "what": "ActProbe realised false-alarm rate on unseen test successes at the 15 % target (four-suite mean)",
+   "value": 24.4011354835866,
+   "range": "[10, 25]",
+   "inside": true
+  },
+  {
+   "protocol": "T",
+   "part": "b",
+   "what": "frontier all_gbt - ActProbe (3-12 %), four-suite mean, task CI includes 0",
+   "value": 0.5242985691560733,
+   "ci": [
+    -3.021289047850373,
+    6.10908881830779
+   ],
+   "range": "[0, +5] and task CI includes 0",
+   "inside": true
+  },
+  {
+   "protocol": "T",
+   "part": "c",
+   "what": "frontier all_gbt - ActProbe, LIBERO-spatial",
+   "value": 7.956432239660395,
+   "ci": [
+    -2.289718911360481,
+    21.233501591811503
+   ],
+   "range": "[+2, +12]",
+   "inside": true
+  },
+  {
+   "protocol": "T",
+   "part": "d",
+   "what": "frontier STAC-Single - ActProbe, four-suite mean",
+   "value": 0.8571464240305935,
+   "ci": [
+    -2.9792996585726828,
+    4.560993873020623
+   ],
+   "range": "[-2, +4]",
+   "inside": true
+  },
+  {
+   "protocol": "T",
+   "part": "e1",
+   "what": "all_gbt frontier level change vs R (57.2)",
+   "value": -2.26692499147952,
+   "range": "|change| < 4",
+   "inside": true
+  },
+  {
+   "protocol": "T",
+   "part": "e2",
+   "what": "ActProbe frontier level change vs R (49.9)",
+   "value": 4.496488428473498,
+   "range": ">= +3",
+   "inside": true
+  },
+  {
+   "protocol": "C",
+   "part": "a",
+   "what": "ActProbe realised false-alarm rate on unseen test successes at the 15 % target (four-suite mean)",
+   "value": 35.37572807005095,
+   "range": "[10, 25]",
+   "inside": false
+  },
+  {
+   "protocol": "C",
+   "part": "b",
+   "what": "frontier all_gbt - ActProbe (3-12 %), four-suite mean, task CI includes 0",
+   "value": 7.260342728998598,
+   "ci": [
+    2.464549902556522,
+    13.479303126821822
+   ],
+   "range": "[0, +5] and task CI includes 0",
+   "inside": false
+  },
+  {
+   "protocol": "C",
+   "part": "c",
+   "what": "frontier all_gbt - ActProbe, LIBERO-spatial",
+   "value": 13.01214724439668,
+   "ci": [
+    2.1697717437302964,
+    28.092592857373752
+   ],
+   "range": "[+2, +12]",
+   "inside": false
+  },
+  {
+   "protocol": "C",
+   "part": "d",
+   "what": "frontier STAC-Single - ActProbe, four-suite mean",
+   "value": 3.0812107706278105,
+   "ci": [
+    -0.7985401644143411,
+    10.661235804426132
+   ],
+   "range": "[-2, +4]",
+   "inside": true
+  },
+  {
+   "protocol": "C",
+   "part": "e1",
+   "what": "all_gbt frontier level change vs R (57.2)",
+   "value": 0.16142501692790745,
+   "range": "|change| < 4",
+   "inside": true
+  },
+  {
+   "protocol": "C",
+   "part": "e2",
+   "what": "ActProbe frontier level change vs R (49.9)",
+   "value": 0.18879427703839013,
+   "range": ">= +3",
+   "inside": false
+  }
+ ]
+}

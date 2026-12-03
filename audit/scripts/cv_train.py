@@ -1,0 +1,182 @@
+"""C2: ActProbe trainings on the experiment-C folds (input-masked variants x model seeds).
+
+Copied from scripts/audit_train.py (round 1, unchanged there): official ActProbeNet + official
+_table1_core.train() (source-patched in memory only for (a) the hard-coded torch/np/random seed 0 -> S, exactly
+as scripts/train_seeded.py, and (b) moving tensors to --device, exactly as audit_train.py). Input masks are applied
+after the official z-scoring inside a CachedDataset subclass (as audit_train.py). Nothing in third_party/ is edited.
+
+Usage:
+  python -B scripts/cv_train.py --benchmark B --fold seen_0 --variant full --seed 0 --device cuda:0
+Output: results/audit_CV/runs/<B>/<fold>/<variant>/seed<S>/{scores.npz,episodes.json,val_scores.npz,
+        val_episodes.json,model.pt,history.json,result.json}
+"""
+import argparse
+import inspect
+import json
+import os
+import sys
+import time
+import types
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import cv_common as C  # noqa: E402
+
+VARIANTS = {   # variant -> (keep ACM+TCE columns, keep t/100 column, keep task embedding); same as audit_train.py
+    "full":      (True,  True,  True),
+    "feat_only": (True,  False, False),
+    "feat_lang": (True,  False, True),
+    "lang_only": (False, False, True),
+}
+
+ap = argparse.ArgumentParser()
+ap.add_argument("--benchmark", required=True)
+ap.add_argument("--fold", required=True)
+ap.add_argument("--variant", required=True, choices=list(VARIANTS))
+ap.add_argument("--seed", type=int, required=True)
+ap.add_argument("--device", default="cuda:0")
+ap.add_argument("--out", type=Path, default=C.CV / "runs")
+ap.add_argument("--epochs", type=int, default=None, help="smoke only; never used for reported results")
+ap.add_argument("--overwrite", action="store_true")
+a = ap.parse_args()
+# One GPU (index 0) of the server was faulty (DECISIONS.md, 2026-11-19): CUDA only on physical GPU 1 (CUDA_VISIBLE_DEVICES=1,
+# device cuda / cuda:0); a CPU run hides all GPUs. [exp-G0J guard]
+sys.path.append(str(Path(__file__).resolve().parents[1] / "src"))
+from gpuguard import assert_gpu1  # noqa: E402
+if a.device == "cpu":
+    os.environ["CUDA_VISIBLE_DEVICES"] = ""
+else:
+    assert_gpu1(render=False)
+B = a.benchmark
+C.setup_paths(B)
+if a.device != "cpu":
+    os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
+
+import numpy as np  # noqa: E402
+import torch  # noqa: E402
+
+import _table1_core as core0  # noqa: E402
+
+src = inspect.getsource(core0)
+reps = [("    torch.manual_seed(0)\n    np.random.seed(0)\n    random.seed(0)\n",
+         f"    torch.manual_seed({a.seed})\n    np.random.seed({a.seed})\n    random.seed({a.seed})\n")]
+if a.device != "cpu":
+    reps += [
+        ("    model = model_module.ActProbeNet()\n", f"    model = model_module.ActProbeNet().to('{a.device}')\n"),
+        ("        for x, lang, lengths, labels, _ in tr_loader:\n",
+         "        for x, lang, lengths, labels, _ in tr_loader:\n"
+         f"            x, lang, lengths, labels = x.to('{a.device}'), lang.to('{a.device}'), lengths.to('{a.device}'), labels.to('{a.device}')\n"),
+        ("torch.arange(scores.shape[1])[None, :]", "torch.arange(scores.shape[1], device=scores.device)[None, :]"),
+        ("    for x, lang, lengths, labels, tasks in batches:\n        scores = model(x, lang, lengths)\n",
+         "    for x, lang, lengths, labels, tasks in batches:\n        _d = next(model.parameters()).device\n"
+         "        scores = model(x.to(_d), lang.to(_d), lengths).cpu()\n"),
+        ("    model.load_state_dict(best_state)\n", "    model.load_state_dict(best_state)\n    model = model.cpu()\n"),
+    ]
+for o, n in reps:
+    assert src.count(o) == 1, f"patch anchor not unique/found: {o!r}"
+    src = src.replace(o, n)
+core = types.ModuleType("_table1_core")
+core.__file__ = core0.__file__
+exec(compile(src, core0.__file__ + f"[seed={a.seed},device={a.device}]", "exec"), core.__dict__)
+sys.modules["_table1_core"] = core
+
+from lib import splits  # noqa: E402
+from lib.methods import actprobe  # noqa: E402
+from lib_shared import metrics  # noqa: E402
+
+torch.set_num_threads(1)
+torch.set_num_interop_threads(1)
+torch.use_deterministic_algorithms(True)
+
+episodes, embeddings, episode_index, EMB_KEY, setting = C.load_benchmark(B)
+partition, fx = C.build_partition(B, a.fold, episode_index)
+
+
+class MaskedDataset(core.CachedDataset):
+    """Official CachedDataset (z-scoring + t/100 inside), then zero the masked inputs (as audit_train.py)."""
+    keep = (True, True, True)
+
+    def __init__(self, *args, **kw):
+        super().__init__(*args, **kw)
+        kf, kt, kl = self.keep
+        if kf and kt and kl:
+            return
+        new = []
+        for x, lang, length, label, task in self.items:
+            x = x.clone()
+            if not kf:
+                x[:, 0:2] = 0.
+            if not kt:
+                x[:, 2] = 0.
+            if not kl:
+                lang = torch.zeros_like(lang)
+            new.append((x, lang, length, label, task))
+        self.items = new
+
+
+core.CachedDataset = MaskedDataset
+
+
+def check_batch(batch, keep):
+    x, lang, lengths, labels, tasks = batch
+    kf, kt, kl = keep
+    assert x.shape[-1] == 3 and lang.shape[-1] == 1024
+    assert (torch.count_nonzero(x[..., 0:2]) > 0) == kf
+    assert (torch.count_nonzero(x[..., 2]) > 0) == kt
+    assert (torch.count_nonzero(lang) > 0) == kl
+
+
+def save_scores(d, eps, score_list, prefix=""):
+    np.savez_compressed(d / f"{prefix}scores.npz", **{f"episode_{j}": np.asarray(s, dtype=np.float64)
+                                                       for j, s in enumerate(score_list)})
+    core.dump(d / f"{prefix}episodes.json", [dict(audit_id=e["audit_id"], task_id=e["task_id"],
+                                                  label=int(e["label"]), length=int(e["length"]))
+                                             for e in eps])
+
+
+keep = VARIANTS[a.variant]
+MaskedDataset.keep = keep
+d = a.out / B / a.fold / a.variant / f"seed{a.seed}"
+if (d / "result.json").exists() and not a.overwrite:
+    print(f"skip existing {d}", flush=True)
+    sys.exit(0)
+d.mkdir(parents=True, exist_ok=True)
+try:
+    fd = os.open(d / ".lock", os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+    os.write(fd, f"{os.getpid()} {a.device} {time.time()}\n".encode())
+    os.close(fd)
+except FileExistsError:
+    print(f"locked by another process, skip {d}", flush=True)
+    sys.exit(0)
+t0 = time.monotonic()
+model, mean, std, epoch = core.train(partition, embeddings, splits, actprobe, B, d, a.epochs)
+elapsed = time.monotonic() - t0
+test_loader = core.loader(partition["test"], embeddings, mean, std, B)
+check_batch(next(iter(test_loader)), keep)
+preds = core.predict(model, test_loader)
+for p, e in zip(preds, partition["test"]):
+    assert p["length"] == e["length"] and p["task_id"] == e["task_id"] and p["label"] == int(e["label"])
+auc = core.score(preds)[0] if len({p["label"] for p in preds}) == 2 else float("nan")
+if auc == auc:
+    assert abs(auc - 100 * metrics.q_auc(preds, mode="taskmax", q=.25)) < 1e-10
+val_loader = core.loader(partition["val"], embeddings, mean, std, B)
+check_batch(next(iter(val_loader)), keep)
+vp = core.predict(model, val_loader)
+for p, e in zip(vp, partition["val"]):
+    assert p["length"] == e["length"] and p["task_id"] == e["task_id"] and p["label"] == int(e["label"])
+torch.save(dict(model_state_dict=model.state_dict(), norm_mean=mean.tolist(), norm_std=std.tolist(),
+                selected_epoch=epoch, device=a.device, seed=a.seed, variant=a.variant, keep=list(keep),
+                fold=a.fold), d / "model.pt")
+save_scores(d, partition["test"], [p["scores"] for p in preds])
+save_scores(d, partition["val"], [p["scores"] for p in vp], prefix="val_")
+hist = json.loads((d / "history.json").read_text())
+core.dump(d / "result.json", dict(
+    benchmark=B, fold=a.fold, variant=a.variant, seed=a.seed, device=a.device,
+    keep_feat=keep[0], keep_time=keep[1], keep_lang=keep[2],
+    auc_official_testfold_q25=auc, selected_epoch=epoch, epochs_limit=a.epochs, epochs_run=hist.get("epochs_run"),
+    best_val_auc=max(h["validation_auc"] for h in hist["history"]),
+    torch=str(torch.__version__), train_seconds=elapsed, norm_mean=mean.tolist(), norm_std=std.tolist(),
+    counts={g: len(v) for g, v in fx.items()}, host=os.uname().nodename))
+os.remove(d / ".lock")
+print(f"{B} {a.fold} {a.variant} seed{a.seed} [{a.device}]: test_q25={auc:.4f} epoch={epoch} "
+      f"({elapsed:.0f}s, {hist.get('epochs_run')} epochs)", flush=True)

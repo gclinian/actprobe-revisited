@@ -1,0 +1,7 @@
+split,run,auc_exp_ap,auc_exp_an,diff,pred_maxabsdiff,weights_identical,history_identical,selected_epoch_ap,selected_epoch_an,test_ids_identical,flush_denormal,train_s_ap,train_s_an
+allseen,run_1,78.68663594470046,78.68663594470046,0.0,0.0,True,True,20,20,True,True,17.4,108.8
+allseen,run_2,80.18433179723502,80.18433179723502,0.0,0.0,True,True,95,95,True,True,36.1,214.3
+allseen,run_3,79.3778801843318,79.3778801843318,0.0,0.0,True,True,35,35,True,True,20.9,131.4
+unseen,run_1,78.37357954545455,78.37357954545455,0.0,0.0,True,True,20,20,True,True,11.7,54.7
+unseen,run_2,61.1228813559322,61.1228813559322,0.0,0.0,True,True,50,50,True,True,16.5,96.9
+unseen,run_3,79.9715909090909,79.9715909090909,0.0,0.0,True,True,15,15,True,True,10.3,60.5

@@ -1,0 +1,6 @@
+{
+ "name": "gate_timer",
+ "kind": "harness_ref",
+ "description": "gate + per-task timer, no detector (decision reference)",
+ "saved": null
+}

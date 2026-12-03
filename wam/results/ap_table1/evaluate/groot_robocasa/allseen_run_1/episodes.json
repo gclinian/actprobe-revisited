@@ -1,0 +1,5618 @@
+[
+  {
+    "audit_id": "CloseDoubleDoor/loader_row_185",
+    "task_id": "CloseDoubleDoor",
+    "label": 0,
+    "length": 50,
+    "cutoff": 23,
+    "score": 0.21951863169670105
+  },
+  {
+    "audit_id": "CloseDoubleDoor/loader_row_165",
+    "task_id": "CloseDoubleDoor",
+    "label": 0,
+    "length": 53,
+    "cutoff": 23,
+    "score": 0.24488207697868347
+  },
+  {
+    "audit_id": "CloseDoubleDoor/loader_row_136",
+    "task_id": "CloseDoubleDoor",
+    "label": 0,
+    "length": 55,
+    "cutoff": 23,
+    "score": 0.23968319594860077
+  },
+  {
+    "audit_id": "CloseDoubleDoor/loader_row_95",
+    "task_id": "CloseDoubleDoor",
+    "label": 0,
+    "length": 45,
+    "cutoff": 23,
+    "score": 0.21566693484783173
+  },
+  {
+    "audit_id": "CloseDoubleDoor/loader_row_18",
+    "task_id": "CloseDoubleDoor",
+    "label": 0,
+    "length": 46,
+    "cutoff": 23,
+    "score": 0.23530425131320953
+  },
+  {
+    "audit_id": "CloseDoubleDoor/loader_row_26",
+    "task_id": "CloseDoubleDoor",
+    "label": 0,
+    "length": 54,
+    "cutoff": 23,
+    "score": 0.23166115581989288
+  },
+  {
+    "audit_id": "CloseDoubleDoor/loader_row_90",
+    "task_id": "CloseDoubleDoor",
+    "label": 0,
+    "length": 46,
+    "cutoff": 23,
+    "score": 0.40340447425842285
+  },
+  {
+    "audit_id": "CloseDoubleDoor/loader_row_42",
+    "task_id": "CloseDoubleDoor",
+    "label": 0,
+    "length": 52,
+    "cutoff": 23,
+    "score": 0.27078965306282043
+  },
+  {
+    "audit_id": "CloseDoubleDoor/loader_row_158",
+    "task_id": "CloseDoubleDoor",
+    "label": 0,
+    "length": 51,
+    "cutoff": 23,
+    "score": 0.2715695798397064
+  },
+  {
+    "audit_id": "CloseDoubleDoor/loader_row_71",
+    "task_id": "CloseDoubleDoor",
+    "label": 0,
+    "length": 47,
+    "cutoff": 23,
+    "score": 0.22172954678535461
+  },
+  {
+    "audit_id": "CloseDoubleDoor/loader_row_25",
+    "task_id": "CloseDoubleDoor",
+    "label": 0,
+    "length": 54,
+    "cutoff": 23,
+    "score": 0.23055203258991241
+  },
+  {
+    "audit_id": "CloseDoubleDoor/loader_row_182",
+    "task_id": "CloseDoubleDoor",
+    "label": 0,
+    "length": 46,
+    "cutoff": 23,
+    "score": 0.24773599207401276
+  },
+  {
+    "audit_id": "CloseDoubleDoor/loader_row_82",
+    "task_id": "CloseDoubleDoor",
+    "label": 0,
+    "length": 45,
+    "cutoff": 23,
+    "score": 0.3110438883304596
+  },
+  {
+    "audit_id": "CloseDoubleDoor/loader_row_40",
+    "task_id": "CloseDoubleDoor",
+    "label": 0,
+    "length": 48,
+    "cutoff": 23,
+    "score": 0.3023979365825653
+  },
+  {
+    "audit_id": "CloseDoubleDoor/loader_row_151",
+    "task_id": "CloseDoubleDoor",
+    "label": 0,
+    "length": 49,
+    "cutoff": 23,
+    "score": 0.2332199215888977
+  },
+  {
+    "audit_id": "CloseDoubleDoor/loader_row_60",
+    "task_id": "CloseDoubleDoor",
+    "label": 0,
+    "length": 50,
+    "cutoff": 23,
+    "score": 0.2656971216201782
+  },
+  {
+    "audit_id": "CloseDoubleDoor/loader_row_172",
+    "task_id": "CloseDoubleDoor",
+    "label": 0,
+    "length": 51,
+    "cutoff": 23,
+    "score": 0.2287089079618454
+  },
+  {
+    "audit_id": "CloseDoubleDoor/loader_row_102",
+    "task_id": "CloseDoubleDoor",
+    "label": 0,
+    "length": 57,
+    "cutoff": 23,
+    "score": 0.2789829671382904
+  },
+  {
+    "audit_id": "CloseDoubleDoor/loader_row_140",
+    "task_id": "CloseDoubleDoor",
+    "label": 0,
+    "length": 49,
+    "cutoff": 23,
+    "score": 0.2752382159233093
+  },
+  {
+    "audit_id": "CloseDoubleDoor/loader_row_88",
+    "task_id": "CloseDoubleDoor",
+    "label": 0,
+    "length": 49,
+    "cutoff": 23,
+    "score": 0.2418319582939148
+  },
+  {
+    "audit_id": "CloseDoubleDoor/loader_row_114",
+    "task_id": "CloseDoubleDoor",
+    "label": 0,
+    "length": 52,
+    "cutoff": 23,
+    "score": 0.23197758197784424
+  },
+  {
+    "audit_id": "CloseDoubleDoor/loader_row_142",
+    "task_id": "CloseDoubleDoor",
+    "label": 0,
+    "length": 48,
+    "cutoff": 23,
+    "score": 0.22529366612434387
+  },
+  {
+    "audit_id": "CloseDoubleDoor/loader_row_152",
+    "task_id": "CloseDoubleDoor",
+    "label": 0,
+    "length": 54,
+    "cutoff": 23,
+    "score": 0.2811542749404907
+  },
+  {
+    "audit_id": "CloseDoubleDoor/loader_row_74",
+    "task_id": "CloseDoubleDoor",
+    "label": 0,
+    "length": 48,
+    "cutoff": 23,
+    "score": 0.3040758967399597
+  },
+  {
+    "audit_id": "CloseDoubleDoor/loader_row_10",
+    "task_id": "CloseDoubleDoor",
+    "label": 0,
+    "length": 51,
+    "cutoff": 23,
+    "score": 0.22035983204841614
+  },
+  {
+    "audit_id": "CloseDoubleDoor/loader_row_118",
+    "task_id": "CloseDoubleDoor",
+    "label": 0,
+    "length": 51,
+    "cutoff": 23,
+    "score": 0.28368449211120605
+  },
+  {
+    "audit_id": "CloseDoubleDoor/loader_row_109",
+    "task_id": "CloseDoubleDoor",
+    "label": 0,
+    "length": 44,
+    "cutoff": 23,
+    "score": 0.2586084306240082
+  },
+  {
+    "audit_id": "CloseDoubleDoor/loader_row_64",
+    "task_id": "CloseDoubleDoor",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.3219107985496521
+  },
+  {
+    "audit_id": "CloseDoubleDoor/loader_row_128",
+    "task_id": "CloseDoubleDoor",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.22859524190425873
+  },
+  {
+    "audit_id": "CloseDoubleDoor/loader_row_119",
+    "task_id": "CloseDoubleDoor",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.21678465604782104
+  },
+  {
+    "audit_id": "CloseDoubleDoor/loader_row_80",
+    "task_id": "CloseDoubleDoor",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.2172316610813141
+  },
+  {
+    "audit_id": "CloseDoubleDoor/loader_row_146",
+    "task_id": "CloseDoubleDoor",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.3387276232242584
+  },
+  {
+    "audit_id": "CoffeePressButton/loader_row_78",
+    "task_id": "CoffeePressButton",
+    "label": 0,
+    "length": 9,
+    "cutoff": 9,
+    "score": 0.2714675962924957
+  },
+  {
+    "audit_id": "CoffeePressButton/loader_row_168",
+    "task_id": "CoffeePressButton",
+    "label": 0,
+    "length": 12,
+    "cutoff": 12,
+    "score": 0.3071433901786804
+  },
+  {
+    "audit_id": "CoffeePressButton/loader_row_98",
+    "task_id": "CoffeePressButton",
+    "label": 0,
+    "length": 21,
+    "cutoff": 21,
+    "score": 0.34742844104766846
+  },
+  {
+    "audit_id": "CoffeePressButton/loader_row_133",
+    "task_id": "CoffeePressButton",
+    "label": 0,
+    "length": 13,
+    "cutoff": 13,
+    "score": 0.5357449650764465
+  },
+  {
+    "audit_id": "CoffeePressButton/loader_row_65",
+    "task_id": "CoffeePressButton",
+    "label": 0,
+    "length": 10,
+    "cutoff": 10,
+    "score": 0.23299723863601685
+  },
+  {
+    "audit_id": "CoffeePressButton/loader_row_36",
+    "task_id": "CoffeePressButton",
+    "label": 0,
+    "length": 18,
+    "cutoff": 18,
+    "score": 0.1674482524394989
+  },
+  {
+    "audit_id": "CoffeePressButton/loader_row_76",
+    "task_id": "CoffeePressButton",
+    "label": 0,
+    "length": 11,
+    "cutoff": 11,
+    "score": 0.26021698117256165
+  },
+  {
+    "audit_id": "CoffeePressButton/loader_row_149",
+    "task_id": "CoffeePressButton",
+    "label": 0,
+    "length": 9,
+    "cutoff": 9,
+    "score": 0.22861766815185547
+  },
+  {
+    "audit_id": "CoffeePressButton/loader_row_11",
+    "task_id": "CoffeePressButton",
+    "label": 0,
+    "length": 27,
+    "cutoff": 23,
+    "score": 0.665899932384491
+  },
+  {
+    "audit_id": "CoffeePressButton/loader_row_92",
+    "task_id": "CoffeePressButton",
+    "label": 0,
+    "length": 19,
+    "cutoff": 19,
+    "score": 0.18494339287281036
+  },
+  {
+    "audit_id": "CoffeePressButton/loader_row_21",
+    "task_id": "CoffeePressButton",
+    "label": 0,
+    "length": 19,
+    "cutoff": 19,
+    "score": 0.1816151738166809
+  },
+  {
+    "audit_id": "CoffeePressButton/loader_row_127",
+    "task_id": "CoffeePressButton",
+    "label": 0,
+    "length": 16,
+    "cutoff": 16,
+    "score": 0.3222794234752655
+  },
+  {
+    "audit_id": "CoffeePressButton/loader_row_197",
+    "task_id": "CoffeePressButton",
+    "label": 0,
+    "length": 54,
+    "cutoff": 23,
+    "score": 0.33729198575019836
+  },
+  {
+    "audit_id": "CoffeePressButton/loader_row_153",
+    "task_id": "CoffeePressButton",
+    "label": 0,
+    "length": 11,
+    "cutoff": 11,
+    "score": 0.22686325013637543
+  },
+  {
+    "audit_id": "CoffeePressButton/loader_row_42",
+    "task_id": "CoffeePressButton",
+    "label": 0,
+    "length": 20,
+    "cutoff": 20,
+    "score": 0.18783332407474518
+  },
+  {
+    "audit_id": "CoffeePressButton/loader_row_68",
+    "task_id": "CoffeePressButton",
+    "label": 0,
+    "length": 14,
+    "cutoff": 14,
+    "score": 0.19530434906482697
+  },
+  {
+    "audit_id": "CoffeePressButton/loader_row_181",
+    "task_id": "CoffeePressButton",
+    "label": 0,
+    "length": 18,
+    "cutoff": 18,
+    "score": 0.21821410953998566
+  },
+  {
+    "audit_id": "CoffeePressButton/loader_row_107",
+    "task_id": "CoffeePressButton",
+    "label": 0,
+    "length": 16,
+    "cutoff": 16,
+    "score": 0.2492184042930603
+  },
+  {
+    "audit_id": "CoffeePressButton/loader_row_99",
+    "task_id": "CoffeePressButton",
+    "label": 0,
+    "length": 16,
+    "cutoff": 16,
+    "score": 0.26494359970092773
+  },
+  {
+    "audit_id": "CoffeePressButton/loader_row_179",
+    "task_id": "CoffeePressButton",
+    "label": 0,
+    "length": 18,
+    "cutoff": 18,
+    "score": 0.24304047226905823
+  },
+  {
+    "audit_id": "CoffeePressButton/loader_row_86",
+    "task_id": "CoffeePressButton",
+    "label": 0,
+    "length": 21,
+    "cutoff": 21,
+    "score": 0.3660910129547119
+  },
+  {
+    "audit_id": "CoffeePressButton/loader_row_140",
+    "task_id": "CoffeePressButton",
+    "label": 0,
+    "length": 21,
+    "cutoff": 21,
+    "score": 0.23821234703063965
+  },
+  {
+    "audit_id": "CoffeePressButton/loader_row_155",
+    "task_id": "CoffeePressButton",
+    "label": 0,
+    "length": 13,
+    "cutoff": 13,
+    "score": 0.20251202583312988
+  },
+  {
+    "audit_id": "CoffeePressButton/loader_row_112",
+    "task_id": "CoffeePressButton",
+    "label": 0,
+    "length": 11,
+    "cutoff": 11,
+    "score": 0.34665754437446594
+  },
+  {
+    "audit_id": "CoffeePressButton/loader_row_187",
+    "task_id": "CoffeePressButton",
+    "label": 0,
+    "length": 9,
+    "cutoff": 9,
+    "score": 0.40143904089927673
+  },
+  {
+    "audit_id": "CoffeePressButton/loader_row_130",
+    "task_id": "CoffeePressButton",
+    "label": 0,
+    "length": 19,
+    "cutoff": 19,
+    "score": 0.22216811776161194
+  },
+  {
+    "audit_id": "CoffeePressButton/loader_row_3",
+    "task_id": "CoffeePressButton",
+    "label": 0,
+    "length": 14,
+    "cutoff": 14,
+    "score": 0.30386781692504883
+  },
+  {
+    "audit_id": "CoffeePressButton/loader_row_47",
+    "task_id": "CoffeePressButton",
+    "label": 0,
+    "length": 11,
+    "cutoff": 11,
+    "score": 0.2959674298763275
+  },
+  {
+    "audit_id": "CoffeePressButton/loader_row_183",
+    "task_id": "CoffeePressButton",
+    "label": 0,
+    "length": 31,
+    "cutoff": 23,
+    "score": 0.36771494150161743
+  },
+  {
+    "audit_id": "CoffeePressButton/loader_row_191",
+    "task_id": "CoffeePressButton",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.4135846197605133
+  },
+  {
+    "audit_id": "CoffeePressButton/loader_row_97",
+    "task_id": "CoffeePressButton",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.38133516907691956
+  },
+  {
+    "audit_id": "CoffeePressButton/loader_row_115",
+    "task_id": "CoffeePressButton",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.6675201654434204
+  },
+  {
+    "audit_id": "CoffeeServeMug/loader_row_71",
+    "task_id": "CoffeeServeMug",
+    "label": 0,
+    "length": 42,
+    "cutoff": 23,
+    "score": 0.343140184879303
+  },
+  {
+    "audit_id": "CoffeeServeMug/loader_row_8",
+    "task_id": "CoffeeServeMug",
+    "label": 0,
+    "length": 36,
+    "cutoff": 23,
+    "score": 0.48302921652793884
+  },
+  {
+    "audit_id": "CoffeeServeMug/loader_row_36",
+    "task_id": "CoffeeServeMug",
+    "label": 0,
+    "length": 38,
+    "cutoff": 23,
+    "score": 0.41035616397857666
+  },
+  {
+    "audit_id": "CoffeeServeMug/loader_row_142",
+    "task_id": "CoffeeServeMug",
+    "label": 0,
+    "length": 27,
+    "cutoff": 23,
+    "score": 0.340410441160202
+  },
+  {
+    "audit_id": "CoffeeServeMug/loader_row_32",
+    "task_id": "CoffeeServeMug",
+    "label": 0,
+    "length": 52,
+    "cutoff": 23,
+    "score": 0.4794881045818329
+  },
+  {
+    "audit_id": "CoffeeServeMug/loader_row_13",
+    "task_id": "CoffeeServeMug",
+    "label": 0,
+    "length": 45,
+    "cutoff": 23,
+    "score": 0.375008761882782
+  },
+  {
+    "audit_id": "CoffeeServeMug/loader_row_180",
+    "task_id": "CoffeeServeMug",
+    "label": 0,
+    "length": 42,
+    "cutoff": 23,
+    "score": 0.5359089374542236
+  },
+  {
+    "audit_id": "CoffeeServeMug/loader_row_9",
+    "task_id": "CoffeeServeMug",
+    "label": 0,
+    "length": 42,
+    "cutoff": 23,
+    "score": 0.5026669502258301
+  },
+  {
+    "audit_id": "CoffeeServeMug/loader_row_14",
+    "task_id": "CoffeeServeMug",
+    "label": 0,
+    "length": 41,
+    "cutoff": 23,
+    "score": 0.34366971254348755
+  },
+  {
+    "audit_id": "CoffeeServeMug/loader_row_119",
+    "task_id": "CoffeeServeMug",
+    "label": 0,
+    "length": 42,
+    "cutoff": 23,
+    "score": 0.395940363407135
+  },
+  {
+    "audit_id": "CoffeeServeMug/loader_row_161",
+    "task_id": "CoffeeServeMug",
+    "label": 0,
+    "length": 36,
+    "cutoff": 23,
+    "score": 0.3658985495567322
+  },
+  {
+    "audit_id": "CoffeeServeMug/loader_row_70",
+    "task_id": "CoffeeServeMug",
+    "label": 0,
+    "length": 43,
+    "cutoff": 23,
+    "score": 0.45249390602111816
+  },
+  {
+    "audit_id": "CoffeeServeMug/loader_row_103",
+    "task_id": "CoffeeServeMug",
+    "label": 0,
+    "length": 40,
+    "cutoff": 23,
+    "score": 0.359067440032959
+  },
+  {
+    "audit_id": "CoffeeServeMug/loader_row_118",
+    "task_id": "CoffeeServeMug",
+    "label": 0,
+    "length": 43,
+    "cutoff": 23,
+    "score": 0.47442862391471863
+  },
+  {
+    "audit_id": "CoffeeServeMug/loader_row_28",
+    "task_id": "CoffeeServeMug",
+    "label": 0,
+    "length": 41,
+    "cutoff": 23,
+    "score": 0.48036712408065796
+  },
+  {
+    "audit_id": "CoffeeServeMug/loader_row_187",
+    "task_id": "CoffeeServeMug",
+    "label": 0,
+    "length": 55,
+    "cutoff": 23,
+    "score": 0.4152718782424927
+  },
+  {
+    "audit_id": "CoffeeServeMug/loader_row_25",
+    "task_id": "CoffeeServeMug",
+    "label": 0,
+    "length": 83,
+    "cutoff": 23,
+    "score": 0.4990745186805725
+  },
+  {
+    "audit_id": "CoffeeServeMug/loader_row_179",
+    "task_id": "CoffeeServeMug",
+    "label": 0,
+    "length": 43,
+    "cutoff": 23,
+    "score": 0.4573993980884552
+  },
+  {
+    "audit_id": "CoffeeServeMug/loader_row_128",
+    "task_id": "CoffeeServeMug",
+    "label": 0,
+    "length": 51,
+    "cutoff": 23,
+    "score": 0.48184436559677124
+  },
+  {
+    "audit_id": "CoffeeServeMug/loader_row_140",
+    "task_id": "CoffeeServeMug",
+    "label": 0,
+    "length": 38,
+    "cutoff": 23,
+    "score": 0.30822134017944336
+  },
+  {
+    "audit_id": "CoffeeServeMug/loader_row_7",
+    "task_id": "CoffeeServeMug",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.4949205219745636
+  },
+  {
+    "audit_id": "CoffeeServeMug/loader_row_156",
+    "task_id": "CoffeeServeMug",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.49946022033691406
+  },
+  {
+    "audit_id": "CoffeeServeMug/loader_row_131",
+    "task_id": "CoffeeServeMug",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.4474005401134491
+  },
+  {
+    "audit_id": "CoffeeServeMug/loader_row_12",
+    "task_id": "CoffeeServeMug",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.7811177372932434
+  },
+  {
+    "audit_id": "CoffeeServeMug/loader_row_99",
+    "task_id": "CoffeeServeMug",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.4575454592704773
+  },
+  {
+    "audit_id": "CoffeeServeMug/loader_row_146",
+    "task_id": "CoffeeServeMug",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.43756845593452454
+  },
+  {
+    "audit_id": "CoffeeServeMug/loader_row_174",
+    "task_id": "CoffeeServeMug",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.29426082968711853
+  },
+  {
+    "audit_id": "CoffeeServeMug/loader_row_151",
+    "task_id": "CoffeeServeMug",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.48308828473091125
+  },
+  {
+    "audit_id": "CoffeeServeMug/loader_row_185",
+    "task_id": "CoffeeServeMug",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.4517933130264282
+  },
+  {
+    "audit_id": "CoffeeServeMug/loader_row_117",
+    "task_id": "CoffeeServeMug",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.3692029118537903
+  },
+  {
+    "audit_id": "CoffeeServeMug/loader_row_87",
+    "task_id": "CoffeeServeMug",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.4966788589954376
+  },
+  {
+    "audit_id": "CoffeeServeMug/loader_row_154",
+    "task_id": "CoffeeServeMug",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.3736847937107086
+  },
+  {
+    "audit_id": "CoffeeSetupMug/loader_row_70",
+    "task_id": "CoffeeSetupMug",
+    "label": 0,
+    "length": 44,
+    "cutoff": 23,
+    "score": 0.44903525710105896
+  },
+  {
+    "audit_id": "CoffeeSetupMug/loader_row_22",
+    "task_id": "CoffeeSetupMug",
+    "label": 0,
+    "length": 68,
+    "cutoff": 23,
+    "score": 0.42409050464630127
+  },
+  {
+    "audit_id": "CoffeeSetupMug/loader_row_169",
+    "task_id": "CoffeeSetupMug",
+    "label": 0,
+    "length": 49,
+    "cutoff": 23,
+    "score": 0.34497109055519104
+  },
+  {
+    "audit_id": "CoffeeSetupMug/loader_row_151",
+    "task_id": "CoffeeSetupMug",
+    "label": 0,
+    "length": 32,
+    "cutoff": 23,
+    "score": 0.28372785449028015
+  },
+  {
+    "audit_id": "CoffeeSetupMug/loader_row_50",
+    "task_id": "CoffeeSetupMug",
+    "label": 0,
+    "length": 26,
+    "cutoff": 23,
+    "score": 0.4572536051273346
+  },
+  {
+    "audit_id": "CoffeeSetupMug/loader_row_109",
+    "task_id": "CoffeeSetupMug",
+    "label": 0,
+    "length": 31,
+    "cutoff": 23,
+    "score": 0.39915162324905396
+  },
+  {
+    "audit_id": "CoffeeSetupMug/loader_row_133",
+    "task_id": "CoffeeSetupMug",
+    "label": 0,
+    "length": 39,
+    "cutoff": 23,
+    "score": 0.4714389741420746
+  },
+  {
+    "audit_id": "CoffeeSetupMug/loader_row_125",
+    "task_id": "CoffeeSetupMug",
+    "label": 0,
+    "length": 28,
+    "cutoff": 23,
+    "score": 0.2760142385959625
+  },
+  {
+    "audit_id": "CoffeeSetupMug/loader_row_21",
+    "task_id": "CoffeeSetupMug",
+    "label": 0,
+    "length": 27,
+    "cutoff": 23,
+    "score": 0.3243986666202545
+  },
+  {
+    "audit_id": "CoffeeSetupMug/loader_row_119",
+    "task_id": "CoffeeSetupMug",
+    "label": 0,
+    "length": 31,
+    "cutoff": 23,
+    "score": 0.45946234464645386
+  },
+  {
+    "audit_id": "CoffeeSetupMug/loader_row_3",
+    "task_id": "CoffeeSetupMug",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.48611316084861755
+  },
+  {
+    "audit_id": "CoffeeSetupMug/loader_row_40",
+    "task_id": "CoffeeSetupMug",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.4570258855819702
+  },
+  {
+    "audit_id": "CoffeeSetupMug/loader_row_193",
+    "task_id": "CoffeeSetupMug",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.3661069869995117
+  },
+  {
+    "audit_id": "CoffeeSetupMug/loader_row_168",
+    "task_id": "CoffeeSetupMug",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.46525660157203674
+  },
+  {
+    "audit_id": "CoffeeSetupMug/loader_row_117",
+    "task_id": "CoffeeSetupMug",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.5072232484817505
+  },
+  {
+    "audit_id": "CoffeeSetupMug/loader_row_15",
+    "task_id": "CoffeeSetupMug",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.6670389175415039
+  },
+  {
+    "audit_id": "CoffeeSetupMug/loader_row_71",
+    "task_id": "CoffeeSetupMug",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.5070263743400574
+  },
+  {
+    "audit_id": "CoffeeSetupMug/loader_row_155",
+    "task_id": "CoffeeSetupMug",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.5071157813072205
+  },
+  {
+    "audit_id": "CoffeeSetupMug/loader_row_46",
+    "task_id": "CoffeeSetupMug",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.4321161210536957
+  },
+  {
+    "audit_id": "CoffeeSetupMug/loader_row_159",
+    "task_id": "CoffeeSetupMug",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.2856411337852478
+  },
+  {
+    "audit_id": "CoffeeSetupMug/loader_row_4",
+    "task_id": "CoffeeSetupMug",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.375308096408844
+  },
+  {
+    "audit_id": "CoffeeSetupMug/loader_row_35",
+    "task_id": "CoffeeSetupMug",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.3921518325805664
+  },
+  {
+    "audit_id": "CoffeeSetupMug/loader_row_135",
+    "task_id": "CoffeeSetupMug",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.4863587021827698
+  },
+  {
+    "audit_id": "CoffeeSetupMug/loader_row_134",
+    "task_id": "CoffeeSetupMug",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.3875545561313629
+  },
+  {
+    "audit_id": "CoffeeSetupMug/loader_row_12",
+    "task_id": "CoffeeSetupMug",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.8217387199401855
+  },
+  {
+    "audit_id": "CoffeeSetupMug/loader_row_137",
+    "task_id": "CoffeeSetupMug",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.4912475347518921
+  },
+  {
+    "audit_id": "CoffeeSetupMug/loader_row_48",
+    "task_id": "CoffeeSetupMug",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.4692273437976837
+  },
+  {
+    "audit_id": "CoffeeSetupMug/loader_row_29",
+    "task_id": "CoffeeSetupMug",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.35492777824401855
+  },
+  {
+    "audit_id": "CoffeeSetupMug/loader_row_136",
+    "task_id": "CoffeeSetupMug",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.42386704683303833
+  },
+  {
+    "audit_id": "CoffeeSetupMug/loader_row_33",
+    "task_id": "CoffeeSetupMug",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.4872981011867523
+  },
+  {
+    "audit_id": "CoffeeSetupMug/loader_row_98",
+    "task_id": "CoffeeSetupMug",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.49816077947616577
+  },
+  {
+    "audit_id": "CoffeeSetupMug/loader_row_127",
+    "task_id": "CoffeeSetupMug",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.3131059408187866
+  },
+  {
+    "audit_id": "OpenDoubleDoor/loader_row_56",
+    "task_id": "OpenDoubleDoor",
+    "label": 0,
+    "length": 88,
+    "cutoff": 23,
+    "score": 0.5017502903938293
+  },
+  {
+    "audit_id": "OpenDoubleDoor/loader_row_157",
+    "task_id": "OpenDoubleDoor",
+    "label": 0,
+    "length": 85,
+    "cutoff": 23,
+    "score": 0.36850202083587646
+  },
+  {
+    "audit_id": "OpenDoubleDoor/loader_row_181",
+    "task_id": "OpenDoubleDoor",
+    "label": 0,
+    "length": 80,
+    "cutoff": 23,
+    "score": 0.4940509796142578
+  },
+  {
+    "audit_id": "OpenDoubleDoor/loader_row_41",
+    "task_id": "OpenDoubleDoor",
+    "label": 0,
+    "length": 81,
+    "cutoff": 23,
+    "score": 0.37528902292251587
+  },
+  {
+    "audit_id": "OpenDoubleDoor/loader_row_94",
+    "task_id": "OpenDoubleDoor",
+    "label": 0,
+    "length": 84,
+    "cutoff": 23,
+    "score": 0.4122471213340759
+  },
+  {
+    "audit_id": "OpenDoubleDoor/loader_row_74",
+    "task_id": "OpenDoubleDoor",
+    "label": 0,
+    "length": 83,
+    "cutoff": 23,
+    "score": 0.3421303927898407
+  },
+  {
+    "audit_id": "OpenDoubleDoor/loader_row_189",
+    "task_id": "OpenDoubleDoor",
+    "label": 0,
+    "length": 81,
+    "cutoff": 23,
+    "score": 0.4934752881526947
+  },
+  {
+    "audit_id": "OpenDoubleDoor/loader_row_130",
+    "task_id": "OpenDoubleDoor",
+    "label": 0,
+    "length": 84,
+    "cutoff": 23,
+    "score": 0.3992181718349457
+  },
+  {
+    "audit_id": "OpenDoubleDoor/loader_row_176",
+    "task_id": "OpenDoubleDoor",
+    "label": 0,
+    "length": 84,
+    "cutoff": 23,
+    "score": 0.46532440185546875
+  },
+  {
+    "audit_id": "OpenDoubleDoor/loader_row_126",
+    "task_id": "OpenDoubleDoor",
+    "label": 0,
+    "length": 74,
+    "cutoff": 23,
+    "score": 0.3712911307811737
+  },
+  {
+    "audit_id": "OpenDoubleDoor/loader_row_0",
+    "task_id": "OpenDoubleDoor",
+    "label": 0,
+    "length": 86,
+    "cutoff": 23,
+    "score": 0.3181360065937042
+  },
+  {
+    "audit_id": "OpenDoubleDoor/loader_row_93",
+    "task_id": "OpenDoubleDoor",
+    "label": 0,
+    "length": 89,
+    "cutoff": 23,
+    "score": 0.643900454044342
+  },
+  {
+    "audit_id": "OpenDoubleDoor/loader_row_72",
+    "task_id": "OpenDoubleDoor",
+    "label": 0,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.4370894134044647
+  },
+  {
+    "audit_id": "OpenDoubleDoor/loader_row_138",
+    "task_id": "OpenDoubleDoor",
+    "label": 0,
+    "length": 85,
+    "cutoff": 23,
+    "score": 0.43929359316825867
+  },
+  {
+    "audit_id": "OpenDoubleDoor/loader_row_183",
+    "task_id": "OpenDoubleDoor",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.4656270742416382
+  },
+  {
+    "audit_id": "OpenDoubleDoor/loader_row_27",
+    "task_id": "OpenDoubleDoor",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.5860418081283569
+  },
+  {
+    "audit_id": "OpenDoubleDoor/loader_row_58",
+    "task_id": "OpenDoubleDoor",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.514392077922821
+  },
+  {
+    "audit_id": "OpenDoubleDoor/loader_row_96",
+    "task_id": "OpenDoubleDoor",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.4716273844242096
+  },
+  {
+    "audit_id": "OpenDoubleDoor/loader_row_14",
+    "task_id": "OpenDoubleDoor",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.5000516772270203
+  },
+  {
+    "audit_id": "OpenDoubleDoor/loader_row_147",
+    "task_id": "OpenDoubleDoor",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.4891083240509033
+  },
+  {
+    "audit_id": "OpenDoubleDoor/loader_row_109",
+    "task_id": "OpenDoubleDoor",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.617082953453064
+  },
+  {
+    "audit_id": "OpenDoubleDoor/loader_row_60",
+    "task_id": "OpenDoubleDoor",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.5011798143386841
+  },
+  {
+    "audit_id": "OpenDoubleDoor/loader_row_110",
+    "task_id": "OpenDoubleDoor",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.37899333238601685
+  },
+  {
+    "audit_id": "OpenDoubleDoor/loader_row_158",
+    "task_id": "OpenDoubleDoor",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.4989992082118988
+  },
+  {
+    "audit_id": "OpenDoubleDoor/loader_row_108",
+    "task_id": "OpenDoubleDoor",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.5228103995323181
+  },
+  {
+    "audit_id": "OpenDoubleDoor/loader_row_107",
+    "task_id": "OpenDoubleDoor",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.4725896418094635
+  },
+  {
+    "audit_id": "OpenDoubleDoor/loader_row_43",
+    "task_id": "OpenDoubleDoor",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.38677138090133667
+  },
+  {
+    "audit_id": "OpenDoubleDoor/loader_row_88",
+    "task_id": "OpenDoubleDoor",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.3715694546699524
+  },
+  {
+    "audit_id": "OpenDoubleDoor/loader_row_173",
+    "task_id": "OpenDoubleDoor",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.47243762016296387
+  },
+  {
+    "audit_id": "OpenDoubleDoor/loader_row_106",
+    "task_id": "OpenDoubleDoor",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.3898298144340515
+  },
+  {
+    "audit_id": "OpenDoubleDoor/loader_row_142",
+    "task_id": "OpenDoubleDoor",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.378781259059906
+  },
+  {
+    "audit_id": "OpenDoubleDoor/loader_row_71",
+    "task_id": "OpenDoubleDoor",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.6242917776107788
+  },
+  {
+    "audit_id": "OpenDrawer/loader_row_74",
+    "task_id": "OpenDrawer",
+    "label": 0,
+    "length": 25,
+    "cutoff": 23,
+    "score": 0.2211274951696396
+  },
+  {
+    "audit_id": "OpenDrawer/loader_row_96",
+    "task_id": "OpenDrawer",
+    "label": 0,
+    "length": 34,
+    "cutoff": 23,
+    "score": 0.26692184805870056
+  },
+  {
+    "audit_id": "OpenDrawer/loader_row_180",
+    "task_id": "OpenDrawer",
+    "label": 0,
+    "length": 23,
+    "cutoff": 23,
+    "score": 0.18633301556110382
+  },
+  {
+    "audit_id": "OpenDrawer/loader_row_159",
+    "task_id": "OpenDrawer",
+    "label": 0,
+    "length": 29,
+    "cutoff": 23,
+    "score": 0.2002377063035965
+  },
+  {
+    "audit_id": "OpenDrawer/loader_row_95",
+    "task_id": "OpenDrawer",
+    "label": 0,
+    "length": 30,
+    "cutoff": 23,
+    "score": 0.4237360656261444
+  },
+  {
+    "audit_id": "OpenDrawer/loader_row_94",
+    "task_id": "OpenDrawer",
+    "label": 0,
+    "length": 22,
+    "cutoff": 22,
+    "score": 0.18243162333965302
+  },
+  {
+    "audit_id": "OpenDrawer/loader_row_23",
+    "task_id": "OpenDrawer",
+    "label": 0,
+    "length": 28,
+    "cutoff": 23,
+    "score": 0.194607213139534
+  },
+  {
+    "audit_id": "OpenDrawer/loader_row_28",
+    "task_id": "OpenDrawer",
+    "label": 0,
+    "length": 26,
+    "cutoff": 23,
+    "score": 0.23252639174461365
+  },
+  {
+    "audit_id": "OpenDrawer/loader_row_100",
+    "task_id": "OpenDrawer",
+    "label": 0,
+    "length": 29,
+    "cutoff": 23,
+    "score": 0.18605272471904755
+  },
+  {
+    "audit_id": "OpenDrawer/loader_row_55",
+    "task_id": "OpenDrawer",
+    "label": 0,
+    "length": 29,
+    "cutoff": 23,
+    "score": 0.18593886494636536
+  },
+  {
+    "audit_id": "OpenDrawer/loader_row_135",
+    "task_id": "OpenDrawer",
+    "label": 0,
+    "length": 33,
+    "cutoff": 23,
+    "score": 0.26753899455070496
+  },
+  {
+    "audit_id": "OpenDrawer/loader_row_186",
+    "task_id": "OpenDrawer",
+    "label": 0,
+    "length": 29,
+    "cutoff": 23,
+    "score": 0.21849234402179718
+  },
+  {
+    "audit_id": "OpenDrawer/loader_row_165",
+    "task_id": "OpenDrawer",
+    "label": 0,
+    "length": 26,
+    "cutoff": 23,
+    "score": 0.21677248179912567
+  },
+  {
+    "audit_id": "OpenDrawer/loader_row_118",
+    "task_id": "OpenDrawer",
+    "label": 0,
+    "length": 25,
+    "cutoff": 23,
+    "score": 0.18686313927173615
+  },
+  {
+    "audit_id": "OpenDrawer/loader_row_181",
+    "task_id": "OpenDrawer",
+    "label": 0,
+    "length": 30,
+    "cutoff": 23,
+    "score": 0.43996304273605347
+  },
+  {
+    "audit_id": "OpenDrawer/loader_row_64",
+    "task_id": "OpenDrawer",
+    "label": 0,
+    "length": 26,
+    "cutoff": 23,
+    "score": 0.21164382994174957
+  },
+  {
+    "audit_id": "OpenDrawer/loader_row_127",
+    "task_id": "OpenDrawer",
+    "label": 0,
+    "length": 31,
+    "cutoff": 23,
+    "score": 0.21770600974559784
+  },
+  {
+    "audit_id": "OpenDrawer/loader_row_17",
+    "task_id": "OpenDrawer",
+    "label": 0,
+    "length": 27,
+    "cutoff": 23,
+    "score": 0.18565994501113892
+  },
+  {
+    "audit_id": "OpenDrawer/loader_row_37",
+    "task_id": "OpenDrawer",
+    "label": 0,
+    "length": 28,
+    "cutoff": 23,
+    "score": 0.2135491818189621
+  },
+  {
+    "audit_id": "OpenDrawer/loader_row_1",
+    "task_id": "OpenDrawer",
+    "label": 0,
+    "length": 27,
+    "cutoff": 23,
+    "score": 0.24877788126468658
+  },
+  {
+    "audit_id": "OpenDrawer/loader_row_84",
+    "task_id": "OpenDrawer",
+    "label": 0,
+    "length": 32,
+    "cutoff": 23,
+    "score": 0.24040523171424866
+  },
+  {
+    "audit_id": "OpenDrawer/loader_row_0",
+    "task_id": "OpenDrawer",
+    "label": 0,
+    "length": 24,
+    "cutoff": 23,
+    "score": 0.19128216803073883
+  },
+  {
+    "audit_id": "OpenDrawer/loader_row_103",
+    "task_id": "OpenDrawer",
+    "label": 0,
+    "length": 32,
+    "cutoff": 23,
+    "score": 0.27184364199638367
+  },
+  {
+    "audit_id": "OpenDrawer/loader_row_45",
+    "task_id": "OpenDrawer",
+    "label": 0,
+    "length": 23,
+    "cutoff": 23,
+    "score": 0.2941756546497345
+  },
+  {
+    "audit_id": "OpenDrawer/loader_row_13",
+    "task_id": "OpenDrawer",
+    "label": 0,
+    "length": 28,
+    "cutoff": 23,
+    "score": 0.28002044558525085
+  },
+  {
+    "audit_id": "OpenDrawer/loader_row_11",
+    "task_id": "OpenDrawer",
+    "label": 0,
+    "length": 27,
+    "cutoff": 23,
+    "score": 0.1873359978199005
+  },
+  {
+    "audit_id": "OpenDrawer/loader_row_10",
+    "task_id": "OpenDrawer",
+    "label": 0,
+    "length": 25,
+    "cutoff": 23,
+    "score": 0.21601173281669617
+  },
+  {
+    "audit_id": "OpenDrawer/loader_row_15",
+    "task_id": "OpenDrawer",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.4257503151893616
+  },
+  {
+    "audit_id": "OpenDrawer/loader_row_140",
+    "task_id": "OpenDrawer",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.203761488199234
+  },
+  {
+    "audit_id": "OpenDrawer/loader_row_41",
+    "task_id": "OpenDrawer",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.2788401246070862
+  },
+  {
+    "audit_id": "OpenDrawer/loader_row_116",
+    "task_id": "OpenDrawer",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.22470442950725555
+  },
+  {
+    "audit_id": "OpenDrawer/loader_row_152",
+    "task_id": "OpenDrawer",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.41213563084602356
+  },
+  {
+    "audit_id": "OpenSingleDoor/loader_row_69",
+    "task_id": "OpenSingleDoor",
+    "label": 0,
+    "length": 38,
+    "cutoff": 23,
+    "score": 0.30816563963890076
+  },
+  {
+    "audit_id": "OpenSingleDoor/loader_row_6",
+    "task_id": "OpenSingleDoor",
+    "label": 0,
+    "length": 38,
+    "cutoff": 23,
+    "score": 0.3654303550720215
+  },
+  {
+    "audit_id": "OpenSingleDoor/loader_row_195",
+    "task_id": "OpenSingleDoor",
+    "label": 0,
+    "length": 29,
+    "cutoff": 23,
+    "score": 0.3034133017063141
+  },
+  {
+    "audit_id": "OpenSingleDoor/loader_row_145",
+    "task_id": "OpenSingleDoor",
+    "label": 0,
+    "length": 40,
+    "cutoff": 23,
+    "score": 0.3186831772327423
+  },
+  {
+    "audit_id": "OpenSingleDoor/loader_row_5",
+    "task_id": "OpenSingleDoor",
+    "label": 0,
+    "length": 31,
+    "cutoff": 23,
+    "score": 0.33136120438575745
+  },
+  {
+    "audit_id": "OpenSingleDoor/loader_row_102",
+    "task_id": "OpenSingleDoor",
+    "label": 0,
+    "length": 39,
+    "cutoff": 23,
+    "score": 0.5017228722572327
+  },
+  {
+    "audit_id": "OpenSingleDoor/loader_row_43",
+    "task_id": "OpenSingleDoor",
+    "label": 0,
+    "length": 35,
+    "cutoff": 23,
+    "score": 0.37632474303245544
+  },
+  {
+    "audit_id": "OpenSingleDoor/loader_row_15",
+    "task_id": "OpenSingleDoor",
+    "label": 0,
+    "length": 28,
+    "cutoff": 23,
+    "score": 0.38277027010917664
+  },
+  {
+    "audit_id": "OpenSingleDoor/loader_row_158",
+    "task_id": "OpenSingleDoor",
+    "label": 0,
+    "length": 40,
+    "cutoff": 23,
+    "score": 0.29399779438972473
+  },
+  {
+    "audit_id": "OpenSingleDoor/loader_row_166",
+    "task_id": "OpenSingleDoor",
+    "label": 0,
+    "length": 24,
+    "cutoff": 23,
+    "score": 0.4201241135597229
+  },
+  {
+    "audit_id": "OpenSingleDoor/loader_row_103",
+    "task_id": "OpenSingleDoor",
+    "label": 0,
+    "length": 41,
+    "cutoff": 23,
+    "score": 0.4424034357070923
+  },
+  {
+    "audit_id": "OpenSingleDoor/loader_row_4",
+    "task_id": "OpenSingleDoor",
+    "label": 0,
+    "length": 31,
+    "cutoff": 23,
+    "score": 0.4793150722980499
+  },
+  {
+    "audit_id": "OpenSingleDoor/loader_row_90",
+    "task_id": "OpenSingleDoor",
+    "label": 0,
+    "length": 36,
+    "cutoff": 23,
+    "score": 0.46794477105140686
+  },
+  {
+    "audit_id": "OpenSingleDoor/loader_row_46",
+    "task_id": "OpenSingleDoor",
+    "label": 0,
+    "length": 25,
+    "cutoff": 23,
+    "score": 0.35887885093688965
+  },
+  {
+    "audit_id": "OpenSingleDoor/loader_row_100",
+    "task_id": "OpenSingleDoor",
+    "label": 0,
+    "length": 28,
+    "cutoff": 23,
+    "score": 0.32616767287254333
+  },
+  {
+    "audit_id": "OpenSingleDoor/loader_row_77",
+    "task_id": "OpenSingleDoor",
+    "label": 0,
+    "length": 31,
+    "cutoff": 23,
+    "score": 0.4477405846118927
+  },
+  {
+    "audit_id": "OpenSingleDoor/loader_row_63",
+    "task_id": "OpenSingleDoor",
+    "label": 0,
+    "length": 29,
+    "cutoff": 23,
+    "score": 0.2854984998703003
+  },
+  {
+    "audit_id": "OpenSingleDoor/loader_row_128",
+    "task_id": "OpenSingleDoor",
+    "label": 0,
+    "length": 24,
+    "cutoff": 23,
+    "score": 0.35013309121131897
+  },
+  {
+    "audit_id": "OpenSingleDoor/loader_row_99",
+    "task_id": "OpenSingleDoor",
+    "label": 0,
+    "length": 28,
+    "cutoff": 23,
+    "score": 0.4171559810638428
+  },
+  {
+    "audit_id": "OpenSingleDoor/loader_row_73",
+    "task_id": "OpenSingleDoor",
+    "label": 0,
+    "length": 38,
+    "cutoff": 23,
+    "score": 0.406305193901062
+  },
+  {
+    "audit_id": "OpenSingleDoor/loader_row_92",
+    "task_id": "OpenSingleDoor",
+    "label": 0,
+    "length": 39,
+    "cutoff": 23,
+    "score": 0.3493703305721283
+  },
+  {
+    "audit_id": "OpenSingleDoor/loader_row_10",
+    "task_id": "OpenSingleDoor",
+    "label": 0,
+    "length": 38,
+    "cutoff": 23,
+    "score": 0.4144003391265869
+  },
+  {
+    "audit_id": "OpenSingleDoor/loader_row_59",
+    "task_id": "OpenSingleDoor",
+    "label": 0,
+    "length": 39,
+    "cutoff": 23,
+    "score": 0.4212830364704132
+  },
+  {
+    "audit_id": "OpenSingleDoor/loader_row_16",
+    "task_id": "OpenSingleDoor",
+    "label": 0,
+    "length": 38,
+    "cutoff": 23,
+    "score": 0.3645612299442291
+  },
+  {
+    "audit_id": "OpenSingleDoor/loader_row_110",
+    "task_id": "OpenSingleDoor",
+    "label": 0,
+    "length": 27,
+    "cutoff": 23,
+    "score": 0.3788846731185913
+  },
+  {
+    "audit_id": "OpenSingleDoor/loader_row_86",
+    "task_id": "OpenSingleDoor",
+    "label": 0,
+    "length": 39,
+    "cutoff": 23,
+    "score": 0.3054044544696808
+  },
+  {
+    "audit_id": "OpenSingleDoor/loader_row_93",
+    "task_id": "OpenSingleDoor",
+    "label": 0,
+    "length": 37,
+    "cutoff": 23,
+    "score": 0.4396648406982422
+  },
+  {
+    "audit_id": "OpenSingleDoor/loader_row_188",
+    "task_id": "OpenSingleDoor",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.46155083179473877
+  },
+  {
+    "audit_id": "OpenSingleDoor/loader_row_167",
+    "task_id": "OpenSingleDoor",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.4402322471141815
+  },
+  {
+    "audit_id": "OpenSingleDoor/loader_row_71",
+    "task_id": "OpenSingleDoor",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.3779555559158325
+  },
+  {
+    "audit_id": "OpenSingleDoor/loader_row_199",
+    "task_id": "OpenSingleDoor",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.4753686487674713
+  },
+  {
+    "audit_id": "OpenSingleDoor/loader_row_82",
+    "task_id": "OpenSingleDoor",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.4674617052078247
+  },
+  {
+    "audit_id": "PnPCabToCounter/loader_row_1",
+    "task_id": "PnPCabToCounter",
+    "label": 0,
+    "length": 48,
+    "cutoff": 23,
+    "score": 0.5761913657188416
+  },
+  {
+    "audit_id": "PnPCabToCounter/loader_row_71",
+    "task_id": "PnPCabToCounter",
+    "label": 0,
+    "length": 44,
+    "cutoff": 23,
+    "score": 0.5924363732337952
+  },
+  {
+    "audit_id": "PnPCabToCounter/loader_row_77",
+    "task_id": "PnPCabToCounter",
+    "label": 0,
+    "length": 44,
+    "cutoff": 23,
+    "score": 0.5728213787078857
+  },
+  {
+    "audit_id": "PnPCabToCounter/loader_row_63",
+    "task_id": "PnPCabToCounter",
+    "label": 0,
+    "length": 42,
+    "cutoff": 23,
+    "score": 0.6077942848205566
+  },
+  {
+    "audit_id": "PnPCabToCounter/loader_row_104",
+    "task_id": "PnPCabToCounter",
+    "label": 0,
+    "length": 47,
+    "cutoff": 23,
+    "score": 0.5607997179031372
+  },
+  {
+    "audit_id": "PnPCabToCounter/loader_row_95",
+    "task_id": "PnPCabToCounter",
+    "label": 0,
+    "length": 37,
+    "cutoff": 23,
+    "score": 0.5647346377372742
+  },
+  {
+    "audit_id": "PnPCabToCounter/loader_row_155",
+    "task_id": "PnPCabToCounter",
+    "label": 0,
+    "length": 50,
+    "cutoff": 23,
+    "score": 0.6574400663375854
+  },
+  {
+    "audit_id": "PnPCabToCounter/loader_row_136",
+    "task_id": "PnPCabToCounter",
+    "label": 0,
+    "length": 48,
+    "cutoff": 23,
+    "score": 0.6231411099433899
+  },
+  {
+    "audit_id": "PnPCabToCounter/loader_row_159",
+    "task_id": "PnPCabToCounter",
+    "label": 0,
+    "length": 50,
+    "cutoff": 23,
+    "score": 0.5716382265090942
+  },
+  {
+    "audit_id": "PnPCabToCounter/loader_row_123",
+    "task_id": "PnPCabToCounter",
+    "label": 0,
+    "length": 39,
+    "cutoff": 23,
+    "score": 0.5902302861213684
+  },
+  {
+    "audit_id": "PnPCabToCounter/loader_row_32",
+    "task_id": "PnPCabToCounter",
+    "label": 0,
+    "length": 42,
+    "cutoff": 23,
+    "score": 0.5811425447463989
+  },
+  {
+    "audit_id": "PnPCabToCounter/loader_row_151",
+    "task_id": "PnPCabToCounter",
+    "label": 0,
+    "length": 71,
+    "cutoff": 23,
+    "score": 0.5731931924819946
+  },
+  {
+    "audit_id": "PnPCabToCounter/loader_row_40",
+    "task_id": "PnPCabToCounter",
+    "label": 0,
+    "length": 38,
+    "cutoff": 23,
+    "score": 0.6291457414627075
+  },
+  {
+    "audit_id": "PnPCabToCounter/loader_row_160",
+    "task_id": "PnPCabToCounter",
+    "label": 0,
+    "length": 44,
+    "cutoff": 23,
+    "score": 0.5737494826316833
+  },
+  {
+    "audit_id": "PnPCabToCounter/loader_row_163",
+    "task_id": "PnPCabToCounter",
+    "label": 0,
+    "length": 50,
+    "cutoff": 23,
+    "score": 0.5644116401672363
+  },
+  {
+    "audit_id": "PnPCabToCounter/loader_row_21",
+    "task_id": "PnPCabToCounter",
+    "label": 0,
+    "length": 42,
+    "cutoff": 23,
+    "score": 0.6623026132583618
+  },
+  {
+    "audit_id": "PnPCabToCounter/loader_row_13",
+    "task_id": "PnPCabToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.7209348678588867
+  },
+  {
+    "audit_id": "PnPCabToCounter/loader_row_2",
+    "task_id": "PnPCabToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.5841690301895142
+  },
+  {
+    "audit_id": "PnPCabToCounter/loader_row_96",
+    "task_id": "PnPCabToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.6182230710983276
+  },
+  {
+    "audit_id": "PnPCabToCounter/loader_row_92",
+    "task_id": "PnPCabToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.5629961490631104
+  },
+  {
+    "audit_id": "PnPCabToCounter/loader_row_199",
+    "task_id": "PnPCabToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.574480414390564
+  },
+  {
+    "audit_id": "PnPCabToCounter/loader_row_17",
+    "task_id": "PnPCabToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.5599255561828613
+  },
+  {
+    "audit_id": "PnPCabToCounter/loader_row_10",
+    "task_id": "PnPCabToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.648371160030365
+  },
+  {
+    "audit_id": "PnPCabToCounter/loader_row_30",
+    "task_id": "PnPCabToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.7438175678253174
+  },
+  {
+    "audit_id": "PnPCabToCounter/loader_row_135",
+    "task_id": "PnPCabToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.6274850368499756
+  },
+  {
+    "audit_id": "PnPCabToCounter/loader_row_126",
+    "task_id": "PnPCabToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.583011269569397
+  },
+  {
+    "audit_id": "PnPCabToCounter/loader_row_110",
+    "task_id": "PnPCabToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.6162698268890381
+  },
+  {
+    "audit_id": "PnPCabToCounter/loader_row_7",
+    "task_id": "PnPCabToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.5743151307106018
+  },
+  {
+    "audit_id": "PnPCabToCounter/loader_row_81",
+    "task_id": "PnPCabToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.6660354137420654
+  },
+  {
+    "audit_id": "PnPCabToCounter/loader_row_73",
+    "task_id": "PnPCabToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.55870121717453
+  },
+  {
+    "audit_id": "PnPCabToCounter/loader_row_183",
+    "task_id": "PnPCabToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.5610219836235046
+  },
+  {
+    "audit_id": "PnPCabToCounter/loader_row_143",
+    "task_id": "PnPCabToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.5937440395355225
+  },
+  {
+    "audit_id": "PnPCounterToCab/loader_row_152",
+    "task_id": "PnPCounterToCab",
+    "label": 0,
+    "length": 32,
+    "cutoff": 23,
+    "score": 0.642215371131897
+  },
+  {
+    "audit_id": "PnPCounterToCab/loader_row_84",
+    "task_id": "PnPCounterToCab",
+    "label": 0,
+    "length": 32,
+    "cutoff": 23,
+    "score": 0.6301812529563904
+  },
+  {
+    "audit_id": "PnPCounterToCab/loader_row_178",
+    "task_id": "PnPCounterToCab",
+    "label": 0,
+    "length": 27,
+    "cutoff": 23,
+    "score": 0.6829690337181091
+  },
+  {
+    "audit_id": "PnPCounterToCab/loader_row_29",
+    "task_id": "PnPCounterToCab",
+    "label": 0,
+    "length": 30,
+    "cutoff": 23,
+    "score": 0.6084777116775513
+  },
+  {
+    "audit_id": "PnPCounterToCab/loader_row_45",
+    "task_id": "PnPCounterToCab",
+    "label": 0,
+    "length": 27,
+    "cutoff": 23,
+    "score": 0.5926493406295776
+  },
+  {
+    "audit_id": "PnPCounterToCab/loader_row_5",
+    "task_id": "PnPCounterToCab",
+    "label": 0,
+    "length": 30,
+    "cutoff": 23,
+    "score": 0.6563411355018616
+  },
+  {
+    "audit_id": "PnPCounterToCab/loader_row_80",
+    "task_id": "PnPCounterToCab",
+    "label": 0,
+    "length": 30,
+    "cutoff": 23,
+    "score": 0.5782923698425293
+  },
+  {
+    "audit_id": "PnPCounterToCab/loader_row_32",
+    "task_id": "PnPCounterToCab",
+    "label": 0,
+    "length": 33,
+    "cutoff": 23,
+    "score": 0.6600770950317383
+  },
+  {
+    "audit_id": "PnPCounterToCab/loader_row_26",
+    "task_id": "PnPCounterToCab",
+    "label": 0,
+    "length": 30,
+    "cutoff": 23,
+    "score": 0.5910703539848328
+  },
+  {
+    "audit_id": "PnPCounterToCab/loader_row_158",
+    "task_id": "PnPCounterToCab",
+    "label": 0,
+    "length": 32,
+    "cutoff": 23,
+    "score": 0.6233767867088318
+  },
+  {
+    "audit_id": "PnPCounterToCab/loader_row_93",
+    "task_id": "PnPCounterToCab",
+    "label": 0,
+    "length": 34,
+    "cutoff": 23,
+    "score": 0.6723045706748962
+  },
+  {
+    "audit_id": "PnPCounterToCab/loader_row_127",
+    "task_id": "PnPCounterToCab",
+    "label": 0,
+    "length": 29,
+    "cutoff": 23,
+    "score": 0.5853602290153503
+  },
+  {
+    "audit_id": "PnPCounterToCab/loader_row_97",
+    "task_id": "PnPCounterToCab",
+    "label": 0,
+    "length": 29,
+    "cutoff": 23,
+    "score": 0.6122800707817078
+  },
+  {
+    "audit_id": "PnPCounterToCab/loader_row_83",
+    "task_id": "PnPCounterToCab",
+    "label": 0,
+    "length": 82,
+    "cutoff": 23,
+    "score": 0.6718530058860779
+  },
+  {
+    "audit_id": "PnPCounterToCab/loader_row_108",
+    "task_id": "PnPCounterToCab",
+    "label": 0,
+    "length": 31,
+    "cutoff": 23,
+    "score": 0.5879276990890503
+  },
+  {
+    "audit_id": "PnPCounterToCab/loader_row_136",
+    "task_id": "PnPCounterToCab",
+    "label": 0,
+    "length": 28,
+    "cutoff": 23,
+    "score": 0.5896076560020447
+  },
+  {
+    "audit_id": "PnPCounterToCab/loader_row_3",
+    "task_id": "PnPCounterToCab",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.6691963076591492
+  },
+  {
+    "audit_id": "PnPCounterToCab/loader_row_177",
+    "task_id": "PnPCounterToCab",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.9244165420532227
+  },
+  {
+    "audit_id": "PnPCounterToCab/loader_row_102",
+    "task_id": "PnPCounterToCab",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.5779933929443359
+  },
+  {
+    "audit_id": "PnPCounterToCab/loader_row_36",
+    "task_id": "PnPCounterToCab",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.5932289361953735
+  },
+  {
+    "audit_id": "PnPCounterToCab/loader_row_149",
+    "task_id": "PnPCounterToCab",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.6124529838562012
+  },
+  {
+    "audit_id": "PnPCounterToCab/loader_row_92",
+    "task_id": "PnPCounterToCab",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.766594409942627
+  },
+  {
+    "audit_id": "PnPCounterToCab/loader_row_123",
+    "task_id": "PnPCounterToCab",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.618478000164032
+  },
+  {
+    "audit_id": "PnPCounterToCab/loader_row_112",
+    "task_id": "PnPCounterToCab",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.6874314546585083
+  },
+  {
+    "audit_id": "PnPCounterToCab/loader_row_41",
+    "task_id": "PnPCounterToCab",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.7189559936523438
+  },
+  {
+    "audit_id": "PnPCounterToCab/loader_row_53",
+    "task_id": "PnPCounterToCab",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.6479964256286621
+  },
+  {
+    "audit_id": "PnPCounterToCab/loader_row_91",
+    "task_id": "PnPCounterToCab",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.6532919406890869
+  },
+  {
+    "audit_id": "PnPCounterToCab/loader_row_59",
+    "task_id": "PnPCounterToCab",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.8369846940040588
+  },
+  {
+    "audit_id": "PnPCounterToCab/loader_row_44",
+    "task_id": "PnPCounterToCab",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.6419090032577515
+  },
+  {
+    "audit_id": "PnPCounterToCab/loader_row_87",
+    "task_id": "PnPCounterToCab",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.5927727222442627
+  },
+  {
+    "audit_id": "PnPCounterToCab/loader_row_68",
+    "task_id": "PnPCounterToCab",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.722832202911377
+  },
+  {
+    "audit_id": "PnPCounterToCab/loader_row_169",
+    "task_id": "PnPCounterToCab",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.611527144908905
+  },
+  {
+    "audit_id": "PnPCounterToMicrowave/loader_row_124",
+    "task_id": "PnPCounterToMicrowave",
+    "label": 0,
+    "length": 57,
+    "cutoff": 23,
+    "score": 0.8214216828346252
+  },
+  {
+    "audit_id": "PnPCounterToMicrowave/loader_row_95",
+    "task_id": "PnPCounterToMicrowave",
+    "label": 0,
+    "length": 72,
+    "cutoff": 23,
+    "score": 0.8608733415603638
+  },
+  {
+    "audit_id": "PnPCounterToMicrowave/loader_row_50",
+    "task_id": "PnPCounterToMicrowave",
+    "label": 0,
+    "length": 51,
+    "cutoff": 23,
+    "score": 0.8039906620979309
+  },
+  {
+    "audit_id": "PnPCounterToMicrowave/loader_row_145",
+    "task_id": "PnPCounterToMicrowave",
+    "label": 0,
+    "length": 52,
+    "cutoff": 23,
+    "score": 0.8248708248138428
+  },
+  {
+    "audit_id": "PnPCounterToMicrowave/loader_row_155",
+    "task_id": "PnPCounterToMicrowave",
+    "label": 0,
+    "length": 82,
+    "cutoff": 23,
+    "score": 0.8120129108428955
+  },
+  {
+    "audit_id": "PnPCounterToMicrowave/loader_row_108",
+    "task_id": "PnPCounterToMicrowave",
+    "label": 0,
+    "length": 88,
+    "cutoff": 23,
+    "score": 0.8240177631378174
+  },
+  {
+    "audit_id": "PnPCounterToMicrowave/loader_row_198",
+    "task_id": "PnPCounterToMicrowave",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.8483117818832397
+  },
+  {
+    "audit_id": "PnPCounterToMicrowave/loader_row_165",
+    "task_id": "PnPCounterToMicrowave",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.872164785861969
+  },
+  {
+    "audit_id": "PnPCounterToMicrowave/loader_row_193",
+    "task_id": "PnPCounterToMicrowave",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.7983466386795044
+  },
+  {
+    "audit_id": "PnPCounterToMicrowave/loader_row_73",
+    "task_id": "PnPCounterToMicrowave",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.7856980562210083
+  },
+  {
+    "audit_id": "PnPCounterToMicrowave/loader_row_191",
+    "task_id": "PnPCounterToMicrowave",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.7800883650779724
+  },
+  {
+    "audit_id": "PnPCounterToMicrowave/loader_row_67",
+    "task_id": "PnPCounterToMicrowave",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.8965435028076172
+  },
+  {
+    "audit_id": "PnPCounterToMicrowave/loader_row_49",
+    "task_id": "PnPCounterToMicrowave",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.8192389011383057
+  },
+  {
+    "audit_id": "PnPCounterToMicrowave/loader_row_56",
+    "task_id": "PnPCounterToMicrowave",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.8101701736450195
+  },
+  {
+    "audit_id": "PnPCounterToMicrowave/loader_row_45",
+    "task_id": "PnPCounterToMicrowave",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.7820718288421631
+  },
+  {
+    "audit_id": "PnPCounterToMicrowave/loader_row_172",
+    "task_id": "PnPCounterToMicrowave",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.8291354775428772
+  },
+  {
+    "audit_id": "PnPCounterToMicrowave/loader_row_170",
+    "task_id": "PnPCounterToMicrowave",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.864415168762207
+  },
+  {
+    "audit_id": "PnPCounterToMicrowave/loader_row_133",
+    "task_id": "PnPCounterToMicrowave",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.8074184656143188
+  },
+  {
+    "audit_id": "PnPCounterToMicrowave/loader_row_183",
+    "task_id": "PnPCounterToMicrowave",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.7947086691856384
+  },
+  {
+    "audit_id": "PnPCounterToMicrowave/loader_row_25",
+    "task_id": "PnPCounterToMicrowave",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.7913752794265747
+  },
+  {
+    "audit_id": "PnPCounterToMicrowave/loader_row_144",
+    "task_id": "PnPCounterToMicrowave",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.8861089944839478
+  },
+  {
+    "audit_id": "PnPCounterToMicrowave/loader_row_126",
+    "task_id": "PnPCounterToMicrowave",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.7986162900924683
+  },
+  {
+    "audit_id": "PnPCounterToMicrowave/loader_row_179",
+    "task_id": "PnPCounterToMicrowave",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.8355998992919922
+  },
+  {
+    "audit_id": "PnPCounterToMicrowave/loader_row_136",
+    "task_id": "PnPCounterToMicrowave",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.8030411005020142
+  },
+  {
+    "audit_id": "PnPCounterToMicrowave/loader_row_9",
+    "task_id": "PnPCounterToMicrowave",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.938517153263092
+  },
+  {
+    "audit_id": "PnPCounterToMicrowave/loader_row_55",
+    "task_id": "PnPCounterToMicrowave",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.7878687977790833
+  },
+  {
+    "audit_id": "PnPCounterToMicrowave/loader_row_114",
+    "task_id": "PnPCounterToMicrowave",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.8558799624443054
+  },
+  {
+    "audit_id": "PnPCounterToMicrowave/loader_row_190",
+    "task_id": "PnPCounterToMicrowave",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.9124285578727722
+  },
+  {
+    "audit_id": "PnPCounterToMicrowave/loader_row_34",
+    "task_id": "PnPCounterToMicrowave",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.9001576900482178
+  },
+  {
+    "audit_id": "PnPCounterToMicrowave/loader_row_42",
+    "task_id": "PnPCounterToMicrowave",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.8271653652191162
+  },
+  {
+    "audit_id": "PnPCounterToMicrowave/loader_row_44",
+    "task_id": "PnPCounterToMicrowave",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.818854570388794
+  },
+  {
+    "audit_id": "PnPCounterToMicrowave/loader_row_111",
+    "task_id": "PnPCounterToMicrowave",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.7863335609436035
+  },
+  {
+    "audit_id": "PnPCounterToSink/loader_row_30",
+    "task_id": "PnPCounterToSink",
+    "label": 0,
+    "length": 85,
+    "cutoff": 23,
+    "score": 0.4573988914489746
+  },
+  {
+    "audit_id": "PnPCounterToSink/loader_row_87",
+    "task_id": "PnPCounterToSink",
+    "label": 0,
+    "length": 75,
+    "cutoff": 23,
+    "score": 0.5194562673568726
+  },
+  {
+    "audit_id": "PnPCounterToSink/loader_row_91",
+    "task_id": "PnPCounterToSink",
+    "label": 0,
+    "length": 63,
+    "cutoff": 23,
+    "score": 0.4940476417541504
+  },
+  {
+    "audit_id": "PnPCounterToSink/loader_row_188",
+    "task_id": "PnPCounterToSink",
+    "label": 0,
+    "length": 42,
+    "cutoff": 23,
+    "score": 0.49472591280937195
+  },
+  {
+    "audit_id": "PnPCounterToSink/loader_row_128",
+    "task_id": "PnPCounterToSink",
+    "label": 0,
+    "length": 55,
+    "cutoff": 23,
+    "score": 0.6401986479759216
+  },
+  {
+    "audit_id": "PnPCounterToSink/loader_row_33",
+    "task_id": "PnPCounterToSink",
+    "label": 0,
+    "length": 59,
+    "cutoff": 23,
+    "score": 0.5162545442581177
+  },
+  {
+    "audit_id": "PnPCounterToSink/loader_row_135",
+    "task_id": "PnPCounterToSink",
+    "label": 0,
+    "length": 60,
+    "cutoff": 23,
+    "score": 0.46176856756210327
+  },
+  {
+    "audit_id": "PnPCounterToSink/loader_row_169",
+    "task_id": "PnPCounterToSink",
+    "label": 0,
+    "length": 47,
+    "cutoff": 23,
+    "score": 0.5094684362411499
+  },
+  {
+    "audit_id": "PnPCounterToSink/loader_row_198",
+    "task_id": "PnPCounterToSink",
+    "label": 0,
+    "length": 65,
+    "cutoff": 23,
+    "score": 0.5280582904815674
+  },
+  {
+    "audit_id": "PnPCounterToSink/loader_row_107",
+    "task_id": "PnPCounterToSink",
+    "label": 0,
+    "length": 36,
+    "cutoff": 23,
+    "score": 0.5287353992462158
+  },
+  {
+    "audit_id": "PnPCounterToSink/loader_row_12",
+    "task_id": "PnPCounterToSink",
+    "label": 0,
+    "length": 63,
+    "cutoff": 23,
+    "score": 0.505342960357666
+  },
+  {
+    "audit_id": "PnPCounterToSink/loader_row_0",
+    "task_id": "PnPCounterToSink",
+    "label": 0,
+    "length": 63,
+    "cutoff": 23,
+    "score": 0.5238785147666931
+  },
+  {
+    "audit_id": "PnPCounterToSink/loader_row_52",
+    "task_id": "PnPCounterToSink",
+    "label": 0,
+    "length": 46,
+    "cutoff": 23,
+    "score": 0.6590838432312012
+  },
+  {
+    "audit_id": "PnPCounterToSink/loader_row_153",
+    "task_id": "PnPCounterToSink",
+    "label": 0,
+    "length": 64,
+    "cutoff": 23,
+    "score": 0.47912347316741943
+  },
+  {
+    "audit_id": "PnPCounterToSink/loader_row_162",
+    "task_id": "PnPCounterToSink",
+    "label": 0,
+    "length": 70,
+    "cutoff": 23,
+    "score": 0.4887620806694031
+  },
+  {
+    "audit_id": "PnPCounterToSink/loader_row_185",
+    "task_id": "PnPCounterToSink",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.5085976719856262
+  },
+  {
+    "audit_id": "PnPCounterToSink/loader_row_101",
+    "task_id": "PnPCounterToSink",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.605148196220398
+  },
+  {
+    "audit_id": "PnPCounterToSink/loader_row_9",
+    "task_id": "PnPCounterToSink",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.683651328086853
+  },
+  {
+    "audit_id": "PnPCounterToSink/loader_row_136",
+    "task_id": "PnPCounterToSink",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.5765691995620728
+  },
+  {
+    "audit_id": "PnPCounterToSink/loader_row_10",
+    "task_id": "PnPCounterToSink",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.6686650514602661
+  },
+  {
+    "audit_id": "PnPCounterToSink/loader_row_106",
+    "task_id": "PnPCounterToSink",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.7488365769386292
+  },
+  {
+    "audit_id": "PnPCounterToSink/loader_row_192",
+    "task_id": "PnPCounterToSink",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.4892306923866272
+  },
+  {
+    "audit_id": "PnPCounterToSink/loader_row_97",
+    "task_id": "PnPCounterToSink",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.588090181350708
+  },
+  {
+    "audit_id": "PnPCounterToSink/loader_row_191",
+    "task_id": "PnPCounterToSink",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.518578052520752
+  },
+  {
+    "audit_id": "PnPCounterToSink/loader_row_118",
+    "task_id": "PnPCounterToSink",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.5176892876625061
+  },
+  {
+    "audit_id": "PnPCounterToSink/loader_row_21",
+    "task_id": "PnPCounterToSink",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.5073320865631104
+  },
+  {
+    "audit_id": "PnPCounterToSink/loader_row_2",
+    "task_id": "PnPCounterToSink",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.543262243270874
+  },
+  {
+    "audit_id": "PnPCounterToSink/loader_row_163",
+    "task_id": "PnPCounterToSink",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.5521946549415588
+  },
+  {
+    "audit_id": "PnPCounterToSink/loader_row_126",
+    "task_id": "PnPCounterToSink",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.6564960479736328
+  },
+  {
+    "audit_id": "PnPCounterToSink/loader_row_71",
+    "task_id": "PnPCounterToSink",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.5284198522567749
+  },
+  {
+    "audit_id": "PnPCounterToSink/loader_row_55",
+    "task_id": "PnPCounterToSink",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.532429039478302
+  },
+  {
+    "audit_id": "PnPCounterToSink/loader_row_121",
+    "task_id": "PnPCounterToSink",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.501908004283905
+  },
+  {
+    "audit_id": "PnPCounterToStove/loader_row_195",
+    "task_id": "PnPCounterToStove",
+    "label": 0,
+    "length": 40,
+    "cutoff": 23,
+    "score": 0.465808629989624
+  },
+  {
+    "audit_id": "PnPCounterToStove/loader_row_185",
+    "task_id": "PnPCounterToStove",
+    "label": 0,
+    "length": 50,
+    "cutoff": 23,
+    "score": 0.45293670892715454
+  },
+  {
+    "audit_id": "PnPCounterToStove/loader_row_160",
+    "task_id": "PnPCounterToStove",
+    "label": 0,
+    "length": 33,
+    "cutoff": 23,
+    "score": 0.398753821849823
+  },
+  {
+    "audit_id": "PnPCounterToStove/loader_row_85",
+    "task_id": "PnPCounterToStove",
+    "label": 0,
+    "length": 55,
+    "cutoff": 23,
+    "score": 0.6181108355522156
+  },
+  {
+    "audit_id": "PnPCounterToStove/loader_row_116",
+    "task_id": "PnPCounterToStove",
+    "label": 0,
+    "length": 40,
+    "cutoff": 23,
+    "score": 0.6009114384651184
+  },
+  {
+    "audit_id": "PnPCounterToStove/loader_row_0",
+    "task_id": "PnPCounterToStove",
+    "label": 0,
+    "length": 32,
+    "cutoff": 23,
+    "score": 0.729015052318573
+  },
+  {
+    "audit_id": "PnPCounterToStove/loader_row_154",
+    "task_id": "PnPCounterToStove",
+    "label": 0,
+    "length": 36,
+    "cutoff": 23,
+    "score": 0.5313318371772766
+  },
+  {
+    "audit_id": "PnPCounterToStove/loader_row_94",
+    "task_id": "PnPCounterToStove",
+    "label": 0,
+    "length": 44,
+    "cutoff": 23,
+    "score": 0.5209872126579285
+  },
+  {
+    "audit_id": "PnPCounterToStove/loader_row_7",
+    "task_id": "PnPCounterToStove",
+    "label": 0,
+    "length": 46,
+    "cutoff": 23,
+    "score": 0.5603752136230469
+  },
+  {
+    "audit_id": "PnPCounterToStove/loader_row_86",
+    "task_id": "PnPCounterToStove",
+    "label": 0,
+    "length": 42,
+    "cutoff": 23,
+    "score": 0.4850405752658844
+  },
+  {
+    "audit_id": "PnPCounterToStove/loader_row_162",
+    "task_id": "PnPCounterToStove",
+    "label": 0,
+    "length": 38,
+    "cutoff": 23,
+    "score": 0.5292374491691589
+  },
+  {
+    "audit_id": "PnPCounterToStove/loader_row_101",
+    "task_id": "PnPCounterToStove",
+    "label": 0,
+    "length": 36,
+    "cutoff": 23,
+    "score": 0.6719563603401184
+  },
+  {
+    "audit_id": "PnPCounterToStove/loader_row_75",
+    "task_id": "PnPCounterToStove",
+    "label": 0,
+    "length": 46,
+    "cutoff": 23,
+    "score": 0.7060208320617676
+  },
+  {
+    "audit_id": "PnPCounterToStove/loader_row_49",
+    "task_id": "PnPCounterToStove",
+    "label": 0,
+    "length": 41,
+    "cutoff": 23,
+    "score": 0.4581407308578491
+  },
+  {
+    "audit_id": "PnPCounterToStove/loader_row_95",
+    "task_id": "PnPCounterToStove",
+    "label": 0,
+    "length": 49,
+    "cutoff": 23,
+    "score": 0.5249402523040771
+  },
+  {
+    "audit_id": "PnPCounterToStove/loader_row_47",
+    "task_id": "PnPCounterToStove",
+    "label": 0,
+    "length": 47,
+    "cutoff": 23,
+    "score": 0.6518515944480896
+  },
+  {
+    "audit_id": "PnPCounterToStove/loader_row_178",
+    "task_id": "PnPCounterToStove",
+    "label": 0,
+    "length": 47,
+    "cutoff": 23,
+    "score": 0.7019931077957153
+  },
+  {
+    "audit_id": "PnPCounterToStove/loader_row_172",
+    "task_id": "PnPCounterToStove",
+    "label": 0,
+    "length": 41,
+    "cutoff": 23,
+    "score": 0.6502595543861389
+  },
+  {
+    "audit_id": "PnPCounterToStove/loader_row_171",
+    "task_id": "PnPCounterToStove",
+    "label": 0,
+    "length": 43,
+    "cutoff": 23,
+    "score": 0.5267351865768433
+  },
+  {
+    "audit_id": "PnPCounterToStove/loader_row_169",
+    "task_id": "PnPCounterToStove",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.6723645329475403
+  },
+  {
+    "audit_id": "PnPCounterToStove/loader_row_136",
+    "task_id": "PnPCounterToStove",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.7358735203742981
+  },
+  {
+    "audit_id": "PnPCounterToStove/loader_row_27",
+    "task_id": "PnPCounterToStove",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.5760486125946045
+  },
+  {
+    "audit_id": "PnPCounterToStove/loader_row_188",
+    "task_id": "PnPCounterToStove",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.5448907017707825
+  },
+  {
+    "audit_id": "PnPCounterToStove/loader_row_133",
+    "task_id": "PnPCounterToStove",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.5616462826728821
+  },
+  {
+    "audit_id": "PnPCounterToStove/loader_row_4",
+    "task_id": "PnPCounterToStove",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.626377522945404
+  },
+  {
+    "audit_id": "PnPCounterToStove/loader_row_11",
+    "task_id": "PnPCounterToStove",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.5656554102897644
+  },
+  {
+    "audit_id": "PnPCounterToStove/loader_row_128",
+    "task_id": "PnPCounterToStove",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.566879391670227
+  },
+  {
+    "audit_id": "PnPCounterToStove/loader_row_65",
+    "task_id": "PnPCounterToStove",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.6020317673683167
+  },
+  {
+    "audit_id": "PnPCounterToStove/loader_row_182",
+    "task_id": "PnPCounterToStove",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.486273854970932
+  },
+  {
+    "audit_id": "PnPCounterToStove/loader_row_148",
+    "task_id": "PnPCounterToStove",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.6590026021003723
+  },
+  {
+    "audit_id": "PnPCounterToStove/loader_row_132",
+    "task_id": "PnPCounterToStove",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.6256734132766724
+  },
+  {
+    "audit_id": "PnPCounterToStove/loader_row_57",
+    "task_id": "PnPCounterToStove",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.5333148837089539
+  },
+  {
+    "audit_id": "PnPMicrowaveToCounter/loader_row_133",
+    "task_id": "PnPMicrowaveToCounter",
+    "label": 0,
+    "length": 47,
+    "cutoff": 23,
+    "score": 0.8613599538803101
+  },
+  {
+    "audit_id": "PnPMicrowaveToCounter/loader_row_13",
+    "task_id": "PnPMicrowaveToCounter",
+    "label": 0,
+    "length": 39,
+    "cutoff": 23,
+    "score": 0.7991004586219788
+  },
+  {
+    "audit_id": "PnPMicrowaveToCounter/loader_row_0",
+    "task_id": "PnPMicrowaveToCounter",
+    "label": 0,
+    "length": 43,
+    "cutoff": 23,
+    "score": 0.8464457392692566
+  },
+  {
+    "audit_id": "PnPMicrowaveToCounter/loader_row_173",
+    "task_id": "PnPMicrowaveToCounter",
+    "label": 0,
+    "length": 44,
+    "cutoff": 23,
+    "score": 0.8532155752182007
+  },
+  {
+    "audit_id": "PnPMicrowaveToCounter/loader_row_55",
+    "task_id": "PnPMicrowaveToCounter",
+    "label": 0,
+    "length": 42,
+    "cutoff": 23,
+    "score": 0.8621948957443237
+  },
+  {
+    "audit_id": "PnPMicrowaveToCounter/loader_row_50",
+    "task_id": "PnPMicrowaveToCounter",
+    "label": 0,
+    "length": 52,
+    "cutoff": 23,
+    "score": 0.800557017326355
+  },
+  {
+    "audit_id": "PnPMicrowaveToCounter/loader_row_135",
+    "task_id": "PnPMicrowaveToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.8604102730751038
+  },
+  {
+    "audit_id": "PnPMicrowaveToCounter/loader_row_61",
+    "task_id": "PnPMicrowaveToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.8042562007904053
+  },
+  {
+    "audit_id": "PnPMicrowaveToCounter/loader_row_124",
+    "task_id": "PnPMicrowaveToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.8975627422332764
+  },
+  {
+    "audit_id": "PnPMicrowaveToCounter/loader_row_72",
+    "task_id": "PnPMicrowaveToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.8284236788749695
+  },
+  {
+    "audit_id": "PnPMicrowaveToCounter/loader_row_54",
+    "task_id": "PnPMicrowaveToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.9339832663536072
+  },
+  {
+    "audit_id": "PnPMicrowaveToCounter/loader_row_67",
+    "task_id": "PnPMicrowaveToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.9566326141357422
+  },
+  {
+    "audit_id": "PnPMicrowaveToCounter/loader_row_170",
+    "task_id": "PnPMicrowaveToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.8168730139732361
+  },
+  {
+    "audit_id": "PnPMicrowaveToCounter/loader_row_30",
+    "task_id": "PnPMicrowaveToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.8184495568275452
+  },
+  {
+    "audit_id": "PnPMicrowaveToCounter/loader_row_199",
+    "task_id": "PnPMicrowaveToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.7769242525100708
+  },
+  {
+    "audit_id": "PnPMicrowaveToCounter/loader_row_71",
+    "task_id": "PnPMicrowaveToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.7829671502113342
+  },
+  {
+    "audit_id": "PnPMicrowaveToCounter/loader_row_197",
+    "task_id": "PnPMicrowaveToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.7799283862113953
+  },
+  {
+    "audit_id": "PnPMicrowaveToCounter/loader_row_11",
+    "task_id": "PnPMicrowaveToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.7836280465126038
+  },
+  {
+    "audit_id": "PnPMicrowaveToCounter/loader_row_151",
+    "task_id": "PnPMicrowaveToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.8566520810127258
+  },
+  {
+    "audit_id": "PnPMicrowaveToCounter/loader_row_40",
+    "task_id": "PnPMicrowaveToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.8073844909667969
+  },
+  {
+    "audit_id": "PnPMicrowaveToCounter/loader_row_180",
+    "task_id": "PnPMicrowaveToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.8737644553184509
+  },
+  {
+    "audit_id": "PnPMicrowaveToCounter/loader_row_25",
+    "task_id": "PnPMicrowaveToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.804636538028717
+  },
+  {
+    "audit_id": "PnPMicrowaveToCounter/loader_row_161",
+    "task_id": "PnPMicrowaveToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.7996501922607422
+  },
+  {
+    "audit_id": "PnPMicrowaveToCounter/loader_row_34",
+    "task_id": "PnPMicrowaveToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.8618366718292236
+  },
+  {
+    "audit_id": "PnPMicrowaveToCounter/loader_row_175",
+    "task_id": "PnPMicrowaveToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.9180928468704224
+  },
+  {
+    "audit_id": "PnPMicrowaveToCounter/loader_row_78",
+    "task_id": "PnPMicrowaveToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.7792003750801086
+  },
+  {
+    "audit_id": "PnPMicrowaveToCounter/loader_row_22",
+    "task_id": "PnPMicrowaveToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.8111860752105713
+  },
+  {
+    "audit_id": "PnPMicrowaveToCounter/loader_row_128",
+    "task_id": "PnPMicrowaveToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.8594440817832947
+  },
+  {
+    "audit_id": "PnPMicrowaveToCounter/loader_row_171",
+    "task_id": "PnPMicrowaveToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.8963409066200256
+  },
+  {
+    "audit_id": "PnPMicrowaveToCounter/loader_row_190",
+    "task_id": "PnPMicrowaveToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.8830054402351379
+  },
+  {
+    "audit_id": "PnPMicrowaveToCounter/loader_row_32",
+    "task_id": "PnPMicrowaveToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.886243462562561
+  },
+  {
+    "audit_id": "PnPMicrowaveToCounter/loader_row_107",
+    "task_id": "PnPMicrowaveToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.8363088965415955
+  },
+  {
+    "audit_id": "PnPSinkToCounter/loader_row_35",
+    "task_id": "PnPSinkToCounter",
+    "label": 0,
+    "length": 40,
+    "cutoff": 23,
+    "score": 0.5374554991722107
+  },
+  {
+    "audit_id": "PnPSinkToCounter/loader_row_77",
+    "task_id": "PnPSinkToCounter",
+    "label": 0,
+    "length": 36,
+    "cutoff": 23,
+    "score": 0.5848528742790222
+  },
+  {
+    "audit_id": "PnPSinkToCounter/loader_row_96",
+    "task_id": "PnPSinkToCounter",
+    "label": 0,
+    "length": 30,
+    "cutoff": 23,
+    "score": 0.6216128468513489
+  },
+  {
+    "audit_id": "PnPSinkToCounter/loader_row_74",
+    "task_id": "PnPSinkToCounter",
+    "label": 0,
+    "length": 32,
+    "cutoff": 23,
+    "score": 0.6056052446365356
+  },
+  {
+    "audit_id": "PnPSinkToCounter/loader_row_27",
+    "task_id": "PnPSinkToCounter",
+    "label": 0,
+    "length": 38,
+    "cutoff": 23,
+    "score": 0.6371526122093201
+  },
+  {
+    "audit_id": "PnPSinkToCounter/loader_row_81",
+    "task_id": "PnPSinkToCounter",
+    "label": 0,
+    "length": 28,
+    "cutoff": 23,
+    "score": 0.48567140102386475
+  },
+  {
+    "audit_id": "PnPSinkToCounter/loader_row_7",
+    "task_id": "PnPSinkToCounter",
+    "label": 0,
+    "length": 39,
+    "cutoff": 23,
+    "score": 0.7891853451728821
+  },
+  {
+    "audit_id": "PnPSinkToCounter/loader_row_33",
+    "task_id": "PnPSinkToCounter",
+    "label": 0,
+    "length": 29,
+    "cutoff": 23,
+    "score": 0.4286564290523529
+  },
+  {
+    "audit_id": "PnPSinkToCounter/loader_row_195",
+    "task_id": "PnPSinkToCounter",
+    "label": 0,
+    "length": 37,
+    "cutoff": 23,
+    "score": 0.506009578704834
+  },
+  {
+    "audit_id": "PnPSinkToCounter/loader_row_90",
+    "task_id": "PnPSinkToCounter",
+    "label": 0,
+    "length": 32,
+    "cutoff": 23,
+    "score": 0.568835437297821
+  },
+  {
+    "audit_id": "PnPSinkToCounter/loader_row_154",
+    "task_id": "PnPSinkToCounter",
+    "label": 0,
+    "length": 41,
+    "cutoff": 23,
+    "score": 0.7749993801116943
+  },
+  {
+    "audit_id": "PnPSinkToCounter/loader_row_2",
+    "task_id": "PnPSinkToCounter",
+    "label": 0,
+    "length": 37,
+    "cutoff": 23,
+    "score": 0.5974981188774109
+  },
+  {
+    "audit_id": "PnPSinkToCounter/loader_row_156",
+    "task_id": "PnPSinkToCounter",
+    "label": 0,
+    "length": 42,
+    "cutoff": 23,
+    "score": 0.5564138889312744
+  },
+  {
+    "audit_id": "PnPSinkToCounter/loader_row_152",
+    "task_id": "PnPSinkToCounter",
+    "label": 0,
+    "length": 46,
+    "cutoff": 23,
+    "score": 0.5368275046348572
+  },
+  {
+    "audit_id": "PnPSinkToCounter/loader_row_174",
+    "task_id": "PnPSinkToCounter",
+    "label": 0,
+    "length": 51,
+    "cutoff": 23,
+    "score": 0.6361541152000427
+  },
+  {
+    "audit_id": "PnPSinkToCounter/loader_row_194",
+    "task_id": "PnPSinkToCounter",
+    "label": 0,
+    "length": 32,
+    "cutoff": 23,
+    "score": 0.5303962230682373
+  },
+  {
+    "audit_id": "PnPSinkToCounter/loader_row_196",
+    "task_id": "PnPSinkToCounter",
+    "label": 0,
+    "length": 29,
+    "cutoff": 23,
+    "score": 0.5583369731903076
+  },
+  {
+    "audit_id": "PnPSinkToCounter/loader_row_176",
+    "task_id": "PnPSinkToCounter",
+    "label": 0,
+    "length": 41,
+    "cutoff": 23,
+    "score": 0.8320577144622803
+  },
+  {
+    "audit_id": "PnPSinkToCounter/loader_row_175",
+    "task_id": "PnPSinkToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.6301684975624084
+  },
+  {
+    "audit_id": "PnPSinkToCounter/loader_row_199",
+    "task_id": "PnPSinkToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.6939488649368286
+  },
+  {
+    "audit_id": "PnPSinkToCounter/loader_row_11",
+    "task_id": "PnPSinkToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.5665862560272217
+  },
+  {
+    "audit_id": "PnPSinkToCounter/loader_row_104",
+    "task_id": "PnPSinkToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.510238528251648
+  },
+  {
+    "audit_id": "PnPSinkToCounter/loader_row_125",
+    "task_id": "PnPSinkToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.5590627789497375
+  },
+  {
+    "audit_id": "PnPSinkToCounter/loader_row_65",
+    "task_id": "PnPSinkToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.5488521456718445
+  },
+  {
+    "audit_id": "PnPSinkToCounter/loader_row_70",
+    "task_id": "PnPSinkToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.7214064598083496
+  },
+  {
+    "audit_id": "PnPSinkToCounter/loader_row_76",
+    "task_id": "PnPSinkToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.4975295066833496
+  },
+  {
+    "audit_id": "PnPSinkToCounter/loader_row_10",
+    "task_id": "PnPSinkToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.8955641388893127
+  },
+  {
+    "audit_id": "PnPSinkToCounter/loader_row_97",
+    "task_id": "PnPSinkToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.7890781760215759
+  },
+  {
+    "audit_id": "PnPSinkToCounter/loader_row_48",
+    "task_id": "PnPSinkToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.6030810475349426
+  },
+  {
+    "audit_id": "PnPSinkToCounter/loader_row_179",
+    "task_id": "PnPSinkToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.5113986134529114
+  },
+  {
+    "audit_id": "PnPSinkToCounter/loader_row_72",
+    "task_id": "PnPSinkToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.5293955206871033
+  },
+  {
+    "audit_id": "PnPSinkToCounter/loader_row_12",
+    "task_id": "PnPSinkToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.5154790282249451
+  },
+  {
+    "audit_id": "PnPStoveToCounter/loader_row_23",
+    "task_id": "PnPStoveToCounter",
+    "label": 0,
+    "length": 43,
+    "cutoff": 23,
+    "score": 0.5836378335952759
+  },
+  {
+    "audit_id": "PnPStoveToCounter/loader_row_188",
+    "task_id": "PnPStoveToCounter",
+    "label": 0,
+    "length": 30,
+    "cutoff": 23,
+    "score": 0.3700849115848541
+  },
+  {
+    "audit_id": "PnPStoveToCounter/loader_row_81",
+    "task_id": "PnPStoveToCounter",
+    "label": 0,
+    "length": 75,
+    "cutoff": 23,
+    "score": 0.6430299878120422
+  },
+  {
+    "audit_id": "PnPStoveToCounter/loader_row_113",
+    "task_id": "PnPStoveToCounter",
+    "label": 0,
+    "length": 33,
+    "cutoff": 23,
+    "score": 0.4545784890651703
+  },
+  {
+    "audit_id": "PnPStoveToCounter/loader_row_47",
+    "task_id": "PnPStoveToCounter",
+    "label": 0,
+    "length": 33,
+    "cutoff": 23,
+    "score": 0.47649815678596497
+  },
+  {
+    "audit_id": "PnPStoveToCounter/loader_row_183",
+    "task_id": "PnPStoveToCounter",
+    "label": 0,
+    "length": 36,
+    "cutoff": 23,
+    "score": 0.5410677194595337
+  },
+  {
+    "audit_id": "PnPStoveToCounter/loader_row_141",
+    "task_id": "PnPStoveToCounter",
+    "label": 0,
+    "length": 45,
+    "cutoff": 23,
+    "score": 0.7463822960853577
+  },
+  {
+    "audit_id": "PnPStoveToCounter/loader_row_26",
+    "task_id": "PnPStoveToCounter",
+    "label": 0,
+    "length": 62,
+    "cutoff": 23,
+    "score": 0.5494027137756348
+  },
+  {
+    "audit_id": "PnPStoveToCounter/loader_row_156",
+    "task_id": "PnPStoveToCounter",
+    "label": 0,
+    "length": 31,
+    "cutoff": 23,
+    "score": 0.5169164538383484
+  },
+  {
+    "audit_id": "PnPStoveToCounter/loader_row_162",
+    "task_id": "PnPStoveToCounter",
+    "label": 0,
+    "length": 30,
+    "cutoff": 23,
+    "score": 0.5887104272842407
+  },
+  {
+    "audit_id": "PnPStoveToCounter/loader_row_30",
+    "task_id": "PnPStoveToCounter",
+    "label": 0,
+    "length": 38,
+    "cutoff": 23,
+    "score": 0.4534229636192322
+  },
+  {
+    "audit_id": "PnPStoveToCounter/loader_row_199",
+    "task_id": "PnPStoveToCounter",
+    "label": 0,
+    "length": 30,
+    "cutoff": 23,
+    "score": 0.5175305604934692
+  },
+  {
+    "audit_id": "PnPStoveToCounter/loader_row_145",
+    "task_id": "PnPStoveToCounter",
+    "label": 0,
+    "length": 32,
+    "cutoff": 23,
+    "score": 0.5314806699752808
+  },
+  {
+    "audit_id": "PnPStoveToCounter/loader_row_38",
+    "task_id": "PnPStoveToCounter",
+    "label": 0,
+    "length": 31,
+    "cutoff": 23,
+    "score": 0.5547033548355103
+  },
+  {
+    "audit_id": "PnPStoveToCounter/loader_row_157",
+    "task_id": "PnPStoveToCounter",
+    "label": 0,
+    "length": 28,
+    "cutoff": 23,
+    "score": 0.5695472955703735
+  },
+  {
+    "audit_id": "PnPStoveToCounter/loader_row_105",
+    "task_id": "PnPStoveToCounter",
+    "label": 0,
+    "length": 35,
+    "cutoff": 23,
+    "score": 0.5683130025863647
+  },
+  {
+    "audit_id": "PnPStoveToCounter/loader_row_53",
+    "task_id": "PnPStoveToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.5025430917739868
+  },
+  {
+    "audit_id": "PnPStoveToCounter/loader_row_18",
+    "task_id": "PnPStoveToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.524357259273529
+  },
+  {
+    "audit_id": "PnPStoveToCounter/loader_row_140",
+    "task_id": "PnPStoveToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.5740712285041809
+  },
+  {
+    "audit_id": "PnPStoveToCounter/loader_row_122",
+    "task_id": "PnPStoveToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.6952037811279297
+  },
+  {
+    "audit_id": "PnPStoveToCounter/loader_row_153",
+    "task_id": "PnPStoveToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.5261284112930298
+  },
+  {
+    "audit_id": "PnPStoveToCounter/loader_row_131",
+    "task_id": "PnPStoveToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.6127007007598877
+  },
+  {
+    "audit_id": "PnPStoveToCounter/loader_row_151",
+    "task_id": "PnPStoveToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.5980363488197327
+  },
+  {
+    "audit_id": "PnPStoveToCounter/loader_row_103",
+    "task_id": "PnPStoveToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.5780435800552368
+  },
+  {
+    "audit_id": "PnPStoveToCounter/loader_row_98",
+    "task_id": "PnPStoveToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.536171019077301
+  },
+  {
+    "audit_id": "PnPStoveToCounter/loader_row_124",
+    "task_id": "PnPStoveToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.558271050453186
+  },
+  {
+    "audit_id": "PnPStoveToCounter/loader_row_74",
+    "task_id": "PnPStoveToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.4884430468082428
+  },
+  {
+    "audit_id": "PnPStoveToCounter/loader_row_195",
+    "task_id": "PnPStoveToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.8703973889350891
+  },
+  {
+    "audit_id": "PnPStoveToCounter/loader_row_19",
+    "task_id": "PnPStoveToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.525568962097168
+  },
+  {
+    "audit_id": "PnPStoveToCounter/loader_row_143",
+    "task_id": "PnPStoveToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.5523205995559692
+  },
+  {
+    "audit_id": "PnPStoveToCounter/loader_row_148",
+    "task_id": "PnPStoveToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.5486729741096497
+  },
+  {
+    "audit_id": "PnPStoveToCounter/loader_row_130",
+    "task_id": "PnPStoveToCounter",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.5633517503738403
+  },
+  {
+    "audit_id": "TurnOffMicrowave/loader_row_186",
+    "task_id": "TurnOffMicrowave",
+    "label": 0,
+    "length": 80,
+    "cutoff": 23,
+    "score": 0.2332165539264679
+  },
+  {
+    "audit_id": "TurnOffMicrowave/loader_row_64",
+    "task_id": "TurnOffMicrowave",
+    "label": 0,
+    "length": 23,
+    "cutoff": 23,
+    "score": 0.2328154742717743
+  },
+  {
+    "audit_id": "TurnOffMicrowave/loader_row_84",
+    "task_id": "TurnOffMicrowave",
+    "label": 0,
+    "length": 23,
+    "cutoff": 23,
+    "score": 0.2885328233242035
+  },
+  {
+    "audit_id": "TurnOffMicrowave/loader_row_38",
+    "task_id": "TurnOffMicrowave",
+    "label": 0,
+    "length": 34,
+    "cutoff": 23,
+    "score": 0.22837921977043152
+  },
+  {
+    "audit_id": "TurnOffMicrowave/loader_row_88",
+    "task_id": "TurnOffMicrowave",
+    "label": 0,
+    "length": 26,
+    "cutoff": 23,
+    "score": 0.2489214837551117
+  },
+  {
+    "audit_id": "TurnOffMicrowave/loader_row_158",
+    "task_id": "TurnOffMicrowave",
+    "label": 0,
+    "length": 26,
+    "cutoff": 23,
+    "score": 0.22814276814460754
+  },
+  {
+    "audit_id": "TurnOffMicrowave/loader_row_180",
+    "task_id": "TurnOffMicrowave",
+    "label": 0,
+    "length": 68,
+    "cutoff": 23,
+    "score": 0.22699908912181854
+  },
+  {
+    "audit_id": "TurnOffMicrowave/loader_row_119",
+    "task_id": "TurnOffMicrowave",
+    "label": 0,
+    "length": 36,
+    "cutoff": 23,
+    "score": 0.22863566875457764
+  },
+  {
+    "audit_id": "TurnOffMicrowave/loader_row_97",
+    "task_id": "TurnOffMicrowave",
+    "label": 0,
+    "length": 24,
+    "cutoff": 23,
+    "score": 0.22848591208457947
+  },
+  {
+    "audit_id": "TurnOffMicrowave/loader_row_155",
+    "task_id": "TurnOffMicrowave",
+    "label": 0,
+    "length": 27,
+    "cutoff": 23,
+    "score": 0.22773389518260956
+  },
+  {
+    "audit_id": "TurnOffMicrowave/loader_row_142",
+    "task_id": "TurnOffMicrowave",
+    "label": 0,
+    "length": 38,
+    "cutoff": 23,
+    "score": 0.43866536021232605
+  },
+  {
+    "audit_id": "TurnOffMicrowave/loader_row_176",
+    "task_id": "TurnOffMicrowave",
+    "label": 0,
+    "length": 28,
+    "cutoff": 23,
+    "score": 0.23432636260986328
+  },
+  {
+    "audit_id": "TurnOffMicrowave/loader_row_67",
+    "task_id": "TurnOffMicrowave",
+    "label": 0,
+    "length": 24,
+    "cutoff": 23,
+    "score": 0.25777244567871094
+  },
+  {
+    "audit_id": "TurnOffMicrowave/loader_row_55",
+    "task_id": "TurnOffMicrowave",
+    "label": 0,
+    "length": 48,
+    "cutoff": 23,
+    "score": 0.2285066545009613
+  },
+  {
+    "audit_id": "TurnOffMicrowave/loader_row_63",
+    "task_id": "TurnOffMicrowave",
+    "label": 0,
+    "length": 24,
+    "cutoff": 23,
+    "score": 0.23541562259197235
+  },
+  {
+    "audit_id": "TurnOffMicrowave/loader_row_77",
+    "task_id": "TurnOffMicrowave",
+    "label": 0,
+    "length": 24,
+    "cutoff": 23,
+    "score": 0.22806572914123535
+  },
+  {
+    "audit_id": "TurnOffMicrowave/loader_row_99",
+    "task_id": "TurnOffMicrowave",
+    "label": 0,
+    "length": 50,
+    "cutoff": 23,
+    "score": 0.2576894760131836
+  },
+  {
+    "audit_id": "TurnOffMicrowave/loader_row_96",
+    "task_id": "TurnOffMicrowave",
+    "label": 0,
+    "length": 31,
+    "cutoff": 23,
+    "score": 0.23088538646697998
+  },
+  {
+    "audit_id": "TurnOffMicrowave/loader_row_62",
+    "task_id": "TurnOffMicrowave",
+    "label": 0,
+    "length": 24,
+    "cutoff": 23,
+    "score": 0.24676603078842163
+  },
+  {
+    "audit_id": "TurnOffMicrowave/loader_row_102",
+    "task_id": "TurnOffMicrowave",
+    "label": 0,
+    "length": 26,
+    "cutoff": 23,
+    "score": 0.227163165807724
+  },
+  {
+    "audit_id": "TurnOffMicrowave/loader_row_112",
+    "task_id": "TurnOffMicrowave",
+    "label": 0,
+    "length": 25,
+    "cutoff": 23,
+    "score": 0.22291357815265656
+  },
+  {
+    "audit_id": "TurnOffMicrowave/loader_row_136",
+    "task_id": "TurnOffMicrowave",
+    "label": 0,
+    "length": 31,
+    "cutoff": 23,
+    "score": 0.22667565941810608
+  },
+  {
+    "audit_id": "TurnOffMicrowave/loader_row_37",
+    "task_id": "TurnOffMicrowave",
+    "label": 0,
+    "length": 26,
+    "cutoff": 23,
+    "score": 0.22958773374557495
+  },
+  {
+    "audit_id": "TurnOffMicrowave/loader_row_165",
+    "task_id": "TurnOffMicrowave",
+    "label": 0,
+    "length": 38,
+    "cutoff": 23,
+    "score": 0.23012864589691162
+  },
+  {
+    "audit_id": "TurnOffMicrowave/loader_row_150",
+    "task_id": "TurnOffMicrowave",
+    "label": 0,
+    "length": 57,
+    "cutoff": 23,
+    "score": 0.4466930031776428
+  },
+  {
+    "audit_id": "TurnOffMicrowave/loader_row_113",
+    "task_id": "TurnOffMicrowave",
+    "label": 0,
+    "length": 28,
+    "cutoff": 23,
+    "score": 0.24375735223293304
+  },
+  {
+    "audit_id": "TurnOffMicrowave/loader_row_85",
+    "task_id": "TurnOffMicrowave",
+    "label": 0,
+    "length": 32,
+    "cutoff": 23,
+    "score": 0.22607681155204773
+  },
+  {
+    "audit_id": "TurnOffMicrowave/loader_row_153",
+    "task_id": "TurnOffMicrowave",
+    "label": 0,
+    "length": 24,
+    "cutoff": 23,
+    "score": 0.22796741127967834
+  },
+  {
+    "audit_id": "TurnOffMicrowave/loader_row_82",
+    "task_id": "TurnOffMicrowave",
+    "label": 0,
+    "length": 33,
+    "cutoff": 23,
+    "score": 0.23546166718006134
+  },
+  {
+    "audit_id": "TurnOffMicrowave/loader_row_133",
+    "task_id": "TurnOffMicrowave",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.2340823858976364
+  },
+  {
+    "audit_id": "TurnOffMicrowave/loader_row_129",
+    "task_id": "TurnOffMicrowave",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.3418560326099396
+  },
+  {
+    "audit_id": "TurnOffSinkFaucet/loader_row_84",
+    "task_id": "TurnOffSinkFaucet",
+    "label": 0,
+    "length": 44,
+    "cutoff": 23,
+    "score": 0.29454469680786133
+  },
+  {
+    "audit_id": "TurnOffSinkFaucet/loader_row_8",
+    "task_id": "TurnOffSinkFaucet",
+    "label": 0,
+    "length": 56,
+    "cutoff": 23,
+    "score": 0.4587673544883728
+  },
+  {
+    "audit_id": "TurnOffSinkFaucet/loader_row_43",
+    "task_id": "TurnOffSinkFaucet",
+    "label": 0,
+    "length": 32,
+    "cutoff": 23,
+    "score": 0.3949868679046631
+  },
+  {
+    "audit_id": "TurnOffSinkFaucet/loader_row_159",
+    "task_id": "TurnOffSinkFaucet",
+    "label": 0,
+    "length": 27,
+    "cutoff": 23,
+    "score": 0.21180571615695953
+  },
+  {
+    "audit_id": "TurnOffSinkFaucet/loader_row_152",
+    "task_id": "TurnOffSinkFaucet",
+    "label": 0,
+    "length": 25,
+    "cutoff": 23,
+    "score": 0.42798706889152527
+  },
+  {
+    "audit_id": "TurnOffSinkFaucet/loader_row_37",
+    "task_id": "TurnOffSinkFaucet",
+    "label": 0,
+    "length": 21,
+    "cutoff": 21,
+    "score": 0.4232510030269623
+  },
+  {
+    "audit_id": "TurnOffSinkFaucet/loader_row_154",
+    "task_id": "TurnOffSinkFaucet",
+    "label": 0,
+    "length": 22,
+    "cutoff": 22,
+    "score": 0.4552963674068451
+  },
+  {
+    "audit_id": "TurnOffSinkFaucet/loader_row_105",
+    "task_id": "TurnOffSinkFaucet",
+    "label": 0,
+    "length": 28,
+    "cutoff": 23,
+    "score": 0.36288049817085266
+  },
+  {
+    "audit_id": "TurnOffSinkFaucet/loader_row_106",
+    "task_id": "TurnOffSinkFaucet",
+    "label": 0,
+    "length": 24,
+    "cutoff": 23,
+    "score": 0.36500808596611023
+  },
+  {
+    "audit_id": "TurnOffSinkFaucet/loader_row_94",
+    "task_id": "TurnOffSinkFaucet",
+    "label": 0,
+    "length": 32,
+    "cutoff": 23,
+    "score": 0.48353472352027893
+  },
+  {
+    "audit_id": "TurnOffSinkFaucet/loader_row_14",
+    "task_id": "TurnOffSinkFaucet",
+    "label": 0,
+    "length": 24,
+    "cutoff": 23,
+    "score": 0.3170830011367798
+  },
+  {
+    "audit_id": "TurnOffSinkFaucet/loader_row_144",
+    "task_id": "TurnOffSinkFaucet",
+    "label": 0,
+    "length": 31,
+    "cutoff": 23,
+    "score": 0.28533363342285156
+  },
+  {
+    "audit_id": "TurnOffSinkFaucet/loader_row_103",
+    "task_id": "TurnOffSinkFaucet",
+    "label": 0,
+    "length": 28,
+    "cutoff": 23,
+    "score": 0.20626544952392578
+  },
+  {
+    "audit_id": "TurnOffSinkFaucet/loader_row_89",
+    "task_id": "TurnOffSinkFaucet",
+    "label": 0,
+    "length": 20,
+    "cutoff": 20,
+    "score": 0.4483780860900879
+  },
+  {
+    "audit_id": "TurnOffSinkFaucet/loader_row_121",
+    "task_id": "TurnOffSinkFaucet",
+    "label": 0,
+    "length": 29,
+    "cutoff": 23,
+    "score": 0.48701801896095276
+  },
+  {
+    "audit_id": "TurnOffSinkFaucet/loader_row_72",
+    "task_id": "TurnOffSinkFaucet",
+    "label": 0,
+    "length": 25,
+    "cutoff": 23,
+    "score": 0.39374375343322754
+  },
+  {
+    "audit_id": "TurnOffSinkFaucet/loader_row_19",
+    "task_id": "TurnOffSinkFaucet",
+    "label": 0,
+    "length": 21,
+    "cutoff": 21,
+    "score": 0.46019476652145386
+  },
+  {
+    "audit_id": "TurnOffSinkFaucet/loader_row_50",
+    "task_id": "TurnOffSinkFaucet",
+    "label": 0,
+    "length": 18,
+    "cutoff": 18,
+    "score": 0.18692845106124878
+  },
+  {
+    "audit_id": "TurnOffSinkFaucet/loader_row_54",
+    "task_id": "TurnOffSinkFaucet",
+    "label": 0,
+    "length": 30,
+    "cutoff": 23,
+    "score": 0.34863993525505066
+  },
+  {
+    "audit_id": "TurnOffSinkFaucet/loader_row_151",
+    "task_id": "TurnOffSinkFaucet",
+    "label": 0,
+    "length": 30,
+    "cutoff": 23,
+    "score": 0.25340595841407776
+  },
+  {
+    "audit_id": "TurnOffSinkFaucet/loader_row_71",
+    "task_id": "TurnOffSinkFaucet",
+    "label": 0,
+    "length": 33,
+    "cutoff": 23,
+    "score": 0.3115939497947693
+  },
+  {
+    "audit_id": "TurnOffSinkFaucet/loader_row_116",
+    "task_id": "TurnOffSinkFaucet",
+    "label": 0,
+    "length": 24,
+    "cutoff": 23,
+    "score": 0.4516039192676544
+  },
+  {
+    "audit_id": "TurnOffSinkFaucet/loader_row_41",
+    "task_id": "TurnOffSinkFaucet",
+    "label": 0,
+    "length": 17,
+    "cutoff": 17,
+    "score": 0.4312286078929901
+  },
+  {
+    "audit_id": "TurnOffSinkFaucet/loader_row_127",
+    "task_id": "TurnOffSinkFaucet",
+    "label": 0,
+    "length": 23,
+    "cutoff": 23,
+    "score": 0.33288273215293884
+  },
+  {
+    "audit_id": "TurnOffSinkFaucet/loader_row_40",
+    "task_id": "TurnOffSinkFaucet",
+    "label": 0,
+    "length": 27,
+    "cutoff": 23,
+    "score": 0.3087788224220276
+  },
+  {
+    "audit_id": "TurnOffSinkFaucet/loader_row_145",
+    "task_id": "TurnOffSinkFaucet",
+    "label": 0,
+    "length": 29,
+    "cutoff": 23,
+    "score": 0.299844890832901
+  },
+  {
+    "audit_id": "TurnOffSinkFaucet/loader_row_26",
+    "task_id": "TurnOffSinkFaucet",
+    "label": 0,
+    "length": 23,
+    "cutoff": 23,
+    "score": 0.301268070936203
+  },
+  {
+    "audit_id": "TurnOffSinkFaucet/loader_row_181",
+    "task_id": "TurnOffSinkFaucet",
+    "label": 0,
+    "length": 29,
+    "cutoff": 23,
+    "score": 0.29089483618736267
+  },
+  {
+    "audit_id": "TurnOffSinkFaucet/loader_row_165",
+    "task_id": "TurnOffSinkFaucet",
+    "label": 0,
+    "length": 31,
+    "cutoff": 23,
+    "score": 0.25400403141975403
+  },
+  {
+    "audit_id": "TurnOffSinkFaucet/loader_row_34",
+    "task_id": "TurnOffSinkFaucet",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.3920828104019165
+  },
+  {
+    "audit_id": "TurnOffSinkFaucet/loader_row_147",
+    "task_id": "TurnOffSinkFaucet",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.33588165044784546
+  },
+  {
+    "audit_id": "TurnOffSinkFaucet/loader_row_115",
+    "task_id": "TurnOffSinkFaucet",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.4632929265499115
+  },
+  {
+    "audit_id": "TurnOffStove/loader_row_167",
+    "task_id": "TurnOffStove",
+    "label": 0,
+    "length": 60,
+    "cutoff": 23,
+    "score": 0.44783926010131836
+  },
+  {
+    "audit_id": "TurnOffStove/loader_row_164",
+    "task_id": "TurnOffStove",
+    "label": 0,
+    "length": 37,
+    "cutoff": 23,
+    "score": 0.36334720253944397
+  },
+  {
+    "audit_id": "TurnOffStove/loader_row_155",
+    "task_id": "TurnOffStove",
+    "label": 0,
+    "length": 37,
+    "cutoff": 23,
+    "score": 0.49492159485816956
+  },
+  {
+    "audit_id": "TurnOffStove/loader_row_171",
+    "task_id": "TurnOffStove",
+    "label": 0,
+    "length": 13,
+    "cutoff": 13,
+    "score": 0.33186861872673035
+  },
+  {
+    "audit_id": "TurnOffStove/loader_row_50",
+    "task_id": "TurnOffStove",
+    "label": 0,
+    "length": 20,
+    "cutoff": 20,
+    "score": 0.4213951826095581
+  },
+  {
+    "audit_id": "TurnOffStove/loader_row_133",
+    "task_id": "TurnOffStove",
+    "label": 0,
+    "length": 34,
+    "cutoff": 23,
+    "score": 0.29658928513526917
+  },
+  {
+    "audit_id": "TurnOffStove/loader_row_172",
+    "task_id": "TurnOffStove",
+    "label": 0,
+    "length": 54,
+    "cutoff": 23,
+    "score": 0.41861727833747864
+  },
+  {
+    "audit_id": "TurnOffStove/loader_row_195",
+    "task_id": "TurnOffStove",
+    "label": 0,
+    "length": 22,
+    "cutoff": 22,
+    "score": 0.563689112663269
+  },
+  {
+    "audit_id": "TurnOffStove/loader_row_78",
+    "task_id": "TurnOffStove",
+    "label": 0,
+    "length": 56,
+    "cutoff": 23,
+    "score": 0.42963939905166626
+  },
+  {
+    "audit_id": "TurnOffStove/loader_row_103",
+    "task_id": "TurnOffStove",
+    "label": 0,
+    "length": 39,
+    "cutoff": 23,
+    "score": 0.37509089708328247
+  },
+  {
+    "audit_id": "TurnOffStove/loader_row_21",
+    "task_id": "TurnOffStove",
+    "label": 0,
+    "length": 14,
+    "cutoff": 14,
+    "score": 0.4913182258605957
+  },
+  {
+    "audit_id": "TurnOffStove/loader_row_70",
+    "task_id": "TurnOffStove",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.7429404854774475
+  },
+  {
+    "audit_id": "TurnOffStove/loader_row_173",
+    "task_id": "TurnOffStove",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.6900820136070251
+  },
+  {
+    "audit_id": "TurnOffStove/loader_row_110",
+    "task_id": "TurnOffStove",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.905486524105072
+  },
+  {
+    "audit_id": "TurnOffStove/loader_row_88",
+    "task_id": "TurnOffStove",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.3754637837409973
+  },
+  {
+    "audit_id": "TurnOffStove/loader_row_42",
+    "task_id": "TurnOffStove",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.3891492486000061
+  },
+  {
+    "audit_id": "TurnOffStove/loader_row_141",
+    "task_id": "TurnOffStove",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.7829339504241943
+  },
+  {
+    "audit_id": "TurnOffStove/loader_row_142",
+    "task_id": "TurnOffStove",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.5110213756561279
+  },
+  {
+    "audit_id": "TurnOffStove/loader_row_111",
+    "task_id": "TurnOffStove",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.8048681020736694
+  },
+  {
+    "audit_id": "TurnOffStove/loader_row_6",
+    "task_id": "TurnOffStove",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.7391824722290039
+  },
+  {
+    "audit_id": "TurnOffStove/loader_row_188",
+    "task_id": "TurnOffStove",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.4396003186702728
+  },
+  {
+    "audit_id": "TurnOffStove/loader_row_114",
+    "task_id": "TurnOffStove",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.3031351566314697
+  },
+  {
+    "audit_id": "TurnOffStove/loader_row_183",
+    "task_id": "TurnOffStove",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.4817742109298706
+  },
+  {
+    "audit_id": "TurnOffStove/loader_row_65",
+    "task_id": "TurnOffStove",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.6899269223213196
+  },
+  {
+    "audit_id": "TurnOffStove/loader_row_3",
+    "task_id": "TurnOffStove",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.3285427987575531
+  },
+  {
+    "audit_id": "TurnOffStove/loader_row_75",
+    "task_id": "TurnOffStove",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.418514609336853
+  },
+  {
+    "audit_id": "TurnOffStove/loader_row_43",
+    "task_id": "TurnOffStove",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.4751487076282501
+  },
+  {
+    "audit_id": "TurnOffStove/loader_row_136",
+    "task_id": "TurnOffStove",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.6427784562110901
+  },
+  {
+    "audit_id": "TurnOffStove/loader_row_27",
+    "task_id": "TurnOffStove",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.5979717969894409
+  },
+  {
+    "audit_id": "TurnOffStove/loader_row_109",
+    "task_id": "TurnOffStove",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.3954271078109741
+  },
+  {
+    "audit_id": "TurnOffStove/loader_row_90",
+    "task_id": "TurnOffStove",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.757750928401947
+  },
+  {
+    "audit_id": "TurnOffStove/loader_row_80",
+    "task_id": "TurnOffStove",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.9394713044166565
+  },
+  {
+    "audit_id": "TurnOnMicrowave/loader_row_170",
+    "task_id": "TurnOnMicrowave",
+    "label": 0,
+    "length": 39,
+    "cutoff": 23,
+    "score": 0.23150794208049774
+  },
+  {
+    "audit_id": "TurnOnMicrowave/loader_row_134",
+    "task_id": "TurnOnMicrowave",
+    "label": 0,
+    "length": 23,
+    "cutoff": 23,
+    "score": 0.23284080624580383
+  },
+  {
+    "audit_id": "TurnOnMicrowave/loader_row_68",
+    "task_id": "TurnOnMicrowave",
+    "label": 0,
+    "length": 47,
+    "cutoff": 23,
+    "score": 0.24176296591758728
+  },
+  {
+    "audit_id": "TurnOnMicrowave/loader_row_113",
+    "task_id": "TurnOnMicrowave",
+    "label": 0,
+    "length": 31,
+    "cutoff": 23,
+    "score": 0.22704406082630157
+  },
+  {
+    "audit_id": "TurnOnMicrowave/loader_row_75",
+    "task_id": "TurnOnMicrowave",
+    "label": 0,
+    "length": 27,
+    "cutoff": 23,
+    "score": 0.24066700041294098
+  },
+  {
+    "audit_id": "TurnOnMicrowave/loader_row_62",
+    "task_id": "TurnOnMicrowave",
+    "label": 0,
+    "length": 30,
+    "cutoff": 23,
+    "score": 0.2868296802043915
+  },
+  {
+    "audit_id": "TurnOnMicrowave/loader_row_112",
+    "task_id": "TurnOnMicrowave",
+    "label": 0,
+    "length": 31,
+    "cutoff": 23,
+    "score": 0.22272394597530365
+  },
+  {
+    "audit_id": "TurnOnMicrowave/loader_row_25",
+    "task_id": "TurnOnMicrowave",
+    "label": 0,
+    "length": 36,
+    "cutoff": 23,
+    "score": 0.2333851456642151
+  },
+  {
+    "audit_id": "TurnOnMicrowave/loader_row_93",
+    "task_id": "TurnOnMicrowave",
+    "label": 0,
+    "length": 32,
+    "cutoff": 23,
+    "score": 0.22866982221603394
+  },
+  {
+    "audit_id": "TurnOnMicrowave/loader_row_29",
+    "task_id": "TurnOnMicrowave",
+    "label": 0,
+    "length": 60,
+    "cutoff": 23,
+    "score": 0.22803433239459991
+  },
+  {
+    "audit_id": "TurnOnMicrowave/loader_row_38",
+    "task_id": "TurnOnMicrowave",
+    "label": 0,
+    "length": 36,
+    "cutoff": 23,
+    "score": 0.23954546451568604
+  },
+  {
+    "audit_id": "TurnOnMicrowave/loader_row_4",
+    "task_id": "TurnOnMicrowave",
+    "label": 0,
+    "length": 29,
+    "cutoff": 23,
+    "score": 0.230303093791008
+  },
+  {
+    "audit_id": "TurnOnMicrowave/loader_row_111",
+    "task_id": "TurnOnMicrowave",
+    "label": 0,
+    "length": 36,
+    "cutoff": 23,
+    "score": 0.2349328249692917
+  },
+  {
+    "audit_id": "TurnOnMicrowave/loader_row_160",
+    "task_id": "TurnOnMicrowave",
+    "label": 0,
+    "length": 43,
+    "cutoff": 23,
+    "score": 0.2376074641942978
+  },
+  {
+    "audit_id": "TurnOnMicrowave/loader_row_6",
+    "task_id": "TurnOnMicrowave",
+    "label": 0,
+    "length": 20,
+    "cutoff": 20,
+    "score": 0.2704260051250458
+  },
+  {
+    "audit_id": "TurnOnMicrowave/loader_row_163",
+    "task_id": "TurnOnMicrowave",
+    "label": 0,
+    "length": 22,
+    "cutoff": 22,
+    "score": 0.22995105385780334
+  },
+  {
+    "audit_id": "TurnOnMicrowave/loader_row_127",
+    "task_id": "TurnOnMicrowave",
+    "label": 0,
+    "length": 58,
+    "cutoff": 23,
+    "score": 0.22795698046684265
+  },
+  {
+    "audit_id": "TurnOnMicrowave/loader_row_191",
+    "task_id": "TurnOnMicrowave",
+    "label": 0,
+    "length": 26,
+    "cutoff": 23,
+    "score": 0.22884239256381989
+  },
+  {
+    "audit_id": "TurnOnMicrowave/loader_row_76",
+    "task_id": "TurnOnMicrowave",
+    "label": 0,
+    "length": 31,
+    "cutoff": 23,
+    "score": 0.233556866645813
+  },
+  {
+    "audit_id": "TurnOnMicrowave/loader_row_135",
+    "task_id": "TurnOnMicrowave",
+    "label": 0,
+    "length": 27,
+    "cutoff": 23,
+    "score": 0.23745444416999817
+  },
+  {
+    "audit_id": "TurnOnMicrowave/loader_row_192",
+    "task_id": "TurnOnMicrowave",
+    "label": 0,
+    "length": 32,
+    "cutoff": 23,
+    "score": 0.22989360988140106
+  },
+  {
+    "audit_id": "TurnOnMicrowave/loader_row_196",
+    "task_id": "TurnOnMicrowave",
+    "label": 0,
+    "length": 27,
+    "cutoff": 23,
+    "score": 0.22865940630435944
+  },
+  {
+    "audit_id": "TurnOnMicrowave/loader_row_128",
+    "task_id": "TurnOnMicrowave",
+    "label": 0,
+    "length": 26,
+    "cutoff": 23,
+    "score": 0.2386714369058609
+  },
+  {
+    "audit_id": "TurnOnMicrowave/loader_row_50",
+    "task_id": "TurnOnMicrowave",
+    "label": 0,
+    "length": 29,
+    "cutoff": 23,
+    "score": 0.22867269814014435
+  },
+  {
+    "audit_id": "TurnOnMicrowave/loader_row_195",
+    "task_id": "TurnOnMicrowave",
+    "label": 0,
+    "length": 26,
+    "cutoff": 23,
+    "score": 0.2253943532705307
+  },
+  {
+    "audit_id": "TurnOnMicrowave/loader_row_34",
+    "task_id": "TurnOnMicrowave",
+    "label": 0,
+    "length": 31,
+    "cutoff": 23,
+    "score": 0.2360069900751114
+  },
+  {
+    "audit_id": "TurnOnMicrowave/loader_row_72",
+    "task_id": "TurnOnMicrowave",
+    "label": 0,
+    "length": 43,
+    "cutoff": 23,
+    "score": 0.2548286020755768
+  },
+  {
+    "audit_id": "TurnOnMicrowave/loader_row_18",
+    "task_id": "TurnOnMicrowave",
+    "label": 0,
+    "length": 29,
+    "cutoff": 23,
+    "score": 0.30135247111320496
+  },
+  {
+    "audit_id": "TurnOnMicrowave/loader_row_85",
+    "task_id": "TurnOnMicrowave",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.22722452878952026
+  },
+  {
+    "audit_id": "TurnOnMicrowave/loader_row_63",
+    "task_id": "TurnOnMicrowave",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.31935685873031616
+  },
+  {
+    "audit_id": "TurnOnMicrowave/loader_row_33",
+    "task_id": "TurnOnMicrowave",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.27272555232048035
+  },
+  {
+    "audit_id": "TurnOnSinkFaucet/loader_row_13",
+    "task_id": "TurnOnSinkFaucet",
+    "label": 0,
+    "length": 28,
+    "cutoff": 23,
+    "score": 0.27491995692253113
+  },
+  {
+    "audit_id": "TurnOnSinkFaucet/loader_row_199",
+    "task_id": "TurnOnSinkFaucet",
+    "label": 0,
+    "length": 28,
+    "cutoff": 23,
+    "score": 0.23330022394657135
+  },
+  {
+    "audit_id": "TurnOnSinkFaucet/loader_row_0",
+    "task_id": "TurnOnSinkFaucet",
+    "label": 0,
+    "length": 25,
+    "cutoff": 23,
+    "score": 0.23293443024158478
+  },
+  {
+    "audit_id": "TurnOnSinkFaucet/loader_row_16",
+    "task_id": "TurnOnSinkFaucet",
+    "label": 0,
+    "length": 37,
+    "cutoff": 23,
+    "score": 0.2505735456943512
+  },
+  {
+    "audit_id": "TurnOnSinkFaucet/loader_row_188",
+    "task_id": "TurnOnSinkFaucet",
+    "label": 0,
+    "length": 29,
+    "cutoff": 23,
+    "score": 0.2647324800491333
+  },
+  {
+    "audit_id": "TurnOnSinkFaucet/loader_row_191",
+    "task_id": "TurnOnSinkFaucet",
+    "label": 0,
+    "length": 42,
+    "cutoff": 23,
+    "score": 0.4787949323654175
+  },
+  {
+    "audit_id": "TurnOnSinkFaucet/loader_row_1",
+    "task_id": "TurnOnSinkFaucet",
+    "label": 0,
+    "length": 26,
+    "cutoff": 23,
+    "score": 0.42908403277397156
+  },
+  {
+    "audit_id": "TurnOnSinkFaucet/loader_row_100",
+    "task_id": "TurnOnSinkFaucet",
+    "label": 0,
+    "length": 38,
+    "cutoff": 23,
+    "score": 0.3171170651912689
+  },
+  {
+    "audit_id": "TurnOnSinkFaucet/loader_row_25",
+    "task_id": "TurnOnSinkFaucet",
+    "label": 0,
+    "length": 27,
+    "cutoff": 23,
+    "score": 0.4601667523384094
+  },
+  {
+    "audit_id": "TurnOnSinkFaucet/loader_row_181",
+    "task_id": "TurnOnSinkFaucet",
+    "label": 0,
+    "length": 34,
+    "cutoff": 23,
+    "score": 0.24758653342723846
+  },
+  {
+    "audit_id": "TurnOnSinkFaucet/loader_row_11",
+    "task_id": "TurnOnSinkFaucet",
+    "label": 0,
+    "length": 25,
+    "cutoff": 23,
+    "score": 0.3105911910533905
+  },
+  {
+    "audit_id": "TurnOnSinkFaucet/loader_row_116",
+    "task_id": "TurnOnSinkFaucet",
+    "label": 0,
+    "length": 19,
+    "cutoff": 19,
+    "score": 0.5502310991287231
+  },
+  {
+    "audit_id": "TurnOnSinkFaucet/loader_row_193",
+    "task_id": "TurnOnSinkFaucet",
+    "label": 0,
+    "length": 25,
+    "cutoff": 23,
+    "score": 0.23306481540203094
+  },
+  {
+    "audit_id": "TurnOnSinkFaucet/loader_row_104",
+    "task_id": "TurnOnSinkFaucet",
+    "label": 0,
+    "length": 30,
+    "cutoff": 23,
+    "score": 0.22605343163013458
+  },
+  {
+    "audit_id": "TurnOnSinkFaucet/loader_row_56",
+    "task_id": "TurnOnSinkFaucet",
+    "label": 0,
+    "length": 38,
+    "cutoff": 23,
+    "score": 0.24420790374279022
+  },
+  {
+    "audit_id": "TurnOnSinkFaucet/loader_row_162",
+    "task_id": "TurnOnSinkFaucet",
+    "label": 0,
+    "length": 27,
+    "cutoff": 23,
+    "score": 0.21246100962162018
+  },
+  {
+    "audit_id": "TurnOnSinkFaucet/loader_row_85",
+    "task_id": "TurnOnSinkFaucet",
+    "label": 0,
+    "length": 36,
+    "cutoff": 23,
+    "score": 0.22778640687465668
+  },
+  {
+    "audit_id": "TurnOnSinkFaucet/loader_row_128",
+    "task_id": "TurnOnSinkFaucet",
+    "label": 0,
+    "length": 37,
+    "cutoff": 23,
+    "score": 0.1860964596271515
+  },
+  {
+    "audit_id": "TurnOnSinkFaucet/loader_row_61",
+    "task_id": "TurnOnSinkFaucet",
+    "label": 0,
+    "length": 29,
+    "cutoff": 23,
+    "score": 0.29848819971084595
+  },
+  {
+    "audit_id": "TurnOnSinkFaucet/loader_row_81",
+    "task_id": "TurnOnSinkFaucet",
+    "label": 0,
+    "length": 50,
+    "cutoff": 23,
+    "score": 0.364702433347702
+  },
+  {
+    "audit_id": "TurnOnSinkFaucet/loader_row_17",
+    "task_id": "TurnOnSinkFaucet",
+    "label": 0,
+    "length": 29,
+    "cutoff": 23,
+    "score": 0.31438738107681274
+  },
+  {
+    "audit_id": "TurnOnSinkFaucet/loader_row_19",
+    "task_id": "TurnOnSinkFaucet",
+    "label": 0,
+    "length": 24,
+    "cutoff": 23,
+    "score": 0.5250314474105835
+  },
+  {
+    "audit_id": "TurnOnSinkFaucet/loader_row_130",
+    "task_id": "TurnOnSinkFaucet",
+    "label": 0,
+    "length": 32,
+    "cutoff": 23,
+    "score": 0.20988495647907257
+  },
+  {
+    "audit_id": "TurnOnSinkFaucet/loader_row_90",
+    "task_id": "TurnOnSinkFaucet",
+    "label": 0,
+    "length": 35,
+    "cutoff": 23,
+    "score": 0.30811581015586853
+  },
+  {
+    "audit_id": "TurnOnSinkFaucet/loader_row_73",
+    "task_id": "TurnOnSinkFaucet",
+    "label": 0,
+    "length": 31,
+    "cutoff": 23,
+    "score": 0.43353310227394104
+  },
+  {
+    "audit_id": "TurnOnSinkFaucet/loader_row_175",
+    "task_id": "TurnOnSinkFaucet",
+    "label": 0,
+    "length": 37,
+    "cutoff": 23,
+    "score": 0.21969787776470184
+  },
+  {
+    "audit_id": "TurnOnSinkFaucet/loader_row_9",
+    "task_id": "TurnOnSinkFaucet",
+    "label": 0,
+    "length": 28,
+    "cutoff": 23,
+    "score": 0.2891012728214264
+  },
+  {
+    "audit_id": "TurnOnSinkFaucet/loader_row_118",
+    "task_id": "TurnOnSinkFaucet",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.23947224020957947
+  },
+  {
+    "audit_id": "TurnOnSinkFaucet/loader_row_12",
+    "task_id": "TurnOnSinkFaucet",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.2830410599708557
+  },
+  {
+    "audit_id": "TurnOnSinkFaucet/loader_row_161",
+    "task_id": "TurnOnSinkFaucet",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.24154743552207947
+  },
+  {
+    "audit_id": "TurnOnSinkFaucet/loader_row_171",
+    "task_id": "TurnOnSinkFaucet",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.20062679052352905
+  },
+  {
+    "audit_id": "TurnOnSinkFaucet/loader_row_178",
+    "task_id": "TurnOnSinkFaucet",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.2133392095565796
+  },
+  {
+    "audit_id": "TurnOnStove/loader_row_196",
+    "task_id": "TurnOnStove",
+    "label": 0,
+    "length": 30,
+    "cutoff": 23,
+    "score": 0.2362942397594452
+  },
+  {
+    "audit_id": "TurnOnStove/loader_row_94",
+    "task_id": "TurnOnStove",
+    "label": 0,
+    "length": 17,
+    "cutoff": 17,
+    "score": 0.3257172107696533
+  },
+  {
+    "audit_id": "TurnOnStove/loader_row_0",
+    "task_id": "TurnOnStove",
+    "label": 0,
+    "length": 14,
+    "cutoff": 14,
+    "score": 0.28483012318611145
+  },
+  {
+    "audit_id": "TurnOnStove/loader_row_49",
+    "task_id": "TurnOnStove",
+    "label": 0,
+    "length": 15,
+    "cutoff": 15,
+    "score": 0.3816949725151062
+  },
+  {
+    "audit_id": "TurnOnStove/loader_row_16",
+    "task_id": "TurnOnStove",
+    "label": 0,
+    "length": 17,
+    "cutoff": 17,
+    "score": 0.30800512433052063
+  },
+  {
+    "audit_id": "TurnOnStove/loader_row_77",
+    "task_id": "TurnOnStove",
+    "label": 0,
+    "length": 18,
+    "cutoff": 18,
+    "score": 0.31410089135169983
+  },
+  {
+    "audit_id": "TurnOnStove/loader_row_66",
+    "task_id": "TurnOnStove",
+    "label": 0,
+    "length": 14,
+    "cutoff": 14,
+    "score": 0.2887188792228699
+  },
+  {
+    "audit_id": "TurnOnStove/loader_row_138",
+    "task_id": "TurnOnStove",
+    "label": 0,
+    "length": 28,
+    "cutoff": 23,
+    "score": 0.3549874424934387
+  },
+  {
+    "audit_id": "TurnOnStove/loader_row_119",
+    "task_id": "TurnOnStove",
+    "label": 0,
+    "length": 12,
+    "cutoff": 12,
+    "score": 0.45919308066368103
+  },
+  {
+    "audit_id": "TurnOnStove/loader_row_134",
+    "task_id": "TurnOnStove",
+    "label": 0,
+    "length": 31,
+    "cutoff": 23,
+    "score": 0.2942964434623718
+  },
+  {
+    "audit_id": "TurnOnStove/loader_row_48",
+    "task_id": "TurnOnStove",
+    "label": 0,
+    "length": 51,
+    "cutoff": 23,
+    "score": 0.21525175869464874
+  },
+  {
+    "audit_id": "TurnOnStove/loader_row_50",
+    "task_id": "TurnOnStove",
+    "label": 0,
+    "length": 23,
+    "cutoff": 23,
+    "score": 0.3540220260620117
+  },
+  {
+    "audit_id": "TurnOnStove/loader_row_123",
+    "task_id": "TurnOnStove",
+    "label": 0,
+    "length": 17,
+    "cutoff": 17,
+    "score": 0.5246386528015137
+  },
+  {
+    "audit_id": "TurnOnStove/loader_row_130",
+    "task_id": "TurnOnStove",
+    "label": 0,
+    "length": 47,
+    "cutoff": 23,
+    "score": 0.3201514780521393
+  },
+  {
+    "audit_id": "TurnOnStove/loader_row_155",
+    "task_id": "TurnOnStove",
+    "label": 0,
+    "length": 27,
+    "cutoff": 23,
+    "score": 0.31091877818107605
+  },
+  {
+    "audit_id": "TurnOnStove/loader_row_57",
+    "task_id": "TurnOnStove",
+    "label": 0,
+    "length": 18,
+    "cutoff": 18,
+    "score": 0.4056149125099182
+  },
+  {
+    "audit_id": "TurnOnStove/loader_row_3",
+    "task_id": "TurnOnStove",
+    "label": 0,
+    "length": 16,
+    "cutoff": 16,
+    "score": 0.2310853749513626
+  },
+  {
+    "audit_id": "TurnOnStove/loader_row_188",
+    "task_id": "TurnOnStove",
+    "label": 0,
+    "length": 29,
+    "cutoff": 23,
+    "score": 0.4701369106769562
+  },
+  {
+    "audit_id": "TurnOnStove/loader_row_121",
+    "task_id": "TurnOnStove",
+    "label": 0,
+    "length": 18,
+    "cutoff": 18,
+    "score": 0.4359496235847473
+  },
+  {
+    "audit_id": "TurnOnStove/loader_row_70",
+    "task_id": "TurnOnStove",
+    "label": 0,
+    "length": 35,
+    "cutoff": 23,
+    "score": 0.3257724642753601
+  },
+  {
+    "audit_id": "TurnOnStove/loader_row_151",
+    "task_id": "TurnOnStove",
+    "label": 0,
+    "length": 14,
+    "cutoff": 14,
+    "score": 0.3301871120929718
+  },
+  {
+    "audit_id": "TurnOnStove/loader_row_56",
+    "task_id": "TurnOnStove",
+    "label": 0,
+    "length": 32,
+    "cutoff": 23,
+    "score": 0.33716583251953125
+  },
+  {
+    "audit_id": "TurnOnStove/loader_row_115",
+    "task_id": "TurnOnStove",
+    "label": 0,
+    "length": 19,
+    "cutoff": 19,
+    "score": 0.3715566396713257
+  },
+  {
+    "audit_id": "TurnOnStove/loader_row_132",
+    "task_id": "TurnOnStove",
+    "label": 0,
+    "length": 25,
+    "cutoff": 23,
+    "score": 0.2672380208969116
+  },
+  {
+    "audit_id": "TurnOnStove/loader_row_4",
+    "task_id": "TurnOnStove",
+    "label": 0,
+    "length": 46,
+    "cutoff": 23,
+    "score": 0.475796103477478
+  },
+  {
+    "audit_id": "TurnOnStove/loader_row_101",
+    "task_id": "TurnOnStove",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.2639499604701996
+  },
+  {
+    "audit_id": "TurnOnStove/loader_row_140",
+    "task_id": "TurnOnStove",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.4041175842285156
+  },
+  {
+    "audit_id": "TurnOnStove/loader_row_36",
+    "task_id": "TurnOnStove",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.44854429364204407
+  },
+  {
+    "audit_id": "TurnOnStove/loader_row_79",
+    "task_id": "TurnOnStove",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.3154129385948181
+  },
+  {
+    "audit_id": "TurnOnStove/loader_row_194",
+    "task_id": "TurnOnStove",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.4175439476966858
+  },
+  {
+    "audit_id": "TurnOnStove/loader_row_139",
+    "task_id": "TurnOnStove",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.36836472153663635
+  },
+  {
+    "audit_id": "TurnOnStove/loader_row_164",
+    "task_id": "TurnOnStove",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.450503945350647
+  },
+  {
+    "audit_id": "TurnSinkSpout/loader_row_131",
+    "task_id": "TurnSinkSpout",
+    "label": 0,
+    "length": 16,
+    "cutoff": 16,
+    "score": 0.2977321147918701
+  },
+  {
+    "audit_id": "TurnSinkSpout/loader_row_44",
+    "task_id": "TurnSinkSpout",
+    "label": 0,
+    "length": 16,
+    "cutoff": 16,
+    "score": 0.24537937343120575
+  },
+  {
+    "audit_id": "TurnSinkSpout/loader_row_161",
+    "task_id": "TurnSinkSpout",
+    "label": 0,
+    "length": 14,
+    "cutoff": 14,
+    "score": 0.30324533581733704
+  },
+  {
+    "audit_id": "TurnSinkSpout/loader_row_47",
+    "task_id": "TurnSinkSpout",
+    "label": 0,
+    "length": 14,
+    "cutoff": 14,
+    "score": 0.3474713861942291
+  },
+  {
+    "audit_id": "TurnSinkSpout/loader_row_51",
+    "task_id": "TurnSinkSpout",
+    "label": 0,
+    "length": 17,
+    "cutoff": 17,
+    "score": 0.20796091854572296
+  },
+  {
+    "audit_id": "TurnSinkSpout/loader_row_84",
+    "task_id": "TurnSinkSpout",
+    "label": 0,
+    "length": 15,
+    "cutoff": 15,
+    "score": 0.3215881288051605
+  },
+  {
+    "audit_id": "TurnSinkSpout/loader_row_52",
+    "task_id": "TurnSinkSpout",
+    "label": 0,
+    "length": 17,
+    "cutoff": 17,
+    "score": 0.42780476808547974
+  },
+  {
+    "audit_id": "TurnSinkSpout/loader_row_0",
+    "task_id": "TurnSinkSpout",
+    "label": 0,
+    "length": 13,
+    "cutoff": 13,
+    "score": 0.38056305050849915
+  },
+  {
+    "audit_id": "TurnSinkSpout/loader_row_95",
+    "task_id": "TurnSinkSpout",
+    "label": 0,
+    "length": 16,
+    "cutoff": 16,
+    "score": 0.22597330808639526
+  },
+  {
+    "audit_id": "TurnSinkSpout/loader_row_86",
+    "task_id": "TurnSinkSpout",
+    "label": 0,
+    "length": 15,
+    "cutoff": 15,
+    "score": 0.40875011682510376
+  },
+  {
+    "audit_id": "TurnSinkSpout/loader_row_93",
+    "task_id": "TurnSinkSpout",
+    "label": 0,
+    "length": 16,
+    "cutoff": 16,
+    "score": 0.28604593873023987
+  },
+  {
+    "audit_id": "TurnSinkSpout/loader_row_91",
+    "task_id": "TurnSinkSpout",
+    "label": 0,
+    "length": 14,
+    "cutoff": 14,
+    "score": 0.2859897017478943
+  },
+  {
+    "audit_id": "TurnSinkSpout/loader_row_106",
+    "task_id": "TurnSinkSpout",
+    "label": 0,
+    "length": 19,
+    "cutoff": 19,
+    "score": 0.23011305928230286
+  },
+  {
+    "audit_id": "TurnSinkSpout/loader_row_29",
+    "task_id": "TurnSinkSpout",
+    "label": 0,
+    "length": 15,
+    "cutoff": 15,
+    "score": 0.271334707736969
+  },
+  {
+    "audit_id": "TurnSinkSpout/loader_row_30",
+    "task_id": "TurnSinkSpout",
+    "label": 0,
+    "length": 19,
+    "cutoff": 19,
+    "score": 0.4730477035045624
+  },
+  {
+    "audit_id": "TurnSinkSpout/loader_row_101",
+    "task_id": "TurnSinkSpout",
+    "label": 0,
+    "length": 13,
+    "cutoff": 13,
+    "score": 0.35266372561454773
+  },
+  {
+    "audit_id": "TurnSinkSpout/loader_row_76",
+    "task_id": "TurnSinkSpout",
+    "label": 0,
+    "length": 24,
+    "cutoff": 23,
+    "score": 0.3729589581489563
+  },
+  {
+    "audit_id": "TurnSinkSpout/loader_row_45",
+    "task_id": "TurnSinkSpout",
+    "label": 0,
+    "length": 30,
+    "cutoff": 23,
+    "score": 0.48326238989830017
+  },
+  {
+    "audit_id": "TurnSinkSpout/loader_row_87",
+    "task_id": "TurnSinkSpout",
+    "label": 0,
+    "length": 19,
+    "cutoff": 19,
+    "score": 0.21270546317100525
+  },
+  {
+    "audit_id": "TurnSinkSpout/loader_row_22",
+    "task_id": "TurnSinkSpout",
+    "label": 0,
+    "length": 16,
+    "cutoff": 16,
+    "score": 0.20972685515880585
+  },
+  {
+    "audit_id": "TurnSinkSpout/loader_row_48",
+    "task_id": "TurnSinkSpout",
+    "label": 0,
+    "length": 17,
+    "cutoff": 17,
+    "score": 0.29674893617630005
+  },
+  {
+    "audit_id": "TurnSinkSpout/loader_row_90",
+    "task_id": "TurnSinkSpout",
+    "label": 0,
+    "length": 23,
+    "cutoff": 23,
+    "score": 0.31376704573631287
+  },
+  {
+    "audit_id": "TurnSinkSpout/loader_row_123",
+    "task_id": "TurnSinkSpout",
+    "label": 0,
+    "length": 19,
+    "cutoff": 19,
+    "score": 0.4381825625896454
+  },
+  {
+    "audit_id": "TurnSinkSpout/loader_row_177",
+    "task_id": "TurnSinkSpout",
+    "label": 0,
+    "length": 16,
+    "cutoff": 16,
+    "score": 0.2494385689496994
+  },
+  {
+    "audit_id": "TurnSinkSpout/loader_row_172",
+    "task_id": "TurnSinkSpout",
+    "label": 0,
+    "length": 17,
+    "cutoff": 17,
+    "score": 0.3657209277153015
+  },
+  {
+    "audit_id": "TurnSinkSpout/loader_row_154",
+    "task_id": "TurnSinkSpout",
+    "label": 0,
+    "length": 21,
+    "cutoff": 21,
+    "score": 0.23311398923397064
+  },
+  {
+    "audit_id": "TurnSinkSpout/loader_row_24",
+    "task_id": "TurnSinkSpout",
+    "label": 0,
+    "length": 19,
+    "cutoff": 19,
+    "score": 0.4750272035598755
+  },
+  {
+    "audit_id": "TurnSinkSpout/loader_row_134",
+    "task_id": "TurnSinkSpout",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.4240850806236267
+  },
+  {
+    "audit_id": "TurnSinkSpout/loader_row_169",
+    "task_id": "TurnSinkSpout",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.4792047142982483
+  },
+  {
+    "audit_id": "TurnSinkSpout/loader_row_162",
+    "task_id": "TurnSinkSpout",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.49967125058174133
+  },
+  {
+    "audit_id": "TurnSinkSpout/loader_row_153",
+    "task_id": "TurnSinkSpout",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.7092215418815613
+  },
+  {
+    "audit_id": "TurnSinkSpout/loader_row_168",
+    "task_id": "TurnSinkSpout",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.6536563038825989
+  }
+]

@@ -1,0 +1,1328 @@
+{
+ "benchmark": "pi05_robocasa",
+ "n_tasks": 24,
+ "n_episodes": 1197,
+ "n_fail": 214,
+ "success_rate": 0.8212,
+ "n_features_raw": 10,
+ "per_task": {
+  "CloseDoubleDoor": {
+   "n": 50,
+   "n_succ": 38,
+   "n_fail": 12,
+   "succ_rate": 0.76,
+   "max_len": 47,
+   "fail_at_max": 1,
+   "succ_len": {
+    "n": 38,
+    "min": 16,
+    "p25": 18.0,
+    "median": 18.0,
+    "mean": 20.13,
+    "p75": 20.0,
+    "max": 41
+   },
+   "fail_len": {
+    "n": 12,
+    "min": 30,
+    "p25": 34.5,
+    "median": 39.0,
+    "mean": 38.17,
+    "p75": 41.25,
+    "max": 47
+   }
+  },
+  "CloseDrawer": {
+   "n": 48,
+   "n_succ": 48,
+   "n_fail": 0,
+   "succ_rate": 1.0,
+   "max_len": 11,
+   "fail_at_max": 0,
+   "succ_len": {
+    "n": 48,
+    "min": 7,
+    "p25": 9.0,
+    "median": 9.5,
+    "mean": 9.48,
+    "p75": 10.0,
+    "max": 11
+   },
+   "fail_len": null
+  },
+  "CloseSingleDoor": {
+   "n": 50,
+   "n_succ": 41,
+   "n_fail": 9,
+   "succ_rate": 0.82,
+   "max_len": 28,
+   "fail_at_max": 1,
+   "succ_len": {
+    "n": 41,
+    "min": 8,
+    "p25": 9.0,
+    "median": 10.0,
+    "mean": 10.59,
+    "p75": 11.0,
+    "max": 18
+   },
+   "fail_len": {
+    "n": 9,
+    "min": 18,
+    "p25": 21.0,
+    "median": 22.0,
+    "mean": 22.67,
+    "p75": 25.0,
+    "max": 28
+   }
+  },
+  "CoffeePressButton": {
+   "n": 50,
+   "n_succ": 47,
+   "n_fail": 3,
+   "succ_rate": 0.94,
+   "max_len": 15,
+   "fail_at_max": 1,
+   "succ_len": {
+    "n": 47,
+    "min": 4,
+    "p25": 5.5,
+    "median": 6.0,
+    "mean": 6.0,
+    "p75": 7.0,
+    "max": 8
+   },
+   "fail_len": {
+    "n": 3,
+    "min": 12,
+    "p25": 13.0,
+    "median": 14.0,
+    "mean": 13.67,
+    "p75": 14.5,
+    "max": 15
+   }
+  },
+  "CoffeeServeMug": {
+   "n": 50,
+   "n_succ": 43,
+   "n_fail": 7,
+   "succ_rate": 0.86,
+   "max_len": 43,
+   "fail_at_max": 1,
+   "succ_len": {
+    "n": 43,
+    "min": 12,
+    "p25": 14.0,
+    "median": 16.0,
+    "mean": 16.05,
+    "p75": 16.5,
+    "max": 26
+   },
+   "fail_len": {
+    "n": 7,
+    "min": 26,
+    "p25": 29.5,
+    "median": 35.0,
+    "mean": 33.71,
+    "p75": 36.5,
+    "max": 43
+   }
+  },
+  "CoffeeSetupMug": {
+   "n": 50,
+   "n_succ": 24,
+   "n_fail": 26,
+   "succ_rate": 0.48,
+   "max_len": 37,
+   "fail_at_max": 4,
+   "succ_len": {
+    "n": 24,
+    "min": 10,
+    "p25": 12.0,
+    "median": 13.0,
+    "mean": 13.42,
+    "p75": 14.25,
+    "max": 18
+   },
+   "fail_len": {
+    "n": 26,
+    "min": 17,
+    "p25": 23.25,
+    "median": 29.0,
+    "mean": 28.58,
+    "p75": 32.75,
+    "max": 37
+   }
+  },
+  "OpenDoubleDoor": {
+   "n": 50,
+   "n_succ": 50,
+   "n_fail": 0,
+   "succ_rate": 1.0,
+   "max_len": 70,
+   "fail_at_max": 0,
+   "succ_len": {
+    "n": 50,
+    "min": 31,
+    "p25": 35.0,
+    "median": 37.0,
+    "mean": 38.04,
+    "p75": 40.0,
+    "max": 70
+   },
+   "fail_len": null
+  },
+  "OpenDrawer": {
+   "n": 50,
+   "n_succ": 46,
+   "n_fail": 4,
+   "succ_rate": 0.92,
+   "max_len": 25,
+   "fail_at_max": 2,
+   "succ_len": {
+    "n": 46,
+    "min": 9,
+    "p25": 10.0,
+    "median": 10.0,
+    "mean": 10.35,
+    "p75": 11.0,
+    "max": 12
+   },
+   "fail_len": {
+    "n": 4,
+    "min": 21,
+    "p25": 21.0,
+    "median": 23.0,
+    "mean": 23.0,
+    "p75": 25.0,
+    "max": 25
+   }
+  },
+  "OpenSingleDoor": {
+   "n": 50,
+   "n_succ": 48,
+   "n_fail": 2,
+   "succ_rate": 0.96,
+   "max_len": 30,
+   "fail_at_max": 1,
+   "succ_len": {
+    "n": 48,
+    "min": 9,
+    "p25": 11.0,
+    "median": 12.0,
+    "mean": 12.96,
+    "p75": 15.0,
+    "max": 21
+   },
+   "fail_len": {
+    "n": 2,
+    "min": 22,
+    "p25": 24.0,
+    "median": 26.0,
+    "mean": 26.0,
+    "p75": 28.0,
+    "max": 30
+   }
+  },
+  "PnPCabToCounter": {
+   "n": 50,
+   "n_succ": 39,
+   "n_fail": 11,
+   "succ_rate": 0.78,
+   "max_len": 44,
+   "fail_at_max": 1,
+   "succ_len": {
+    "n": 39,
+    "min": 6,
+    "p25": 15.0,
+    "median": 16.0,
+    "mean": 16.36,
+    "p75": 18.0,
+    "max": 27
+   },
+   "fail_len": {
+    "n": 11,
+    "min": 25,
+    "p25": 27.5,
+    "median": 29.0,
+    "mean": 31.27,
+    "p75": 33.0,
+    "max": 44
+   }
+  },
+  "PnPCounterToCab": {
+   "n": 50,
+   "n_succ": 44,
+   "n_fail": 6,
+   "succ_rate": 0.88,
+   "max_len": 36,
+   "fail_at_max": 1,
+   "succ_len": {
+    "n": 44,
+    "min": 10,
+    "p25": 11.0,
+    "median": 12.0,
+    "mean": 12.66,
+    "p75": 14.0,
+    "max": 21
+   },
+   "fail_len": {
+    "n": 6,
+    "min": 20,
+    "p25": 25.0,
+    "median": 26.0,
+    "mean": 27.17,
+    "p75": 29.25,
+    "max": 36
+   }
+  },
+  "PnPCounterToMicrowave": {
+   "n": 50,
+   "n_succ": 38,
+   "n_fail": 12,
+   "succ_rate": 0.76,
+   "max_len": 48,
+   "fail_at_max": 1,
+   "succ_len": {
+    "n": 38,
+    "min": 18,
+    "p25": 20.0,
+    "median": 20.0,
+    "mean": 20.58,
+    "p75": 21.0,
+    "max": 24
+   },
+   "fail_len": {
+    "n": 12,
+    "min": 35,
+    "p25": 40.0,
+    "median": 41.0,
+    "mean": 41.25,
+    "p75": 43.25,
+    "max": 48
+   }
+  },
+  "PnPCounterToSink": {
+   "n": 50,
+   "n_succ": 48,
+   "n_fail": 2,
+   "succ_rate": 0.96,
+   "max_len": 49,
+   "fail_at_max": 1,
+   "succ_len": {
+    "n": 48,
+    "min": 15,
+    "p25": 19.0,
+    "median": 21.0,
+    "mean": 21.69,
+    "p75": 23.0,
+    "max": 34
+   },
+   "fail_len": {
+    "n": 2,
+    "min": 34,
+    "p25": 37.75,
+    "median": 41.5,
+    "mean": 41.5,
+    "p75": 45.25,
+    "max": 49
+   }
+  },
+  "PnPCounterToStove": {
+   "n": 50,
+   "n_succ": 45,
+   "n_fail": 5,
+   "succ_rate": 0.9,
+   "max_len": 36,
+   "fail_at_max": 1,
+   "succ_len": {
+    "n": 45,
+    "min": 12,
+    "p25": 15.0,
+    "median": 15.0,
+    "mean": 16.13,
+    "p75": 17.0,
+    "max": 31
+   },
+   "fail_len": {
+    "n": 5,
+    "min": 24,
+    "p25": 25.0,
+    "median": 29.0,
+    "mean": 29.0,
+    "p75": 31.0,
+    "max": 36
+   }
+  },
+  "PnPMicrowaveToCounter": {
+   "n": 50,
+   "n_succ": 28,
+   "n_fail": 22,
+   "succ_rate": 0.56,
+   "max_len": 36,
+   "fail_at_max": 1,
+   "succ_len": {
+    "n": 28,
+    "min": 12,
+    "p25": 14.0,
+    "median": 15.0,
+    "mean": 15.18,
+    "p75": 16.0,
+    "max": 20
+   },
+   "fail_len": {
+    "n": 22,
+    "min": 20,
+    "p25": 24.25,
+    "median": 27.0,
+    "mean": 27.32,
+    "p75": 29.75,
+    "max": 36
+   }
+  },
+  "PnPSinkToCounter": {
+   "n": 50,
+   "n_succ": 37,
+   "n_fail": 13,
+   "succ_rate": 0.74,
+   "max_len": 31,
+   "fail_at_max": 1,
+   "succ_len": {
+    "n": 37,
+    "min": 11,
+    "p25": 12.0,
+    "median": 13.0,
+    "mean": 13.38,
+    "p75": 14.0,
+    "max": 25
+   },
+   "fail_len": {
+    "n": 13,
+    "min": 21,
+    "p25": 25.0,
+    "median": 26.0,
+    "mean": 26.46,
+    "p75": 28.0,
+    "max": 31
+   }
+  },
+  "PnPStoveToCounter": {
+   "n": 50,
+   "n_succ": 45,
+   "n_fail": 5,
+   "succ_rate": 0.9,
+   "max_len": 31,
+   "fail_at_max": 1,
+   "succ_len": {
+    "n": 45,
+    "min": 9,
+    "p25": 12.0,
+    "median": 13.0,
+    "mean": 13.16,
+    "p75": 14.0,
+    "max": 20
+   },
+   "fail_len": {
+    "n": 5,
+    "min": 21,
+    "p25": 24.0,
+    "median": 24.0,
+    "mean": 26.0,
+    "p75": 30.0,
+    "max": 31
+   }
+  },
+  "TurnOffMicrowave": {
+   "n": 50,
+   "n_succ": 36,
+   "n_fail": 14,
+   "succ_rate": 0.72,
+   "max_len": 29,
+   "fail_at_max": 1,
+   "succ_len": {
+    "n": 36,
+    "min": 1,
+    "p25": 10.0,
+    "median": 11.0,
+    "mean": 10.44,
+    "p75": 11.25,
+    "max": 14
+   },
+   "fail_len": {
+    "n": 14,
+    "min": 16,
+    "p25": 20.0,
+    "median": 22.5,
+    "mean": 21.79,
+    "p75": 23.75,
+    "max": 29
+   }
+  },
+  "TurnOffSinkFaucet": {
+   "n": 50,
+   "n_succ": 40,
+   "n_fail": 10,
+   "succ_rate": 0.8,
+   "max_len": 26,
+   "fail_at_max": 2,
+   "succ_len": {
+    "n": 40,
+    "min": 6,
+    "p25": 8.0,
+    "median": 10.0,
+    "mean": 10.22,
+    "p75": 11.25,
+    "max": 19
+   },
+   "fail_len": {
+    "n": 10,
+    "min": 12,
+    "p25": 13.0,
+    "median": 17.0,
+    "mean": 17.8,
+    "p75": 20.75,
+    "max": 26
+   }
+  },
+  "TurnOffStove": {
+   "n": 50,
+   "n_succ": 29,
+   "n_fail": 21,
+   "succ_rate": 0.58,
+   "max_len": 25,
+   "fail_at_max": 1,
+   "succ_len": {
+    "n": 29,
+    "min": 5,
+    "p25": 7.0,
+    "median": 8.0,
+    "mean": 8.62,
+    "p75": 9.0,
+    "max": 23
+   },
+   "fail_len": {
+    "n": 21,
+    "min": 11,
+    "p25": 14.0,
+    "median": 17.0,
+    "mean": 17.24,
+    "p75": 20.0,
+    "max": 25
+   }
+  },
+  "TurnOnMicrowave": {
+   "n": 50,
+   "n_succ": 41,
+   "n_fail": 9,
+   "succ_rate": 0.82,
+   "max_len": 26,
+   "fail_at_max": 1,
+   "succ_len": {
+    "n": 41,
+    "min": 10,
+    "p25": 10.0,
+    "median": 11.0,
+    "mean": 11.0,
+    "p75": 12.0,
+    "max": 13
+   },
+   "fail_len": {
+    "n": 9,
+    "min": 18,
+    "p25": 19.0,
+    "median": 21.0,
+    "mean": 21.22,
+    "p75": 22.0,
+    "max": 26
+   }
+  },
+  "TurnOnSinkFaucet": {
+   "n": 50,
+   "n_succ": 43,
+   "n_fail": 7,
+   "succ_rate": 0.86,
+   "max_len": 32,
+   "fail_at_max": 1,
+   "succ_len": {
+    "n": 43,
+    "min": 5,
+    "p25": 10.0,
+    "median": 11.0,
+    "mean": 11.16,
+    "p75": 13.0,
+    "max": 18
+   },
+   "fail_len": {
+    "n": 7,
+    "min": 11,
+    "p25": 17.5,
+    "median": 24.0,
+    "mean": 22.14,
+    "p75": 26.5,
+    "max": 32
+   }
+  },
+  "TurnOnStove": {
+   "n": 50,
+   "n_succ": 37,
+   "n_fail": 13,
+   "succ_rate": 0.74,
+   "max_len": 34,
+   "fail_at_max": 1,
+   "succ_len": {
+    "n": 37,
+    "min": 5,
+    "p25": 6.0,
+    "median": 7.0,
+    "mean": 8.92,
+    "p75": 12.0,
+    "max": 16
+   },
+   "fail_len": {
+    "n": 13,
+    "min": 10,
+    "p25": 19.0,
+    "median": 22.0,
+    "mean": 21.38,
+    "p75": 25.0,
+    "max": 34
+   }
+  },
+  "TurnSinkSpout": {
+   "n": 49,
+   "n_succ": 48,
+   "n_fail": 1,
+   "succ_rate": 0.98,
+   "max_len": 12,
+   "fail_at_max": 1,
+   "succ_len": {
+    "n": 48,
+    "min": 4,
+    "p25": 5.0,
+    "median": 6.0,
+    "mean": 5.85,
+    "p75": 6.25,
+    "max": 10
+   },
+   "fail_len": {
+    "n": 1,
+    "min": 12,
+    "p25": 12.0,
+    "median": 12.0,
+    "mean": 12.0,
+    "p75": 12.0,
+    "max": 12
+   }
+  }
+ },
+ "len_success": {
+  "n": 983,
+  "min": 1,
+  "p25": 10.0,
+  "median": 12.0,
+  "mean": 14.02,
+  "p75": 16.0,
+  "max": 70
+ },
+ "len_failure": {
+  "n": 214,
+  "min": 10,
+  "p25": 21.0,
+  "median": 25.0,
+  "mean": 26.22,
+  "p75": 31.0,
+  "max": 49
+ },
+ "len_failure_counts_top": [
+  [
+   25,
+   20
+  ],
+  [
+   21,
+   16
+  ],
+  [
+   23,
+   13
+  ],
+  [
+   30,
+   11
+  ],
+  [
+   26,
+   10
+  ],
+  [
+   24,
+   10
+  ],
+  [
+   20,
+   9
+  ],
+  [
+   28,
+   8
+  ]
+ ],
+ "len_success_counts_top": [
+  [
+   10,
+   114
+  ],
+  [
+   11,
+   100
+  ],
+  [
+   12,
+   87
+  ],
+  [
+   13,
+   63
+  ],
+  [
+   15,
+   57
+  ]
+ ],
+ "paper_feat_idx": [
+  0,
+  4
+ ],
+ "paper_feat_names": [
+  "action_norm",
+  "chunk_mse"
+ ],
+ "episodes_with_last_step_both_feats_zero": 0,
+ "first_step_tce_zero_frac": 1.0,
+ "n_unique_instructions": 236,
+ "instructions_per_task": {
+  "CloseDoubleDoor": 1,
+  "CloseDrawer": 2,
+  "CloseSingleDoor": 2,
+  "CoffeePressButton": 1,
+  "CoffeeServeMug": 1,
+  "CoffeeSetupMug": 1,
+  "OpenDoubleDoor": 1,
+  "OpenDrawer": 2,
+  "OpenSingleDoor": 2,
+  "PnPCabToCounter": 32,
+  "PnPCounterToCab": 39,
+  "PnPCounterToMicrowave": 17,
+  "PnPCounterToSink": 31,
+  "PnPCounterToStove": 18,
+  "PnPMicrowaveToCounter": 17,
+  "PnPSinkToCounter": 26,
+  "PnPStoveToCounter": 24,
+  "TurnOffMicrowave": 1,
+  "TurnOffSinkFaucet": 1,
+  "TurnOffStove": 6,
+  "TurnOnMicrowave": 1,
+  "TurnOnSinkFaucet": 1,
+  "TurnOnStove": 7,
+  "TurnSinkSpout": 2
+ },
+ "partitions": [
+  {
+   "split": "allseen",
+   "run": "run_1",
+   "reference_auc": 68.87902330743617,
+   "train": {
+    "n": 816,
+    "n_fail": 140,
+    "n_succ": 676,
+    "tasks": 24
+   },
+   "val": {
+    "n": 158,
+    "n_fail": 21,
+    "n_succ": 137,
+    "tasks": 24
+   },
+   "test": {
+    "n": 223,
+    "n_fail": 53,
+    "n_succ": 170,
+    "tasks": 24
+   },
+   "taskmax_cutoff_steps": {
+    "n": 223,
+    "min": 3,
+    "p25": 6.0,
+    "median": 8.0,
+    "mean": 7.51,
+    "p75": 9.0,
+    "max": 11
+   },
+   "test_task_max_vs_cohort_max": {
+    "CloseDoubleDoor": [
+     41,
+     47
+    ],
+    "CloseDrawer": [
+     10,
+     11
+    ],
+    "CloseSingleDoor": [
+     28,
+     28
+    ],
+    "CoffeePressButton": [
+     14,
+     15
+    ],
+    "CoffeeServeMug": [
+     38,
+     43
+    ],
+    "CoffeeSetupMug": [
+     37,
+     37
+    ],
+    "OpenDoubleDoor": [
+     40,
+     70
+    ],
+    "OpenDrawer": [
+     25,
+     25
+    ],
+    "OpenSingleDoor": [
+     22,
+     30
+    ],
+    "PnPCabToCounter": [
+     32,
+     44
+    ],
+    "PnPCounterToCab": [
+     36,
+     36
+    ],
+    "PnPCounterToMicrowave": [
+     41,
+     48
+    ],
+    "PnPCounterToSink": [
+     34,
+     49
+    ],
+    "PnPCounterToStove": [
+     36,
+     36
+    ],
+    "PnPMicrowaveToCounter": [
+     34,
+     36
+    ],
+    "PnPSinkToCounter": [
+     25,
+     31
+    ],
+    "PnPStoveToCounter": [
+     30,
+     31
+    ],
+    "TurnOffMicrowave": [
+     29,
+     29
+    ],
+    "TurnOffSinkFaucet": [
+     14,
+     26
+    ],
+    "TurnOffStove": [
+     25,
+     25
+    ],
+    "TurnOnMicrowave": [
+     22,
+     26
+    ],
+    "TurnOnSinkFaucet": [
+     26,
+     32
+    ],
+    "TurnOnStove": [
+     24,
+     34
+    ],
+    "TurnSinkSpout": [
+     12,
+     12
+    ]
+   },
+   "frac_test_eps_shorter_than_cutoff_target": 0.018,
+   "matches_repo_split_fn_seed": 0
+  },
+  {
+   "split": "allseen",
+   "run": "run_2",
+   "reference_auc": 70.77691453940066,
+   "train": {
+    "n": 816,
+    "n_fail": 140,
+    "n_succ": 676,
+    "tasks": 24
+   },
+   "val": {
+    "n": 158,
+    "n_fail": 21,
+    "n_succ": 137,
+    "tasks": 24
+   },
+   "test": {
+    "n": 223,
+    "n_fail": 53,
+    "n_succ": 170,
+    "tasks": 24
+   },
+   "taskmax_cutoff_steps": {
+    "n": 223,
+    "min": 3,
+    "p25": 6.0,
+    "median": 7.0,
+    "mean": 7.63,
+    "p75": 10.0,
+    "max": 12
+   },
+   "test_task_max_vs_cohort_max": {
+    "CloseDoubleDoor": [
+     47,
+     47
+    ],
+    "CloseDrawer": [
+     10,
+     11
+    ],
+    "CloseSingleDoor": [
+     25,
+     28
+    ],
+    "CoffeePressButton": [
+     14,
+     15
+    ],
+    "CoffeeServeMug": [
+     38,
+     43
+    ],
+    "CoffeeSetupMug": [
+     37,
+     37
+    ],
+    "OpenDoubleDoor": [
+     44,
+     70
+    ],
+    "OpenDrawer": [
+     21,
+     25
+    ],
+    "OpenSingleDoor": [
+     30,
+     30
+    ],
+    "PnPCabToCounter": [
+     44,
+     44
+    ],
+    "PnPCounterToCab": [
+     30,
+     36
+    ],
+    "PnPCounterToMicrowave": [
+     41,
+     48
+    ],
+    "PnPCounterToSink": [
+     34,
+     49
+    ],
+    "PnPCounterToStove": [
+     29,
+     36
+    ],
+    "PnPMicrowaveToCounter": [
+     28,
+     36
+    ],
+    "PnPSinkToCounter": [
+     28,
+     31
+    ],
+    "PnPStoveToCounter": [
+     31,
+     31
+    ],
+    "TurnOffMicrowave": [
+     25,
+     29
+    ],
+    "TurnOffSinkFaucet": [
+     26,
+     26
+    ],
+    "TurnOffStove": [
+     25,
+     25
+    ],
+    "TurnOnMicrowave": [
+     22,
+     26
+    ],
+    "TurnOnSinkFaucet": [
+     27,
+     32
+    ],
+    "TurnOnStove": [
+     19,
+     34
+    ],
+    "TurnSinkSpout": [
+     12,
+     12
+    ]
+   },
+   "frac_test_eps_shorter_than_cutoff_target": 0.009,
+   "matches_repo_split_fn_seed": 3
+  },
+  {
+   "split": "allseen",
+   "run": "run_3",
+   "reference_auc": 70.33296337402885,
+   "train": {
+    "n": 816,
+    "n_fail": 140,
+    "n_succ": 676,
+    "tasks": 24
+   },
+   "val": {
+    "n": 158,
+    "n_fail": 21,
+    "n_succ": 137,
+    "tasks": 24
+   },
+   "test": {
+    "n": 223,
+    "n_fail": 53,
+    "n_succ": 170,
+    "tasks": 24
+   },
+   "taskmax_cutoff_steps": {
+    "n": 223,
+    "min": 1,
+    "p25": 6.0,
+    "median": 8.0,
+    "mean": 7.76,
+    "p75": 10.0,
+    "max": 18
+   },
+   "test_task_max_vs_cohort_max": {
+    "CloseDoubleDoor": [
+     41,
+     47
+    ],
+    "CloseDrawer": [
+     10,
+     11
+    ],
+    "CloseSingleDoor": [
+     25,
+     28
+    ],
+    "CoffeePressButton": [
+     14,
+     15
+    ],
+    "CoffeeServeMug": [
+     38,
+     43
+    ],
+    "CoffeeSetupMug": [
+     37,
+     37
+    ],
+    "OpenDoubleDoor": [
+     70,
+     70
+    ],
+    "OpenDrawer": [
+     21,
+     25
+    ],
+    "OpenSingleDoor": [
+     30,
+     30
+    ],
+    "PnPCabToCounter": [
+     44,
+     44
+    ],
+    "PnPCounterToCab": [
+     25,
+     36
+    ],
+    "PnPCounterToMicrowave": [
+     42,
+     48
+    ],
+    "PnPCounterToSink": [
+     34,
+     49
+    ],
+    "PnPCounterToStove": [
+     29,
+     36
+    ],
+    "PnPMicrowaveToCounter": [
+     31,
+     36
+    ],
+    "PnPSinkToCounter": [
+     30,
+     31
+    ],
+    "PnPStoveToCounter": [
+     24,
+     31
+    ],
+    "TurnOffMicrowave": [
+     29,
+     29
+    ],
+    "TurnOffSinkFaucet": [
+     20,
+     26
+    ],
+    "TurnOffStove": [
+     21,
+     25
+    ],
+    "TurnOnMicrowave": [
+     26,
+     26
+    ],
+    "TurnOnSinkFaucet": [
+     23,
+     32
+    ],
+    "TurnOnStove": [
+     29,
+     34
+    ],
+    "TurnSinkSpout": [
+     12,
+     12
+    ]
+   },
+   "frac_test_eps_shorter_than_cutoff_target": 0.031,
+   "matches_repo_split_fn_seed": 5
+  },
+  {
+   "split": "unseen",
+   "run": "run_1",
+   "reference_auc": 75.59055118110236,
+   "train": {
+    "n": 611,
+    "n_fail": 111,
+    "n_succ": 500,
+    "tasks": 18
+   },
+   "val": {
+    "n": 286,
+    "n_fail": 57,
+    "n_succ": 229,
+    "tasks": 18
+   },
+   "test": {
+    "n": 300,
+    "n_fail": 46,
+    "n_succ": 254,
+    "tasks": [
+     "CloseDoubleDoor",
+     "CoffeeServeMug",
+     "OpenDoubleDoor",
+     "OpenSingleDoor",
+     "PnPCabToCounter",
+     "TurnOffMicrowave"
+    ]
+   },
+   "taskmax_cutoff_steps": {
+    "n": 300,
+    "min": 1,
+    "p25": 8.0,
+    "median": 11.0,
+    "mean": 11.26,
+    "p75": 12.0,
+    "max": 18
+   },
+   "test_task_max_vs_cohort_max": {
+    "CloseDoubleDoor": [
+     47,
+     47
+    ],
+    "CoffeeServeMug": [
+     43,
+     43
+    ],
+    "OpenDoubleDoor": [
+     70,
+     70
+    ],
+    "OpenSingleDoor": [
+     30,
+     30
+    ],
+    "PnPCabToCounter": [
+     44,
+     44
+    ],
+    "TurnOffMicrowave": [
+     29,
+     29
+    ]
+   },
+   "frac_test_eps_shorter_than_cutoff_target": 0.013,
+   "matches_repo_split_fn_seed": 0
+  },
+  {
+   "split": "unseen",
+   "run": "run_2",
+   "reference_auc": 76.79738562091502,
+   "train": {
+    "n": 612,
+    "n_fail": 124,
+    "n_succ": 488,
+    "tasks": 18
+   },
+   "val": {
+    "n": 286,
+    "n_fail": 63,
+    "n_succ": 223,
+    "tasks": 18
+   },
+   "test": {
+    "n": 299,
+    "n_fail": 27,
+    "n_succ": 272,
+    "tasks": [
+     "CoffeePressButton",
+     "CoffeeServeMug",
+     "OpenDoubleDoor",
+     "PnPCabToCounter",
+     "PnPStoveToCounter",
+     "TurnSinkSpout"
+    ]
+   },
+   "taskmax_cutoff_steps": {
+    "n": 299,
+    "min": 3,
+    "p25": 4.0,
+    "median": 8.0,
+    "mean": 9.16,
+    "p75": 11.0,
+    "max": 18
+   },
+   "test_task_max_vs_cohort_max": {
+    "CoffeePressButton": [
+     15,
+     15
+    ],
+    "CoffeeServeMug": [
+     43,
+     43
+    ],
+    "OpenDoubleDoor": [
+     70,
+     70
+    ],
+    "PnPCabToCounter": [
+     44,
+     44
+    ],
+    "PnPStoveToCounter": [
+     31,
+     31
+    ],
+    "TurnSinkSpout": [
+     12,
+     12
+    ]
+   },
+   "frac_test_eps_shorter_than_cutoff_target": 0.007,
+   "matches_repo_split_fn_seed": 3
+  },
+  {
+   "split": "unseen",
+   "run": "run_3",
+   "reference_auc": 68.88799999999999,
+   "train": {
+    "n": 612,
+    "n_fail": 108,
+    "n_succ": 504,
+    "tasks": 18
+   },
+   "val": {
+    "n": 285,
+    "n_fail": 56,
+    "n_succ": 229,
+    "tasks": 18
+   },
+   "test": {
+    "n": 300,
+    "n_fail": 50,
+    "n_succ": 250,
+    "tasks": [
+     "CloseSingleDoor",
+     "OpenDrawer",
+     "OpenSingleDoor",
+     "PnPCounterToCab",
+     "PnPMicrowaveToCounter",
+     "TurnOnSinkFaucet"
+    ]
+   },
+   "taskmax_cutoff_steps": {
+    "n": 300,
+    "min": 5,
+    "p25": 7.0,
+    "median": 8.0,
+    "mean": 7.97,
+    "p75": 9.0,
+    "max": 9
+   },
+   "test_task_max_vs_cohort_max": {
+    "CloseSingleDoor": [
+     28,
+     28
+    ],
+    "OpenDrawer": [
+     25,
+     25
+    ],
+    "OpenSingleDoor": [
+     30,
+     30
+    ],
+    "PnPCounterToCab": [
+     36,
+     36
+    ],
+    "PnPMicrowaveToCounter": [
+     36,
+     36
+    ],
+    "TurnOnSinkFaucet": [
+     32,
+     32
+    ]
+   },
+   "frac_test_eps_shorter_than_cutoff_target": 0.013,
+   "matches_repo_split_fn_seed": 5
+  }
+ ]
+}

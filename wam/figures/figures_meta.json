@@ -1,0 +1,21 @@
+{
+ "tags": [
+  "pi0_released",
+  "smolvla_lw",
+  "pi05_full",
+  "c3A_env7",
+  "c3B_env7",
+  "smS_env7",
+  "lwL_env7"
+ ],
+ "absent": [],
+ "status": {
+  "pi0_released": "complete, 500 episodes",
+  "smolvla_lw": "complete, 3000 of 3000",
+  "pi05_full": "complete, 1500 of 1500",
+  "c3A_env7": "complete, 500 of 500",
+  "c3B_env7": "complete, 500 of 500",
+  "smS_env7": "complete, 500 of 500",
+  "lwL_env7": "complete, 500 of 500"
+ }
+}

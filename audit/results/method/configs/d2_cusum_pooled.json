@@ -1,0 +1,16 @@
+{
+ "name": "d2_cusum_pooled",
+ "cls": "CUSUM",
+ "module": "method.variants.stats",
+ "direction": "D2",
+ "description": "CUSUM of the chunk error standardised against pooled fit successes",
+ "config": {
+  "compose": "platt",
+  "ref": "pooled",
+  "k": 5.0,
+  "cols": [
+   "tce"
+  ],
+  "kappa": 0.5
+ }
+}

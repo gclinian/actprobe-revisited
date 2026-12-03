@@ -1,0 +1,8 @@
+stat,po,pe,kappa,kappa_lo,kappa_hi,n_pairs,n_inits,median,articulation_fail,carry_no_place,grasp_fail,lost_object,misplace,other,slow,stall,undone,wrong_object
+type_agreement,0.3548387096774194,0.3128427045337136,0.06111556323535563,-0.1217985796906153,0.24224393598932506,62,36.0,,,,,,,,,,,
+dt_event_same_init_any,,,,,,27,,12.0,,,,,,,,,,
+dt_event_same_init_same_type,,,,,,15,,7.0,,,,,,,,,,
+dt_event_diff_init_same_type,,,,,,193,,47.0,,,,,,,,,,
+types_n3_k1,,,,,,56,,,3.0,1.0,12.0,8.0,8.0,1.0,11.0,3.0,8.0,1.0
+types_n3_k2,,,,,,46,,,0.0,5.0,18.0,6.0,4.0,3.0,8.0,0.0,2.0,0.0
+types_n3_k3,,,,,,39,,,0.0,1.0,14.0,4.0,5.0,1.0,5.0,3.0,6.0,0.0

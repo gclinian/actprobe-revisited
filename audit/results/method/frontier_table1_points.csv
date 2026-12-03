@@ -1,0 +1,541 @@
+analysis,protocol,setting,rule,budget,loss,saved
+table1,seen,pi0_libero,gate+timer,0.01,1.6129032258064515,31.686871292236265
+table1,seen,pi0_libero,gate+timer,0.02,2.6881720430107525,38.27701831312871
+table1,seen,pi0_libero,gate+timer,0.03,2.6881720430107525,38.27701831312871
+table1,seen,pi0_libero,gate+timer,0.04,2.6881720430107525,38.27701831312871
+table1,seen,pi0_libero,gate+timer,0.05,2.6881720430107525,38.27701831312871
+table1,seen,pi0_libero,gate+timer,0.06,5.376344086021505,45.53778694867165
+table1,seen,pi0_libero,gate+timer,0.07,5.376344086021505,45.53778694867165
+table1,seen,pi0_libero,gate+timer,0.08,10.21505376344086,55.14573123549136
+table1,seen,pi0_libero,gate+timer,0.09,10.21505376344086,55.14573123549136
+table1,seen,pi0_libero,gate+timer,0.1,10.21505376344086,55.14573123549136
+table1,seen,pi0_libero,gate+timer,0.11,10.21505376344086,55.14573123549136
+table1,seen,pi0_libero,gate+timer,0.12,12.365591397849462,57.81532112458086
+table1,seen,pi0_libero,gate+timer,0.13,12.365591397849462,57.81532112458086
+table1,seen,pi0_libero,gate+timer,0.14,15.053763440860216,59.32421975754449
+table1,seen,pi0_libero,gate+timer,0.15,15.053763440860216,59.32421975754449
+table1,seen,openvla_libero,gate+timer,0.01,0.0,0.0
+table1,seen,openvla_libero,gate+timer,0.02,0.0,0.0
+table1,seen,openvla_libero,gate+timer,0.03,5.769230769230769,17.073170731707318
+table1,seen,openvla_libero,gate+timer,0.04,5.769230769230769,17.073170731707318
+table1,seen,openvla_libero,gate+timer,0.05,5.769230769230769,17.073170731707318
+table1,seen,openvla_libero,gate+timer,0.06,8.333333333333334,23.098811757348344
+table1,seen,openvla_libero,gate+timer,0.07,8.333333333333334,23.098811757348344
+table1,seen,openvla_libero,gate+timer,0.08,10.897435897435898,28.528767979987492
+table1,seen,openvla_libero,gate+timer,0.09,10.897435897435898,28.528767979987492
+table1,seen,openvla_libero,gate+timer,0.1,10.897435897435898,28.528767979987492
+table1,seen,openvla_libero,gate+timer,0.11,12.179487179487179,32.59537210756723
+table1,seen,openvla_libero,gate+timer,0.12,12.179487179487179,32.59537210756723
+table1,seen,openvla_libero,gate+timer,0.13,12.179487179487179,32.59537210756723
+table1,seen,openvla_libero,gate+timer,0.14,14.743589743589743,39.78424015009381
+table1,seen,openvla_libero,gate+timer,0.15,14.743589743589743,39.78424015009381
+table1,seen,groot_robocasa,gate+timer,0.01,0.9049773755656109,10.625356125356126
+table1,seen,groot_robocasa,gate+timer,0.02,1.3574660633484164,12.884615384615385
+table1,seen,groot_robocasa,gate+timer,0.03,2.7149321266968327,22.84757834757835
+table1,seen,groot_robocasa,gate+timer,0.04,3.469079939668175,27.193732193732195
+table1,seen,groot_robocasa,gate+timer,0.05,4.374057315233785,31.96866096866097
+table1,seen,groot_robocasa,gate+timer,0.06,5.203619909502263,35.2977207977208
+table1,seen,groot_robocasa,gate+timer,0.07,7.239819004524887,38.97435897435897
+table1,seen,groot_robocasa,gate+timer,0.08,7.541478129713424,42.46866096866097
+table1,seen,groot_robocasa,gate+timer,0.09,8.220211161387631,44.72792022792023
+table1,seen,groot_robocasa,gate+timer,0.1,9.049773755656108,47.24074074074074
+table1,seen,groot_robocasa,gate+timer,0.11,10.708898944193061,51.826210826210826
+table1,seen,groot_robocasa,gate+timer,0.12,11.840120663650076,53.94729344729345
+table1,seen,groot_robocasa,gate+timer,0.13,12.217194570135746,54.16381766381766
+table1,seen,groot_robocasa,gate+timer,0.14,13.8763197586727,58.74928774928775
+table1,seen,groot_robocasa,gate+timer,0.15,15.158371040723981,60.46866096866097
+table1,seen,pi05_robocasa,gate+timer,0.01,2.3529411764705883,14.589302769818529
+table1,seen,pi05_robocasa,gate+timer,0.02,3.3333333333333335,21.824259789875835
+table1,seen,pi05_robocasa,gate+timer,0.03,5.294117647058823,26.361031518624642
+table1,seen,pi05_robocasa,gate+timer,0.04,6.2745098039215685,28.629417382999044
+table1,seen,pi05_robocasa,gate+timer,0.05,6.2745098039215685,28.629417382999044
+table1,seen,pi05_robocasa,gate+timer,0.06,8.431372549019608,34.933142311365806
+table1,seen,pi05_robocasa,gate+timer,0.07,9.019607843137255,34.45558739255014
+table1,seen,pi05_robocasa,gate+timer,0.08,9.019607843137255,34.45558739255014
+table1,seen,pi05_robocasa,gate+timer,0.09,11.176470588235293,40.066857688634194
+table1,seen,pi05_robocasa,gate+timer,0.1,11.96078431372549,39.6370582617001
+table1,seen,pi05_robocasa,gate+timer,0.11,11.96078431372549,39.6370582617001
+table1,seen,pi05_robocasa,gate+timer,0.12,13.137254901960784,43.14708691499523
+table1,seen,pi05_robocasa,gate+timer,0.13,14.117647058823529,44.961795606494746
+table1,seen,pi05_robocasa,gate+timer,0.14,15.098039215686274,46.4422158548233
+table1,seen,pi05_robocasa,gate+timer,0.15,15.098039215686274,46.94364851957975
+table1,seen,pi05_robocasa_multistage,gate+timer,0.01,10.606060606060606,15.646611341632088
+table1,seen,pi05_robocasa_multistage,gate+timer,0.02,10.606060606060606,15.646611341632088
+table1,seen,pi05_robocasa_multistage,gate+timer,0.03,10.606060606060606,15.646611341632088
+table1,seen,pi05_robocasa_multistage,gate+timer,0.04,10.606060606060606,15.646611341632088
+table1,seen,pi05_robocasa_multistage,gate+timer,0.05,10.606060606060606,15.646611341632088
+table1,seen,pi05_robocasa_multistage,gate+timer,0.06,10.606060606060606,15.646611341632088
+table1,seen,pi05_robocasa_multistage,gate+timer,0.07,18.181818181818183,45.79875518672199
+table1,seen,pi05_robocasa_multistage,gate+timer,0.08,18.181818181818183,45.79875518672199
+table1,seen,pi05_robocasa_multistage,gate+timer,0.09,18.181818181818183,45.79875518672199
+table1,seen,pi05_robocasa_multistage,gate+timer,0.1,18.181818181818183,45.79875518672199
+table1,seen,pi05_robocasa_multistage,gate+timer,0.11,18.181818181818183,45.79875518672199
+table1,seen,pi05_robocasa_multistage,gate+timer,0.12,18.181818181818183,45.79875518672199
+table1,seen,pi05_robocasa_multistage,gate+timer,0.13,25.757575757575758,57.1058091286307
+table1,seen,pi05_robocasa_multistage,gate+timer,0.14,25.757575757575758,57.1058091286307
+table1,seen,pi05_robocasa_multistage,gate+timer,0.15,25.757575757575758,57.1058091286307
+table1,seen,pi0_libero,gate+timer+ActProbe,0.01,1.6129032258064515,31.686871292236265
+table1,seen,pi0_libero,gate+timer+ActProbe,0.02,3.225806451612903,41.88805777663141
+table1,seen,pi0_libero,gate+timer+ActProbe,0.03,3.225806451612903,41.88805777663141
+table1,seen,pi0_libero,gate+timer+ActProbe,0.04,3.225806451612903,45.602269796234204
+table1,seen,pi0_libero,gate+timer+ActProbe,0.05,3.225806451612903,45.602269796234204
+table1,seen,pi0_libero,gate+timer+ActProbe,0.06,4.838709677419355,48.81351560484911
+table1,seen,pi0_libero,gate+timer+ActProbe,0.07,4.838709677419355,48.81351560484911
+table1,seen,pi0_libero,gate+timer+ActProbe,0.08,10.75268817204301,55.8679391281919
+table1,seen,pi0_libero,gate+timer+ActProbe,0.09,10.75268817204301,55.8679391281919
+table1,seen,pi0_libero,gate+timer+ActProbe,0.1,10.21505376344086,58.33118390508125
+table1,seen,pi0_libero,gate+timer+ActProbe,0.11,10.21505376344086,58.33118390508125
+table1,seen,pi0_libero,gate+timer+ActProbe,0.12,11.827956989247312,61.81325767345886
+table1,seen,pi0_libero,gate+timer+ActProbe,0.13,11.827956989247312,61.81325767345886
+table1,seen,pi0_libero,gate+timer+ActProbe,0.14,12.903225806451612,62.6644312612845
+table1,seen,pi0_libero,gate+timer+ActProbe,0.15,12.903225806451612,62.6644312612845
+table1,seen,openvla_libero,gate+timer+ActProbe,0.01,0.0,0.0
+table1,seen,openvla_libero,gate+timer+ActProbe,0.02,0.0,0.0
+table1,seen,openvla_libero,gate+timer+ActProbe,0.03,5.128205128205129,19.857723577235774
+table1,seen,openvla_libero,gate+timer+ActProbe,0.04,5.128205128205129,19.857723577235774
+table1,seen,openvla_libero,gate+timer+ActProbe,0.05,5.128205128205129,19.857723577235774
+table1,seen,openvla_libero,gate+timer+ActProbe,0.06,9.615384615384615,35.46747967479675
+table1,seen,openvla_libero,gate+timer+ActProbe,0.07,9.615384615384615,35.46747967479675
+table1,seen,openvla_libero,gate+timer+ActProbe,0.08,12.179487179487179,38.21763602251407
+table1,seen,openvla_libero,gate+timer+ActProbe,0.09,12.179487179487179,38.21763602251407
+table1,seen,openvla_libero,gate+timer+ActProbe,0.1,12.179487179487179,38.21763602251407
+table1,seen,openvla_libero,gate+timer+ActProbe,0.11,12.179487179487179,47.5797373358349
+table1,seen,openvla_libero,gate+timer+ActProbe,0.12,12.179487179487179,47.5797373358349
+table1,seen,openvla_libero,gate+timer+ActProbe,0.13,12.179487179487179,47.5797373358349
+table1,seen,openvla_libero,gate+timer+ActProbe,0.14,16.025641025641026,50.56910569105691
+table1,seen,openvla_libero,gate+timer+ActProbe,0.15,16.025641025641026,50.56910569105691
+table1,seen,groot_robocasa,gate+timer+ActProbe,0.01,0.7541478129713424,13.94017094017094
+table1,seen,groot_robocasa,gate+timer+ActProbe,0.02,2.1116138763197587,27.215099715099715
+table1,seen,groot_robocasa,gate+timer+ActProbe,0.03,3.6199095022624435,32.9059829059829
+table1,seen,groot_robocasa,gate+timer+ActProbe,0.04,3.695324283559578,33.9059829059829
+table1,seen,groot_robocasa,gate+timer+ActProbe,0.05,5.203619909502263,43.333333333333336
+table1,seen,groot_robocasa,gate+timer+ActProbe,0.06,6.4856711915535445,47.13390313390313
+table1,seen,groot_robocasa,gate+timer+ActProbe,0.07,6.862745098039215,48.53133903133903
+table1,seen,groot_robocasa,gate+timer+ActProbe,0.08,8.521870286576169,53.51424501424501
+table1,seen,groot_robocasa,gate+timer+ActProbe,0.09,9.125188536953242,54.71652421652421
+table1,seen,groot_robocasa,gate+timer+ActProbe,0.1,10.558069381598793,57.351851851851855
+table1,seen,groot_robocasa,gate+timer+ActProbe,0.11,11.161387631975867,59.445868945868945
+table1,seen,groot_robocasa,gate+timer+ActProbe,0.12,13.423831070889895,62.45584045584046
+table1,seen,groot_robocasa,gate+timer+ActProbe,0.13,13.423831070889895,63.313390313390315
+table1,seen,groot_robocasa,gate+timer+ActProbe,0.14,15.83710407239819,67.1994301994302
+table1,seen,groot_robocasa,gate+timer+ActProbe,0.15,16.440422322775262,67.8119658119658
+table1,seen,pi05_robocasa,gate+timer+ActProbe,0.01,3.3333333333333335,26.384909264565426
+table1,seen,pi05_robocasa,gate+timer+ActProbe,0.02,3.7254901960784315,28.82043935052531
+table1,seen,pi05_robocasa,gate+timer+ActProbe,0.03,7.254901960784314,36.556829035339064
+table1,seen,pi05_robocasa,gate+timer+ActProbe,0.04,7.254901960784314,36.29417382999045
+table1,seen,pi05_robocasa,gate+timer+ActProbe,0.05,8.823529411764707,39.541547277936964
+table1,seen,pi05_robocasa,gate+timer+ActProbe,0.06,10.0,41.642788920725884
+table1,seen,pi05_robocasa,gate+timer+ActProbe,0.07,10.0,40.80706781279847
+table1,seen,pi05_robocasa,gate+timer+ActProbe,0.08,11.372549019607844,43.744030563514805
+table1,seen,pi05_robocasa,gate+timer+ActProbe,0.09,12.745098039215685,46.01241642788921
+table1,seen,pi05_robocasa,gate+timer+ActProbe,0.1,12.941176470588236,47.254059216809935
+table1,seen,pi05_robocasa,gate+timer+ActProbe,0.11,16.274509803921568,51.74307545367717
+table1,seen,pi05_robocasa,gate+timer+ActProbe,0.12,15.882352941176471,51.98185291308501
+table1,seen,pi05_robocasa,gate+timer+ActProbe,0.13,15.882352941176471,49.97612225405922
+table1,seen,pi05_robocasa,gate+timer+ActProbe,0.14,15.882352941176471,49.97612225405922
+table1,seen,pi05_robocasa,gate+timer+ActProbe,0.15,20.980392156862745,53.53390639923591
+table1,seen,pi05_robocasa_multistage,gate+timer+ActProbe,0.01,10.606060606060606,15.646611341632088
+table1,seen,pi05_robocasa_multistage,gate+timer+ActProbe,0.02,10.606060606060606,15.646611341632088
+table1,seen,pi05_robocasa_multistage,gate+timer+ActProbe,0.03,10.606060606060606,15.646611341632088
+table1,seen,pi05_robocasa_multistage,gate+timer+ActProbe,0.04,10.606060606060606,15.646611341632088
+table1,seen,pi05_robocasa_multistage,gate+timer+ActProbe,0.05,10.606060606060606,15.646611341632088
+table1,seen,pi05_robocasa_multistage,gate+timer+ActProbe,0.06,10.606060606060606,15.646611341632088
+table1,seen,pi05_robocasa_multistage,gate+timer+ActProbe,0.07,18.181818181818183,49.8789764868603
+table1,seen,pi05_robocasa_multistage,gate+timer+ActProbe,0.08,18.181818181818183,49.8789764868603
+table1,seen,pi05_robocasa_multistage,gate+timer+ActProbe,0.09,18.181818181818183,49.8789764868603
+table1,seen,pi05_robocasa_multistage,gate+timer+ActProbe,0.1,18.181818181818183,49.8789764868603
+table1,seen,pi05_robocasa_multistage,gate+timer+ActProbe,0.11,18.181818181818183,49.8789764868603
+table1,seen,pi05_robocasa_multistage,gate+timer+ActProbe,0.12,18.181818181818183,49.8789764868603
+table1,seen,pi05_robocasa_multistage,gate+timer+ActProbe,0.13,19.696969696969695,63.243430152143844
+table1,seen,pi05_robocasa_multistage,gate+timer+ActProbe,0.14,19.696969696969695,63.243430152143844
+table1,seen,pi05_robocasa_multistage,gate+timer+ActProbe,0.15,19.696969696969695,63.243430152143844
+table1,seen,pi0_libero,gate+timer+STAC,0.01,1.6129032258064515,31.686871292236265
+table1,seen,pi0_libero,gate+timer+STAC,0.02,2.6881720430107525,41.01109104978076
+table1,seen,pi0_libero,gate+timer+STAC,0.03,2.6881720430107525,41.01109104978076
+table1,seen,pi0_libero,gate+timer+STAC,0.04,3.763440860215054,44.9316481815837
+table1,seen,pi0_libero,gate+timer+STAC,0.05,3.763440860215054,44.9316481815837
+table1,seen,pi0_libero,gate+timer+STAC,0.06,3.763440860215054,47.02089244261027
+table1,seen,pi0_libero,gate+timer+STAC,0.07,3.763440860215054,47.02089244261027
+table1,seen,pi0_libero,gate+timer+STAC,0.08,9.67741935483871,55.042558679391284
+table1,seen,pi0_libero,gate+timer+STAC,0.09,9.67741935483871,55.042558679391284
+table1,seen,pi0_libero,gate+timer+STAC,0.1,10.75268817204301,57.09311323188032
+table1,seen,pi0_libero,gate+timer+STAC,0.11,10.75268817204301,57.09311323188032
+table1,seen,pi0_libero,gate+timer+STAC,0.12,12.365591397849462,58.06035594531855
+table1,seen,pi0_libero,gate+timer+STAC,0.13,12.365591397849462,58.06035594531855
+table1,seen,pi0_libero,gate+timer+STAC,0.14,13.440860215053764,60.16249677585762
+table1,seen,pi0_libero,gate+timer+STAC,0.15,13.440860215053764,60.16249677585762
+table1,seen,openvla_libero,gate+timer+STAC,0.01,0.0,0.0
+table1,seen,openvla_libero,gate+timer+STAC,0.02,0.0,0.0
+table1,seen,openvla_libero,gate+timer+STAC,0.03,5.769230769230769,17.073170731707318
+table1,seen,openvla_libero,gate+timer+STAC,0.04,5.769230769230769,17.073170731707318
+table1,seen,openvla_libero,gate+timer+STAC,0.05,5.769230769230769,17.073170731707318
+table1,seen,openvla_libero,gate+timer+STAC,0.06,8.333333333333334,23.098811757348344
+table1,seen,openvla_libero,gate+timer+STAC,0.07,8.333333333333334,23.098811757348344
+table1,seen,openvla_libero,gate+timer+STAC,0.08,8.974358974358974,27.784552845528456
+table1,seen,openvla_libero,gate+timer+STAC,0.09,8.974358974358974,27.784552845528456
+table1,seen,openvla_libero,gate+timer+STAC,0.1,8.974358974358974,27.784552845528456
+table1,seen,openvla_libero,gate+timer+STAC,0.11,12.820512820512821,33.649155722326455
+table1,seen,openvla_libero,gate+timer+STAC,0.12,12.820512820512821,33.649155722326455
+table1,seen,openvla_libero,gate+timer+STAC,0.13,12.820512820512821,33.649155722326455
+table1,seen,openvla_libero,gate+timer+STAC,0.14,14.743589743589743,39.78424015009381
+table1,seen,openvla_libero,gate+timer+STAC,0.15,14.743589743589743,39.78424015009381
+table1,seen,groot_robocasa,gate+timer+STAC,0.01,1.1312217194570136,12.837606837606838
+table1,seen,groot_robocasa,gate+timer+STAC,0.02,2.48868778280543,19.77920227920228
+table1,seen,groot_robocasa,gate+timer+STAC,0.03,3.3936651583710407,24.132478632478634
+table1,seen,groot_robocasa,gate+timer+STAC,0.04,3.9215686274509802,31.66096866096866
+table1,seen,groot_robocasa,gate+timer+STAC,0.05,4.675716440422323,34.01851851851852
+table1,seen,groot_robocasa,gate+timer+STAC,0.06,6.410256410256411,40.56980056980057
+table1,seen,groot_robocasa,gate+timer+STAC,0.07,6.787330316742081,42.168091168091166
+table1,seen,groot_robocasa,gate+timer+STAC,0.08,8.672699849170437,46.53276353276353
+table1,seen,groot_robocasa,gate+timer+STAC,0.09,8.220211161387631,48.2037037037037
+table1,seen,groot_robocasa,gate+timer+STAC,0.1,10.030165912518854,50.11538461538461
+table1,seen,groot_robocasa,gate+timer+STAC,0.11,11.463046757164404,53.925925925925924
+table1,seen,groot_robocasa,gate+timer+STAC,0.12,12.217194570135746,54.22792022792023
+table1,seen,groot_robocasa,gate+timer+STAC,0.13,12.745098039215685,56.46866096866097
+table1,seen,groot_robocasa,gate+timer+STAC,0.14,13.8763197586727,60.39316239316239
+table1,seen,groot_robocasa,gate+timer+STAC,0.15,15.686274509803921,60.793447293447294
+table1,seen,pi05_robocasa,gate+timer+STAC,0.01,4.117647058823529,26.432664756446993
+table1,seen,pi05_robocasa,gate+timer+STAC,0.02,4.705882352941177,29.65616045845272
+table1,seen,pi05_robocasa,gate+timer+STAC,0.03,7.0588235294117645,33.59598853868195
+table1,seen,pi05_robocasa,gate+timer+STAC,0.04,7.647058823529412,36.67621776504298
+table1,seen,pi05_robocasa,gate+timer+STAC,0.05,8.431372549019608,40.95033428844317
+table1,seen,pi05_robocasa,gate+timer+STAC,0.06,9.803921568627452,40.30563514804202
+table1,seen,pi05_robocasa,gate+timer+STAC,0.07,10.392156862745098,44.412607449856736
+table1,seen,pi05_robocasa,gate+timer+STAC,0.08,10.980392156862745,45.65425023877746
+table1,seen,pi05_robocasa,gate+timer+STAC,0.09,12.156862745098039,46.561604584527224
+table1,seen,pi05_robocasa,gate+timer+STAC,0.1,13.333333333333334,48.59121298949379
+table1,seen,pi05_robocasa,gate+timer+STAC,0.11,14.901960784313726,51.05062082139446
+table1,seen,pi05_robocasa,gate+timer+STAC,0.12,14.901960784313726,51.05062082139446
+table1,seen,pi05_robocasa,gate+timer+STAC,0.13,14.901960784313726,51.62368672397326
+table1,seen,pi05_robocasa,gate+timer+STAC,0.14,14.901960784313726,51.62368672397326
+table1,seen,pi05_robocasa,gate+timer+STAC,0.15,17.647058823529413,54.44126074498568
+table1,seen,pi05_robocasa_multistage,gate+timer+STAC,0.01,10.606060606060606,15.646611341632088
+table1,seen,pi05_robocasa_multistage,gate+timer+STAC,0.02,10.606060606060606,15.646611341632088
+table1,seen,pi05_robocasa_multistage,gate+timer+STAC,0.03,10.606060606060606,15.646611341632088
+table1,seen,pi05_robocasa_multistage,gate+timer+STAC,0.04,10.606060606060606,15.646611341632088
+table1,seen,pi05_robocasa_multistage,gate+timer+STAC,0.05,10.606060606060606,15.646611341632088
+table1,seen,pi05_robocasa_multistage,gate+timer+STAC,0.06,10.606060606060606,15.646611341632088
+table1,seen,pi05_robocasa_multistage,gate+timer+STAC,0.07,19.696969696969695,56.72544951590595
+table1,seen,pi05_robocasa_multistage,gate+timer+STAC,0.08,19.696969696969695,56.72544951590595
+table1,seen,pi05_robocasa_multistage,gate+timer+STAC,0.09,19.696969696969695,56.72544951590595
+table1,seen,pi05_robocasa_multistage,gate+timer+STAC,0.1,19.696969696969695,56.72544951590595
+table1,seen,pi05_robocasa_multistage,gate+timer+STAC,0.11,19.696969696969695,56.72544951590595
+table1,seen,pi05_robocasa_multistage,gate+timer+STAC,0.12,19.696969696969695,56.72544951590595
+table1,seen,pi05_robocasa_multistage,gate+timer+STAC,0.13,21.21212121212121,64.33264177040111
+table1,seen,pi05_robocasa_multistage,gate+timer+STAC,0.14,21.21212121212121,64.33264177040111
+table1,seen,pi05_robocasa_multistage,gate+timer+STAC,0.15,21.21212121212121,64.33264177040111
+table1,seen,pi0_libero,gate+timer+stack evidence,0.01,1.6129032258064513,31.686871292236265
+table1,seen,pi0_libero,gate+timer+stack evidence,0.02,2.6881720430107525,41.01109104978076
+table1,seen,pi0_libero,gate+timer+stack evidence,0.03,2.6881720430107525,41.01109104978076
+table1,seen,pi0_libero,gate+timer+stack evidence,0.04,3.584229390681004,44.92305046857536
+table1,seen,pi0_libero,gate+timer+stack evidence,0.05,3.584229390681004,44.92305046857536
+table1,seen,pi0_libero,gate+timer+stack evidence,0.06,3.763440860215054,47.02089244261026
+table1,seen,pi0_libero,gate+timer+stack evidence,0.07,3.763440860215054,47.02089244261026
+table1,seen,pi0_libero,gate+timer+stack evidence,0.08,9.85663082437276,55.13713352248302
+table1,seen,pi0_libero,gate+timer+stack evidence,0.09,9.85663082437276,55.13713352248302
+table1,seen,pi0_libero,gate+timer+stack evidence,0.1,10.75268817204301,57.08881437537614
+table1,seen,pi0_libero,gate+timer+stack evidence,0.11,10.75268817204301,57.08881437537614
+table1,seen,pi0_libero,gate+timer+stack evidence,0.12,12.365591397849462,58.056057088814384
+table1,seen,pi0_libero,gate+timer+stack evidence,0.13,12.365591397849462,58.056057088814384
+table1,seen,pi0_libero,gate+timer+stack evidence,0.14,13.620071684587813,60.287163614478544
+table1,seen,pi0_libero,gate+timer+stack evidence,0.15,13.620071684587813,60.287163614478544
+table1,seen,openvla_libero,gate+timer+stack evidence,0.01,0.0,0.0
+table1,seen,openvla_libero,gate+timer+stack evidence,0.02,0.0,0.0
+table1,seen,openvla_libero,gate+timer+stack evidence,0.03,5.555555555555556,19.45695226183031
+table1,seen,openvla_libero,gate+timer+stack evidence,0.04,5.555555555555556,19.45695226183031
+table1,seen,openvla_libero,gate+timer+stack evidence,0.05,5.555555555555556,19.45695226183031
+table1,seen,openvla_libero,gate+timer+stack evidence,0.06,8.547008547008547,31.48686679174484
+table1,seen,openvla_libero,gate+timer+stack evidence,0.07,8.547008547008547,31.48686679174484
+table1,seen,openvla_libero,gate+timer+stack evidence,0.08,10.47008547008547,37.083593912862206
+table1,seen,openvla_libero,gate+timer+stack evidence,0.09,10.47008547008547,37.083593912862206
+table1,seen,openvla_libero,gate+timer+stack evidence,0.1,10.47008547008547,37.083593912862206
+table1,seen,openvla_libero,gate+timer+stack evidence,0.11,12.393162393162394,43.29945799457994
+table1,seen,openvla_libero,gate+timer+stack evidence,0.12,12.393162393162394,43.29945799457994
+table1,seen,openvla_libero,gate+timer+stack evidence,0.13,12.393162393162394,43.29945799457994
+table1,seen,openvla_libero,gate+timer+stack evidence,0.14,15.384615384615387,48.269230769230774
+table1,seen,openvla_libero,gate+timer+stack evidence,0.15,15.384615384615387,48.269230769230774
+table1,seen,groot_robocasa,gate+timer+stack evidence,0.01,0.9803921568627451,14.218898385565053
+table1,seen,groot_robocasa,gate+timer+stack evidence,0.02,2.312719959778783,21.190408357075025
+table1,seen,groot_robocasa,gate+timer+stack evidence,0.03,3.167420814479638,26.836657169990506
+table1,seen,groot_robocasa,gate+timer+stack evidence,0.04,4.499748617395676,33.292972459639124
+table1,seen,groot_robocasa,gate+timer+stack evidence,0.05,5.128205128205129,37.45489078822413
+table1,seen,groot_robocasa,gate+timer+stack evidence,0.06,5.882352941176471,42.421177587844255
+table1,seen,groot_robocasa,gate+timer+stack evidence,0.07,6.711915535444947,44.16239316239316
+table1,seen,groot_robocasa,gate+timer+stack evidence,0.08,7.466063348416289,47.94776828110162
+table1,seen,groot_robocasa,gate+timer+stack evidence,0.09,8.89894419306184,49.79677113010447
+table1,seen,groot_robocasa,gate+timer+stack evidence,0.1,9.376571141277024,52.707977207977216
+table1,seen,groot_robocasa,gate+timer+stack evidence,0.11,11.111111111111109,55.32051282051282
+table1,seen,groot_robocasa,gate+timer+stack evidence,0.12,12.845651080945197,58.45679012345679
+table1,seen,groot_robocasa,gate+timer+stack evidence,0.13,12.770236299648067,60.08879392212725
+table1,seen,groot_robocasa,gate+timer+stack evidence,0.14,14.479638009049774,61.70607787274454
+table1,seen,groot_robocasa,gate+timer+stack evidence,0.15,15.485168426344899,63.30864197530864
+table1,seen,pi05_robocasa,gate+timer+stack evidence,0.01,4.117647058823529,26.44062400509392
+table1,seen,pi05_robocasa,gate+timer+stack evidence,0.02,4.705882352941177,29.632282712511937
+table1,seen,pi05_robocasa,gate+timer+stack evidence,0.03,7.0588235294117645,33.60394778732888
+table1,seen,pi05_robocasa,gate+timer+stack evidence,0.04,7.647058823529412,36.69213626233684
+table1,seen,pi05_robocasa,gate+timer+stack evidence,0.05,8.431372549019608,41.06176376950015
+table1,seen,pi05_robocasa,gate+timer+stack evidence,0.06,9.803921568627452,40.313594396688956
+table1,seen,pi05_robocasa,gate+timer+stack evidence,0.07,10.392156862745098,44.49219993632602
+table1,seen,pi05_robocasa,gate+timer+stack evidence,0.08,10.980392156862743,45.75772047118752
+table1,seen,pi05_robocasa,gate+timer+stack evidence,0.09,12.156862745098039,46.56956383317415
+table1,seen,pi05_robocasa,gate+timer+stack evidence,0.1,13.333333333333334,48.67080547596307
+table1,seen,pi05_robocasa,gate+timer+stack evidence,0.11,14.901960784313724,51.082457815982174
+table1,seen,pi05_robocasa,gate+timer+stack evidence,0.12,14.901960784313724,51.082457815982174
+table1,seen,pi05_robocasa,gate+timer+stack evidence,0.13,14.901960784313724,51.72715695638332
+table1,seen,pi05_robocasa,gate+timer+stack evidence,0.14,15.555555555555557,51.83062718879338
+table1,seen,pi05_robocasa,gate+timer+stack evidence,0.15,17.516339869281047,54.528812480101884
+table1,seen,pi05_robocasa_multistage,gate+timer+stack evidence,0.01,10.606060606060606,15.646611341632088
+table1,seen,pi05_robocasa_multistage,gate+timer+stack evidence,0.02,10.606060606060606,15.646611341632088
+table1,seen,pi05_robocasa_multistage,gate+timer+stack evidence,0.03,10.606060606060606,15.646611341632088
+table1,seen,pi05_robocasa_multistage,gate+timer+stack evidence,0.04,10.606060606060606,15.646611341632088
+table1,seen,pi05_robocasa_multistage,gate+timer+stack evidence,0.05,10.606060606060606,15.646611341632088
+table1,seen,pi05_robocasa_multistage,gate+timer+stack evidence,0.06,10.606060606060606,15.646611341632088
+table1,seen,pi05_robocasa_multistage,gate+timer+stack evidence,0.07,18.68686868686869,57.18072844628861
+table1,seen,pi05_robocasa_multistage,gate+timer+stack evidence,0.08,18.68686868686869,57.18072844628861
+table1,seen,pi05_robocasa_multistage,gate+timer+stack evidence,0.09,18.68686868686869,57.18072844628861
+table1,seen,pi05_robocasa_multistage,gate+timer+stack evidence,0.1,18.68686868686869,57.18072844628861
+table1,seen,pi05_robocasa_multistage,gate+timer+stack evidence,0.11,18.68686868686869,57.18072844628861
+table1,seen,pi05_robocasa_multistage,gate+timer+stack evidence,0.12,18.68686868686869,57.18072844628861
+table1,seen,pi05_robocasa_multistage,gate+timer+stack evidence,0.13,20.70707070707071,64.6496081143384
+table1,seen,pi05_robocasa_multistage,gate+timer+stack evidence,0.14,20.70707070707071,64.6496081143384
+table1,seen,pi05_robocasa_multistage,gate+timer+stack evidence,0.15,20.70707070707071,64.6496081143384
+table1,unseen,pi0_libero,gate+timer,0.01,0.0,2.945074363127669
+table1,unseen,pi0_libero,gate+timer,0.02,3.2085561497326203,13.341186864968341
+table1,unseen,pi0_libero,gate+timer,0.03,4.010695187165775,20.36518922102783
+table1,unseen,pi0_libero,gate+timer,0.04,4.010695187165775,20.36518922102783
+table1,unseen,pi0_libero,gate+timer,0.05,4.010695187165775,20.36518922102783
+table1,unseen,pi0_libero,gate+timer,0.06,4.545454545454546,23.428066558680605
+table1,unseen,pi0_libero,gate+timer,0.07,5.347593582887701,24.134884405831247
+table1,unseen,pi0_libero,gate+timer,0.08,5.347593582887701,24.134884405831247
+table1,unseen,pi0_libero,gate+timer,0.09,5.614973262032086,27.197761743484023
+table1,unseen,pi0_libero,gate+timer,0.1,6.4171122994652405,31.703725519069355
+table1,unseen,pi0_libero,gate+timer,0.11,6.4171122994652405,31.703725519069355
+table1,unseen,pi0_libero,gate+timer,0.12,6.4171122994652405,31.703725519069355
+table1,unseen,pi0_libero,gate+timer,0.13,6.4171122994652405,31.703725519069355
+table1,unseen,pi0_libero,gate+timer,0.14,7.219251336898396,32.17493741716979
+table1,unseen,pi0_libero,gate+timer,0.15,7.219251336898396,32.17493741716979
+table1,unseen,openvla_libero,gate+timer,0.01,0.0,0.0
+table1,unseen,openvla_libero,gate+timer,0.02,1.0638297872340425,1.2019230769230769
+table1,unseen,openvla_libero,gate+timer,0.03,1.0638297872340425,1.2019230769230769
+table1,unseen,openvla_libero,gate+timer,0.04,2.482269503546099,2.7472527472527473
+table1,unseen,openvla_libero,gate+timer,0.05,2.482269503546099,2.7472527472527473
+table1,unseen,openvla_libero,gate+timer,0.06,2.482269503546099,2.7472527472527473
+table1,unseen,openvla_libero,gate+timer,0.07,3.900709219858156,7.6098901098901095
+table1,unseen,openvla_libero,gate+timer,0.08,3.900709219858156,7.6098901098901095
+table1,unseen,openvla_libero,gate+timer,0.09,3.900709219858156,7.6098901098901095
+table1,unseen,openvla_libero,gate+timer,0.1,3.900709219858156,7.6098901098901095
+table1,unseen,openvla_libero,gate+timer,0.11,3.900709219858156,7.6098901098901095
+table1,unseen,openvla_libero,gate+timer,0.12,3.900709219858156,9.09569597069597
+table1,unseen,openvla_libero,gate+timer,0.13,3.900709219858156,9.09569597069597
+table1,unseen,openvla_libero,gate+timer,0.14,6.028368794326241,13.788919413919414
+table1,unseen,openvla_libero,gate+timer,0.15,6.028368794326241,13.788919413919414
+table1,unseen,groot_robocasa,gate+timer,0.01,2.9057406094968106,2.844574780058651
+table1,unseen,groot_robocasa,gate+timer,0.02,5.9177888022678955,7.131801889866406
+table1,unseen,groot_robocasa,gate+timer,0.03,5.9177888022678955,7.131801889866406
+table1,unseen,groot_robocasa,gate+timer,0.04,6.697377746279234,10.214239165852069
+table1,unseen,groot_robocasa,gate+timer,0.05,7.547838412473423,15.58732486151841
+table1,unseen,groot_robocasa,gate+timer,0.06,8.185683912119064,22.284131638970347
+table1,unseen,groot_robocasa,gate+timer,0.07,8.185683912119064,22.284131638970347
+table1,unseen,groot_robocasa,gate+timer,0.08,8.185683912119064,22.284131638970347
+table1,unseen,groot_robocasa,gate+timer,0.09,8.185683912119064,22.284131638970347
+table1,unseen,groot_robocasa,gate+timer,0.1,8.185683912119064,22.284131638970347
+table1,unseen,groot_robocasa,gate+timer,0.11,9.425939050318922,32.38106875203649
+table1,unseen,groot_robocasa,gate+timer,0.12,9.425939050318922,32.38106875203649
+table1,unseen,groot_robocasa,gate+timer,0.13,11.304039688164423,35.22564353209515
+table1,unseen,groot_robocasa,gate+timer,0.14,11.304039688164423,35.22564353209515
+table1,unseen,groot_robocasa,gate+timer,0.15,11.304039688164423,35.22564353209515
+table1,unseen,pi05_robocasa,gate+timer,0.01,13.144329896907216,7.386861313868613
+table1,unseen,pi05_robocasa,gate+timer,0.02,13.402061855670103,9.956204379562044
+table1,unseen,pi05_robocasa,gate+timer,0.03,13.788659793814434,11.97080291970803
+table1,unseen,pi05_robocasa,gate+timer,0.04,14.304123711340207,15.386861313868613
+table1,unseen,pi05_robocasa,gate+timer,0.05,14.561855670103093,16.029197080291972
+table1,unseen,pi05_robocasa,gate+timer,0.06,15.335051546391753,18.306569343065693
+table1,unseen,pi05_robocasa,gate+timer,0.07,15.335051546391753,18.306569343065693
+table1,unseen,pi05_robocasa,gate+timer,0.08,15.335051546391753,18.306569343065693
+table1,unseen,pi05_robocasa,gate+timer,0.09,15.463917525773196,19.59124087591241
+table1,unseen,pi05_robocasa,gate+timer,0.1,15.463917525773196,23.503649635036496
+table1,unseen,pi05_robocasa,gate+timer,0.11,15.463917525773196,23.503649635036496
+table1,unseen,pi05_robocasa,gate+timer,0.12,15.463917525773196,23.503649635036496
+table1,unseen,pi05_robocasa,gate+timer,0.13,15.463917525773196,23.503649635036496
+table1,unseen,pi05_robocasa,gate+timer,0.14,20.489690721649485,29.197080291970803
+table1,unseen,pi05_robocasa,gate+timer,0.15,22.036082474226806,30.54014598540146
+table1,unseen,pi0_libero,gate+timer+ActProbe,0.01,0.0,2.945074363127669
+table1,unseen,pi0_libero,gate+timer+ActProbe,0.02,3.2085561497326203,13.665145044912384
+table1,unseen,pi0_libero,gate+timer+ActProbe,0.03,4.278074866310161,20.247386246502725
+table1,unseen,pi0_libero,gate+timer+ActProbe,0.04,4.278074866310161,20.247386246502725
+table1,unseen,pi0_libero,gate+timer+ActProbe,0.05,5.347593582887701,26.490943896333384
+table1,unseen,pi0_libero,gate+timer+ActProbe,0.06,5.347593582887701,26.490943896333384
+table1,unseen,pi0_libero,gate+timer+ActProbe,0.07,5.882352941176471,28.434692975997645
+table1,unseen,pi0_libero,gate+timer+ActProbe,0.08,5.882352941176471,28.434692975997645
+table1,unseen,pi0_libero,gate+timer+ActProbe,0.09,5.882352941176471,28.434692975997645
+table1,unseen,pi0_libero,gate+timer+ActProbe,0.1,8.823529411764707,32.43999410985128
+table1,unseen,pi0_libero,gate+timer+ActProbe,0.11,9.090909090909092,34.16286261228096
+table1,unseen,pi0_libero,gate+timer+ActProbe,0.12,9.090909090909092,34.16286261228096
+table1,unseen,pi0_libero,gate+timer+ActProbe,0.13,9.358288770053475,36.10661169194522
+table1,unseen,pi0_libero,gate+timer+ActProbe,0.14,9.358288770053475,36.10661169194522
+table1,unseen,pi0_libero,gate+timer+ActProbe,0.15,10.695187165775401,35.650125165660434
+table1,unseen,openvla_libero,gate+timer+ActProbe,0.01,0.0,0.0
+table1,unseen,openvla_libero,gate+timer+ActProbe,0.02,1.4184397163120568,5.983287545787546
+table1,unseen,openvla_libero,gate+timer+ActProbe,0.03,1.4184397163120568,5.983287545787546
+table1,unseen,openvla_libero,gate+timer+ActProbe,0.04,3.1914893617021276,7.842261904761905
+table1,unseen,openvla_libero,gate+timer+ActProbe,0.05,4.609929078014185,15.013736263736265
+table1,unseen,openvla_libero,gate+timer+ActProbe,0.06,4.609929078014185,15.013736263736265
+table1,unseen,openvla_libero,gate+timer+ActProbe,0.07,4.609929078014185,15.013736263736265
+table1,unseen,openvla_libero,gate+timer+ActProbe,0.08,4.609929078014185,15.013736263736265
+table1,unseen,openvla_libero,gate+timer+ActProbe,0.09,4.964539007092198,17.344322344322343
+table1,unseen,openvla_libero,gate+timer+ActProbe,0.1,6.028368794326241,28.6996336996337
+table1,unseen,openvla_libero,gate+timer+ActProbe,0.11,6.028368794326241,28.6996336996337
+table1,unseen,openvla_libero,gate+timer+ActProbe,0.12,6.028368794326241,28.6996336996337
+table1,unseen,openvla_libero,gate+timer+ActProbe,0.13,6.028368794326241,28.6996336996337
+table1,unseen,openvla_libero,gate+timer+ActProbe,0.14,5.673758865248227,32.84798534798535
+table1,unseen,openvla_libero,gate+timer+ActProbe,0.15,5.673758865248227,35.14766483516483
+table1,unseen,groot_robocasa,gate+timer+ActProbe,0.01,2.5513819985825656,10.386119257087
+table1,unseen,groot_robocasa,gate+timer+ActProbe,0.02,2.1970233876683203,16.608015640273706
+table1,unseen,groot_robocasa,gate+timer+ActProbe,0.03,2.1970233876683203,16.608015640273706
+table1,unseen,groot_robocasa,gate+timer+ActProbe,0.04,8.965272856130404,23.262463343108504
+table1,unseen,groot_robocasa,gate+timer+ActProbe,0.05,9.603118355776045,31.08830237862496
+table1,unseen,groot_robocasa,gate+timer+ActProbe,0.06,9.603118355776045,31.08830237862496
+table1,unseen,groot_robocasa,gate+timer+ActProbe,0.07,14.209780297661233,38.629846855653305
+table1,unseen,groot_robocasa,gate+timer+ActProbe,0.08,14.209780297661233,38.629846855653305
+table1,unseen,groot_robocasa,gate+timer+ActProbe,0.09,14.209780297661233,38.68931247963506
+table1,unseen,groot_robocasa,gate+timer+ActProbe,0.1,18.03685329553508,44.70348647768002
+table1,unseen,groot_robocasa,gate+timer+ActProbe,0.11,18.03685329553508,44.70348647768002
+table1,unseen,groot_robocasa,gate+timer+ActProbe,0.12,18.03685329553508,44.70348647768002
+table1,unseen,groot_robocasa,gate+timer+ActProbe,0.13,18.03685329553508,44.70348647768002
+table1,unseen,groot_robocasa,gate+timer+ActProbe,0.14,18.03685329553508,44.70348647768002
+table1,unseen,groot_robocasa,gate+timer+ActProbe,0.15,22.2537207654146,53.73330074942978
+table1,unseen,pi05_robocasa,gate+timer+ActProbe,0.01,7.345360824742268,10.598540145985401
+table1,unseen,pi05_robocasa,gate+timer+ActProbe,0.02,1.8041237113402062,16.963503649635037
+table1,unseen,pi05_robocasa,gate+timer+ActProbe,0.03,9.02061855670103,26.48175182481752
+table1,unseen,pi05_robocasa,gate+timer+ActProbe,0.04,9.02061855670103,26.48175182481752
+table1,unseen,pi05_robocasa,gate+timer+ActProbe,0.05,7.216494845360825,37.75182481751825
+table1,unseen,pi05_robocasa,gate+timer+ActProbe,0.06,7.216494845360825,37.75182481751825
+table1,unseen,pi05_robocasa,gate+timer+ActProbe,0.07,12.5,39.153284671532845
+table1,unseen,pi05_robocasa,gate+timer+ActProbe,0.08,12.5,39.153284671532845
+table1,unseen,pi05_robocasa,gate+timer+ActProbe,0.09,17.783505154639176,39.56204379562044
+table1,unseen,pi05_robocasa,gate+timer+ActProbe,0.1,15.721649484536082,46.91970802919708
+table1,unseen,pi05_robocasa,gate+timer+ActProbe,0.11,15.721649484536082,46.91970802919708
+table1,unseen,pi05_robocasa,gate+timer+ActProbe,0.12,15.721649484536082,46.91970802919708
+table1,unseen,pi05_robocasa,gate+timer+ActProbe,0.13,15.721649484536082,46.91970802919708
+table1,unseen,pi05_robocasa,gate+timer+ActProbe,0.14,20.36082474226804,48.0
+table1,unseen,pi05_robocasa,gate+timer+ActProbe,0.15,24.22680412371134,52.0
+table1,unseen,pi0_libero,gate+timer+STAC,0.01,0.0,2.945074363127669
+table1,unseen,pi0_libero,gate+timer+STAC,0.02,2.9411764705882355,19.408040053011337
+table1,unseen,pi0_libero,gate+timer+STAC,0.03,4.278074866310161,27.9193049624503
+table1,unseen,pi0_libero,gate+timer+STAC,0.04,4.278074866310161,27.9193049624503
+table1,unseen,pi0_libero,gate+timer+STAC,0.05,4.278074866310161,27.9193049624503
+table1,unseen,pi0_libero,gate+timer+STAC,0.06,4.81283422459893,29.686349580326905
+table1,unseen,pi0_libero,gate+timer+STAC,0.07,6.149732620320855,31.30614048004712
+table1,unseen,pi0_libero,gate+timer+STAC,0.08,6.149732620320855,31.30614048004712
+table1,unseen,pi0_libero,gate+timer+STAC,0.09,6.149732620320855,32.587247828007655
+table1,unseen,pi0_libero,gate+timer+STAC,0.1,6.951871657754011,34.84022971580033
+table1,unseen,pi0_libero,gate+timer+STAC,0.11,6.951871657754011,37.3288175526432
+table1,unseen,pi0_libero,gate+timer+STAC,0.12,6.951871657754011,37.3288175526432
+table1,unseen,pi0_libero,gate+timer+STAC,0.13,7.754010695187166,38.978059195994696
+table1,unseen,pi0_libero,gate+timer+STAC,0.14,7.754010695187166,38.978059195994696
+table1,unseen,pi0_libero,gate+timer+STAC,0.15,8.288770053475936,38.56574878515683
+table1,unseen,openvla_libero,gate+timer+STAC,0.01,0.0,0.0
+table1,unseen,openvla_libero,gate+timer+STAC,0.02,1.0638297872340425,7.611034798534798
+table1,unseen,openvla_libero,gate+timer+STAC,0.03,1.0638297872340425,7.611034798534798
+table1,unseen,openvla_libero,gate+timer+STAC,0.04,2.482269503546099,6.863553113553113
+table1,unseen,openvla_libero,gate+timer+STAC,0.05,5.319148936170213,11.117216117216117
+table1,unseen,openvla_libero,gate+timer+STAC,0.06,5.319148936170213,13.677884615384615
+table1,unseen,openvla_libero,gate+timer+STAC,0.07,5.319148936170213,13.677884615384615
+table1,unseen,openvla_libero,gate+timer+STAC,0.08,5.319148936170213,13.677884615384615
+table1,unseen,openvla_libero,gate+timer+STAC,0.09,6.382978723404255,17.301968864468865
+table1,unseen,openvla_libero,gate+timer+STAC,0.1,7.092198581560283,17.86973443223443
+table1,unseen,openvla_libero,gate+timer+STAC,0.11,7.092198581560283,17.86973443223443
+table1,unseen,openvla_libero,gate+timer+STAC,0.12,6.73758865248227,20.27815934065934
+table1,unseen,openvla_libero,gate+timer+STAC,0.13,7.446808510638298,22.546932234432234
+table1,unseen,openvla_libero,gate+timer+STAC,0.14,10.638297872340425,24.89125457875458
+table1,unseen,openvla_libero,gate+timer+STAC,0.15,10.638297872340425,24.89125457875458
+table1,unseen,groot_robocasa,gate+timer+STAC,0.01,0.4961020552799433,6.901270772238514
+table1,unseen,groot_robocasa,gate+timer+STAC,0.02,1.2048192771084338,11.087487781036168
+table1,unseen,groot_robocasa,gate+timer+STAC,0.03,7.193479801559178,16.441837732160312
+table1,unseen,groot_robocasa,gate+timer+STAC,0.04,7.193479801559178,16.441837732160312
+table1,unseen,groot_robocasa,gate+timer+STAC,0.05,5.882352941176471,28.107689801238187
+table1,unseen,groot_robocasa,gate+timer+STAC,0.06,9.071580439404677,32.710166177908114
+table1,unseen,groot_robocasa,gate+timer+STAC,0.07,9.071580439404677,32.710166177908114
+table1,unseen,groot_robocasa,gate+timer+STAC,0.08,9.922041105598867,34.13326816552623
+table1,unseen,groot_robocasa,gate+timer+STAC,0.09,10.382707299787384,35.69159335288368
+table1,unseen,groot_robocasa,gate+timer+STAC,0.1,9.177888022678951,36.43287715868361
+table1,unseen,groot_robocasa,gate+timer+STAC,0.11,9.177888022678951,36.43287715868361
+table1,unseen,groot_robocasa,gate+timer+STAC,0.12,12.22537207654146,40.547409579667644
+table1,unseen,groot_robocasa,gate+timer+STAC,0.13,12.827781715095677,42.44053437601825
+table1,unseen,groot_robocasa,gate+timer+STAC,0.14,12.650602409638553,41.577060931899645
+table1,unseen,groot_robocasa,gate+timer+STAC,0.15,11.304039688164423,42.67758227435647
+table1,unseen,pi05_robocasa,gate+timer+STAC,0.01,6.958762886597938,11.941605839416058
+table1,unseen,pi05_robocasa,gate+timer+STAC,0.02,1.288659793814433,17.37226277372263
+table1,unseen,pi05_robocasa,gate+timer+STAC,0.03,7.860824742268041,22.1021897810219
+table1,unseen,pi05_robocasa,gate+timer+STAC,0.04,14.304123711340207,22.335766423357665
+table1,unseen,pi05_robocasa,gate+timer+STAC,0.05,4.252577319587629,35.24087591240876
+table1,unseen,pi05_robocasa,gate+timer+STAC,0.06,4.252577319587629,35.24087591240876
+table1,unseen,pi05_robocasa,gate+timer+STAC,0.07,10.309278350515465,38.65693430656934
+table1,unseen,pi05_robocasa,gate+timer+STAC,0.08,10.309278350515465,38.65693430656934
+table1,unseen,pi05_robocasa,gate+timer+STAC,0.09,16.623711340206185,39.91240875912409
+table1,unseen,pi05_robocasa,gate+timer+STAC,0.1,14.43298969072165,47.53284671532847
+table1,unseen,pi05_robocasa,gate+timer+STAC,0.11,14.43298969072165,47.53284671532847
+table1,unseen,pi05_robocasa,gate+timer+STAC,0.12,14.43298969072165,47.53284671532847
+table1,unseen,pi05_robocasa,gate+timer+STAC,0.13,14.43298969072165,47.53284671532847
+table1,unseen,pi05_robocasa,gate+timer+STAC,0.14,17.65463917525773,49.75182481751825
+table1,unseen,pi05_robocasa,gate+timer+STAC,0.15,23.84020618556701,54.07299270072993
+table1,unseen,pi0_libero,gate+timer+stack evidence,0.01,0.0,2.945074363127669
+table1,unseen,pi0_libero,gate+timer+stack evidence,0.02,1.7825311942959001,11.883375055220144
+table1,unseen,pi0_libero,gate+timer+stack evidence,0.03,4.278074866310161,23.963088401315463
+table1,unseen,pi0_libero,gate+timer+stack evidence,0.04,3.4759358288770055,20.222843960143326
+table1,unseen,pi0_libero,gate+timer+stack evidence,0.05,3.297682709447416,19.37858930938006
+table1,unseen,pi0_libero,gate+timer+stack evidence,0.06,3.8324420677361855,20.610612084621806
+table1,unseen,pi0_libero,gate+timer+stack evidence,0.07,5.080213903743315,24.080891375840576
+table1,unseen,pi0_libero,gate+timer+stack evidence,0.08,5.080213903743315,24.080891375840576
+table1,unseen,pi0_libero,gate+timer+stack evidence,0.09,4.991087344028521,24.704265449369263
+table1,unseen,pi0_libero,gate+timer+stack evidence,0.1,6.327985739750446,35.046384921219264
+table1,unseen,pi0_libero,gate+timer+stack evidence,0.11,6.684491978609626,35.44887841751338
+table1,unseen,pi0_libero,gate+timer+stack evidence,0.12,6.684491978609626,35.44887841751338
+table1,unseen,pi0_libero,gate+timer+stack evidence,0.13,7.397504456327987,36.32258381190792
+table1,unseen,pi0_libero,gate+timer+stack evidence,0.14,7.575757575757575,36.74961959456143
+table1,unseen,pi0_libero,gate+timer+stack evidence,0.15,8.645276292335117,33.20080498699259
+table1,unseen,openvla_libero,gate+timer+stack evidence,0.01,0.0,0.0
+table1,unseen,openvla_libero,gate+timer+stack evidence,0.02,1.0638297872340425,12.56906288156288
+table1,unseen,openvla_libero,gate+timer+stack evidence,0.03,1.0638297872340425,12.56906288156288
+table1,unseen,openvla_libero,gate+timer+stack evidence,0.04,2.127659574468085,13.279151404151406
+table1,unseen,openvla_libero,gate+timer+stack evidence,0.05,2.364066193853428,22.263812576312574
+table1,unseen,openvla_libero,gate+timer+stack evidence,0.06,2.718676122931442,23.369581807081804
+table1,unseen,openvla_libero,gate+timer+stack evidence,0.07,3.0732860520094563,22.866300366300365
+table1,unseen,openvla_libero,gate+timer+stack evidence,0.08,3.0732860520094563,22.866300366300365
+table1,unseen,openvla_libero,gate+timer+stack evidence,0.09,4.0189125295508275,26.106913919413916
+table1,unseen,openvla_libero,gate+timer+stack evidence,0.1,4.846335697399527,31.05769230769231
+table1,unseen,openvla_libero,gate+timer+stack evidence,0.11,4.846335697399527,31.05769230769231
+table1,unseen,openvla_libero,gate+timer+stack evidence,0.12,7.801418439716312,33.872481684981686
+table1,unseen,openvla_libero,gate+timer+stack evidence,0.13,7.801418439716312,33.872481684981686
+table1,unseen,openvla_libero,gate+timer+stack evidence,0.14,10.99290780141844,34.96756715506716
+table1,unseen,openvla_libero,gate+timer+stack evidence,0.15,12.056737588652481,38.620268620268625
+table1,unseen,groot_robocasa,gate+timer+stack evidence,0.01,0.5433498700685093,7.314814814814814
+table1,unseen,groot_robocasa,gate+timer+stack evidence,0.02,1.2166312308055751,13.334419463451722
+table1,unseen,groot_robocasa,gate+timer+stack evidence,0.03,7.35884715331916,18.504127294449876
+table1,unseen,groot_robocasa,gate+timer+stack evidence,0.04,7.35884715331916,18.504127294449876
+table1,unseen,groot_robocasa,gate+timer+stack evidence,0.05,3.8979447200566972,28.395785815140652
+table1,unseen,groot_robocasa,gate+timer+stack evidence,0.06,3.8979447200566972,28.395785815140652
+table1,unseen,groot_robocasa,gate+timer+stack evidence,0.07,6.933616820222064,32.22873900293255
+table1,unseen,groot_robocasa,gate+timer+stack evidence,0.08,8.138436097330498,34.02465515368741
+table1,unseen,groot_robocasa,gate+timer+stack evidence,0.09,10.571698558941648,37.83452807646356
+table1,unseen,groot_robocasa,gate+timer+stack evidence,0.1,8.965272856130403,40.378244813728685
+table1,unseen,groot_robocasa,gate+timer+stack evidence,0.11,8.965272856130403,40.378244813728685
+table1,unseen,groot_robocasa,gate+timer+stack evidence,0.12,12.674226317032838,44.021939828391446
+table1,unseen,groot_robocasa,gate+timer+stack evidence,0.13,12.863217576187102,44.559845769523186
+table1,unseen,groot_robocasa,gate+timer+stack evidence,0.14,12.863217576187102,44.559845769523186
+table1,unseen,groot_robocasa,gate+timer+stack evidence,0.15,13.855421686746988,48.37026175735853
+table1,unseen,pi05_robocasa,gate+timer+stack evidence,0.01,6.958762886597938,11.941605839416058
+table1,unseen,pi05_robocasa,gate+timer+stack evidence,0.02,1.288659793814433,17.37226277372263
+table1,unseen,pi05_robocasa,gate+timer+stack evidence,0.03,7.860824742268041,22.102189781021895
+table1,unseen,pi05_robocasa,gate+timer+stack evidence,0.04,14.304123711340205,22.335766423357665
+table1,unseen,pi05_robocasa,gate+timer+stack evidence,0.05,4.338487972508591,35.27007299270073
+table1,unseen,pi05_robocasa,gate+timer+stack evidence,0.06,4.338487972508591,35.27007299270073
+table1,unseen,pi05_robocasa,gate+timer+stack evidence,0.07,10.395189003436426,38.6374695863747
+table1,unseen,pi05_robocasa,gate+timer+stack evidence,0.08,10.395189003436426,38.6374695863747
+table1,unseen,pi05_robocasa,gate+timer+stack evidence,0.09,16.709621993127147,39.89294403892944
+table1,unseen,pi05_robocasa,gate+timer+stack evidence,0.1,14.90549828178694,47.68856447688565
+table1,unseen,pi05_robocasa,gate+timer+stack evidence,0.11,14.90549828178694,47.68856447688565
+table1,unseen,pi05_robocasa,gate+timer+stack evidence,0.12,14.90549828178694,47.68856447688565
+table1,unseen,pi05_robocasa,gate+timer+stack evidence,0.13,14.90549828178694,47.68856447688565
+table1,unseen,pi05_robocasa,gate+timer+stack evidence,0.14,18.04123711340206,49.37226277372262
+table1,unseen,pi05_robocasa,gate+timer+stack evidence,0.15,23.92611683848797,54.21897810218979

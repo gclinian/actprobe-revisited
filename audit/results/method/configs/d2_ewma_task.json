@@ -1,0 +1,16 @@
+{
+ "name": "d2_ewma_task",
+ "cls": "EWMA",
+ "module": "method.variants.stats",
+ "direction": "D2",
+ "description": "EWMA (lambda 0.2) of the per-task standardised chunk error",
+ "config": {
+  "compose": "platt",
+  "ref": "task",
+  "k": 5.0,
+  "cols": [
+   "tce"
+  ],
+  "lam": 0.2
+ }
+}

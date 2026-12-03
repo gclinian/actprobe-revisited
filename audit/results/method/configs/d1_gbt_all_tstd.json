@@ -1,0 +1,34 @@
+{
+ "name": "d1_gbt_all_tstd",
+ "cls": "EvidenceModel",
+ "module": "method.variants.learned",
+ "direction": "D1",
+ "description": "gradient-boosted trees (monotone + on chunk-error integrals), task-balanced, ALL features integrated (cum/mean/max/last) + standardised",
+ "config": {
+  "which": "all",
+  "ops": [
+   "cum",
+   "mean",
+   "max",
+   "last"
+  ],
+  "std": "both",
+  "k": 5.0,
+  "time_feats": true,
+  "learner": "gbt",
+  "loss": "balanced",
+  "l2": 1.0,
+  "max_rows": 40000,
+  "n_pairs": 60000,
+  "compose": "platt",
+  "K": 2,
+  "mono": true,
+  "gbt": {
+   "max_iter": 150,
+   "learning_rate": 0.05,
+   "max_leaf_nodes": 15,
+   "min_samples_leaf": 200,
+   "l2_regularization": 1.0
+  }
+ }
+}

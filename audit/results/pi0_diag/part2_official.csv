@@ -1,0 +1,23 @@
+run,task_id,task,n,successes,rate,wilson_lo,wilson_hi
+l10_nas10,0,put both the alphabet soup and the tomato sauce in the basket,10,3,0.3,0.10779126740630099,0.6032218525388546
+l10_nas10,1,put both the cream cheese box and the butter in the basket,10,6,0.6,0.31267376973365824,0.8318196702937638
+l10_nas10,2,turn on the stove and put the moka pot on it,10,7,0.7,0.39677814746114537,0.8922087325936989
+l10_nas10,3,put the black bowl in the bottom drawer of the cabinet and close it,10,9,0.9,0.5958499732047615,0.9821237869049271
+l10_nas10,4,put the white mug on the left plate and put the yellow and white mug on the right plate,10,0,0.0,0.0,0.2775327998628892
+l10_nas10,5,pick up the book and place it in the back compartment of the caddy,10,8,0.8,0.49016247153664183,0.9433178485456247
+l10_nas10,6,put the white mug on the plate and put the chocolate pudding to the right of the plate,10,3,0.3,0.10779126740630099,0.6032218525388546
+l10_nas10,7,put both the alphabet soup and the cream cheese box in the basket,10,2,0.2,0.05668215145437519,0.5098375284633583
+l10_nas10,8,put both moka pots on the stove,10,2,0.2,0.05668215145437519,0.5098375284633583
+l10_nas10,9,put the yellow and white mug in the microwave and close it,10,4,0.4,0.16818032970623614,0.6873262302663417
+l10_nas10,overall,,100,44,0.44,0.34672026630160796,0.5377189534832302
+l10_nas50,0,put both the alphabet soup and the tomato sauce in the basket,10,2,0.2,0.05668215145437519,0.5098375284633583
+l10_nas50,1,put both the cream cheese box and the butter in the basket,10,7,0.7,0.39677814746114537,0.8922087325936989
+l10_nas50,2,turn on the stove and put the moka pot on it,10,3,0.3,0.10779126740630099,0.6032218525388546
+l10_nas50,3,put the black bowl in the bottom drawer of the cabinet and close it,10,7,0.7,0.39677814746114537,0.8922087325936989
+l10_nas50,4,put the white mug on the left plate and put the yellow and white mug on the right plate,10,1,0.1,0.017876213095072896,0.4041500267952385
+l10_nas50,5,pick up the book and place it in the back compartment of the caddy,10,4,0.4,0.16818032970623614,0.6873262302663417
+l10_nas50,6,put the white mug on the plate and put the chocolate pudding to the right of the plate,10,6,0.6,0.31267376973365824,0.8318196702937638
+l10_nas50,7,put both the alphabet soup and the cream cheese box in the basket,10,0,0.0,0.0,0.2775327998628892
+l10_nas50,8,put both moka pots on the stove,10,3,0.3,0.10779126740630099,0.6032218525388546
+l10_nas50,9,put the yellow and white mug in the microwave and close it,10,3,0.3,0.10779126740630099,0.6032218525388546
+l10_nas50,overall,,100,36,0.36,0.2727122040140433,0.4576459754839126

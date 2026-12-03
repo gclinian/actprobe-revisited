@@ -1,0 +1,2 @@
+tag,policy,H,s,overlap,tce_defined,overlap_fraction,action_dim,n_episodes,n_fail,success_rate,calls_mean,calls_mean_fail,calls_mean_succ,env_steps_mean,env_steps_source,max_env_steps
+lwL_ov8,"lightwam (l1ziang/lightwam-checkpoints @ 7cc8593fb954, bfloat16), harness record format of wm/rollout_lerobot.py",32,10,22,True,0.6875,7,500,50,0.9,29.944,70,25.4933,295.52,recorded,700

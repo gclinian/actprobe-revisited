@@ -1,0 +1,7 @@
+tag,protocol,kind,window,n_runs,actprobe_pooled,actprobe_same_task,task_prior_pooled,task_prior_same_task,stac_pooled,stac_same_task,clock_pooled,clock_same_task,actprobe_minus_lookup,same_task_actprobe_minus_stac,actprobe_minus_lookup_lo,actprobe_minus_lookup_hi,same_task_actprobe_minus_stac_lo,same_task_actprobe_minus_stac_hi,f1_mean,f1_std,tdet_mean,tdet_std
+smolvla_lw_env6,B,seen,official,15,82.8857,69.3491,75.7463,50,69.5366,69.354,53.6597,50,7.13937,-0.00492384,4.42187,10.0362,-3.60164,3.7233,60.5914,4.62777,0.294521,0.0364807
+smolvla_lw_env6,B,seen,train,15,82.8774,69.3491,75.7463,50,68.5697,69.354,50,50,7.13105,-0.00492384,4.41218,10.0248,-3.60164,3.7233,60.5914,4.62777,0.294521,0.0364807
+smolvla_lw_env6,B,seen,all,15,82.8774,69.3491,75.7463,50,68.5697,69.354,50,50,7.13105,-0.00492384,,,,,,,,
+smolvla_lw_env6,A,allseen,official,3,74.5968,70.5556,68.5988,50,69.6909,71.6667,50,50,5.99798,-1.11111,-1.46042,12.9572,-12.7824,10.4362,47.675,4.57565,0.324583,0.0118292
+smolvla_lw_env6,A,allseen,train,3,74.5968,70.5556,68.5988,50,69.6909,71.6667,50,50,5.99798,-1.11111,-1.46042,12.9572,-12.7824,10.4362,47.675,4.57565,0.324583,0.0118292
+smolvla_lw_env6,A,allseen,all,3,74.5968,70.5556,68.5988,50,69.6909,71.6667,50,50,5.99798,-1.11111,,,,,,,,

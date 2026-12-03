@@ -1,0 +1,10 @@
+benchmark,split,runs,mean,std_population,paper_target
+pi0_libero,allseen,"['run_1', 'run_2', 'run_3']",79.24347158218126,1.2805938556477017,80.1
+pi0_libero,unseen,"['run_1', 'run_2', 'run_3']",71.3916843220339,9.246416901380604,71.4
+openvla_libero,allseen,"['run_1', 'run_2', 'run_3']",76.32895559724828,0.39861003076866836,76.3
+openvla_libero,unseen,"['run_1', 'run_2', 'run_3']",73.80000000000001,1.804071541149541,73.8
+groot_robocasa,allseen,"['run_1', 'run_2', 'run_3']",77.34772015315002,3.9163764335528266,77.4
+groot_robocasa,unseen,"['run_1', 'run_2', 'run_3']",76.28325136410149,3.140839726905474,76.3
+pi05_robocasa,allseen,"['run_1', 'run_2', 'run_3']",69.99630040695523,0.8105571117616313,70.0
+pi05_robocasa,unseen,"['run_1', 'run_2', 'run_3']",73.75864560067247,3.4791286041950236,73.8
+pi05_robocasa_multistage,allseen,"['run_1', 'run_2', 'run_3']",82.95454545454545,0.9406353804135928,82.7

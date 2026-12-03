@@ -1,0 +1,103 @@
+{
+ "benchmark": "pi05_robocasa_multistage",
+ "sklearn": "1.7.2",
+ "folds": {
+  "seen_0": {
+   "n_test": 50,
+   "n_correct": 50,
+   "acc": 1.0,
+   "n_tasks": 5,
+   "per_task_acc": {
+    "ArrangeVegetables": 1.0,
+    "MicrowaveThawing": 1.0,
+    "PreSoakPan": 1.0,
+    "PrepareCoffee": 1.0,
+    "RestockPantry": 1.0
+   }
+  },
+  "seen_1": {
+   "n_test": 50,
+   "n_correct": 50,
+   "acc": 1.0,
+   "n_tasks": 5,
+   "per_task_acc": {
+    "ArrangeVegetables": 1.0,
+    "MicrowaveThawing": 1.0,
+    "PreSoakPan": 1.0,
+    "PrepareCoffee": 1.0,
+    "RestockPantry": 1.0
+   }
+  },
+  "seen_2": {
+   "n_test": 50,
+   "n_correct": 50,
+   "acc": 1.0,
+   "n_tasks": 5,
+   "per_task_acc": {
+    "ArrangeVegetables": 1.0,
+    "MicrowaveThawing": 1.0,
+    "PreSoakPan": 1.0,
+    "PrepareCoffee": 1.0,
+    "RestockPantry": 1.0
+   }
+  },
+  "seen_3": {
+   "n_test": 50,
+   "n_correct": 50,
+   "acc": 1.0,
+   "n_tasks": 5,
+   "per_task_acc": {
+    "ArrangeVegetables": 1.0,
+    "MicrowaveThawing": 1.0,
+    "PreSoakPan": 1.0,
+    "PrepareCoffee": 1.0,
+    "RestockPantry": 1.0
+   }
+  },
+  "seen_4": {
+   "n_test": 50,
+   "n_correct": 50,
+   "acc": 1.0,
+   "n_tasks": 5,
+   "per_task_acc": {
+    "ArrangeVegetables": 1.0,
+    "MicrowaveThawing": 1.0,
+    "PreSoakPan": 1.0,
+    "PrepareCoffee": 1.0,
+    "RestockPantry": 1.0
+   }
+  }
+ },
+ "acc_pooled": 1.0,
+ "n_correct": 250,
+ "n_test": 250,
+ "chance": 0.2,
+ "majority_baseline": 0.2,
+ "notes": [
+  "seen_0 hs0_1: n_iter=102",
+  "seen_0 hs0_3: n_iter=112",
+  "seen_0 taskid: n_iter=23",
+  "seen_1 hs0_1: n_iter=127",
+  "seen_1 hs0_3: n_iter=201",
+  "seen_1 taskid: n_iter=21",
+  "seen_2 hs0_1: n_iter=118",
+  "seen_2 hs0_3: n_iter=226",
+  "seen_2 taskid: n_iter=22",
+  "seen_3 hs0_1: n_iter=114",
+  "seen_3 hs0_3: n_iter=214",
+  "seen_3 taskid: n_iter=24",
+  "seen_4 hs0_1: n_iter=106",
+  "seen_4 hs0_3: n_iter=100",
+  "seen_4 taskid: n_iter=24",
+  "unseen_0 hs0_1: n_iter=78",
+  "unseen_0 hs0_3: n_iter=80",
+  "unseen_1 hs0_1: n_iter=98",
+  "unseen_1 hs0_3: n_iter=93",
+  "unseen_2 hs0_1: n_iter=103",
+  "unseen_2 hs0_3: n_iter=93",
+  "unseen_3 hs0_1: n_iter=217",
+  "unseen_3 hs0_3: n_iter=194",
+  "unseen_4 hs0_1: n_iter=97",
+  "unseen_4 hs0_3: n_iter=102"
+ ]
+}

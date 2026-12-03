@@ -1,0 +1,9 @@
+seed0\seed1,articulation_fail,carry_no_place,grasp_fail,lost_object,misplace,other,slow,wrong_object
+articulation_fail,8,,,,,,,
+carry_no_place,,,1,1,,1,,
+grasp_fail,1,2,104,3,11,4,4,9
+lost_object,,1,5,4,3,1,1,2
+misplace,,2,7,,18,1,,3
+other,,,1,1,1,12,,2
+slow,,,3,,,,,1
+wrong_object,1,,8,1,1,,,6

@@ -1,0 +1,30 @@
+{
+ "created": "2026-11-21 04:16:11 +0800",
+ "tests": [
+  {
+   "test": "queue: every unit claimed by exactly one worker in the main pass",
+   "ok": true
+  },
+  {
+   "test": "queue: every key run once, except the crashed ones",
+   "ok": true,
+   "crash_once": 2,
+   "crash_always": 3,
+   "max_attempts": 3
+  },
+  {
+   "test": "t7_campaign_done.py: complete (crash-exhausted key counted as exhausted)",
+   "ok": true,
+   "out": "planned 80 ok 79 crashed-exhausted 1 remaining 0"
+  },
+  {
+   "test": "resume (new launch id): nothing left to run",
+   "ok": true
+  },
+  {
+   "test": "orphaned start recorded as crashed (process_died)",
+   "ok": true
+  }
+ ],
+ "all_ok": true
+}

@@ -1,0 +1,12 @@
+x,y,task,n_pairs,succ_x,succ_y,diff_x_minus_y,both_succ,x_only,y_only,both_fail,mcnemar_exact_p,phi,phi_within_task,icc_pairwise_within_task,phi_per_task_mean,n_tasks_phi_defined,diff_lo_init,diff_hi_init,diff_lo_task,diff_hi_task,len_all_n,len_all_mean_x,len_all_mean_y,len_all_diff_mean,len_all_diff_median,len_all_identical_share,len_all_spearman,len_all_wilcoxon_p,len_both_succ_n,len_both_succ_mean_x,len_both_succ_mean_y,len_both_succ_diff_mean,len_both_succ_diff_median,len_both_succ_identical_share,len_both_succ_spearman,len_both_succ_wilcoxon_p
+smolvla_lw:seed=4,smolvla_lw:seed=5,ALL,500,68,66.8,1.2,296,44,38,122,0.581114,0.627099,0.510608,0.506975,0.557099,10,-2.4,4.8,-1.4,3.4,500,333.216,333.362,-0.146,0,0.296,0.7745,0.603197,296,247.537,246.574,0.962838,1,0.0844595,0.89172,0.156375
+smolvla_lw:seed=4,smolvla_lw:seed=5,task_0,50,32,30,2,10,6,5,29,1,0.486513,,,,,,,,,50,429.74,433.92,-4.18,0,0.6,,,10,267.6,282.2,-14.6,-0.5,0.1,,
+smolvla_lw:seed=4,smolvla_lw:seed=5,task_1,50,88,90,-2,43,1,2,4,1,0.697518,,,,,,,,,50,284.98,283.04,1.94,0,0.18,,,43,256.163,258.395,-2.23256,0,0.116279,,
+smolvla_lw:seed=4,smolvla_lw:seed=5,task_2,50,94,92,2,45,2,1,2,1,0.546342,,,,,,,,,50,256.72,261.72,-5,0,0.12,,,45,241.089,240.644,0.444444,0,0.0888889,,
+smolvla_lw:seed=4,smolvla_lw:seed=5,task_3,50,98,96,2,48,1,0,1,1,0.699854,,,,,,,,,50,243.08,245.56,-2.48,1,0.06,,,48,237.812,234.958,2.85417,1,0.0416667,,
+smolvla_lw:seed=4,smolvla_lw:seed=5,task_4,50,54,52,2,17,10,9,14,1,0.237752,,,,,,,,,50,360.28,363.96,-3.68,0,0.3,,,17,240.294,235.118,5.17647,2,0.0588235,,
+smolvla_lw:seed=4,smolvla_lw:seed=5,task_5,50,88,94,-6,44,0,3,3,0.25,0.684167,,,,,,,,,50,219.14,205.56,13.58,1,0.26,,,44,180.841,180.273,0.568182,1,0.204545,,
+smolvla_lw:seed=4,smolvla_lw:seed=5,task_6,50,40,44,-4,15,5,7,23,0.774414,0.509913,,,,,,,,,50,394.72,384.08,10.64,0,0.5,,,15,233.667,228.2,5.46667,4,0.133333,,
+smolvla_lw:seed=4,smolvla_lw:seed=5,task_7,50,72,68,4,31,5,3,11,0.726562,0.622591,,,,,,,,,50,342.14,341.06,1.08,0,0.24,,,31,272.29,266.387,5.90323,-1,0.0322581,,
+smolvla_lw:seed=4,smolvla_lw:seed=5,task_8,50,46,40,6,15,8,5,22,0.581055,0.475091,,,,,,,,,50,450.6,459.38,-8.78,0,0.44,,,15,388.933,390.533,-1.6,-1,0,,
+smolvla_lw:seed=4,smolvla_lw:seed=5,task_9,50,68,62,6,28,6,3,13,0.507812,0.61125,,,,,,,,,50,350.76,355.34,-4.58,0,0.26,,,28,267.643,267.071,0.571429,-0.5,0,,

@@ -1,0 +1,2 @@
+benchmark,split,runs,mean,std_population,paper_target
+pi05_robocasa,allseen,"['run_1', 'run_2', 'run_3']",68.96781354051053,1.2514580970326221,70.0

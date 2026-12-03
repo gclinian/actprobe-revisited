@@ -1,0 +1,12 @@
+{
+ "name": "d6_cross_gbt2_ft",
+ "cls": "CrossGBT",
+ "module": "method.variants.v2",
+ "direction": "D6",
+ "description": "d6_cross_gbt2 plus a per-setting residual of 20 small trees",
+ "config": {
+  "max_rows": 25000,
+  "finetune": true,
+  "ft_trees": 20
+ }
+}

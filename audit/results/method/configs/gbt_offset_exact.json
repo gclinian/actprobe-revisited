@@ -1,0 +1,15 @@
+{
+ "name": "gbt_offset_exact",
+ "cls": "GBTOffsetExact",
+ "module": "method.variants.v3",
+ "direction": "D1",
+ "description": "boosted trees from an offset that IS STAC-Single (log1p(STAC/q), slope 1): zero trees reproduces STAC exactly; trees by nested early stopping (0 allowed)",
+ "config": {
+  "max_trees": 120,
+  "lr": 0.05,
+  "leaves": 8,
+  "min_leaf": 200,
+  "lam": 10.0,
+  "max_rows": 15000
+ }
+}

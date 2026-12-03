@@ -1,0 +1,15 @@
+{
+ "name": "gbt_offset_stac",
+ "cls": "GBTOffsetSTAC",
+ "module": "method.variants.v2",
+ "direction": "D1",
+ "description": "boosted trees starting from the rank-transformed STAC-Single score as offset; strong regularisation; tree count by nested early stopping (0 allowed)",
+ "config": {
+  "max_trees": 200,
+  "lr": 0.05,
+  "leaves": 8,
+  "min_leaf": 200,
+  "lam": 10.0,
+  "max_rows": 40000
+ }
+}

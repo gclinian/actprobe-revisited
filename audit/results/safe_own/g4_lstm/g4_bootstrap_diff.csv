@@ -1,0 +1,17 @@
+config,split,bootstrap_over,metric,ci_lo,ci_hi,p_le_0,n_valid
+lstm_pre_logits_mean,val_seen,rollout,pooled,0.024296797640974657,0.11876735079914781,0.0025,2000
+lstm_pre_logits_mean,val_seen,rollout,within,-0.18818813640717139,0.04154098751746693,0.896,2000
+lstm_pre_logits_mean,val_seen,task,pooled,-0.0319652786335679,0.1491217193355881,0.0945,2000
+lstm_pre_logits_mean,val_seen,task,within,-0.21026586557171417,0.07384217245608304,0.8265,2000
+lstm_pre_logits_mean,val_unseen,rollout,pooled,0.025125742168375723,0.12341368708948358,0.001,2000
+lstm_pre_logits_mean,val_unseen,rollout,within,-0.15454686443208168,0.039792308794530135,0.8755,2000
+lstm_pre_logits_mean,val_unseen,task,pooled,-0.19090548577496988,0.13779840650476086,0.1745,2000
+lstm_pre_logits_mean,val_unseen,task,within,-0.2972096812986462,0.01649306023687905,0.9255,2000
+lstm_encoded_mean,val_seen,rollout,pooled,0.047408538981803305,0.1351588598773444,0.0,2000
+lstm_encoded_mean,val_seen,rollout,within,-0.08135741791052081,0.10497180264341828,0.4215,2000
+lstm_encoded_mean,val_seen,task,pooled,0.007375477893500247,0.1623181458066579,0.0135,2000
+lstm_encoded_mean,val_seen,task,within,-0.09644176233804631,0.13173511951193403,0.3925,2000
+lstm_encoded_mean,val_unseen,rollout,pooled,0.02082361951412347,0.10213382247190828,0.003,2000
+lstm_encoded_mean,val_unseen,rollout,within,-0.23884626203217466,-0.04630267268776298,0.9985,2000
+lstm_encoded_mean,val_unseen,task,pooled,-0.12801148319951014,0.13080816488332814,0.2935,2000
+lstm_encoded_mean,val_unseen,task,within,-0.24808535116856067,0.0641828732550382,0.913,2000

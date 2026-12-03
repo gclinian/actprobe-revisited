@@ -1,0 +1,12 @@
+{
+ "name": "d6_cross_gbt2",
+ "cls": "CrossGBT",
+ "module": "method.variants.v2",
+ "direction": "D6",
+ "description": "boosted trees on the setting-standardised integrated 2 features across all five settings",
+ "config": {
+  "max_rows": 25000,
+  "finetune": false,
+  "ft_trees": 20
+ }
+}

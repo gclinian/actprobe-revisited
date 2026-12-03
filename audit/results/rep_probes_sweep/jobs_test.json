@@ -1,0 +1,282 @@
+[
+ {
+  "name": "seen_0__lr1e-5_reg1e-1__seed1",
+  "out": "<AUDIT_ROOT>/scratch/g0b/out/real_S-C3/root/results/rep_probes_sweep/runs/seen_0/lr1e-5_reg1e-1/seed1",
+  "args": [
+   "--fold",
+   "seen_0",
+   "--lr",
+   "1e-5",
+   "--reg",
+   "1e-1",
+   "--seed",
+   "1"
+  ]
+ },
+ {
+  "name": "seen_0__lr1e-5_reg1e-1__seed2",
+  "out": "<AUDIT_ROOT>/scratch/g0b/out/real_S-C3/root/results/rep_probes_sweep/runs/seen_0/lr1e-5_reg1e-1/seed2",
+  "args": [
+   "--fold",
+   "seen_0",
+   "--lr",
+   "1e-5",
+   "--reg",
+   "1e-1",
+   "--seed",
+   "2"
+  ]
+ },
+ {
+  "name": "seen_0__lr1e-5_reg1e-3__seed1",
+  "out": "<AUDIT_ROOT>/scratch/g0b/out/real_S-C3/root/results/rep_probes_sweep/runs/seen_0/lr1e-5_reg1e-3/seed1",
+  "args": [
+   "--fold",
+   "seen_0",
+   "--lr",
+   "1e-5",
+   "--reg",
+   "1e-3",
+   "--seed",
+   "1"
+  ]
+ },
+ {
+  "name": "seen_0__lr1e-5_reg1e-3__seed2",
+  "out": "<AUDIT_ROOT>/scratch/g0b/out/real_S-C3/root/results/rep_probes_sweep/runs/seen_0/lr1e-5_reg1e-3/seed2",
+  "args": [
+   "--fold",
+   "seen_0",
+   "--lr",
+   "1e-5",
+   "--reg",
+   "1e-3",
+   "--seed",
+   "2"
+  ]
+ },
+ {
+  "name": "seen_1__lr1e-5_reg1e-1__seed1",
+  "out": "<AUDIT_ROOT>/scratch/g0b/out/real_S-C3/root/results/rep_probes_sweep/runs/seen_1/lr1e-5_reg1e-1/seed1",
+  "args": [
+   "--fold",
+   "seen_1",
+   "--lr",
+   "1e-5",
+   "--reg",
+   "1e-1",
+   "--seed",
+   "1"
+  ]
+ },
+ {
+  "name": "seen_1__lr1e-5_reg1e-1__seed2",
+  "out": "<AUDIT_ROOT>/scratch/g0b/out/real_S-C3/root/results/rep_probes_sweep/runs/seen_1/lr1e-5_reg1e-1/seed2",
+  "args": [
+   "--fold",
+   "seen_1",
+   "--lr",
+   "1e-5",
+   "--reg",
+   "1e-1",
+   "--seed",
+   "2"
+  ]
+ },
+ {
+  "name": "seen_1__lr1e-5_reg1e-3__seed1",
+  "out": "<AUDIT_ROOT>/scratch/g0b/out/real_S-C3/root/results/rep_probes_sweep/runs/seen_1/lr1e-5_reg1e-3/seed1",
+  "args": [
+   "--fold",
+   "seen_1",
+   "--lr",
+   "1e-5",
+   "--reg",
+   "1e-3",
+   "--seed",
+   "1"
+  ]
+ },
+ {
+  "name": "seen_1__lr1e-5_reg1e-3__seed2",
+  "out": "<AUDIT_ROOT>/scratch/g0b/out/real_S-C3/root/results/rep_probes_sweep/runs/seen_1/lr1e-5_reg1e-3/seed2",
+  "args": [
+   "--fold",
+   "seen_1",
+   "--lr",
+   "1e-5",
+   "--reg",
+   "1e-3",
+   "--seed",
+   "2"
+  ]
+ },
+ {
+  "name": "seen_2__lr1e-5_reg1e-1__seed1",
+  "out": "<AUDIT_ROOT>/scratch/g0b/out/real_S-C3/root/results/rep_probes_sweep/runs/seen_2/lr1e-5_reg1e-1/seed1",
+  "args": [
+   "--fold",
+   "seen_2",
+   "--lr",
+   "1e-5",
+   "--reg",
+   "1e-1",
+   "--seed",
+   "1"
+  ]
+ },
+ {
+  "name": "seen_2__lr1e-5_reg1e-1__seed2",
+  "out": "<AUDIT_ROOT>/scratch/g0b/out/real_S-C3/root/results/rep_probes_sweep/runs/seen_2/lr1e-5_reg1e-1/seed2",
+  "args": [
+   "--fold",
+   "seen_2",
+   "--lr",
+   "1e-5",
+   "--reg",
+   "1e-1",
+   "--seed",
+   "2"
+  ]
+ },
+ {
+  "name": "seen_2__lr1e-5_reg1e-3__seed1",
+  "out": "<AUDIT_ROOT>/scratch/g0b/out/real_S-C3/root/results/rep_probes_sweep/runs/seen_2/lr1e-5_reg1e-3/seed1",
+  "args": [
+   "--fold",
+   "seen_2",
+   "--lr",
+   "1e-5",
+   "--reg",
+   "1e-3",
+   "--seed",
+   "1"
+  ]
+ },
+ {
+  "name": "seen_2__lr1e-5_reg1e-3__seed2",
+  "out": "<AUDIT_ROOT>/scratch/g0b/out/real_S-C3/root/results/rep_probes_sweep/runs/seen_2/lr1e-5_reg1e-3/seed2",
+  "args": [
+   "--fold",
+   "seen_2",
+   "--lr",
+   "1e-5",
+   "--reg",
+   "1e-3",
+   "--seed",
+   "2"
+  ]
+ },
+ {
+  "name": "seen_3__lr1e-5_reg1e-1__seed1",
+  "out": "<AUDIT_ROOT>/scratch/g0b/out/real_S-C3/root/results/rep_probes_sweep/runs/seen_3/lr1e-5_reg1e-1/seed1",
+  "args": [
+   "--fold",
+   "seen_3",
+   "--lr",
+   "1e-5",
+   "--reg",
+   "1e-1",
+   "--seed",
+   "1"
+  ]
+ },
+ {
+  "name": "seen_3__lr1e-5_reg1e-1__seed2",
+  "out": "<AUDIT_ROOT>/scratch/g0b/out/real_S-C3/root/results/rep_probes_sweep/runs/seen_3/lr1e-5_reg1e-1/seed2",
+  "args": [
+   "--fold",
+   "seen_3",
+   "--lr",
+   "1e-5",
+   "--reg",
+   "1e-1",
+   "--seed",
+   "2"
+  ]
+ },
+ {
+  "name": "seen_3__lr1e-5_reg1e-3__seed1",
+  "out": "<AUDIT_ROOT>/scratch/g0b/out/real_S-C3/root/results/rep_probes_sweep/runs/seen_3/lr1e-5_reg1e-3/seed1",
+  "args": [
+   "--fold",
+   "seen_3",
+   "--lr",
+   "1e-5",
+   "--reg",
+   "1e-3",
+   "--seed",
+   "1"
+  ]
+ },
+ {
+  "name": "seen_3__lr1e-5_reg1e-3__seed2",
+  "out": "<AUDIT_ROOT>/scratch/g0b/out/real_S-C3/root/results/rep_probes_sweep/runs/seen_3/lr1e-5_reg1e-3/seed2",
+  "args": [
+   "--fold",
+   "seen_3",
+   "--lr",
+   "1e-5",
+   "--reg",
+   "1e-3",
+   "--seed",
+   "2"
+  ]
+ },
+ {
+  "name": "seen_4__lr1e-5_reg1e-1__seed1",
+  "out": "<AUDIT_ROOT>/scratch/g0b/out/real_S-C3/root/results/rep_probes_sweep/runs/seen_4/lr1e-5_reg1e-1/seed1",
+  "args": [
+   "--fold",
+   "seen_4",
+   "--lr",
+   "1e-5",
+   "--reg",
+   "1e-1",
+   "--seed",
+   "1"
+  ]
+ },
+ {
+  "name": "seen_4__lr1e-5_reg1e-1__seed2",
+  "out": "<AUDIT_ROOT>/scratch/g0b/out/real_S-C3/root/results/rep_probes_sweep/runs/seen_4/lr1e-5_reg1e-1/seed2",
+  "args": [
+   "--fold",
+   "seen_4",
+   "--lr",
+   "1e-5",
+   "--reg",
+   "1e-1",
+   "--seed",
+   "2"
+  ]
+ },
+ {
+  "name": "seen_4__lr1e-5_reg1e-3__seed1",
+  "out": "<AUDIT_ROOT>/scratch/g0b/out/real_S-C3/root/results/rep_probes_sweep/runs/seen_4/lr1e-5_reg1e-3/seed1",
+  "args": [
+   "--fold",
+   "seen_4",
+   "--lr",
+   "1e-5",
+   "--reg",
+   "1e-3",
+   "--seed",
+   "1"
+  ]
+ },
+ {
+  "name": "seen_4__lr1e-5_reg1e-3__seed2",
+  "out": "<AUDIT_ROOT>/scratch/g0b/out/real_S-C3/root/results/rep_probes_sweep/runs/seen_4/lr1e-5_reg1e-3/seed2",
+  "args": [
+   "--fold",
+   "seen_4",
+   "--lr",
+   "1e-5",
+   "--reg",
+   "1e-3",
+   "--seed",
+   "2"
+  ]
+ }
+]

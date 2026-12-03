@@ -1,0 +1,57 @@
+{
+ "built": "2026-11-20 07:31:05",
+ "status": {
+  "campaign1": {
+   "finished": 1000,
+   "crashed_or_unfinished_records": 0,
+   "per_seed": {
+    "0": 500,
+    "1": 500
+   }
+  },
+  "campaign2": {
+   "finished": 2000,
+   "crashed_or_unfinished_records": 0,
+   "per_seed": {
+    "2": 500,
+    "3": 500,
+    "4": 500,
+    "5": 500
+   }
+  }
+ },
+ "n_episodes": 3000,
+ "n_calls_limit": [
+  50
+ ],
+ "c1_vs_audit_calls": {
+  "episodes_compared": 1000,
+  "max_abs_diff": {
+   "tce": 0.0,
+   "samp_var": 0.0,
+   "stac_energy": 0.0,
+   "stac_multi": 0.0,
+   "acm": 0.0,
+   "instr_gap": 0.0
+  },
+  "passed": true,
+  "note": "all campaign-1 LIBERO-10 episodes (not only a sample), bit-identical"
+ },
+ "c1_vs_types_v2_features": {
+  "episodes_compared": 1000,
+  "max_rel_diff": {
+   "tce": 1.373217992496669e-06,
+   "samp_var": 4.662536855078177e-07,
+   "stac_energy": 0.0
+  },
+  "tol": 0.001,
+  "passed": true
+ },
+ "c2_vs_c1_seed0_scene": {
+  "episodes_compared": 2000,
+  "mismatches": {},
+  "max_obj_diff": 0.0,
+  "max_fixture_diff": 0.0,
+  "passed": true
+ }
+}

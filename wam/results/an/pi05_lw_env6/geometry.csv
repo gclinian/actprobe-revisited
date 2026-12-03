@@ -1,0 +1,2 @@
+tag,policy,H,s,overlap,tce_defined,overlap_fraction,action_dim,n_episodes,n_fail,success_rate,calls_mean,calls_mean_fail,calls_mean_succ,env_steps_mean,env_steps_source,max_env_steps
+pi05_lw_env6,"pi0.5 (lerobot/pi05_libero_finetuned_v044, LeRobot 0.7.0, bf16), earlier run 2026-11-17-actprobe",50,5,45,True,0.9,6,597,108,0.819095,63.124,100,54.9796,313.906,recorded,500

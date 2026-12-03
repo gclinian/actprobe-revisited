@@ -1,0 +1,19 @@
+variant,outcome,subset,n,n alarmed (band; any call),% alarmed (band),% still running at the timer call,% band OR timer
+in-sample (task references; Table E),success,all successes,3273,364,11.1213,7.2105,15.2154
+in-sample (task references; Table E),success,with >= 1 failed grasp attempt,321,110,34.2679,39.8754,50.1558
+in-sample (task references; Table E),success,without a failed grasp attempt,2952,254,8.6043,3.6585,11.4160
+in-sample (task references; Table E),success,with >= 1 failed attempt; post-grasp re-closures excluded,220,101,45.9091,51.3636,63.6364
+in-sample (task references; Table E),success,without such an attempt (post-grasp re-closures excluded),3053,263,8.6145,4.0288,11.7262
+in-sample (task references; Table E),success,>= 1 failed attempt: first band alarm before c0 / at or after c0 / at or after c0 and before the timer,321,28 / 82 / 82,8.7 / 25.5 / 25.5,,
+in-sample (task references; Table E),failure,>= 1 failed attempt: first band alarm before c0 / at or after c0 / at or after c0 and before the timer,430,101 / 224 / 223,23.5 / 52.1 / 51.9,,
+in-sample (task references; Table E),success,>= 1 failed attempt [post-grasp re-closures excluded]: first band alarm before c0 / at or after c0 / at or after c0 and before the timer,220,20 / 81 / 81,9.1 / 36.8 / 36.8,,
+in-sample (task references; Table E),failure,>= 1 failed attempt [post-grasp re-closures excluded]: first band alarm before c0 / at or after c0 / at or after c0 and before the timer,399,96 / 221 / 220,24.1 / 55.4 / 55.1,,
+test-fold (task AND test-fold references),success,all successes,3207,480,14.9673,7.0783,18.9585
+test-fold (task AND test-fold references),success,with >= 1 failed grasp attempt,300,110,36.6667,40.3333,52.3333
+test-fold (task AND test-fold references),success,without a failed grasp attempt,2907,370,12.7279,3.6464,15.5143
+test-fold (task AND test-fold references),success,with >= 1 failed attempt; post-grasp re-closures excluded,206,96,46.6019,51.4563,64.5631
+test-fold (task AND test-fold references),success,without such an attempt (post-grasp re-closures excluded),3001,384,12.7957,4.0320,15.8281
+test-fold (task AND test-fold references),success,>= 1 failed attempt: first band alarm before c0 / at or after c0 / at or after c0 and before the timer,300,42 / 68 / 68,14.0 / 22.7 / 22.7,,
+test-fold (task AND test-fold references),failure,>= 1 failed attempt: first band alarm before c0 / at or after c0 / at or after c0 and before the timer,355,84 / 166 / 166,23.7 / 46.8 / 46.8,,
+test-fold (task AND test-fold references),success,>= 1 failed attempt [post-grasp re-closures excluded]: first band alarm before c0 / at or after c0 / at or after c0 and before the timer,206,30 / 66 / 66,14.6 / 32.0 / 32.0,,
+test-fold (task AND test-fold references),failure,>= 1 failed attempt [post-grasp re-closures excluded]: first band alarm before c0 / at or after c0 / at or after c0 and before the timer,328,77 / 162 / 162,23.5 / 49.4 / 49.4,,

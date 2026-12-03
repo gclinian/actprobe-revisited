@@ -1,0 +1,309 @@
+{
+ "a_task_constant_RUN": [
+  {
+   "benchmark": "pi05_robocasa",
+   "protocol": "seen",
+   "detector": "task_prior",
+   "RUN": 0.5,
+   "exact_half": true,
+   "required": true
+  },
+  {
+   "benchmark": "pi05_robocasa",
+   "protocol": "seen",
+   "detector": "step_index",
+   "RUN": 0.5,
+   "exact_half": true,
+   "required": true
+  },
+  {
+   "benchmark": "pi05_robocasa",
+   "protocol": "seen",
+   "detector": "hs0_logreg",
+   "RUN": 0.6556104446012703,
+   "exact_half": false,
+   "required": false
+  },
+  {
+   "benchmark": "pi05_robocasa",
+   "protocol": "seen",
+   "detector": "hs0_3_logreg",
+   "RUN": 0.6309103740296401,
+   "exact_half": false,
+   "required": false
+  },
+  {
+   "benchmark": "pi05_robocasa",
+   "protocol": "unseen",
+   "detector": "task_prior",
+   "RUN": 0.5,
+   "exact_half": true,
+   "required": true
+  },
+  {
+   "benchmark": "pi05_robocasa",
+   "protocol": "unseen",
+   "detector": "step_index",
+   "RUN": 0.5,
+   "exact_half": true,
+   "required": true
+  },
+  {
+   "benchmark": "pi05_robocasa",
+   "protocol": "unseen",
+   "detector": "hs0_logreg",
+   "RUN": 0.5424271979935906,
+   "exact_half": false,
+   "required": false
+  },
+  {
+   "benchmark": "pi05_robocasa",
+   "protocol": "unseen",
+   "detector": "hs0_3_logreg",
+   "RUN": 0.6098648460359481,
+   "exact_half": false,
+   "required": false
+  },
+  {
+   "benchmark": "pi05_robocasa_multistage",
+   "protocol": "seen",
+   "detector": "task_prior",
+   "RUN": 0.5,
+   "exact_half": true,
+   "required": true
+  },
+  {
+   "benchmark": "pi05_robocasa_multistage",
+   "protocol": "seen",
+   "detector": "step_index",
+   "RUN": 0.5,
+   "exact_half": true,
+   "required": true
+  },
+  {
+   "benchmark": "pi05_robocasa_multistage",
+   "protocol": "seen",
+   "detector": "hs0_logreg",
+   "RUN": 0.5452755905511811,
+   "exact_half": false,
+   "required": false
+  },
+  {
+   "benchmark": "pi05_robocasa_multistage",
+   "protocol": "seen",
+   "detector": "hs0_3_logreg",
+   "RUN": 0.4822834645669291,
+   "exact_half": false,
+   "required": false
+  },
+  {
+   "benchmark": "pi05_robocasa_multistage",
+   "protocol": "unseen",
+   "detector": "task_prior",
+   "RUN": 0.5,
+   "exact_half": true,
+   "required": true
+  },
+  {
+   "benchmark": "pi05_robocasa_multistage",
+   "protocol": "unseen",
+   "detector": "step_index",
+   "RUN": 0.5,
+   "exact_half": true,
+   "required": true
+  },
+  {
+   "benchmark": "pi05_robocasa_multistage",
+   "protocol": "unseen",
+   "detector": "hs0_logreg",
+   "RUN": 0.5822884012539185,
+   "exact_half": false,
+   "required": false
+  },
+  {
+   "benchmark": "pi05_robocasa_multistage",
+   "protocol": "unseen",
+   "detector": "hs0_3_logreg",
+   "RUN": 0.5650470219435737,
+   "exact_half": false,
+   "required": false
+  }
+ ],
+ "b_shuffle_within_task": {
+  "pi05_robocasa": {
+   "seen/safe_mlp/seed0": {
+    "mean": 0.4986467889908257,
+    "sd": 0.02324207234586071,
+    "n_perm": 200
+   },
+   "seen/safe_lstm/seed0": {
+    "mean": 0.5001023288637968,
+    "sd": 0.023628420688204886,
+    "n_perm": 200
+   },
+   "seen/safe_mlp/seedens": {
+    "mean": 0.5003016937191249,
+    "sd": 0.023800704653195153,
+    "n_perm": 200
+   },
+   "seen/cosine_knn/seeddet": {
+    "mean": 0.5001940719830629,
+    "sd": 0.025076518111975452,
+    "n_perm": 200
+   },
+   "seen/hs0_logreg/seeddet": {
+    "mean": 0.49651729004940015,
+    "sd": 0.027043724337519965,
+    "n_perm": 200
+   },
+   "seen/stac_cumsum/seeddet": {
+    "mean": 0.4976287932251235,
+    "sd": 0.027132937065456133,
+    "n_perm": 200
+   },
+   "unseen/safe_mlp/seed0": {
+    "mean": 0.5018628953601784,
+    "sd": 0.024897399261734735,
+    "n_perm": 200
+   },
+   "unseen/safe_lstm/seed0": {
+    "mean": 0.498526194788909,
+    "sd": 0.025531538291177578,
+    "n_perm": 200
+   },
+   "unseen/safe_mlp/seedens": {
+    "mean": 0.5024240629789606,
+    "sd": 0.024832386870095622,
+    "n_perm": 200
+   },
+   "unseen/cosine_knn/seeddet": {
+    "mean": 0.4984199526264456,
+    "sd": 0.024169444222548537,
+    "n_perm": 200
+   },
+   "unseen/hs0_logreg/seeddet": {
+    "mean": 0.49954159119409225,
+    "sd": 0.023339937813283307,
+    "n_perm": 200
+   },
+   "unseen/stac_cumsum/seeddet": {
+    "mean": 0.5013362129023269,
+    "sd": 0.02160893637487125,
+    "n_perm": 200
+   }
+  },
+  "pi05_robocasa_multistage": {
+   "seen/safe_mlp/seed0": {
+    "mean": 0.5007775590551181,
+    "sd": 0.04207393276788655,
+    "n_perm": 200
+   },
+   "seen/safe_lstm/seed0": {
+    "mean": 0.5057874015748031,
+    "sd": 0.04182162476634063,
+    "n_perm": 200
+   },
+   "seen/safe_mlp/seedens": {
+    "mean": 0.4988041338582677,
+    "sd": 0.0408874518568801,
+    "n_perm": 200
+   },
+   "seen/cosine_knn/seeddet": {
+    "mean": 0.4949015748031496,
+    "sd": 0.042126991488436766,
+    "n_perm": 200
+   },
+   "seen/hs0_logreg/seeddet": {
+    "mean": 0.4983169291338582,
+    "sd": 0.0422056597598051,
+    "n_perm": 200
+   },
+   "seen/stac_cumsum/seeddet": {
+    "mean": 0.5014665354330708,
+    "sd": 0.03966669635876676,
+    "n_perm": 200
+   },
+   "unseen/safe_mlp/seed0": {
+    "mean": 0.500625,
+    "sd": 0.04077755161675967,
+    "n_perm": 200
+   },
+   "unseen/safe_lstm/seed0": {
+    "mean": 0.5009286833855799,
+    "sd": 0.042319972533661335,
+    "n_perm": 200
+   },
+   "unseen/safe_mlp/seedens": {
+    "mean": 0.5004329937304075,
+    "sd": 0.04156170463537487,
+    "n_perm": 200
+   },
+   "unseen/cosine_knn/seeddet": {
+    "mean": 0.5062166927899686,
+    "sd": 0.04222857642206661,
+    "n_perm": 200
+   },
+   "unseen/hs0_logreg/seeddet": {
+    "mean": 0.5004094827586207,
+    "sd": 0.03888253792424843,
+    "n_perm": 200
+   },
+   "unseen/stac_cumsum/seeddet": {
+    "mean": 0.5048275862068965,
+    "sd": 0.042097877114582224,
+    "n_perm": 200
+   }
+  }
+ },
+ "c_cross_check_C_scores": {
+  "pi05_robocasa": {
+   "task_prior": {
+    "max_abs_score_diff": 0.0,
+    "n_episodes_compared": 2394,
+    "max_abs_auroc_diff": 0.0
+   },
+   "stac_cumsum": {
+    "max_abs_score_diff": 0.0,
+    "n_episodes_compared": 2394,
+    "max_abs_auroc_diff": 0.0
+   },
+   "step_index": {
+    "max_abs_score_diff": 1.0,
+    "n_episodes_compared": 2394,
+    "max_abs_auroc_diff": 0.0
+   }
+  },
+  "pi05_robocasa_multistage": {
+   "task_prior": {
+    "max_abs_score_diff": 0.0,
+    "n_episodes_compared": 500,
+    "max_abs_auroc_diff": 0.0
+   },
+   "stac_cumsum": {
+    "max_abs_score_diff": 0.0,
+    "n_episodes_compared": 500,
+    "max_abs_auroc_diff": 0.0
+   },
+   "step_index": {
+    "max_abs_score_diff": 1.0,
+    "n_episodes_compared": 500,
+    "max_abs_auroc_diff": 0.0
+   }
+  }
+ },
+ "c_cross_check_C_summary": {
+  "task_prior": {
+   "max_abs_diff": 0.0,
+   "n_compared": 154
+  },
+  "stac_cumsum": {
+   "max_abs_diff": 0.0,
+   "n_compared": 154
+  },
+  "step_index": {
+   "max_abs_diff": 0.0,
+   "n_compared": 154
+  }
+ },
+ "missing": []
+}

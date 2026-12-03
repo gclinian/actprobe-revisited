@@ -1,0 +1,3 @@
+key,max_abs_diff_initial_state,identical,noise_seed_equal
+nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove|seed0|init0|pert1000um,0.0,yes,True
+nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate|seed0|init1|pert10000um,0.0,yes,True

@@ -1,0 +1,169 @@
+tag,protocol,kind,detector,kind_of_row,metric,q,subset,point,init_lo,init_hi,init_n,task_lo,task_hi,task_n,n_pairs
+smolvla_lw,A,allseen,acm_only,single,auroc,0.25,all,72.71505376,64.46466631,80.91404673,2000,66.26361991,76.89665472,2000,5952
+smolvla_lw,A,allseen,acm_only,single,auroc_same_task,0.25,all,66.66666667,55.59069194,77.97792808,2000,56.64618335,75.42087542,2000,540
+smolvla_lw,A,allseen,acm_only,single,auroc_same_task,0.25,atrisk,66.66666667,55.59069194,77.97792808,2000,56.64618335,75.42087542,2000,540
+smolvla_lw,A,allseen,acm_runmean,single,auroc,0.25,all,42.3219086,33.89240691,50.91323765,2000,31.32375902,52.94244422,2000,5952
+smolvla_lw,A,allseen,acm_runmean,single,auroc_same_task,0.25,all,37.22222222,24.23137883,48.99642626,2000,26.81149835,49.45781343,2000,540
+smolvla_lw,A,allseen,acm_runmean,single,auroc_same_task,0.25,atrisk,37.22222222,24.23137883,48.99642626,2000,26.81149835,49.45781343,2000,540
+smolvla_lw,A,allseen,actprobe,single,auroc,0.25,all,77.58736559,70.10185248,84.71105639,2000,70.3217363,82.59408602,2000,5952
+smolvla_lw,A,allseen,actprobe,single,auroc_same_task,0.25,all,70,58.50877769,80.74754141,2000,58.85446429,79.41851131,2000,540
+smolvla_lw,A,allseen,actprobe,single,auroc_same_task,0.25,atrisk,70,58.50877769,80.74754141,2000,58.85446429,79.41851131,2000,540
+smolvla_lw,A,allseen,clock,single,auroc,0.25,all,50,50,50,2000,50,50,2000,5952
+smolvla_lw,A,allseen,clock,single,auroc_same_task,0.25,all,50,50,50,2000,50,50,2000,540
+smolvla_lw,A,allseen,clock,single,auroc_same_task,0.25,atrisk,50,50,50,2000,50,50,2000,540
+smolvla_lw,A,allseen,feat_time,single,auroc,0.25,all,74.98319892,67.82107372,81.91896609,2000,67.18673407,81.85455448,2000,5952
+smolvla_lw,A,allseen,feat_time,single,auroc_same_task,0.25,all,75,64.63813006,84.60148219,2000,67.65843838,81.73270525,2000,540
+smolvla_lw,A,allseen,feat_time,single,auroc_same_task,0.25,atrisk,75,64.63813006,84.60148219,2000,67.65843838,81.73270525,2000,540
+smolvla_lw,A,allseen,lang_time,single,auroc,0.25,all,67.67473118,59.57687694,76.39212001,2000,58.51258316,72.56410256,2000,5952
+smolvla_lw,A,allseen,lang_time,single,auroc_same_task,0.25,all,50,50,50,2000,50,50,2000,540
+smolvla_lw,A,allseen,lang_time,single,auroc_same_task,0.25,atrisk,50,50,50,2000,50,50,2000,540
+smolvla_lw,A,allseen,stac,single,auroc,0.25,all,73.73991935,64.92239914,82.20002859,2000,66.7792537,80.71391649,2000,5952
+smolvla_lw,A,allseen,stac,single,auroc_same_task,0.25,all,73.14814815,62.4994137,82.95467151,2000,65.96702317,80.304657,2000,540
+smolvla_lw,A,allseen,stac,single,auroc_same_task,0.25,atrisk,73.14814815,62.4994137,82.95467151,2000,65.96702317,80.304657,2000,540
+smolvla_lw,A,allseen,task_prior,single,auroc,0.25,all,68.59879032,60.37996912,77.02608297,2000,60.33351782,72.73244064,2000,5952
+smolvla_lw,A,allseen,task_prior,single,auroc_same_task,0.25,all,50,50,50,2000,50,50,2000,540
+smolvla_lw,A,allseen,task_prior,single,auroc_same_task,0.25,atrisk,50,50,50,2000,50,50,2000,540
+smolvla_lw,A,allseen,tce_only,single,auroc,0.25,all,77.39415323,70.61530343,83.93859121,2000,70.5180102,81.9901059,2000,5952
+smolvla_lw,A,allseen,tce_only,single,auroc_same_task,0.25,all,70.46296296,59.93979692,80.03157729,2000,62.69391642,79.26045568,2000,540
+smolvla_lw,A,allseen,tce_only,single,auroc_same_task,0.25,atrisk,70.46296296,59.93979692,80.03157729,2000,62.69391642,79.26045568,2000,540
+smolvla_lw,A,allseen,tce_runmax,single,auroc,0.25,all,70.79973118,61.64358858,79.73014463,2000,62.87449554,78.97123016,2000,5952
+smolvla_lw,A,allseen,tce_runmax,single,auroc_same_task,0.25,all,69.44444444,58.47321082,79.58796032,2000,61.4973262,77.91673301,2000,540
+smolvla_lw,A,allseen,tce_runmax,single,auroc_same_task,0.25,atrisk,69.44444444,58.47321082,79.58796032,2000,61.4973262,77.91673301,2000,540
+smolvla_lw,A,allseen,actprobe - task_prior,diff,auroc,0.25,all,8.988575269,2.361343062,16.26666808,2000,2.817703268,17.18891351,2000,5952
+smolvla_lw,A,allseen,actprobe - task_prior,diff,auroc_same_task,0.25,all,20,8.50877769,30.74754141,2000,8.854464286,29.41851131,2000,540
+smolvla_lw,A,allseen,actprobe - task_prior,diff,auroc_same_task,0.25,atrisk,20,8.50877769,30.74754141,2000,8.854464286,29.41851131,2000,540
+smolvla_lw,A,allseen,actprobe - stac,diff,auroc,0.25,all,3.847446237,-3.769458912,11.38987835,2000,-3.690967909,9.085682646,2000,5952
+smolvla_lw,A,allseen,actprobe - stac,diff,auroc_same_task,0.25,all,-3.148148148,-14.88110263,8.233468915,2000,-13.67178894,4.59785991,2000,540
+smolvla_lw,A,allseen,actprobe - stac,diff,auroc_same_task,0.25,atrisk,-3.148148148,-14.88110263,8.233468915,2000,-13.67178894,4.59785991,2000,540
+smolvla_lw,A,allseen,actprobe - lang_time,diff,auroc,0.25,all,9.912634409,3.030664827,16.8684925,2000,3.283229638,18.47027339,2000,5952
+smolvla_lw,A,allseen,actprobe - lang_time,diff,auroc_same_task,0.25,all,20,8.50877769,30.74754141,2000,8.854464286,29.41851131,2000,540
+smolvla_lw,A,allseen,actprobe - lang_time,diff,auroc_same_task,0.25,atrisk,20,8.50877769,30.74754141,2000,8.854464286,29.41851131,2000,540
+smolvla_lw,A,allseen,actprobe - feat_time,diff,auroc,0.25,all,2.604166667,-4.103342748,9.33302653,2000,-5.356309794,8.524129858,2000,5952
+smolvla_lw,A,allseen,actprobe - feat_time,diff,auroc_same_task,0.25,all,-5,-14.55340532,2.87579141,2000,-14.77525559,1.718547775,2000,540
+smolvla_lw,A,allseen,actprobe - feat_time,diff,auroc_same_task,0.25,atrisk,-5,-14.55340532,2.87579141,2000,-14.77525559,1.718547775,2000,540
+smolvla_lw,A,unseen,acm_only,single,auroc,0.25,all,71.66573661,66.08167477,76.64548711,2000,50.1723544,82.49395091,2000,14336
+smolvla_lw,A,unseen,acm_only,single,auroc_same_task,0.25,all,61.1359127,53.75487751,67.91143181,2000,50.68002029,76.3971443,2000,4032
+smolvla_lw,A,unseen,acm_only,single,auroc_same_task,0.25,atrisk,61.1359127,53.75487751,67.91143181,2000,50.68002029,76.3971443,2000,4032
+smolvla_lw,A,unseen,acm_runmean,single,auroc,0.25,all,32.48465402,27.15444917,37.96116584,2000,22.68877013,48.84059569,2000,14336
+smolvla_lw,A,unseen,acm_runmean,single,auroc_same_task,0.25,all,37.47519841,30.0651431,44.91188529,2000,23.6038365,48.37253331,2000,4032
+smolvla_lw,A,unseen,acm_runmean,single,auroc_same_task,0.25,atrisk,37.47519841,30.0651431,44.91188529,2000,23.6038365,48.37253331,2000,4032
+smolvla_lw,A,unseen,actprobe,single,auroc,0.25,all,83.62165179,79.8249217,87.283617,2000,67.11356469,92.50206314,2000,14336
+smolvla_lw,A,unseen,actprobe,single,auroc_same_task,0.25,all,72.81746032,66.13594813,79.16696176,2000,62.75358938,86.84961163,2000,4032
+smolvla_lw,A,unseen,actprobe,single,auroc_same_task,0.25,atrisk,72.81746032,66.13594813,79.16696176,2000,62.75358938,86.84961163,2000,4032
+smolvla_lw,A,unseen,clock,single,auroc,0.25,all,50,50,50,2000,50,50,2000,14336
+smolvla_lw,A,unseen,clock,single,auroc_same_task,0.25,all,50,50,50,2000,50,50,2000,4032
+smolvla_lw,A,unseen,clock,single,auroc_same_task,0.25,atrisk,50,50,50,2000,50,50,2000,4032
+smolvla_lw,A,unseen,feat_time,single,auroc,0.25,all,74.64425223,69.66051928,79.74517533,2000,58.14208626,89.50651131,2000,14336
+smolvla_lw,A,unseen,feat_time,single,auroc_same_task,0.25,all,68.79960317,61.42074026,75.76131369,2000,56.57264631,83.68307364,2000,4032
+smolvla_lw,A,unseen,feat_time,single,auroc_same_task,0.25,atrisk,68.79960317,61.42074026,75.76131369,2000,56.57264631,83.68307364,2000,4032
+smolvla_lw,A,unseen,lang_time,single,auroc,0.25,all,59.765625,53.37692727,65.97606217,2000,38.43872494,72.31361568,2000,14336
+smolvla_lw,A,unseen,lang_time,single,auroc_same_task,0.25,all,50,50,50,2000,50,50,2000,4032
+smolvla_lw,A,unseen,lang_time,single,auroc_same_task,0.25,atrisk,50,50,50,2000,50,50,2000,4032
+smolvla_lw,A,unseen,stac,single,auroc,0.25,all,80.11997768,75.57396236,84.66801811,2000,63.07536166,92.31001355,2000,14336
+smolvla_lw,A,unseen,stac,single,auroc_same_task,0.25,all,73.31349206,66.43067448,80.00024027,2000,63.37600539,86.94019456,2000,4032
+smolvla_lw,A,unseen,stac,single,auroc_same_task,0.25,atrisk,73.31349206,66.43067448,80.00024027,2000,63.37600539,86.94019456,2000,4032
+smolvla_lw,A,unseen,task_prior,single,auroc,0.25,all,50,50,50,2000,50,50,2000,14336
+smolvla_lw,A,unseen,task_prior,single,auroc_same_task,0.25,all,50,50,50,2000,50,50,2000,4032
+smolvla_lw,A,unseen,task_prior,single,auroc_same_task,0.25,atrisk,50,50,50,2000,50,50,2000,4032
+smolvla_lw,A,unseen,tce_only,single,auroc,0.25,all,81.21163504,76.3337556,85.9692993,2000,69.46323378,87.38920656,2000,14336
+smolvla_lw,A,unseen,tce_only,single,auroc_same_task,0.25,all,73.30109127,67.11403185,79.54083227,2000,65.32209885,85.12566738,2000,4032
+smolvla_lw,A,unseen,tce_only,single,auroc_same_task,0.25,atrisk,73.30109127,67.11403185,79.54083227,2000,65.32209885,85.12566738,2000,4032
+smolvla_lw,A,unseen,tce_runmax,single,auroc,0.25,all,77.50418527,72.32466439,82.61571852,2000,60.11138633,89.07045353,2000,14336
+smolvla_lw,A,unseen,tce_runmax,single,auroc_same_task,0.25,all,70.73412698,63.30271146,77.69331015,2000,61.16273527,83.68417215,2000,4032
+smolvla_lw,A,unseen,tce_runmax,single,auroc_same_task,0.25,atrisk,70.73412698,63.30271146,77.69331015,2000,61.16273527,83.68417215,2000,4032
+smolvla_lw,A,unseen,actprobe - task_prior,diff,auroc,0.25,all,33.62165179,29.8249217,37.283617,2000,17.11356469,42.50206314,2000,14336
+smolvla_lw,A,unseen,actprobe - task_prior,diff,auroc_same_task,0.25,all,22.81746032,16.13594813,29.16696176,2000,12.75358938,36.84961163,2000,4032
+smolvla_lw,A,unseen,actprobe - task_prior,diff,auroc_same_task,0.25,atrisk,22.81746032,16.13594813,29.16696176,2000,12.75358938,36.84961163,2000,4032
+smolvla_lw,A,unseen,actprobe - stac,diff,auroc,0.25,all,3.501674107,0.5332256153,6.545720817,2000,-4.243694645,11.60267857,2000,14336
+smolvla_lw,A,unseen,actprobe - stac,diff,auroc_same_task,0.25,all,-0.496031746,-4.811072076,3.953441881,2000,-6.544879223,7.652394813,2000,4032
+smolvla_lw,A,unseen,actprobe - stac,diff,auroc_same_task,0.25,atrisk,-0.496031746,-4.811072076,3.953441881,2000,-6.544879223,7.652394813,2000,4032
+smolvla_lw,A,unseen,actprobe - lang_time,diff,auroc,0.25,all,23.85602679,17.34462472,31.02610445,2000,9.788461538,47.29312147,2000,14336
+smolvla_lw,A,unseen,actprobe - lang_time,diff,auroc_same_task,0.25,all,22.81746032,16.13594813,29.16696176,2000,12.75358938,36.84961163,2000,4032
+smolvla_lw,A,unseen,actprobe - lang_time,diff,auroc_same_task,0.25,atrisk,22.81746032,16.13594813,29.16696176,2000,12.75358938,36.84961163,2000,4032
+smolvla_lw,A,unseen,actprobe - feat_time,diff,auroc,0.25,all,8.977399554,5.674571488,12.43258395,2000,1.284794694,16.43888186,2000,14336
+smolvla_lw,A,unseen,actprobe - feat_time,diff,auroc_same_task,0.25,all,4.017857143,0.09998498894,8.338386381,2000,0.6416249289,7.500690608,2000,4032
+smolvla_lw,A,unseen,actprobe - feat_time,diff,auroc_same_task,0.25,atrisk,4.017857143,0.09998498894,8.338386381,2000,0.6416249289,7.500690608,2000,4032
+smolvla_lw,B,seen,acm_only,single,auroc,0.25,all,79.4885848,76.32313755,82.25899221,2000,70.79008971,84.42501289,2000,1165902
+smolvla_lw,B,seen,acm_only,single,auroc_same_task,0.25,all,65.3498118,60.37586153,69.03615347,2000,56.42361185,73.41383623,2000,91392
+smolvla_lw,B,seen,acm_only,single,auroc_same_task,0.25,atrisk,65.3498118,60.37586153,69.03615347,2000,56.42361185,73.41383623,2000,91392
+smolvla_lw,B,seen,acm_runmean,single,auroc,0.25,all,37.53402945,33.99071837,41.22694728,2000,25.83515013,51.35641888,2000,388634
+smolvla_lw,B,seen,acm_runmean,single,auroc_same_task,0.25,all,36.13773634,32.22312983,41.42922599,2000,27.86919868,44.23286401,2000,30464
+smolvla_lw,B,seen,acm_runmean,single,auroc_same_task,0.25,atrisk,36.13773634,32.22312983,41.42922599,2000,27.86919868,44.23286401,2000,30464
+smolvla_lw,B,seen,actprobe,single,auroc,0.25,all,83.0243451,80.27353863,85.54017458,2000,74.38609005,87.98058703,2000,1165902
+smolvla_lw,B,seen,actprobe,single,auroc_same_task,0.25,all,69.43496148,64.5277747,72.84560185,2000,60.90369155,77.86154654,2000,91392
+smolvla_lw,B,seen,actprobe,single,auroc_same_task,0.25,atrisk,69.43496148,64.5277747,72.84560185,2000,60.90369155,77.86154654,2000,91392
+smolvla_lw,B,seen,clock,single,auroc,0.25,all,53.65974156,52.32707453,55.24904817,2000,50,57.38494075,2000,388634
+smolvla_lw,B,seen,clock,single,auroc_same_task,0.25,all,50,50,50,2000,50,50,2000,30464
+smolvla_lw,B,seen,clock,single,auroc_same_task,0.25,atrisk,50,50,50,2000,50,50,2000,30464
+smolvla_lw,B,seen,feat_time,single,auroc,0.25,all,80.94531101,78.07740216,83.63263597,2000,73.09261712,85.60291723,2000,1165902
+smolvla_lw,B,seen,feat_time,single,auroc_same_task,0.25,all,68.82440476,63.94887134,72.21063804,2000,60.02468492,77.40653887,2000,91392
+smolvla_lw,B,seen,feat_time,single,auroc_same_task,0.25,atrisk,68.82440476,63.94887134,72.21063804,2000,60.02468492,77.40653887,2000,91392
+smolvla_lw,B,seen,lang_time,single,auroc,0.25,all,74.57247693,71.2064057,77.64260451,2000,63.11153754,80.24166471,2000,1165902
+smolvla_lw,B,seen,lang_time,single,auroc_same_task,0.25,all,50,50,50,2000,50,50,2000,91392
+smolvla_lw,B,seen,lang_time,single,auroc_same_task,0.25,atrisk,50,50,50,2000,50,50,2000,91392
+smolvla_lw,B,seen,stac,single,auroc,0.25,all,75.39124215,72.26119589,78.44763607,2000,63.59832833,85.16897902,2000,388634
+smolvla_lw,B,seen,stac,single,auroc_same_task,0.25,all,68.83206408,64.0997719,72.58057518,2000,59.72271635,78.77000197,2000,30464
+smolvla_lw,B,seen,stac,single,auroc_same_task,0.25,atrisk,68.83206408,64.0997719,72.58057518,2000,59.72271635,78.77000197,2000,30464
+smolvla_lw,B,seen,task_prior,single,auroc,0.25,all,75.74633202,72.21213021,78.93568159,2000,64.28592126,81.26303833,2000,388634
+smolvla_lw,B,seen,task_prior,single,auroc_same_task,0.25,all,50,50,50,2000,50,50,2000,30464
+smolvla_lw,B,seen,task_prior,single,auroc_same_task,0.25,atrisk,50,50,50,2000,50,50,2000,30464
+smolvla_lw,B,seen,tce_only,single,auroc,0.25,all,82.612904,79.8885651,85.24551236,2000,73.69664563,87.87057189,2000,1165902
+smolvla_lw,B,seen,tce_only,single,auroc_same_task,0.25,all,66.74708946,62.58963991,70.28011374,2000,58.11212615,75.70720741,2000,91392
+smolvla_lw,B,seen,tce_only,single,auroc_same_task,0.25,atrisk,66.74708946,62.58963991,70.28011374,2000,58.11212615,75.70720741,2000,91392
+smolvla_lw,B,seen,tce_runmax,single,auroc,0.25,all,74.06428671,70.81968213,77.19452078,2000,63.5956798,82.73212196,2000,388634
+smolvla_lw,B,seen,tce_runmax,single,auroc_same_task,0.25,all,65.70378151,60.83240907,69.59495486,2000,57.99115095,73.90009918,2000,30464
+smolvla_lw,B,seen,tce_runmax,single,auroc_same_task,0.25,atrisk,65.70378151,60.83240907,69.59495486,2000,57.99115095,73.90009918,2000,30464
+smolvla_lw,B,seen,actprobe - task_prior,diff,auroc,0.25,all,7.278013075,4.514117083,10.1460869,2000,3.440931508,14.07749656,2000,388634
+smolvla_lw,B,seen,actprobe - task_prior,diff,auroc_same_task,0.25,all,19.43496148,14.5277747,22.84560185,2000,10.90369155,27.86154654,2000,30464
+smolvla_lw,B,seen,actprobe - task_prior,diff,auroc_same_task,0.25,atrisk,19.43496148,14.5277747,22.84560185,2000,10.90369155,27.86154654,2000,30464
+smolvla_lw,B,seen,actprobe - stac,diff,auroc,0.25,all,7.633102954,4.756825937,10.49404385,2000,1.307171872,14.66117862,2000,388634
+smolvla_lw,B,seen,actprobe - stac,diff,auroc_same_task,0.25,all,0.602897409,-2.580940386,3.545200672,2000,-2.631788677,4.11587401,2000,30464
+smolvla_lw,B,seen,actprobe - stac,diff,auroc_same_task,0.25,atrisk,0.602897409,-2.580940386,3.545200672,2000,-2.631788677,4.11587401,2000,30464
+smolvla_lw,B,seen,actprobe - lang_time,diff,auroc,0.25,all,8.451868167,5.790281547,11.33099287,2000,3.950714506,15.48101365,2000,1165902
+smolvla_lw,B,seen,actprobe - lang_time,diff,auroc_same_task,0.25,all,19.43496148,14.5277747,22.84560185,2000,10.90369155,27.86154654,2000,91392
+smolvla_lw,B,seen,actprobe - lang_time,diff,auroc_same_task,0.25,atrisk,19.43496148,14.5277747,22.84560185,2000,10.90369155,27.86154654,2000,91392
+smolvla_lw,B,seen,actprobe - feat_time,diff,auroc,0.25,all,2.079034087,0.6504477001,3.494100669,2000,0.4013587406,3.831284727,2000,1165902
+smolvla_lw,B,seen,actprobe - feat_time,diff,auroc_same_task,0.25,all,0.6105567227,-1.254201777,2.595471086,2000,-0.4282681675,1.467146542,2000,91392
+smolvla_lw,B,seen,actprobe - feat_time,diff,auroc_same_task,0.25,atrisk,0.6105567227,-1.254201777,2.595471086,2000,-0.4282681675,1.467146542,2000,91392
+smolvla_lw,B,unseen,acm_only,single,auroc,0.25,all,71.18728109,68.10128113,74.17577845,2000,58.11782304,81.19458196,2000,1090062
+smolvla_lw,B,unseen,acm_only,single,auroc_same_task,0.25,all,65.99219401,62.40155076,69.18881801,2000,56.96858925,74.15396678,2000,470664
+smolvla_lw,B,unseen,acm_only,single,auroc_same_task,0.25,atrisk,65.99219401,62.40155076,69.18881801,2000,56.96858925,74.15396678,2000,470664
+smolvla_lw,B,unseen,acm_runmean,single,auroc,0.25,all,42.16961971,38.04490764,46.38108928,2000,23.59428643,56.52338223,2000,363354
+smolvla_lw,B,unseen,acm_runmean,single,auroc_same_task,0.25,all,36.69432971,32.8354154,41.16046387,2000,27.3130722,45.51623946,2000,156888
+smolvla_lw,B,unseen,acm_runmean,single,auroc_same_task,0.25,atrisk,36.69432971,32.8354154,41.16046387,2000,27.3130722,45.51623946,2000,156888
+smolvla_lw,B,unseen,actprobe,single,auroc,0.25,all,74.53920052,71.4905454,77.4913656,2000,61.76418097,84.48534479,2000,1090062
+smolvla_lw,B,unseen,actprobe,single,auroc_same_task,0.25,all,71.15883093,67.5156078,74.36366946,2000,62.78770712,79.28759697,2000,470664
+smolvla_lw,B,unseen,actprobe,single,auroc_same_task,0.25,atrisk,71.15883093,67.5156078,74.36366946,2000,62.78770712,79.28759697,2000,470664
+smolvla_lw,B,unseen,clock,single,auroc,0.25,all,50,50,50,2000,50,50,2000,363354
+smolvla_lw,B,unseen,clock,single,auroc_same_task,0.25,all,50,50,50,2000,50,50,2000,156888
+smolvla_lw,B,unseen,clock,single,auroc_same_task,0.25,atrisk,50,50,50,2000,50,50,2000,156888
+smolvla_lw,B,unseen,feat_time,single,auroc,0.25,all,69.33087292,65.69461927,72.6803434,2000,58.75515562,82.14848255,2000,1090062
+smolvla_lw,B,unseen,feat_time,single,auroc_same_task,0.25,all,70.87210834,67.2401952,73.97042543,2000,63.20474724,78.58104304,2000,470664
+smolvla_lw,B,unseen,feat_time,single,auroc_same_task,0.25,atrisk,70.87210834,67.2401952,73.97042543,2000,63.20474724,78.58104304,2000,470664
+smolvla_lw,B,unseen,lang_time,single,auroc,0.25,all,53.57777814,50.48360878,56.48332181,2000,41.86367296,68.67019261,2000,1090062
+smolvla_lw,B,unseen,lang_time,single,auroc_same_task,0.25,all,50,50,50,2000,50,50,2000,470664
+smolvla_lw,B,unseen,lang_time,single,auroc_same_task,0.25,atrisk,50,50,50,2000,50,50,2000,470664
+smolvla_lw,B,unseen,stac,single,auroc,0.25,all,71.66427231,68.09571253,75.29615574,2000,59.05178795,83.7140952,2000,363354
+smolvla_lw,B,unseen,stac,single,auroc_same_task,0.25,all,69.91930549,66.36480721,73.20607212,2000,61.34666788,78.70809127,2000,156888
+smolvla_lw,B,unseen,stac,single,auroc_same_task,0.25,atrisk,69.91930549,66.36480721,73.20607212,2000,61.34666788,78.70809127,2000,156888
+smolvla_lw,B,unseen,task_prior,single,auroc,0.25,all,50,50,50,2000,50,50,2000,363354
+smolvla_lw,B,unseen,task_prior,single,auroc_same_task,0.25,all,50,50,50,2000,50,50,2000,156888
+smolvla_lw,B,unseen,task_prior,single,auroc_same_task,0.25,atrisk,50,50,50,2000,50,50,2000,156888
+smolvla_lw,B,unseen,tce_only,single,auroc,0.25,all,73.90721812,70.60645984,77.20731646,2000,61.50199536,81.57815576,2000,1090062
+smolvla_lw,B,unseen,tce_only,single,auroc_same_task,0.25,all,68.80991535,65.62526646,71.92415267,2000,60.99384225,77.32092184,2000,470664
+smolvla_lw,B,unseen,tce_only,single,auroc_same_task,0.25,atrisk,68.80991535,65.62526646,71.92415267,2000,60.99384225,77.32092184,2000,470664
+smolvla_lw,B,unseen,tce_runmax,single,auroc,0.25,all,69.89437298,66.26585683,73.34788992,2000,57.70963593,82.00265675,2000,363354
+smolvla_lw,B,unseen,tce_runmax,single,auroc_same_task,0.25,all,67.34613227,63.42753832,70.97697272,2000,59.89316481,75.30337585,2000,156888
+smolvla_lw,B,unseen,tce_runmax,single,auroc_same_task,0.25,atrisk,67.34613227,63.42753832,70.97697272,2000,59.89316481,75.30337585,2000,156888
+smolvla_lw,B,unseen,actprobe - task_prior,diff,auroc,0.25,all,24.53920052,21.4905454,27.4913656,2000,11.76418097,34.48534479,2000,363354
+smolvla_lw,B,unseen,actprobe - task_prior,diff,auroc_same_task,0.25,all,21.15883093,17.5156078,24.36366946,2000,12.78770712,29.28759697,2000,156888
+smolvla_lw,B,unseen,actprobe - task_prior,diff,auroc_same_task,0.25,atrisk,21.15883093,17.5156078,24.36366946,2000,12.78770712,29.28759697,2000,156888
+smolvla_lw,B,unseen,actprobe - stac,diff,auroc,0.25,all,2.874928215,0.9385810672,4.796584607,2000,-1.826005221,6.081068429,2000,363354
+smolvla_lw,B,unseen,actprobe - stac,diff,auroc_same_task,0.25,all,1.239525436,-1.56714271,3.8150559,2000,-2.425279137,4.828700543,2000,156888
+smolvla_lw,B,unseen,actprobe - stac,diff,auroc_same_task,0.25,atrisk,1.239525436,-1.56714271,3.8150559,2000,-2.425279137,4.828700543,2000,156888
+smolvla_lw,B,unseen,actprobe - lang_time,diff,auroc,0.25,all,20.96142238,17.29155014,24.55504385,2000,7.778646523,38.60441469,2000,1090062
+smolvla_lw,B,unseen,actprobe - lang_time,diff,auroc_same_task,0.25,all,21.15883093,17.5156078,24.36366946,2000,12.78770712,29.28759697,2000,470664
+smolvla_lw,B,unseen,actprobe - lang_time,diff,auroc_same_task,0.25,atrisk,21.15883093,17.5156078,24.36366946,2000,12.78770712,29.28759697,2000,470664
+smolvla_lw,B,unseen,actprobe - feat_time,diff,auroc,0.25,all,5.2083276,3.197221294,7.206092674,2000,0.005985519552,9.823779008,2000,1090062
+smolvla_lw,B,unseen,actprobe - feat_time,diff,auroc_same_task,0.25,all,0.2867225877,-1.593699658,2.085123678,2000,-1.361966618,1.341428028,2000,470664
+smolvla_lw,B,unseen,actprobe - feat_time,diff,auroc_same_task,0.25,atrisk,0.2867225877,-1.593699658,2.085123678,2000,-1.361966618,1.341428028,2000,470664

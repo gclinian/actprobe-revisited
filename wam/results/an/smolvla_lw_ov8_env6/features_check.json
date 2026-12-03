@@ -1,0 +1,190 @@
+{
+ "tag": "smolvla_lw_ov8_env6",
+ "n_episodes": 3000,
+ "n_fail": 956,
+ "success_rate": 0.6813333333333333,
+ "H": 50,
+ "s": 10,
+ "overlap": 8,
+ "tce_defined": true,
+ "complete": true,
+ "built": "2026-11-20 15:46 CST",
+ "seconds": 4.117882251739502,
+ "loaded_via_official_loader": 3000,
+ "counts": {
+  "n": 3000,
+  "n_planned": 3000,
+  "n_expected": 3000,
+  "n_missing": 0,
+  "complete": true,
+  "by_gpu": {
+   "1": 3000
+  },
+  "by_source_dir": {
+   "data/smolvla_nominal/campaign1_gpu1": 500,
+   "data/smolvla_nominal/campaign1": 500,
+   "data/smolvla_nominal/campaign2_gpu1": 1030,
+   "data/smolvla_nominal/campaign2": 970
+  },
+  "by_valid_set": {
+   "campaign1_valid": 1000,
+   "campaign2_valid": 2000
+  },
+  "by_seed": {
+   "0": 500,
+   "1": 500,
+   "2": 500,
+   "3": 500,
+   "4": 500,
+   "5": 500
+  },
+  "by_task_id": {
+   "0": 300,
+   "1": 300,
+   "2": 300,
+   "3": 300,
+   "4": 300,
+   "5": 300,
+   "6": 300,
+   "7": 300,
+   "8": 300,
+   "9": 300
+  },
+  "success_ne_env_success": 0,
+  "end_reason": {
+   "max_steps": 956,
+   "requested_goal": 2044
+  },
+  "record_task_id_ne_instruction_task_id": 0,
+  "symlink_target_not_in_source_dir": 0,
+  "min_calls": 15,
+  "n_below_5_calls": 0
+ },
+ "verify": {
+  "n": 20,
+  "tce_maxabs": 0.0,
+  "acm_maxabs": 0.0,
+  "episodes": [
+   {
+    "key": "nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket|seed0|init49",
+    "K": 50,
+    "tce_maxabs": 0.0,
+    "acm_maxabs": 0.0
+   },
+   {
+    "key": "nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket|seed2|init22",
+    "K": 50,
+    "tce_maxabs": 0.0,
+    "acm_maxabs": 0.0
+   },
+   {
+    "key": "nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket|seed4|init24",
+    "K": 50,
+    "tce_maxabs": 0.0,
+    "acm_maxabs": 0.0
+   },
+   {
+    "key": "nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket|seed4|init23",
+    "K": 24,
+    "tce_maxabs": 0.0,
+    "acm_maxabs": 0.0
+   },
+   {
+    "key": "nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it|seed4|init5",
+    "K": 25,
+    "tce_maxabs": 0.0,
+    "acm_maxabs": 0.0
+   },
+   {
+    "key": "nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it|seed0|init18",
+    "K": 21,
+    "tce_maxabs": 0.0,
+    "acm_maxabs": 0.0
+   },
+   {
+    "key": "nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy|seed0|init7",
+    "K": 17,
+    "tce_maxabs": 0.0,
+    "acm_maxabs": 0.0
+   },
+   {
+    "key": "nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy|seed0|init24",
+    "K": 18,
+    "tce_maxabs": 0.0,
+    "acm_maxabs": 0.0
+   },
+   {
+    "key": "nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy|seed2|init29",
+    "K": 18,
+    "tce_maxabs": 0.0,
+    "acm_maxabs": 0.0
+   },
+   {
+    "key": "nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy|seed3|init29",
+    "K": 18,
+    "tce_maxabs": 0.0,
+    "acm_maxabs": 0.0
+   },
+   {
+    "key": "nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate|seed0|init16",
+    "K": 22,
+    "tce_maxabs": 0.0,
+    "acm_maxabs": 0.0
+   },
+   {
+    "key": "nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate|seed1|init44",
+    "K": 50,
+    "tce_maxabs": 0.0,
+    "acm_maxabs": 0.0
+   },
+   {
+    "key": "nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate|seed1|init49",
+    "K": 50,
+    "tce_maxabs": 0.0,
+    "acm_maxabs": 0.0
+   },
+   {
+    "key": "nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate|seed2|init42",
+    "K": 21,
+    "tce_maxabs": 0.0,
+    "acm_maxabs": 0.0
+   },
+   {
+    "key": "nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket|seed1|init35",
+    "K": 30,
+    "tce_maxabs": 0.0,
+    "acm_maxabs": 0.0
+   },
+   {
+    "key": "nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove|seed0|init31",
+    "K": 39,
+    "tce_maxabs": 0.0,
+    "acm_maxabs": 0.0
+   },
+   {
+    "key": "nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove|seed2|init35",
+    "K": 38,
+    "tce_maxabs": 0.0,
+    "acm_maxabs": 0.0
+   },
+   {
+    "key": "nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it|seed0|init30",
+    "K": 26,
+    "tce_maxabs": 0.0,
+    "acm_maxabs": 0.0
+   },
+   {
+    "key": "nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it|seed2|init5",
+    "K": 26,
+    "tce_maxabs": 0.0,
+    "acm_maxabs": 0.0
+   },
+   {
+    "key": "nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it|seed4|init7",
+    "K": 39,
+    "tce_maxabs": 0.0,
+    "acm_maxabs": 0.0
+   }
+  ]
+ }
+}

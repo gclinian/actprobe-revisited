@@ -1,0 +1,8 @@
+{
+ "source": "results/gpu0_rerun/g0b_superseded/S-B/own/audit/dataset/instr_emb.pkl",
+ "also_identical_to": "results_before_gpu0_rerun/own/audit/dataset/instr_emb.pkl",
+ "model": "Qwen3-Embedding-0.6B, hf_doc (last token, no prompt, L2-normalised), scripts/ownaudit_embed.py, CPU",
+ "check_vs_expB": "6 of 10 instructions also in results/expB/instr_emb.pkl (GPU-1 re-run bit-identical, J4): max abs diff <= 4.6e-7",
+ "sha256": "4f3224f978ae61ccc6b1d3c863436da2b3d08dbc95658dc7bab79ae87194dc8d",
+ "n": 10
+}

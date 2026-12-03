@@ -1,0 +1,40 @@
+{
+ "created": "2026-11-21 05:15:52 +0800",
+ "tests": [
+  {
+   "test": "3 workers claim 3 different units in order",
+   "ok": true,
+   "claimed": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "test": "a worker continues its own unfinished unit",
+   "ok": true
+  },
+  {
+   "test": "orphan recorded as crashed (process_died)",
+   "ok": true
+  },
+  {
+   "test": "after its unit: next unclaimed unit (3)",
+   "ok": true,
+   "got": 3
+  },
+  {
+   "test": "retry pass returns each crashed key once, as one-key units, to different workers",
+   "ok": true,
+   "retried": [
+    "sket|seed0|init19|c10q25|cont1",
+    "sket|seed3|init19|c10q25|cont0"
+   ]
+  },
+  {
+   "test": "while both retries are claimed and unfinished, a 4th worker gets nothing",
+   "ok": true
+  }
+ ],
+ "all_ok": true
+}

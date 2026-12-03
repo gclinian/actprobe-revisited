@@ -1,0 +1,159 @@
+{
+ "n_loaded": 250,
+ "n_meta": 250,
+ "mismatches": 0,
+ "episode_id_unique_within_task": true,
+ "episode_id_unique_global": true,
+ "T_g_match": true,
+ "benchmark": "pi05_robocasa_multistage",
+ "n_episode_id_mismatch_vs_C": 0,
+ "n_feature_mismatch_vs_C": 0,
+ "n_len_label_mismatch_vs_C": 0,
+ "folds": {
+  "seen_0": {
+   "train": [
+    170,
+    87
+   ],
+   "val": [
+    30,
+    16
+   ],
+   "test": [
+    50,
+    25
+   ]
+  },
+  "seen_1": {
+   "train": [
+    170,
+    86
+   ],
+   "val": [
+    30,
+    16
+   ],
+   "test": [
+    50,
+    26
+   ]
+  },
+  "seen_2": {
+   "train": [
+    170,
+    86
+   ],
+   "val": [
+    30,
+    16
+   ],
+   "test": [
+    50,
+    26
+   ]
+  },
+  "seen_3": {
+   "train": [
+    170,
+    86
+   ],
+   "val": [
+    30,
+    16
+   ],
+   "test": [
+    50,
+    26
+   ]
+  },
+  "seen_4": {
+   "train": [
+    170,
+    87
+   ],
+   "val": [
+    30,
+    16
+   ],
+   "test": [
+    50,
+    25
+   ]
+  },
+  "unseen_0": {
+   "train": [
+    136,
+    70
+   ],
+   "val": [
+    64,
+    34
+   ],
+   "test": [
+    50,
+    24
+   ]
+  },
+  "unseen_1": {
+   "train": [
+    136,
+    58
+   ],
+   "val": [
+    64,
+    29
+   ],
+   "test": [
+    50,
+    41
+   ]
+  },
+  "unseen_2": {
+   "train": [
+    136,
+    77
+   ],
+   "val": [
+    64,
+    37
+   ],
+   "test": [
+    50,
+    14
+   ]
+  },
+  "unseen_3": {
+   "train": [
+    136,
+    76
+   ],
+   "val": [
+    64,
+    37
+   ],
+   "test": [
+    50,
+    15
+   ]
+  },
+  "unseen_4": {
+   "train": [
+    136,
+    63
+   ],
+   "val": [
+    64,
+    31
+   ],
+   "test": [
+    50,
+    34
+   ]
+  }
+ },
+ "n_tasks": 5,
+ "hs_T_range": [
+  23,
+  143
+ ]
+}

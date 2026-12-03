@@ -1,0 +1,2 @@
+BOOT c3B_env7 src per ckpt [44.44, 57.85, 50.5] mean 50.93 95% CI 3-ckpt mean [40.2, 62.67] share <= 50 0.425
+BOOT c3B_env7 dst per ckpt [66.05, 65.26, 63.34] mean 64.88 95% CI 3-ckpt mean [52.75, 76.08] share <= 50 0.009

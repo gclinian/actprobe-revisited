@@ -1,0 +1,12 @@
+task,n,n_success,n_fail,success_pct,env_steps_mean,env_steps_succ_median,env_steps_fail_median,calls_mean,exec_calls_mean,shadow_calls_mean,end_reasons
+ALL,1500,1359,141,90.6,278.6,244,500,56.08,56.08,0,max_steps:141 requested_goal:1359
+task_0,150,144,6,96,283.5,266,500,57.09,57.09,0,max_steps:6 requested_goal:144
+task_1,150,144,6,96,262.5,245,500,52.91,52.91,0,max_steps:6 requested_goal:144
+task_2,150,139,11,92.67,262.5,241,500,52.88,52.88,0,max_steps:11 requested_goal:139
+task_3,150,148,2,98.67,237.2,226,500,47.84,47.84,0,max_steps:2 requested_goal:148
+task_4,150,149,1,99.33,233.7,226,500,47.13,47.13,0,max_steps:1 requested_goal:149
+task_5,150,142,8,94.67,208.8,174.5,500,42.16,42.16,0,max_steps:8 requested_goal:142
+task_6,150,131,19,87.33,279.9,223,500,56.33,56.33,0,max_steps:19 requested_goal:131
+task_7,150,137,13,91.33,284.7,251,500,57.31,57.31,0,max_steps:13 requested_goal:137
+task_8,150,82,68,54.67,448.2,394.5,500,89.87,89.87,0,max_steps:68 requested_goal:82
+task_9,150,143,7,95.33,284.7,267,500,57.29,57.29,0,max_steps:7 requested_goal:143

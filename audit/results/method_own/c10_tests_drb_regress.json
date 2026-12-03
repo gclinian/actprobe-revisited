@@ -1,0 +1,22 @@
+{
+ "created": "2026-11-21 15:33:30 +0800",
+ "tests": [
+  {
+   "test": "three regression runs exit 0",
+   "ok": true,
+   "wall_s": 305,
+   "errs": []
+  },
+  {
+   "test": "c10_regress m = 4 results: old (42329d2) == new without extension == new with extension; Q53 block identical",
+   "ok": true,
+   "d1": null,
+   "d2": null
+  },
+  {
+   "test": "with the extension: m12 block (rows, pairs, DR-B3 tie-break with value / task CI / met) at q .50",
+   "ok": true
+  }
+ ],
+ "all_ok": true
+}

@@ -1,0 +1,42 @@
+{
+ "indep": {
+  "n_configs": 72,
+  "selected": {
+   "config": "indep_pre_logits_1.0_lr1e-4_reg1e-2",
+   "model": "indep",
+   "feat": "pre_logits",
+   "pool": "1.0",
+   "lr": 0.0001,
+   "lambda_reg": 0.01,
+   "distance": NaN,
+   "cumsum": NaN,
+   "paper_val_seen_mean": 0.9014482859717647,
+   "within_val_seen_mean": 0.722339207487057,
+   "n_within_pairs_val_seen_mean": 352.3333333333333,
+   "percall_min_val_seen_mean": 9.553817411263783e-08,
+   "percall_max_val_seen_mean": 1.0000038146972656,
+   "percall_p5_val_seen_mean": 0.0018373392910386126,
+   "percall_p95_val_seen_mean": 1.0,
+   "paper_val_unseen_mean": 0.8021184393524688,
+   "within_val_unseen_mean": 0.5552768296566399,
+   "n_within_pairs_val_unseen_mean": 1058.6666666666667,
+   "percall_min_val_unseen_mean": 0.0,
+   "percall_max_val_unseen_mean": 1.0000038146972656,
+   "percall_p5_val_unseen_mean": 0.022035214041049283,
+   "percall_p95_val_unseen_mean": 1.0,
+   "paper_val_seen_sd": 0.034001964168686755,
+   "paper_val_unseen_sd": 0.07103044921600343,
+   "within_val_seen_sd": 0.05015614710050865,
+   "n_seeds": 3,
+   "collapsed": false
+  },
+  "pearson_paper_vs_within_val_seen": 0.40446402175366714,
+  "spearman_paper_vs_within_val_seen": 0.5520270646702252,
+  "best_within_val_seen": {
+   "config": "indep_pre_logits_mean_lr1e-3_reg1e-3",
+   "paper_val_seen_mean": 0.5777790399986413,
+   "within_val_seen_mean": 0.8428988651854915
+  },
+  "n_collapsed": 51
+ }
+}

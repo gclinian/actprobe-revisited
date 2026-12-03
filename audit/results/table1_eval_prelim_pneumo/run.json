@@ -1,0 +1,32 @@
+{
+  "mode": "evaluate",
+  "benchmarks": [
+    "pi0_libero",
+    "openvla_libero",
+    "groot_robocasa",
+    "pi05_robocasa",
+    "pi05_robocasa_multistage"
+  ],
+  "splits": null,
+  "epochs": null,
+  "config_sha256": "ebe601b11fb1945dc12273dc47ee01972dffae3689b272ff99323624223c1f90",
+  "device": "cpu",
+  "metric": {
+    "name": "AUROC",
+    "mode": "taskmax",
+    "q": 0.25,
+    "positive_label": "failure",
+    "timestamp": "absolute step index / 100",
+    "std_ddof": 0
+  },
+  "command": [
+    "<AUDIT_ROOT>/third_party/actprobe/scripts/reproduce_table1.py",
+    "--output",
+    "<AUDIT_ROOT>/results/table1_eval_prelim_pneumo"
+  ],
+  "source_sha256": {
+    "scripts/reproduce_table1.py": "1dd8d47311e09c88f307d1d6f4a2dc0781e249f6d7eb2171e3b9e571a805c7ce",
+    "scripts/_table1_core.py": "15edc2a619fced1cd2fee1fd8cf00abc8f9002cd147cd0181a8f9404527055ba",
+    "lib_shared/metrics.py": "d5973080a22f8f1e7ff971611a158f5da832334f43c2addbca701fe240639460"
+  }
+}

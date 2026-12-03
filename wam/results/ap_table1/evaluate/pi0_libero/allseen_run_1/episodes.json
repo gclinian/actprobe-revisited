@@ -1,0 +1,722 @@
+[
+  {
+    "audit_id": "task_0/loader_row_41",
+    "task_id": "task_0",
+    "label": 0,
+    "length": 51,
+    "cutoff": 26,
+    "score": 0.23394520580768585
+  },
+  {
+    "audit_id": "task_0/loader_row_42",
+    "task_id": "task_0",
+    "label": 0,
+    "length": 54,
+    "cutoff": 26,
+    "score": 0.2342347502708435
+  },
+  {
+    "audit_id": "task_0/loader_row_20",
+    "task_id": "task_0",
+    "label": 0,
+    "length": 58,
+    "cutoff": 26,
+    "score": 0.2336641401052475
+  },
+  {
+    "audit_id": "task_0/loader_row_2",
+    "task_id": "task_0",
+    "label": 0,
+    "length": 74,
+    "cutoff": 26,
+    "score": 0.23411792516708374
+  },
+  {
+    "audit_id": "task_0/loader_row_33",
+    "task_id": "task_0",
+    "label": 0,
+    "length": 58,
+    "cutoff": 26,
+    "score": 0.23410208523273468
+  },
+  {
+    "audit_id": "task_0/loader_row_31",
+    "task_id": "task_0",
+    "label": 0,
+    "length": 53,
+    "cutoff": 26,
+    "score": 0.233843132853508
+  },
+  {
+    "audit_id": "task_0/loader_row_36",
+    "task_id": "task_0",
+    "label": 1,
+    "length": 104,
+    "cutoff": 26,
+    "score": 0.23404079675674438
+  },
+  {
+    "audit_id": "task_0/loader_row_34",
+    "task_id": "task_0",
+    "label": 1,
+    "length": 104,
+    "cutoff": 26,
+    "score": 0.23391877114772797
+  },
+  {
+    "audit_id": "task_1/loader_row_16",
+    "task_id": "task_1",
+    "label": 0,
+    "length": 45,
+    "cutoff": 26,
+    "score": 0.22669658064842224
+  },
+  {
+    "audit_id": "task_1/loader_row_22",
+    "task_id": "task_1",
+    "label": 0,
+    "length": 51,
+    "cutoff": 26,
+    "score": 0.2281201332807541
+  },
+  {
+    "audit_id": "task_1/loader_row_32",
+    "task_id": "task_1",
+    "label": 0,
+    "length": 76,
+    "cutoff": 26,
+    "score": 0.22575636208057404
+  },
+  {
+    "audit_id": "task_1/loader_row_40",
+    "task_id": "task_1",
+    "label": 0,
+    "length": 52,
+    "cutoff": 26,
+    "score": 0.22601577639579773
+  },
+  {
+    "audit_id": "task_1/loader_row_0",
+    "task_id": "task_1",
+    "label": 0,
+    "length": 51,
+    "cutoff": 26,
+    "score": 0.22708182036876678
+  },
+  {
+    "audit_id": "task_1/loader_row_41",
+    "task_id": "task_1",
+    "label": 0,
+    "length": 62,
+    "cutoff": 26,
+    "score": 0.22653652727603912
+  },
+  {
+    "audit_id": "task_1/loader_row_43",
+    "task_id": "task_1",
+    "label": 0,
+    "length": 54,
+    "cutoff": 26,
+    "score": 0.2268521636724472
+  },
+  {
+    "audit_id": "task_1/loader_row_46",
+    "task_id": "task_1",
+    "label": 0,
+    "length": 57,
+    "cutoff": 26,
+    "score": 0.22812050580978394
+  },
+  {
+    "audit_id": "task_1/loader_row_15",
+    "task_id": "task_1",
+    "label": 1,
+    "length": 104,
+    "cutoff": 26,
+    "score": 0.22688622772693634
+  },
+  {
+    "audit_id": "task_2/loader_row_40",
+    "task_id": "task_2",
+    "label": 0,
+    "length": 59,
+    "cutoff": 26,
+    "score": 0.2924293279647827
+  },
+  {
+    "audit_id": "task_2/loader_row_35",
+    "task_id": "task_2",
+    "label": 0,
+    "length": 51,
+    "cutoff": 26,
+    "score": 0.2884196639060974
+  },
+  {
+    "audit_id": "task_2/loader_row_47",
+    "task_id": "task_2",
+    "label": 0,
+    "length": 51,
+    "cutoff": 26,
+    "score": 0.28905433416366577
+  },
+  {
+    "audit_id": "task_2/loader_row_5",
+    "task_id": "task_2",
+    "label": 0,
+    "length": 46,
+    "cutoff": 26,
+    "score": 0.28851449489593506
+  },
+  {
+    "audit_id": "task_2/loader_row_28",
+    "task_id": "task_2",
+    "label": 0,
+    "length": 58,
+    "cutoff": 26,
+    "score": 0.30663520097732544
+  },
+  {
+    "audit_id": "task_2/loader_row_14",
+    "task_id": "task_2",
+    "label": 1,
+    "length": 104,
+    "cutoff": 26,
+    "score": 0.28815293312072754
+  },
+  {
+    "audit_id": "task_2/loader_row_22",
+    "task_id": "task_2",
+    "label": 1,
+    "length": 104,
+    "cutoff": 26,
+    "score": 0.3029329478740692
+  },
+  {
+    "audit_id": "task_2/loader_row_44",
+    "task_id": "task_2",
+    "label": 1,
+    "length": 104,
+    "cutoff": 26,
+    "score": 0.2885219156742096
+  },
+  {
+    "audit_id": "task_2/loader_row_39",
+    "task_id": "task_2",
+    "label": 1,
+    "length": 104,
+    "cutoff": 26,
+    "score": 0.29966410994529724
+  },
+  {
+    "audit_id": "task_3/loader_row_7",
+    "task_id": "task_3",
+    "label": 0,
+    "length": 53,
+    "cutoff": 14,
+    "score": 0.2344512641429901
+  },
+  {
+    "audit_id": "task_3/loader_row_1",
+    "task_id": "task_3",
+    "label": 0,
+    "length": 44,
+    "cutoff": 14,
+    "score": 0.2335667610168457
+  },
+  {
+    "audit_id": "task_3/loader_row_4",
+    "task_id": "task_3",
+    "label": 0,
+    "length": 46,
+    "cutoff": 14,
+    "score": 0.23430517315864563
+  },
+  {
+    "audit_id": "task_3/loader_row_40",
+    "task_id": "task_3",
+    "label": 0,
+    "length": 43,
+    "cutoff": 14,
+    "score": 0.23443475365638733
+  },
+  {
+    "audit_id": "task_3/loader_row_35",
+    "task_id": "task_3",
+    "label": 0,
+    "length": 45,
+    "cutoff": 14,
+    "score": 0.23514530062675476
+  },
+  {
+    "audit_id": "task_3/loader_row_42",
+    "task_id": "task_3",
+    "label": 0,
+    "length": 43,
+    "cutoff": 14,
+    "score": 0.2351074069738388
+  },
+  {
+    "audit_id": "task_3/loader_row_38",
+    "task_id": "task_3",
+    "label": 0,
+    "length": 45,
+    "cutoff": 14,
+    "score": 0.23455321788787842
+  },
+  {
+    "audit_id": "task_3/loader_row_2",
+    "task_id": "task_3",
+    "label": 0,
+    "length": 46,
+    "cutoff": 14,
+    "score": 0.2350677251815796
+  },
+  {
+    "audit_id": "task_3/loader_row_16",
+    "task_id": "task_3",
+    "label": 1,
+    "length": 54,
+    "cutoff": 14,
+    "score": 0.2348301112651825
+  },
+  {
+    "audit_id": "task_4/loader_row_34",
+    "task_id": "task_4",
+    "label": 0,
+    "length": 47,
+    "cutoff": 26,
+    "score": 0.26279720664024353
+  },
+  {
+    "audit_id": "task_4/loader_row_5",
+    "task_id": "task_4",
+    "label": 0,
+    "length": 43,
+    "cutoff": 26,
+    "score": 0.26095080375671387
+  },
+  {
+    "audit_id": "task_4/loader_row_18",
+    "task_id": "task_4",
+    "label": 0,
+    "length": 46,
+    "cutoff": 26,
+    "score": 0.26135608553886414
+  },
+  {
+    "audit_id": "task_4/loader_row_14",
+    "task_id": "task_4",
+    "label": 0,
+    "length": 46,
+    "cutoff": 26,
+    "score": 0.26116734743118286
+  },
+  {
+    "audit_id": "task_4/loader_row_43",
+    "task_id": "task_4",
+    "label": 0,
+    "length": 52,
+    "cutoff": 26,
+    "score": 0.26120418310165405
+  },
+  {
+    "audit_id": "task_4/loader_row_31",
+    "task_id": "task_4",
+    "label": 0,
+    "length": 55,
+    "cutoff": 26,
+    "score": 0.2614726126194
+  },
+  {
+    "audit_id": "task_4/loader_row_9",
+    "task_id": "task_4",
+    "label": 1,
+    "length": 104,
+    "cutoff": 26,
+    "score": 0.26147985458374023
+  },
+  {
+    "audit_id": "task_4/loader_row_17",
+    "task_id": "task_4",
+    "label": 1,
+    "length": 48,
+    "cutoff": 26,
+    "score": 0.2613852918148041
+  },
+  {
+    "audit_id": "task_4/loader_row_26",
+    "task_id": "task_4",
+    "label": 1,
+    "length": 104,
+    "cutoff": 26,
+    "score": 0.2611810863018036
+  },
+  {
+    "audit_id": "task_5/loader_row_12",
+    "task_id": "task_5",
+    "label": 0,
+    "length": 32,
+    "cutoff": 26,
+    "score": 0.23824618756771088
+  },
+  {
+    "audit_id": "task_5/loader_row_23",
+    "task_id": "task_5",
+    "label": 0,
+    "length": 31,
+    "cutoff": 26,
+    "score": 0.2378922551870346
+  },
+  {
+    "audit_id": "task_5/loader_row_14",
+    "task_id": "task_5",
+    "label": 0,
+    "length": 58,
+    "cutoff": 26,
+    "score": 0.23808729648590088
+  },
+  {
+    "audit_id": "task_5/loader_row_0",
+    "task_id": "task_5",
+    "label": 0,
+    "length": 35,
+    "cutoff": 26,
+    "score": 0.23811760544776917
+  },
+  {
+    "audit_id": "task_5/loader_row_6",
+    "task_id": "task_5",
+    "label": 0,
+    "length": 43,
+    "cutoff": 26,
+    "score": 0.2380727380514145
+  },
+  {
+    "audit_id": "task_5/loader_row_32",
+    "task_id": "task_5",
+    "label": 0,
+    "length": 44,
+    "cutoff": 26,
+    "score": 0.23792965710163116
+  },
+  {
+    "audit_id": "task_5/loader_row_30",
+    "task_id": "task_5",
+    "label": 0,
+    "length": 46,
+    "cutoff": 26,
+    "score": 0.2388232946395874
+  },
+  {
+    "audit_id": "task_5/loader_row_33",
+    "task_id": "task_5",
+    "label": 1,
+    "length": 104,
+    "cutoff": 26,
+    "score": 0.237897589802742
+  },
+  {
+    "audit_id": "task_5/loader_row_8",
+    "task_id": "task_5",
+    "label": 1,
+    "length": 104,
+    "cutoff": 26,
+    "score": 0.23795898258686066
+  },
+  {
+    "audit_id": "task_6/loader_row_37",
+    "task_id": "task_6",
+    "label": 0,
+    "length": 46,
+    "cutoff": 26,
+    "score": 0.2570122182369232
+  },
+  {
+    "audit_id": "task_6/loader_row_35",
+    "task_id": "task_6",
+    "label": 0,
+    "length": 59,
+    "cutoff": 26,
+    "score": 0.25706803798675537
+  },
+  {
+    "audit_id": "task_6/loader_row_47",
+    "task_id": "task_6",
+    "label": 0,
+    "length": 44,
+    "cutoff": 26,
+    "score": 0.25694864988327026
+  },
+  {
+    "audit_id": "task_6/loader_row_9",
+    "task_id": "task_6",
+    "label": 0,
+    "length": 49,
+    "cutoff": 26,
+    "score": 0.2571021318435669
+  },
+  {
+    "audit_id": "task_6/loader_row_0",
+    "task_id": "task_6",
+    "label": 0,
+    "length": 49,
+    "cutoff": 26,
+    "score": 0.25695765018463135
+  },
+  {
+    "audit_id": "task_6/loader_row_28",
+    "task_id": "task_6",
+    "label": 0,
+    "length": 55,
+    "cutoff": 26,
+    "score": 0.2566911280155182
+  },
+  {
+    "audit_id": "task_6/loader_row_38",
+    "task_id": "task_6",
+    "label": 1,
+    "length": 45,
+    "cutoff": 26,
+    "score": 0.25687822699546814
+  },
+  {
+    "audit_id": "task_6/loader_row_29",
+    "task_id": "task_6",
+    "label": 1,
+    "length": 104,
+    "cutoff": 26,
+    "score": 0.25715044140815735
+  },
+  {
+    "audit_id": "task_6/loader_row_15",
+    "task_id": "task_6",
+    "label": 1,
+    "length": 104,
+    "cutoff": 26,
+    "score": 0.2571848928928375
+  },
+  {
+    "audit_id": "task_6/loader_row_13",
+    "task_id": "task_6",
+    "label": 1,
+    "length": 104,
+    "cutoff": 26,
+    "score": 0.2572556734085083
+  },
+  {
+    "audit_id": "task_7/loader_row_37",
+    "task_id": "task_7",
+    "label": 0,
+    "length": 48,
+    "cutoff": 25,
+    "score": 0.22532214224338531
+  },
+  {
+    "audit_id": "task_7/loader_row_24",
+    "task_id": "task_7",
+    "label": 0,
+    "length": 48,
+    "cutoff": 25,
+    "score": 0.22509905695915222
+  },
+  {
+    "audit_id": "task_7/loader_row_13",
+    "task_id": "task_7",
+    "label": 0,
+    "length": 53,
+    "cutoff": 25,
+    "score": 0.22470052540302277
+  },
+  {
+    "audit_id": "task_7/loader_row_11",
+    "task_id": "task_7",
+    "label": 0,
+    "length": 97,
+    "cutoff": 25,
+    "score": 0.23127780854701996
+  },
+  {
+    "audit_id": "task_7/loader_row_34",
+    "task_id": "task_7",
+    "label": 0,
+    "length": 61,
+    "cutoff": 25,
+    "score": 0.22536860406398773
+  },
+  {
+    "audit_id": "task_7/loader_row_23",
+    "task_id": "task_7",
+    "label": 0,
+    "length": 66,
+    "cutoff": 25,
+    "score": 0.22512474656105042
+  },
+  {
+    "audit_id": "task_7/loader_row_27",
+    "task_id": "task_7",
+    "label": 0,
+    "length": 54,
+    "cutoff": 25,
+    "score": 0.22577176988124847
+  },
+  {
+    "audit_id": "task_7/loader_row_40",
+    "task_id": "task_7",
+    "label": 0,
+    "length": 51,
+    "cutoff": 25,
+    "score": 0.22512614727020264
+  },
+  {
+    "audit_id": "task_8/loader_row_44",
+    "task_id": "task_8",
+    "label": 0,
+    "length": 76,
+    "cutoff": 26,
+    "score": 0.4716068506240845
+  },
+  {
+    "audit_id": "task_8/loader_row_19",
+    "task_id": "task_8",
+    "label": 1,
+    "length": 104,
+    "cutoff": 26,
+    "score": 0.48116448521614075
+  },
+  {
+    "audit_id": "task_8/loader_row_2",
+    "task_id": "task_8",
+    "label": 1,
+    "length": 104,
+    "cutoff": 26,
+    "score": 0.4805540442466736
+  },
+  {
+    "audit_id": "task_8/loader_row_27",
+    "task_id": "task_8",
+    "label": 1,
+    "length": 104,
+    "cutoff": 26,
+    "score": 0.48279881477355957
+  },
+  {
+    "audit_id": "task_8/loader_row_31",
+    "task_id": "task_8",
+    "label": 1,
+    "length": 104,
+    "cutoff": 26,
+    "score": 0.48216554522514343
+  },
+  {
+    "audit_id": "task_8/loader_row_48",
+    "task_id": "task_8",
+    "label": 1,
+    "length": 104,
+    "cutoff": 26,
+    "score": 0.47575148940086365
+  },
+  {
+    "audit_id": "task_8/loader_row_30",
+    "task_id": "task_8",
+    "label": 1,
+    "length": 104,
+    "cutoff": 26,
+    "score": 0.49052757024765015
+  },
+  {
+    "audit_id": "task_8/loader_row_7",
+    "task_id": "task_8",
+    "label": 1,
+    "length": 104,
+    "cutoff": 26,
+    "score": 0.4649119973182678
+  },
+  {
+    "audit_id": "task_8/loader_row_21",
+    "task_id": "task_8",
+    "label": 1,
+    "length": 104,
+    "cutoff": 26,
+    "score": 0.4906015694141388
+  },
+  {
+    "audit_id": "task_9/loader_row_45",
+    "task_id": "task_9",
+    "label": 0,
+    "length": 64,
+    "cutoff": 26,
+    "score": 0.2546944320201874
+  },
+  {
+    "audit_id": "task_9/loader_row_6",
+    "task_id": "task_9",
+    "label": 0,
+    "length": 52,
+    "cutoff": 26,
+    "score": 0.256155788898468
+  },
+  {
+    "audit_id": "task_9/loader_row_21",
+    "task_id": "task_9",
+    "label": 0,
+    "length": 53,
+    "cutoff": 26,
+    "score": 0.2555028796195984
+  },
+  {
+    "audit_id": "task_9/loader_row_25",
+    "task_id": "task_9",
+    "label": 0,
+    "length": 48,
+    "cutoff": 26,
+    "score": 0.2545851171016693
+  },
+  {
+    "audit_id": "task_9/loader_row_37",
+    "task_id": "task_9",
+    "label": 0,
+    "length": 53,
+    "cutoff": 26,
+    "score": 0.25583016872406006
+  },
+  {
+    "audit_id": "task_9/loader_row_43",
+    "task_id": "task_9",
+    "label": 0,
+    "length": 49,
+    "cutoff": 26,
+    "score": 0.2561359107494354
+  },
+  {
+    "audit_id": "task_9/loader_row_13",
+    "task_id": "task_9",
+    "label": 0,
+    "length": 57,
+    "cutoff": 26,
+    "score": 0.2544398903846741
+  },
+  {
+    "audit_id": "task_9/loader_row_4",
+    "task_id": "task_9",
+    "label": 1,
+    "length": 55,
+    "cutoff": 26,
+    "score": 0.2537473738193512
+  },
+  {
+    "audit_id": "task_9/loader_row_27",
+    "task_id": "task_9",
+    "label": 1,
+    "length": 104,
+    "cutoff": 26,
+    "score": 0.2558833360671997
+  },
+  {
+    "audit_id": "task_9/loader_row_8",
+    "task_id": "task_9",
+    "label": 1,
+    "length": 104,
+    "cutoff": 26,
+    "score": 0.25508493185043335
+  }
+]

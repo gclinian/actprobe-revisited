@@ -1,0 +1,118 @@
+{
+  "history": [
+    {
+      "epoch": 5,
+      "validation_auc": 57.79727095516569,
+      "best_epoch": 5
+    },
+    {
+      "epoch": 10,
+      "validation_auc": 66.47173489278752,
+      "best_epoch": 10
+    },
+    {
+      "epoch": 15,
+      "validation_auc": 66.8615984405458,
+      "best_epoch": 15
+    },
+    {
+      "epoch": 20,
+      "validation_auc": 71.05263157894737,
+      "best_epoch": 20
+    },
+    {
+      "epoch": 25,
+      "validation_auc": 72.12475633528265,
+      "best_epoch": 25
+    },
+    {
+      "epoch": 30,
+      "validation_auc": 76.7056530214425,
+      "best_epoch": 30
+    },
+    {
+      "epoch": 35,
+      "validation_auc": 76.3157894736842,
+      "best_epoch": 30
+    },
+    {
+      "epoch": 40,
+      "validation_auc": 78.75243664717348,
+      "best_epoch": 40
+    },
+    {
+      "epoch": 45,
+      "validation_auc": 79.72709551656921,
+      "best_epoch": 45
+    },
+    {
+      "epoch": 50,
+      "validation_auc": 80.70175438596492,
+      "best_epoch": 50
+    },
+    {
+      "epoch": 55,
+      "validation_auc": 78.55750487329435,
+      "best_epoch": 50
+    },
+    {
+      "epoch": 60,
+      "validation_auc": 82.35867446393762,
+      "best_epoch": 60
+    },
+    {
+      "epoch": 65,
+      "validation_auc": 79.43469785575049,
+      "best_epoch": 60
+    },
+    {
+      "epoch": 70,
+      "validation_auc": 78.94736842105263,
+      "best_epoch": 60
+    },
+    {
+      "epoch": 75,
+      "validation_auc": 79.72709551656921,
+      "best_epoch": 60
+    },
+    {
+      "epoch": 80,
+      "validation_auc": 80.11695906432747,
+      "best_epoch": 60
+    },
+    {
+      "epoch": 85,
+      "validation_auc": 79.82456140350877,
+      "best_epoch": 60
+    },
+    {
+      "epoch": 90,
+      "validation_auc": 78.94736842105263,
+      "best_epoch": 60
+    },
+    {
+      "epoch": 95,
+      "validation_auc": 80.31189083820664,
+      "best_epoch": 60
+    },
+    {
+      "epoch": 100,
+      "validation_auc": 80.31189083820664,
+      "best_epoch": 60
+    },
+    {
+      "epoch": 105,
+      "validation_auc": 82.16374269005847,
+      "best_epoch": 60
+    },
+    {
+      "epoch": 110,
+      "validation_auc": 81.3840155945419,
+      "best_epoch": 60
+    }
+  ],
+  "finished": true,
+  "selected_epoch": 60,
+  "epochs_run": 110,
+  "elapsed_seconds": 1273.5425007790327
+}

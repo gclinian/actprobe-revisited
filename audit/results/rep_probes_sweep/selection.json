@@ -1,0 +1,213 @@
+{
+ "rules": {
+  "S1": "validation same-task at-risk AUROC, q = 0.25",
+  "S2": "validation matched-pair share, q = 0.25",
+  "S3": "SAFE's rule: validation falert_early_roc_auc (pooled)"
+ },
+ "use_S2": true,
+ "selection": {
+  "S1": {
+   "global_config": "lr1e-5_reg1e-1",
+   "global_value": 0.6866095314349085,
+   "global_n_tied": 1,
+   "global_tied": [
+    "lr1e-5_reg1e-1"
+   ],
+   "per_fold": {
+    "seen_0": {
+     "config": "lr3e-4_reg1e-1",
+     "value": 0.7604875283446711,
+     "n_tied": 1,
+     "tied": [
+      "lr3e-4_reg1e-1"
+     ]
+    },
+    "seen_1": {
+     "config": "lr1e-5_reg1e-1",
+     "value": 0.7359400107123728,
+     "n_tied": 1,
+     "tied": [
+      "lr1e-5_reg1e-1"
+     ]
+    },
+    "seen_2": {
+     "config": "lr1e-3_reg1e-1",
+     "value": 0.673876404494382,
+     "n_tied": 1,
+     "tied": [
+      "lr1e-3_reg1e-1"
+     ]
+    },
+    "seen_3": {
+     "config": "lr1e-3_reg1e-3",
+     "value": 0.6875337290879655,
+     "n_tied": 1,
+     "tied": [
+      "lr1e-3_reg1e-3"
+     ]
+    },
+    "seen_4": {
+     "config": "lr1e-4_reg1e-3",
+     "value": 0.7414512093411176,
+     "n_tied": 1,
+     "tied": [
+      "lr1e-4_reg1e-3"
+     ]
+    }
+   },
+   "fold_means": {
+    "lr1e-5_reg1e-3": 0.6746203309952861,
+    "lr1e-5_reg1e-2": 0.6750538183012212,
+    "lr1e-5_reg1e-1": 0.6866095314349085,
+    "lr1e-4_reg1e-3": 0.6431814403033567,
+    "lr1e-4_reg1e-2": 0.6402518126610939,
+    "lr1e-4_reg1e-1": 0.6514849122389834,
+    "lr3e-4_reg1e-3": 0.6407651485213184,
+    "lr3e-4_reg1e-2": 0.6457818521419376,
+    "lr3e-4_reg1e-1": 0.646172744682995,
+    "lr1e-3_reg1e-3": 0.6449808473857264,
+    "lr1e-3_reg1e-2": 0.63856396648096,
+    "lr1e-3_reg1e-1": 0.649976828606599
+   }
+  },
+  "S2": {
+   "global_config": "lr1e-5_reg1e-1",
+   "global_value": 0.6086271692296561,
+   "global_n_tied": 1,
+   "global_tied": [
+    "lr1e-5_reg1e-1"
+   ],
+   "per_fold": {
+    "seen_0": {
+     "config": "lr1e-3_reg1e-1",
+     "value": 0.6585365853658537,
+     "n_tied": 1,
+     "tied": [
+      "lr1e-3_reg1e-1"
+     ]
+    },
+    "seen_1": {
+     "config": "lr1e-3_reg1e-2",
+     "value": 0.6861702127659575,
+     "n_tied": 1,
+     "tied": [
+      "lr1e-3_reg1e-2"
+     ]
+    },
+    "seen_2": {
+     "config": "lr1e-5_reg1e-2",
+     "value": 0.5824742268041238,
+     "n_tied": 3,
+     "tied": [
+      "lr1e-5_reg1e-2",
+      "lr1e-5_reg1e-1",
+      "lr1e-3_reg1e-1"
+     ]
+    },
+    "seen_3": {
+     "config": "lr1e-4_reg1e-3",
+     "value": 0.5911330049261084,
+     "n_tied": 1,
+     "tied": [
+      "lr1e-4_reg1e-3"
+     ]
+    },
+    "seen_4": {
+     "config": "lr1e-5_reg1e-1",
+     "value": 0.6145833333333334,
+     "n_tied": 1,
+     "tied": [
+      "lr1e-5_reg1e-1"
+     ]
+    }
+   },
+   "fold_means": {
+    "lr1e-5_reg1e-3": 0.595343066573861,
+    "lr1e-5_reg1e-2": 0.6074408375400632,
+    "lr1e-5_reg1e-1": 0.6086271692296561,
+    "lr1e-4_reg1e-3": 0.5752291545645797,
+    "lr1e-4_reg1e-2": 0.5734938814478714,
+    "lr1e-4_reg1e-1": 0.5859521449281908,
+    "lr3e-4_reg1e-3": 0.5471682803571581,
+    "lr3e-4_reg1e-2": 0.6017206225003935,
+    "lr3e-4_reg1e-1": 0.5845177692525615,
+    "lr1e-3_reg1e-3": 0.56051085080804,
+    "lr1e-3_reg1e-2": 0.5930283780446649,
+    "lr1e-3_reg1e-1": 0.5861199863867608
+   }
+  },
+  "S3": {
+   "global_config": "lr1e-5_reg1e-3",
+   "global_value": 0.8797970865676896,
+   "global_n_tied": 1,
+   "global_tied": [
+    "lr1e-5_reg1e-3"
+   ],
+   "per_fold": {
+    "seen_0": {
+     "config": "lr1e-5_reg1e-3",
+     "value": 0.861032818993933,
+     "n_tied": 1,
+     "tied": [
+      "lr1e-5_reg1e-3"
+     ]
+    },
+    "seen_1": {
+     "config": "lr1e-5_reg1e-3",
+     "value": 0.8787820512820512,
+     "n_tied": 1,
+     "tied": [
+      "lr1e-5_reg1e-3"
+     ]
+    },
+    "seen_2": {
+     "config": "lr1e-5_reg1e-3",
+     "value": 0.8911999458874459,
+     "n_tied": 1,
+     "tied": [
+      "lr1e-5_reg1e-3"
+     ]
+    },
+    "seen_3": {
+     "config": "lr1e-4_reg1e-3",
+     "value": 0.8777182582996088,
+     "n_tied": 1,
+     "tied": [
+      "lr1e-4_reg1e-3"
+     ]
+    },
+    "seen_4": {
+     "config": "lr1e-4_reg1e-3",
+     "value": 0.8956006382493731,
+     "n_tied": 1,
+     "tied": [
+      "lr1e-4_reg1e-3"
+     ]
+    }
+   },
+   "fold_means": {
+    "lr1e-5_reg1e-3": 0.8797970865676896,
+    "lr1e-5_reg1e-2": 0.8787015162356753,
+    "lr1e-5_reg1e-1": 0.8751933484180467,
+    "lr1e-4_reg1e-3": 0.8724842932239781,
+    "lr1e-4_reg1e-2": 0.8735643188637272,
+    "lr1e-4_reg1e-1": 0.8732285507869649,
+    "lr3e-4_reg1e-3": 0.870020825395174,
+    "lr3e-4_reg1e-2": 0.8711070294903254,
+    "lr3e-4_reg1e-1": 0.8729431061736166,
+    "lr1e-3_reg1e-3": 0.8666264992849472,
+    "lr1e-3_reg1e-2": 0.8621557928556565,
+    "lr1e-3_reg1e-1": 0.8693179283195651
+   }
+  }
+ },
+ "step_index_S3": {
+  "seen_0": 0.6561330594436217,
+  "seen_1": 0.6571153846153845,
+  "seen_2": 0.6776751893939394,
+  "seen_3": 0.6834058202213229,
+  "seen_4": 0.6985411442899475
+ },
+ "S2_rule": "S2 used only if every fold has >= 100 validation pairs from >= 20 mixed scenes",
+ "seconds": 7
+}

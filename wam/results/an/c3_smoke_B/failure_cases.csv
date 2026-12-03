@@ -1,0 +1,25 @@
+key,task,init,length_calls,length_env,detector,norm,n_models,a_first_call,a_first_step,a_models_alarm,b_first_call,b_first_step,b_share_alarm,pct_rank_window_max
+libero_10/3|seed0|init0,task_3,0,65,520,actprobe from pi0_bundled,dst,3,21,168,3,22,176,1,0
+libero_10/4|seed0|init1,task_4,1,65,520,actprobe from pi0_bundled,dst,3,0,0,3,9,72,1,100
+libero_10/9|seed0|init0,task_9,0,65,520,actprobe from pi0_bundled,dst,3,11,88,3,11,88,1,100
+libero_10/3|seed0|init0,task_3,0,65,520,actprobe from pi0_bundled,src,3,inf,inf,0,inf,inf,0,0
+libero_10/4|seed0|init1,task_4,1,65,520,actprobe from pi0_bundled,src,3,14,112,3,46,368,1,100
+libero_10/9|seed0|init0,task_9,0,65,520,actprobe from pi0_bundled,src,3,52,416,3,inf,inf,0.4,100
+libero_10/3|seed0|init0,task_3,0,65,520,actprobe from pi0_released,dst,15,19,152,15,21,168,1,0
+libero_10/4|seed0|init1,task_4,1,65,520,actprobe from pi0_released,dst,15,5,40,15,9,72,1,100
+libero_10/9|seed0|init0,task_9,0,65,520,actprobe from pi0_released,dst,15,10,80,15,11,88,1,100
+libero_10/3|seed0|init0,task_3,0,65,520,actprobe from pi0_released,src,15,23,184,12,26,208,0.673333,0
+libero_10/4|seed0|init1,task_4,1,65,520,actprobe from pi0_released,src,15,15,120,15,18,144,1,100
+libero_10/9|seed0|init0,task_9,0,65,520,actprobe from pi0_released,src,15,18,144,15,18,144,1,100
+libero_10/3|seed0|init0,task_3,0,65,520,actprobe from smolvla_lw,dst,15,21,168,15,22,176,0.95,0
+libero_10/4|seed0|init1,task_4,1,65,520,actprobe from smolvla_lw,dst,15,5,40,15,9,72,1,100
+libero_10/9|seed0|init0,task_9,0,65,520,actprobe from smolvla_lw,dst,15,11,88,15,18,144,1,100
+libero_10/3|seed0|init0,task_3,0,65,520,actprobe from smolvla_lw,src,15,21,168,15,22,176,0.87,0
+libero_10/4|seed0|init1,task_4,1,65,520,actprobe from smolvla_lw,src,15,5,40,15,9,72,1,100
+libero_10/9|seed0|init0,task_9,0,65,520,actprobe from smolvla_lw,src,15,11,88,15,11,88,1,100
+libero_10/3|seed0|init0,task_3,0,65,520,stac (a: threshold of pi0_released),-,1,21,168,1,21,168,1,0
+libero_10/3|seed0|init0,task_3,0,65,520,stac (a: threshold of smolvla_lw),-,1,19,152,1,21,168,1,0
+libero_10/4|seed0|init1,task_4,1,65,520,stac (a: threshold of pi0_released),-,1,13,104,1,9,72,1,100
+libero_10/4|seed0|init1,task_4,1,65,520,stac (a: threshold of smolvla_lw),-,1,9,72,1,9,72,1,100
+libero_10/9|seed0|init0,task_9,0,65,520,stac (a: threshold of pi0_released),-,1,18,144,1,11,88,1,100
+libero_10/9|seed0|init0,task_9,0,65,520,stac (a: threshold of smolvla_lw),-,1,11,88,1,11,88,1,100

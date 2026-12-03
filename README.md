@@ -1,0 +1,193 @@
+# Revisiting ActProbe: what do early failure detectors for robot policies actually measure?
+
+## What this is
+
+Code and result tables for a study of early failure detectors for generative robot policies. The study starts from
+ActProbe ([arXiv:2606.08508](https://arxiv.org/abs/2606.08508)) and SAFE
+([arXiv:2506.09937](https://arxiv.org/abs/2506.09937)). It has four parts:
+
+1. **Reproduction and evaluation audit.** Reproduction of ActProbe's Table 1 with its released code and data, and an
+   audit of the evaluation protocol of ActProbe and SAFE: how much of the pooled early-detection AUROC a per-task
+   failure-rate lookup table already explains, and what remains among rollouts of the same task.
+2. **Replicated-scene rollouts.** Our own rollouts of SmolVLA, π0 and π0.5 on LIBERO with every action chunk recorded,
+   including exact replicates of the same scene with different noise seeds, perturbed scenes and re-planning variants.
+3. **The LEVELS detector.** A detector built as a shrunk stack of evidence members plus an explicit task prior
+   (`stack_shrunk`, `levels_v2` in the code), evaluated on ActProbe's released data, on our rollouts and on SAFE's
+   rollouts.
+4. **ActProbe on world-action models.** ActProbe's features and detector applied to world-action models
+   (Cosmos3-Edge, Light-WAM) and compared with vision-language-action policies in the same rollout harness.
+
+## Headline findings
+
+<!-- HEADLINE_FINDINGS -->
+
+## Repository layout
+
+```
+audit/                 parts 1-3 (one "run directory"; the code expects to be run from here)
+  src/                 Python packages: apdata, aprollout (rollout harness), gpuguard, method, method_own,
+                       method_safe (LEVELS and references), safe_patched (two patched SAFE files), vlafd
+  scripts/             experiment, analysis, audit and figure scripts (about 525 files)
+  env.sh               analysis environment; env_rollout.sh: rollout environment
+  results/             small summary tables (*.md, *.csv, *.json under 300 KB) behind the reported numbers
+  figures/             figures (png + pdf)
+  results.tsv          ledger of experiments
+  predictions.tsv      predictions registered before the results, with verdicts
+  RELATED_WORK.md      related work notes
+wam/                   part 4: files to overlay on the ActProbe repository (see wam/UPSTREAM.md)
+  wm/ wm_an/ wm_cp/ wm_lw/ wm_uva/   rollout harnesses and the analysis pipeline
+  scripts/             launchers, environment builders, analysis and number-audit scripts
+  results/ figures/    summary tables and figures; results.tsv, predictions.tsv
+  README_WAM.md        the authors' original usage notes for this part
+docs/                  report and poster (added separately)
+NOTICE.md              third-party code and licenses
+```
+
+Not in this repository: rollout data, model weights, per-episode dumps, logs, the working journals and the paper
+drafts. Several result tables and scripts refer to such files (`data/`, `logs/`, `scratch/`, `rounds/`, `paper/`,
+`JOURNAL.md`, `REPORT.md`, `DECISIONS.md`). In text and data files, the original absolute paths were replaced by the
+placeholders `<AUDIT_ROOT>` and `<WAM_ROOT>`.
+
+## Requirements and setup
+
+Everything was run on Linux with NVIDIA GPUs, `tmux`, conda (miniforge) and `uv`. Rollouts need a GPU and EGL
+rendering. Most analysis scripts need only a CPU.
+
+### Paths
+
+| Variable | Meaning | Default |
+|---|---|---|
+| `ACTPROBE_AUDIT_ROOT` | run directory of parts 1-3 | the `audit/` directory of the checkout |
+| `ACTPROBE_SIBLING_ROOT` | directory of an earlier project whose rollouts a few scripts read (`expB_*`, `vlafd`) | `<audit root>/../vla-language-failure-detection` |
+| `WM_REPO` | part 4: ActProbe checkout with the `wam/` overlay | location of `wm_env.sh` |
+| `WM_RUN` | part 4: run directory (environments, caches, data, logs, `third_party/`) | `$WM_REPO/../..` |
+| `CONDA_ROOT`, `CONDA_EXE`, `UV` | conda installation, conda and uv executables used by the environment scripts | `$HOME/miniforge3`, `conda`, `uv` |
+
+The code writes caches, logs, data and environments inside the run directory. Use a path without spaces.
+
+### Parts 1-3 (`audit/`)
+
+The code expects these directories under `audit/`. None of them is shipped.
+
+| Directory | Content | Source |
+|---|---|---|
+| `third_party/actprobe` | ActProbe code with its released features, partitions and checkpoints | https://github.com/air-embodied-brain/actprobe at commit `bcdd52d` |
+| `third_party/SAFE` | SAFE code | https://github.com/vla-safe/SAFE at commit `b8e31df` |
+| `third_party/VLA-CF` | LIBERO-CF task files (used by the rollout harness) | https://github.com/yuffish/VLA-CF at commit `8280a50` |
+| `data/safe/` | SAFE's released rollouts | link in SAFE's README; `scripts/safeown_download.py <drive_file_id> <output_path>` |
+| `models/`, `cache/hf` | policy checkpoints `lerobot/smolvla_libero`, `lerobot/pi0_libero_finetuned_v044`, `lerobot/pi05_libero_finetuned_v044`; embedding model `Qwen/Qwen3-Embedding-0.6B` | Hugging Face |
+| `data/smolvla_nominal`, `data/pi0_nominal`, `data/pi05_nominal` | our rollouts | produced by the campaigns of part 2 |
+| `env/` | analysis environment (conda prefix, activated by `env.sh`) | no build script exists in the sources; ActProbe's `requirements-table1.txt` lists the packages its Table-1 code needs |
+| `env_rollout/` | rollout environment | `bash src/aprollout/build_env.sh`: Python 3.12.16 and `src/aprollout/requirements_pinned.txt` (LeRobot 0.7.0, torch 2.10.0, MuJoCo 3.8.1, robosuite 1.4.0, hf-libero 0.1.5) |
+
+The rollout harness reads LIBERO task files, initial states and assets from the LIBERO-CF checkout
+(`src/vlafd/rollout.py`, `write_libero_config`). `source env.sh` (analysis) or
+`source env_rollout.sh` (rollouts) before running a script; both put every cache inside the run directory.
+
+### Part 4 (`wam/`)
+
+`wam/` holds only the files that we added to the ActProbe repository. Overlay them on ActProbe commit `bcdd52d` as
+described in [`wam/UPSTREAM.md`](wam/UPSTREAM.md), then `source wm_env.sh`. Environments are built by scripts:
+
+| Environment | Build script | Content |
+|---|---|---|
+| `env_ap` | `scripts/ap_install_env.sh` | Python 3.11, CPU torch 2.10.0, ActProbe's `requirements-table1.txt` |
+| `env_lerobot` | `scripts/wm_c3_build_env.sh` | Python 3.12.16, LeRobot 0.7.0, MuJoCo 3.8.1 (`scripts/wm_c3_requirements_pinned.txt`) |
+| `env_lw` | `scripts/wm_lw_build_env.sh` | Python 3.10.20, Light-WAM's pins, MuJoCo 3.3.2 |
+| `env_uva` | `scripts/wm_uva_build_env.sh` | Python 3.9 (prepared, not used for results) |
+
+Downloads: `scripts/wm_c3_download_ckpt.sh` (`lerobot/Cosmos3-Edge-Policy-LIBERO_10`),
+`scripts/wm_lw_download_weights.sh` (Light-WAM weights, pinned revisions), a Light-WAM checkout
+(https://github.com/L1ziang/Light-WAM, commit `db7d05e`) and a LIBERO checkout under `$WM_RUN/third_party/`.
+
+## Entry points
+
+Usage lines are in the header of each script. The scripts below are the starting points; most other scripts are
+steps of these pipelines, number audits (`audit*`, `lead_check*`) or one-off checks.
+
+### 1. Reproduction and evaluation audit (`audit/`)
+
+- `scripts/launch_table1_train.sh`, `scripts/train_seeded.py`, `scripts/make_table1.py`: ActProbe's Table 1 with the
+  official code (bundled checkpoints and retraining with several seeds).
+- `scripts/audit_launch.py` (jobs: `scripts/audit_train.py`): input-masked ActProbe variants and non-learned
+  baselines on the official Table-1 cells.
+- `scripts/cv_launch.py` (jobs: `scripts/cv_train.py`), then `scripts/cv_metrics.py`, `scripts/cv_bootstrap.py`,
+  `scripts/cv_alarms.py`, `scripts/cv_summary.py`: cross-validated folds with the pooled and the same-task metric.
+- `scripts/hs_launch.py`: the hidden-state baselines of the ActProbe release on the same folds.
+- `scripts/rl_pipeline.sh`: run-level evidence models. `scripts/acct_model.py`: accounting model that links per-task
+  failure rates, same-task evidence and the pooled AUROC.
+- `scripts/opv_analysis.py`, `scripts/opv_extra.py`: operational value of a task gate, a pre-execution predictor and
+  a run-level monitor.
+- `scripts/safeown_*.py`: the same audit on SAFE's released rollouts (training with `scripts/safeown_safe_train.py`).
+- `scripts/fig_<name>.py`: figures (`source env.sh && python scripts/fig_<name>.py`; shared code in
+  `scripts/fig_common.py`).
+
+### 2. Replicated-scene rollouts (`audit/`)
+
+- `src/aprollout/campaign.sh start [name] [preset]` (SmolVLA), `src/aprollout/campaign_pi0.sh`,
+  `src/aprollout/campaign_pi05.sh`: resumable rollout campaigns in tmux. The rollout modules are
+  `aprollout.rollout_nominal`, `rollout_pi0`, `rollout_pi05`, `rollout_perturb`, `rollout_perturb_rep`,
+  `rollout_replan`, `rollout_sensor`.
+- `scripts/own_pipeline.sh`, `scripts/ownaudit_pipeline.sh`: dataset, failure labels and the evaluation audit on our
+  own rollouts.
+- `scripts/rep_pipeline.sh`, `scripts/rep_pi0_pipeline.sh`, `scripts/rep_pi05_pipeline.sh`: analysis of replicates.
+- `scripts/perturb_pipeline.sh`, `scripts/perturb_rep_pipeline.sh`, `scripts/sensor_pipeline.sh`,
+  `scripts/replan_pipeline.sh`, `scripts/pre_pipeline.sh`: perturbed scenes, image noise, re-planning and
+  pre-execution failure predictors.
+
+### 3. LEVELS (`audit/`)
+
+- Definition: `src/method/variants/v2.py` (`StackShrunk`, variant `stack_shrunk`) and
+  `src/method/variants/m1_levels.py` (`LevelsV2`, variant `levels_v2`); task prior and calibration in
+  `src/method/features.py`.
+- ActProbe's released data: `scripts/m_eval.py`, `scripts/m_eval_table1.py` (first version) and `scripts/m1_eval.py`,
+  `scripts/m1_eval_table1.py` (`levels_v2`). Development screens: `scripts/m_screen*.py`, `scripts/m1_screen_v3.py`.
+- Our rollouts: `src/method_own/`, `scripts/e3_eval.py`, `scripts/r9_eval.py`.
+- SAFE's rollouts: `src/method_safe/`, `scripts/e2_eval.py`.
+
+### 4. World-action models (`wam/`, after the overlay)
+
+- Rollouts: `scripts/wm_c3_campaign.sh A|B` (Cosmos3-Edge), `scripts/wm_vla_campaign.sh S` (SmolVLA in the same
+  harness), `scripts/wm_lw_campaign.sh` (Light-WAM). Harnesses: `wm/rollout_lerobot.py`, `wm_lw/rollout_lightwam.py`.
+- Analysis of one campaign: `bash scripts/wm_an_campaign.sh <campaign_dir> <tag>`.
+- Cross-policy tables and figures: `scripts/wm_an_final.py`; paired comparison `scripts/wm_an_paired.py`; transfer
+  matrix `scripts/wm_an_matrix.py`; figures `scripts/wm_an_figures.py`.
+- ActProbe's own Table 1 in this setting: upstream `scripts/run_table1.sh`, then `scripts/ap_summarize.py`.
+- All commands: [`wam/README_WAM.md`](wam/README_WAM.md) and `wam/results/an/README.md`.
+
+## Status and limitations
+
+- Simulation only (LIBERO; the released ActProbe and SAFE data). No real-robot experiment.
+- This is research code. It was produced largely by automated coding agents under human direction. Comments refer to
+  the agents' working files (`JOURNAL.md`, `DECISIONS.md`, `rounds/`), which are not included.
+- For the release, absolute paths were replaced by environment variables with defaults relative to the checkout, and
+  private identifiers were removed. Not every script was run again after that change. Checksums of scripts that are
+  recorded in result files refer to the versions before the change.
+- Some code is specific to the machines that were used. One GPU of the server was faulty, so `src/gpuguard` and
+  `scripts/gpu1_guard.sh` refuse every device except one hard-coded GPU, and the launchers assume that layout. Adapt or
+  remove these guards on other hardware. Launchers also assume `tmux`.
+- `scripts/g0b_valid.py` builds an overlay copy of the run directory. It relies on the default (file-relative) run
+  root: leave `ACTPROBE_AUDIT_ROOT` unset when you use it.
+- `audit/results/` and `wam/results/` hold summary tables only. Large tables, per-episode files and all inputs
+  (rollouts, features, trained models) are not included, so the tables cannot be rebuilt from this repository alone.
+- Some experiments were paused before they finished: the second noise seed of the world-action-model rollouts and the
+  RoboCasa track (Cosmos Policy; prepared in `wam/wm_cp/`, not run). The UVA harness (`wam/wm_uva/`) is untested.
+
+## Citation
+
+```bibtex
+@misc{actprobe_revisited_2026,
+  title  = {Revisiting ActProbe: What Do Early Failure Detectors for Robot Policies Actually Measure?},
+  author = {TODO},
+  year   = {2026},
+  note   = {TODO: report / URL}
+}
+```
+
+Please also cite the work this study builds on: ActProbe (arXiv:2606.08508), SAFE (arXiv:2506.09937), and the
+policies and benchmarks that you use (LIBERO, LeRobot, SmolVLA, π0, π0.5, Cosmos, Light-WAM).
+
+## License
+
+Our code is released under the MIT License (see [`LICENSE`](LICENSE)). Files that derive from third-party code keep
+their original licenses; see [`NOTICE.md`](NOTICE.md).

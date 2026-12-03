@@ -1,0 +1,9 @@
+tag,outcome,measure,space,n_episodes,median,q25,q75,few,pair,s_steps_apart,H,overlap,chunks_available,status
+pi05_lw,success,r_full,env7,489,0.0910958,0.0635419,0.212255,False,all,5,50,45,True,"partial, 597 of 1500"
+pi05_lw,success,r_ov8,env7,489,0.0497677,0.0427438,0.0584094,False,all,5,50,45,True,"partial, 597 of 1500"
+pi05_lw,success,r_full,env6,489,0.127805,0.11131,0.1553,False,all,5,50,45,True,"partial, 597 of 1500"
+pi05_lw,success,r_ov8,env6,489,0.110579,0.0957125,0.128165,False,all,5,50,45,True,"partial, 597 of 1500"
+pi05_lw,failure,r_full,env7,108,0.216797,0.121124,0.39507,False,all,5,50,45,True,"partial, 597 of 1500"
+pi05_lw,failure,r_ov8,env7,108,0.0940027,0.0594553,0.200302,False,all,5,50,45,True,"partial, 597 of 1500"
+pi05_lw,failure,r_full,env6,108,0.328006,0.21216,0.559216,False,all,5,50,45,True,"partial, 597 of 1500"
+pi05_lw,failure,r_ov8,env6,108,0.293997,0.190872,0.431397,False,all,5,50,45,True,"partial, 597 of 1500"

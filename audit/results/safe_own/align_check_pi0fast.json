@@ -1,0 +1,22 @@
+{
+ "n_boundaries": 499,
+ "boundary_diff_min_median": [
+  3.9286909103393555,
+  15.910435676574707
+ ],
+ "within_diff_max_median": [
+  21.28942108154297,
+  1.7324018478393555
+ ],
+ "ratio_boundary_over_neighbours_min_median": [
+  0.9763344526290894,
+  5.35951042175293
+ ],
+ "n_boundaries_where_boundary_diff_is_largest_of_3": 498,
+ "ratio_boundary_over_next_within_min_median": [
+  1.97149658203125,
+  12.310161590576172
+ ],
+ "n_boundaries_with_boundary_diff_gt_2x_next": 497,
+ "note": "previous-episode tail often moves fast (failures thrash), so the diff before s can be as large; the next-call diff is the sharp test"
+}

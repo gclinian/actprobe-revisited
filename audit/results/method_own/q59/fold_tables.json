@@ -1,0 +1,846 @@
+{
+ "pi0": {
+  "unseen_0": {
+   "test_tasks": [
+    "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate",
+    "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate"
+   ],
+   "validation_tasks": [
+    "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+    "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it"
+   ],
+   "positions": [
+    0,
+    1
+   ],
+   "training_tasks_C_T": [
+    "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it",
+    "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove",
+    "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket",
+    "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket",
+    "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket",
+    "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy"
+   ],
+   "counts": {
+    "R": {
+     "train": {
+      "n": 789,
+      "f": 414,
+      "tasks": 8,
+      "scenes": 263
+     },
+     "val": {
+      "n": 411,
+      "f": 209,
+      "tasks": 8,
+      "scenes": 137
+     },
+     "test": {
+      "n": 300,
+      "f": 245,
+      "tasks": 2,
+      "scenes": 100
+     }
+    },
+    "C": {
+     "train": {
+      "n": 591,
+      "f": 367,
+      "tasks": 6,
+      "scenes": 197
+     },
+     "val": {
+      "n": 309,
+      "f": 183,
+      "tasks": 6,
+      "scenes": 103
+     },
+     "test": {
+      "n": 300,
+      "f": 245,
+      "tasks": 2,
+      "scenes": 100
+     }
+    },
+    "T": {
+     "train": {
+      "n": 591,
+      "f": 367,
+      "tasks": 6,
+      "scenes": 197
+     },
+     "val": {
+      "n": 300,
+      "f": 73,
+      "tasks": 2,
+      "scenes": 100
+     },
+     "test": {
+      "n": 300,
+      "f": 245,
+      "tasks": 2,
+      "scenes": 100
+     }
+    }
+   }
+  },
+  "unseen_1": {
+   "test_tasks": [
+    "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it",
+    "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket"
+   ],
+   "validation_tasks": [
+    "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove",
+    "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket"
+   ],
+   "positions": [
+    2,
+    3
+   ],
+   "training_tasks_C_T": [
+    "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+    "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it",
+    "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket",
+    "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate",
+    "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate",
+    "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy"
+   ],
+   "counts": {
+    "R": {
+     "train": {
+      "n": 795,
+      "f": 478,
+      "tasks": 8,
+      "scenes": 265
+     },
+     "val": {
+      "n": 405,
+      "f": 233,
+      "tasks": 8,
+      "scenes": 135
+     },
+     "test": {
+      "n": 300,
+      "f": 157,
+      "tasks": 2,
+      "scenes": 100
+     }
+    },
+    "C": {
+     "train": {
+      "n": 597,
+      "f": 330,
+      "tasks": 6,
+      "scenes": 199
+     },
+     "val": {
+      "n": 303,
+      "f": 161,
+      "tasks": 6,
+      "scenes": 101
+     },
+     "test": {
+      "n": 300,
+      "f": 157,
+      "tasks": 2,
+      "scenes": 100
+     }
+    },
+    "T": {
+     "train": {
+      "n": 597,
+      "f": 330,
+      "tasks": 6,
+      "scenes": 199
+     },
+     "val": {
+      "n": 300,
+      "f": 220,
+      "tasks": 2,
+      "scenes": 100
+     },
+     "test": {
+      "n": 300,
+      "f": 157,
+      "tasks": 2,
+      "scenes": 100
+     }
+    }
+   }
+  },
+  "unseen_2": {
+   "test_tasks": [
+    "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove",
+    "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket"
+   ],
+   "validation_tasks": [
+    "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket",
+    "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate"
+   ],
+   "positions": [
+    4,
+    5
+   ],
+   "training_tasks_C_T": [
+    "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+    "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it",
+    "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it",
+    "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket",
+    "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate",
+    "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy"
+   ],
+   "counts": {
+    "R": {
+     "train": {
+      "n": 792,
+      "f": 433,
+      "tasks": 8,
+      "scenes": 264
+     },
+     "val": {
+      "n": 408,
+      "f": 215,
+      "tasks": 8,
+      "scenes": 136
+     },
+     "test": {
+      "n": 300,
+      "f": 220,
+      "tasks": 2,
+      "scenes": 100
+     }
+    },
+    "C": {
+     "train": {
+      "n": 594,
+      "f": 296,
+      "tasks": 6,
+      "scenes": 198
+     },
+     "val": {
+      "n": 306,
+      "f": 149,
+      "tasks": 6,
+      "scenes": 102
+     },
+     "test": {
+      "n": 300,
+      "f": 220,
+      "tasks": 2,
+      "scenes": 100
+     }
+    },
+    "T": {
+     "train": {
+      "n": 594,
+      "f": 296,
+      "tasks": 6,
+      "scenes": 198
+     },
+     "val": {
+      "n": 300,
+      "f": 203,
+      "tasks": 2,
+      "scenes": 100
+     },
+     "test": {
+      "n": 300,
+      "f": 220,
+      "tasks": 2,
+      "scenes": 100
+     }
+    }
+   }
+  },
+  "unseen_3": {
+   "test_tasks": [
+    "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+    "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it"
+   ],
+   "validation_tasks": [
+    "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate",
+    "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy"
+   ],
+   "positions": [
+    6,
+    7
+   ],
+   "training_tasks_C_T": [
+    "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it",
+    "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove",
+    "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket",
+    "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket",
+    "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket",
+    "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate"
+   ],
+   "counts": {
+    "R": {
+     "train": {
+      "n": 792,
+      "f": 515,
+      "tasks": 8,
+      "scenes": 264
+     },
+     "val": {
+      "n": 408,
+      "f": 252,
+      "tasks": 8,
+      "scenes": 136
+     },
+     "test": {
+      "n": 300,
+      "f": 101,
+      "tasks": 2,
+      "scenes": 100
+     }
+    },
+    "C": {
+     "train": {
+      "n": 591,
+      "f": 388,
+      "tasks": 6,
+      "scenes": 197
+     },
+     "val": {
+      "n": 309,
+      "f": 192,
+      "tasks": 6,
+      "scenes": 103
+     },
+     "test": {
+      "n": 300,
+      "f": 101,
+      "tasks": 2,
+      "scenes": 100
+     }
+    },
+    "T": {
+     "train": {
+      "n": 591,
+      "f": 388,
+      "tasks": 6,
+      "scenes": 197
+     },
+     "val": {
+      "n": 300,
+      "f": 187,
+      "tasks": 2,
+      "scenes": 100
+     },
+     "test": {
+      "n": 300,
+      "f": 101,
+      "tasks": 2,
+      "scenes": 100
+     }
+    }
+   }
+  },
+  "unseen_4": {
+   "test_tasks": [
+    "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket",
+    "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy"
+   ],
+   "validation_tasks": [
+    "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+    "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it"
+   ],
+   "positions": [
+    0,
+    1
+   ],
+   "training_tasks_C_T": [
+    "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it",
+    "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove",
+    "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket",
+    "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket",
+    "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate",
+    "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate"
+   ],
+   "counts": {
+    "R": {
+     "train": {
+      "n": 792,
+      "f": 484,
+      "tasks": 8,
+      "scenes": 264
+     },
+     "val": {
+      "n": 408,
+      "f": 239,
+      "tasks": 8,
+      "scenes": 136
+     },
+     "test": {
+      "n": 300,
+      "f": 145,
+      "tasks": 2,
+      "scenes": 100
+     }
+    },
+    "C": {
+     "train": {
+      "n": 594,
+      "f": 437,
+      "tasks": 6,
+      "scenes": 198
+     },
+     "val": {
+      "n": 306,
+      "f": 213,
+      "tasks": 6,
+      "scenes": 102
+     },
+     "test": {
+      "n": 300,
+      "f": 145,
+      "tasks": 2,
+      "scenes": 100
+     }
+    },
+    "T": {
+     "train": {
+      "n": 594,
+      "f": 437,
+      "tasks": 6,
+      "scenes": 198
+     },
+     "val": {
+      "n": 300,
+      "f": 73,
+      "tasks": 2,
+      "scenes": 100
+     },
+     "test": {
+      "n": 300,
+      "f": 145,
+      "tasks": 2,
+      "scenes": 100
+     }
+    }
+   }
+  }
+ },
+ "smolvla": {
+  "unseen_0": {
+   "test_tasks": [
+    "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate",
+    "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate"
+   ],
+   "validation_tasks": [
+    "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+    "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it"
+   ],
+   "positions": [
+    0,
+    1
+   ],
+   "training_tasks_C_T": [
+    "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it",
+    "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove",
+    "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket",
+    "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket",
+    "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket",
+    "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy"
+   ],
+   "counts": {
+    "R": {
+     "train": {
+      "n": 542,
+      "f": 139,
+      "tasks": 8,
+      "scenes": 271
+     },
+     "val": {
+      "n": 258,
+      "f": 73,
+      "tasks": 8,
+      "scenes": 129
+     },
+     "test": {
+      "n": 200,
+      "f": 100,
+      "tasks": 2,
+      "scenes": 100
+     }
+    },
+    "C": {
+     "train": {
+      "n": 406,
+      "f": 133,
+      "tasks": 6,
+      "scenes": 203
+     },
+     "val": {
+      "n": 194,
+      "f": 67,
+      "tasks": 6,
+      "scenes": 97
+     },
+     "test": {
+      "n": 200,
+      "f": 100,
+      "tasks": 2,
+      "scenes": 100
+     }
+    },
+    "T": {
+     "train": {
+      "n": 406,
+      "f": 133,
+      "tasks": 6,
+      "scenes": 203
+     },
+     "val": {
+      "n": 200,
+      "f": 12,
+      "tasks": 2,
+      "scenes": 100
+     },
+     "test": {
+      "n": 200,
+      "f": 100,
+      "tasks": 2,
+      "scenes": 100
+     }
+    }
+   }
+  },
+  "unseen_1": {
+   "test_tasks": [
+    "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it",
+    "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket"
+   ],
+   "validation_tasks": [
+    "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove",
+    "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket"
+   ],
+   "positions": [
+    2,
+    3
+   ],
+   "training_tasks_C_T": [
+    "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+    "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it",
+    "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket",
+    "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate",
+    "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate",
+    "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy"
+   ],
+   "counts": {
+    "R": {
+     "train": {
+      "n": 540,
+      "f": 165,
+      "tasks": 8,
+      "scenes": 270
+     },
+     "val": {
+      "n": 260,
+      "f": 84,
+      "tasks": 8,
+      "scenes": 130
+     },
+     "test": {
+      "n": 200,
+      "f": 63,
+      "tasks": 2,
+      "scenes": 100
+     }
+    },
+    "C": {
+     "train": {
+      "n": 404,
+      "f": 103,
+      "tasks": 6,
+      "scenes": 202
+     },
+     "val": {
+      "n": 196,
+      "f": 56,
+      "tasks": 6,
+      "scenes": 98
+     },
+     "test": {
+      "n": 200,
+      "f": 63,
+      "tasks": 2,
+      "scenes": 100
+     }
+    },
+    "T": {
+     "train": {
+      "n": 404,
+      "f": 103,
+      "tasks": 6,
+      "scenes": 202
+     },
+     "val": {
+      "n": 200,
+      "f": 90,
+      "tasks": 2,
+      "scenes": 100
+     },
+     "test": {
+      "n": 200,
+      "f": 63,
+      "tasks": 2,
+      "scenes": 100
+     }
+    }
+   }
+  },
+  "unseen_2": {
+   "test_tasks": [
+    "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove",
+    "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket"
+   ],
+   "validation_tasks": [
+    "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket",
+    "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate"
+   ],
+   "positions": [
+    4,
+    5
+   ],
+   "training_tasks_C_T": [
+    "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+    "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it",
+    "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it",
+    "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket",
+    "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate",
+    "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy"
+   ],
+   "counts": {
+    "R": {
+     "train": {
+      "n": 540,
+      "f": 144,
+      "tasks": 8,
+      "scenes": 270
+     },
+     "val": {
+      "n": 260,
+      "f": 78,
+      "tasks": 8,
+      "scenes": 130
+     },
+     "test": {
+      "n": 200,
+      "f": 90,
+      "tasks": 2,
+      "scenes": 100
+     }
+    },
+    "C": {
+     "train": {
+      "n": 404,
+      "f": 104,
+      "tasks": 6,
+      "scenes": 202
+     },
+     "val": {
+      "n": 196,
+      "f": 57,
+      "tasks": 6,
+      "scenes": 98
+     },
+     "test": {
+      "n": 200,
+      "f": 90,
+      "tasks": 2,
+      "scenes": 100
+     }
+    },
+    "T": {
+     "train": {
+      "n": 404,
+      "f": 104,
+      "tasks": 6,
+      "scenes": 202
+     },
+     "val": {
+      "n": 200,
+      "f": 61,
+      "tasks": 2,
+      "scenes": 100
+     },
+     "test": {
+      "n": 200,
+      "f": 90,
+      "tasks": 2,
+      "scenes": 100
+     }
+    }
+   }
+  },
+  "unseen_3": {
+   "test_tasks": [
+    "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+    "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it"
+   ],
+   "validation_tasks": [
+    "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate",
+    "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy"
+   ],
+   "positions": [
+    6,
+    7
+   ],
+   "training_tasks_C_T": [
+    "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it",
+    "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove",
+    "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket",
+    "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket",
+    "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket",
+    "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate"
+   ],
+   "counts": {
+    "R": {
+     "train": {
+      "n": 542,
+      "f": 186,
+      "tasks": 8,
+      "scenes": 271
+     },
+     "val": {
+      "n": 258,
+      "f": 93,
+      "tasks": 8,
+      "scenes": 129
+     },
+     "test": {
+      "n": 200,
+      "f": 33,
+      "tasks": 2,
+      "scenes": 100
+     }
+    },
+    "C": {
+     "train": {
+      "n": 408,
+      "f": 143,
+      "tasks": 6,
+      "scenes": 204
+     },
+     "val": {
+      "n": 192,
+      "f": 71,
+      "tasks": 6,
+      "scenes": 96
+     },
+     "test": {
+      "n": 200,
+      "f": 33,
+      "tasks": 2,
+      "scenes": 100
+     }
+    },
+    "T": {
+     "train": {
+      "n": 408,
+      "f": 143,
+      "tasks": 6,
+      "scenes": 204
+     },
+     "val": {
+      "n": 200,
+      "f": 65,
+      "tasks": 2,
+      "scenes": 100
+     },
+     "test": {
+      "n": 200,
+      "f": 33,
+      "tasks": 2,
+      "scenes": 100
+     }
+    }
+   }
+  },
+  "unseen_4": {
+   "test_tasks": [
+    "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket",
+    "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy"
+   ],
+   "validation_tasks": [
+    "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+    "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it"
+   ],
+   "positions": [
+    0,
+    1
+   ],
+   "training_tasks_C_T": [
+    "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it",
+    "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove",
+    "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket",
+    "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket",
+    "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate",
+    "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate"
+   ],
+   "counts": {
+    "R": {
+     "train": {
+      "n": 540,
+      "f": 190,
+      "tasks": 8,
+      "scenes": 270
+     },
+     "val": {
+      "n": 260,
+      "f": 96,
+      "tasks": 8,
+      "scenes": 130
+     },
+     "test": {
+      "n": 200,
+      "f": 26,
+      "tasks": 2,
+      "scenes": 100
+     }
+    },
+    "C": {
+     "train": {
+      "n": 404,
+      "f": 184,
+      "tasks": 6,
+      "scenes": 202
+     },
+     "val": {
+      "n": 196,
+      "f": 90,
+      "tasks": 6,
+      "scenes": 98
+     },
+     "test": {
+      "n": 200,
+      "f": 26,
+      "tasks": 2,
+      "scenes": 100
+     }
+    },
+    "T": {
+     "train": {
+      "n": 404,
+      "f": 184,
+      "tasks": 6,
+      "scenes": 202
+     },
+     "val": {
+      "n": 200,
+      "f": 12,
+      "tasks": 2,
+      "scenes": 100
+     },
+     "test": {
+      "n": 200,
+      "f": 26,
+      "tasks": 2,
+      "scenes": 100
+     }
+    }
+   }
+  }
+ }
+}

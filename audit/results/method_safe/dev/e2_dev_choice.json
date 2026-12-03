@@ -1,0 +1,10 @@
+{
+ "choice": "pre_mahala",
+ "hs_means": {
+  "pre_safe_lstm": 0.6119140605206811,
+  "pre_safe_mlp": 0.5806178997110593,
+  "pre_mahala": 0.6268563200925358,
+  "hs_pca_gbt": 0.5650993188293042
+ },
+ "partial": false
+}

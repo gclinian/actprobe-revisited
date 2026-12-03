@@ -1,0 +1,15 @@
+{
+ "name": "gbt_offset_stac_b",
+ "cls": "GBTOffsetSTAC",
+ "module": "method.variants.v2",
+ "direction": "D1",
+ "description": "gbt_offset_stac with max 15,000 training rows and max 120 trees (registered after gbt_offset_stac exceeded the 60-minute budget)",
+ "config": {
+  "max_trees": 120,
+  "lr": 0.05,
+  "leaves": 8,
+  "min_leaf": 200,
+  "lam": 10.0,
+  "max_rows": 15000
+ }
+}

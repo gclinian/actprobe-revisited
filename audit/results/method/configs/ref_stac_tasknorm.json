@@ -1,0 +1,10 @@
+{
+ "name": "ref_stac_tasknorm",
+ "cls": "RefSTACTaskNorm",
+ "module": "method.variants.stats",
+ "direction": "ref",
+ "description": "STAC divided by the task's median fit-success STAC (opv task-norm rule)",
+ "config": {
+  "compose": "none"
+ }
+}

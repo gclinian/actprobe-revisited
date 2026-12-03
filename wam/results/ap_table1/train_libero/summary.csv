@@ -1,0 +1,5 @@
+benchmark,split,runs,mean,std_population,paper_target
+pi0_libero,allseen,"['run_1', 'run_2', 'run_3']",79.41628264208909,0.6120344643052696,80.1
+pi0_libero,unseen,"['run_1', 'run_2', 'run_3']",73.15601727015921,8.533685410468827,71.4
+openvla_libero,allseen,"['run_1', 'run_2', 'run_3']",74.26516572858037,1.1880369131652775,76.3
+openvla_libero,unseen,"['run_1', 'run_2', 'run_3']",73.85911839572857,2.88437227888246,73.8

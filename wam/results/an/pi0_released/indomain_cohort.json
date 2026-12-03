@@ -1,0 +1,17 @@
+{
+ "B": {
+  "stamp": "cd32ae45ce167a4c03b66633826b061e",
+  "n_episodes": 500,
+  "n_fail": 134
+ },
+ "A": {
+  "stamp": "cd32ae45ce167a4c03b66633826b061e",
+  "n_episodes": 500,
+  "n_fail": 134
+ },
+ "Afixed": {
+  "stamp": "cd32ae45ce167a4c03b66633826b061e",
+  "n_episodes": 500,
+  "n_fail": 134
+ }
+}

@@ -1,0 +1,62 @@
+{
+  "mode": "train",
+  "training_epochs_limit": null,
+  "metric": {
+    "name": "AUROC",
+    "mode": "taskmax",
+    "q": 0.25,
+    "positive_label": "failure",
+    "timestamp": "absolute step index / 100",
+    "std_ddof": 0
+  },
+  "rows": [
+    {
+      "benchmark": "pi0_libero",
+      "split": "allseen",
+      "runs": [
+        "run_1",
+        "run_2",
+        "run_3"
+      ],
+      "mean": 79.41628264208909,
+      "std_population": 0.6120344643052696,
+      "paper_target": 80.1
+    },
+    {
+      "benchmark": "pi0_libero",
+      "split": "unseen",
+      "runs": [
+        "run_1",
+        "run_2",
+        "run_3"
+      ],
+      "mean": 73.15601727015921,
+      "std_population": 8.533685410468827,
+      "paper_target": 71.4
+    },
+    {
+      "benchmark": "openvla_libero",
+      "split": "allseen",
+      "runs": [
+        "run_1",
+        "run_2",
+        "run_3"
+      ],
+      "mean": 74.26516572858037,
+      "std_population": 1.1880369131652775,
+      "paper_target": 76.3
+    },
+    {
+      "benchmark": "openvla_libero",
+      "split": "unseen",
+      "runs": [
+        "run_1",
+        "run_2",
+        "run_3"
+      ],
+      "mean": 73.85911839572857,
+      "std_population": 2.88437227888246,
+      "paper_target": 73.8
+    }
+  ]
+}

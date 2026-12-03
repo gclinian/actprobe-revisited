@@ -1,0 +1,48 @@
+{
+  "rows": [
+    {
+      "benchmark": "pi05_robocasa_multistage",
+      "split": "allseen",
+      "run": "run_1",
+      "auc": 84.28030303030303,
+      "checkpoint_sha256": "c3beaf6e4afdb3d2e16f2f9f870d55d48478ee21a4b78c2f05cf888e3fa876cb",
+      "counts": {
+        "train": 170,
+        "val": 34,
+        "test": 46
+      },
+      "reference_auc": 84.28030303030303
+    },
+    {
+      "benchmark": "pi05_robocasa_multistage",
+      "split": "allseen",
+      "run": "run_2",
+      "auc": 82.38636363636364,
+      "checkpoint_sha256": "b5f13a3d536fb89c39a5ffdc16a0ab2c54afcae170aa9ae228cddab2c055fa1f",
+      "counts": {
+        "train": 170,
+        "val": 34,
+        "test": 46
+      },
+      "reference_auc": 82.38636363636364
+    },
+    {
+      "benchmark": "pi05_robocasa_multistage",
+      "split": "allseen",
+      "run": "run_3",
+      "auc": 82.1969696969697,
+      "checkpoint_sha256": "18282f2d35e03fa26d59b87de6976057df811cd565fe03ff8b1b50f16918dfcf",
+      "counts": {
+        "train": 170,
+        "val": 34,
+        "test": 46
+      },
+      "reference_auc": 82.1969696969697
+    }
+  ],
+  "versions": {
+    "python": "3.11.16",
+    "torch": "2.11.0+cu128",
+    "numpy": "2.1.3"
+  }
+}

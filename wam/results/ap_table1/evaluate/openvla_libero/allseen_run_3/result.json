@@ -1,0 +1,13 @@
+{
+  "benchmark": "openvla_libero",
+  "split": "allseen",
+  "run": "run_3",
+  "auc": 76.87617260787992,
+  "checkpoint_sha256": "8b921e7a7d1e0ff06f7b9e68e057e31b5028e640ebe4dab98efcdaaa0803b026",
+  "counts": {
+    "train": 342,
+    "val": 65,
+    "test": 93
+  },
+  "reference_auc": 76.87617260787992
+}

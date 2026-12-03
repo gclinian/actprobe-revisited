@@ -1,0 +1,216 @@
+{
+ "created": "2026-11-21 04:19:11 +0800",
+ "tests": [
+  {
+   "test": "inject LIVING_ROOM_SCENE2_put_both_the_alphabet: state after set_init_state == scene row; fixtures and every model body pose == sampler's; state after the 10 settle steps identical for two reset seeds / env histories",
+   "ok": true,
+   "rows": [
+    0,
+    500,
+    600,
+    1,
+    2
+   ],
+   "max_abs": {
+    "state": 0.0,
+    "fix": 0.0,
+    "body": 0.0,
+    "settle_ab": 0.0,
+    "drawn_vs_scene": 0.0
+   },
+   "gl_libs": [
+    "/usr/lib/x86_64-linux-gnu/libcuda.so.535.183.01"
+   ]
+  },
+  {
+   "test": "inject LIVING_ROOM_SCENE2_put_both_the_cream_ch: state after set_init_state == scene row; fixtures and every model body pose == sampler's; state after the 10 settle steps identical for two reset seeds / env histories",
+   "ok": true,
+   "rows": [
+    0,
+    500,
+    600,
+    1,
+    2
+   ],
+   "max_abs": {
+    "state": 0.0,
+    "fix": 0.0,
+    "body": 0.0,
+    "settle_ab": 0.0,
+    "drawn_vs_scene": 0.0
+   },
+   "gl_libs": [
+    "/usr/lib/x86_64-linux-gnu/libcuda.so.535.183.01"
+   ]
+  },
+  {
+   "test": "inject KITCHEN_SCENE3_turn_on_the_stove_and_put: state after set_init_state == scene row; fixtures and every model body pose == sampler's; state after the 10 settle steps identical for two reset seeds / env histories",
+   "ok": true,
+   "rows": [
+    0,
+    500,
+    600,
+    1,
+    2
+   ],
+   "max_abs": {
+    "state": 0.0,
+    "fix": 0.0,
+    "body": 0.0,
+    "settle_ab": 0.0,
+    "drawn_vs_scene": 0.014754828091240707
+   },
+   "gl_libs": [
+    "/usr/lib/x86_64-linux-gnu/libcuda.so.535.183.01"
+   ]
+  },
+  {
+   "test": "inject KITCHEN_SCENE4_put_the_black_bowl_in_the: state after set_init_state == scene row; fixtures and every model body pose == sampler's; state after the 10 settle steps identical for two reset seeds / env histories",
+   "ok": true,
+   "rows": [
+    0,
+    500,
+    600,
+    1,
+    2
+   ],
+   "max_abs": {
+    "state": 0.0,
+    "fix": 0.0,
+    "body": 0.0,
+    "settle_ab": 0.0,
+    "drawn_vs_scene": 0.019070366897668167
+   },
+   "gl_libs": [
+    "/usr/lib/x86_64-linux-gnu/libcuda.so.535.183.01"
+   ]
+  },
+  {
+   "test": "inject LIVING_ROOM_SCENE5_put_the_white_mug_on_: state after set_init_state == scene row; fixtures and every model body pose == sampler's; state after the 10 settle steps identical for two reset seeds / env histories",
+   "ok": true,
+   "rows": [
+    0,
+    500,
+    600,
+    1,
+    2
+   ],
+   "max_abs": {
+    "state": 0.0,
+    "fix": 0.0,
+    "body": 0.0,
+    "settle_ab": 0.0,
+    "drawn_vs_scene": 0.0
+   },
+   "gl_libs": [
+    "/usr/lib/x86_64-linux-gnu/libcuda.so.535.183.01"
+   ]
+  },
+  {
+   "test": "inject STUDY_SCENE1_pick_up_the_book_and_place_: state after set_init_state == scene row; fixtures and every model body pose == sampler's; state after the 10 settle steps identical for two reset seeds / env histories",
+   "ok": true,
+   "rows": [
+    0,
+    500,
+    600,
+    1,
+    2
+   ],
+   "max_abs": {
+    "state": 0.0,
+    "fix": 0.0,
+    "body": 0.0,
+    "settle_ab": 0.0,
+    "drawn_vs_scene": 0.016875787210591464
+   },
+   "gl_libs": [
+    "/usr/lib/x86_64-linux-gnu/libcuda.so.535.183.01"
+   ]
+  },
+  {
+   "test": "inject LIVING_ROOM_SCENE6_put_the_white_mug_on_: state after set_init_state == scene row; fixtures and every model body pose == sampler's; state after the 10 settle steps identical for two reset seeds / env histories",
+   "ok": true,
+   "rows": [
+    0,
+    500,
+    600,
+    1,
+    2
+   ],
+   "max_abs": {
+    "state": 0.0,
+    "fix": 0.0,
+    "body": 0.0,
+    "settle_ab": 0.0,
+    "drawn_vs_scene": 0.0
+   },
+   "gl_libs": [
+    "/usr/lib/x86_64-linux-gnu/libcuda.so.535.183.01"
+   ]
+  },
+  {
+   "test": "inject LIVING_ROOM_SCENE1_put_both_the_alphabet: state after set_init_state == scene row; fixtures and every model body pose == sampler's; state after the 10 settle steps identical for two reset seeds / env histories",
+   "ok": true,
+   "rows": [
+    0,
+    500,
+    600,
+    1,
+    2
+   ],
+   "max_abs": {
+    "state": 0.0,
+    "fix": 0.0,
+    "body": 0.0,
+    "settle_ab": 0.0,
+    "drawn_vs_scene": 0.0
+   },
+   "gl_libs": [
+    "/usr/lib/x86_64-linux-gnu/libcuda.so.535.183.01"
+   ]
+  },
+  {
+   "test": "inject KITCHEN_SCENE8_put_both_moka_pots_on_the: state after set_init_state == scene row; fixtures and every model body pose == sampler's; state after the 10 settle steps identical for two reset seeds / env histories",
+   "ok": true,
+   "rows": [
+    0,
+    500,
+    600,
+    1,
+    2
+   ],
+   "max_abs": {
+    "state": 0.0,
+    "fix": 0.0,
+    "body": 0.0,
+    "settle_ab": 0.0,
+    "drawn_vs_scene": 0.016930561919933862
+   },
+   "gl_libs": [
+    "/usr/lib/x86_64-linux-gnu/libcuda.so.535.183.01"
+   ]
+  },
+  {
+   "test": "inject KITCHEN_SCENE6_put_the_yellow_and_white_: state after set_init_state == scene row; fixtures and every model body pose == sampler's; state after the 10 settle steps identical for two reset seeds / env histories",
+   "ok": true,
+   "rows": [
+    0,
+    500,
+    600,
+    1,
+    2
+   ],
+   "max_abs": {
+    "state": 0.0,
+    "fix": 0.0,
+    "body": 0.0,
+    "settle_ab": 0.0,
+    "drawn_vs_scene": 0.018370494721008275
+   },
+   "gl_libs": [
+    "/usr/lib/x86_64-linux-gnu/libcuda.so.535.183.01"
+   ]
+  }
+ ],
+ "all_ok": true
+}

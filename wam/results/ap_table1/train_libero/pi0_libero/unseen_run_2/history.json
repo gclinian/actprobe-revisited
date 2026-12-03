@@ -1,0 +1,108 @@
+{
+  "history": [
+    {
+      "epoch": 5,
+      "validation_auc": 66.5011459129106,
+      "best_epoch": 5
+    },
+    {
+      "epoch": 10,
+      "validation_auc": 70.9702062643239,
+      "best_epoch": 10
+    },
+    {
+      "epoch": 15,
+      "validation_auc": 80.13750954927426,
+      "best_epoch": 15
+    },
+    {
+      "epoch": 20,
+      "validation_auc": 86.21084797555386,
+      "best_epoch": 20
+    },
+    {
+      "epoch": 25,
+      "validation_auc": 86.47822765469823,
+      "best_epoch": 25
+    },
+    {
+      "epoch": 30,
+      "validation_auc": 82.73491214667685,
+      "best_epoch": 25
+    },
+    {
+      "epoch": 35,
+      "validation_auc": 86.36363636363636,
+      "best_epoch": 25
+    },
+    {
+      "epoch": 40,
+      "validation_auc": 86.40183346065699,
+      "best_epoch": 25
+    },
+    {
+      "epoch": 45,
+      "validation_auc": 85.90527119938885,
+      "best_epoch": 25
+    },
+    {
+      "epoch": 50,
+      "validation_auc": 87.2803666921314,
+      "best_epoch": 50
+    },
+    {
+      "epoch": 55,
+      "validation_auc": 86.1344537815126,
+      "best_epoch": 50
+    },
+    {
+      "epoch": 60,
+      "validation_auc": 86.32543926661573,
+      "best_epoch": 50
+    },
+    {
+      "epoch": 65,
+      "validation_auc": 86.28724216959512,
+      "best_epoch": 50
+    },
+    {
+      "epoch": 70,
+      "validation_auc": 86.74560733384263,
+      "best_epoch": 50
+    },
+    {
+      "epoch": 75,
+      "validation_auc": 86.36363636363636,
+      "best_epoch": 50
+    },
+    {
+      "epoch": 80,
+      "validation_auc": 86.74560733384263,
+      "best_epoch": 50
+    },
+    {
+      "epoch": 85,
+      "validation_auc": 86.44003055767762,
+      "best_epoch": 50
+    },
+    {
+      "epoch": 90,
+      "validation_auc": 86.51642475171887,
+      "best_epoch": 50
+    },
+    {
+      "epoch": 95,
+      "validation_auc": 87.05118411000764,
+      "best_epoch": 50
+    },
+    {
+      "epoch": 100,
+      "validation_auc": 86.66921313980137,
+      "best_epoch": 50
+    }
+  ],
+  "finished": true,
+  "selected_epoch": 50,
+  "epochs_run": 100,
+  "elapsed_seconds": 16.539414873346686
+}

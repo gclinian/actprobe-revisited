@@ -1,0 +1,11 @@
+value,before,before_lo,before_hi,after,after_lo,after_hi
+episodes,1500.0,,,,,
+failure rate %,8.733333333333333,,,,,
+within-scene correlation (pooled pairwise ICC),0.2099473298219882,0.1147395766103007,0.2935681445901353,,,
+"replicate reference m = 1, AUROC %",60.4973664910994,55.736978830515035,64.67840722950677,,,
+"replicate reference m = 2, AUROC %",66.68444562970865,59.70032450362758,72.04224497342757,,,
+"matched pairs STAC-Single q = 0.25, %",58.22784810126582,49.275362318840585,67.90123456790124,,,
+"matched pairs STAC-Single q = 0.50, %",75.60975609756098,66.36342395921837,85.18583724569639,,,
+"STAC-Single same-task q = 0.25, AUROC %",61.79745316354423,55.729794703995715,67.24732645082916,,,
+cross-policy SmolVLA / pi0.5: task-centred Pearson,0.0535787381988992,-0.0394393177219835,0.1505658751223894,,,
+"cross-policy SmolVLA / pi0.5: Spearman (Fisher, within task)",0.0391941705804933,-0.0415172426236633,0.1296646715748222,,,

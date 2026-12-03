@@ -1,0 +1,36 @@
+tag,bar,value,lo,hi,source
+pi0_released,ActProbe,84.1481,80.8826,87.2494,"protocol B seen, pair-pooled, [init] 95 %"
+pi0_released,lookup table,80.4408,76.8388,83.9704,"protocol B seen, pair-pooled, [init] 95 %"
+pi0_released,STAC-Single,70.3314,65.2717,75.097,"protocol B seen, pair-pooled, [init] 95 %"
+pi0_released,ActProbe same-task,65.0889,56.5795,73.4255,"protocol B seen, pair-pooled, [init] 95 %"
+pi0_released,STAC-Single same-task,66.0929,56.8271,74.1782,"protocol B seen, pair-pooled, [init] 95 %"
+smolvla_lw,ActProbe,83.0243,80.2735,85.5402,"protocol B seen, pair-pooled, [init] 95 %"
+smolvla_lw,lookup table,75.7463,72.2121,78.9357,"protocol B seen, pair-pooled, [init] 95 %"
+smolvla_lw,STAC-Single,75.3912,72.2612,78.4476,"protocol B seen, pair-pooled, [init] 95 %"
+smolvla_lw,ActProbe same-task,69.435,64.5278,72.8456,"protocol B seen, pair-pooled, [init] 95 %"
+smolvla_lw,STAC-Single same-task,68.8321,64.0998,72.5806,"protocol B seen, pair-pooled, [init] 95 %"
+pi05_full,ActProbe,76.2065,70.868,81.2879,"protocol B seen, pair-pooled, [init] 95 %"
+pi05_full,lookup table,77.0168,72.1271,81.6646,"protocol B seen, pair-pooled, [init] 95 %"
+pi05_full,STAC-Single,63.8096,58.1609,69.1853,"protocol B seen, pair-pooled, [init] 95 %"
+pi05_full,ActProbe same-task,57.7134,50.7556,64.8167,"protocol B seen, pair-pooled, [init] 95 %"
+pi05_full,STAC-Single same-task,58.6461,51.487,65.3374,"protocol B seen, pair-pooled, [init] 95 %"
+c3A_env7,ActProbe,,,,n/a (14 failures)
+c3A_env7,lookup table,,,,n/a (14 failures)
+c3A_env7,STAC-Single,,,,n/a (14 failures)
+c3A_env7,ActProbe same-task,,,,n/a (14 failures)
+c3A_env7,STAC-Single same-task,,,,n/a (14 failures)
+c3B_env7,ActProbe,79.0444,70.3939,87.1276,"protocol B seen, pair-pooled, [init] 95 %"
+c3B_env7,lookup table,65.6997,54.6659,76.1348,"protocol B seen, pair-pooled, [init] 95 %"
+c3B_env7,STAC-Single,75.5631,65.5204,84.1744,"protocol B seen, pair-pooled, [init] 95 %"
+c3B_env7,ActProbe same-task,70.1823,55.9982,82.7111,"protocol B seen, pair-pooled, [init] 95 %"
+c3B_env7,STAC-Single same-task,69.9219,54.2977,82.7445,"protocol B seen, pair-pooled, [init] 95 %"
+smS_env7,ActProbe,81.8857,78.0366,85.485,"protocol B seen, pair-pooled, [init] 95 %"
+smS_env7,lookup table,73.8432,69.2853,78.3121,"protocol B seen, pair-pooled, [init] 95 %"
+smS_env7,STAC-Single,77.9442,73.2645,82.3069,"protocol B seen, pair-pooled, [init] 95 %"
+smS_env7,ActProbe same-task,72.9089,65.6922,79.5475,"protocol B seen, pair-pooled, [init] 95 %"
+smS_env7,STAC-Single same-task,72.035,63.9983,79.3963,"protocol B seen, pair-pooled, [init] 95 %"
+lwL_env7,ActProbe,82.7653,76.8263,88.1018,"protocol B seen, pair-pooled, [init] 95 %"
+lwL_env7,lookup table,70.5381,62.5152,78.086,"protocol B seen, pair-pooled, [init] 95 %"
+lwL_env7,STAC-Single,57.8251,48.9132,66.1675,"protocol B seen, pair-pooled, [init] 95 %"
+lwL_env7,ActProbe same-task,68.1279,56.6174,79.0754,"protocol B seen, pair-pooled, [init] 95 %"
+lwL_env7,STAC-Single same-task,36.4384,24.1742,48.6593,"protocol B seen, pair-pooled, [init] 95 %"

@@ -1,0 +1,23 @@
+{
+ "created": "2026-11-21 05:18:47 +0800",
+ "tests": [
+  {
+   "test": "scripts/rep_dataset.py:one() reads a campaign-10 record",
+   "ok": true,
+   "err": null
+  },
+  {
+   "test": "scripts/e3_features.py:one() computes the per-call features of campaign-10 records",
+   "ok": true,
+   "errs": {
+    "n_the_basket|seed2|init44|c10q25|control": "",
+    "_in_the_basket|seed2|init44|c10q25|cont0": ""
+   }
+  },
+  {
+   "test": "control's STAC-Single per call == the base's (feature store)",
+   "ok": true
+  }
+ ],
+ "all_ok": true
+}

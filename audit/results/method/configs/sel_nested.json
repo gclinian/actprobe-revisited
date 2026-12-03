@@ -1,0 +1,19 @@
+{
+ "name": "sel_nested",
+ "cls": "SelNested",
+ "module": "method.variants.v2",
+ "direction": "D13",
+ "description": "per-unit choice among {STAC, cusum, ewma, gbt_all, gbt2, bal_all, stack_lin} by nested cross-fitted same-task AUROC; STAC unless beaten by > the member's nested SE",
+ "config": {
+  "library": [
+   "ref_stac",
+   "d2_cusum_task",
+   "d2_ewma_task",
+   "d1_gbt_all_tstd",
+   "d1_gbt2_tstd",
+   "d1_bal_all_tstd",
+   "d13_stack_lin"
+  ],
+  "K": 3
+ }
+}

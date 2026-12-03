@@ -1,0 +1,9 @@
+tag,outcome,measure,space,n_episodes,median,q25,q75,few,pair,s_steps_apart,H,overlap,chunks_available,status
+smolvla_lw,success,r_full,env7,2044,0.0918895,0.0709411,0.225153,False,all,10,50,40,True,"complete, 3000 of 3000"
+smolvla_lw,success,r_ov8,env7,2044,0.0637378,0.0569261,0.0738156,False,all,10,50,40,True,"complete, 3000 of 3000"
+smolvla_lw,success,r_full,env6,2044,0.136137,0.119751,0.161937,False,all,10,50,40,True,"complete, 3000 of 3000"
+smolvla_lw,success,r_ov8,env6,2044,0.136097,0.118462,0.161049,False,all,10,50,40,True,"complete, 3000 of 3000"
+smolvla_lw,failure,r_full,env7,956,0.697981,0.314436,0.942785,False,all,10,50,40,True,"complete, 3000 of 3000"
+smolvla_lw,failure,r_ov8,env7,956,0.242916,0.127786,0.477204,False,all,10,50,40,True,"complete, 3000 of 3000"
+smolvla_lw,failure,r_full,env6,956,0.843845,0.413597,1.36872,False,all,10,50,40,True,"complete, 3000 of 3000"
+smolvla_lw,failure,r_ov8,env6,956,0.571005,0.361524,0.770065,False,all,10,50,40,True,"complete, 3000 of 3000"

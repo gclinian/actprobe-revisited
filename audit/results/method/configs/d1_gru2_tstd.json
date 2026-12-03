@@ -1,0 +1,26 @@
+{
+ "name": "d1_gru2_tstd",
+ "cls": "GRUModel",
+ "module": "method.variants.learned",
+ "direction": "D1",
+ "description": "small GRU (16) on integrated + standardised 2 features, residual on the prior, task-balanced, epoch by inner hold-out",
+ "config": {
+  "which": "two",
+  "ops": [
+   "cum",
+   "mean",
+   "max",
+   "last",
+   "slope"
+  ],
+  "std": "both",
+  "k": 5.0,
+  "time_feats": true,
+  "hidden": 16,
+  "epochs": 30,
+  "lr": 0.003,
+  "wd": 0.0001,
+  "batch": 64,
+  "every": 3
+ }
+}

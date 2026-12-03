@@ -1,0 +1,836 @@
+{
+ "nom_goal/open_the_middle_drawer_of_the_cabinet": {
+  "n_success": 96,
+  "n": 100,
+  "D_engage": 140,
+  "D_pred": [
+   256
+  ],
+  "D_part": [
+   140
+  ],
+  "D_lift": {},
+  "lift_rate_success": {},
+  "pred_order": [
+   0
+  ]
+ },
+ "nom_goal/open_the_top_drawer_and_put_the_bowl_inside": {
+  "n_success": 78,
+  "n": 100,
+  "D_engage": 222,
+  "D_pred": [
+   289
+  ],
+  "D_part": [
+   null
+  ],
+  "D_lift": {
+   "akita_black_bowl_1": 238
+  },
+  "lift_rate_success": {
+   "akita_black_bowl_1": 1.0
+  },
+  "pred_order": [
+   0
+  ]
+ },
+ "nom_goal/push_the_plate_to_the_front_of_the_stove": {
+  "n_success": 97,
+  "n": 100,
+  "D_engage": 63,
+  "D_pred": [
+   228
+  ],
+  "D_part": [
+   null
+  ],
+  "D_lift": {
+   "plate_1": null
+  },
+  "lift_rate_success": {
+   "plate_1": 0.0
+  },
+  "pred_order": [
+   0
+  ]
+ },
+ "nom_goal/put_the_bowl_on_the_plate": {
+  "n_success": 94,
+  "n": 100,
+  "D_engage": 49,
+  "D_pred": [
+   216
+  ],
+  "D_part": [
+   null
+  ],
+  "D_lift": {
+   "akita_black_bowl_1": 190
+  },
+  "lift_rate_success": {
+   "akita_black_bowl_1": 1.0
+  },
+  "pred_order": [
+   0
+  ]
+ },
+ "nom_goal/put_the_bowl_on_the_stove": {
+  "n_success": 97,
+  "n": 100,
+  "D_engage": 53,
+  "D_pred": [
+   127
+  ],
+  "D_part": [
+   null
+  ],
+  "D_lift": {
+   "akita_black_bowl_1": 90
+  },
+  "lift_rate_success": {
+   "akita_black_bowl_1": 1.0
+  },
+  "pred_order": [
+   0
+  ]
+ },
+ "nom_goal/put_the_bowl_on_top_of_the_cabinet": {
+  "n_success": 93,
+  "n": 100,
+  "D_engage": 36,
+  "D_pred": [
+   158
+  ],
+  "D_part": [
+   null
+  ],
+  "D_lift": {
+   "akita_black_bowl_1": 156
+  },
+  "lift_rate_success": {
+   "akita_black_bowl_1": 1.0
+  },
+  "pred_order": [
+   0
+  ]
+ },
+ "nom_goal/put_the_cream_cheese_in_the_bowl": {
+  "n_success": 65,
+  "n": 100,
+  "D_engage": 52,
+  "D_pred": [
+   289
+  ],
+  "D_part": [
+   null
+  ],
+  "D_lift": {
+   "cream_cheese_1": 251
+  },
+  "lift_rate_success": {
+   "cream_cheese_1": 1.0
+  },
+  "pred_order": [
+   0
+  ]
+ },
+ "nom_goal/put_the_wine_bottle_on_the_rack": {
+  "n_success": 77,
+  "n": 100,
+  "D_engage": 86,
+  "D_pred": [
+   293
+  ],
+  "D_part": [
+   null
+  ],
+  "D_lift": {
+   "wine_bottle_1": 113
+  },
+  "lift_rate_success": {
+   "wine_bottle_1": 1.0
+  },
+  "pred_order": [
+   0
+  ]
+ },
+ "nom_goal/put_the_wine_bottle_on_top_of_the_cabinet": {
+  "n_success": 81,
+  "n": 100,
+  "D_engage": 46,
+  "D_pred": [
+   97
+  ],
+  "D_part": [
+   null
+  ],
+  "D_lift": {
+   "wine_bottle_1": 58
+  },
+  "lift_rate_success": {
+   "wine_bottle_1": 1.0
+  },
+  "pred_order": [
+   0
+  ]
+ },
+ "nom_goal/turn_on_the_stove": {
+  "n_success": 96,
+  "n": 100,
+  "D_engage": 56,
+  "D_pred": [
+   185
+  ],
+  "D_part": [
+   56
+  ],
+  "D_lift": {},
+  "lift_rate_success": {},
+  "pred_order": [
+   0
+  ]
+ },
+ "nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it": {
+  "n_success": 93,
+  "n": 100,
+  "D_engage": 64,
+  "D_pred": [
+   128,
+   397
+  ],
+  "D_part": [
+   64,
+   null
+  ],
+  "D_lift": {
+   "moka_pot_1": 370
+  },
+  "lift_rate_success": {
+   "moka_pot_1": 1.0
+  },
+  "pred_order": [
+   0,
+   1
+  ]
+ },
+ "nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it": {
+  "n_success": 95,
+  "n": 100,
+  "D_engage": 93,
+  "D_pred": [
+   411,
+   200
+  ],
+  "D_part": [
+   369,
+   null
+  ],
+  "D_lift": {
+   "akita_black_bowl_1": 151
+  },
+  "lift_rate_success": {
+   "akita_black_bowl_1": 1.0
+  },
+  "pred_order": [
+   1,
+   0
+  ]
+ },
+ "nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it": {
+  "n_success": 74,
+  "n": 100,
+  "D_engage": 107,
+  "D_pred": [
+   341,
+   455
+  ],
+  "D_part": [
+   null,
+   432
+  ],
+  "D_lift": {
+   "white_yellow_mug_1": 300
+  },
+  "lift_rate_success": {
+   "white_yellow_mug_1": 1.0
+  },
+  "pred_order": [
+   0,
+   1
+  ]
+ },
+ "nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove": {
+  "n_success": 49,
+  "n": 100,
+  "D_engage": 131,
+  "D_pred": [
+   481,
+   243,
+   0
+  ],
+  "D_part": [
+   null,
+   null,
+   null
+  ],
+  "D_lift": {
+   "moka_pot_1": 426,
+   "moka_pot_2": 209
+  },
+  "lift_rate_success": {
+   "moka_pot_1": 1.0,
+   "moka_pot_2": 1.0
+  },
+  "pred_order": [
+   2,
+   1,
+   0
+  ]
+ },
+ "nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket": {
+  "n_success": 61,
+  "n": 100,
+  "D_engage": 90,
+  "D_pred": [
+   280,
+   433
+  ],
+  "D_part": [
+   null,
+   null
+  ],
+  "D_lift": {
+   "alphabet_soup_1": 173,
+   "cream_cheese_1": 387
+  },
+  "lift_rate_success": {
+   "alphabet_soup_1": 1.0,
+   "cream_cheese_1": 1.0
+  },
+  "pred_order": [
+   0,
+   1
+  ]
+ },
+ "nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket": {
+  "n_success": 42,
+  "n": 100,
+  "D_engage": 67,
+  "D_pred": [
+   251,
+   482
+  ],
+  "D_part": [
+   null,
+   null
+  ],
+  "D_lift": {
+   "alphabet_soup_1": 180,
+   "tomato_sauce_1": 440
+  },
+  "lift_rate_success": {
+   "alphabet_soup_1": 1.0,
+   "tomato_sauce_1": 1.0
+  },
+  "pred_order": [
+   0,
+   1
+  ]
+ },
+ "nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket": {
+  "n_success": 84,
+  "n": 100,
+  "D_engage": 66,
+  "D_pred": [
+   247,
+   418
+  ],
+  "D_part": [
+   null,
+   null
+  ],
+  "D_lift": {
+   "butter_1": 369,
+   "cream_cheese_1": 177
+  },
+  "lift_rate_success": {
+   "butter_1": 1.0,
+   "cream_cheese_1": 1.0
+  },
+  "pred_order": [
+   0,
+   1
+  ]
+ },
+ "nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate": {
+  "n_success": 55,
+  "n": 100,
+  "D_engage": 55,
+  "D_pred": [
+   173,
+   479
+  ],
+  "D_part": [
+   null,
+   null
+  ],
+  "D_lift": {
+   "porcelain_mug_1": 120,
+   "white_yellow_mug_1": 367
+  },
+  "lift_rate_success": {
+   "porcelain_mug_1": 1.0,
+   "white_yellow_mug_1": 1.0
+  },
+  "pred_order": [
+   0,
+   1
+  ]
+ },
+ "nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate": {
+  "n_success": 45,
+  "n": 100,
+  "D_engage": 57,
+  "D_pred": [
+   310,
+   340
+  ],
+  "D_part": [
+   null,
+   null
+  ],
+  "D_lift": {
+   "chocolate_pudding_1": 332,
+   "porcelain_mug_1": 111
+  },
+  "lift_rate_success": {
+   "chocolate_pudding_1": 0.9555555555555556,
+   "porcelain_mug_1": 1.0
+  },
+  "pred_order": [
+   0,
+   1
+  ]
+ },
+ "nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy": {
+  "n_success": 90,
+  "n": 100,
+  "D_engage": 70,
+  "D_pred": [
+   366
+  ],
+  "D_part": [
+   null
+  ],
+  "D_lift": {
+   "black_book_1": 86
+  },
+  "lift_rate_success": {
+   "black_book_1": 1.0
+  },
+  "pred_order": [
+   0
+  ]
+ },
+ "nom_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket": {
+  "n_success": 92,
+  "n": 100,
+  "D_engage": 55,
+  "D_pred": [
+   271
+  ],
+  "D_part": [
+   null
+  ],
+  "D_lift": {
+   "alphabet_soup_1": 158
+  },
+  "lift_rate_success": {
+   "alphabet_soup_1": 1.0
+  },
+  "pred_order": [
+   0
+  ]
+ },
+ "nom_object/pick_up_the_bbq_sauce_and_place_it_in_the_basket": {
+  "n_success": 97,
+  "n": 100,
+  "D_engage": 114,
+  "D_pred": [
+   225
+  ],
+  "D_part": [
+   null
+  ],
+  "D_lift": {
+   "bbq_sauce_1": 174
+  },
+  "lift_rate_success": {
+   "bbq_sauce_1": 1.0
+  },
+  "pred_order": [
+   0
+  ]
+ },
+ "nom_object/pick_up_the_butter_and_place_it_in_the_basket": {
+  "n_success": 100,
+  "n": 100,
+  "D_engage": 62,
+  "D_pred": [
+   194
+  ],
+  "D_part": [
+   null
+  ],
+  "D_lift": {
+   "butter_1": 111
+  },
+  "lift_rate_success": {
+   "butter_1": 1.0
+  },
+  "pred_order": [
+   0
+  ]
+ },
+ "nom_object/pick_up_the_chocolate_pudding_and_place_it_in_the_basket": {
+  "n_success": 86,
+  "n": 100,
+  "D_engage": 64,
+  "D_pred": [
+   183
+  ],
+  "D_part": [
+   null
+  ],
+  "D_lift": {
+   "chocolate_pudding_1": 98
+  },
+  "lift_rate_success": {
+   "chocolate_pudding_1": 1.0
+  },
+  "pred_order": [
+   0
+  ]
+ },
+ "nom_object/pick_up_the_cream_cheese_and_place_it_in_the_basket": {
+  "n_success": 100,
+  "n": 100,
+  "D_engage": 99,
+  "D_pred": [
+   205
+  ],
+  "D_part": [
+   null
+  ],
+  "D_lift": {
+   "cream_cheese_1": 138
+  },
+  "lift_rate_success": {
+   "cream_cheese_1": 1.0
+  },
+  "pred_order": [
+   0
+  ]
+ },
+ "nom_object/pick_up_the_ketchup_and_place_it_in_the_basket": {
+  "n_success": 93,
+  "n": 100,
+  "D_engage": 52,
+  "D_pred": [
+   193
+  ],
+  "D_part": [
+   null
+  ],
+  "D_lift": {
+   "ketchup_1": 114
+  },
+  "lift_rate_success": {
+   "ketchup_1": 1.0
+  },
+  "pred_order": [
+   0
+  ]
+ },
+ "nom_object/pick_up_the_milk_and_place_it_in_the_basket": {
+  "n_success": 94,
+  "n": 100,
+  "D_engage": 50,
+  "D_pred": [
+   179
+  ],
+  "D_part": [
+   null
+  ],
+  "D_lift": {
+   "milk_1": 107
+  },
+  "lift_rate_success": {
+   "milk_1": 1.0
+  },
+  "pred_order": [
+   0
+  ]
+ },
+ "nom_object/pick_up_the_orange_juice_and_place_it_in_the_basket": {
+  "n_success": 93,
+  "n": 100,
+  "D_engage": 54,
+  "D_pred": [
+   229
+  ],
+  "D_part": [
+   null
+  ],
+  "D_lift": {
+   "orange_juice_1": 167
+  },
+  "lift_rate_success": {
+   "orange_juice_1": 1.0
+  },
+  "pred_order": [
+   0
+  ]
+ },
+ "nom_object/pick_up_the_salad_dressing_and_place_it_in_the_basket": {
+  "n_success": 87,
+  "n": 100,
+  "D_engage": 54,
+  "D_pred": [
+   157
+  ],
+  "D_part": [
+   null
+  ],
+  "D_lift": {
+   "salad_dressing_1": 99
+  },
+  "lift_rate_success": {
+   "salad_dressing_1": 1.0
+  },
+  "pred_order": [
+   0
+  ]
+ },
+ "nom_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket": {
+  "n_success": 88,
+  "n": 100,
+  "D_engage": 59,
+  "D_pred": [
+   231
+  ],
+  "D_part": [
+   null
+  ],
+  "D_lift": {
+   "tomato_sauce_1": 141
+  },
+  "lift_rate_success": {
+   "tomato_sauce_1": 1.0
+  },
+  "pred_order": [
+   0
+  ]
+ },
+ "nom_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate": {
+  "n_success": 94,
+  "n": 100,
+  "D_engage": 49,
+  "D_pred": [
+   175
+  ],
+  "D_part": [
+   null
+  ],
+  "D_lift": {
+   "akita_black_bowl_1": 114
+  },
+  "lift_rate_success": {
+   "akita_black_bowl_1": 1.0
+  },
+  "pred_order": [
+   0
+  ]
+ },
+ "nom_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate": {
+  "n_success": 97,
+  "n": 100,
+  "D_engage": 49,
+  "D_pred": [
+   159
+  ],
+  "D_part": [
+   null
+  ],
+  "D_lift": {
+   "akita_black_bowl_1": 106
+  },
+  "lift_rate_success": {
+   "akita_black_bowl_1": 1.0
+  },
+  "pred_order": [
+   0
+  ]
+ },
+ "nom_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate": {
+  "n_success": 62,
+  "n": 100,
+  "D_engage": 64,
+  "D_pred": [
+   155
+  ],
+  "D_part": [
+   null
+  ],
+  "D_lift": {
+   "akita_black_bowl_1": 76
+  },
+  "lift_rate_success": {
+   "akita_black_bowl_1": 1.0
+  },
+  "pred_order": [
+   0
+  ]
+ },
+ "nom_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate": {
+  "n_success": 95,
+  "n": 100,
+  "D_engage": 63,
+  "D_pred": [
+   120
+  ],
+  "D_part": [
+   null
+  ],
+  "D_lift": {
+   "akita_black_bowl_1": 73
+  },
+  "lift_rate_success": {
+   "akita_black_bowl_1": 1.0
+  },
+  "pred_order": [
+   0
+  ]
+ },
+ "nom_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate": {
+  "n_success": 79,
+  "n": 100,
+  "D_engage": 55,
+  "D_pred": [
+   205
+  ],
+  "D_part": [
+   null
+  ],
+  "D_lift": {
+   "akita_black_bowl_1": 158
+  },
+  "lift_rate_success": {
+   "akita_black_bowl_1": 1.0
+  },
+  "pred_order": [
+   0
+  ]
+ },
+ "nom_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate": {
+  "n_success": 93,
+  "n": 100,
+  "D_engage": 63,
+  "D_pred": [
+   153
+  ],
+  "D_part": [
+   null
+  ],
+  "D_lift": {
+   "akita_black_bowl_1": 105
+  },
+  "lift_rate_success": {
+   "akita_black_bowl_1": 1.0
+  },
+  "pred_order": [
+   0
+  ]
+ },
+ "nom_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate": {
+  "n_success": 95,
+  "n": 100,
+  "D_engage": 54,
+  "D_pred": [
+   139
+  ],
+  "D_part": [
+   null
+  ],
+  "D_lift": {
+   "akita_black_bowl_1": 113
+  },
+  "lift_rate_success": {
+   "akita_black_bowl_1": 1.0
+  },
+  "pred_order": [
+   0
+  ]
+ },
+ "nom_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate": {
+  "n_success": 5,
+  "n": 100,
+  "D_engage": 39,
+  "D_pred": [
+   218
+  ],
+  "D_part": [
+   null
+  ],
+  "D_lift": {
+   "akita_black_bowl_1": 181
+  },
+  "lift_rate_success": {
+   "akita_black_bowl_1": 1.0
+  },
+  "pred_order": [
+   0
+  ]
+ },
+ "nom_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate": {
+  "n_success": 83,
+  "n": 100,
+  "D_engage": 38,
+  "D_pred": [
+   197
+  ],
+  "D_part": [
+   null
+  ],
+  "D_lift": {
+   "akita_black_bowl_1": 83
+  },
+  "lift_rate_success": {
+   "akita_black_bowl_1": 1.0
+  },
+  "pred_order": [
+   0
+  ]
+ },
+ "nom_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate": {
+  "n_success": 83,
+  "n": 100,
+  "D_engage": 53,
+  "D_pred": [
+   204
+  ],
+  "D_part": [
+   null
+  ],
+  "D_lift": {
+   "akita_black_bowl_1": 129
+  },
+  "lift_rate_success": {
+   "akita_black_bowl_1": 1.0
+  },
+  "pred_order": [
+   0
+  ]
+ }
+}

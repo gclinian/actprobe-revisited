@@ -1,0 +1,20 @@
+{
+ "name": "d5_band2_nn",
+ "cls": "Bands",
+ "module": "method.variants.stats",
+ "direction": "D5",
+ "description": "functional band (fit successes) of running mean / max of the 2 features, own task shrunk to its 3 nearest tasks in instruction space; max |z|",
+ "config": {
+  "compose": "platt",
+  "which": "two",
+  "ops": [
+   "mean",
+   "max"
+  ],
+  "k": 5.0,
+  "agg": "max",
+  "m": 3,
+  "tau": 0.05,
+  "neighbours": true
+ }
+}

@@ -1,0 +1,89 @@
+definition,check,subset,k,auroc_x100,ci_lo,ci_hi,pairs,tasks,n_fail,n_succ
+label definition,C1 number of further failed attempts in calls c0..c0+k,all,0,50.0000,50.0000,50.0000,4980,31,474,291
+label definition,C1b inc; given exactly one failed attempt in the episode,n_fa == 1,0,57.0866,45.9351,68.8456,508,21,115,85
+label definition,C1c inc; given no further failed attempt up to call c0+k,no further attempt yet,0,57.4498,51.6949,62.9267,4980,31,474,291
+label definition,C1b z; given exactly one failed attempt in the episode,n_fa == 1,0,63.8191,50.9563,75.0553,398,17,86,73
+label definition,C1c z; given no further failed attempt up to call c0+k,no further attempt yet,0,67.7680,61.4227,73.3197,4207,29,370,275
+label definition,C1b tce; given exactly one failed attempt in the episode,n_fa == 1,0,57.0866,45.9351,68.8456,508,21,115,85
+label definition,C1c tce; given no further failed attempt up to call c0+k,no further attempt yet,0,57.4498,51.6949,62.9267,4980,31,474,291
+label definition,C1 number of further failed attempts in calls c0..c0+k,all,1,49.3813,45.9725,52.6426,4445,30,470,240
+label definition,C1b inc; given exactly one failed attempt in the episode,n_fa == 1,1,64.7922,52.6163,75.7090,409,19,104,73
+label definition,C1c inc; given no further failed attempt up to call c0+k,no further attempt yet,1,61.1225,53.8839,67.8117,3421,30,428,213
+label definition,C1b z; given exactly one failed attempt in the episode,n_fa == 1,1,61.7910,46.5213,75.1530,335,16,77,67
+label definition,C1c z; given no further failed attempt up to call c0+k,no further attempt yet,1,58.1622,50.1999,65.5739,2775,29,324,203
+label definition,C1b tce; given exactly one failed attempt in the episode,n_fa == 1,1,61.3692,47.8620,73.2557,409,19,104,73
+label definition,C1c tce; given no further failed attempt up to call c0+k,no further attempt yet,1,59.7194,52.6387,66.0753,3421,30,428,213
+label definition,C1 number of further failed attempts in calls c0..c0+k,all,2,50.6808,46.4789,54.7944,4260,30,469,225
+label definition,C1b inc; given exactly one failed attempt in the episode,n_fa == 1,2,71.6080,60.5752,81.2703,398,19,103,73
+label definition,C1c inc; given no further failed attempt up to call c0+k,no further attempt yet,2,64.6374,57.1942,71.6603,2661,30,387,187
+label definition,C1b z; given exactly one failed attempt in the episode,n_fa == 1,2,68.4848,54.2606,79.5047,330,16,75,66
+label definition,C1c z; given no further failed attempt up to call c0+k,no further attempt yet,2,59.1727,50.4752,67.2298,2055,29,283,177
+label definition,C1b tce; given exactly one failed attempt in the episode,n_fa == 1,2,78.6432,69.0961,87.0736,398,19,103,73
+label definition,C1c tce; given no further failed attempt up to call c0+k,no further attempt yet,2,66.9297,59.1598,74.3439,2661,30,387,187
+label definition,C1 number of further failed attempts in calls c0..c0+k,all,3,52.3180,46.7822,57.7271,4163,30,467,221
+label definition,C1b inc; given exactly one failed attempt in the episode,n_fa == 1,3,74.0933,61.9410,84.4159,386,19,101,72
+label definition,C1c inc; given no further failed attempt up to call c0+k,no further attempt yet,3,68.6567,61.5676,75.6888,2010,30,332,176
+label definition,C1b z; given exactly one failed attempt in the episode,n_fa == 1,3,69.1589,54.2998,81.5575,321,15,73,61
+label definition,C1c z; given no further failed attempt up to call c0+k,no further attempt yet,3,65.2070,56.3855,72.8284,1667,29,248,168
+label definition,C1b tce; given exactly one failed attempt in the episode,n_fa == 1,3,73.8342,63.0168,84.3585,386,19,101,72
+label definition,C1c tce; given no further failed attempt up to call c0+k,no further attempt yet,3,70.0000,62.4906,77.5092,2010,30,332,176
+label definition,C1 number of further failed attempts in calls c0..c0+k,all,5,56.4532,49.8166,62.7878,4153,30,466,221
+label definition,C1b inc; given exactly one failed attempt in the episode,n_fa == 1,5,78.9062,66.2815,88.7885,384,19,100,72
+label definition,C1c inc; given no further failed attempt up to call c0+k,no further attempt yet,5,80.5769,72.2451,87.3439,1040,26,193,134
+label definition,C1b z; given exactly one failed attempt in the episode,n_fa == 1,5,72.3270,58.3326,83.4721,318,15,70,61
+label definition,C1c z; given no further failed attempt up to call c0+k,no further attempt yet,5,74.5652,64.6835,82.6139,920,21,140,120
+label definition,C1b tce; given exactly one failed attempt in the episode,n_fa == 1,5,79.6875,68.2108,88.7158,384,19,100,72
+label definition,C1c tce; given no further failed attempt up to call c0+k,no further attempt yet,5,82.5000,75.1979,88.3722,1040,26,193,134
+label definition,C1 number of further failed attempts in calls c0..c0+k,all,8,63.2274,56.1161,70.0065,3935,29,446,203
+label definition,C1b inc; given exactly one failed attempt in the episode,n_fa == 1,8,83.8188,72.1489,92.4064,309,16,75,60
+label definition,C1c inc; given no further failed attempt up to call c0+k,no further attempt yet,8,83.0343,73.5041,90.0531,613,20,128,91
+label definition,C1b z; given exactly one failed attempt in the episode,n_fa == 1,8,75.2000,60.3037,86.2095,250,10,46,46
+label definition,C1c z; given no further failed attempt up to call c0+k,no further attempt yet,8,75.4601,63.8735,84.7458,489,12,69,73
+label definition,C1b tce; given exactly one failed attempt in the episode,n_fa == 1,8,83.1715,71.8951,92.1249,309,16,75,60
+label definition,C1c tce; given no further failed attempt up to call c0+k,no further attempt yet,8,80.9135,71.4675,88.2060,613,20,128,91
+label definition,C2 env step of the first failed attempt (later = failure),all,-,51.0040,44.8566,57.2746,4980,31,474,291
+label definition,C2 first failed attempt / task median success duration; pooled across tasks,all,-,43.5017,39.4800,47.6347,168868,-,518,326
+post-grasp re-closures excluded,C1 number of further failed attempts in calls c0..c0+k,all,0,50.0000,50.0000,50.0000,3192,30,442,194
+post-grasp re-closures excluded,C1b inc; given exactly one failed attempt in the episode,n_fa == 1,0,60.2446,48.6818,72.3843,327,17,107,58
+post-grasp re-closures excluded,C1c inc; given no further failed attempt up to call c0+k,no further attempt yet,0,54.8872,48.0175,61.4197,3192,30,442,194
+post-grasp re-closures excluded,C1b z; given exactly one failed attempt in the episode,n_fa == 1,0,68.9394,55.5556,81.4245,264,15,80,52
+post-grasp re-closures excluded,C1c z; given no further failed attempt up to call c0+k,no further attempt yet,0,62.7324,54.8089,69.9030,2635,28,345,183
+post-grasp re-closures excluded,C1b tce; given exactly one failed attempt in the episode,n_fa == 1,0,60.2446,48.6818,72.3843,327,17,107,58
+post-grasp re-closures excluded,C1c tce; given no further failed attempt up to call c0+k,no further attempt yet,0,54.8872,48.0175,61.4197,3192,30,442,194
+post-grasp re-closures excluded,C1 number of further failed attempts in calls c0..c0+k,all,1,51.3552,48.3210,54.1683,3173,29,438,191
+post-grasp re-closures excluded,C1b inc; given exactly one failed attempt in the episode,n_fa == 1,1,58.9342,45.3369,70.2223,319,16,103,55
+post-grasp re-closures excluded,C1c inc; given no further failed attempt up to call c0+k,no further attempt yet,1,55.4485,47.2895,62.7733,2698,29,404,183
+post-grasp re-closures excluded,C1b z; given exactly one failed attempt in the episode,n_fa == 1,1,56.5891,40.3836,72.2712,258,15,78,52
+post-grasp re-closures excluded,C1c z; given no further failed attempt up to call c0+k,no further attempt yet,1,52.8618,44.2159,60.8503,2149,28,308,175
+post-grasp re-closures excluded,C1b tce; given exactly one failed attempt in the episode,n_fa == 1,1,52.0376,37.8382,64.1529,319,16,103,55
+post-grasp re-closures excluded,C1c tce; given no further failed attempt up to call c0+k,no further attempt yet,1,53.3358,45.6166,60.3207,2698,29,404,183
+post-grasp re-closures excluded,C1 number of further failed attempts in calls c0..c0+k,all,2,50.7444,46.4854,55.1144,3157,29,437,191
+post-grasp re-closures excluded,C1b inc; given exactly one failed attempt in the episode,n_fa == 1,2,69.8718,56.8901,80.4450,312,16,102,55
+post-grasp re-closures excluded,C1c inc; given no further failed attempt up to call c0+k,no further attempt yet,2,60.2381,51.6473,67.8631,2100,29,365,164
+post-grasp re-closures excluded,C1b z; given exactly one failed attempt in the episode,n_fa == 1,2,61.2403,44.2087,75.3927,258,15,78,52
+post-grasp re-closures excluded,C1c z; given no further failed attempt up to call c0+k,no further attempt yet,2,53.2657,44.1361,62.4418,1577,28,272,156
+post-grasp re-closures excluded,C1b tce; given exactly one failed attempt in the episode,n_fa == 1,2,73.7179,60.6975,84.3388,312,16,102,55
+post-grasp re-closures excluded,C1c tce; given no further failed attempt up to call c0+k,no further attempt yet,2,63.5714,54.4006,72.1340,2100,29,365,164
+post-grasp re-closures excluded,C1 number of further failed attempts in calls c0..c0+k,all,3,51.6903,45.4627,57.9669,3106,29,435,190
+post-grasp re-closures excluded,C1b inc; given exactly one failed attempt in the episode,n_fa == 1,3,75.6667,61.9224,86.2069,300,16,100,54
+post-grasp re-closures excluded,C1c inc; given no further failed attempt up to call c0+k,no further attempt yet,3,64.9934,57.0297,72.9376,1514,29,311,153
+post-grasp re-closures excluded,C1b z; given exactly one failed attempt in the episode,n_fa == 1,3,64.6341,47.0889,78.9800,246,14,76,47
+post-grasp re-closures excluded,C1c z; given no further failed attempt up to call c0+k,no further attempt yet,3,60.0652,50.6252,69.1514,1227,28,236,147
+post-grasp re-closures excluded,C1b tce; given exactly one failed attempt in the episode,n_fa == 1,3,75.0000,62.4605,85.9050,300,16,100,54
+post-grasp re-closures excluded,C1c tce; given no further failed attempt up to call c0+k,no further attempt yet,3,67.7675,58.6393,76.5733,1514,29,311,153
+post-grasp re-closures excluded,C1 number of further failed attempts in calls c0..c0+k,all,5,56.2460,48.5892,63.9603,3106,29,435,190
+post-grasp re-closures excluded,C1b inc; given exactly one failed attempt in the episode,n_fa == 1,5,82.3333,69.7718,92.1298,300,16,100,54
+post-grasp re-closures excluded,C1c inc; given no further failed attempt up to call c0+k,no further attempt yet,5,82.7635,73.3436,89.5725,702,24,177,111
+post-grasp re-closures excluded,C1b z; given exactly one failed attempt in the episode,n_fa == 1,5,70.0820,54.4362,83.5447,244,14,74,47
+post-grasp re-closures excluded,C1c z; given no further failed attempt up to call c0+k,no further attempt yet,5,74.3333,63.5249,83.3642,600,20,132,100
+post-grasp re-closures excluded,C1b tce; given exactly one failed attempt in the episode,n_fa == 1,5,80.3333,68.1967,89.8655,300,16,100,54
+post-grasp re-closures excluded,C1c tce; given no further failed attempt up to call c0+k,no further attempt yet,5,83.0484,74.1058,89.5036,702,24,177,111
+post-grasp re-closures excluded,C1 number of further failed attempts in calls c0..c0+k,all,8,62.0482,53.4940,70.4814,2905,28,416,173
+post-grasp re-closures excluded,C1b inc; given exactly one failed attempt in the episode,n_fa == 1,8,84.1629,71.1697,93.0317,221,15,89,43
+post-grasp re-closures excluded,C1c inc; given no further failed attempt up to call c0+k,no further attempt yet,8,81.1558,69.0447,90.0667,398,18,119,69
+post-grasp re-closures excluded,C1b z; given exactly one failed attempt in the episode,n_fa == 1,8,69.7531,50.3409,85.7143,162,11,50,33
+post-grasp re-closures excluded,C1c z; given no further failed attempt up to call c0+k,no further attempt yet,8,71.0000,54.4444,83.8621,300,12,65,55
+post-grasp re-closures excluded,C1b tce; given exactly one failed attempt in the episode,n_fa == 1,8,81.9005,68.4014,91.5185,221,15,89,43
+post-grasp re-closures excluded,C1c tce; given no further failed attempt up to call c0+k,no further attempt yet,8,80.9045,69.7772,88.8137,398,18,119,69
+post-grasp re-closures excluded,C2 env step of the first failed attempt (later = failure),all,-,57.7381,50.6040,65.4011,3192,30,442,194
+post-grasp re-closures excluded,C2 first failed attempt / task median success duration; pooled across tasks,all,-,52.1975,47.9558,56.2959,109350,-,486,225

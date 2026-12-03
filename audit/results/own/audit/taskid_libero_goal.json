@@ -1,0 +1,119 @@
+{
+ "setting": "libero_goal",
+ "sklearn": "1.7.2",
+ "folds": {
+  "seen_0": {
+   "n_test": 200,
+   "n_correct": 200,
+   "acc": 1.0,
+   "n_tasks": 10,
+   "per_task_acc": {
+    "nom_goal/open_the_middle_drawer_of_the_cabinet": 1.0,
+    "nom_goal/open_the_top_drawer_and_put_the_bowl_inside": 1.0,
+    "nom_goal/push_the_plate_to_the_front_of_the_stove": 1.0,
+    "nom_goal/put_the_bowl_on_the_plate": 1.0,
+    "nom_goal/put_the_bowl_on_the_stove": 1.0,
+    "nom_goal/put_the_bowl_on_top_of_the_cabinet": 1.0,
+    "nom_goal/put_the_cream_cheese_in_the_bowl": 1.0,
+    "nom_goal/put_the_wine_bottle_on_the_rack": 1.0,
+    "nom_goal/put_the_wine_bottle_on_top_of_the_cabinet": 1.0,
+    "nom_goal/turn_on_the_stove": 1.0
+   }
+  },
+  "seen_1": {
+   "n_test": 200,
+   "n_correct": 200,
+   "acc": 1.0,
+   "n_tasks": 10,
+   "per_task_acc": {
+    "nom_goal/open_the_middle_drawer_of_the_cabinet": 1.0,
+    "nom_goal/open_the_top_drawer_and_put_the_bowl_inside": 1.0,
+    "nom_goal/push_the_plate_to_the_front_of_the_stove": 1.0,
+    "nom_goal/put_the_bowl_on_the_plate": 1.0,
+    "nom_goal/put_the_bowl_on_the_stove": 1.0,
+    "nom_goal/put_the_bowl_on_top_of_the_cabinet": 1.0,
+    "nom_goal/put_the_cream_cheese_in_the_bowl": 1.0,
+    "nom_goal/put_the_wine_bottle_on_the_rack": 1.0,
+    "nom_goal/put_the_wine_bottle_on_top_of_the_cabinet": 1.0,
+    "nom_goal/turn_on_the_stove": 1.0
+   }
+  },
+  "seen_2": {
+   "n_test": 200,
+   "n_correct": 200,
+   "acc": 1.0,
+   "n_tasks": 10,
+   "per_task_acc": {
+    "nom_goal/open_the_middle_drawer_of_the_cabinet": 1.0,
+    "nom_goal/open_the_top_drawer_and_put_the_bowl_inside": 1.0,
+    "nom_goal/push_the_plate_to_the_front_of_the_stove": 1.0,
+    "nom_goal/put_the_bowl_on_the_plate": 1.0,
+    "nom_goal/put_the_bowl_on_the_stove": 1.0,
+    "nom_goal/put_the_bowl_on_top_of_the_cabinet": 1.0,
+    "nom_goal/put_the_cream_cheese_in_the_bowl": 1.0,
+    "nom_goal/put_the_wine_bottle_on_the_rack": 1.0,
+    "nom_goal/put_the_wine_bottle_on_top_of_the_cabinet": 1.0,
+    "nom_goal/turn_on_the_stove": 1.0
+   }
+  },
+  "seen_3": {
+   "n_test": 200,
+   "n_correct": 200,
+   "acc": 1.0,
+   "n_tasks": 10,
+   "per_task_acc": {
+    "nom_goal/open_the_middle_drawer_of_the_cabinet": 1.0,
+    "nom_goal/open_the_top_drawer_and_put_the_bowl_inside": 1.0,
+    "nom_goal/push_the_plate_to_the_front_of_the_stove": 1.0,
+    "nom_goal/put_the_bowl_on_the_plate": 1.0,
+    "nom_goal/put_the_bowl_on_the_stove": 1.0,
+    "nom_goal/put_the_bowl_on_top_of_the_cabinet": 1.0,
+    "nom_goal/put_the_cream_cheese_in_the_bowl": 1.0,
+    "nom_goal/put_the_wine_bottle_on_the_rack": 1.0,
+    "nom_goal/put_the_wine_bottle_on_top_of_the_cabinet": 1.0,
+    "nom_goal/turn_on_the_stove": 1.0
+   }
+  },
+  "seen_4": {
+   "n_test": 200,
+   "n_correct": 200,
+   "acc": 1.0,
+   "n_tasks": 10,
+   "per_task_acc": {
+    "nom_goal/open_the_middle_drawer_of_the_cabinet": 1.0,
+    "nom_goal/open_the_top_drawer_and_put_the_bowl_inside": 1.0,
+    "nom_goal/push_the_plate_to_the_front_of_the_stove": 1.0,
+    "nom_goal/put_the_bowl_on_the_plate": 1.0,
+    "nom_goal/put_the_bowl_on_the_stove": 1.0,
+    "nom_goal/put_the_bowl_on_top_of_the_cabinet": 1.0,
+    "nom_goal/put_the_cream_cheese_in_the_bowl": 1.0,
+    "nom_goal/put_the_wine_bottle_on_the_rack": 1.0,
+    "nom_goal/put_the_wine_bottle_on_top_of_the_cabinet": 1.0,
+    "nom_goal/turn_on_the_stove": 1.0
+   }
+  }
+ },
+ "acc_pooled": 1.0,
+ "n_correct": 1000,
+ "n_test": 1000,
+ "n_tasks": 10,
+ "chance": 0.1,
+ "majority_baseline": 0.1,
+ "notes": [
+  "seen_0 hs0: n_iter=85",
+  "seen_0 taskid: n_iter=12",
+  "seen_1 hs0: n_iter=93",
+  "seen_1 taskid: n_iter=11",
+  "seen_2 hs0: n_iter=92",
+  "seen_2 taskid: n_iter=13",
+  "seen_3 hs0: n_iter=88",
+  "seen_3 taskid: n_iter=11",
+  "seen_4 hs0: n_iter=87",
+  "seen_4 taskid: n_iter=12",
+  "unseen_0 hs0: n_iter=60",
+  "unseen_1 hs0: n_iter=77",
+  "unseen_2 hs0: n_iter=87",
+  "unseen_3 hs0: n_iter=86",
+  "unseen_4 hs0: n_iter=70"
+ ]
+}

@@ -1,0 +1,9 @@
+tag,outcome,measure,space,n_episodes,median,q25,q75,few,pair,s_steps_apart,H,overlap,chunks_available,status
+pi05_full,success,r_full,env7,1359,0.0947352,0.0695848,0.212046,False,all,5,50,45,True,"complete, 1500 of 1500"
+pi05_full,success,r_ov8,env7,1359,0.0516559,0.044712,0.0599979,False,all,5,50,45,True,"complete, 1500 of 1500"
+pi05_full,success,r_full,env6,1359,0.130079,0.112381,0.157608,False,all,5,50,45,True,"complete, 1500 of 1500"
+pi05_full,success,r_ov8,env6,1359,0.110806,0.0959524,0.128338,False,all,5,50,45,True,"complete, 1500 of 1500"
+pi05_full,failure,r_full,env7,141,0.227737,0.13314,0.430226,False,all,5,50,45,True,"complete, 1500 of 1500"
+pi05_full,failure,r_ov8,env7,141,0.104621,0.06186,0.232211,False,all,5,50,45,True,"complete, 1500 of 1500"
+pi05_full,failure,r_full,env6,141,0.339456,0.222353,0.551059,False,all,5,50,45,True,"complete, 1500 of 1500"
+pi05_full,failure,r_ov8,env6,141,0.316842,0.19977,0.477506,False,all,5,50,45,True,"complete, 1500 of 1500"

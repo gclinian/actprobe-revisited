@@ -1,0 +1,43 @@
+{
+ "created": "2026-11-21 05:17:13 +0800",
+ "tests": [
+  {
+   "test": "worker: STOP file -> exit 0 before loading anything",
+   "ok": true,
+   "rc": 0,
+   "wall_s": 0.12
+  },
+  {
+   "test": "importing aprollout.c10_branch loads no torch / robosuite / mujoco / libero / lerobot",
+   "ok": true,
+   "out": "[]"
+  },
+  {
+   "test": "worker: CUDA_VISIBLE_DEVICES=\"\" -> gpuguard refuses with exit 97 (after the LOCK check passed)",
+   "ok": true,
+   "rc": 97,
+   "err": "[gpuguard] REFUSED: CUDA_VISIBLE_DEVICES='', must be '1' (GPU 0 is broken and must not be used; see DECISIONS.md)"
+  },
+  {
+   "test": "worker: CUDA_VISIBLE_DEVICES unset -> gpuguard refuses with exit 97",
+   "ok": true,
+   "rc": 97
+  },
+  {
+   "test": "worker: plan item not in campaign 10's plan -> LOCK refusal exit 4 (guard never reached)",
+   "ok": true,
+   "rc": 4,
+   "err": "7-actprobe/data/smolvla_nominal/campaign10/LOCK.json: [\"item nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket|seed1|init4|c10q25|cont0 not in campaign 10's plan\"]"
+  },
+  {
+   "test": "verify_lock: untouched copy passes, one edited plan line -> refused (exit 4)",
+   "ok": true
+  },
+  {
+   "test": "scripts/gpu1_guard.sh with CUDA_VISIBLE_DEVICES=\"\" -> exit 97",
+   "ok": true,
+   "rc": 97
+  }
+ ],
+ "all_ok": true
+}

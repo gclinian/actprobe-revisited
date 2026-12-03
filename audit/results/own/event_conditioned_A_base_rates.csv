@@ -1,0 +1,51 @@
+anomaly,suite,successes,failures,succ with,% succ with,fail with,% fail with,P(fail given with) %,P(fail given none) %,rollouts with
+failed grasp attempt,libero_10,688,312,97,14.0988,223,71.4744,69.6875,13.0882,320
+failed grasp attempt,libero_spatial,786,214,21,2.6718,149,69.6262,87.6471,7.8313,170
+failed grasp attempt,libero_goal,874,126,33,3.7757,84,66.6667,71.7949,4.7565,117
+failed grasp attempt,libero_object,930,70,175,18.8172,62,88.5714,26.1603,1.0485,237
+failed grasp attempt,ALL,3278,722,326,9.9451,518,71.7452,61.3744,6.4639,844
+failed grasp attempt; post-grasp re-closures excluded,libero_10,688,312,68,9.8837,205,65.7051,75.0916,14.7180,273
+failed grasp attempt; post-grasp re-closures excluded,libero_spatial,786,214,20,2.5445,144,67.2897,87.8049,8.3732,164
+failed grasp attempt; post-grasp re-closures excluded,libero_goal,874,126,25,2.8604,78,61.9048,75.7282,5.3512,103
+failed grasp attempt; post-grasp re-closures excluded,libero_object,930,70,112,12.0430,59,84.2857,34.5029,1.3269,171
+failed grasp attempt; post-grasp re-closures excluded,ALL,3278,722,225,6.8639,486,67.3130,68.3544,7.1754,711
+slip (release after a carry < 10 steps or < 5 cm),libero_10,688,312,5,0.7267,31,9.9359,86.1111,29.1494,36
+slip (release after a carry < 10 steps or < 5 cm),libero_spatial,786,214,5,0.6361,12,5.6075,70.5882,20.5493,17
+slip (release after a carry < 10 steps or < 5 cm),libero_goal,874,126,5,0.5721,26,20.6349,83.8710,10.3199,31
+slip (release after a carry < 10 steps or < 5 cm),libero_object,930,70,1,0.1075,4,5.7143,80.0000,6.6332,5
+slip (release after a carry < 10 steps or < 5 cm),ALL,3278,722,16,0.4881,73,10.1108,82.0225,16.5942,89
+drop after a transport (release mid-air + fall > 3 cm; not a slip),libero_10,688,312,1,0.1453,26,8.3333,96.2963,29.3936,27
+drop after a transport (release mid-air + fall > 3 cm; not a slip),libero_spatial,786,214,1,0.1272,8,3.7383,88.8889,20.7871,9
+drop after a transport (release mid-air + fall > 3 cm; not a slip),libero_goal,874,126,3,0.3432,15,11.9048,83.3333,11.3035,18
+drop after a transport (release mid-air + fall > 3 cm; not a slip),libero_object,930,70,0,0.0000,6,8.5714,100.0000,6.4386,6
+drop after a transport (release mid-air + fall > 3 cm; not a slip),ALL,3278,722,5,0.1525,55,7.6177,91.6667,16.9289,60
+slip or drop,libero_10,688,312,6,0.8721,53,16.9872,89.8305,27.5239,59
+slip or drop,libero_spatial,786,214,6,0.7634,20,9.3458,76.9231,19.9179,26
+slip or drop,libero_goal,874,126,8,0.9153,37,29.3651,82.2222,9.3194,45
+slip or drop,libero_object,930,70,1,0.1075,10,14.2857,90.9091,6.0667,11
+slip or drop,ALL,3278,722,21,0.6406,120,16.6205,85.1064,15.5999,141
+wrong-object engagement (non-goal object),libero_10,688,312,2,0.2907,39,12.5000,95.1220,28.4672,41
+wrong-object engagement (non-goal object),libero_spatial,786,214,0,0.0000,48,22.4299,100.0000,17.4370,48
+wrong-object engagement (non-goal object),libero_goal,874,126,21,2.4027,6,4.7619,22.2222,12.3330,27
+wrong-object engagement (non-goal object),libero_object,930,70,1,0.1075,1,1.4286,50.0000,6.9138,2
+wrong-object engagement (non-goal object),ALL,3278,722,24,0.7322,94,13.0194,79.6610,16.1772,118
+non-goal fixture engagement,libero_10,688,312,0,0.0000,0,0.0000,nan,31.2000,0
+non-goal fixture engagement,libero_spatial,786,214,15,1.9084,34,15.8879,69.3878,18.9274,49
+non-goal fixture engagement,libero_goal,874,126,0,0.0000,34,26.9841,100.0000,9.5238,34
+non-goal fixture engagement,libero_object,930,70,0,0.0000,0,0.0000,nan,7.0000,0
+non-goal fixture engagement,ALL,3278,722,15,0.4576,68,9.4183,81.9277,16.6965,83
+wrong object / fixture engaged before any goal-subject contact,libero_10,688,312,1,0.1453,18,5.7692,94.7368,29.9694,19
+wrong object / fixture engaged before any goal-subject contact,libero_spatial,786,214,8,1.0178,37,17.2897,82.2222,18.5340,45
+wrong object / fixture engaged before any goal-subject contact,libero_goal,874,126,0,0.0000,6,4.7619,100.0000,12.0724,6
+wrong object / fixture engaged before any goal-subject contact,libero_object,930,70,1,0.1075,0,0.0000,0.0000,7.0070,1
+wrong object / fixture engaged before any goal-subject contact,ALL,3278,722,10,0.3051,61,8.4488,85.9155,16.8236,71
+first anomaly v3 (slip; drop; wrong object / fixture),libero_10,688,312,8,1.1628,87,27.8846,91.5789,24.8619,95
+first anomaly v3 (slip; drop; wrong object / fixture),libero_spatial,786,214,21,2.6718,93,43.4579,81.5789,13.6569,114
+first anomaly v3 (slip; drop; wrong object / fixture),libero_goal,874,126,29,3.3181,67,53.1746,69.7917,6.5265,96
+first anomaly v3 (slip; drop; wrong object / fixture),libero_object,930,70,2,0.2151,11,15.7143,84.6154,5.9777,13
+first anomaly v3 (slip; drop; wrong object / fixture),ALL,3278,722,60,1.8304,258,35.7341,81.1321,12.6018,318
+any of the above incl. failed grasp attempt,libero_10,688,312,102,14.8256,247,79.1667,70.7736,9.9846,349
+any of the above incl. failed grasp attempt,libero_spatial,786,214,39,4.9618,174,81.3084,81.6901,5.0826,213
+any of the above incl. failed grasp attempt,libero_goal,874,126,60,6.8650,98,77.7778,62.0253,3.3254,158
+any of the above incl. failed grasp attempt,libero_object,930,70,177,19.0323,67,95.7143,27.4590,0.3968,244
+any of the above incl. failed grasp attempt,ALL,3278,722,378,11.5314,586,81.1634,60.7884,4.4796,964

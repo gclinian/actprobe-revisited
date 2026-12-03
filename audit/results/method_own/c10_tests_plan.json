@@ -1,0 +1,130 @@
+{
+ "created": "2026-11-21 05:15:49 +0800",
+ "tests": [
+  {
+   "test": "plan keys unique",
+   "ok": true,
+   "n": 2696
+  },
+  {
+   "test": "idx = 0..N-1 in order",
+   "ok": true
+  },
+  {
+   "test": "units cover the plan exactly once, in plan order",
+   "ok": true
+  },
+  {
+   "test": "unit field of every item == its unit",
+   "ok": true
+  },
+  {
+   "test": "unit = one base rollout x one branch time",
+   "ok": true
+  },
+  {
+   "test": "every base rollout is in the exact-replicate set E (repset.in_E)",
+   "ok": true,
+   "n_inE": 2750
+  },
+  {
+   "test": "every base rollout is still running at its branch step (T > branch_step, n_calls > branch_call)",
+   "ok": true
+  },
+  {
+   "test": "base outcome / length in the plan == valid records",
+   "ok": true
+  },
+  {
+   "test": "per scene and q exactly one failing and one succeeding base",
+   "ok": true,
+   "n_scene_q": 327
+  },
+  {
+   "test": "base key's scene == plan scene",
+   "ok": true
+  },
+  {
+   "test": "q=0.25: every base has continuations 0..3",
+   "ok": true,
+   "n_base": 376
+  },
+  {
+   "test": "q=0.25: branch_call / branch_step = 13 / 130 on every item",
+   "ok": true
+  },
+  {
+   "test": "q=0.5: every base has continuations 0..3",
+   "ok": true,
+   "n_base": 278
+  },
+  {
+   "test": "q=0.5: branch_call / branch_step = 25 / 250 on every item",
+   "ok": true
+  },
+  {
+   "test": "q=0.25: every mixed scene not selected has no running fail/success pair",
+   "ok": true,
+   "n_dropped": 0
+  },
+  {
+   "test": "q=0.5: every mixed scene not selected has no running fail/success pair",
+   "ok": true,
+   "n_dropped": 49
+  },
+  {
+   "test": "branch seeds distinct over all continuations",
+   "ok": true,
+   "n": 2616
+  },
+  {
+   "test": "branch seed == crc32 rule on every continuation",
+   "ok": true
+  },
+  {
+   "test": "controls: 40 bases x one per branch time, branch_seed None, cont_index None",
+   "ok": true,
+   "n_ctl": 80
+  },
+  {
+   "test": "LOCK: sha256 plan / units",
+   "ok": true
+  },
+  {
+   "test": "LOCK: base keys == plan's base keys; selection seed",
+   "ok": true
+  },
+  {
+   "test": "LOCK: verify_lock (plan, units, every base file sha256)",
+   "ok": true,
+   "n_files": 395
+  },
+  {
+   "test": "STOP exists and is older than every other file of the campaign",
+   "ok": true
+  },
+  {
+   "test": "plan regenerated from the seed == plan.jsonl",
+   "ok": true
+  },
+  {
+   "test": "water_fill: equal quotas capped by availability, remainder in given order",
+   "ok": true,
+   "got": {
+    "a": 27,
+    "b": 5,
+    "c": 28,
+    "d": 0
+   }
+  },
+  {
+   "test": "water_fill: 10 x 30 available, 200 -> 20 each",
+   "ok": true
+  },
+  {
+   "test": "smoke plan: 2 bases x {control, cont0, cont1} at q .25, items from campaign 10's plan (verify_lock)",
+   "ok": true
+  }
+ ],
+ "all_ok": true
+}

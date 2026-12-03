@@ -1,0 +1,48 @@
+{
+ "built": "2026-11-20 05:30:07",
+ "group": "J2",
+ "tree": "results/gpu0_rerun/valid/J2 (root for AP_CV_ROOT)",
+ "rule": "use a benchmark only if complete is true; a run not yet re-run is NOT in the tree: its directory holds only the empty marker GPU0_ORIGINAL_NOT_VALID (listed in MISSING.txt); no GPU-0 score is linked",
+ "benchmarks": {
+  "pi0_libero": {
+   "complete": true,
+   "jobs_total": 120,
+   "jobs_valid": 120,
+   "jobs_missing": 0,
+   "gpu0_jobs_rerun_done": 64,
+   "gpu0_jobs_to_rerun": 64
+  },
+  "pi05_robocasa_multistage": {
+   "complete": true,
+   "jobs_total": 120,
+   "jobs_valid": 120,
+   "jobs_missing": 0,
+   "gpu0_jobs_rerun_done": 62,
+   "gpu0_jobs_to_rerun": 62
+  },
+  "pi05_robocasa": {
+   "complete": true,
+   "jobs_total": 132,
+   "jobs_valid": 132,
+   "jobs_missing": 0,
+   "gpu0_jobs_rerun_done": 69,
+   "gpu0_jobs_to_rerun": 69
+  },
+  "openvla_libero": {
+   "complete": true,
+   "jobs_total": 120,
+   "jobs_valid": 120,
+   "jobs_missing": 0,
+   "gpu0_jobs_rerun_done": 69,
+   "gpu0_jobs_to_rerun": 69
+  },
+  "groot_robocasa": {
+   "complete": true,
+   "jobs_total": 132,
+   "jobs_valid": 132,
+   "jobs_missing": 0,
+   "gpu0_jobs_rerun_done": 72,
+   "gpu0_jobs_to_rerun": 72
+  }
+ }
+}

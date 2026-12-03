@@ -1,0 +1,5 @@
+file,row,col,before,after,zero_before,zero_after,flips,difference
+summary.md,"P3. Level table, LIBERO-10, one row per policy (same definitions) / table 1 / SmolVLA",STAC-Single same-task q=0.25,"71.1 [67.1, 74.6] (138761)","70.9 [66.9, 74.4] (138782)",excludes 0,excludes 0,False,False
+summary.md,"P3. Level table, LIBERO-10, one row per policy (same definitions) / table 1 / SmolVLA",matched STAC-Single q=0.25,"60.5 [56.0, 64.8] (1190 / 188 inits)","60.7 [56.1, 65.0] (1190 / 188 inits)",excludes 0,excludes 0,False,False
+summary.md,"P3. Level table, LIBERO-10, one row per policy (same definitions) / table 1 / SmolVLA",matched STAC-Single q=0.50,"74.7 [70.0, 79.3] (815 / 151 inits)","75.5 [70.8, 80.0] (815 / 151 inits)",excludes 0,excludes 0,False,False
+summary.md,"P3. Level table, LIBERO-10, one row per policy (same definitions) / table 1 / SmolVLA",task prior pooled,"76.3 [73.4, 79.5] (1667841)","76.3 [73.3, 79.5] (1666896)",excludes 0,excludes 0,False,False

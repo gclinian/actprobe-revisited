@@ -1,0 +1,16 @@
+{
+ "name": "d2_cusum_task",
+ "cls": "CUSUM",
+ "module": "method.variants.stats",
+ "direction": "D2",
+ "description": "CUSUM (kappa 0.5) of the chunk error standardised per task and call index against fit successes",
+ "config": {
+  "compose": "platt",
+  "ref": "task",
+  "k": 5.0,
+  "cols": [
+   "tce"
+  ],
+  "kappa": 0.5
+ }
+}

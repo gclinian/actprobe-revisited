@@ -1,0 +1,34 @@
+{
+ "name": "tmpl_grip",
+ "cls": "TemplateGBT",
+ "module": "method.variants.v2",
+ "direction": "D9",
+ "description": "d1_gbt_all_tstd + per-task time-indexed templates of gripper opening / eef height / vertical velocity / speed from fit successes (OpenVLA: eef height only)",
+ "config": {
+  "which": "all",
+  "ops": [
+   "cum",
+   "mean",
+   "max",
+   "last"
+  ],
+  "std": "both",
+  "k": 5.0,
+  "time_feats": true,
+  "learner": "gbt",
+  "loss": "balanced",
+  "l2": 1.0,
+  "max_rows": 40000,
+  "n_pairs": 60000,
+  "compose": "platt",
+  "K": 2,
+  "mono": true,
+  "gbt": {
+   "max_iter": 150,
+   "learning_rate": 0.05,
+   "max_leaf_nodes": 15,
+   "min_samples_leaf": 200,
+   "l2_regularization": 1.0
+  }
+ }
+}

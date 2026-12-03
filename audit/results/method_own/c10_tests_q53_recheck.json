@@ -1,0 +1,115 @@
+{
+ "created": "2026-11-21 07:22:28 +0800",
+ "tests": [
+  {
+   "test": "planted signal in c: a+c above a in all 6 runs, mean gain >= 4",
+   "ok": true,
+   "mean": 14.21,
+   "gains": [
+    6.9,
+    17.3,
+    15.4,
+    17.3,
+    15.4,
+    12.9
+   ]
+  },
+  {
+   "test": "planted signal not in b: a+b - a within 3 points on average (unchanged check)",
+   "ok": false,
+   "mean": 5.15,
+   "gains": [
+    1.1,
+    5.8,
+    5.9,
+    12.2,
+    7.4,
+    -1.4
+   ]
+  },
+  {
+   "test": "noise (20 runs): STAC-Single and every model row within 2.5 SE of 50",
+   "ok": true,
+   "stac_single": {
+    "mean": 51.26,
+    "se": 0.78,
+    "task_cov": 19,
+    "scene_cov": 19
+   },
+   "a|share": {
+    "mean": 49.09,
+    "se": 0.98,
+    "task_cov": 19,
+    "scene_cov": 19
+   },
+   "a|outcome": {
+    "mean": 49.69,
+    "se": 1.04,
+    "task_cov": 18,
+    "scene_cov": 18
+   },
+   "a+b|share": {
+    "mean": 51.1,
+    "se": 0.82,
+    "task_cov": 16,
+    "scene_cov": 19
+   },
+   "a+b|outcome": {
+    "mean": 50.82,
+    "se": 1.1,
+    "task_cov": 15,
+    "scene_cov": 18
+   },
+   "a+c|share": {
+    "mean": 49.58,
+    "se": 0.99,
+    "task_cov": 16,
+    "scene_cov": 18
+   },
+   "a+c|outcome": {
+    "mean": 49.03,
+    "se": 1.19,
+    "task_cov": 15,
+    "scene_cov": 18
+   },
+   "a+b+c|share": {
+    "mean": 50.64,
+    "se": 0.85,
+    "task_cov": 18,
+    "scene_cov": 20
+   },
+   "a+b+c|outcome": {
+    "mean": 48.68,
+    "se": 0.92,
+    "task_cov": 18,
+    "scene_cov": 18
+   }
+  },
+  {
+   "test": "noise: scene-level interval covers 50 in >= 16 of 20 runs for STAC-Single and every model row",
+   "ok": true,
+   "task_cov": {
+    "stac_single": 19,
+    "a|share": 19,
+    "a|outcome": 18,
+    "a+b|share": 16,
+    "a+b|outcome": 15,
+    "a+c|share": 16,
+    "a+c|outcome": 15,
+    "a+b+c|share": 18,
+    "a+b+c|outcome": 18
+   }
+  },
+  {
+   "test": "noise: the share itself is informative (p varies between bases; labels drawn from p): ceiling row > 55 on average",
+   "ok": true,
+   "ceiling": {
+    "mean": 66.17,
+    "se": 0.78,
+    "task_cov": 0,
+    "scene_cov": 0
+   }
+  }
+ ],
+ "all_ok": false
+}

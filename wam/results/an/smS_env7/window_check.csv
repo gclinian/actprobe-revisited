@@ -1,0 +1,7 @@
+tag,protocol,kind,window,n_runs,actprobe_pooled,actprobe_same_task,task_prior_pooled,task_prior_same_task,stac_pooled,stac_same_task,clock_pooled,clock_same_task,actprobe_minus_lookup,same_task_actprobe_minus_stac,actprobe_minus_lookup_lo,actprobe_minus_lookup_hi,same_task_actprobe_minus_stac_lo,same_task_actprobe_minus_stac_hi,f1_mean,f1_std,tdet_mean,tdet_std
+smS_env7,B,seen,official,15,81.8857,72.9089,73.8432,50,77.9442,72.035,62.8911,50,8.04254,0.873908,3.86033,12.038,-6.05122,7.54723,60.5384,11.4338,0.286846,0.072705
+smS_env7,B,seen,train,15,81.2662,72.9505,73.8432,50,76.484,72.4095,50.806,50,7.42304,0.54099,3.17579,11.5436,-6.33461,7.2014,60.1856,11.2325,0.286846,0.072705
+smS_env7,B,seen,all,15,81.263,72.9089,73.8432,50,76.2185,72.035,50,50,7.41987,0.873908,,,,,,,,
+smS_env7,A,allseen,official,3,81.4348,73.6347,70.5897,50,77.3522,77.5895,50,50,10.8451,-3.9548,5.23261,16.4742,-13.3562,5.28593,63.7334,3.3683,0.285256,0.0139161
+smS_env7,A,allseen,train,3,81.4348,73.6347,70.5897,50,77.3522,77.5895,50,50,10.8451,-3.9548,5.23261,16.4742,-13.3562,5.28593,63.7334,3.3683,0.285256,0.0139161
+smS_env7,A,allseen,all,3,81.4348,73.6347,70.5897,50,77.3522,77.5895,50,50,10.8451,-3.9548,,,,,,,,

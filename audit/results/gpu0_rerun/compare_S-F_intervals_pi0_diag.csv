@@ -1,0 +1,7 @@
+file,row,col,before,after,zero_before,zero_after,flips,difference
+part2_official.csv,run=l10_nas10 | task_id=8 | task=put both moka pots on the stove,wilson,"[0.10779126740630099, 0.6032218525388546]","[0.05668215145437519, 0.5098375284633583]",excludes 0,excludes 0,False,False
+part2_official.csv,run=l10_nas10 | task_id=overall | task=,wilson,"[0.3561453797951198, 0.5475539700255787]","[0.34672026630160796, 0.5377189534832302]",excludes 0,excludes 0,False,False
+part2_vs_part3.csv,"official=l10_nas10 | harness=baseline (campaign3b, seeds 0-2)",diff,"[-0.059478413423873305, 0.1614224563200021]","[-0.06898597153234517, 0.15156693315892916]",includes 0,includes 0,False,True
+part2_vs_part3.csv,official=l10_nas10 | harness=replan10,diff,"[-0.19409884482220338, 0.07723288392480757]","[-0.20369711727516793, 0.06735021380553399]",includes 0,includes 0,False,True
+part2_vs_part3.csv,official=l10_nas50 | harness=replan50,diff,"[-0.18122635645290977, 0.08369866743387958]","[-0.15116420420779186, 0.11213633275958426]",includes 0,includes 0,False,True
+part3_variants.csv,"variant=replan50 | note={""replan"": 50} | baseline_cells_300=120/300 | baseline_cells_seed0=41/100",wilson,"[0.3186731302113651, 0.5079856994658921]","[0.29097599252478734, 0.47790244704488916]",excludes 0,excludes 0,False,False

@@ -1,0 +1,2 @@
+tag,policy,H,s,overlap,tce_defined,overlap_fraction,action_dim,n_episodes,n_fail,success_rate,calls_mean,calls_mean_fail,calls_mean_succ,env_steps_mean,env_steps_source,max_env_steps
+smS_ov8,"smolvla (lerobot/smolvla_libero @ a24f1f380461, None), harness record format of wm/rollout_lerobot.py",50,10,40,True,0.8,7,500,152,0.696,34.312,52,26.5862,340.08,recorded,520

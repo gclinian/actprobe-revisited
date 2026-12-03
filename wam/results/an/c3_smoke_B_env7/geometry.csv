@@ -1,0 +1,2 @@
+tag,policy,H,s,overlap,tce_defined,overlap_fraction,action_dim,n_episodes,n_fail,success_rate,calls_mean,calls_mean_fail,calls_mean_succ,env_steps_mean,env_steps_source,max_env_steps
+c3_smoke_B_env7,"cosmos3_edge (lerobot/Cosmos3-Edge-Policy-LIBERO_10 @ c835157a198b, bfloat16), harness record format of wm/rollout_lerobot.py",16,8,8,True,0.5,7,20,3,0.85,37,65,32.0588,292.8,recorded,520

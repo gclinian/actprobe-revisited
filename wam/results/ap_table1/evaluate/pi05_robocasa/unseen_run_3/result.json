@@ -1,0 +1,13 @@
+{
+  "benchmark": "pi05_robocasa",
+  "split": "unseen",
+  "run": "run_3",
+  "auc": 68.88799999999999,
+  "checkpoint_sha256": "0de94cac0860176659faf51725e89d1dd2d7565bbc505e2b0947e56371ca3f28",
+  "counts": {
+    "train": 612,
+    "val": 285,
+    "test": 300
+  },
+  "reference_auc": 68.88799999999999
+}

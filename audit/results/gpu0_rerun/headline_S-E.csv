@@ -1,0 +1,24 @@
+section,id_or_name,before,after,changed,claim,file
+1,"B7 within-scene correlation, pi0.5",0.21,0.24,yes,,rep_pi05/campaign_A1_icc.csv
+1,"B7 within-scene correlation, pi0 checkpoint",(GPU-0 derived),pi0: NOT YET RE-RUN (stage S-F),pending,,rep_pi0/campaign_A1_icc.csv
+1,B7 SmolVLA x pi0.5 scene difficulty (Spearman of scene failure fractions within task),0.04,0.04,no,,rep_pi05/campaign_P2_correlation.csv
+1,"B9 pi0.5 success rate, campaign 6",91.3,90.6,yes,,rep_pi05/episodes.csv
+1,"B9 pi0 checkpoint success rate, campaign 3b",(GPU-0 derived),pi0: NOT YET RE-RUN (stage S-F),pending,,rep_pi0/episodes.csv
+2,rep_pi05_s012: within-scene correlation (pooled pairwise ICC),"0.210 [init 0.115, 0.294] [task 0.110, 0.274]","0.245 [init 0.136, 0.339] [task 0.092, 0.368]",yes,,rep_pi05_s012/campaign_A1_icc.csv
+2,rep_pi05_s012: within-scene correlation (ANOVA ICC),"0.218 [init 0.122, 0.301] [task 0.115, 0.278]","0.252 [init 0.143, 0.347] [task 0.096, 0.372]",yes,,rep_pi05_s012/campaign_A1_icc.csv
+2,"rep_pi05_s012: replicate reference m = 1, AUROC %","60.5 [init 55.7, 64.7] [task 54.2, 64.7] (n_pairs 14999)","62.2 [init 56.8, 67.0] [task 52.2, 73.1] (n_pairs 15685)",yes,,rep_pi05_s012/campaign_A2_reference_auroc.csv
+2,"rep_pi05_s012: replicate reference m = 2, AUROC %","66.7 [init 59.7, 72.0] [task 56.6, 72.9] (n_pairs 14999)","66.8 [init 59.6, 72.5] [task 52.7, 80.2] (n_pairs 15685)",yes,,rep_pi05_s012/campaign_A2_reference_auroc.csv
+2,"rep_pi05_s012: matched pairs STAC-Single q = 0.25, share %","58.2 [init 49.3, 67.9] [task 50.0, 69.0] (n_pairs 158)","55.7 [init 46.2, 64.7] [task 49.0, 63.4] (n_pairs 158)",yes,,rep_pi05_s012/campaign_A4_matched_pairs.csv
+2,"rep_pi05_s012: matched pairs STAC-Single q = 0.50, share %","75.6 [init 66.4, 85.2] [task 66.0, 90.1] (n_pairs 123)","62.2 [init 51.9, 72.1] [task 50.7, 81.6] (n_pairs 127)",yes,,rep_pi05_s012/campaign_A4_matched_pairs.csv
+2,"rep_pi05_s012: SmolVLA x pi0.5 scene failure fractions, task-centred Pearson","0.054 [ci -0.039, 0.151]","0.033 [ci -0.063, 0.127]",yes,,rep_pi05_s012/campaign_P2_correlation.csv
+2,"rep_pi05_s012: SmolVLA x pi0.5 scene failure fractions, Spearman (Fisher, within task)","0.039 [ci -0.042, 0.130]","0.043 [ci -0.045, 0.162]",yes,,rep_pi05_s012/campaign_P2_correlation.csv
+2,"rep_pi05_s012: SmolVLA x pi0.5, Mantel-Haenszel odds ratio of 'hard' cells",1.30,1.23,yes,,rep_pi05_s012/campaign_P2_correlation.csv
+2,rep_pi05: within-scene correlation (pooled pairwise ICC),"0.210 [init 0.115, 0.294] [task 0.110, 0.274]","0.245 [init 0.136, 0.339] [task 0.092, 0.368]",yes,,rep_pi05/campaign_A1_icc.csv
+2,rep_pi05: within-scene correlation (ANOVA ICC),"0.218 [init 0.122, 0.301] [task 0.115, 0.278]","0.252 [init 0.143, 0.347] [task 0.096, 0.372]",yes,,rep_pi05/campaign_A1_icc.csv
+2,"rep_pi05: replicate reference m = 1, AUROC %","60.5 [init 55.7, 64.7] [task 54.2, 64.7] (n_pairs 14999)","62.2 [init 56.8, 67.0] [task 52.2, 73.1] (n_pairs 15685)",yes,,rep_pi05/campaign_A2_reference_auroc.csv
+2,"rep_pi05: replicate reference m = 2, AUROC %","66.7 [init 59.7, 72.0] [task 56.6, 72.9] (n_pairs 14999)","66.8 [init 59.6, 72.5] [task 52.7, 80.2] (n_pairs 15685)",yes,,rep_pi05/campaign_A2_reference_auroc.csv
+2,"rep_pi05: matched pairs STAC-Single q = 0.25, share %","58.2 [init 49.3, 67.9] [task 50.0, 69.0] (n_pairs 158)","55.7 [init 46.2, 64.7] [task 49.0, 63.4] (n_pairs 158)",yes,,rep_pi05/campaign_A4_matched_pairs.csv
+2,"rep_pi05: matched pairs STAC-Single q = 0.50, share %","75.6 [init 66.4, 85.2] [task 66.0, 90.1] (n_pairs 123)","62.2 [init 51.9, 72.1] [task 50.7, 81.6] (n_pairs 127)",yes,,rep_pi05/campaign_A4_matched_pairs.csv
+2,"rep_pi05: SmolVLA x pi0.5 scene failure fractions, task-centred Pearson","0.054 [ci -0.039, 0.151]","0.033 [ci -0.063, 0.127]",yes,,rep_pi05/campaign_P2_correlation.csv
+2,"rep_pi05: SmolVLA x pi0.5 scene failure fractions, Spearman (Fisher, within task)","0.039 [ci -0.042, 0.130]","0.043 [ci -0.045, 0.162]",yes,,rep_pi05/campaign_P2_correlation.csv
+2,"rep_pi05: SmolVLA x pi0.5, Mantel-Haenszel odds ratio of 'hard' cells",1.30,1.23,yes,,rep_pi05/campaign_P2_correlation.csv

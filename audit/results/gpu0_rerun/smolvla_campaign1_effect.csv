@@ -1,0 +1,184 @@
+section,label,statistic,value,lo,hi,n
+main,campaign1: GPU-0 original vs GPU-1 re-run (all checked pairs),ss,1527,,,1900
+main,campaign1: GPU-0 original vs GPU-1 re-run (all checked pairs),sf,4,,,1900
+main,campaign1: GPU-0 original vs GPU-1 re-run (all checked pairs),fs,4,,,1900
+main,campaign1: GPU-0 original vs GPU-1 re-run (all checked pairs),ff,365,,,1900
+main,campaign1: GPU-0 original vs GPU-1 re-run (all checked pairs),k_differ,8,,,1900
+main,campaign1: GPU-0 original vs GPU-1 re-run (all checked pairs),T_identical,1853,,,1900
+main,campaign1: GPU-0 original vs GPU-1 re-run (all checked pairs),dT_mean,0.22473684210526315,,,1900
+main,campaign1: GPU-0 original vs GPU-1 re-run (all checked pairs),dT_median,0.0,,,1900
+main,campaign1: GPU-0 original vs GPU-1 re-run (all checked pairs),absdT_mean,0.7742105263157895,,,1900
+main,campaign1: GPU-0 original vs GPU-1 re-run (all checked pairs),absdT_both_success_mean,0.25671250818598557,,,1900
+main,campaign1: GPU-0 original vs GPU-1 re-run (all checked pairs),fc_zero,1899,,,1900
+main,campaign1: GPU-0 original vs GPU-1 re-run (all checked pairs),fc_allrows_zero,1899,,,1900
+main,campaign1: GPU-0 original vs GPU-1 re-run (all checked pairs),all_chunks_identical,1799,,,1900
+main,campaign1: GPU-0 original vs GPU-1 re-run (all checked pairs),scene_not_identical,0,,,1900
+main,campaign1: GPU-0 original vs GPU-1 re-run (all checked pairs),share_outcome_differs,0.004210526315789474,0.002135071170963672,0.008286730911734385,1900
+main,campaign1: GPU-0 original vs GPU-1 re-run (all checked pairs),first_chunk_exec_maxdiff_q50,0.0,,,1900
+main,campaign1: GPU-0 original vs GPU-1 re-run (all checked pairs),first_chunk_exec_maxdiff_q75,0.0,,,1900
+main,campaign1: GPU-0 original vs GPU-1 re-run (all checked pairs),first_chunk_exec_maxdiff_q90,0.0,,,1900
+main,campaign1: GPU-0 original vs GPU-1 re-run (all checked pairs),first_chunk_exec_maxdiff_q99,0.0,,,1900
+main,campaign1: GPU-0 original vs GPU-1 re-run (all checked pairs),first_chunk_exec_maxdiff_q100,0.0040283203125,,,1900
+yardstick,"(b) this agent's repeat test (_rr_validate, GPU 1 re-run vs GPU 1 re-run)",ss,2,,,2
+yardstick,"(b) this agent's repeat test (_rr_validate, GPU 1 re-run vs GPU 1 re-run)",sf,0,,,2
+yardstick,"(b) this agent's repeat test (_rr_validate, GPU 1 re-run vs GPU 1 re-run)",fs,0,,,2
+yardstick,"(b) this agent's repeat test (_rr_validate, GPU 1 re-run vs GPU 1 re-run)",ff,0,,,2
+yardstick,"(b) this agent's repeat test (_rr_validate, GPU 1 re-run vs GPU 1 re-run)",k_differ,0,,,2
+yardstick,"(b) this agent's repeat test (_rr_validate, GPU 1 re-run vs GPU 1 re-run)",T_identical,1,,,2
+yardstick,"(b) this agent's repeat test (_rr_validate, GPU 1 re-run vs GPU 1 re-run)",dT_mean,-3.0,,,2
+yardstick,"(b) this agent's repeat test (_rr_validate, GPU 1 re-run vs GPU 1 re-run)",dT_median,-3.0,,,2
+yardstick,"(b) this agent's repeat test (_rr_validate, GPU 1 re-run vs GPU 1 re-run)",absdT_mean,3.0,,,2
+yardstick,"(b) this agent's repeat test (_rr_validate, GPU 1 re-run vs GPU 1 re-run)",absdT_both_success_mean,3.0,,,2
+yardstick,"(b) this agent's repeat test (_rr_validate, GPU 1 re-run vs GPU 1 re-run)",fc_zero,2,,,2
+yardstick,"(b) this agent's repeat test (_rr_validate, GPU 1 re-run vs GPU 1 re-run)",fc_allrows_zero,2,,,2
+yardstick,"(b) this agent's repeat test (_rr_validate, GPU 1 re-run vs GPU 1 re-run)",all_chunks_identical,1,,,2
+yardstick,"(b) this agent's repeat test (_rr_validate, GPU 1 re-run vs GPU 1 re-run)",scene_not_identical,0,,,2
+yardstick,"(b) this agent's repeat test (_rr_validate, GPU 1 re-run vs GPU 1 re-run)",share_outcome_differs,0.0,0.0,0.6576197760453506,2
+yardstick,"(b) this agent's repeat test (_rr_validate, GPU 1 re-run vs GPU 1 re-run)",first_chunk_exec_maxdiff_q50,0.0,,,2
+yardstick,"(b) this agent's repeat test (_rr_validate, GPU 1 re-run vs GPU 1 re-run)",first_chunk_exec_maxdiff_q75,0.0,,,2
+yardstick,"(b) this agent's repeat test (_rr_validate, GPU 1 re-run vs GPU 1 re-run)",first_chunk_exec_maxdiff_q90,0.0,,,2
+yardstick,"(b) this agent's repeat test (_rr_validate, GPU 1 re-run vs GPU 1 re-run)",first_chunk_exec_maxdiff_q99,0.0,,,2
+yardstick,"(b) this agent's repeat test (_rr_validate, GPU 1 re-run vs GPU 1 re-run)",first_chunk_exec_maxdiff_q100,0.0,,,2
+yardstick,(c) earlier GPU-1 validation re-runs of GPU-1 campaign keys,ss,8,,,9
+yardstick,(c) earlier GPU-1 validation re-runs of GPU-1 campaign keys,sf,0,,,9
+yardstick,(c) earlier GPU-1 validation re-runs of GPU-1 campaign keys,fs,0,,,9
+yardstick,(c) earlier GPU-1 validation re-runs of GPU-1 campaign keys,ff,1,,,9
+yardstick,(c) earlier GPU-1 validation re-runs of GPU-1 campaign keys,k_differ,0,,,9
+yardstick,(c) earlier GPU-1 validation re-runs of GPU-1 campaign keys,T_identical,9,,,9
+yardstick,(c) earlier GPU-1 validation re-runs of GPU-1 campaign keys,dT_mean,0.0,,,9
+yardstick,(c) earlier GPU-1 validation re-runs of GPU-1 campaign keys,dT_median,0.0,,,9
+yardstick,(c) earlier GPU-1 validation re-runs of GPU-1 campaign keys,absdT_mean,0.0,,,9
+yardstick,(c) earlier GPU-1 validation re-runs of GPU-1 campaign keys,absdT_both_success_mean,0.0,,,9
+yardstick,(c) earlier GPU-1 validation re-runs of GPU-1 campaign keys,fc_zero,9,,,9
+yardstick,(c) earlier GPU-1 validation re-runs of GPU-1 campaign keys,fc_allrows_zero,9,,,9
+yardstick,(c) earlier GPU-1 validation re-runs of GPU-1 campaign keys,all_chunks_identical,9,,,9
+yardstick,(c) earlier GPU-1 validation re-runs of GPU-1 campaign keys,scene_not_identical,0,,,9
+yardstick,(c) earlier GPU-1 validation re-runs of GPU-1 campaign keys,share_outcome_differs,0.0,0.0,0.299145051727044,9
+yardstick,(c) earlier GPU-1 validation re-runs of GPU-1 campaign keys,first_chunk_exec_maxdiff_q50,0.0,,,9
+yardstick,(c) earlier GPU-1 validation re-runs of GPU-1 campaign keys,first_chunk_exec_maxdiff_q75,0.0,,,9
+yardstick,(c) earlier GPU-1 validation re-runs of GPU-1 campaign keys,first_chunk_exec_maxdiff_q90,0.0,,,9
+yardstick,(c) earlier GPU-1 validation re-runs of GPU-1 campaign keys,first_chunk_exec_maxdiff_q99,0.0,,,9
+yardstick,(c) earlier GPU-1 validation re-runs of GPU-1 campaign keys,first_chunk_exec_maxdiff_q100,0.0,,,9
+per_task,nom_goal/open_the_middle_drawer_of_the_cabinet,fail_before,0.0,,,30
+per_task,nom_goal/open_the_middle_drawer_of_the_cabinet,fail_after,0.0,,,30
+per_task,nom_goal/open_the_middle_drawer_of_the_cabinet,diff_after_minus_before,0.0,0.0,0.0,30
+per_task,nom_goal/open_the_top_drawer_and_put_the_bowl_inside,fail_before,0.24285714285714285,,,70
+per_task,nom_goal/open_the_top_drawer_and_put_the_bowl_inside,fail_after,0.24285714285714285,,,70
+per_task,nom_goal/open_the_top_drawer_and_put_the_bowl_inside,diff_after_minus_before,0.0,0.0,0.0,70
+per_task,nom_goal/push_the_plate_to_the_front_of_the_stove,fail_before,0.04,,,50
+per_task,nom_goal/push_the_plate_to_the_front_of_the_stove,fail_after,0.04,,,50
+per_task,nom_goal/push_the_plate_to_the_front_of_the_stove,diff_after_minus_before,0.0,0.0,0.0,50
+per_task,nom_goal/put_the_bowl_on_the_plate,fail_before,0.03333333333333333,,,30
+per_task,nom_goal/put_the_bowl_on_the_plate,fail_after,0.03333333333333333,,,30
+per_task,nom_goal/put_the_bowl_on_the_plate,diff_after_minus_before,0.0,0.0,0.0,30
+per_task,nom_goal/put_the_bowl_on_the_stove,fail_before,0.03333333333333333,,,60
+per_task,nom_goal/put_the_bowl_on_the_stove,fail_after,0.03333333333333333,,,60
+per_task,nom_goal/put_the_bowl_on_the_stove,diff_after_minus_before,0.0,0.0,0.0,60
+per_task,nom_goal/put_the_bowl_on_top_of_the_cabinet,fail_before,0.05,,,20
+per_task,nom_goal/put_the_bowl_on_top_of_the_cabinet,fail_after,0.05,,,20
+per_task,nom_goal/put_the_bowl_on_top_of_the_cabinet,diff_after_minus_before,0.0,0.0,0.0,20
+per_task,nom_goal/put_the_cream_cheese_in_the_bowl,fail_before,0.4,,,50
+per_task,nom_goal/put_the_cream_cheese_in_the_bowl,fail_after,0.42,,,50
+per_task,nom_goal/put_the_cream_cheese_in_the_bowl,diff_after_minus_before,0.019999999999999962,0.0,0.06122448979591838,50
+per_task,nom_goal/put_the_wine_bottle_on_the_rack,fail_before,0.23333333333333334,,,60
+per_task,nom_goal/put_the_wine_bottle_on_the_rack,fail_after,0.25,,,60
+per_task,nom_goal/put_the_wine_bottle_on_the_rack,diff_after_minus_before,0.016666666666666663,-0.054545454545454536,0.09375,60
+per_task,nom_goal/put_the_wine_bottle_on_top_of_the_cabinet,fail_before,0.14,,,50
+per_task,nom_goal/put_the_wine_bottle_on_top_of_the_cabinet,fail_after,0.14,,,50
+per_task,nom_goal/put_the_wine_bottle_on_top_of_the_cabinet,diff_after_minus_before,0.0,0.0,0.0,50
+per_task,nom_goal/turn_on_the_stove,fail_before,0.06666666666666667,,,30
+per_task,nom_goal/turn_on_the_stove,fail_after,0.06666666666666667,,,30
+per_task,nom_goal/turn_on_the_stove,diff_after_minus_before,0.0,0.0,0.0,30
+per_task,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,fail_before,0.075,,,40
+per_task,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,fail_after,0.075,,,40
+per_task,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,diff_after_minus_before,0.0,0.0,0.0,40
+per_task,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,fail_before,0.03333333333333333,,,60
+per_task,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,fail_after,0.03333333333333333,,,60
+per_task,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,diff_after_minus_before,0.0,0.0,0.0,60
+per_task,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,fail_before,0.175,,,40
+per_task,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,fail_after,0.175,,,40
+per_task,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,diff_after_minus_before,0.0,0.0,0.0,40
+per_task,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,fail_before,0.48333333333333334,,,60
+per_task,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,fail_after,0.4666666666666667,,,60
+per_task,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,diff_after_minus_before,-0.016666666666666663,-0.05263157894736842,0.0,60
+per_task,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,fail_before,0.4666666666666667,,,60
+per_task,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,fail_after,0.4666666666666667,,,60
+per_task,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,diff_after_minus_before,0.0,0.0,0.0,60
+per_task,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,fail_before,0.6,,,40
+per_task,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,fail_after,0.6,,,40
+per_task,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,diff_after_minus_before,0.0,0.0,0.0,40
+per_task,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,fail_before,0.21666666666666667,,,60
+per_task,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,fail_after,0.21666666666666667,,,60
+per_task,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,diff_after_minus_before,0.0,0.0,0.0,60
+per_task,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,fail_before,0.4,,,40
+per_task,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,fail_after,0.4,,,40
+per_task,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,diff_after_minus_before,0.0,0.0,0.0,40
+per_task,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,fail_before,0.575,,,40
+per_task,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,fail_after,0.575,,,40
+per_task,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,diff_after_minus_before,0.0,0.0,0.0,40
+per_task,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,fail_before,0.08333333333333333,,,60
+per_task,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,fail_after,0.08333333333333333,,,60
+per_task,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,diff_after_minus_before,0.0,0.0,0.0,60
+per_task,nom_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket,fail_before,0.1,,,30
+per_task,nom_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket,fail_after,0.1,,,30
+per_task,nom_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket,diff_after_minus_before,0.0,0.0,0.0,30
+per_task,nom_object/pick_up_the_bbq_sauce_and_place_it_in_the_basket,fail_before,0.03333333333333333,,,60
+per_task,nom_object/pick_up_the_bbq_sauce_and_place_it_in_the_basket,fail_after,0.03333333333333333,,,60
+per_task,nom_object/pick_up_the_bbq_sauce_and_place_it_in_the_basket,diff_after_minus_before,0.0,0.0,0.0,60
+per_task,nom_object/pick_up_the_butter_and_place_it_in_the_basket,fail_before,0.0,,,30
+per_task,nom_object/pick_up_the_butter_and_place_it_in_the_basket,fail_after,0.0,,,30
+per_task,nom_object/pick_up_the_butter_and_place_it_in_the_basket,diff_after_minus_before,0.0,0.0,0.0,30
+per_task,nom_object/pick_up_the_chocolate_pudding_and_place_it_in_the_basket,fail_before,0.14285714285714285,,,70
+per_task,nom_object/pick_up_the_chocolate_pudding_and_place_it_in_the_basket,fail_after,0.14285714285714285,,,70
+per_task,nom_object/pick_up_the_chocolate_pudding_and_place_it_in_the_basket,diff_after_minus_before,0.0,0.0,0.0,70
+per_task,nom_object/pick_up_the_cream_cheese_and_place_it_in_the_basket,fail_before,0.0,,,50
+per_task,nom_object/pick_up_the_cream_cheese_and_place_it_in_the_basket,fail_after,0.0,,,50
+per_task,nom_object/pick_up_the_cream_cheese_and_place_it_in_the_basket,diff_after_minus_before,0.0,0.0,0.0,50
+per_task,nom_object/pick_up_the_ketchup_and_place_it_in_the_basket,fail_before,0.06666666666666667,,,60
+per_task,nom_object/pick_up_the_ketchup_and_place_it_in_the_basket,fail_after,0.06666666666666667,,,60
+per_task,nom_object/pick_up_the_ketchup_and_place_it_in_the_basket,diff_after_minus_before,0.0,0.0,0.0,60
+per_task,nom_object/pick_up_the_milk_and_place_it_in_the_basket,fail_before,0.06,,,50
+per_task,nom_object/pick_up_the_milk_and_place_it_in_the_basket,fail_after,0.06,,,50
+per_task,nom_object/pick_up_the_milk_and_place_it_in_the_basket,diff_after_minus_before,0.0,0.0,0.0,50
+per_task,nom_object/pick_up_the_orange_juice_and_place_it_in_the_basket,fail_before,0.08,,,50
+per_task,nom_object/pick_up_the_orange_juice_and_place_it_in_the_basket,fail_after,0.08,,,50
+per_task,nom_object/pick_up_the_orange_juice_and_place_it_in_the_basket,diff_after_minus_before,0.0,0.0,0.0,50
+per_task,nom_object/pick_up_the_salad_dressing_and_place_it_in_the_basket,fail_before,0.1,,,30
+per_task,nom_object/pick_up_the_salad_dressing_and_place_it_in_the_basket,fail_after,0.1,,,30
+per_task,nom_object/pick_up_the_salad_dressing_and_place_it_in_the_basket,diff_after_minus_before,0.0,0.0,0.0,30
+per_task,nom_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket,fail_before,0.16,,,50
+per_task,nom_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket,fail_after,0.16,,,50
+per_task,nom_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket,diff_after_minus_before,0.0,0.0,0.0,50
+per_task,nom_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate,fail_before,0.1,,,50
+per_task,nom_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate,fail_after,0.1,,,50
+per_task,nom_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate,diff_after_minus_before,0.0,0.0,0.0,50
+per_task,nom_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate,fail_before,0.04,,,50
+per_task,nom_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate,fail_after,0.04,,,50
+per_task,nom_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate,diff_after_minus_before,0.0,0.0,0.0,50
+per_task,nom_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate,fail_before,0.42,,,50
+per_task,nom_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate,fail_after,0.42,,,50
+per_task,nom_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate,diff_after_minus_before,0.0,0.0,0.0,50
+per_task,nom_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate,fail_before,0.06666666666666667,,,60
+per_task,nom_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate,fail_after,0.06666666666666667,,,60
+per_task,nom_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate,diff_after_minus_before,0.0,0.0,0.0,60
+per_task,nom_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate,fail_before,0.25,,,40
+per_task,nom_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate,fail_after,0.25,,,40
+per_task,nom_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate,diff_after_minus_before,0.0,0.0,0.0,40
+per_task,nom_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate,fail_before,0.1,,,30
+per_task,nom_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate,fail_after,0.1,,,30
+per_task,nom_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate,diff_after_minus_before,0.0,0.0,0.0,30
+per_task,nom_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate,fail_before,0.06666666666666667,,,30
+per_task,nom_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate,fail_after,0.06666666666666667,,,30
+per_task,nom_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate,diff_after_minus_before,0.0,0.0,0.0,30
+per_task,nom_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate,fail_before,0.96,,,50
+per_task,nom_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate,fail_after,0.96,,,50
+per_task,nom_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate,diff_after_minus_before,0.0,0.0,0.0,50
+per_task,nom_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate,fail_before,0.175,,,40
+per_task,nom_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate,fail_after,0.15,,,40
+per_task,nom_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate,diff_after_minus_before,-0.024999999999999994,-0.07900071123755334,0.0,40
+per_task,nom_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate,fail_before,0.2,,,70
+per_task,nom_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate,fail_after,0.2,,,70
+per_task,nom_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate,diff_after_minus_before,0.0,0.0,0.0,70
+per_task,ALL,fail_before,0.19421052631578947,,,1900
+per_task,ALL,fail_after,0.19421052631578947,,,1900
+per_task,ALL,diff_after_minus_before,0.0,-0.0026681965995618223,0.0026653163136899577,1900

@@ -1,0 +1,571 @@
+{
+ "sanity": {
+  "pi0_libero": {
+   "stac_cumsum_tasknorm_fold_independent_scores": 500,
+   "tasknorm_fallback": [
+    {
+     "fold": "seen_0",
+     "n_tasks": 10,
+     "n_fallback": 1,
+     "tasks_fallback": [
+      "task_8"
+     ]
+    },
+    {
+     "fold": "seen_1",
+     "n_tasks": 10,
+     "n_fallback": 1,
+     "tasks_fallback": [
+      "task_8"
+     ]
+    },
+    {
+     "fold": "seen_2",
+     "n_tasks": 10,
+     "n_fallback": 1,
+     "tasks_fallback": [
+      "task_8"
+     ]
+    },
+    {
+     "fold": "seen_3",
+     "n_tasks": 10,
+     "n_fallback": 1,
+     "tasks_fallback": [
+      "task_8"
+     ]
+    },
+    {
+     "fold": "seen_4",
+     "n_tasks": 10,
+     "n_fallback": 1,
+     "tasks_fallback": [
+      "task_8"
+     ]
+    }
+   ],
+   "timer_violations": 0,
+   "timer_aborts": 1292,
+   "timer_fallback": [
+    {
+     "fold": "seen_0",
+     "n_tasks": 10,
+     "n_timer_off": 1,
+     "tasks_off": [
+      "task_8"
+     ]
+    },
+    {
+     "fold": "seen_1",
+     "n_tasks": 10,
+     "n_timer_off": 1,
+     "tasks_off": [
+      "task_8"
+     ]
+    },
+    {
+     "fold": "seen_2",
+     "n_tasks": 10,
+     "n_timer_off": 1,
+     "tasks_off": [
+      "task_8"
+     ]
+    },
+    {
+     "fold": "seen_3",
+     "n_tasks": 10,
+     "n_timer_off": 1,
+     "tasks_off": [
+      "task_8"
+     ]
+    },
+    {
+     "fold": "seen_4",
+     "n_tasks": 10,
+     "n_timer_off": 1,
+     "tasks_off": [
+      "task_8"
+     ]
+    }
+   ],
+   "nesting_violations": [],
+   "refs": {
+    "never": {
+     "succ_lost": 0.0,
+     "fail_saved": 0.0,
+     "fail_caught": 0.0,
+     "total_saved": 0.0
+    },
+    "oracle_start": {
+     "succ_lost": 0.0,
+     "fail_saved": 1.0,
+     "fail_caught": 1.0,
+     "total_saved": 0.39620697427311075
+    }
+   },
+   "cuts": 17,
+   "gate_all": [
+    0.0,
+    1.0,
+    1.0,
+    10.0
+   ]
+  },
+  "openvla_libero": {
+   "stac_cumsum_tasknorm_fold_independent_scores": 500,
+   "tasknorm_fallback": [
+    {
+     "fold": "seen_0",
+     "n_tasks": 10,
+     "n_fallback": 0,
+     "tasks_fallback": []
+    },
+    {
+     "fold": "seen_1",
+     "n_tasks": 10,
+     "n_fallback": 0,
+     "tasks_fallback": []
+    },
+    {
+     "fold": "seen_2",
+     "n_tasks": 10,
+     "n_fallback": 0,
+     "tasks_fallback": []
+    },
+    {
+     "fold": "seen_3",
+     "n_tasks": 10,
+     "n_fallback": 0,
+     "tasks_fallback": []
+    },
+    {
+     "fold": "seen_4",
+     "n_tasks": 10,
+     "n_fallback": 0,
+     "tasks_fallback": []
+    }
+   ],
+   "timer_violations": 0,
+   "timer_aborts": 3360,
+   "timer_fallback": [
+    {
+     "fold": "seen_0",
+     "n_tasks": 10,
+     "n_timer_off": 0,
+     "tasks_off": []
+    },
+    {
+     "fold": "seen_1",
+     "n_tasks": 10,
+     "n_timer_off": 0,
+     "tasks_off": []
+    },
+    {
+     "fold": "seen_2",
+     "n_tasks": 10,
+     "n_timer_off": 0,
+     "tasks_off": []
+    },
+    {
+     "fold": "seen_3",
+     "n_tasks": 10,
+     "n_timer_off": 0,
+     "tasks_off": []
+    },
+    {
+     "fold": "seen_4",
+     "n_tasks": 10,
+     "n_timer_off": 0,
+     "tasks_off": []
+    }
+   ],
+   "nesting_violations": [],
+   "refs": {
+    "never": {
+     "succ_lost": 0.0,
+     "fail_saved": 0.0,
+     "fail_caught": 0.0,
+     "total_saved": 0.0
+    },
+    "oracle_start": {
+     "succ_lost": 0.0,
+     "fail_saved": 1.0,
+     "fail_caught": 1.0,
+     "total_saved": 0.5718168567708739
+    }
+   },
+   "cuts": 12,
+   "gate_all": [
+    0.205882,
+    1.0,
+    1.0,
+    10.0
+   ]
+  },
+  "groot_robocasa": {
+   "stac_cumsum_tasknorm_fold_independent_scores": 4390,
+   "tasknorm_fallback": [
+    {
+     "fold": "seen_0",
+     "n_tasks": 22,
+     "n_fallback": 0,
+     "tasks_fallback": []
+    },
+    {
+     "fold": "seen_1",
+     "n_tasks": 22,
+     "n_fallback": 0,
+     "tasks_fallback": []
+    },
+    {
+     "fold": "seen_2",
+     "n_tasks": 22,
+     "n_fallback": 0,
+     "tasks_fallback": []
+    },
+    {
+     "fold": "seen_3",
+     "n_tasks": 22,
+     "n_fallback": 0,
+     "tasks_fallback": []
+    },
+    {
+     "fold": "seen_4",
+     "n_tasks": 22,
+     "n_fallback": 0,
+     "tasks_fallback": []
+    }
+   ],
+   "timer_violations": 0,
+   "timer_aborts": 24365,
+   "timer_fallback": [
+    {
+     "fold": "seen_0",
+     "n_tasks": 22,
+     "n_timer_off": 0,
+     "tasks_off": []
+    },
+    {
+     "fold": "seen_1",
+     "n_tasks": 22,
+     "n_timer_off": 0,
+     "tasks_off": []
+    },
+    {
+     "fold": "seen_2",
+     "n_tasks": 22,
+     "n_timer_off": 0,
+     "tasks_off": []
+    },
+    {
+     "fold": "seen_3",
+     "n_tasks": 22,
+     "n_timer_off": 0,
+     "tasks_off": []
+    },
+    {
+     "fold": "seen_4",
+     "n_tasks": 22,
+     "n_timer_off": 0,
+     "tasks_off": []
+    }
+   ],
+   "nesting_violations": [],
+   "refs": {
+    "never": {
+     "succ_lost": 0.0,
+     "fail_saved": 0.0,
+     "fail_caught": 0.0,
+     "total_saved": 0.0
+    },
+    "oracle_start": {
+     "succ_lost": 0.0,
+     "fail_saved": 1.0,
+     "fail_caught": 1.0,
+     "total_saved": 0.5847327932744302
+    }
+   },
+   "cuts": 33,
+   "gate_all": [
+    0.045455,
+    1.0,
+    1.0,
+    22.0
+   ]
+  },
+  "pi05_robocasa": {
+   "stac_cumsum_tasknorm_fold_independent_scores": 1197,
+   "tasknorm_fallback": [
+    {
+     "fold": "seen_0",
+     "n_tasks": 24,
+     "n_fallback": 0,
+     "tasks_fallback": []
+    },
+    {
+     "fold": "seen_1",
+     "n_tasks": 24,
+     "n_fallback": 0,
+     "tasks_fallback": []
+    },
+    {
+     "fold": "seen_2",
+     "n_tasks": 24,
+     "n_fallback": 0,
+     "tasks_fallback": []
+    },
+    {
+     "fold": "seen_3",
+     "n_tasks": 24,
+     "n_fallback": 0,
+     "tasks_fallback": []
+    },
+    {
+     "fold": "seen_4",
+     "n_tasks": 24,
+     "n_fallback": 0,
+     "tasks_fallback": []
+    }
+   ],
+   "timer_violations": 0,
+   "timer_aborts": 3629,
+   "timer_fallback": [
+    {
+     "fold": "seen_0",
+     "n_tasks": 24,
+     "n_timer_off": 0,
+     "tasks_off": []
+    },
+    {
+     "fold": "seen_1",
+     "n_tasks": 24,
+     "n_timer_off": 0,
+     "tasks_off": []
+    },
+    {
+     "fold": "seen_2",
+     "n_tasks": 24,
+     "n_timer_off": 0,
+     "tasks_off": []
+    },
+    {
+     "fold": "seen_3",
+     "n_tasks": 24,
+     "n_timer_off": 0,
+     "tasks_off": []
+    },
+    {
+     "fold": "seen_4",
+     "n_tasks": 24,
+     "n_timer_off": 0,
+     "tasks_off": []
+    }
+   ],
+   "nesting_violations": [],
+   "refs": {
+    "never": {
+     "succ_lost": 0.0,
+     "fail_saved": 0.0,
+     "fail_caught": 0.0,
+     "total_saved": 0.0
+    },
+    "oracle_start": {
+     "succ_lost": 0.0,
+     "fail_saved": 1.0,
+     "fail_caught": 1.0,
+     "total_saved": 0.2893827669777755
+    }
+   },
+   "cuts": 17,
+   "gate_all": [
+    0.0,
+    1.0,
+    1.0,
+    24.0
+   ]
+  },
+  "pi05_robocasa_multistage": {
+   "stac_cumsum_tasknorm_fold_independent_scores": 250,
+   "tasknorm_fallback": [
+    {
+     "fold": "seen_0",
+     "n_tasks": 5,
+     "n_fallback": 0,
+     "tasks_fallback": []
+    },
+    {
+     "fold": "seen_1",
+     "n_tasks": 5,
+     "n_fallback": 0,
+     "tasks_fallback": []
+    },
+    {
+     "fold": "seen_2",
+     "n_tasks": 5,
+     "n_fallback": 0,
+     "tasks_fallback": []
+    },
+    {
+     "fold": "seen_3",
+     "n_tasks": 5,
+     "n_fallback": 0,
+     "tasks_fallback": []
+    },
+    {
+     "fold": "seen_4",
+     "n_tasks": 5,
+     "n_fallback": 0,
+     "tasks_fallback": []
+    }
+   ],
+   "timer_violations": 0,
+   "timer_aborts": 1780,
+   "timer_fallback": [
+    {
+     "fold": "seen_0",
+     "n_tasks": 5,
+     "n_timer_off": 0,
+     "tasks_off": []
+    },
+    {
+     "fold": "seen_1",
+     "n_tasks": 5,
+     "n_timer_off": 0,
+     "tasks_off": []
+    },
+    {
+     "fold": "seen_2",
+     "n_tasks": 5,
+     "n_timer_off": 0,
+     "tasks_off": []
+    },
+    {
+     "fold": "seen_3",
+     "n_tasks": 5,
+     "n_timer_off": 0,
+     "tasks_off": []
+    },
+    {
+     "fold": "seen_4",
+     "n_tasks": 5,
+     "n_timer_off": 0,
+     "tasks_off": []
+    }
+   ],
+   "nesting_violations": [],
+   "refs": {
+    "never": {
+     "succ_lost": 0.0,
+     "fail_saved": 0.0,
+     "fail_caught": 0.0,
+     "total_saved": 0.0
+    },
+    "oracle_start": {
+     "succ_lost": 0.0,
+     "fail_saved": 1.0,
+     "fail_caught": 1.0,
+     "total_saved": 0.6676954732510288
+    }
+   },
+   "cuts": 9,
+   "gate_all": [
+    0.264706,
+    1.0,
+    1.0,
+    5.0
+   ]
+  }
+ },
+ "counts": {
+  "pi0_libero": {
+   "n_episodes": 500,
+   "n_fail": 134,
+   "n_tasks": 10,
+   "mean_len_succ": 51.23497267759563,
+   "mean_len_fail": 91.82835820895522,
+   "fail_time_share": 0.39620697427311075,
+   "n_cuts": 17
+  },
+  "openvla_libero": {
+   "n_episodes": 500,
+   "n_fail": 212,
+   "n_tasks": 10,
+   "mean_len_succ": 286.62847222222223,
+   "mean_len_fail": 520.0,
+   "fail_time_share": 0.5718168567708739,
+   "n_cuts": 12
+  },
+  "groot_robocasa": {
+   "n_episodes": 4390,
+   "n_fail": 1592,
+   "n_tasks": 22,
+   "mean_len_succ": 36.367047891350964,
+   "mean_len_fail": 90.0,
+   "fail_time_share": 0.5847327932744302,
+   "n_cuts": 33
+  },
+  "pi05_robocasa": {
+   "n_episodes": 1197,
+   "n_fail": 214,
+   "n_tasks": 24,
+   "mean_len_succ": 14.019328585961343,
+   "mean_len_fail": 26.22429906542056,
+   "fail_time_share": 0.2893827669777755,
+   "n_cuts": 17
+  },
+  "pi05_robocasa_multistage": {
+   "n_episodes": 250,
+   "n_fail": 128,
+   "n_tasks": 5,
+   "mean_len_succ": 39.71311475409836,
+   "mean_len_fail": 76.0546875,
+   "fail_time_share": 0.6676954732510288,
+   "n_cuts": 9
+  }
+ },
+ "check_iii": {
+  "cell": "pi0_libero:stac_cumsum:0.15",
+  "independent": {
+   "succ_lost": 0.1448087431693989,
+   "fail_saved": 0.38748476229175133,
+   "n_succ_lost": 53,
+   "n_succ": 366,
+   "fail_time_saved": 4768.0,
+   "fail_time_total": 12305.0
+  },
+  "analysis_n_succ_lost": 53,
+  "analysis_fail_time_saved": 4768.0,
+  "match": true
+ },
+ "args": {
+  "root": "results/audit_CV",
+  "out": "results/opvalue",
+  "settings": [
+   "pi0_libero",
+   "openvla_libero",
+   "groot_robocasa",
+   "pi05_robocasa",
+   "pi05_robocasa_multistage"
+  ],
+  "fold_prefix": "seen",
+  "dets": [
+   "full",
+   "feat_only",
+   "stac_cumsum"
+  ],
+  "tasknorm_dets": [
+   "stac_cumsum"
+  ],
+  "gate_dets": [
+   "stac_cumsum",
+   "feat_only"
+  ],
+  "or_dets": [
+   "stac_cumsum",
+   "feat_only"
+  ],
+  "timer_fallback": "off",
+  "procs": 2,
+  "check": "pi0_libero:stac_cumsum:0.15"
+ }
+}

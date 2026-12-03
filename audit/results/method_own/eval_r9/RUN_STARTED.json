@@ -1,0 +1,18 @@
+{
+ "token": "79d9d88",
+ "head": "79d9d88aeb928c0c19bc19711e5215394bd71bff",
+ "started": "2026-11-21 11:52:28",
+ "guards": [
+  "run token 79d9d88 = HEAD 79d9d88aeb928c0c19bc19711e5215394bd71bff",
+  "valid sets complete; protocol keys md5 ca9bbe983bac35b0b531d956a2aa1bbd; lock 2160 episodes",
+  "J7_COMPLETE present",
+  "results/rep_probes rebuilt from valid data: True (baseline matched pairs on)",
+  "folds rebuilt = results/own/audit/folds/all40 (10 folds)",
+  "test episodes per fold: {'seen_0': 800, 'seen_1': 800, 'seen_2': 800, 'seen_3': 800, 'seen_4': 800, 'unseen_0': 800, 'unseen_1': 800, 'unseen_2': 800, 'unseen_3': 800, 'unseen_4': 800}; locked among them: {'seen_0': 160, 'seen_1': 160, 'seen_2': 160, 'seen_3': 160, 'seen_4': 800, 'unseen_0': 160, 'unseen_1': 160, 'unseen_2': 160, 'unseen_3': 160, 'unseen_4': 800}"
+ ],
+ "variants": [
+  "d18b_stack",
+  "d9_gbt_hsmean32"
+ ],
+ "prediction": "Q57 (3270588)"
+}

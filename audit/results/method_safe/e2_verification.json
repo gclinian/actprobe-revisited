@@ -1,0 +1,1255 @@
+{
+ "rows": [
+  {
+   "detector": "safe_lstm",
+   "seed": 0,
+   "split": "val_seen",
+   "paper": 0.9435831180017226,
+   "same_task_safecut": 0.8,
+   "run_q25": 0.6185185185185185,
+   "run_q50": 0.7368421052631579,
+   "fcp_far": 0.1744186046511628,
+   "fcp_tpr": 0.9259259259259259
+  },
+  {
+   "detector": "safe_lstm",
+   "seed": 0,
+   "split": "val_unseen",
+   "paper": 0.7659728506787331,
+   "same_task_safecut": 0.6429954809554551,
+   "run_q25": 0.604906391220142,
+   "run_q50": 0.7672955974842768,
+   "fcp_far": 0.5529411764705883,
+   "fcp_tpr": 0.9076923076923077
+  },
+  {
+   "detector": "safe_lstm",
+   "seed": 1,
+   "split": "val_seen",
+   "paper": 0.9224498788279357,
+   "same_task_safecut": 0.8535980148883374,
+   "run_q25": 0.7344913151364765,
+   "run_q50": 0.8925619834710744,
+   "fcp_far": 0.15730337078651685,
+   "fcp_tpr": 0.803921568627451
+  },
+  {
+   "detector": "safe_lstm",
+   "seed": 1,
+   "split": "val_unseen",
+   "paper": 0.8192492439067782,
+   "same_task_safecut": 0.3922734026745914,
+   "run_q25": 0.3447251114413076,
+   "run_q50": 1.0,
+   "fcp_far": 0.2054794520547945,
+   "fcp_tpr": 0.5714285714285714
+  },
+  {
+   "detector": "safe_lstm",
+   "seed": 2,
+   "split": "val_seen",
+   "paper": 0.91425,
+   "same_task_safecut": 0.8255208333333334,
+   "run_q25": 0.703125,
+   "run_q50": 0.9782608695652174,
+   "fcp_far": 0.12,
+   "fcp_tpr": 0.7
+  },
+  {
+   "detector": "safe_lstm",
+   "seed": 2,
+   "split": "val_unseen",
+   "paper": 0.9251543209876544,
+   "same_task_safecut": 0.7756813417190775,
+   "run_q25": 0.6425576519916143,
+   "run_q50": 0.8162878787878788,
+   "fcp_far": 0.16666666666666666,
+   "fcp_tpr": 0.6666666666666666
+  },
+  {
+   "detector": "consistency (STAC-Single, SAFE impl.)",
+   "seed": 0,
+   "split": "val_seen",
+   "paper": 0.9289405684754521,
+   "same_task_safecut": 0.8185185185185185,
+   "run_q25": 0.48148148148148145,
+   "run_q50": 0.7192982456140351,
+   "fcp_far": 0.13953488372093023,
+   "fcp_tpr": 0.8148148148148148
+  },
+  {
+   "detector": "lookup table (train failure rate)",
+   "seed": 0,
+   "split": "val_seen",
+   "paper": 0.9005167958656329,
+   "same_task_safecut": 0.5,
+   "run_q25": 0.5,
+   "run_q50": 0.5,
+   "fcp_far": NaN,
+   "fcp_tpr": NaN
+  },
+  {
+   "detector": "consistency (STAC-Single, SAFE impl.)",
+   "seed": 0,
+   "split": "val_unseen",
+   "paper": 0.6331221719457014,
+   "same_task_safecut": 0.6881859264041317,
+   "run_q25": 0.6229825693996126,
+   "run_q50": 0.5754716981132075,
+   "fcp_far": 0.17647058823529413,
+   "fcp_tpr": 0.36923076923076925
+  },
+  {
+   "detector": "consistency (STAC-Single, SAFE impl.)",
+   "seed": 1,
+   "split": "val_seen",
+   "paper": 0.8325622383784974,
+   "same_task_safecut": 0.8089330024813896,
+   "run_q25": 0.6426799007444168,
+   "run_q50": 0.7851239669421488,
+   "fcp_far": 0.1348314606741573,
+   "fcp_tpr": 0.6470588235294118
+  },
+  {
+   "detector": "lookup table (train failure rate)",
+   "seed": 1,
+   "split": "val_seen",
+   "paper": 0.8304692663582287,
+   "same_task_safecut": 0.5,
+   "run_q25": 0.5,
+   "run_q50": 0.5,
+   "fcp_far": NaN,
+   "fcp_tpr": NaN
+  },
+  {
+   "detector": "consistency (STAC-Single, SAFE impl.)",
+   "seed": 1,
+   "split": "val_unseen",
+   "paper": 0.7879380893079523,
+   "same_task_safecut": 0.7696879643387816,
+   "run_q25": 0.7563150074294205,
+   "run_q50": 1.0,
+   "fcp_far": 0.2054794520547945,
+   "fcp_tpr": 0.6493506493506493
+  },
+  {
+   "detector": "consistency (STAC-Single, SAFE impl.)",
+   "seed": 2,
+   "split": "val_seen",
+   "paper": 0.74975,
+   "same_task_safecut": 0.8203125,
+   "run_q25": 0.6796875,
+   "run_q50": 0.8695652173913043,
+   "fcp_far": 0.09,
+   "fcp_tpr": 0.525
+  },
+  {
+   "detector": "lookup table (train failure rate)",
+   "seed": 2,
+   "split": "val_seen",
+   "paper": 0.8075,
+   "same_task_safecut": 0.5,
+   "run_q25": 0.5,
+   "run_q50": 0.5,
+   "fcp_far": NaN,
+   "fcp_tpr": NaN
+  },
+  {
+   "detector": "consistency (STAC-Single, SAFE impl.)",
+   "seed": 2,
+   "split": "val_unseen",
+   "paper": 0.9037422839506173,
+   "same_task_safecut": 0.7756813417190775,
+   "run_q25": 0.5733752620545073,
+   "run_q50": 0.7537878787878788,
+   "fcp_far": 0.18518518518518517,
+   "fcp_tpr": 0.8645833333333334
+  },
+  {
+   "detector": "safe_mlp",
+   "seed": 0,
+   "split": "val_seen",
+   "paper": 0.9405684754521965,
+   "same_task_safecut": 0.674074074074074,
+   "run_q25": 0.6111111111111112,
+   "run_q50": 0.7543859649122807,
+   "fcp_far": 0.22093023255813954,
+   "fcp_tpr": 0.8888888888888888
+  },
+  {
+   "detector": "safe_mlp",
+   "seed": 0,
+   "split": "val_unseen",
+   "paper": 0.7581900452488688,
+   "same_task_safecut": 0.6681730148482892,
+   "run_q25": 0.5564880568108457,
+   "run_q50": 0.7421383647798742,
+   "fcp_far": 0.49411764705882355,
+   "fcp_tpr": 0.8461538461538461
+  },
+  {
+   "detector": "safe_mlp",
+   "seed": 1,
+   "split": "val_seen",
+   "paper": 0.8847763824630976,
+   "same_task_safecut": 0.7741935483870968,
+   "run_q25": 0.7196029776674938,
+   "run_q50": 0.9008264462809917,
+   "fcp_far": 0.1797752808988764,
+   "fcp_tpr": 0.7450980392156863
+  },
+  {
+   "detector": "safe_mlp",
+   "seed": 1,
+   "split": "val_unseen",
+   "paper": 0.7640989147838464,
+   "same_task_safecut": 0.45468053491827637,
+   "run_q25": 0.45468053491827637,
+   "run_q50": 1.0,
+   "fcp_far": 0.0958904109589041,
+   "fcp_tpr": 0.7532467532467533
+  },
+  {
+   "detector": "safe_mlp",
+   "seed": 2,
+   "split": "val_seen",
+   "paper": 0.8790000000000001,
+   "same_task_safecut": 0.71875,
+   "run_q25": 0.6067708333333334,
+   "run_q50": 0.9565217391304348,
+   "fcp_far": 0.11,
+   "fcp_tpr": 0.55
+  },
+  {
+   "detector": "safe_mlp",
+   "seed": 2,
+   "split": "val_unseen",
+   "paper": 0.8840663580246914,
+   "same_task_safecut": 0.5429769392033543,
+   "run_q25": 0.5429769392033543,
+   "run_q50": 0.5909090909090909,
+   "fcp_far": 0.24074074074074073,
+   "fcp_tpr": 0.8229166666666666
+  },
+  {
+   "detector": "mahala",
+   "seed": 0,
+   "split": "val_seen",
+   "paper": 0.9616709732988803,
+   "same_task_safecut": 0.8629629629629629,
+   "run_q25": 0.6185185185185185,
+   "run_q50": 0.8245614035087719,
+   "fcp_far": 0.20930232558139536,
+   "fcp_tpr": 0.9629629629629629
+  },
+  {
+   "detector": "mahala",
+   "seed": 0,
+   "split": "val_unseen",
+   "paper": 0.7596380090497737,
+   "same_task_safecut": 0.6429954809554551,
+   "run_q25": 0.5771465461588121,
+   "run_q50": 0.7767295597484277,
+   "fcp_far": 0.5529411764705883,
+   "fcp_tpr": 0.9692307692307692
+  },
+  {
+   "detector": "mahala",
+   "seed": 1,
+   "split": "val_seen",
+   "paper": 0.9398545935228024,
+   "same_task_safecut": 0.8933002481389578,
+   "run_q25": 0.7245657568238213,
+   "run_q50": 0.8760330578512396,
+   "fcp_far": 0.10112359550561797,
+   "fcp_tpr": 0.8431372549019608
+  },
+  {
+   "detector": "mahala",
+   "seed": 1,
+   "split": "val_unseen",
+   "paper": 0.8228073296566448,
+   "same_task_safecut": 0.5453194650817236,
+   "run_q25": 0.62555720653789,
+   "run_q50": 1.0,
+   "fcp_far": 0.1643835616438356,
+   "fcp_tpr": 0.6623376623376623
+  },
+  {
+   "detector": "mahala",
+   "seed": 2,
+   "split": "val_seen",
+   "paper": 0.90625,
+   "same_task_safecut": 0.7916666666666666,
+   "run_q25": 0.7083333333333334,
+   "run_q50": 0.8695652173913043,
+   "fcp_far": 0.09,
+   "fcp_tpr": 0.75
+  },
+  {
+   "detector": "mahala",
+   "seed": 2,
+   "split": "val_unseen",
+   "paper": 0.9330632716049383,
+   "same_task_safecut": 0.810272536687631,
+   "run_q25": 0.7327044025157232,
+   "run_q50": 0.8087121212121212,
+   "fcp_far": 0.2037037037037037,
+   "fcp_tpr": 0.8541666666666666
+  }
+ ],
+ "checks": [
+  {
+   "check": "split seed0 train == round-4 saved order",
+   "mine": 210,
+   "round4": 210,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "split seed0 val_seen == round-4 saved order",
+   "mine": 140,
+   "round4": 140,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "split seed0 val_unseen == round-4 saved order",
+   "mine": 150,
+   "round4": 150,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "split seed1 train == round-4 saved order",
+   "mine": 210,
+   "round4": 210,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "split seed1 val_seen == round-4 saved order",
+   "mine": 140,
+   "round4": 140,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "split seed1 val_unseen == round-4 saved order",
+   "mine": 150,
+   "round4": 150,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "split seed2 train == round-4 saved order",
+   "mine": 210,
+   "round4": 210,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "split seed2 val_seen == round-4 saved order",
+   "mine": 140,
+   "round4": 140,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "split seed2 val_unseen == round-4 saved order",
+   "mine": 150,
+   "round4": 150,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "task_min_step task 0",
+   "mine": 49.0,
+   "round4": 49.0,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "task_min_step task 1",
+   "mine": 47.0,
+   "round4": 47.0,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "task_min_step task 2",
+   "mine": 45.0,
+   "round4": 45.0,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "task_min_step task 3",
+   "mine": 41.0,
+   "round4": 41.0,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "task_min_step task 4",
+   "mine": 42.0,
+   "round4": 42.0,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "task_min_step task 5",
+   "mine": 29.0,
+   "round4": 29.0,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "task_min_step task 6",
+   "mine": 39.0,
+   "round4": 39.0,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "task_min_step task 7",
+   "mine": 45.0,
+   "round4": 45.0,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "task_min_step task 8",
+   "mine": 104.0,
+   "round4": 104.0,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "task_min_step task 9",
+   "mine": 48.0,
+   "round4": 48.0,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_lstm s0 val_seen paper",
+   "mine": 0.9435831180017226,
+   "round4": 0.9435831180017226,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_lstm s0 val_seen pooled(cut) == SAFE fn",
+   "mine": 0.9435831180017226,
+   "round4": 0.9435831180017226,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_lstm s0 val_seen same-task @SAFE cut",
+   "mine": 0.8,
+   "round4": 0.8,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_lstm s0 val_seen STAC paper",
+   "mine": 0.9289405684754521,
+   "round4": 0.928940568475452,
+   "absdiff": 1.1102230246251565e-16,
+   "ok": true
+  },
+  {
+   "check": "safe_lstm s0 val_seen STAC same-task @SAFE cut",
+   "mine": 0.8185185185185185,
+   "round4": 0.8185185185185185,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_lstm s0 lookup table paper",
+   "mine": 0.9005167958656329,
+   "round4": 0.9005167958656329,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_lstm s0 val_seen FCP false-alarm rate (alpha .2)",
+   "mine": 0.1744186046511628,
+   "round4": 0.1744186046511628,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_lstm s0 val_unseen paper",
+   "mine": 0.7659728506787331,
+   "round4": 0.7659728506787331,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_lstm s0 val_unseen pooled(cut) == SAFE fn",
+   "mine": 0.7659728506787331,
+   "round4": 0.7659728506787331,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_lstm s0 val_unseen same-task @SAFE cut",
+   "mine": 0.6429954809554551,
+   "round4": 0.6429954809554551,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_lstm s0 val_unseen STAC paper",
+   "mine": 0.6331221719457014,
+   "round4": 0.6331221719457014,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_lstm s0 val_unseen STAC same-task @SAFE cut",
+   "mine": 0.6881859264041317,
+   "round4": 0.6881859264041317,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_lstm s0 val_unseen FCP false-alarm rate (alpha .2)",
+   "mine": 0.5529411764705883,
+   "round4": 0.5529411764705883,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_lstm s1 val_seen paper",
+   "mine": 0.9224498788279357,
+   "round4": 0.9224498788279356,
+   "absdiff": 1.1102230246251565e-16,
+   "ok": true
+  },
+  {
+   "check": "safe_lstm s1 val_seen pooled(cut) == SAFE fn",
+   "mine": 0.9224498788279357,
+   "round4": 0.9224498788279357,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_lstm s1 val_seen same-task @SAFE cut",
+   "mine": 0.8535980148883374,
+   "round4": 0.8535980148883374,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_lstm s1 val_seen STAC paper",
+   "mine": 0.8325622383784974,
+   "round4": 0.8325622383784974,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_lstm s1 val_seen STAC same-task @SAFE cut",
+   "mine": 0.8089330024813896,
+   "round4": 0.8089330024813896,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_lstm s1 lookup table paper",
+   "mine": 0.8304692663582287,
+   "round4": 0.8304692663582287,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_lstm s1 val_seen FCP false-alarm rate (alpha .2)",
+   "mine": 0.15730337078651685,
+   "round4": 0.1573033707865168,
+   "absdiff": 5.551115123125783e-17,
+   "ok": true
+  },
+  {
+   "check": "safe_lstm s1 val_unseen paper",
+   "mine": 0.8192492439067782,
+   "round4": 0.8192492439067782,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_lstm s1 val_unseen pooled(cut) == SAFE fn",
+   "mine": 0.8192492439067782,
+   "round4": 0.8192492439067782,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_lstm s1 val_unseen same-task @SAFE cut",
+   "mine": 0.3922734026745914,
+   "round4": 0.3922734026745914,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_lstm s1 val_unseen STAC paper",
+   "mine": 0.7879380893079523,
+   "round4": 0.7879380893079523,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_lstm s1 val_unseen STAC same-task @SAFE cut",
+   "mine": 0.7696879643387816,
+   "round4": 0.7696879643387816,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_lstm s1 val_unseen FCP false-alarm rate (alpha .2)",
+   "mine": 0.2054794520547945,
+   "round4": 0.2054794520547945,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_lstm s2 val_seen paper",
+   "mine": 0.91425,
+   "round4": 0.91425,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_lstm s2 val_seen pooled(cut) == SAFE fn",
+   "mine": 0.91425,
+   "round4": 0.91425,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_lstm s2 val_seen same-task @SAFE cut",
+   "mine": 0.8255208333333334,
+   "round4": 0.8255208333333334,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_lstm s2 val_seen STAC paper",
+   "mine": 0.74975,
+   "round4": 0.74975,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_lstm s2 val_seen STAC same-task @SAFE cut",
+   "mine": 0.8203125,
+   "round4": 0.8203125,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_lstm s2 lookup table paper",
+   "mine": 0.8075,
+   "round4": 0.8075,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_lstm s2 val_seen FCP false-alarm rate (alpha .2)",
+   "mine": 0.12,
+   "round4": 0.12,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_lstm s2 val_unseen paper",
+   "mine": 0.9251543209876544,
+   "round4": 0.9251543209876544,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_lstm s2 val_unseen pooled(cut) == SAFE fn",
+   "mine": 0.9251543209876544,
+   "round4": 0.9251543209876544,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_lstm s2 val_unseen same-task @SAFE cut",
+   "mine": 0.7756813417190775,
+   "round4": 0.7756813417190775,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_lstm s2 val_unseen STAC paper",
+   "mine": 0.9037422839506173,
+   "round4": 0.9037422839506172,
+   "absdiff": 1.1102230246251565e-16,
+   "ok": true
+  },
+  {
+   "check": "safe_lstm s2 val_unseen STAC same-task @SAFE cut",
+   "mine": 0.7756813417190775,
+   "round4": 0.7756813417190775,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_lstm s2 val_unseen FCP false-alarm rate (alpha .2)",
+   "mine": 0.16666666666666666,
+   "round4": 0.1666666666666666,
+   "absdiff": 5.551115123125783e-17,
+   "ok": true
+  },
+  {
+   "check": "safe_mlp s0 val_seen paper",
+   "mine": 0.9405684754521965,
+   "round4": 0.9405684754521964,
+   "absdiff": 1.1102230246251565e-16,
+   "ok": true
+  },
+  {
+   "check": "safe_mlp s0 val_seen pooled(cut) == SAFE fn",
+   "mine": 0.9405684754521965,
+   "round4": 0.9405684754521965,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_mlp s0 val_seen same-task @SAFE cut",
+   "mine": 0.674074074074074,
+   "round4": 0.674074074074074,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_mlp s0 val_seen STAC paper",
+   "mine": 0.9289405684754521,
+   "round4": 0.928940568475452,
+   "absdiff": 1.1102230246251565e-16,
+   "ok": true
+  },
+  {
+   "check": "safe_mlp s0 val_seen STAC same-task @SAFE cut",
+   "mine": 0.8185185185185185,
+   "round4": 0.8185185185185185,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_mlp s0 lookup table paper",
+   "mine": 0.9005167958656329,
+   "round4": 0.9005167958656329,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_mlp s0 val_seen FCP false-alarm rate (alpha .2)",
+   "mine": 0.22093023255813954,
+   "round4": 0.2209302325581395,
+   "absdiff": 2.7755575615628914e-17,
+   "ok": true
+  },
+  {
+   "check": "safe_mlp s0 val_unseen paper",
+   "mine": 0.7581900452488688,
+   "round4": 0.7581900452488688,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_mlp s0 val_unseen pooled(cut) == SAFE fn",
+   "mine": 0.7581900452488688,
+   "round4": 0.7581900452488688,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_mlp s0 val_unseen same-task @SAFE cut",
+   "mine": 0.6681730148482892,
+   "round4": 0.6681730148482892,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_mlp s0 val_unseen STAC paper",
+   "mine": 0.6331221719457014,
+   "round4": 0.6331221719457014,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_mlp s0 val_unseen STAC same-task @SAFE cut",
+   "mine": 0.6881859264041317,
+   "round4": 0.6881859264041317,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_mlp s0 val_unseen FCP false-alarm rate (alpha .2)",
+   "mine": 0.49411764705882355,
+   "round4": 0.4941176470588235,
+   "absdiff": 5.551115123125783e-17,
+   "ok": true
+  },
+  {
+   "check": "safe_mlp s1 val_seen paper",
+   "mine": 0.8847763824630976,
+   "round4": 0.8847763824630976,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_mlp s1 val_seen pooled(cut) == SAFE fn",
+   "mine": 0.8847763824630976,
+   "round4": 0.8847763824630976,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_mlp s1 val_seen same-task @SAFE cut",
+   "mine": 0.7741935483870968,
+   "round4": 0.7741935483870968,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_mlp s1 val_seen STAC paper",
+   "mine": 0.8325622383784974,
+   "round4": 0.8325622383784974,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_mlp s1 val_seen STAC same-task @SAFE cut",
+   "mine": 0.8089330024813896,
+   "round4": 0.8089330024813896,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_mlp s1 lookup table paper",
+   "mine": 0.8304692663582287,
+   "round4": 0.8304692663582287,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_mlp s1 val_seen FCP false-alarm rate (alpha .2)",
+   "mine": 0.1797752808988764,
+   "round4": 0.1797752808988764,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_mlp s1 val_unseen paper",
+   "mine": 0.7640989147838464,
+   "round4": 0.7640989147838464,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_mlp s1 val_unseen pooled(cut) == SAFE fn",
+   "mine": 0.7640989147838464,
+   "round4": 0.7640989147838464,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_mlp s1 val_unseen same-task @SAFE cut",
+   "mine": 0.45468053491827637,
+   "round4": 0.4546805349182763,
+   "absdiff": 5.551115123125783e-17,
+   "ok": true
+  },
+  {
+   "check": "safe_mlp s1 val_unseen STAC paper",
+   "mine": 0.7879380893079523,
+   "round4": 0.7879380893079523,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_mlp s1 val_unseen STAC same-task @SAFE cut",
+   "mine": 0.7696879643387816,
+   "round4": 0.7696879643387816,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_mlp s1 val_unseen FCP false-alarm rate (alpha .2)",
+   "mine": 0.0958904109589041,
+   "round4": 0.0958904109589041,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_mlp s2 val_seen paper",
+   "mine": 0.8790000000000001,
+   "round4": 0.8790000000000001,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_mlp s2 val_seen pooled(cut) == SAFE fn",
+   "mine": 0.8790000000000001,
+   "round4": 0.8790000000000001,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_mlp s2 val_seen same-task @SAFE cut",
+   "mine": 0.71875,
+   "round4": 0.71875,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_mlp s2 val_seen STAC paper",
+   "mine": 0.74975,
+   "round4": 0.74975,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_mlp s2 val_seen STAC same-task @SAFE cut",
+   "mine": 0.8203125,
+   "round4": 0.8203125,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_mlp s2 lookup table paper",
+   "mine": 0.8075,
+   "round4": 0.8075,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_mlp s2 val_seen FCP false-alarm rate (alpha .2)",
+   "mine": 0.11,
+   "round4": 0.11,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_mlp s2 val_unseen paper",
+   "mine": 0.8840663580246914,
+   "round4": 0.8840663580246914,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_mlp s2 val_unseen pooled(cut) == SAFE fn",
+   "mine": 0.8840663580246914,
+   "round4": 0.8840663580246914,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_mlp s2 val_unseen same-task @SAFE cut",
+   "mine": 0.5429769392033543,
+   "round4": 0.5429769392033543,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_mlp s2 val_unseen STAC paper",
+   "mine": 0.9037422839506173,
+   "round4": 0.9037422839506172,
+   "absdiff": 1.1102230246251565e-16,
+   "ok": true
+  },
+  {
+   "check": "safe_mlp s2 val_unseen STAC same-task @SAFE cut",
+   "mine": 0.7756813417190775,
+   "round4": 0.7756813417190775,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "safe_mlp s2 val_unseen FCP false-alarm rate (alpha .2)",
+   "mine": 0.24074074074074073,
+   "round4": 0.2407407407407407,
+   "absdiff": 2.7755575615628914e-17,
+   "ok": true
+  },
+  {
+   "check": "mahala s0 val_seen paper",
+   "mine": 0.9616709732988803,
+   "round4": 0.9616709732988804,
+   "absdiff": 1.1102230246251565e-16,
+   "ok": true
+  },
+  {
+   "check": "mahala s0 val_seen pooled(cut) == SAFE fn",
+   "mine": 0.9616709732988803,
+   "round4": 0.9616709732988803,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "mahala s0 val_seen same-task @SAFE cut",
+   "mine": 0.8629629629629629,
+   "round4": 0.8629629629629629,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "mahala s0 val_seen STAC paper",
+   "mine": 0.9289405684754521,
+   "round4": 0.928940568475452,
+   "absdiff": 1.1102230246251565e-16,
+   "ok": true
+  },
+  {
+   "check": "mahala s0 val_seen STAC same-task @SAFE cut",
+   "mine": 0.8185185185185185,
+   "round4": 0.8185185185185185,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "mahala s0 lookup table paper",
+   "mine": 0.9005167958656329,
+   "round4": 0.9005167958656329,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "mahala s0 val_seen FCP false-alarm rate (alpha .2)",
+   "mine": 0.20930232558139536,
+   "round4": 0.2093023255813953,
+   "absdiff": 5.551115123125783e-17,
+   "ok": true
+  },
+  {
+   "check": "mahala s0 val_unseen paper",
+   "mine": 0.7596380090497737,
+   "round4": 0.7596380090497737,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "mahala s0 val_unseen pooled(cut) == SAFE fn",
+   "mine": 0.7596380090497737,
+   "round4": 0.7596380090497737,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "mahala s0 val_unseen same-task @SAFE cut",
+   "mine": 0.6429954809554551,
+   "round4": 0.6429954809554551,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "mahala s0 val_unseen STAC paper",
+   "mine": 0.6331221719457014,
+   "round4": 0.6331221719457014,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "mahala s0 val_unseen STAC same-task @SAFE cut",
+   "mine": 0.6881859264041317,
+   "round4": 0.6881859264041317,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "mahala s0 val_unseen FCP false-alarm rate (alpha .2)",
+   "mine": 0.5529411764705883,
+   "round4": 0.5529411764705883,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "mahala s1 val_seen paper",
+   "mine": 0.9398545935228024,
+   "round4": 0.9398545935228024,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "mahala s1 val_seen pooled(cut) == SAFE fn",
+   "mine": 0.9398545935228024,
+   "round4": 0.9398545935228024,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "mahala s1 val_seen same-task @SAFE cut",
+   "mine": 0.8933002481389578,
+   "round4": 0.8933002481389578,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "mahala s1 val_seen STAC paper",
+   "mine": 0.8325622383784974,
+   "round4": 0.8325622383784974,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "mahala s1 val_seen STAC same-task @SAFE cut",
+   "mine": 0.8089330024813896,
+   "round4": 0.8089330024813896,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "mahala s1 lookup table paper",
+   "mine": 0.8304692663582287,
+   "round4": 0.8304692663582287,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "mahala s1 val_seen FCP false-alarm rate (alpha .2)",
+   "mine": 0.10112359550561797,
+   "round4": 0.1011235955056179,
+   "absdiff": 6.938893903907228e-17,
+   "ok": true
+  },
+  {
+   "check": "mahala s1 val_unseen paper",
+   "mine": 0.8228073296566448,
+   "round4": 0.8228073296566448,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "mahala s1 val_unseen pooled(cut) == SAFE fn",
+   "mine": 0.8228073296566448,
+   "round4": 0.8228073296566448,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "mahala s1 val_unseen same-task @SAFE cut",
+   "mine": 0.5453194650817236,
+   "round4": 0.5453194650817236,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "mahala s1 val_unseen STAC paper",
+   "mine": 0.7879380893079523,
+   "round4": 0.7879380893079523,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "mahala s1 val_unseen STAC same-task @SAFE cut",
+   "mine": 0.7696879643387816,
+   "round4": 0.7696879643387816,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "mahala s1 val_unseen FCP false-alarm rate (alpha .2)",
+   "mine": 0.1643835616438356,
+   "round4": 0.1643835616438356,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "mahala s2 val_seen paper",
+   "mine": 0.90625,
+   "round4": 0.90625,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "mahala s2 val_seen pooled(cut) == SAFE fn",
+   "mine": 0.90625,
+   "round4": 0.90625,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "mahala s2 val_seen same-task @SAFE cut",
+   "mine": 0.7916666666666666,
+   "round4": 0.7916666666666666,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "mahala s2 val_seen STAC paper",
+   "mine": 0.74975,
+   "round4": 0.74975,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "mahala s2 val_seen STAC same-task @SAFE cut",
+   "mine": 0.8203125,
+   "round4": 0.8203125,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "mahala s2 lookup table paper",
+   "mine": 0.8075,
+   "round4": 0.8075,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "mahala s2 val_seen FCP false-alarm rate (alpha .2)",
+   "mine": 0.09,
+   "round4": 0.09,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "mahala s2 val_unseen paper",
+   "mine": 0.9330632716049383,
+   "round4": 0.9330632716049384,
+   "absdiff": 1.1102230246251565e-16,
+   "ok": true
+  },
+  {
+   "check": "mahala s2 val_unseen pooled(cut) == SAFE fn",
+   "mine": 0.9330632716049383,
+   "round4": 0.9330632716049383,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "mahala s2 val_unseen same-task @SAFE cut",
+   "mine": 0.810272536687631,
+   "round4": 0.810272536687631,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "mahala s2 val_unseen STAC paper",
+   "mine": 0.9037422839506173,
+   "round4": 0.9037422839506172,
+   "absdiff": 1.1102230246251565e-16,
+   "ok": true
+  },
+  {
+   "check": "mahala s2 val_unseen STAC same-task @SAFE cut",
+   "mine": 0.7756813417190775,
+   "round4": 0.7756813417190775,
+   "absdiff": 0.0,
+   "ok": true
+  },
+  {
+   "check": "mahala s2 val_unseen FCP false-alarm rate (alpha .2)",
+   "mine": 0.2037037037037037,
+   "round4": 0.2037037037037037,
+   "absdiff": 0.0,
+   "ok": true
+  }
+ ]
+}

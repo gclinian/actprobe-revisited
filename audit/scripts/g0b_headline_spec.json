@@ -1,0 +1,4770 @@
+{
+ "meta": {
+  "results_root": "results_before_gpu0_rerun",
+  "conventions": "csv read as strings, filters are exact string matches (lists = isin; any_of = OR of conjunctions); numeric columns parsed with float; scale multiplies; agg over filtered rows; 'operands'+'expr' = named operands (key -> pandas Series aligned by that column) combined by the expression, then agg; group_argmax=[group_col, by_col] keeps the row with max by_col per group; match = value formatted to 'digits' decimals equals 'expected'. json table1: retrain stats pool cpu_retrain.* + gpu_retrain.* (nulls dropped), sd ddof=0.",
+  "n_components": 186,
+  "n_match": 184,
+  "mismatches": [
+   "A7: ActProbe(full) - STAC-Single, own rollouts all 40 tasks, seen, same-task, seed means",
+   "B4: one rollout from a scene 3 mm away (upper end)"
+  ],
+  "g0b": "copied from scratch/g0b/headline_spec.json (built by a helper agent of [exp-G0B], 2026-11-20 ~01:00); 'draft_round' added to the two entries whose draft value rounds 1-decimal operands first (A7, B4 upper end)"
+ },
+ "components": [
+  {
+   "id": "A1",
+   "component": "share of cross-task pairs, seen tasks: minimum over the 5 settings",
+   "before": "84 (of 84–97 %)",
+   "expected": 84,
+   "digits": 0,
+   "file": "audit_CV/metrics_summary.csv",
+   "kind": "csv",
+   "how": {
+    "operands": {
+     "n": {
+      "filter": {
+       "detector": "full",
+       "window": "q025",
+       "subset": "all",
+       "pooling": "pooled",
+       "protocol": "seen"
+      },
+      "column": "n_pairs",
+      "key": "benchmark"
+     },
+     "w": {
+      "filter": {
+       "detector": "full",
+       "window": "q025",
+       "subset": "all",
+       "pooling": "pooled",
+       "protocol": "seen"
+      },
+      "column": "n_within_pairs",
+      "key": "benchmark"
+     }
+    },
+    "expr": "(1 - w / n) * 100",
+    "agg": "min"
+   },
+   "value_found": 83.664318,
+   "value_rounded": "84",
+   "matches": true,
+   "note": "Cross-task share = 1 - n_within_pairs/n_pairs on the paper-metric row (full / q025 / all / pooled) of each seen setting; min = pi0.5 multi-stage (83.7). Same numbers as the last row of Table A. Property of the released data: the same counts are on every detector's row."
+  },
+  {
+   "id": "A1",
+   "component": "share of cross-task pairs, seen tasks: maximum over the 5 settings",
+   "before": "97 (of 84–97 %)",
+   "expected": 97,
+   "digits": 0,
+   "file": "audit_CV/metrics_summary.csv",
+   "kind": "csv",
+   "how": {
+    "operands": {
+     "n": {
+      "filter": {
+       "detector": "full",
+       "window": "q025",
+       "subset": "all",
+       "pooling": "pooled",
+       "protocol": "seen"
+      },
+      "column": "n_pairs",
+      "key": "benchmark"
+     },
+     "w": {
+      "filter": {
+       "detector": "full",
+       "window": "q025",
+       "subset": "all",
+       "pooling": "pooled",
+       "protocol": "seen"
+      },
+      "column": "n_within_pairs",
+      "key": "benchmark"
+     }
+    },
+    "expr": "(1 - w / n) * 100",
+    "agg": "max"
+   },
+   "value_found": 96.672265,
+   "value_rounded": "97",
+   "matches": true,
+   "note": "max = GR00T (96.7)."
+  },
+  {
+   "id": "A2",
+   "component": "lookup table within ... points of ActProbe (max over the 4 non-OpenVLA seen settings of seed-mean full - task_prior, paper metric)",
+   "before": "3.6",
+   "expected": 3.6,
+   "digits": 1,
+   "file": "audit_CV/metrics_summary.csv",
+   "kind": "csv",
+   "how": {
+    "operands": {
+     "a": {
+      "filter": {
+       "detector": "full",
+       "window": "q025",
+       "subset": "all",
+       "pooling": "pooled",
+       "protocol": "seen",
+       "benchmark": [
+        "pi0_libero",
+        "groot_robocasa",
+        "pi05_robocasa",
+        "pi05_robocasa_multistage"
+       ]
+      },
+      "column": "mean",
+      "key": "benchmark"
+     },
+     "b": {
+      "filter": {
+       "detector": "task_prior",
+       "window": "q025",
+       "subset": "all",
+       "pooling": "pooled",
+       "protocol": "seen",
+       "benchmark": [
+        "pi0_libero",
+        "groot_robocasa",
+        "pi05_robocasa",
+        "pi05_robocasa_multistage"
+       ]
+      },
+      "column": "mean",
+      "key": "benchmark"
+     }
+    },
+    "expr": "(a - b) * 100",
+    "agg": "max"
+   },
+   "value_found": 3.619475,
+   "value_rounded": "3.6",
+   "matches": true,
+   "note": "Seed means (column mean) of Table A; per setting: pi0 -0.2, GR00T 3.2, pi0.5-S 1.6, pi0.5-L 3.6, OpenVLA 5.8 (excluded)."
+  },
+  {
+   "id": "A2",
+   "component": "'in four of five settings' (count of seen settings with full - task_prior <= 3.6)",
+   "before": "four of five",
+   "expected": 4,
+   "digits": 0,
+   "file": "audit_CV/metrics_summary.csv",
+   "kind": "csv",
+   "how": {
+    "operands": {
+     "a": {
+      "filter": {
+       "detector": "full",
+       "window": "q025",
+       "subset": "all",
+       "pooling": "pooled",
+       "protocol": "seen"
+      },
+      "column": "mean",
+      "key": "benchmark"
+     },
+     "b": {
+      "filter": {
+       "detector": "task_prior",
+       "window": "q025",
+       "subset": "all",
+       "pooling": "pooled",
+       "protocol": "seen"
+      },
+      "column": "mean",
+      "key": "benchmark"
+     }
+    },
+    "expr": "((a - b) * 100 <= 3.65).sum()"
+   },
+   "value_found": 4.0,
+   "value_rounded": "4",
+   "matches": true,
+   "note": "Definitional given the 3.6 above; the fifth (OpenVLA) is 5.8."
+  },
+  {
+   "id": "A2",
+   "component": "probe established above lookup table: GR00T",
+   "before": "+3",
+   "expected": 3,
+   "digits": 0,
+   "file": "audit_CV/bootstrap.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "protocol": "seen",
+     "metric": "PAPER",
+     "seedset": "ens",
+     "kind": "diff",
+     "detector": "full - task_prior",
+     "benchmark": "groot_robocasa"
+    },
+    "column": "point",
+    "scale": 100,
+    "agg": "value"
+   },
+   "value_found": 3.391948,
+   "value_rounded": "3",
+   "matches": true,
+   "note": "Seed-ensembled paired difference (Section 5.1: +3.4 [+2.6,+4.2] [+2.3,+6.0])."
+  },
+  {
+   "id": "A2",
+   "component": "probe established above lookup table: OpenVLA",
+   "before": "+7",
+   "expected": 7,
+   "digits": 0,
+   "file": "audit_CV/bootstrap.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "protocol": "seen",
+     "metric": "PAPER",
+     "seedset": "ens",
+     "kind": "diff",
+     "detector": "full - task_prior",
+     "benchmark": "openvla_libero"
+    },
+    "column": "point",
+    "scale": 100,
+    "agg": "value"
+   },
+   "value_found": 7.170956,
+   "value_rounded": "7",
+   "matches": true,
+   "note": "+7.2 [+3.6,+10.7] [+3.0,+16.5]."
+  },
+  {
+   "id": "A2",
+   "component": "'in two' settings established (ep_lo > 0 and task_lo > 0)",
+   "before": "two",
+   "expected": 2,
+   "digits": 0,
+   "file": "audit_CV/bootstrap.csv",
+   "kind": "csv",
+   "how": {
+    "operands": {
+     "e": {
+      "filter": {
+       "protocol": "seen",
+       "metric": "PAPER",
+       "seedset": "ens",
+       "kind": "diff",
+       "detector": "full - task_prior"
+      },
+      "column": "ep_lo",
+      "key": "benchmark"
+     },
+     "t": {
+      "filter": {
+       "protocol": "seen",
+       "metric": "PAPER",
+       "seedset": "ens",
+       "kind": "diff",
+       "detector": "full - task_prior"
+      },
+      "column": "task_lo",
+      "key": "benchmark"
+     }
+    },
+    "expr": "((e > 0) & (t > 0)).sum()"
+   },
+   "value_found": 2.0,
+   "value_rounded": "2",
+   "matches": true,
+   "note": "GR00T and OpenVLA."
+  },
+  {
+   "id": "A3",
+   "component": "ActProbe same-task still-running AUROC: min over the 10 cells of Table B (seed mean)",
+   "before": "58 (of 58–70)",
+   "expected": 58,
+   "digits": 0,
+   "file": "audit_CV/metrics_summary.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "detector": "full",
+     "window": "q025",
+     "subset": "atrisk",
+     "pooling": "within"
+    },
+    "column": "mean",
+    "scale": 100,
+    "agg": "min"
+   },
+   "value_found": 58.491062,
+   "value_rounded": "58",
+   "matches": true,
+   "note": "min = pi0 seen 58.5."
+  },
+  {
+   "id": "A3",
+   "component": "same: max over the 10 cells",
+   "before": "70 (of 58–70)",
+   "expected": 70,
+   "digits": 0,
+   "file": "audit_CV/metrics_summary.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "detector": "full",
+     "window": "q025",
+     "subset": "atrisk",
+     "pooling": "within"
+    },
+    "column": "mean",
+    "scale": 100,
+    "agg": "max"
+   },
+   "value_found": 69.729624,
+   "value_rounded": "70",
+   "matches": true,
+   "note": "max = pi0.5-L unseen 69.7 (the 10th cell, not in the original 9-cell table; over the 9 cells the max would be 66.7 -> 67)."
+  },
+  {
+   "id": "A4",
+   "component": "cells where ActProbe ahead of STAC-Single, same-task, nine cells",
+   "before": "3",
+   "expected": 3,
+   "digits": 0,
+   "file": "review_tables/T1_means.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "group": "nine (original table: all but pi0.5-L unseen)",
+     "metric": "RUN",
+     "window": "cohort"
+    },
+    "column": "n_full_ahead_ens",
+    "agg": "value"
+   },
+   "value_found": 3.0,
+   "value_rounded": "3",
+   "matches": true,
+   "note": "Seed-ensembled scores (Table B1). Re-derivable from review_tables/T1_cells.csv: metric=RUN, window=cohort, all rows except pi05_robocasa_multistage/unseen, count diff_ens>0; T1 itself is built from audit_CV/metrics_summary.csv + audit_CV/bootstrap.csv."
+  },
+  {
+   "id": "A4",
+   "component": "cells where ActProbe behind",
+   "before": "6",
+   "expected": 6,
+   "digits": 0,
+   "file": "review_tables/T1_means.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "group": "nine (original table: all but pi0.5-L unseen)",
+     "metric": "RUN",
+     "window": "cohort"
+    },
+    "column": "n_stac_ahead_ens",
+    "agg": "value"
+   },
+   "value_found": 6.0,
+   "value_rounded": "6",
+   "matches": true,
+   "note": ""
+  },
+  {
+   "id": "A4",
+   "component": "mean of ActProbe - STAC-Single, same-task, nine cells",
+   "before": "-0.0",
+   "expected": 0.0,
+   "digits": 1,
+   "file": "review_tables/T1_means.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "group": "nine (original table: all but pi0.5-L unseen)",
+     "metric": "RUN",
+     "window": "cohort"
+    },
+    "column": "diff_ens",
+    "agg": "value"
+   },
+   "value_found": -0.033434,
+   "value_rounded": "-0.0",
+   "matches": true,
+   "note": "-0.033 (seed-mean variant: diff_mean -0.6)."
+  },
+  {
+   "id": "A4",
+   "component": "same, without the two OpenVLA cells",
+   "before": "-3.6",
+   "expected": -3.6,
+   "digits": 1,
+   "file": "review_tables/T1_means.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "group": "nine without OpenVLA (7)",
+     "metric": "RUN",
+     "window": "cohort"
+    },
+    "column": "diff_ens",
+    "agg": "value"
+   },
+   "value_found": -3.642086,
+   "value_rounded": "-3.6",
+   "matches": true,
+   "note": ""
+  },
+  {
+   "id": "A4",
+   "component": "pooled lead (paper metric), nine-cell mean",
+   "before": "+9.2",
+   "expected": 9.2,
+   "digits": 1,
+   "file": "review_tables/T1_means.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "group": "nine (original table: all but pi0.5-L unseen)",
+     "metric": "PAPER",
+     "window": "cohort"
+    },
+    "column": "diff_ens",
+    "agg": "value"
+   },
+   "value_found": 9.226565,
+   "value_rounded": "9.2",
+   "matches": true,
+   "note": ""
+  },
+  {
+   "id": "A5",
+   "component": "SAFE-MLP - STAC-Single, pi0.5 single-stage seen, pooled",
+   "before": "+13.1",
+   "expected": 13.1,
+   "digits": 1,
+   "file": "audit_HS/bootstrap.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "kind": "diff",
+     "detector": "safe_mlp - stac_cumsum",
+     "protocol": "seen",
+     "benchmark": "pi05_robocasa",
+     "metric": "PAPER"
+    },
+    "column": "point",
+    "scale": 100,
+    "agg": "value"
+   },
+   "value_found": 13.105155,
+   "value_rounded": "13.1",
+   "matches": true,
+   "note": "'hidden-state probe' = SAFE-MLP (Section 6); seed-ensembled scores; audit_HS/bootstrap.csv has no seedset column."
+  },
+  {
+   "id": "A5",
+   "component": "same, same-task",
+   "before": "-0.1",
+   "expected": -0.1,
+   "digits": 1,
+   "file": "audit_HS/bootstrap.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "kind": "diff",
+     "detector": "safe_mlp - stac_cumsum",
+     "protocol": "seen",
+     "benchmark": "pi05_robocasa",
+     "metric": "RUN"
+    },
+    "column": "point",
+    "scale": 100,
+    "agg": "value"
+   },
+   "value_found": -0.070572,
+   "value_rounded": "-0.1",
+   "matches": true,
+   "note": ""
+  },
+  {
+   "id": "A5",
+   "component": "same, multi-stage seen, pooled",
+   "before": "-1.2",
+   "expected": -1.2,
+   "digits": 1,
+   "file": "audit_HS/bootstrap.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "kind": "diff",
+     "detector": "safe_mlp - stac_cumsum",
+     "protocol": "seen",
+     "benchmark": "pi05_robocasa_multistage",
+     "metric": "PAPER"
+    },
+    "column": "point",
+    "scale": 100,
+    "agg": "value"
+   },
+   "value_found": -1.185138,
+   "value_rounded": "-1.2",
+   "matches": true,
+   "note": ""
+  },
+  {
+   "id": "A5",
+   "component": "same, multi-stage seen, same-task",
+   "before": "-6.5",
+   "expected": -6.5,
+   "digits": 1,
+   "file": "audit_HS/bootstrap.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "kind": "diff",
+     "detector": "safe_mlp - stac_cumsum",
+     "protocol": "seen",
+     "benchmark": "pi05_robocasa_multistage",
+     "metric": "RUN"
+    },
+    "column": "point",
+    "scale": 100,
+    "agg": "value"
+   },
+   "value_found": -6.496063,
+   "value_rounded": "-6.5",
+   "matches": true,
+   "note": ""
+  },
+  {
+   "id": "A6",
+   "component": "lookup table (train-split task failure rates), SAFE's metric, seen",
+   "before": "84.6",
+   "expected": 84.6,
+   "digits": 1,
+   "file": "safe_own/g4_lstm/g4_summary.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "config": "lstm_encoded_mean",
+     "split": "val_seen"
+    },
+    "column": "b_task_prior_train_mean",
+    "scale": 100,
+    "agg": "value"
+   },
+   "value_found": 84.616202,
+   "value_rounded": "84.6",
+   "matches": true,
+   "note": "Mean over SAFE's 3 seeds/splits; identical in every g4_* summary."
+  },
+  {
+   "id": "A6",
+   "component": "SAFE-LSTM, SAFE's metric, seen",
+   "before": "92.7",
+   "expected": 92.7,
+   "digits": 1,
+   "file": "safe_own/g4_lstm/g4_summary.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "config": "lstm_encoded_mean",
+     "split": "val_seen"
+    },
+    "column": "a_falert_early_logged_mean",
+    "scale": 100,
+    "agg": "value"
+   },
+   "value_found": 92.6761,
+   "value_rounded": "92.7",
+   "matches": true,
+   "note": "config lstm_encoded_mean = 'centre of its sweep' (lstm_pre_logits_mean gives 90.7)."
+  },
+  {
+   "id": "A6",
+   "component": "SAFE-LSTM lead over STAC-Single, pooled",
+   "before": "9.0",
+   "expected": 9.0,
+   "digits": 1,
+   "file": "safe_own/g4_lstm/g4_summary.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "config": "lstm_encoded_mean",
+     "split": "val_seen"
+    },
+    "column": "e_diff_pooled_mean",
+    "scale": 100,
+    "agg": "value"
+   },
+   "value_found": 8.967673,
+   "value_rounded": "9.0",
+   "matches": true,
+   "note": ""
+  },
+  {
+   "id": "A6",
+   "component": "SAFE-LSTM lead over STAC-Single, same-task",
+   "before": "1.0",
+   "expected": 1.0,
+   "digits": 1,
+   "file": "safe_own/g4_lstm/g4_summary.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "config": "lstm_encoded_mean",
+     "split": "val_seen"
+    },
+    "column": "e_diff_within_mean",
+    "scale": 100,
+    "agg": "value"
+   },
+   "value_found": 1.045161,
+   "value_rounded": "1.0",
+   "matches": true,
+   "note": ""
+  },
+  {
+   "id": "A7",
+   "component": "ActProbe(full) - STAC-Single, own rollouts all 40 tasks, seen, pooled, seed means",
+   "before": "+6.7",
+   "expected": 6.7,
+   "digits": 1,
+   "file": "own/audit/metrics_summary.csv",
+   "kind": "csv",
+   "how": {
+    "operands": {
+     "a": {
+      "filter": {
+       "benchmark": "all40",
+       "protocol": "seen",
+       "window": "q025",
+       "subset": "all",
+       "pooling": "pooled",
+       "detector": "full"
+      },
+      "column": "mean",
+      "agg": "value"
+     },
+     "b": {
+      "filter": {
+       "benchmark": "all40",
+       "protocol": "seen",
+       "window": "q025",
+       "subset": "all",
+       "pooling": "pooled",
+       "detector": "stac_single"
+      },
+      "column": "mean",
+      "agg": "value"
+     }
+    },
+    "expr": "(a - b) * 100"
+   },
+   "value_found": 6.67394,
+   "value_rounded": "6.7",
+   "matches": true,
+   "note": ""
+  },
+  {
+   "id": "A7",
+   "component": "ActProbe(full) - STAC-Single, own rollouts all 40 tasks, seen, same-task, seed means",
+   "before": "-1.7",
+   "expected": -1.7,
+   "digits": 1,
+   "file": "own/audit/metrics_summary.csv",
+   "kind": "csv",
+   "how": {
+    "operands": {
+     "a": {
+      "filter": {
+       "benchmark": "all40",
+       "protocol": "seen",
+       "window": "q025",
+       "subset": "atrisk",
+       "pooling": "within",
+       "detector": "full"
+      },
+      "column": "mean",
+      "agg": "value"
+     },
+     "b": {
+      "filter": {
+       "benchmark": "all40",
+       "protocol": "seen",
+       "window": "q025",
+       "subset": "atrisk",
+       "pooling": "within",
+       "detector": "stac_single"
+      },
+      "column": "mean",
+      "agg": "value"
+     }
+    },
+    "expr": "(a - b) * 100",
+    "draft_round": {
+     "operand_scale": 100,
+     "digits": 1
+    }
+   },
+   "value_found": -1.63642,
+   "value_rounded": "-1.6",
+   "matches": false,
+   "note": "Exact difference is 69.815 - 71.452 = -1.64 -> -1.6. The draft's -1.7 is the difference of the 1-decimal values of Table F1 (69.8 - 71.5). To reproduce the draft, round each operand to 1 decimal before differencing. (Seed-ensembled paired diff in own/audit/bootstrap.csv is -1.9; seed 0 is -1.7.)",
+   "matches_if_operands_rounded_to_1dp_first": true
+  },
+  {
+   "id": "A8",
+   "component": "successes of the hardest third stopped, min over 4 settings (multi-stage excluded)",
+   "before": "40 (of 40–61 %)",
+   "expected": 40,
+   "digits": 0,
+   "file": "review_tables/T8_hard_third.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "detector": "full",
+     "setting": [
+      "pi0_libero",
+      "openvla_libero",
+      "groot_robocasa",
+      "pi05_robocasa"
+     ]
+    },
+    "column": "share_stopped",
+    "agg": "min"
+   },
+   "value_found": 39.700375,
+   "value_rounded": "40",
+   "matches": true,
+   "note": "pi0.5-S 39.7. T8 is computed from audit_CV/alarms_task.csv with the rule of scripts/alarm_thirds.py; same numbers in accounting/alarms_thirds.md (Table B3, 'Hard third' first number)."
+  },
+  {
+   "id": "A8",
+   "component": "same, max",
+   "before": "61 (of 40–61 %)",
+   "expected": 61,
+   "digits": 0,
+   "file": "review_tables/T8_hard_third.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "detector": "full",
+     "setting": [
+      "pi0_libero",
+      "openvla_libero",
+      "groot_robocasa",
+      "pi05_robocasa"
+     ]
+    },
+    "column": "share_stopped",
+    "agg": "max"
+   },
+   "value_found": 61.238692,
+   "value_rounded": "61",
+   "matches": true,
+   "note": "GR00T 61.2."
+  },
+  {
+   "id": "A8",
+   "component": "single hardest task (max fail_rate per setting): share of its successes stopped, min over 5 settings",
+   "before": "92 (of 92–100 %)",
+   "expected": 92,
+   "digits": 0,
+   "file": "review_tables/T8_hard_tasks.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "detector": "full"
+    },
+    "group_argmax": [
+     "setting",
+     "fail_rate"
+    ],
+    "column": "share_stopped",
+    "agg": "min"
+   },
+   "value_found": 91.666667,
+   "value_rounded": "92",
+   "matches": true,
+   "note": "pi0.5-S CoffeeSetupMug 91.7 (min); pi0, GR00T, pi0.5-L 100."
+  },
+  {
+   "id": "A8",
+   "component": "single hardest task (max fail_rate per setting): share of its successes stopped, max over 5 settings",
+   "before": "100 (of 92–100 %)",
+   "expected": 100,
+   "digits": 0,
+   "file": "review_tables/T8_hard_tasks.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "detector": "full"
+    },
+    "group_argmax": [
+     "setting",
+     "fail_rate"
+    ],
+    "column": "share_stopped",
+    "agg": "max"
+   },
+   "value_found": 100.0,
+   "value_rounded": "100",
+   "matches": true,
+   "note": "pi0.5-S CoffeeSetupMug 91.7 (min); pi0, GR00T, pi0.5-L 100."
+  },
+  {
+   "id": "A8",
+   "component": "unseen false alarms up to x nominal (max over unseen settings of fpr015_mean / 15)",
+   "before": "up to 2x nominal",
+   "expected": 2,
+   "digits": 0,
+   "file": "audit_CV/alarms_agg.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "protocol": "unseen",
+     "detector": "full"
+    },
+    "column": "fpr015_mean",
+    "scale": 0.06666666666666667,
+    "agg": "max"
+   },
+   "value_found": 2.124326,
+   "value_rounded": "2",
+   "matches": true,
+   "note": "GR00T 31.9 % at nominal 15 % = 2.1x (q=0.25 window, fold-mean definition of Section 5.3). Whole-episode definition (Table D2, opvalue/unseen_frontier.csv): 28.0 = 1.9x."
+  },
+  {
+   "id": "A9",
+   "component": "gate + timer: failing-attempt time saved, min over 5 seen settings (10 % budget)",
+   "before": "26 (of 26–61 %)",
+   "expected": 26,
+   "digits": 0,
+   "file": "opvalue/decomposition.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "rule": "gate+timer"
+    },
+    "column": "saved_mean",
+    "scale": 100,
+    "agg": "min"
+   },
+   "value_found": 26.238208,
+   "value_rounded": "26",
+   "matches": true,
+   "note": "OpenVLA 26.2 (Table D row 3)."
+  },
+  {
+   "id": "A9",
+   "component": "same, max",
+   "before": "61 (of 26–61 %)",
+   "expected": 61,
+   "digits": 0,
+   "file": "opvalue/decomposition.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "rule": "gate+timer"
+    },
+    "column": "saved_mean",
+    "scale": 100,
+    "agg": "max"
+   },
+   "value_found": 61.219017,
+   "value_rounded": "61",
+   "matches": true,
+   "note": "pi0 61.2."
+  },
+  {
+   "id": "A9",
+   "component": "gate + timer: realised lost successes, min",
+   "before": "7 (of 7–11 %)",
+   "expected": 7,
+   "digits": 0,
+   "file": "opvalue/decomposition.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "rule": "gate+timer"
+    },
+    "column": "lost_mean",
+    "scale": 100,
+    "agg": "min"
+   },
+   "value_found": 6.944444,
+   "value_rounded": "7",
+   "matches": true,
+   "note": "6.9."
+  },
+  {
+   "id": "A9",
+   "component": "same, max",
+   "before": "11 (of 7–11 %)",
+   "expected": 11,
+   "digits": 0,
+   "file": "opvalue/decomposition.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "rule": "gate+timer"
+    },
+    "column": "lost_mean",
+    "scale": 100,
+    "agg": "max"
+   },
+   "value_found": 10.655738,
+   "value_rounded": "11",
+   "matches": true,
+   "note": "10.7."
+  },
+  {
+   "id": "A9",
+   "component": "detector's increment over gate+timer at equal realised loss, min (both probes, x = 5 % and 10 %)",
+   "before": "0 (of 0–10 points)",
+   "expected": 0,
+   "digits": 0,
+   "file": "review_tables/T3_matched_diffs.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "protocol": "seen",
+     "diff": [
+      "(5) − (3)",
+      "(7) − (3)"
+     ]
+    },
+    "column": "d_valsel_mean",
+    "agg": "min"
+   },
+   "value_found": 0.0,
+   "value_rounded": "0",
+   "matches": true,
+   "note": "Validation-selected frontier, interpolated (T3.4); diff labels use U+2212 minus. Lives in review_tables, not opvalue (built from opvalue/frontier.csv)."
+  },
+  {
+   "id": "A9",
+   "component": "same, max",
+   "before": "10 (of 0–10 points)",
+   "expected": 10,
+   "digits": 0,
+   "file": "review_tables/T3_matched_diffs.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "protocol": "seen",
+     "diff": [
+      "(5) − (3)",
+      "(7) − (3)"
+     ]
+    },
+    "column": "d_valsel_mean",
+    "agg": "max"
+   },
+   "value_found": 9.913951,
+   "value_rounded": "10",
+   "matches": true,
+   "note": "OpenVLA action-only at 10 %: 9.9."
+  },
+  {
+   "id": "A10",
+   "component": "STAC same-task AUROC, all same-task pairs, q=.25",
+   "before": "71.1",
+   "expected": 71.1,
+   "digits": 1,
+   "file": "rep_decomp/decomp_smolvla.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "detector": "stac_single",
+     "stat": "deterministic",
+     "q": "0.25",
+     "contrast": "a"
+    },
+    "column": "auroc",
+    "agg": "value"
+   },
+   "value_found": 71.093463,
+   "value_rounded": "71.1",
+   "matches": true,
+   "note": "Table F7 rows (a)/(b); q column is '0.25' / '0.5'."
+  },
+  {
+   "id": "A10",
+   "component": "STAC, inside one scene (matched pairs), q=.25",
+   "before": "60.5",
+   "expected": 60.5,
+   "digits": 1,
+   "file": "rep_decomp/decomp_smolvla.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "detector": "stac_single",
+     "stat": "deterministic",
+     "q": "0.25",
+     "contrast": "b"
+    },
+    "column": "auroc",
+    "agg": "value"
+   },
+   "value_found": 60.504202,
+   "value_rounded": "60.5",
+   "matches": true,
+   "note": "Table F7 rows (a)/(b); q column is '0.25' / '0.5'."
+  },
+  {
+   "id": "A10",
+   "component": "STAC, all pairs, q=.50",
+   "before": "84.6",
+   "expected": 84.6,
+   "digits": 1,
+   "file": "rep_decomp/decomp_smolvla.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "detector": "stac_single",
+     "stat": "deterministic",
+     "q": "0.5",
+     "contrast": "a"
+    },
+    "column": "auroc",
+    "agg": "value"
+   },
+   "value_found": 84.575367,
+   "value_rounded": "84.6",
+   "matches": true,
+   "note": "Table F7 rows (a)/(b); q column is '0.25' / '0.5'."
+  },
+  {
+   "id": "A10",
+   "component": "STAC, inside one scene, q=.50",
+   "before": "74.7",
+   "expected": 74.7,
+   "digits": 1,
+   "file": "rep_decomp/decomp_smolvla.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "detector": "stac_single",
+     "stat": "deterministic",
+     "q": "0.5",
+     "contrast": "b"
+    },
+    "column": "auroc",
+    "agg": "value"
+   },
+   "value_found": 74.723926,
+   "value_rounded": "74.7",
+   "matches": true,
+   "note": "Table F7 rows (a)/(b); q column is '0.25' / '0.5'."
+  },
+  {
+   "id": "A10",
+   "component": "share of above-chance same-task AUROC lost inside a scene, five detectors, q=0.25: min",
+   "before": "38 (of 38–65 % / 17–29 %)",
+   "expected": 38,
+   "digits": 0,
+   "file": "rep_decomp/decomp_smolvla.csv",
+   "kind": "csv",
+   "how": {
+    "operands": {
+     "a": {
+      "filter": {
+       "q": "0.25",
+       "contrast": "a"
+      },
+      "any_of": [
+       {
+        "detector": "stac_single",
+        "stat": "deterministic_probe_fold_pairs"
+       },
+       {
+        "detector": "full",
+        "stat": "seed_mean"
+       },
+       {
+        "detector": "feat_only",
+        "stat": "seed_mean"
+       },
+       {
+        "detector": "safe_mlp",
+        "stat": "seed_mean"
+       },
+       {
+        "detector": "safe_lstm",
+        "stat": "seed_mean"
+       }
+      ],
+      "column": "auroc",
+      "key": "detector"
+     },
+     "b": {
+      "filter": {
+       "q": "0.25",
+       "contrast": "b"
+      },
+      "any_of": [
+       {
+        "detector": "stac_single",
+        "stat": "deterministic_probe_fold_pairs"
+       },
+       {
+        "detector": "full",
+        "stat": "seed_mean"
+       },
+       {
+        "detector": "feat_only",
+        "stat": "seed_mean"
+       },
+       {
+        "detector": "safe_mlp",
+        "stat": "seed_mean"
+       },
+       {
+        "detector": "safe_lstm",
+        "stat": "seed_mean"
+       }
+      ],
+      "column": "auroc",
+      "key": "detector"
+     }
+    },
+    "expr": "(a - b) / (a - 50) * 100",
+    "agg": "min"
+   },
+   "value_found": 38.169729,
+   "value_rounded": "38",
+   "matches": true,
+   "note": "share = ((a) - (b)) / ((a) - 50). Five detectors on the probes' same-fold-model pair set: STAC-Single stat=deterministic_probe_fold_pairs, probes stat=seed_mean. "
+  },
+  {
+   "id": "A10",
+   "component": "share of above-chance same-task AUROC lost inside a scene, five detectors, q=0.25: max",
+   "before": "65 (of 38–65 % / 17–29 %)",
+   "expected": 65,
+   "digits": 0,
+   "file": "rep_decomp/decomp_smolvla.csv",
+   "kind": "csv",
+   "how": {
+    "operands": {
+     "a": {
+      "filter": {
+       "q": "0.25",
+       "contrast": "a"
+      },
+      "any_of": [
+       {
+        "detector": "stac_single",
+        "stat": "deterministic_probe_fold_pairs"
+       },
+       {
+        "detector": "full",
+        "stat": "seed_mean"
+       },
+       {
+        "detector": "feat_only",
+        "stat": "seed_mean"
+       },
+       {
+        "detector": "safe_mlp",
+        "stat": "seed_mean"
+       },
+       {
+        "detector": "safe_lstm",
+        "stat": "seed_mean"
+       }
+      ],
+      "column": "auroc",
+      "key": "detector"
+     },
+     "b": {
+      "filter": {
+       "q": "0.25",
+       "contrast": "b"
+      },
+      "any_of": [
+       {
+        "detector": "stac_single",
+        "stat": "deterministic_probe_fold_pairs"
+       },
+       {
+        "detector": "full",
+        "stat": "seed_mean"
+       },
+       {
+        "detector": "feat_only",
+        "stat": "seed_mean"
+       },
+       {
+        "detector": "safe_mlp",
+        "stat": "seed_mean"
+       },
+       {
+        "detector": "safe_lstm",
+        "stat": "seed_mean"
+       }
+      ],
+      "column": "auroc",
+      "key": "detector"
+     }
+    },
+    "expr": "(a - b) / (a - 50) * 100",
+    "agg": "max"
+   },
+   "value_found": 65.348419,
+   "value_rounded": "65",
+   "matches": true,
+   "note": "share = ((a) - (b)) / ((a) - 50). Five detectors on the probes' same-fold-model pair set: STAC-Single stat=deterministic_probe_fold_pairs, probes stat=seed_mean. "
+  },
+  {
+   "id": "A10",
+   "component": "share of above-chance same-task AUROC lost inside a scene, five detectors, q=0.5: min",
+   "before": "17 (of 38–65 % / 17–29 %)",
+   "expected": 17,
+   "digits": 0,
+   "file": "rep_decomp/decomp_smolvla.csv",
+   "kind": "csv",
+   "how": {
+    "operands": {
+     "a": {
+      "filter": {
+       "q": "0.5",
+       "contrast": "a"
+      },
+      "any_of": [
+       {
+        "detector": "stac_single",
+        "stat": "deterministic_probe_fold_pairs"
+       },
+       {
+        "detector": "full",
+        "stat": "seed_mean"
+       },
+       {
+        "detector": "feat_only",
+        "stat": "seed_mean"
+       },
+       {
+        "detector": "safe_mlp",
+        "stat": "seed_mean"
+       },
+       {
+        "detector": "safe_lstm",
+        "stat": "seed_mean"
+       }
+      ],
+      "column": "auroc",
+      "key": "detector"
+     },
+     "b": {
+      "filter": {
+       "q": "0.5",
+       "contrast": "b"
+      },
+      "any_of": [
+       {
+        "detector": "stac_single",
+        "stat": "deterministic_probe_fold_pairs"
+       },
+       {
+        "detector": "full",
+        "stat": "seed_mean"
+       },
+       {
+        "detector": "feat_only",
+        "stat": "seed_mean"
+       },
+       {
+        "detector": "safe_mlp",
+        "stat": "seed_mean"
+       },
+       {
+        "detector": "safe_lstm",
+        "stat": "seed_mean"
+       }
+      ],
+      "column": "auroc",
+      "key": "detector"
+     }
+    },
+    "expr": "(a - b) / (a - 50) * 100",
+    "agg": "min"
+   },
+   "value_found": 16.705092,
+   "value_rounded": "17",
+   "matches": true,
+   "note": "share = ((a) - (b)) / ((a) - 50). Five detectors on the probes' same-fold-model pair set: STAC-Single stat=deterministic_probe_fold_pairs, probes stat=seed_mean. "
+  },
+  {
+   "id": "A10",
+   "component": "share of above-chance same-task AUROC lost inside a scene, five detectors, q=0.5: max",
+   "before": "29 (of 38–65 % / 17–29 %)",
+   "expected": 29,
+   "digits": 0,
+   "file": "rep_decomp/decomp_smolvla.csv",
+   "kind": "csv",
+   "how": {
+    "operands": {
+     "a": {
+      "filter": {
+       "q": "0.5",
+       "contrast": "a"
+      },
+      "any_of": [
+       {
+        "detector": "stac_single",
+        "stat": "deterministic_probe_fold_pairs"
+       },
+       {
+        "detector": "full",
+        "stat": "seed_mean"
+       },
+       {
+        "detector": "feat_only",
+        "stat": "seed_mean"
+       },
+       {
+        "detector": "safe_mlp",
+        "stat": "seed_mean"
+       },
+       {
+        "detector": "safe_lstm",
+        "stat": "seed_mean"
+       }
+      ],
+      "column": "auroc",
+      "key": "detector"
+     },
+     "b": {
+      "filter": {
+       "q": "0.5",
+       "contrast": "b"
+      },
+      "any_of": [
+       {
+        "detector": "stac_single",
+        "stat": "deterministic_probe_fold_pairs"
+       },
+       {
+        "detector": "full",
+        "stat": "seed_mean"
+       },
+       {
+        "detector": "feat_only",
+        "stat": "seed_mean"
+       },
+       {
+        "detector": "safe_mlp",
+        "stat": "seed_mean"
+       },
+       {
+        "detector": "safe_lstm",
+        "stat": "seed_mean"
+       }
+      ],
+      "column": "auroc",
+      "key": "detector"
+     }
+    },
+    "expr": "(a - b) / (a - 50) * 100",
+    "agg": "max"
+   },
+   "value_found": 28.597615,
+   "value_rounded": "29",
+   "matches": true,
+   "note": "share = ((a) - (b)) / ((a) - 50). Five detectors on the probes' same-fold-model pair set: STAC-Single stat=deterministic_probe_fold_pairs, probes stat=seed_mean. q=.50 max = STAC 28.6 -> 29; with STAC on all pairs (stat=deterministic) it is 28.49 -> 28 (would not match). Section 7.3 body text says 17–26 % (probes only)."
+  },
+  {
+   "id": "A11",
+   "component": "composed detector (prior + two-feature evidence) minus published probe, pooled, mean over 5 seen settings x {task-balanced, residual}",
+   "before": "+1.4",
+   "expected": 1.4,
+   "digits": 1,
+   "file": "runlevel/metrics_summary.csv",
+   "kind": "csv",
+   "how": {
+    "operands": {
+     "c": {
+      "filter": {
+       "protocol": "seen",
+       "window": "q025",
+       "subset": "all",
+       "pooling": "pooled",
+       "detector": [
+        "comp_ev_bal2",
+        "comp_ev_res2"
+       ]
+      },
+      "column": "mean"
+     },
+     "f": {
+      "filter": {
+       "protocol": "seen",
+       "window": "q025",
+       "subset": "all",
+       "pooling": "pooled",
+       "detector": "full"
+      },
+      "column": "mean"
+     }
+    },
+    "expr": "(mean(c) - mean(f)) * 100"
+   },
+   "value_found": 1.402393,
+   "value_rounded": "1.4",
+   "matches": true,
+   "note": "Joint mean of both two-feature compositions = 1.40 (bal2 alone 1.35, res2 alone 1.46). Note the draft's companion '+1.8 with all' matches bal10 alone (1.79), not the joint mean (1.89). 'experiment E' = results/runlevel."
+  },
+  {
+   "id": "A11",
+   "component": "false-alarm spread (sd over tasks), ActProbe, seen",
+   "before": "31.3",
+   "expected": 31.3,
+   "digits": 1,
+   "file": "runlevel/alarms_agg.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "detector": "full",
+     "protocol": "seen"
+    },
+    "column": "far_sd_mean",
+    "agg": "mean"
+   },
+   "value_found": 31.27893,
+   "value_rounded": "31.3",
+   "matches": true,
+   "note": "Mean over the 5 cells (Table H; runlevel/summary.md 'Alarm metrics, mean over cells'). Evidence model = ev_bal10 (chosen on test RUN metric)."
+  },
+  {
+   "id": "A11",
+   "component": "same, evidence model alone, seen",
+   "before": "15.8",
+   "expected": 15.8,
+   "digits": 1,
+   "file": "runlevel/alarms_agg.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "detector": "ev_bal10",
+     "protocol": "seen"
+    },
+    "column": "far_sd_mean",
+    "agg": "mean"
+   },
+   "value_found": 15.821653,
+   "value_rounded": "15.8",
+   "matches": true,
+   "note": "Mean over the 5 cells (Table H; runlevel/summary.md 'Alarm metrics, mean over cells'). Evidence model = ev_bal10 (chosen on test RUN metric)."
+  },
+  {
+   "id": "A11",
+   "component": "same, ActProbe, unseen",
+   "before": "29.6",
+   "expected": 29.6,
+   "digits": 1,
+   "file": "runlevel/alarms_agg.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "detector": "full",
+     "protocol": "unseen"
+    },
+    "column": "far_sd_mean",
+    "agg": "mean"
+   },
+   "value_found": 29.589773,
+   "value_rounded": "29.6",
+   "matches": true,
+   "note": "Mean over the 5 cells (Table H; runlevel/summary.md 'Alarm metrics, mean over cells'). Evidence model = ev_bal10 (chosen on test RUN metric)."
+  },
+  {
+   "id": "A11",
+   "component": "same, evidence model alone, unseen",
+   "before": "20.8",
+   "expected": 20.8,
+   "digits": 1,
+   "file": "runlevel/alarms_agg.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "detector": "ev_bal10",
+     "protocol": "unseen"
+    },
+    "column": "far_sd_mean",
+    "agg": "mean"
+   },
+   "value_found": 20.81887,
+   "value_rounded": "20.8",
+   "matches": true,
+   "note": "Mean over the 5 cells (Table H; runlevel/summary.md 'Alarm metrics, mean over cells'). Evidence model = ev_bal10 (chosen on test RUN metric)."
+  },
+  {
+   "id": "A12",
+   "component": "Section 4 table, pi0 seen: published",
+   "before": "80.1",
+   "expected": 80.1,
+   "digits": 1,
+   "file": "table1_repro.json",
+   "kind": "json",
+   "how": {
+    "benchmark": "pi0_libero",
+    "split": "allseen",
+    "stat": "published"
+   },
+   "value_found": 80.1,
+   "value_rounded": "80.1",
+   "matches": true,
+   "note": "Constant copied from the original paper into the json."
+  },
+  {
+   "id": "A12",
+   "component": "Section 4 table, pi0 seen: released checkpoints (mean of 3 partitions)",
+   "before": "79.2",
+   "expected": 79.2,
+   "digits": 1,
+   "file": "table1_repro.json",
+   "kind": "json",
+   "how": {
+    "benchmark": "pi0_libero",
+    "split": "allseen",
+    "stat": "bundled_mean"
+   },
+   "value_found": 79.243472,
+   "value_rounded": "79.2",
+   "matches": true,
+   "note": ""
+  },
+  {
+   "id": "A12",
+   "component": "Section 4 table, pi0 seen: retrained mean (all CPU+GPU seed x partition AUCs)",
+   "before": "79.1",
+   "expected": 79.1,
+   "digits": 1,
+   "file": "table1_repro.json",
+   "kind": "json",
+   "how": {
+    "benchmark": "pi0_libero",
+    "split": "allseen",
+    "stat": "retrain_mean"
+   },
+   "value_found": 79.125064,
+   "value_rounded": "79.1",
+   "matches": true,
+   "note": "Pools cpu_retrain.{official,seed1,seed2} + gpu_retrain.{seed0,seed1,seed2}, nulls dropped (n = 18, OpenVLA 9, GR00T 12)."
+  },
+  {
+   "id": "A12",
+   "component": "Section 4 table, pi0 seen: retrained sd (ddof=0 over the same values)",
+   "before": "1.4",
+   "expected": 1.4,
+   "digits": 1,
+   "file": "table1_repro.json",
+   "kind": "json",
+   "how": {
+    "benchmark": "pi0_libero",
+    "split": "allseen",
+    "stat": "retrain_sd0"
+   },
+   "value_found": 1.390087,
+   "value_rounded": "1.4",
+   "matches": true,
+   "note": "Population sd as in the repo convention."
+  },
+  {
+   "id": "A12",
+   "component": "Section 4 table, pi0 unseen: published",
+   "before": "71.4",
+   "expected": 71.4,
+   "digits": 1,
+   "file": "table1_repro.json",
+   "kind": "json",
+   "how": {
+    "benchmark": "pi0_libero",
+    "split": "unseen",
+    "stat": "published"
+   },
+   "value_found": 71.4,
+   "value_rounded": "71.4",
+   "matches": true,
+   "note": "Constant copied from the original paper into the json."
+  },
+  {
+   "id": "A12",
+   "component": "Section 4 table, pi0 unseen: released checkpoints (mean of 3 partitions)",
+   "before": "71.4",
+   "expected": 71.4,
+   "digits": 1,
+   "file": "table1_repro.json",
+   "kind": "json",
+   "how": {
+    "benchmark": "pi0_libero",
+    "split": "unseen",
+    "stat": "bundled_mean"
+   },
+   "value_found": 71.391684,
+   "value_rounded": "71.4",
+   "matches": true,
+   "note": ""
+  },
+  {
+   "id": "A12",
+   "component": "Section 4 table, pi0 unseen: retrained mean (all CPU+GPU seed x partition AUCs)",
+   "before": "71.4",
+   "expected": 71.4,
+   "digits": 1,
+   "file": "table1_repro.json",
+   "kind": "json",
+   "how": {
+    "benchmark": "pi0_libero",
+    "split": "unseen",
+    "stat": "retrain_mean"
+   },
+   "value_found": 71.416529,
+   "value_rounded": "71.4",
+   "matches": true,
+   "note": "Pools cpu_retrain.{official,seed1,seed2} + gpu_retrain.{seed0,seed1,seed2}, nulls dropped (n = 18, OpenVLA 9, GR00T 12)."
+  },
+  {
+   "id": "A12",
+   "component": "Section 4 table, pi0 unseen: retrained sd (ddof=0 over the same values)",
+   "before": "10.0",
+   "expected": 10.0,
+   "digits": 1,
+   "file": "table1_repro.json",
+   "kind": "json",
+   "how": {
+    "benchmark": "pi0_libero",
+    "split": "unseen",
+    "stat": "retrain_sd0"
+   },
+   "value_found": 10.035958,
+   "value_rounded": "10.0",
+   "matches": true,
+   "note": "Population sd as in the repo convention."
+  },
+  {
+   "id": "A12",
+   "component": "Section 4 table, OpenVLA seen: published",
+   "before": "76.3",
+   "expected": 76.3,
+   "digits": 1,
+   "file": "table1_repro.json",
+   "kind": "json",
+   "how": {
+    "benchmark": "openvla_libero",
+    "split": "allseen",
+    "stat": "published"
+   },
+   "value_found": 76.3,
+   "value_rounded": "76.3",
+   "matches": true,
+   "note": "Constant copied from the original paper into the json."
+  },
+  {
+   "id": "A12",
+   "component": "Section 4 table, OpenVLA seen: released checkpoints (mean of 3 partitions)",
+   "before": "76.3",
+   "expected": 76.3,
+   "digits": 1,
+   "file": "table1_repro.json",
+   "kind": "json",
+   "how": {
+    "benchmark": "openvla_libero",
+    "split": "allseen",
+    "stat": "bundled_mean"
+   },
+   "value_found": 76.328956,
+   "value_rounded": "76.3",
+   "matches": true,
+   "note": ""
+  },
+  {
+   "id": "A12",
+   "component": "Section 4 table, OpenVLA seen: retrained mean (all CPU+GPU seed x partition AUCs)",
+   "before": "74.8",
+   "expected": 74.8,
+   "digits": 1,
+   "file": "table1_repro.json",
+   "kind": "json",
+   "how": {
+    "benchmark": "openvla_libero",
+    "split": "allseen",
+    "stat": "retrain_mean"
+   },
+   "value_found": 74.781113,
+   "value_rounded": "74.8",
+   "matches": true,
+   "note": "Pools cpu_retrain.{official,seed1,seed2} + gpu_retrain.{seed0,seed1,seed2}, nulls dropped (n = 18, OpenVLA 9, GR00T 12)."
+  },
+  {
+   "id": "A12",
+   "component": "Section 4 table, OpenVLA seen: retrained sd (ddof=0 over the same values)",
+   "before": "1.4",
+   "expected": 1.4,
+   "digits": 1,
+   "file": "table1_repro.json",
+   "kind": "json",
+   "how": {
+    "benchmark": "openvla_libero",
+    "split": "allseen",
+    "stat": "retrain_sd0"
+   },
+   "value_found": 1.384009,
+   "value_rounded": "1.4",
+   "matches": true,
+   "note": "Population sd as in the repo convention."
+  },
+  {
+   "id": "A12",
+   "component": "Section 4 table, OpenVLA unseen: published",
+   "before": "73.8",
+   "expected": 73.8,
+   "digits": 1,
+   "file": "table1_repro.json",
+   "kind": "json",
+   "how": {
+    "benchmark": "openvla_libero",
+    "split": "unseen",
+    "stat": "published"
+   },
+   "value_found": 73.8,
+   "value_rounded": "73.8",
+   "matches": true,
+   "note": "Constant copied from the original paper into the json."
+  },
+  {
+   "id": "A12",
+   "component": "Section 4 table, OpenVLA unseen: released checkpoints (mean of 3 partitions)",
+   "before": "73.8",
+   "expected": 73.8,
+   "digits": 1,
+   "file": "table1_repro.json",
+   "kind": "json",
+   "how": {
+    "benchmark": "openvla_libero",
+    "split": "unseen",
+    "stat": "bundled_mean"
+   },
+   "value_found": 73.8,
+   "value_rounded": "73.8",
+   "matches": true,
+   "note": ""
+  },
+  {
+   "id": "A12",
+   "component": "Section 4 table, OpenVLA unseen: retrained mean (all CPU+GPU seed x partition AUCs)",
+   "before": "74.2",
+   "expected": 74.2,
+   "digits": 1,
+   "file": "table1_repro.json",
+   "kind": "json",
+   "how": {
+    "benchmark": "openvla_libero",
+    "split": "unseen",
+    "stat": "retrain_mean"
+   },
+   "value_found": 74.210225,
+   "value_rounded": "74.2",
+   "matches": true,
+   "note": "Pools cpu_retrain.{official,seed1,seed2} + gpu_retrain.{seed0,seed1,seed2}, nulls dropped (n = 18, OpenVLA 9, GR00T 12)."
+  },
+  {
+   "id": "A12",
+   "component": "Section 4 table, OpenVLA unseen: retrained sd (ddof=0 over the same values)",
+   "before": "2.2",
+   "expected": 2.2,
+   "digits": 1,
+   "file": "table1_repro.json",
+   "kind": "json",
+   "how": {
+    "benchmark": "openvla_libero",
+    "split": "unseen",
+    "stat": "retrain_sd0"
+   },
+   "value_found": 2.248478,
+   "value_rounded": "2.2",
+   "matches": true,
+   "note": "Population sd as in the repo convention."
+  },
+  {
+   "id": "A12",
+   "component": "Section 4 table, GR00T seen: published",
+   "before": "77.4",
+   "expected": 77.4,
+   "digits": 1,
+   "file": "table1_repro.json",
+   "kind": "json",
+   "how": {
+    "benchmark": "groot_robocasa",
+    "split": "allseen",
+    "stat": "published"
+   },
+   "value_found": 77.4,
+   "value_rounded": "77.4",
+   "matches": true,
+   "note": "Constant copied from the original paper into the json."
+  },
+  {
+   "id": "A12",
+   "component": "Section 4 table, GR00T seen: released checkpoints (mean of 3 partitions)",
+   "before": "77.3",
+   "expected": 77.3,
+   "digits": 1,
+   "file": "table1_repro.json",
+   "kind": "json",
+   "how": {
+    "benchmark": "groot_robocasa",
+    "split": "allseen",
+    "stat": "bundled_mean"
+   },
+   "value_found": 77.34772,
+   "value_rounded": "77.3",
+   "matches": true,
+   "note": ""
+  },
+  {
+   "id": "A12",
+   "component": "Section 4 table, GR00T seen: retrained mean (all CPU+GPU seed x partition AUCs)",
+   "before": "82.0",
+   "expected": 82.0,
+   "digits": 1,
+   "file": "table1_repro.json",
+   "kind": "json",
+   "how": {
+    "benchmark": "groot_robocasa",
+    "split": "allseen",
+    "stat": "retrain_mean"
+   },
+   "value_found": 82.018578,
+   "value_rounded": "82.0",
+   "matches": true,
+   "note": "Pools cpu_retrain.{official,seed1,seed2} + gpu_retrain.{seed0,seed1,seed2}, nulls dropped (n = 18, OpenVLA 9, GR00T 12)."
+  },
+  {
+   "id": "A12",
+   "component": "Section 4 table, GR00T seen: retrained sd (ddof=0 over the same values)",
+   "before": "0.5",
+   "expected": 0.5,
+   "digits": 1,
+   "file": "table1_repro.json",
+   "kind": "json",
+   "how": {
+    "benchmark": "groot_robocasa",
+    "split": "allseen",
+    "stat": "retrain_sd0"
+   },
+   "value_found": 0.547728,
+   "value_rounded": "0.5",
+   "matches": true,
+   "note": "Population sd as in the repo convention."
+  },
+  {
+   "id": "A12",
+   "component": "Section 4 table, GR00T unseen: published",
+   "before": "76.3",
+   "expected": 76.3,
+   "digits": 1,
+   "file": "table1_repro.json",
+   "kind": "json",
+   "how": {
+    "benchmark": "groot_robocasa",
+    "split": "unseen",
+    "stat": "published"
+   },
+   "value_found": 76.3,
+   "value_rounded": "76.3",
+   "matches": true,
+   "note": "Constant copied from the original paper into the json."
+  },
+  {
+   "id": "A12",
+   "component": "Section 4 table, GR00T unseen: released checkpoints (mean of 3 partitions)",
+   "before": "76.3",
+   "expected": 76.3,
+   "digits": 1,
+   "file": "table1_repro.json",
+   "kind": "json",
+   "how": {
+    "benchmark": "groot_robocasa",
+    "split": "unseen",
+    "stat": "bundled_mean"
+   },
+   "value_found": 76.283251,
+   "value_rounded": "76.3",
+   "matches": true,
+   "note": ""
+  },
+  {
+   "id": "A12",
+   "component": "Section 4 table, GR00T unseen: retrained mean (all CPU+GPU seed x partition AUCs)",
+   "before": "63.7",
+   "expected": 63.7,
+   "digits": 1,
+   "file": "table1_repro.json",
+   "kind": "json",
+   "how": {
+    "benchmark": "groot_robocasa",
+    "split": "unseen",
+    "stat": "retrain_mean"
+   },
+   "value_found": 63.661927,
+   "value_rounded": "63.7",
+   "matches": true,
+   "note": "Pools cpu_retrain.{official,seed1,seed2} + gpu_retrain.{seed0,seed1,seed2}, nulls dropped (n = 18, OpenVLA 9, GR00T 12)."
+  },
+  {
+   "id": "A12",
+   "component": "Section 4 table, GR00T unseen: retrained sd (ddof=0 over the same values)",
+   "before": "5.9",
+   "expected": 5.9,
+   "digits": 1,
+   "file": "table1_repro.json",
+   "kind": "json",
+   "how": {
+    "benchmark": "groot_robocasa",
+    "split": "unseen",
+    "stat": "retrain_sd0"
+   },
+   "value_found": 5.912446,
+   "value_rounded": "5.9",
+   "matches": true,
+   "note": "Population sd as in the repo convention."
+  },
+  {
+   "id": "A12",
+   "component": "Section 4 table, pi0.5-S seen: published",
+   "before": "70.0",
+   "expected": 70.0,
+   "digits": 1,
+   "file": "table1_repro.json",
+   "kind": "json",
+   "how": {
+    "benchmark": "pi05_robocasa",
+    "split": "allseen",
+    "stat": "published"
+   },
+   "value_found": 70.0,
+   "value_rounded": "70.0",
+   "matches": true,
+   "note": "Constant copied from the original paper into the json."
+  },
+  {
+   "id": "A12",
+   "component": "Section 4 table, pi0.5-S seen: released checkpoints (mean of 3 partitions)",
+   "before": "70.0",
+   "expected": 70.0,
+   "digits": 1,
+   "file": "table1_repro.json",
+   "kind": "json",
+   "how": {
+    "benchmark": "pi05_robocasa",
+    "split": "allseen",
+    "stat": "bundled_mean"
+   },
+   "value_found": 69.9963,
+   "value_rounded": "70.0",
+   "matches": true,
+   "note": ""
+  },
+  {
+   "id": "A12",
+   "component": "Section 4 table, pi0.5-S seen: retrained mean (all CPU+GPU seed x partition AUCs)",
+   "before": "69.5",
+   "expected": 69.5,
+   "digits": 1,
+   "file": "table1_repro.json",
+   "kind": "json",
+   "how": {
+    "benchmark": "pi05_robocasa",
+    "split": "allseen",
+    "stat": "retrain_mean"
+   },
+   "value_found": 69.505488,
+   "value_rounded": "69.5",
+   "matches": true,
+   "note": "Pools cpu_retrain.{official,seed1,seed2} + gpu_retrain.{seed0,seed1,seed2}, nulls dropped (n = 18, OpenVLA 9, GR00T 12)."
+  },
+  {
+   "id": "A12",
+   "component": "Section 4 table, pi0.5-S seen: retrained sd (ddof=0 over the same values)",
+   "before": "1.6",
+   "expected": 1.6,
+   "digits": 1,
+   "file": "table1_repro.json",
+   "kind": "json",
+   "how": {
+    "benchmark": "pi05_robocasa",
+    "split": "allseen",
+    "stat": "retrain_sd0"
+   },
+   "value_found": 1.620085,
+   "value_rounded": "1.6",
+   "matches": true,
+   "note": "Population sd as in the repo convention."
+  },
+  {
+   "id": "A12",
+   "component": "Section 4 table, pi0.5-S unseen: published",
+   "before": "73.8",
+   "expected": 73.8,
+   "digits": 1,
+   "file": "table1_repro.json",
+   "kind": "json",
+   "how": {
+    "benchmark": "pi05_robocasa",
+    "split": "unseen",
+    "stat": "published"
+   },
+   "value_found": 73.8,
+   "value_rounded": "73.8",
+   "matches": true,
+   "note": "Constant copied from the original paper into the json."
+  },
+  {
+   "id": "A12",
+   "component": "Section 4 table, pi0.5-S unseen: released checkpoints (mean of 3 partitions)",
+   "before": "73.8",
+   "expected": 73.8,
+   "digits": 1,
+   "file": "table1_repro.json",
+   "kind": "json",
+   "how": {
+    "benchmark": "pi05_robocasa",
+    "split": "unseen",
+    "stat": "bundled_mean"
+   },
+   "value_found": 73.758646,
+   "value_rounded": "73.8",
+   "matches": true,
+   "note": ""
+  },
+  {
+   "id": "A12",
+   "component": "Section 4 table, pi0.5-S unseen: retrained mean (all CPU+GPU seed x partition AUCs)",
+   "before": "75.4",
+   "expected": 75.4,
+   "digits": 1,
+   "file": "table1_repro.json",
+   "kind": "json",
+   "how": {
+    "benchmark": "pi05_robocasa",
+    "split": "unseen",
+    "stat": "retrain_mean"
+   },
+   "value_found": 75.445551,
+   "value_rounded": "75.4",
+   "matches": true,
+   "note": "Pools cpu_retrain.{official,seed1,seed2} + gpu_retrain.{seed0,seed1,seed2}, nulls dropped (n = 18, OpenVLA 9, GR00T 12)."
+  },
+  {
+   "id": "A12",
+   "component": "Section 4 table, pi0.5-S unseen: retrained sd (ddof=0 over the same values)",
+   "before": "2.6",
+   "expected": 2.6,
+   "digits": 1,
+   "file": "table1_repro.json",
+   "kind": "json",
+   "how": {
+    "benchmark": "pi05_robocasa",
+    "split": "unseen",
+    "stat": "retrain_sd0"
+   },
+   "value_found": 2.588615,
+   "value_rounded": "2.6",
+   "matches": true,
+   "note": "Population sd as in the repo convention."
+  },
+  {
+   "id": "A12",
+   "component": "Section 4 table, pi0.5-L seen: published",
+   "before": "82.7",
+   "expected": 82.7,
+   "digits": 1,
+   "file": "table1_repro.json",
+   "kind": "json",
+   "how": {
+    "benchmark": "pi05_robocasa_multistage",
+    "split": "allseen",
+    "stat": "published"
+   },
+   "value_found": 82.7,
+   "value_rounded": "82.7",
+   "matches": true,
+   "note": "Constant copied from the original paper into the json."
+  },
+  {
+   "id": "A12",
+   "component": "Section 4 table, pi0.5-L seen: released checkpoints (mean of 3 partitions)",
+   "before": "83.0",
+   "expected": 83.0,
+   "digits": 1,
+   "file": "table1_repro.json",
+   "kind": "json",
+   "how": {
+    "benchmark": "pi05_robocasa_multistage",
+    "split": "allseen",
+    "stat": "bundled_mean"
+   },
+   "value_found": 82.954545,
+   "value_rounded": "83.0",
+   "matches": true,
+   "note": ""
+  },
+  {
+   "id": "A12",
+   "component": "Section 4 table, pi0.5-L seen: retrained mean (all CPU+GPU seed x partition AUCs)",
+   "before": "80.9",
+   "expected": 80.9,
+   "digits": 1,
+   "file": "table1_repro.json",
+   "kind": "json",
+   "how": {
+    "benchmark": "pi05_robocasa_multistage",
+    "split": "allseen",
+    "stat": "retrain_mean"
+   },
+   "value_found": 80.944865,
+   "value_rounded": "80.9",
+   "matches": true,
+   "note": "Pools cpu_retrain.{official,seed1,seed2} + gpu_retrain.{seed0,seed1,seed2}, nulls dropped (n = 18, OpenVLA 9, GR00T 12)."
+  },
+  {
+   "id": "A12",
+   "component": "Section 4 table, pi0.5-L seen: retrained sd (ddof=0 over the same values)",
+   "before": "2.2",
+   "expected": 2.2,
+   "digits": 1,
+   "file": "table1_repro.json",
+   "kind": "json",
+   "how": {
+    "benchmark": "pi05_robocasa_multistage",
+    "split": "allseen",
+    "stat": "retrain_sd0"
+   },
+   "value_found": 2.244617,
+   "value_rounded": "2.2",
+   "matches": true,
+   "note": "Population sd as in the repo convention."
+  },
+  {
+   "id": "A12",
+   "component": "retraining reproduces 7 of 9 cells (|retrained mean - published| <= 2)",
+   "before": "7 of 9",
+   "expected": 7,
+   "digits": 0,
+   "file": "table1_repro.json",
+   "kind": "json_table1_all",
+   "how": {
+    "stat": "count_retrain_within",
+    "tol": 2.0
+   },
+   "value_found": 7,
+   "value_rounded": "7",
+   "matches": true,
+   "note": "Fails: GR00T seen (+4.6), unseen (-12.6). Tolerance 'about 2 points' taken as 2.0; largest passing deviation 1.76 (pi0.5-L)."
+  },
+  {
+   "id": "A12",
+   "component": "released checkpoints within ... points of published (max |bundled mean - published|)",
+   "before": "0.9",
+   "expected": 0.9,
+   "digits": 1,
+   "file": "table1_repro.json",
+   "kind": "json_table1_all",
+   "how": {
+    "stat": "max_bundled_dev"
+   },
+   "value_found": 0.856528,
+   "value_rounded": "0.9",
+   "matches": true,
+   "note": "pi0 seen 0.86."
+  },
+  {
+   "id": "A13",
+   "component": "SmolVLA campaign-1 failures",
+   "before": "722",
+   "expected": 722,
+   "digits": 0,
+   "file": "own/labels_v3.jsonl",
+   "kind": "jsonl",
+   "how": {
+    "where": {
+     "success": false
+    },
+    "agg": "count"
+   },
+   "value_found": 722,
+   "value_rounded": "722",
+   "matches": true,
+   "note": "Also own/audit/counts.md 'Per suite' row 'all' (failures 722) and opvalue_own/summary.md Counts. own/descriptives_v1.json is an interim v1 (346 episodes) and does NOT hold it."
+  },
+  {
+   "id": "A13",
+   "component": "campaign-1 episodes",
+   "before": "4,000",
+   "expected": 4000,
+   "digits": 0,
+   "file": "own/labels_v3.jsonl",
+   "kind": "jsonl",
+   "how": {
+    "agg": "count"
+   },
+   "value_found": 4000,
+   "value_rounded": "4000",
+   "matches": true,
+   "note": ""
+  },
+  {
+   "id": "A13",
+   "component": "LIBERO-10 success rate (campaign 1), %",
+   "before": "within 3 points of published 71 -> 68.7",
+   "expected": 68.7,
+   "digits": 1,
+   "file": "own/labels_v3.jsonl",
+   "kind": "jsonl",
+   "how": {
+    "where": {
+     "bench": "libero_10"
+    },
+    "field": "success",
+    "agg": "mean",
+    "scale": 100
+   },
+   "value_found": 68.7,
+   "value_rounded": "68.7",
+   "matches": true,
+   "note": "The comparison value 71 (2506.01844, Table 2) is a literature constant in the draft, in no results file; |68.7 - 71| = 2.3 <= 3."
+  },
+  {
+   "id": "A14",
+   "component": "Table D4 all40: Gate + timer: time saved %",
+   "before": "63.9",
+   "expected": 63.9,
+   "digits": 1,
+   "file": "opvalue_own/selected.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "budget": "0.1",
+     "val_split": "val_loo",
+     "setting": "all40",
+     "rule": "gate+timer"
+    },
+    "column": "test_fail_saved",
+    "scale": 100,
+    "agg": "mean"
+   },
+   "value_found": 63.898695,
+   "value_rounded": "63.9",
+   "matches": true,
+   "note": "Probe rows: mean over seed0-2; deterministic rows: seed=det (one row)."
+  },
+  {
+   "id": "A14",
+   "component": "Table D4 all40: Gate + timer: realised loss %",
+   "before": "9.9",
+   "expected": 9.9,
+   "digits": 1,
+   "file": "opvalue_own/selected.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "budget": "0.1",
+     "val_split": "val_loo",
+     "setting": "all40",
+     "rule": "gate+timer"
+    },
+    "column": "test_succ_lost",
+    "scale": 100,
+    "agg": "mean"
+   },
+   "value_found": 9.853569,
+   "value_rounded": "9.9",
+   "matches": true,
+   "note": ""
+  },
+  {
+   "id": "A14",
+   "component": "Table D4 all40: STAC-Single alone: time saved %",
+   "before": "61.5",
+   "expected": 61.5,
+   "digits": 1,
+   "file": "opvalue_own/selected.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "budget": "0.1",
+     "val_split": "val_loo",
+     "setting": "all40",
+     "rule": "stac_cumsum_global"
+    },
+    "column": "test_fail_saved",
+    "scale": 100,
+    "agg": "mean"
+   },
+   "value_found": 61.465848,
+   "value_rounded": "61.5",
+   "matches": true,
+   "note": "Probe rows: mean over seed0-2; deterministic rows: seed=det (one row)."
+  },
+  {
+   "id": "A14",
+   "component": "Table D4 all40: STAC-Single alone: realised loss %",
+   "before": "10.0",
+   "expected": 10.0,
+   "digits": 1,
+   "file": "opvalue_own/selected.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "budget": "0.1",
+     "val_split": "val_loo",
+     "setting": "all40",
+     "rule": "stac_cumsum_global"
+    },
+    "column": "test_succ_lost",
+    "scale": 100,
+    "agg": "mean"
+   },
+   "value_found": 10.006101,
+   "value_rounded": "10.0",
+   "matches": true,
+   "note": ""
+  },
+  {
+   "id": "A14",
+   "component": "Table D4 all40: Gate + STAC-Single OR timer: time saved %",
+   "before": "73.0",
+   "expected": 73.0,
+   "digits": 1,
+   "file": "opvalue_own/selected.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "budget": "0.1",
+     "val_split": "val_loo",
+     "setting": "all40",
+     "rule": "gate+stac_cumsum_global OR timer"
+    },
+    "column": "test_fail_saved",
+    "scale": 100,
+    "agg": "mean"
+   },
+   "value_found": 72.977744,
+   "value_rounded": "73.0",
+   "matches": true,
+   "note": "Probe rows: mean over seed0-2; deterministic rows: seed=det (one row)."
+  },
+  {
+   "id": "A14",
+   "component": "Table D4 all40: Gate + STAC-Single OR timer: realised loss %",
+   "before": "9.0",
+   "expected": 9.0,
+   "digits": 1,
+   "file": "opvalue_own/selected.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "budget": "0.1",
+     "val_split": "val_loo",
+     "setting": "all40",
+     "rule": "gate+stac_cumsum_global OR timer"
+    },
+    "column": "test_succ_lost",
+    "scale": 100,
+    "agg": "mean"
+   },
+   "value_found": 9.029896,
+   "value_rounded": "9.0",
+   "matches": true,
+   "note": ""
+  },
+  {
+   "id": "A14",
+   "component": "Table D4 all40: Replicate start gate alone: time saved %",
+   "before": "65.1",
+   "expected": 65.1,
+   "digits": 1,
+   "file": "opvalue_own/selected.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "budget": "0.1",
+     "val_split": "val_loo",
+     "setting": "all40",
+     "rule": "rep_gate"
+    },
+    "column": "test_fail_saved",
+    "scale": 100,
+    "agg": "mean"
+   },
+   "value_found": 65.14198,
+   "value_rounded": "65.1",
+   "matches": true,
+   "note": "Probe rows: mean over seed0-2; deterministic rows: seed=det (one row)."
+  },
+  {
+   "id": "A14",
+   "component": "Table D4 all40: Replicate start gate alone: realised loss %",
+   "before": "7.8",
+   "expected": 7.8,
+   "digits": 1,
+   "file": "opvalue_own/selected.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "budget": "0.1",
+     "val_split": "val_loo",
+     "setting": "all40",
+     "rule": "rep_gate"
+    },
+    "column": "test_succ_lost",
+    "scale": 100,
+    "agg": "mean"
+   },
+   "value_found": 7.80964,
+   "value_rounded": "7.8",
+   "matches": true,
+   "note": ""
+  },
+  {
+   "id": "A14",
+   "component": "Table D4 all40: Replicate gate, then gate + STAC OR timer: time saved %",
+   "before": "77.4",
+   "expected": 77.4,
+   "digits": 1,
+   "file": "opvalue_own/selected.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "budget": "0.1",
+     "val_split": "val_loo",
+     "setting": "all40",
+     "rule": "rep+gate+stac_cumsum_global OR timer"
+    },
+    "column": "test_fail_saved",
+    "scale": 100,
+    "agg": "mean"
+   },
+   "value_found": 77.394474,
+   "value_rounded": "77.4",
+   "matches": true,
+   "note": "Probe rows: mean over seed0-2; deterministic rows: seed=det (one row)."
+  },
+  {
+   "id": "A14",
+   "component": "Table D4 all40: Replicate gate, then gate + STAC OR timer: realised loss %",
+   "before": "8.8",
+   "expected": 8.8,
+   "digits": 1,
+   "file": "opvalue_own/selected.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "budget": "0.1",
+     "val_split": "val_loo",
+     "setting": "all40",
+     "rule": "rep+gate+stac_cumsum_global OR timer"
+    },
+    "column": "test_succ_lost",
+    "scale": 100,
+    "agg": "mean"
+   },
+   "value_found": 8.816351,
+   "value_rounded": "8.8",
+   "matches": true,
+   "note": ""
+  },
+  {
+   "id": "A14",
+   "component": "Table D4 all40: Start gate on first-call hidden state: time saved %",
+   "before": "36.3",
+   "expected": 36.3,
+   "digits": 1,
+   "file": "opvalue_own/selected.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "budget": "0.1",
+     "val_split": "val_loo",
+     "setting": "all40",
+     "rule": "hs0_logreg_global"
+    },
+    "column": "test_fail_saved",
+    "scale": 100,
+    "agg": "mean"
+   },
+   "value_found": 36.339217,
+   "value_rounded": "36.3",
+   "matches": true,
+   "note": "Probe rows: mean over seed0-2; deterministic rows: seed=det (one row)."
+  },
+  {
+   "id": "A14",
+   "component": "Table D4 all40: Start gate on first-call hidden state: realised loss %",
+   "before": "10.0",
+   "expected": 10.0,
+   "digits": 1,
+   "file": "opvalue_own/selected.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "budget": "0.1",
+     "val_split": "val_loo",
+     "setting": "all40",
+     "rule": "hs0_logreg_global"
+    },
+    "column": "test_succ_lost",
+    "scale": 100,
+    "agg": "mean"
+   },
+   "value_found": 10.006101,
+   "value_rounded": "10.0",
+   "matches": true,
+   "note": ""
+  },
+  {
+   "id": "A14",
+   "component": "Table D4 all40: ActProbe alone: time saved %",
+   "before": "70.4",
+   "expected": 70.4,
+   "digits": 1,
+   "file": "opvalue_own/selected.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "budget": "0.1",
+     "val_split": "val_loo",
+     "setting": "all40",
+     "rule": "full_global"
+    },
+    "column": "test_fail_saved",
+    "scale": 100,
+    "agg": "mean"
+   },
+   "value_found": 70.431057,
+   "value_rounded": "70.4",
+   "matches": true,
+   "note": "Probe rows: mean over seed0-2; deterministic rows: seed=det (one row)."
+  },
+  {
+   "id": "A14",
+   "component": "Table D4 all40: ActProbe alone: realised loss %",
+   "before": "9.6",
+   "expected": 9.6,
+   "digits": 1,
+   "file": "opvalue_own/selected.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "budget": "0.1",
+     "val_split": "val_loo",
+     "setting": "all40",
+     "rule": "full_global"
+    },
+    "column": "test_succ_lost",
+    "scale": 100,
+    "agg": "mean"
+   },
+   "value_found": 9.579012,
+   "value_rounded": "9.6",
+   "matches": true,
+   "note": ""
+  },
+  {
+   "id": "A14",
+   "component": "Table D4 all40: ActProbe alone: sd over seeds",
+   "before": "1.6",
+   "expected": 1.6,
+   "digits": 1,
+   "file": "opvalue_own/selected.csv",
+   "kind": "csv",
+   "how": {
+    "operands": {
+     "v": {
+      "filter": {
+       "budget": "0.1",
+       "val_split": "val_loo",
+       "setting": "all40",
+       "rule": "full_global"
+      },
+      "column": "test_fail_saved",
+      "scale": 100
+     }
+    },
+    "expr": "v.std()"
+   },
+   "value_found": 1.595893,
+   "value_rounded": "1.6",
+   "matches": true,
+   "note": "ddof=1."
+  },
+  {
+   "id": "A14",
+   "component": "Table D4 all40: Gate + ActProbe OR timer: time saved %",
+   "before": "75.7",
+   "expected": 75.7,
+   "digits": 1,
+   "file": "opvalue_own/selected.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "budget": "0.1",
+     "val_split": "val_loo",
+     "setting": "all40",
+     "rule": "gate+full_global OR timer"
+    },
+    "column": "test_fail_saved",
+    "scale": 100,
+    "agg": "mean"
+   },
+   "value_found": 75.731645,
+   "value_rounded": "75.7",
+   "matches": true,
+   "note": "Probe rows: mean over seed0-2; deterministic rows: seed=det (one row)."
+  },
+  {
+   "id": "A14",
+   "component": "Table D4 all40: Gate + ActProbe OR timer: realised loss %",
+   "before": "9.0",
+   "expected": 9.0,
+   "digits": 1,
+   "file": "opvalue_own/selected.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "budget": "0.1",
+     "val_split": "val_loo",
+     "setting": "all40",
+     "rule": "gate+full_global OR timer"
+    },
+    "column": "test_succ_lost",
+    "scale": 100,
+    "agg": "mean"
+   },
+   "value_found": 8.958715,
+   "value_rounded": "9.0",
+   "matches": true,
+   "note": ""
+  },
+  {
+   "id": "A14",
+   "component": "Table D4 all40: Gate + ActProbe OR timer: sd over seeds",
+   "before": "1.2",
+   "expected": 1.2,
+   "digits": 1,
+   "file": "opvalue_own/selected.csv",
+   "kind": "csv",
+   "how": {
+    "operands": {
+     "v": {
+      "filter": {
+       "budget": "0.1",
+       "val_split": "val_loo",
+       "setting": "all40",
+       "rule": "gate+full_global OR timer"
+      },
+      "column": "test_fail_saved",
+      "scale": 100
+     }
+    },
+    "expr": "v.std()"
+   },
+   "value_found": 1.200384,
+   "value_rounded": "1.2",
+   "matches": true,
+   "note": "ddof=1."
+  },
+  {
+   "id": "A14",
+   "component": "Table D4 all40: Gate + action-only OR timer: time saved %",
+   "before": "74.3",
+   "expected": 74.3,
+   "digits": 1,
+   "file": "opvalue_own/selected.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "budget": "0.1",
+     "val_split": "val_loo",
+     "setting": "all40",
+     "rule": "gate+feat_only_global OR timer"
+    },
+    "column": "test_fail_saved",
+    "scale": 100,
+    "agg": "mean"
+   },
+   "value_found": 74.31824,
+   "value_rounded": "74.3",
+   "matches": true,
+   "note": "Probe rows: mean over seed0-2; deterministic rows: seed=det (one row)."
+  },
+  {
+   "id": "A14",
+   "component": "Table D4 all40: Gate + action-only OR timer: realised loss %",
+   "before": "8.7",
+   "expected": 8.7,
+   "digits": 1,
+   "file": "opvalue_own/selected.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "budget": "0.1",
+     "val_split": "val_loo",
+     "setting": "all40",
+     "rule": "gate+feat_only_global OR timer"
+    },
+    "column": "test_succ_lost",
+    "scale": 100,
+    "agg": "mean"
+   },
+   "value_found": 8.684157,
+   "value_rounded": "8.7",
+   "matches": true,
+   "note": ""
+  },
+  {
+   "id": "A14",
+   "component": "Table D4 all40: Gate + action-only OR timer: sd over seeds",
+   "before": "1.0",
+   "expected": 1.0,
+   "digits": 1,
+   "file": "opvalue_own/selected.csv",
+   "kind": "csv",
+   "how": {
+    "operands": {
+     "v": {
+      "filter": {
+       "budget": "0.1",
+       "val_split": "val_loo",
+       "setting": "all40",
+       "rule": "gate+feat_only_global OR timer"
+      },
+      "column": "test_fail_saved",
+      "scale": 100
+     }
+    },
+    "expr": "v.std()"
+   },
+   "value_found": 1.017495,
+   "value_rounded": "1.0",
+   "matches": true,
+   "note": "ddof=1."
+  },
+  {
+   "id": "A14",
+   "component": "Table D4 all40: Gate + SAFE-LSTM OR timer: time saved %",
+   "before": "73.9",
+   "expected": 73.9,
+   "digits": 1,
+   "file": "opvalue_own/selected.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "budget": "0.1",
+     "val_split": "val_loo",
+     "setting": "all40",
+     "rule": "gate+safe_lstm_global OR timer"
+    },
+    "column": "test_fail_saved",
+    "scale": 100,
+    "agg": "mean"
+   },
+   "value_found": 73.897416,
+   "value_rounded": "73.9",
+   "matches": true,
+   "note": "Probe rows: mean over seed0-2; deterministic rows: seed=det (one row)."
+  },
+  {
+   "id": "A14",
+   "component": "Table D4 all40: Gate + SAFE-LSTM OR timer: realised loss %",
+   "before": "9.6",
+   "expected": 9.6,
+   "digits": 1,
+   "file": "opvalue_own/selected.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "budget": "0.1",
+     "val_split": "val_loo",
+     "setting": "all40",
+     "rule": "gate+safe_lstm_global OR timer"
+    },
+    "column": "test_succ_lost",
+    "scale": 100,
+    "agg": "mean"
+   },
+   "value_found": 9.579012,
+   "value_rounded": "9.6",
+   "matches": true,
+   "note": ""
+  },
+  {
+   "id": "A14",
+   "component": "Table D4 all40: Gate + SAFE-LSTM OR timer: sd over seeds",
+   "before": "0.9",
+   "expected": 0.9,
+   "digits": 1,
+   "file": "opvalue_own/selected.csv",
+   "kind": "csv",
+   "how": {
+    "operands": {
+     "v": {
+      "filter": {
+       "budget": "0.1",
+       "val_split": "val_loo",
+       "setting": "all40",
+       "rule": "gate+safe_lstm_global OR timer"
+      },
+      "column": "test_fail_saved",
+      "scale": 100
+     }
+    },
+    "expr": "v.std()"
+   },
+   "value_found": 0.909046,
+   "value_rounded": "0.9",
+   "matches": true,
+   "note": "ddof=1."
+  },
+  {
+   "id": "A14",
+   "component": "Table D4 libero_10: Gate + timer: time saved %",
+   "before": "28.6",
+   "expected": 28.6,
+   "digits": 1,
+   "file": "opvalue_own/selected.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "budget": "0.1",
+     "val_split": "val_loo",
+     "setting": "libero_10",
+     "rule": "gate+timer"
+    },
+    "column": "test_fail_saved",
+    "scale": 100,
+    "agg": "mean"
+   },
+   "value_found": 28.626198,
+   "value_rounded": "28.6",
+   "matches": true,
+   "note": "Probe rows: mean over seed0-2; deterministic rows: seed=det (one row)."
+  },
+  {
+   "id": "A14",
+   "component": "Table D4 libero_10: Gate + timer: realised loss %",
+   "before": "7.4",
+   "expected": 7.4,
+   "digits": 1,
+   "file": "opvalue_own/selected.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "budget": "0.1",
+     "val_split": "val_loo",
+     "setting": "libero_10",
+     "rule": "gate+timer"
+    },
+    "column": "test_succ_lost",
+    "scale": 100,
+    "agg": "mean"
+   },
+   "value_found": 7.423581,
+   "value_rounded": "7.4",
+   "matches": true,
+   "note": ""
+  },
+  {
+   "id": "A14",
+   "component": "Table D4 libero_10: STAC-Single alone: time saved %",
+   "before": "49.5",
+   "expected": 49.5,
+   "digits": 1,
+   "file": "opvalue_own/selected.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "budget": "0.1",
+     "val_split": "val_loo",
+     "setting": "libero_10",
+     "rule": "stac_cumsum_global"
+    },
+    "column": "test_fail_saved",
+    "scale": 100,
+    "agg": "mean"
+   },
+   "value_found": 49.450479,
+   "value_rounded": "49.5",
+   "matches": true,
+   "note": "Probe rows: mean over seed0-2; deterministic rows: seed=det (one row)."
+  },
+  {
+   "id": "A14",
+   "component": "Table D4 libero_10: STAC-Single alone: realised loss %",
+   "before": "7.6",
+   "expected": 7.6,
+   "digits": 1,
+   "file": "opvalue_own/selected.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "budget": "0.1",
+     "val_split": "val_loo",
+     "setting": "libero_10",
+     "rule": "stac_cumsum_global"
+    },
+    "column": "test_succ_lost",
+    "scale": 100,
+    "agg": "mean"
+   },
+   "value_found": 7.569141,
+   "value_rounded": "7.6",
+   "matches": true,
+   "note": ""
+  },
+  {
+   "id": "A14",
+   "component": "Table D4 libero_10: Gate + STAC-Single OR timer: time saved %",
+   "before": "49.5",
+   "expected": 49.5,
+   "digits": 1,
+   "file": "opvalue_own/selected.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "budget": "0.1",
+     "val_split": "val_loo",
+     "setting": "libero_10",
+     "rule": "gate+stac_cumsum_global OR timer"
+    },
+    "column": "test_fail_saved",
+    "scale": 100,
+    "agg": "mean"
+   },
+   "value_found": 49.450479,
+   "value_rounded": "49.5",
+   "matches": true,
+   "note": "Probe rows: mean over seed0-2; deterministic rows: seed=det (one row)."
+  },
+  {
+   "id": "A14",
+   "component": "Table D4 libero_10: Gate + STAC-Single OR timer: realised loss %",
+   "before": "7.6",
+   "expected": 7.6,
+   "digits": 1,
+   "file": "opvalue_own/selected.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "budget": "0.1",
+     "val_split": "val_loo",
+     "setting": "libero_10",
+     "rule": "gate+stac_cumsum_global OR timer"
+    },
+    "column": "test_succ_lost",
+    "scale": 100,
+    "agg": "mean"
+   },
+   "value_found": 7.569141,
+   "value_rounded": "7.6",
+   "matches": true,
+   "note": ""
+  },
+  {
+   "id": "A14",
+   "component": "Table D4 libero_10: Start gate on first-call hidden state: time saved %",
+   "before": "18.2",
+   "expected": 18.2,
+   "digits": 1,
+   "file": "opvalue_own/selected.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "budget": "0.1",
+     "val_split": "val_loo",
+     "setting": "libero_10",
+     "rule": "hs0_logreg_global"
+    },
+    "column": "test_fail_saved",
+    "scale": 100,
+    "agg": "mean"
+   },
+   "value_found": 18.159744,
+   "value_rounded": "18.2",
+   "matches": true,
+   "note": "Probe rows: mean over seed0-2; deterministic rows: seed=det (one row)."
+  },
+  {
+   "id": "A14",
+   "component": "Table D4 libero_10: Start gate on first-call hidden state: realised loss %",
+   "before": "9.5",
+   "expected": 9.5,
+   "digits": 1,
+   "file": "opvalue_own/selected.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "budget": "0.1",
+     "val_split": "val_loo",
+     "setting": "libero_10",
+     "rule": "hs0_logreg_global"
+    },
+    "column": "test_succ_lost",
+    "scale": 100,
+    "agg": "mean"
+   },
+   "value_found": 9.461426,
+   "value_rounded": "9.5",
+   "matches": true,
+   "note": ""
+  },
+  {
+   "id": "A14",
+   "component": "Table D4 libero_10: ActProbe alone (all-40 model): time saved %",
+   "before": "54.9",
+   "expected": 54.9,
+   "digits": 1,
+   "file": "opvalue_own/selected.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "budget": "0.1",
+     "val_split": "val_loo",
+     "setting": "libero_10",
+     "rule": "full_global"
+    },
+    "column": "test_fail_saved",
+    "scale": 100,
+    "agg": "mean"
+   },
+   "value_found": 54.886049,
+   "value_rounded": "54.9",
+   "matches": true,
+   "note": "Probe rows: mean over seed0-2; deterministic rows: seed=det (one row)."
+  },
+  {
+   "id": "A14",
+   "component": "Table D4 libero_10: ActProbe alone (all-40 model): realised loss %",
+   "before": "9.2",
+   "expected": 9.2,
+   "digits": 1,
+   "file": "opvalue_own/selected.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "budget": "0.1",
+     "val_split": "val_loo",
+     "setting": "libero_10",
+     "rule": "full_global"
+    },
+    "column": "test_succ_lost",
+    "scale": 100,
+    "agg": "mean"
+   },
+   "value_found": 9.218826,
+   "value_rounded": "9.2",
+   "matches": true,
+   "note": ""
+  },
+  {
+   "id": "A14",
+   "component": "Table D4 libero_10: ActProbe alone (all-40 model): sd over seeds",
+   "before": "1.6",
+   "expected": 1.6,
+   "digits": 1,
+   "file": "opvalue_own/selected.csv",
+   "kind": "csv",
+   "how": {
+    "operands": {
+     "v": {
+      "filter": {
+       "budget": "0.1",
+       "val_split": "val_loo",
+       "setting": "libero_10",
+       "rule": "full_global"
+      },
+      "column": "test_fail_saved",
+      "scale": 100
+     }
+    },
+    "expr": "v.std()"
+   },
+   "value_found": 1.55293,
+   "value_rounded": "1.6",
+   "matches": true,
+   "note": "ddof=1."
+  },
+  {
+   "id": "A14",
+   "component": "Table D4 libero_10: Gate + ActProbe OR timer: time saved %",
+   "before": "54.9",
+   "expected": 54.9,
+   "digits": 1,
+   "file": "opvalue_own/selected.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "budget": "0.1",
+     "val_split": "val_loo",
+     "setting": "libero_10",
+     "rule": "gate+full_global OR timer"
+    },
+    "column": "test_fail_saved",
+    "scale": 100,
+    "agg": "mean"
+   },
+   "value_found": 54.886049,
+   "value_rounded": "54.9",
+   "matches": true,
+   "note": "Probe rows: mean over seed0-2; deterministic rows: seed=det (one row)."
+  },
+  {
+   "id": "A14",
+   "component": "Table D4 libero_10: Gate + ActProbe OR timer: realised loss %",
+   "before": "9.2",
+   "expected": 9.2,
+   "digits": 1,
+   "file": "opvalue_own/selected.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "budget": "0.1",
+     "val_split": "val_loo",
+     "setting": "libero_10",
+     "rule": "gate+full_global OR timer"
+    },
+    "column": "test_succ_lost",
+    "scale": 100,
+    "agg": "mean"
+   },
+   "value_found": 9.218826,
+   "value_rounded": "9.2",
+   "matches": true,
+   "note": ""
+  },
+  {
+   "id": "A14",
+   "component": "Table D4 libero_10: Gate + ActProbe OR timer: sd over seeds",
+   "before": "1.6",
+   "expected": 1.6,
+   "digits": 1,
+   "file": "opvalue_own/selected.csv",
+   "kind": "csv",
+   "how": {
+    "operands": {
+     "v": {
+      "filter": {
+       "budget": "0.1",
+       "val_split": "val_loo",
+       "setting": "libero_10",
+       "rule": "gate+full_global OR timer"
+      },
+      "column": "test_fail_saved",
+      "scale": 100
+     }
+    },
+    "expr": "v.std()"
+   },
+   "value_found": 1.55293,
+   "value_rounded": "1.6",
+   "matches": true,
+   "note": "ddof=1."
+  },
+  {
+   "id": "A14",
+   "component": "Table D4 libero_10: replicate start gate does not fit the budget",
+   "before": "does not fit",
+   "expected": "False",
+   "digits": null,
+   "file": "opvalue_own/selected.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "budget": "0.1",
+     "val_split": "val_loo",
+     "setting": "libero_10",
+     "rule": "rep_gate"
+    },
+    "column": "feasible",
+    "agg": "value",
+    "raw": true
+   },
+   "value_found": "False",
+   "value_rounded": "False",
+   "matches": true,
+   "note": "Raw string column (how.raw=true: compare the string, do not parse as float). Column 'feasible' is the string False; the rep+... row is infeasible too (both shown as never*)."
+  },
+  {
+   "id": "A14",
+   "component": "Table D4 libero_10: replicate gate alone, successes refused %",
+   "before": "14.7 % refused",
+   "expected": 14.7,
+   "digits": 1,
+   "file": "opvalue_own/summary.md",
+   "kind": "md",
+   "how": {
+    "regex": "^\\| libero_10 \\| pooled \\| 500 \\| 10 \\| 687 \\| 313 \\| ([0-9.]+) \\|"
+   },
+   "value_found": 14.7,
+   "value_rounded": "14.7",
+   "matches": true,
+   "note": "Section 'Replicate start gate', operating-point table, row libero_10 / pooled, column 'successes lost %'. No csv holds this ungated operating point (replicate_gate_subsets.csv has only the selected combinations)."
+  },
+  {
+   "id": "B1",
+   "component": "STAC (e) failures of always-fail scenes vs successes of other scenes, q=.25",
+   "before": "80",
+   "expected": 80,
+   "digits": 0,
+   "file": "rep_decomp/decomp_smolvla.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "detector": "stac_single",
+     "stat": "deterministic",
+     "q": "0.25",
+     "contrast": "e"
+    },
+    "column": "auroc",
+    "agg": "value"
+   },
+   "value_found": 80.004953,
+   "value_rounded": "80",
+   "matches": true,
+   "note": "Table F7 rows (d), (e), (g); values 80.0 / 65.0 / 58.1 / 67.8."
+  },
+  {
+   "id": "B1",
+   "component": "STAC (d) failures of mixed scenes vs successes of other scenes, q=.25",
+   "before": "65",
+   "expected": 65,
+   "digits": 0,
+   "file": "rep_decomp/decomp_smolvla.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "detector": "stac_single",
+     "stat": "deterministic",
+     "q": "0.25",
+     "contrast": "d"
+    },
+    "column": "auroc",
+    "agg": "value"
+   },
+   "value_found": 65.032946,
+   "value_rounded": "65",
+   "matches": true,
+   "note": "Table F7 rows (d), (e), (g); values 80.0 / 65.0 / 58.1 / 67.8."
+  },
+  {
+   "id": "B1",
+   "component": "STAC (g) successes of risky vs safe scenes, q=.25 (lower end)",
+   "before": "58",
+   "expected": 58,
+   "digits": 0,
+   "file": "rep_decomp/decomp_smolvla.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "detector": "stac_single",
+     "stat": "deterministic",
+     "q": "0.25",
+     "contrast": "g"
+    },
+    "column": "auroc",
+    "agg": "value"
+   },
+   "value_found": 58.063459,
+   "value_rounded": "58",
+   "matches": true,
+   "note": "Table F7 rows (d), (e), (g); values 80.0 / 65.0 / 58.1 / 67.8."
+  },
+  {
+   "id": "B1",
+   "component": "STAC (g) same, q=.50 (upper end)",
+   "before": "68",
+   "expected": 68,
+   "digits": 0,
+   "file": "rep_decomp/decomp_smolvla.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "detector": "stac_single",
+     "stat": "deterministic",
+     "q": "0.5",
+     "contrast": "g"
+    },
+    "column": "auroc",
+    "agg": "value"
+   },
+   "value_found": 67.780203,
+   "value_rounded": "68",
+   "matches": true,
+   "note": "Table F7 rows (d), (e), (g); values 80.0 / 65.0 / 58.1 / 67.8."
+  },
+  {
+   "id": "B1",
+   "component": "(as A10) STAC same-task AUROC, all same-task pairs, q=.25",
+   "before": "71.1",
+   "expected": 71.1,
+   "digits": 1,
+   "file": "rep_decomp/decomp_smolvla.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "detector": "stac_single",
+     "stat": "deterministic",
+     "q": "0.25",
+     "contrast": "a"
+    },
+    "column": "auroc",
+    "agg": "value"
+   },
+   "value_found": 71.093463,
+   "value_rounded": "71.1",
+   "matches": true,
+   "note": "Table F7 rows (a)/(b); q column is '0.25' / '0.5'."
+  },
+  {
+   "id": "B1",
+   "component": "(as A10) STAC, inside one scene (matched pairs), q=.25",
+   "before": "60.5",
+   "expected": 60.5,
+   "digits": 1,
+   "file": "rep_decomp/decomp_smolvla.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "detector": "stac_single",
+     "stat": "deterministic",
+     "q": "0.25",
+     "contrast": "b"
+    },
+    "column": "auroc",
+    "agg": "value"
+   },
+   "value_found": 60.504202,
+   "value_rounded": "60.5",
+   "matches": true,
+   "note": "Table F7 rows (a)/(b); q column is '0.25' / '0.5'."
+  },
+  {
+   "id": "B1",
+   "component": "(as A10) STAC, all pairs, q=.50",
+   "before": "84.6",
+   "expected": 84.6,
+   "digits": 1,
+   "file": "rep_decomp/decomp_smolvla.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "detector": "stac_single",
+     "stat": "deterministic",
+     "q": "0.5",
+     "contrast": "a"
+    },
+    "column": "auroc",
+    "agg": "value"
+   },
+   "value_found": 84.575367,
+   "value_rounded": "84.6",
+   "matches": true,
+   "note": "Table F7 rows (a)/(b); q column is '0.25' / '0.5'."
+  },
+  {
+   "id": "B1",
+   "component": "(as A10) STAC, inside one scene, q=.50",
+   "before": "74.7",
+   "expected": 74.7,
+   "digits": 1,
+   "file": "rep_decomp/decomp_smolvla.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "detector": "stac_single",
+     "stat": "deterministic",
+     "q": "0.5",
+     "contrast": "b"
+    },
+    "column": "auroc",
+    "agg": "value"
+   },
+   "value_found": 74.723926,
+   "value_rounded": "74.7",
+   "matches": true,
+   "note": "Table F7 rows (a)/(b); q column is '0.25' / '0.5'."
+  },
+  {
+   "id": "B1",
+   "component": "(as A10) share of above-chance same-task AUROC lost inside a scene, five detectors, q=0.25: min",
+   "before": "38 (of 38–65 % / 17–29 %)",
+   "expected": 38,
+   "digits": 0,
+   "file": "rep_decomp/decomp_smolvla.csv",
+   "kind": "csv",
+   "how": {
+    "operands": {
+     "a": {
+      "filter": {
+       "q": "0.25",
+       "contrast": "a"
+      },
+      "any_of": [
+       {
+        "detector": "stac_single",
+        "stat": "deterministic_probe_fold_pairs"
+       },
+       {
+        "detector": "full",
+        "stat": "seed_mean"
+       },
+       {
+        "detector": "feat_only",
+        "stat": "seed_mean"
+       },
+       {
+        "detector": "safe_mlp",
+        "stat": "seed_mean"
+       },
+       {
+        "detector": "safe_lstm",
+        "stat": "seed_mean"
+       }
+      ],
+      "column": "auroc",
+      "key": "detector"
+     },
+     "b": {
+      "filter": {
+       "q": "0.25",
+       "contrast": "b"
+      },
+      "any_of": [
+       {
+        "detector": "stac_single",
+        "stat": "deterministic_probe_fold_pairs"
+       },
+       {
+        "detector": "full",
+        "stat": "seed_mean"
+       },
+       {
+        "detector": "feat_only",
+        "stat": "seed_mean"
+       },
+       {
+        "detector": "safe_mlp",
+        "stat": "seed_mean"
+       },
+       {
+        "detector": "safe_lstm",
+        "stat": "seed_mean"
+       }
+      ],
+      "column": "auroc",
+      "key": "detector"
+     }
+    },
+    "expr": "(a - b) / (a - 50) * 100",
+    "agg": "min"
+   },
+   "value_found": 38.169729,
+   "value_rounded": "38",
+   "matches": true,
+   "note": "share = ((a) - (b)) / ((a) - 50). Five detectors on the probes' same-fold-model pair set: STAC-Single stat=deterministic_probe_fold_pairs, probes stat=seed_mean. "
+  },
+  {
+   "id": "B1",
+   "component": "(as A10) share of above-chance same-task AUROC lost inside a scene, five detectors, q=0.25: max",
+   "before": "65 (of 38–65 % / 17–29 %)",
+   "expected": 65,
+   "digits": 0,
+   "file": "rep_decomp/decomp_smolvla.csv",
+   "kind": "csv",
+   "how": {
+    "operands": {
+     "a": {
+      "filter": {
+       "q": "0.25",
+       "contrast": "a"
+      },
+      "any_of": [
+       {
+        "detector": "stac_single",
+        "stat": "deterministic_probe_fold_pairs"
+       },
+       {
+        "detector": "full",
+        "stat": "seed_mean"
+       },
+       {
+        "detector": "feat_only",
+        "stat": "seed_mean"
+       },
+       {
+        "detector": "safe_mlp",
+        "stat": "seed_mean"
+       },
+       {
+        "detector": "safe_lstm",
+        "stat": "seed_mean"
+       }
+      ],
+      "column": "auroc",
+      "key": "detector"
+     },
+     "b": {
+      "filter": {
+       "q": "0.25",
+       "contrast": "b"
+      },
+      "any_of": [
+       {
+        "detector": "stac_single",
+        "stat": "deterministic_probe_fold_pairs"
+       },
+       {
+        "detector": "full",
+        "stat": "seed_mean"
+       },
+       {
+        "detector": "feat_only",
+        "stat": "seed_mean"
+       },
+       {
+        "detector": "safe_mlp",
+        "stat": "seed_mean"
+       },
+       {
+        "detector": "safe_lstm",
+        "stat": "seed_mean"
+       }
+      ],
+      "column": "auroc",
+      "key": "detector"
+     }
+    },
+    "expr": "(a - b) / (a - 50) * 100",
+    "agg": "max"
+   },
+   "value_found": 65.348419,
+   "value_rounded": "65",
+   "matches": true,
+   "note": "share = ((a) - (b)) / ((a) - 50). Five detectors on the probes' same-fold-model pair set: STAC-Single stat=deterministic_probe_fold_pairs, probes stat=seed_mean. "
+  },
+  {
+   "id": "B1",
+   "component": "(as A10) share of above-chance same-task AUROC lost inside a scene, five detectors, q=0.5: min",
+   "before": "17 (of 38–65 % / 17–29 %)",
+   "expected": 17,
+   "digits": 0,
+   "file": "rep_decomp/decomp_smolvla.csv",
+   "kind": "csv",
+   "how": {
+    "operands": {
+     "a": {
+      "filter": {
+       "q": "0.5",
+       "contrast": "a"
+      },
+      "any_of": [
+       {
+        "detector": "stac_single",
+        "stat": "deterministic_probe_fold_pairs"
+       },
+       {
+        "detector": "full",
+        "stat": "seed_mean"
+       },
+       {
+        "detector": "feat_only",
+        "stat": "seed_mean"
+       },
+       {
+        "detector": "safe_mlp",
+        "stat": "seed_mean"
+       },
+       {
+        "detector": "safe_lstm",
+        "stat": "seed_mean"
+       }
+      ],
+      "column": "auroc",
+      "key": "detector"
+     },
+     "b": {
+      "filter": {
+       "q": "0.5",
+       "contrast": "b"
+      },
+      "any_of": [
+       {
+        "detector": "stac_single",
+        "stat": "deterministic_probe_fold_pairs"
+       },
+       {
+        "detector": "full",
+        "stat": "seed_mean"
+       },
+       {
+        "detector": "feat_only",
+        "stat": "seed_mean"
+       },
+       {
+        "detector": "safe_mlp",
+        "stat": "seed_mean"
+       },
+       {
+        "detector": "safe_lstm",
+        "stat": "seed_mean"
+       }
+      ],
+      "column": "auroc",
+      "key": "detector"
+     }
+    },
+    "expr": "(a - b) / (a - 50) * 100",
+    "agg": "min"
+   },
+   "value_found": 16.705092,
+   "value_rounded": "17",
+   "matches": true,
+   "note": "share = ((a) - (b)) / ((a) - 50). Five detectors on the probes' same-fold-model pair set: STAC-Single stat=deterministic_probe_fold_pairs, probes stat=seed_mean. "
+  },
+  {
+   "id": "B1",
+   "component": "(as A10) share of above-chance same-task AUROC lost inside a scene, five detectors, q=0.5: max",
+   "before": "29 (of 38–65 % / 17–29 %)",
+   "expected": 29,
+   "digits": 0,
+   "file": "rep_decomp/decomp_smolvla.csv",
+   "kind": "csv",
+   "how": {
+    "operands": {
+     "a": {
+      "filter": {
+       "q": "0.5",
+       "contrast": "a"
+      },
+      "any_of": [
+       {
+        "detector": "stac_single",
+        "stat": "deterministic_probe_fold_pairs"
+       },
+       {
+        "detector": "full",
+        "stat": "seed_mean"
+       },
+       {
+        "detector": "feat_only",
+        "stat": "seed_mean"
+       },
+       {
+        "detector": "safe_mlp",
+        "stat": "seed_mean"
+       },
+       {
+        "detector": "safe_lstm",
+        "stat": "seed_mean"
+       }
+      ],
+      "column": "auroc",
+      "key": "detector"
+     },
+     "b": {
+      "filter": {
+       "q": "0.5",
+       "contrast": "b"
+      },
+      "any_of": [
+       {
+        "detector": "stac_single",
+        "stat": "deterministic_probe_fold_pairs"
+       },
+       {
+        "detector": "full",
+        "stat": "seed_mean"
+       },
+       {
+        "detector": "feat_only",
+        "stat": "seed_mean"
+       },
+       {
+        "detector": "safe_mlp",
+        "stat": "seed_mean"
+       },
+       {
+        "detector": "safe_lstm",
+        "stat": "seed_mean"
+       }
+      ],
+      "column": "auroc",
+      "key": "detector"
+     }
+    },
+    "expr": "(a - b) / (a - 50) * 100",
+    "agg": "max"
+   },
+   "value_found": 28.597615,
+   "value_rounded": "29",
+   "matches": true,
+   "note": "share = ((a) - (b)) / ((a) - 50). Five detectors on the probes' same-fold-model pair set: STAC-Single stat=deterministic_probe_fold_pairs, probes stat=seed_mean. q=.50 max = STAC 28.6 -> 29; with STAC on all pairs (stat=deterministic) it is 28.49 -> 28 (would not match). Section 7.3 body text says 17–26 % (probes only)."
+  },
+  {
+   "id": "B2",
+   "component": "matched pairs, STAC-Single, q=0.25",
+   "before": "60.5",
+   "expected": 60.5,
+   "digits": 1,
+   "file": "rep/A4_matched_pairs.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "detector": "stac_single",
+     "fail_type": "ALL",
+     "pairs": "E",
+     "window": "q=0.25"
+    },
+    "column": "share",
+    "scale": 100,
+    "agg": "value"
+   },
+   "value_found": 60.504202,
+   "value_rounded": "60.5",
+   "matches": true,
+   "note": "Same values in rep_probes/matched_pairs.csv (stat=deterministic) and rep_decomp row (b)."
+  },
+  {
+   "id": "B2",
+   "component": "matched pairs, STAC-Single, q=0.50",
+   "before": "74.7",
+   "expected": 74.7,
+   "digits": 1,
+   "file": "rep/A4_matched_pairs.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "detector": "stac_single",
+     "fail_type": "ALL",
+     "pairs": "E",
+     "window": "q=0.50"
+    },
+    "column": "share",
+    "scale": 100,
+    "agg": "value"
+   },
+   "value_found": 74.723926,
+   "value_rounded": "74.7",
+   "matches": true,
+   "note": "Same values in rep_probes/matched_pairs.csv (stat=deterministic) and rep_decomp row (b)."
+  },
+  {
+   "id": "B2",
+   "component": "learned probes minus STAC on matched pairs: lower end",
+   "before": "-3.6 (of -3.6 … 0.0)",
+   "expected": -3.6,
+   "digits": 1,
+   "file": "rep_probes/paired_diff.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "stat": "seed_mean",
+     "window": [
+      "q=0.25",
+      "q=0.50"
+     ],
+     "detector": [
+      "full",
+      "feat_only"
+     ]
+    },
+    "column": "diff_vs_stac_single",
+    "scale": 100,
+    "agg": "min"
+   },
+   "value_found": -3.557423,
+   "value_rounded": "-3.6",
+   "matches": true,
+   "note": "Set = the two ActProbe variants (full, feat_only) at q=.25 and q=.50, seed means: -0.2/-0.0 and -3.6/-0.4 (as in Paper A 7.3). AMBIGUOUS: with SAFE-MLP/SAFE-LSTM included the range is -3.8 (SAFE-LSTM q=.50) … 0.0; at q=.25 alone -3.6 … -0.2."
+  },
+  {
+   "id": "B2",
+   "component": "same: upper end",
+   "before": "0.0 (of -3.6 … 0.0)",
+   "expected": 0.0,
+   "digits": 1,
+   "file": "rep_probes/paired_diff.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "stat": "seed_mean",
+     "window": [
+      "q=0.25",
+      "q=0.50"
+     ],
+     "detector": [
+      "full",
+      "feat_only"
+     ]
+    },
+    "column": "diff_vs_stac_single",
+    "scale": 100,
+    "agg": "max"
+   },
+   "value_found": -0.0,
+   "value_rounded": "-0.0",
+   "matches": true,
+   "note": "ActProbe full at q=.50: -7.6e-16 points (printed -0.0)."
+  },
+  {
+   "id": "B3",
+   "component": "within-scene outcome correlation, SmolVLA exact replicates",
+   "before": "0.48",
+   "expected": 0.48,
+   "digits": 2,
+   "file": "rep/A1_icc.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "task": "pooled"
+    },
+    "column": "icc_pair",
+    "agg": "value"
+   },
+   "value_found": 0.479218,
+   "value_rounded": "0.48",
+   "matches": true,
+   "note": "Pairwise ICC (icc_anova would be 0.49)."
+  },
+  {
+   "id": "B3",
+   "component": "replicate reference, E_m1 (m = 1)",
+   "before": "74 (of 74–85)",
+   "expected": 74,
+   "digits": 0,
+   "file": "rep/A2_reference_auroc.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "score": "E_m1"
+    },
+    "column": "auroc",
+    "scale": 100,
+    "agg": "value"
+   },
+   "value_found": 73.985846,
+   "value_rounded": "74",
+   "matches": true,
+   "note": "Range = m=1 (74.0) .. m=4 (84.6); m=2/3: 80.2/83.0."
+  },
+  {
+   "id": "B3",
+   "component": "replicate reference, E_m4 (m = 4)",
+   "before": "85 (of 74–85)",
+   "expected": 85,
+   "digits": 0,
+   "file": "rep/A2_reference_auroc.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "score": "E_m4"
+    },
+    "column": "auroc",
+    "scale": 100,
+    "agg": "value"
+   },
+   "value_found": 84.640756,
+   "value_rounded": "85",
+   "matches": true,
+   "note": "Range = m=1 (74.0) .. m=4 (84.6); m=2/3: 80.2/83.0."
+  },
+  {
+   "id": "B4",
+   "component": "correlation with original-scene other-noise rollouts, displacement 0 um",
+   "before": "0.46",
+   "expected": 0.46,
+   "digits": 2,
+   "file": "perturb/S3_different_noise.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "level": "0",
+     "group": "pooled"
+    },
+    "column": "icc_cross",
+    "agg": "value"
+   },
+   "value_found": 0.461469,
+   "value_rounded": "0.46",
+   "matches": true,
+   "note": "Table F6 row 2."
+  },
+  {
+   "id": "B4",
+   "component": "correlation with original-scene other-noise rollouts, displacement 100 um",
+   "before": "0.45",
+   "expected": 0.45,
+   "digits": 2,
+   "file": "perturb/S3_different_noise.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "level": "100",
+     "group": "pooled"
+    },
+    "column": "icc_cross",
+    "agg": "value"
+   },
+   "value_found": 0.450418,
+   "value_rounded": "0.45",
+   "matches": true,
+   "note": "Table F6 row 2."
+  },
+  {
+   "id": "B4",
+   "component": "correlation with original-scene other-noise rollouts, displacement 1000 um",
+   "before": "0.36",
+   "expected": 0.36,
+   "digits": 2,
+   "file": "perturb/S3_different_noise.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "level": "1000",
+     "group": "pooled"
+    },
+    "column": "icc_cross",
+    "agg": "value"
+   },
+   "value_found": 0.360636,
+   "value_rounded": "0.36",
+   "matches": true,
+   "note": "Table F6 row 2."
+  },
+  {
+   "id": "B4",
+   "component": "correlation with original-scene other-noise rollouts, displacement 3000 um",
+   "before": "0.22",
+   "expected": 0.22,
+   "digits": 2,
+   "file": "perturb/S3_different_noise.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "level": "3000",
+     "group": "pooled"
+    },
+    "column": "icc_cross",
+    "agg": "value"
+   },
+   "value_found": 0.216089,
+   "value_rounded": "0.22",
+   "matches": true,
+   "note": "Table F6 row 2."
+  },
+  {
+   "id": "B4",
+   "component": "correlation with original-scene other-noise rollouts, displacement 10000 um",
+   "before": "0.18",
+   "expected": 0.18,
+   "digits": 2,
+   "file": "perturb/S3_different_noise.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "level": "10000",
+     "group": "pooled"
+    },
+    "column": "icc_cross",
+    "agg": "value"
+   },
+   "value_found": 0.177741,
+   "value_rounded": "0.18",
+   "matches": true,
+   "note": "Table F6 row 2."
+  },
+  {
+   "id": "B4",
+   "component": "one rollout from a scene 10 mm away (lower end)",
+   "before": "59 (of 59–62)",
+   "expected": 59,
+   "digits": 0,
+   "file": "perturb/S4_replicate_reference.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "level": "10 mm",
+     "m": "1"
+    },
+    "column": "auroc",
+    "scale": 100,
+    "agg": "value"
+   },
+   "value_found": 58.974943,
+   "value_rounded": "59",
+   "matches": true,
+   "note": "58.97."
+  },
+  {
+   "id": "B4",
+   "component": "one rollout from a scene 3 mm away (upper end)",
+   "before": "62 (of 59–62)",
+   "expected": 62,
+   "digits": 0,
+   "file": "perturb/S4_replicate_reference.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "level": "3 mm",
+     "m": "1"
+    },
+    "column": "auroc",
+    "scale": 100,
+    "agg": "value",
+    "draft_round": {
+     "digits": 1
+    }
+   },
+   "value_found": 61.484508,
+   "value_rounded": "61",
+   "matches": false,
+   "note": "Exact 61.48 -> 61. The draft's 62 is 61.5 (Table F2/F6) rounded again. Reproduce by rounding to 1 decimal first, then to integer.",
+   "matches_if_operands_rounded_to_1dp_first": true
+  },
+  {
+   "id": "B4",
+   "component": "scene predictors, lower end (inner-CV-selected model M6, trained on all replicates)",
+   "before": "55 (of 55–61)",
+   "expected": 55,
+   "digits": 0,
+   "file": "pre/main/metrics.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "subset": "all",
+     "signal": "b",
+     "model": "M6"
+    },
+    "column": "auroc",
+    "scale": 100,
+    "agg": "value"
+   },
+   "value_found": 55.252825,
+   "value_rounded": "55",
+   "matches": true,
+   "note": "Table F3 'Model chosen by inner cross-validation' 55.3; signal b = trained on all replicates."
+  },
+  {
+   "id": "B4",
+   "component": "scene predictors, upper end (best model after the fact)",
+   "before": "61 (of 55–61)",
+   "expected": 61,
+   "digits": 0,
+   "file": "pre/main/metrics.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "subset": "all",
+     "signal": "b"
+    },
+    "column": "auroc",
+    "scale": 100,
+    "agg": "max"
+   },
+   "value_found": 60.684883,
+   "value_rounded": "61",
+   "matches": true,
+   "note": "M3+plan 60.7."
+  },
+  {
+   "id": "B5",
+   "component": "same-noise outcome flips at 0.1 mm",
+   "before": "15 %",
+   "expected": 15,
+   "digits": 0,
+   "file": "perturb/S2_same_noise.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "level_um": "100"
+    },
+    "column": "dis_vs_level0",
+    "scale": 100,
+    "agg": "value"
+   },
+   "value_found": 15.2,
+   "value_rounded": "15",
+   "matches": true,
+   "note": "15.2."
+  },
+  {
+   "id": "B5",
+   "component": "same-noise outcome flips with image noise",
+   "before": "17 %",
+   "expected": 17,
+   "digits": 0,
+   "file": "sensor/N2_same_noise.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "scope": "pooled"
+    },
+    "column": "disagree",
+    "scale": 100,
+    "agg": "value"
+   },
+   "value_found": 16.866667,
+   "value_rounded": "17",
+   "matches": true,
+   "note": "16.9."
+  },
+  {
+   "id": "B5",
+   "component": "new noise seed flips (sensor experiment's scenes/seeds)",
+   "before": "18.4 (of 18.4–18.5 %)",
+   "expected": 18.4,
+   "digits": 1,
+   "file": "sensor/N2_same_noise.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "scope": "pooled"
+    },
+    "column": "fresh_noise_same_scenes",
+    "scale": 100,
+    "agg": "value"
+   },
+   "value_found": 18.446667,
+   "value_rounded": "18.4",
+   "matches": true,
+   "note": "18.45."
+  },
+  {
+   "id": "B5",
+   "component": "new noise seed flips (perturbation experiment)",
+   "before": "18.5 (of 18.4–18.5 %)",
+   "expected": 18.5,
+   "digits": 1,
+   "file": "perturb/S2_same_noise.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "level_um": "100"
+    },
+    "column": "fresh_noise_level0_vs_s2_5",
+    "scale": 100,
+    "agg": "value"
+   },
+   "value_found": 18.5,
+   "value_rounded": "18.5",
+   "matches": true,
+   "note": "Same value on every level row."
+  },
+  {
+   "id": "B6",
+   "component": "image noise: failure-rate difference (noisy - clean, matched cells/seeds), points",
+   "before": "-0.2",
+   "expected": -0.2,
+   "digits": 1,
+   "file": "sensor/N1_failure_rate.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "scope": "pooled"
+    },
+    "column": "diff_noisy_minus_clean_matched",
+    "scale": 100,
+    "agg": "value"
+   },
+   "value_found": -0.2,
+   "value_rounded": "-0.2",
+   "matches": true,
+   "note": ""
+  },
+  {
+   "id": "B6",
+   "component": "image noise: within-scene correlation among noisy rollouts",
+   "before": "0.45",
+   "expected": 0.45,
+   "digits": 2,
+   "file": "sensor/N3_icc.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "scope": "pooled"
+    },
+    "column": "icc_noisy",
+    "agg": "value"
+   },
+   "value_found": 0.45163,
+   "value_rounded": "0.45",
+   "matches": true,
+   "note": ""
+  },
+  {
+   "id": "B7",
+   "component": "within-scene correlation, pi0.5",
+   "before": "0.21",
+   "expected": 0.21,
+   "digits": 2,
+   "file": "rep_pi05/campaign_A1_icc.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "task": "pooled"
+    },
+    "column": "icc_pair",
+    "agg": "value"
+   },
+   "value_found": 0.209947,
+   "value_rounded": "0.21",
+   "matches": true,
+   "note": ""
+  },
+  {
+   "id": "B7",
+   "component": "within-scene correlation, pi0 checkpoint",
+   "before": "0.12",
+   "expected": 0.12,
+   "digits": 2,
+   "file": "rep_pi0/campaign_A1_icc.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "task": "pooled"
+    },
+    "column": "icc_pair",
+    "agg": "value"
+   },
+   "value_found": 0.124343,
+   "value_rounded": "0.12",
+   "matches": true,
+   "note": ""
+  },
+  {
+   "id": "B7",
+   "component": "SmolVLA x pi0.5 scene difficulty (Spearman of scene failure fractions within task)",
+   "before": "0.04",
+   "expected": 0.04,
+   "digits": 2,
+   "file": "rep_pi05/campaign_P2_correlation.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "task": "pooled"
+    },
+    "column": "spearman",
+    "agg": "value"
+   },
+   "value_found": 0.039194,
+   "value_rounded": "0.04",
+   "matches": true,
+   "note": ""
+  },
+  {
+   "id": "B8",
+   "component": "re-plan every 5 steps: failure-rate difference vs 10-step (matched), points",
+   "before": "+1.6",
+   "expected": 1.6,
+   "digits": 1,
+   "file": "replan/S1_failure_rate.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "scope": "pooled"
+    },
+    "column": "diff_r5_minus_r10_matched",
+    "scale": 100,
+    "agg": "value"
+   },
+   "value_found": 1.6,
+   "value_rounded": "1.6",
+   "matches": true,
+   "note": ""
+  },
+  {
+   "id": "B8",
+   "component": "re-plan every 5 steps: within-scene correlation",
+   "before": "0.47",
+   "expected": 0.47,
+   "digits": 2,
+   "file": "replan/S2_icc.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "scope": "pooled"
+    },
+    "column": "icc_r5",
+    "agg": "value"
+   },
+   "value_found": 0.473944,
+   "value_rounded": "0.47",
+   "matches": true,
+   "note": ""
+  },
+  {
+   "id": "B9",
+   "component": "pi0.5 success rate, campaign 6",
+   "before": "91.3 %",
+   "expected": 91.3,
+   "digits": 1,
+   "file": "rep_pi05/episodes.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "campaign": "6"
+    },
+    "column": "success",
+    "agg": "mean",
+    "scale": 100
+   },
+   "value_found": 91.266667,
+   "value_rounded": "91.3",
+   "matches": true,
+   "note": "success column holds 0/1; exclude campaign 0 (validation, 22 eps). Equivalent: 1 - 131/1500 from rep_pi05/campaign_A1_icc.csv pooled n_fail/n_episodes."
+  },
+  {
+   "id": "B9",
+   "component": "pi0 checkpoint success rate, campaign 3b",
+   "before": "42 %",
+   "expected": 42,
+   "digits": 0,
+   "file": "rep_pi0/episodes.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "campaign": "3"
+    },
+    "column": "success",
+    "agg": "mean",
+    "scale": 100
+   },
+   "value_found": 42.4,
+   "value_rounded": "42",
+   "matches": true,
+   "note": "42.4; campaign label is 3 in episodes.csv."
+  },
+  {
+   "id": "B9",
+   "component": "LeRobot's own evaluation, 50 executed actions per chunk: successes of 100",
+   "before": "36 / 100",
+   "expected": 36,
+   "digits": 0,
+   "file": "pi0_diag/part2_official.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "run": "l10_nas50",
+     "task_id": "overall"
+    },
+    "column": "successes",
+    "agg": "value"
+   },
+   "value_found": 36.0,
+   "value_rounded": "36",
+   "matches": true,
+   "note": "n = 100 on that row."
+  },
+  {
+   "id": "B9",
+   "component": "same, 10 executed actions",
+   "before": "45 / 100",
+   "expected": 45,
+   "digits": 0,
+   "file": "pi0_diag/part2_official.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "run": "l10_nas10",
+     "task_id": "overall"
+    },
+    "column": "successes",
+    "agg": "value"
+   },
+   "value_found": 45.0,
+   "value_rounded": "45",
+   "matches": true,
+   "note": ""
+  },
+  {
+   "id": "B10",
+   "component": "failed grasp attempt in successes, artefact removed (lower end)",
+   "before": "7 (of 7–10 %)",
+   "expected": 7,
+   "digits": 0,
+   "file": "own/event_conditioned_A_base_rates.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "suite": "ALL",
+     "anomaly": "failed grasp attempt; post-grasp re-closures excluded"
+    },
+    "column": "% succ with",
+    "agg": "value"
+   },
+   "value_found": 6.8029,
+   "value_rounded": "7",
+   "matches": true,
+   "note": "6.8."
+  },
+  {
+   "id": "B10",
+   "component": "failed grasp attempt in successes, label definition (upper end)",
+   "before": "10 (of 7–10 %)",
+   "expected": 10,
+   "digits": 0,
+   "file": "own/event_conditioned_A_base_rates.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "suite": "ALL",
+     "anomaly": "failed grasp attempt"
+    },
+    "column": "% succ with",
+    "agg": "value"
+   },
+   "value_found": 9.9451,
+   "value_rounded": "10",
+   "matches": true,
+   "note": "9.9."
+  },
+  {
+   "id": "B10",
+   "component": "eventual failure vs recovery after first failed attempt, k=+1..+3, all scores, first_failed_grasp: min",
+   "before": "61 (of 61–70)",
+   "expected": 61,
+   "digits": 0,
+   "file": "own/event_conditioned_B_auroc.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "population": "first_failed_grasp",
+     "pairing": "task",
+     "k": [
+      "1",
+      "2",
+      "3"
+     ]
+    },
+    "column": "auroc_x100",
+    "agg": "min"
+   },
+   "value_found": 60.6156,
+   "value_rounded": "61",
+   "matches": true,
+   "note": "All 10 scores of event_conditioned.md B1/B2 (tce, tce_rm, stac, inc, z, prank, full, feat_only, safe_mlp, safe_lstm). Extremes: B1 60.6 (tce_rm) / 69.5 (feat_only); B2 51.9 (tce) / 66.7 (stac)."
+  },
+  {
+   "id": "B10",
+   "component": "eventual failure vs recovery after first failed attempt, k=+1..+3, all scores, first_failed_grasp: max",
+   "before": "70 (of 61–70)",
+   "expected": 70,
+   "digits": 0,
+   "file": "own/event_conditioned_B_auroc.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "population": "first_failed_grasp",
+     "pairing": "task",
+     "k": [
+      "1",
+      "2",
+      "3"
+     ]
+    },
+    "column": "auroc_x100",
+    "agg": "max"
+   },
+   "value_found": 69.5427,
+   "value_rounded": "70",
+   "matches": true,
+   "note": "All 10 scores of event_conditioned.md B1/B2 (tce, tce_rm, stac, inc, z, prank, full, feat_only, safe_mlp, safe_lstm). Extremes: B1 60.6 (tce_rm) / 69.5 (feat_only); B2 51.9 (tce) / 66.7 (stac)."
+  },
+  {
+   "id": "B10",
+   "component": "eventual failure vs recovery after first failed attempt, k=+1..+3, all scores, first_failed_grasp_excl_post_grasp: min",
+   "before": "52 (of (52–67))",
+   "expected": 52,
+   "digits": 0,
+   "file": "own/event_conditioned_B_auroc.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "population": "first_failed_grasp_excl_post_grasp",
+     "pairing": "task",
+     "k": [
+      "1",
+      "2",
+      "3"
+     ]
+    },
+    "column": "auroc_x100",
+    "agg": "min"
+   },
+   "value_found": 51.9286,
+   "value_rounded": "52",
+   "matches": true,
+   "note": "All 10 scores of event_conditioned.md B1/B2 (tce, tce_rm, stac, inc, z, prank, full, feat_only, safe_mlp, safe_lstm). Extremes: B1 60.6 (tce_rm) / 69.5 (feat_only); B2 51.9 (tce) / 66.7 (stac)."
+  },
+  {
+   "id": "B10",
+   "component": "eventual failure vs recovery after first failed attempt, k=+1..+3, all scores, first_failed_grasp_excl_post_grasp: max",
+   "before": "67 (of (52–67))",
+   "expected": 67,
+   "digits": 0,
+   "file": "own/event_conditioned_B_auroc.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "population": "first_failed_grasp_excl_post_grasp",
+     "pairing": "task",
+     "k": [
+      "1",
+      "2",
+      "3"
+     ]
+    },
+    "column": "auroc_x100",
+    "agg": "max"
+   },
+   "value_found": 66.7427,
+   "value_rounded": "67",
+   "matches": true,
+   "note": "All 10 scores of event_conditioned.md B1/B2 (tce, tce_rm, stac, inc, z, prank, full, feat_only, safe_mlp, safe_lstm). Extremes: B1 60.6 (tce_rm) / 69.5 (feat_only); B2 51.9 (tce) / 66.7 (stac)."
+  },
+  {
+   "id": "B10",
+   "component": "same failures vs all same-task successes (R2), action-based scores, k=+1..+3: min",
+   "before": "85 (of 85–92)",
+   "expected": 85,
+   "digits": 0,
+   "file": "own/event_conditioned_B_reference.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "population": "first_failed_grasp",
+     "reference": "R2 conditioned failures vs all successes; same absolute call",
+     "k": [
+      "1",
+      "2",
+      "3"
+     ],
+     "score": [
+      "tce",
+      "tce_rm",
+      "stac",
+      "full",
+      "feat_only"
+     ]
+    },
+    "column": "auroc_x100",
+    "agg": "min"
+   },
+   "value_found": 85.4384,
+   "value_rounded": "85",
+   "matches": true,
+   "note": "Score set chosen to reproduce the draft: raw action scores + ActProbe variants (85.4 tce .. 92.1 stac). Including the reference-normalised STAC variants z / prank would give max 92.7 -> 93."
+  },
+  {
+   "id": "B10",
+   "component": "same failures vs all same-task successes (R2), action-based scores, k=+1..+3: max",
+   "before": "92 (of 85–92)",
+   "expected": 92,
+   "digits": 0,
+   "file": "own/event_conditioned_B_reference.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "population": "first_failed_grasp",
+     "reference": "R2 conditioned failures vs all successes; same absolute call",
+     "k": [
+      "1",
+      "2",
+      "3"
+     ],
+     "score": [
+      "tce",
+      "tce_rm",
+      "stac",
+      "full",
+      "feat_only"
+     ]
+    },
+    "column": "auroc_x100",
+    "agg": "max"
+   },
+   "value_found": 92.0703,
+   "value_rounded": "92",
+   "matches": true,
+   "note": "Score set chosen to reproduce the draft: raw action scores + ActProbe variants (85.4 tce .. 92.1 stac). Including the reference-normalised STAC variants z / prank would give max 92.7 -> 93."
+  },
+  {
+   "id": "B10",
+   "component": "out of 100 failures with an event: alarmed before the event beyond chance",
+   "before": "11 (of 11 / 37 / 40)",
+   "expected": 11,
+   "digits": 0,
+   "file": "own/event_conditioned_D_timing.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "variant": "test-fold (task AND test-fold references)",
+     "failures": "all failures with a t_event"
+    },
+    "column": "excess_pp",
+    "agg": "value"
+   },
+   "value_found": 10.8498,
+   "value_rounded": "11",
+   "matches": true,
+   "note": "Out-of-sample (test-fold reference) row."
+  },
+  {
+   "id": "B10",
+   "component": "out of 100 failures with an event: alarmed between event and timer",
+   "before": "37 (of 11 / 37 / 40)",
+   "expected": 37,
+   "digits": 0,
+   "file": "own/event_conditioned_D_timing.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "variant": "test-fold (task AND test-fold references)",
+     "failures": "all failures with a t_event"
+    },
+    "column": "pct_event_to_timer",
+    "agg": "value"
+   },
+   "value_found": 36.7681,
+   "value_rounded": "37",
+   "matches": true,
+   "note": "Out-of-sample (test-fold reference) row."
+  },
+  {
+   "id": "B10",
+   "component": "out of 100 failures with an event: left to the timer",
+   "before": "40 (of 11 / 37 / 40)",
+   "expected": 40,
+   "digits": 0,
+   "file": "own/event_conditioned_D_timing.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "variant": "test-fold (task AND test-fold references)",
+     "failures": "all failures with a t_event"
+    },
+    "column": "pct_not_before_timer",
+    "agg": "value"
+   },
+   "value_found": 39.5785,
+   "value_rounded": "40",
+   "matches": true,
+   "note": "Out-of-sample (test-fold reference) row."
+  },
+  {
+   "id": "B11",
+   "component": "history (2 earlier attempts) + monitor vs monitor, over all five attempts, 10 % budget: extra failing time saved, points",
+   "before": "+11 points",
+   "expected": 11,
+   "digits": 0,
+   "file": "review_controls/C2_all_five_attempts.csv",
+   "kind": "csv",
+   "how": {
+    "filter": {
+     "budget": "0.1",
+     "monitor": "R1b",
+     "variant": "(ii-a) R1b on 1-2, R3 on 3-5"
+    },
+    "column": "d_saved",
+    "scale": 100,
+    "agg": "value"
+   },
+   "value_found": 10.589128,
+   "value_rounded": "11",
+   "matches": true,
+   "note": "10.6 [+7.5,+13.6] with the true history; = rep_decision/diffs.csv pair 'R3 - R1b', budget 0.1, mode perfold, charged_d_saved. (Observed-history variant ii-b: 14.2.)"
+  },
+  {
+   "id": "B11",
+   "component": "history gate under 3 mm displacement is no better than the monitor (gate avoids less failing time AND refuses more successes)",
+   "before": "no better",
+   "expected": "True",
+   "digits": null,
+   "file": "review_controls/C1_gate.csv",
+   "kind": "csv",
+   "how": {
+    "operands": {
+     "gf": {
+      "filter": {
+       "history": "H2 (seeds 2, 3)",
+       "decision": "3 mm",
+       "rule": ">= 2 of 2 failed"
+      },
+      "column": "fail_avoided_time",
+      "scale": 100,
+      "agg": "value"
+     },
+     "gs": {
+      "filter": {
+       "history": "H2 (seeds 2, 3)",
+       "decision": "3 mm",
+       "rule": ">= 2 of 2 failed"
+      },
+      "column": "succ_refused",
+      "scale": 100,
+      "agg": "value"
+     },
+     "mf": {
+      "file": "opvalue_own/selected.csv",
+      "filter": {
+       "setting": "libero_10",
+       "rule": "stac_cumsum_global",
+       "budget": "0.1",
+       "val_split": "val_loo"
+      },
+      "column": "test_fail_saved",
+      "scale": 100,
+      "agg": "value"
+     },
+     "ms": {
+      "file": "opvalue_own/selected.csv",
+      "filter": {
+       "setting": "libero_10",
+       "rule": "stac_cumsum_global",
+       "budget": "0.1",
+       "val_split": "val_loo"
+      },
+      "column": "test_succ_lost",
+      "scale": 100,
+      "agg": "value"
+     }
+    },
+    "expr": "(gf <= mf) & (gs >= ms)"
+   },
+   "value_found": "True",
+   "value_rounded": "True",
+   "matches": true,
+   "note": "Qualitative claim; operationalised as gate 46.2 % avoided at 12.9 % refused (Section 6 table, C1) vs the monitor alone on LIBERO-10, 49.5 % at 7.6 % (Paper B Section 6 cites this reference). The draft gives no single number."
+  },
+  {
+   "id": "B12",
+   "component": "displaced-scene replicates (Q27): campaign-8 episodes used",
+   "before": "pending (campaign 8 running)",
+   "expected": 0,
+   "digits": 0,
+   "file": "perturb_rep/D0_status.csv",
+   "kind": "csv",
+   "how": {
+    "column": "c8_used",
+    "agg": "value"
+   },
+   "value_found": 0.0,
+   "value_rounded": "0",
+   "matches": true,
+   "note": "No headline value exists; 'pending' <=> c8_used == 0 (summary.md: 'PARTIAL DATA: 0 of 0 planned campaign-8 episodes used'). After campaign 8, the Q27 numbers would come from perturb_rep/D1_within.csv, D4_replicate_reference.csv."
+  }
+ ]
+}

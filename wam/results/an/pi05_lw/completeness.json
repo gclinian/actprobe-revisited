@@ -1,0 +1,26 @@
+{
+ "tag": "pi05_lw",
+ "status": "partial, 597 of 1500",
+ "n_present": 597,
+ "n_planned": 1500,
+ "complete": false,
+ "n_missing": 903,
+ "n_error_records_skipped": null,
+ "n_unparsable_lines": null,
+ "by_task_id": {
+  "0": 66,
+  "1": 28,
+  "2": 32,
+  "3": 64,
+  "4": 66,
+  "5": 56,
+  "6": 46,
+  "7": 72,
+  "8": 137,
+  "9": 30
+ },
+ "origin": [
+  "<AUDIT_ROOT>/data/pi05_nominal/campaign6_valid"
+ ],
+ "checked": "2026-11-21 10:56 CST"
+}

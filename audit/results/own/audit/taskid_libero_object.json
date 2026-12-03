@@ -1,0 +1,119 @@
+{
+ "setting": "libero_object",
+ "sklearn": "1.7.2",
+ "folds": {
+  "seen_0": {
+   "n_test": 200,
+   "n_correct": 200,
+   "acc": 1.0,
+   "n_tasks": 10,
+   "per_task_acc": {
+    "nom_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket": 1.0,
+    "nom_object/pick_up_the_bbq_sauce_and_place_it_in_the_basket": 1.0,
+    "nom_object/pick_up_the_butter_and_place_it_in_the_basket": 1.0,
+    "nom_object/pick_up_the_chocolate_pudding_and_place_it_in_the_basket": 1.0,
+    "nom_object/pick_up_the_cream_cheese_and_place_it_in_the_basket": 1.0,
+    "nom_object/pick_up_the_ketchup_and_place_it_in_the_basket": 1.0,
+    "nom_object/pick_up_the_milk_and_place_it_in_the_basket": 1.0,
+    "nom_object/pick_up_the_orange_juice_and_place_it_in_the_basket": 1.0,
+    "nom_object/pick_up_the_salad_dressing_and_place_it_in_the_basket": 1.0,
+    "nom_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket": 1.0
+   }
+  },
+  "seen_1": {
+   "n_test": 200,
+   "n_correct": 200,
+   "acc": 1.0,
+   "n_tasks": 10,
+   "per_task_acc": {
+    "nom_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket": 1.0,
+    "nom_object/pick_up_the_bbq_sauce_and_place_it_in_the_basket": 1.0,
+    "nom_object/pick_up_the_butter_and_place_it_in_the_basket": 1.0,
+    "nom_object/pick_up_the_chocolate_pudding_and_place_it_in_the_basket": 1.0,
+    "nom_object/pick_up_the_cream_cheese_and_place_it_in_the_basket": 1.0,
+    "nom_object/pick_up_the_ketchup_and_place_it_in_the_basket": 1.0,
+    "nom_object/pick_up_the_milk_and_place_it_in_the_basket": 1.0,
+    "nom_object/pick_up_the_orange_juice_and_place_it_in_the_basket": 1.0,
+    "nom_object/pick_up_the_salad_dressing_and_place_it_in_the_basket": 1.0,
+    "nom_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket": 1.0
+   }
+  },
+  "seen_2": {
+   "n_test": 200,
+   "n_correct": 200,
+   "acc": 1.0,
+   "n_tasks": 10,
+   "per_task_acc": {
+    "nom_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket": 1.0,
+    "nom_object/pick_up_the_bbq_sauce_and_place_it_in_the_basket": 1.0,
+    "nom_object/pick_up_the_butter_and_place_it_in_the_basket": 1.0,
+    "nom_object/pick_up_the_chocolate_pudding_and_place_it_in_the_basket": 1.0,
+    "nom_object/pick_up_the_cream_cheese_and_place_it_in_the_basket": 1.0,
+    "nom_object/pick_up_the_ketchup_and_place_it_in_the_basket": 1.0,
+    "nom_object/pick_up_the_milk_and_place_it_in_the_basket": 1.0,
+    "nom_object/pick_up_the_orange_juice_and_place_it_in_the_basket": 1.0,
+    "nom_object/pick_up_the_salad_dressing_and_place_it_in_the_basket": 1.0,
+    "nom_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket": 1.0
+   }
+  },
+  "seen_3": {
+   "n_test": 200,
+   "n_correct": 200,
+   "acc": 1.0,
+   "n_tasks": 10,
+   "per_task_acc": {
+    "nom_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket": 1.0,
+    "nom_object/pick_up_the_bbq_sauce_and_place_it_in_the_basket": 1.0,
+    "nom_object/pick_up_the_butter_and_place_it_in_the_basket": 1.0,
+    "nom_object/pick_up_the_chocolate_pudding_and_place_it_in_the_basket": 1.0,
+    "nom_object/pick_up_the_cream_cheese_and_place_it_in_the_basket": 1.0,
+    "nom_object/pick_up_the_ketchup_and_place_it_in_the_basket": 1.0,
+    "nom_object/pick_up_the_milk_and_place_it_in_the_basket": 1.0,
+    "nom_object/pick_up_the_orange_juice_and_place_it_in_the_basket": 1.0,
+    "nom_object/pick_up_the_salad_dressing_and_place_it_in_the_basket": 1.0,
+    "nom_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket": 1.0
+   }
+  },
+  "seen_4": {
+   "n_test": 200,
+   "n_correct": 200,
+   "acc": 1.0,
+   "n_tasks": 10,
+   "per_task_acc": {
+    "nom_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket": 1.0,
+    "nom_object/pick_up_the_bbq_sauce_and_place_it_in_the_basket": 1.0,
+    "nom_object/pick_up_the_butter_and_place_it_in_the_basket": 1.0,
+    "nom_object/pick_up_the_chocolate_pudding_and_place_it_in_the_basket": 1.0,
+    "nom_object/pick_up_the_cream_cheese_and_place_it_in_the_basket": 1.0,
+    "nom_object/pick_up_the_ketchup_and_place_it_in_the_basket": 1.0,
+    "nom_object/pick_up_the_milk_and_place_it_in_the_basket": 1.0,
+    "nom_object/pick_up_the_orange_juice_and_place_it_in_the_basket": 1.0,
+    "nom_object/pick_up_the_salad_dressing_and_place_it_in_the_basket": 1.0,
+    "nom_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket": 1.0
+   }
+  }
+ },
+ "acc_pooled": 1.0,
+ "n_correct": 1000,
+ "n_test": 1000,
+ "n_tasks": 10,
+ "chance": 0.1,
+ "majority_baseline": 0.1,
+ "notes": [
+  "seen_0 hs0: n_iter=99",
+  "seen_0 taskid: n_iter=12",
+  "seen_1 hs0: n_iter=103",
+  "seen_1 taskid: n_iter=11",
+  "seen_2 hs0: n_iter=98",
+  "seen_2 taskid: n_iter=10",
+  "seen_3 hs0: n_iter=89",
+  "seen_3 taskid: n_iter=9",
+  "seen_4 hs0: n_iter=89",
+  "seen_4 taskid: n_iter=9",
+  "unseen_0 hs0: n_iter=73",
+  "unseen_1 hs0: n_iter=85",
+  "unseen_2 hs0: n_iter=69",
+  "unseen_3 hs0: n_iter=82",
+  "unseen_4 hs0: n_iter=59"
+ ]
+}

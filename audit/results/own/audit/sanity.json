@@ -1,0 +1,690 @@
+{
+ "a": [
+  {
+   "setting": "libero_10",
+   "protocol": "seen",
+   "detector": "task_prior",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "setting": "libero_10",
+   "protocol": "seen",
+   "detector": "step_index",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "setting": "libero_10",
+   "protocol": "unseen",
+   "detector": "task_prior",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "setting": "libero_10",
+   "protocol": "unseen",
+   "detector": "step_index",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "setting": "libero_spatial",
+   "protocol": "seen",
+   "detector": "task_prior",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "setting": "libero_spatial",
+   "protocol": "seen",
+   "detector": "step_index",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "setting": "libero_spatial",
+   "protocol": "unseen",
+   "detector": "task_prior",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "setting": "libero_spatial",
+   "protocol": "unseen",
+   "detector": "step_index",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "setting": "libero_goal",
+   "protocol": "seen",
+   "detector": "task_prior",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "setting": "libero_goal",
+   "protocol": "seen",
+   "detector": "step_index",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "setting": "libero_goal",
+   "protocol": "unseen",
+   "detector": "task_prior",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "setting": "libero_goal",
+   "protocol": "unseen",
+   "detector": "step_index",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "setting": "libero_object",
+   "protocol": "seen",
+   "detector": "task_prior",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "setting": "libero_object",
+   "protocol": "seen",
+   "detector": "step_index",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "setting": "libero_object",
+   "protocol": "unseen",
+   "detector": "task_prior",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "setting": "libero_object",
+   "protocol": "unseen",
+   "detector": "step_index",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "setting": "all40",
+   "protocol": "seen",
+   "detector": "task_prior",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "setting": "all40",
+   "protocol": "seen",
+   "detector": "step_index",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "setting": "all40",
+   "protocol": "seen",
+   "detector": "lang_only",
+   "values": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "setting": "all40",
+   "protocol": "unseen",
+   "detector": "task_prior",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "setting": "all40",
+   "protocol": "unseen",
+   "detector": "step_index",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "setting": "all40",
+   "protocol": "unseen",
+   "detector": "lang_only",
+   "values": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "setting": "all40@libero_10",
+   "protocol": "seen",
+   "detector": "task_prior",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "setting": "all40@libero_10",
+   "protocol": "seen",
+   "detector": "step_index",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "setting": "all40@libero_10",
+   "protocol": "seen",
+   "detector": "lang_only",
+   "values": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "setting": "all40@libero_10",
+   "protocol": "unseen",
+   "detector": "task_prior",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "setting": "all40@libero_10",
+   "protocol": "unseen",
+   "detector": "step_index",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "setting": "all40@libero_10",
+   "protocol": "unseen",
+   "detector": "lang_only",
+   "values": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "setting": "all40@libero_spatial",
+   "protocol": "seen",
+   "detector": "task_prior",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "setting": "all40@libero_spatial",
+   "protocol": "seen",
+   "detector": "step_index",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "setting": "all40@libero_spatial",
+   "protocol": "seen",
+   "detector": "lang_only",
+   "values": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "setting": "all40@libero_spatial",
+   "protocol": "unseen",
+   "detector": "task_prior",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "setting": "all40@libero_spatial",
+   "protocol": "unseen",
+   "detector": "step_index",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "setting": "all40@libero_spatial",
+   "protocol": "unseen",
+   "detector": "lang_only",
+   "values": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "setting": "all40@libero_goal",
+   "protocol": "seen",
+   "detector": "task_prior",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "setting": "all40@libero_goal",
+   "protocol": "seen",
+   "detector": "step_index",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "setting": "all40@libero_goal",
+   "protocol": "seen",
+   "detector": "lang_only",
+   "values": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "setting": "all40@libero_goal",
+   "protocol": "unseen",
+   "detector": "task_prior",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "setting": "all40@libero_goal",
+   "protocol": "unseen",
+   "detector": "step_index",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "setting": "all40@libero_goal",
+   "protocol": "unseen",
+   "detector": "lang_only",
+   "values": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "setting": "all40@libero_object",
+   "protocol": "seen",
+   "detector": "task_prior",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "setting": "all40@libero_object",
+   "protocol": "seen",
+   "detector": "step_index",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "setting": "all40@libero_object",
+   "protocol": "seen",
+   "detector": "lang_only",
+   "values": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "setting": "all40@libero_object",
+   "protocol": "unseen",
+   "detector": "task_prior",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "setting": "all40@libero_object",
+   "protocol": "unseen",
+   "detector": "step_index",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "setting": "all40@libero_object",
+   "protocol": "unseen",
+   "detector": "lang_only",
+   "values": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "pass_": true
+  }
+ ],
+ "b": {
+  "libero_10/seen/stac_single/seeddet": [
+   0.5000171919770773,
+   0.02317689644870544,
+   200
+  ],
+  "libero_10/unseen/stac_single/seeddet": [
+   0.49935898166078146,
+   0.01948172492636212,
+   200
+  ],
+  "libero_spatial/seen/stac_single/seeddet": [
+   0.4998579545454545,
+   0.03180748625763263,
+   200
+  ],
+  "libero_spatial/unseen/stac_single/seeddet": [
+   0.49601402538902534,
+   0.030575991670705686,
+   200
+  ],
+  "libero_goal/seen/stac_single/seeddet": [
+   0.5022052740434333,
+   0.030753974864694462,
+   200
+  ],
+  "libero_goal/unseen/stac_single/seeddet": [
+   0.49841006314931763,
+   0.02789796715240667,
+   200
+  ],
+  "libero_object/seen/stac_single/seeddet": [
+   0.5,
+   0.036045049278970516,
+   200
+  ],
+  "libero_object/unseen/stac_single/seeddet": [
+   0.5031882558879694,
+   0.03972887830221107,
+   200
+  ],
+  "all40/seen/full/seed0": [
+   0.49958604651162786,
+   0.013284072745080582,
+   200
+  ],
+  "all40/seen/full/seedens": [
+   0.5003627906976744,
+   0.01397647723500048,
+   200
+  ],
+  "all40/seen/stac_single/seeddet": [
+   0.49762732558139533,
+   0.014507877690265956,
+   200
+  ],
+  "all40/seen/safe_mlp/seedens": [
+   0.49917936046511635,
+   0.013761090194813188,
+   200
+  ],
+  "all40/unseen/full/seed0": [
+   0.5010923827945105,
+   0.013704132154532067,
+   200
+  ],
+  "all40/unseen/full/seedens": [
+   0.4998401952657272,
+   0.013628467557448112,
+   200
+  ],
+  "all40/unseen/stac_single/seeddet": [
+   0.49948938472874643,
+   0.012683999379461682,
+   200
+  ],
+  "all40/unseen/safe_mlp/seedens": [
+   0.49974780095790733,
+   0.014586587780784994,
+   200
+  ],
+  "all40@libero_10/seen/full/seed0": [
+   0.5015616045845271,
+   0.022852790258036576,
+   200
+  ],
+  "all40@libero_10/seen/full/seedens": [
+   0.4999663323782235,
+   0.02225888947701371,
+   200
+  ],
+  "all40@libero_10/seen/stac_single/seeddet": [
+   0.4985873925501433,
+   0.020115460312449828,
+   200
+  ],
+  "all40@libero_10/seen/safe_mlp/seedens": [
+   0.4972772206303725,
+   0.02244049948029563,
+   200
+  ],
+  "all40@libero_10/unseen/full/seed0": [
+   0.5016928180886205,
+   0.02239975968634175,
+   200
+  ],
+  "all40@libero_10/unseen/full/seedens": [
+   0.501499601321335,
+   0.02145053737880444,
+   200
+  ],
+  "all40@libero_10/unseen/stac_single/seeddet": [
+   0.4979821164141701,
+   0.022561399491346265,
+   200
+  ],
+  "all40@libero_10/unseen/safe_mlp/seedens": [
+   0.49700677753730493,
+   0.019960594100116774,
+   200
+  ],
+  "all40@libero_spatial/seen/full/seed0": [
+   0.49736828512396697,
+   0.029221963633285362,
+   200
+  ],
+  "all40@libero_spatial/seen/full/seedens": [
+   0.496172520661157,
+   0.03003251223240149,
+   200
+  ],
+  "all40@libero_spatial/seen/stac_single/seeddet": [
+   0.49836518595041324,
+   0.029196076290250145,
+   200
+  ],
+  "all40@libero_spatial/seen/safe_mlp/seedens": [
+   0.49804752066115704,
+   0.02863225458874145,
+   200
+  ],
+  "all40@libero_spatial/unseen/full/seed0": [
+   0.5003849303849304,
+   0.030642996446356933,
+   200
+  ],
+  "all40@libero_spatial/unseen/full/seedens": [
+   0.49747594185094185,
+   0.028678489836659674,
+   200
+  ],
+  "all40@libero_spatial/unseen/stac_single/seeddet": [
+   0.498178746928747,
+   0.030967701221027485,
+   200
+  ],
+  "all40@libero_spatial/unseen/safe_mlp/seedens": [
+   0.49862740581490583,
+   0.031546056010017524,
+   200
+  ],
+  "all40@libero_goal/seen/full/seed0": [
+   0.5038650465356774,
+   0.029814008727991736,
+   200
+  ],
+  "all40@libero_goal/seen/full/seedens": [
+   0.5019002068252327,
+   0.031183959894521662,
+   200
+  ],
+  "all40@libero_goal/seen/stac_single/seeddet": [
+   0.5016132368148913,
+   0.028137381412266203,
+   200
+  ],
+  "all40@libero_goal/seen/safe_mlp/seedens": [
+   0.49811013443640123,
+   0.027657128470794563,
+   200
+  ],
+  "all40@libero_goal/unseen/full/seed0": [
+   0.5014626196781422,
+   0.029483443121504766,
+   200
+  ],
+  "all40@libero_goal/unseen/full/seedens": [
+   0.49765023426359745,
+   0.0328214583812359,
+   200
+  ],
+  "all40@libero_goal/unseen/stac_single/seeddet": [
+   0.49934151558362194,
+   0.02966624166732318,
+   200
+  ],
+  "all40@libero_goal/unseen/safe_mlp/seedens": [
+   0.4985266856793645,
+   0.029025021215778792,
+   200
+  ],
+  "all40@libero_object/seen/full/seed0": [
+   0.49992137096774203,
+   0.03593707324544155,
+   200
+  ],
+  "all40@libero_object/seen/full/seedens": [
+   0.49685080645161295,
+   0.037040156435086666,
+   200
+  ],
+  "all40@libero_object/seen/stac_single/seeddet": [
+   0.5007782258064516,
+   0.03459596373778146,
+   200
+  ],
+  "all40@libero_object/seen/safe_mlp/seedens": [
+   0.49880443548387093,
+   0.03435759249668571,
+   200
+  ],
+  "all40@libero_object/unseen/full/seed0": [
+   0.49901814131126665,
+   0.03814773728027981,
+   200
+  ],
+  "all40@libero_object/unseen/full/seedens": [
+   0.5044295035009548,
+   0.037431602479573924,
+   200
+  ],
+  "all40@libero_object/unseen/stac_single/seeddet": [
+   0.49797978994271164,
+   0.033950398444621034,
+   200
+  ],
+  "all40@libero_object/unseen/safe_mlp/seedens": [
+   0.5016120305537873,
+   0.03418928071707195,
+   200
+  ]
+ }
+}

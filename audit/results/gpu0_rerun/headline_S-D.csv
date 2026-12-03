@@ -1,0 +1,63 @@
+section,id_or_name,before,after,changed,claim,file
+1,"B4 correlation with original-scene other-noise rollouts, displacement 0 um",0.46,0.46,no,,perturb/S3_different_noise.csv
+1,"B4 correlation with original-scene other-noise rollouts, displacement 100 um",0.45,0.44,yes,,perturb/S3_different_noise.csv
+1,"B4 correlation with original-scene other-noise rollouts, displacement 1000 um",0.36,0.35,yes,,perturb/S3_different_noise.csv
+1,"B4 correlation with original-scene other-noise rollouts, displacement 3000 um",0.22,0.21,yes,,perturb/S3_different_noise.csv
+1,"B4 correlation with original-scene other-noise rollouts, displacement 10000 um",0.18,0.17,yes,,perturb/S3_different_noise.csv
+1,B4 one rollout from a scene 10 mm away (lower end),59,59,no,,perturb/S4_replicate_reference.csv
+1,B4 one rollout from a scene 3 mm away (upper end),62,61,yes,,perturb/S4_replicate_reference.csv
+1,B5 same-noise outcome flips at 0.1 mm,15,16,yes,,perturb/S2_same_noise.csv
+1,B5 same-noise outcome flips with image noise,17,17,no,,sensor/N2_same_noise.csv
+1,B5 new noise seed flips (sensor experiment's scenes/seeds),18.4,18.5,yes,,sensor/N2_same_noise.csv
+1,B5 new noise seed flips (perturbation experiment),18.5,18.7,yes,,perturb/S2_same_noise.csv
+1,"B6 image noise: failure-rate difference (noisy - clean, matched cells/seeds), points",-0.2,-0.1,yes,,sensor/N1_failure_rate.csv
+1,B6 image noise: within-scene correlation among noisy rollouts,0.45,0.45,no,,sensor/N3_icc.csv
+1,"B8 re-plan every 5 steps: failure-rate difference vs 10-step (matched), points",1.6,1.7,yes,,replan/S1_failure_rate.csv
+1,B8 re-plan every 5 steps: within-scene correlation,0.47,0.47,no,,replan/S2_icc.csv
+1,"B11 history (2 earlier attempts) + monitor vs monitor, over all five attempts, 10 % budget: extra failing time saved, points",11,12,yes,,review_controls/C2_all_five_attempts.csv
+1,B11 history gate under 3 mm displacement is no better than the monitor (gate avoids less failing time AND refuses more successes),True,True,no,,review_controls/C1_gate.csv
+1,B12 displaced-scene replicates (Q27): campaign-8 episodes used,0,1000,yes,,perturb_rep/D0_status.csv
+2,"perturb S3 other-noise correlation with original replicates, 0 (re-run)","0.461 [init 0.382, 0.521] (scenes 500)","0.459 [init 0.380, 0.520] (scenes 500)",yes,,perturb/S3_different_noise.csv
+2,"perturb S3 same, minus exact-replicate correlation, 0 (re-run)","-0.032 [init -0.094, +0.023] [task -0.073, +0.015] (scenes 500)","-0.035 [init -0.096, +0.021] [task -0.075, +0.010] (scenes 500)",yes,,perturb/S3_different_noise.csv
+2,"perturb S2 same-noise outcome flips vs level 0, 0.1 mm, %","15.2 [init 12.4, 18.2] [task 9.0, 21.8] (scenes 500)","15.8 [init 12.8, 18.8] [task 9.8, 22.4] (scenes 500)",yes,,perturb/S2_same_noise.csv
+2,"perturb S3 other-noise correlation with original replicates, 0.1 mm","0.450 [init 0.369, 0.516] (scenes 500)","0.439 [init 0.359, 0.506] (scenes 500)",yes,,perturb/S3_different_noise.csv
+2,"perturb S3 same, minus exact-replicate correlation, 0.1 mm","-0.043 [init -0.111, +0.019] [task -0.177, +0.063] (scenes 500)","-0.054 [init -0.122, +0.009] [task -0.183, +0.050] (scenes 500)",yes,,perturb/S3_different_noise.csv
+2,"perturb S2 same-noise outcome flips vs level 0, 1 mm, %","20.4 [init 17.0, 23.8] [task 14.6, 26.2] (scenes 500)","20.4 [init 17.0, 23.8] [task 15.0, 25.6] (scenes 500)",no,,perturb/S2_same_noise.csv
+2,"perturb S3 other-noise correlation with original replicates, 1 mm","0.361 [init 0.280, 0.429] (scenes 500)","0.355 [init 0.275, 0.423] (scenes 500)",yes,,perturb/S3_different_noise.csv
+2,"perturb S3 same, minus exact-replicate correlation, 1 mm","-0.133 [init -0.206, -0.066] [task -0.239, -0.056] (scenes 500)","-0.139 [init -0.212, -0.071] [task -0.244, -0.063] (scenes 500)",yes,,perturb/S3_different_noise.csv
+2,"perturb S2 same-noise outcome flips vs level 0, 3 mm, %","25.0 [init 21.4, 28.6] [task 16.0, 33.2] (scenes 500)","25.0 [init 21.4, 28.6] [task 16.2, 33.0] (scenes 500)",no,,perturb/S2_same_noise.csv
+2,"perturb S3 other-noise correlation with original replicates, 3 mm","0.216 [init 0.132, 0.291] (scenes 500)","0.213 [init 0.130, 0.289] (scenes 500)",yes,,perturb/S3_different_noise.csv
+2,"perturb S3 same, minus exact-replicate correlation, 3 mm","-0.278 [init -0.365, -0.193] [task -0.364, -0.201] (scenes 500)","-0.281 [init -0.368, -0.196] [task -0.364, -0.208] (scenes 500)",yes,,perturb/S3_different_noise.csv
+2,"perturb S2 same-noise outcome flips vs level 0, 10 mm, %","27.2 [init 23.6, 30.8] [task 18.6, 35.6] (scenes 500)","27.2 [init 23.6, 30.8] [task 18.6, 35.6] (scenes 500)",no,,perturb/S2_same_noise.csv
+2,"perturb S3 other-noise correlation with original replicates, 10 mm","0.178 [init 0.090, 0.251] (scenes 500)","0.175 [init 0.089, 0.248] (scenes 500)",yes,,perturb/S3_different_noise.csv
+2,"perturb S3 same, minus exact-replicate correlation, 10 mm","-0.316 [init -0.405, -0.233] [task -0.462, -0.201] (scenes 500)","-0.319 [init -0.406, -0.238] [task -0.464, -0.204] (scenes 500)",yes,,perturb/S3_different_noise.csv
+2,"perturb S2 fresh-noise flips (level 0 vs seeds 2-5), %","18.5 [init 16.2, 20.9] [task 11.7, 25.3] (scenes 500)","18.7 [init 16.4, 21.1] [task 12.0, 25.3] (scenes 500)",yes,,perturb/S2_same_noise.csv
+2,"perturb S4 one rollout from the level-0 (re-run) scene as predictor (m = 1), AUROC %","73.7 [init 70.0, 77.1] [task 68.8, 79.0] (scenes 500, n_pairs 4214)","73.5 [init 69.8, 76.9] [task 68.7, 78.6] (scenes 500, n_pairs 4254)",yes,,perturb/S4_replicate_reference.csv
+2,"perturb S4 one rollout from the level-0.1 mm scene as predictor (m = 1), AUROC %","74.4 [init 70.7, 78.1] [task 68.6, 82.0] (scenes 500, n_pairs 3804)","73.6 [init 69.8, 77.3] [task 68.2, 81.1] (scenes 500, n_pairs 3867)",yes,,perturb/S4_replicate_reference.csv
+2,"perturb S4 one rollout from the level-1 mm scene as predictor (m = 1), AUROC %","68.7 [init 65.0, 72.4] [task 62.8, 73.1] (scenes 500, n_pairs 4256)","68.4 [init 64.6, 72.2] [task 62.7, 72.9] (scenes 500, n_pairs 4256)",yes,,perturb/S4_replicate_reference.csv
+2,"perturb S4 one rollout from the level-3 mm scene as predictor (m = 1), AUROC %","61.5 [init 57.5, 65.7] [task 57.7, 66.9] (scenes 500, n_pairs 4099)","61.3 [init 57.4, 65.5] [task 57.6, 66.5] (scenes 500, n_pairs 4099)",yes,,perturb/S4_replicate_reference.csv
+2,"perturb S4 one rollout from the level-10 mm scene as predictor (m = 1), AUROC %","59.0 [init 54.8, 63.0] [task 51.8, 63.3] (scenes 500, n_pairs 4390)","58.8 [init 54.7, 62.8] [task 51.6, 63.2] (scenes 500, n_pairs 4390)",yes,,perturb/S4_replicate_reference.csv
+2,"sensor N1 failure rate noisy - clean (matched), points","-0.2 [init -2.3, +1.9] [task -2.0, +1.5] (scenes 500)","-0.1 [init -2.1, +2.0] [task -1.9, +1.7] (scenes 500)",yes,,sensor/N1_failure_rate.csv
+2,"sensor N1 failure rate noisy, %","30.9 [init 28.0, 33.7] [task 19.3, 42.6] (scenes 500)","30.9 [init 28.0, 33.7] [task 19.3, 42.6] (scenes 500)",no,,sensor/N1_failure_rate.csv
+2,"sensor N2 same-noise outcome flips with image noise, %","16.9 [init 14.7, 19.2] [task 11.0, 22.7] (scenes 500, pairs 1500)","16.9 [init 14.7, 19.2] [task 11.0, 22.7] (scenes 500, pairs 1500)",no,,sensor/N2_same_noise.csv
+2,"sensor N2 new-noise-seed flips (same scenes), %","18.4 [init 16.4, 20.5] [task 12.3, 24.6] (scenes 500, pairs 1500)","18.5 [init 16.4, 20.5] [task 12.3, 24.6] (scenes 500, pairs 1500)",yes,,sensor/N2_same_noise.csv
+2,"sensor N2 same-noise flips minus new-noise flips, points","-1.6 [init -3.4, +0.2] [task -2.7, -0.4] (scenes 500, pairs 1500)","-1.6 [init -3.4, +0.2] [task -2.7, -0.5] (scenes 500, pairs 1500)",no,,sensor/N2_same_noise.csv
+2,sensor N3 within-scene correlation among noisy rollouts,"0.452 [init 0.378, 0.516] [task 0.373, 0.552] (scenes 500, noisy_pairs 1500)","0.452 [init 0.378, 0.516] [task 0.373, 0.552] (scenes 500, noisy_pairs 1500)",no,,sensor/N3_icc.csv
+2,sensor N3 noisy minus clean (matched) correlation,"+0.004 [init -0.069, +0.082] [task -0.049, +0.051] (scenes 500, noisy_pairs 1500)","+0.004 [init -0.069, +0.081] [task -0.049, +0.051] (scenes 500, noisy_pairs 1500)",no,,sensor/N3_icc.csv
+2,"sensor N4 noisy x clean, same noise seed","0.522 [init 0.453, 0.577] (scenes 500, diff_pairs 6750)","0.522 [init 0.453, 0.577] (scenes 500, diff_pairs 6750)",no,,sensor/N4_cross.csv
+2,"sensor N4 noisy x clean, other noise seeds","0.460 [init 0.400, 0.510] (scenes 500, diff_pairs 6750)","0.459 [init 0.399, 0.509] (scenes 500, diff_pairs 6750)",yes,,sensor/N4_cross.csv
+2,sensor N4 other-noise minus clean-among,"-0.020 [init -0.054, +0.013] [task -0.075, +0.024] (scenes 500, diff_pairs 6750)","-0.020 [init -0.055, +0.013] [task -0.075, +0.023] (scenes 500, diff_pairs 6750)",no,,sensor/N4_cross.csv
+2,"replan S1 failure rate r5 - r10 (matched), points","+1.6 [init -0.9, +3.9] [task -2.3, +5.7] (scenes 500)","+1.7 [init -0.8, +4.1] [task -2.3, +6.0] (scenes 500)",yes,,replan/S1_failure_rate.csv
+2,"replan S1 failure rate r5, %","32.7 [init 29.7, 35.7] [task 19.5, 46.3] (scenes 500)","32.7 [init 29.7, 35.7] [task 19.5, 46.3] (scenes 500)",no,,replan/S1_failure_rate.csv
+2,"replan S2 within-scene correlation, r5","0.474 [init 0.393, 0.535] [task 0.420, 0.539] (scenes 500, r5_pairs 1500)","0.474 [init 0.393, 0.535] [task 0.420, 0.539] (scenes 500, r5_pairs 1500)",no,,replan/S2_icc.csv
+2,replan S2 r5 minus r10 (matched) correlation,"+0.026 [init -0.063, +0.113] [task -0.064, +0.107] (scenes 500, r5_pairs 1500)","+0.026 [init -0.063, +0.113] [task -0.064, +0.107] (scenes 500, r5_pairs 1500)",no,,replan/S2_icc.csv
+2,"replan S4 r5 x r10, same noise seed","0.409 [init 0.342, 0.464] (scenes 500, diff_pairs 6750)","0.405 [init 0.338, 0.461] (scenes 500, diff_pairs 6750)",yes,,replan/S4_cross_setting.csv
+2,"replan S4 r5 x r10, different noise seed","0.393 [init 0.331, 0.444] (scenes 500, diff_pairs 6750)","0.393 [init 0.332, 0.444] (scenes 500, diff_pairs 6750)",no,,replan/S4_cross_setting.csv
+2,replan S4 same-noise minus r10-among,"-0.071 [init -0.129, -0.012] [task -0.134, -0.005] (scenes 500, diff_pairs 6750)","-0.074 [init -0.134, -0.016] [task -0.135, -0.008] (scenes 500, diff_pairs 6750)",yes,,replan/S4_cross_setting.csv
+2,replan S4 different-noise minus r10-among,"-0.086 [init -0.135, -0.039] [task -0.128, -0.052] (scenes 500, diff_pairs 6750)","-0.086 [init -0.136, -0.039] [task -0.127, -0.052] (scenes 500, diff_pairs 6750)",no,,replan/S4_cross_setting.csv
+2,"perturb_rep D1 within displaced scene (3 rollouts, Q27 a)",empty file in the snapshot (0 campaign-8 episodes),"0.490 [init 0.413, 0.558] [task 0.406, 0.593]",new,,perturb_rep/D1_within.csv
+2,perturb_rep D1 within displaced minus within original (same seeds),empty file in the snapshot (0 campaign-8 episodes),"+0.042 [init -0.049, +0.132] [task +0.011, +0.093]",new,,perturb_rep/D1_within.csv
+2,"perturb_rep D2 displaced x original, different noise seed (Q27 b)","0.212 [init 0.128, 0.287] [task 0.161, 0.275] (scenes 500, diff_pairs 2250)","0.246 [init 0.175, 0.305] [task 0.216, 0.279] (scenes 500, diff_pairs 6750)",yes,,perturb_rep/D2_cross.csv
+2,"perturb_rep D2 displaced x original, same noise seed","0.253 [init 0.139, 0.349] (scenes 500, diff_pairs 2250)","0.257 [init 0.176, 0.322] (scenes 500, diff_pairs 6750)",yes,,perturb_rep/D2_cross.csv
+2,perturb_rep D2 different-seed cross minus original-among,"-0.267 [init -0.348, -0.183] [task -0.350, -0.189] (scenes 500, diff_pairs 2250)","-0.233 [init -0.302, -0.169] [task -0.291, -0.184] (scenes 500, diff_pairs 6750)",yes,,perturb_rep/D2_cross.csv
+2,perturb_rep D3 latent correlation (original all exact),empty file in the snapshot (0 campaign-8 episodes),"0.507 [init 0.380, 0.618] [task 0.461, 0.563]",new,,perturb_rep/D3_latent.csv

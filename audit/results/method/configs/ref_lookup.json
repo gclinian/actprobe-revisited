@@ -1,0 +1,8 @@
+{
+ "name": "ref_lookup",
+ "cls": "RefLookup",
+ "module": "method.variants.stats",
+ "direction": "ref",
+ "description": "lookup table = Laplace-shrunk per-task fit failure rate (C's task_prior); unseen: global rate",
+ "config": {}
+}

@@ -1,0 +1,22 @@
+{
+ "created": "2026-11-21 15:30:18 +0800",
+ "tests": [
+  {
+   "test": "scripts/c10_check_episodes.py on the renderer-free replay outputs: all checks pass, exit 0",
+   "ok": true,
+   "n_checks": 203,
+   "n_pass": 203
+  },
+  {
+   "test": "check script flags a modified control and two identical continuations (exit 1)",
+   "ok": true,
+   "n_fail": 5,
+   "first": [
+    "FAIL e_cream_cheese_box_in_the_basket|seed2|init44|c10q25|control: stored comparisons == recomputed {\"diff\": {\"c10_full_identical\": [true, false], \"c10_full_first_diff_call\": [null, 20], \"c10_full_actions_identical\": [true, false]}}",
+    "FAIL e_cream_cheese_box_in_the_basket|seed2|init44|c10q25|control: control == base record (whole episode) {\"first_diff_call\": 20, \"T\": 367, \"base_T\": 367}",
+    "FAIL the_cream_cheese_box_in_the_basket|seed2|init44|c10q25|cont1: meta key == plan key, c10 block present"
+   ]
+  }
+ ],
+ "all_ok": true
+}

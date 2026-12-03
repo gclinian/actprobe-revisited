@@ -1,0 +1,186 @@
+{
+ "info": {
+  "n_records": 3000,
+  "n_store": 3000,
+  "n_inE": 2750,
+  "n_campaign1_reset_index_not_init_mod10_plus1": 0,
+  "n_seed1_twins": 250
+ },
+ "selection_seed": 20261121,
+ "n_scenes_max": 200,
+ "m": 4,
+ "per_q": {
+  "0.25": {
+   "branch_call": 13,
+   "branch_step": 130,
+   "mixed_scenes": 188,
+   "qualifying_scenes": 188,
+   "selected_scenes": 188,
+   "base_rollouts": 376,
+   "episodes_continuations": 1504,
+   "episodes_controls": 40,
+   "per_task": {
+    "LIVING_ROOM_SCENE2_put_both_the_alphabet": {
+     "mixed": 21,
+     "qualifying": 21,
+     "selected": 21,
+     "continuations": 168
+    },
+    "LIVING_ROOM_SCENE2_put_both_the_cream_ch": {
+     "mixed": 12,
+     "qualifying": 12,
+     "selected": 12,
+     "continuations": 96
+    },
+    "KITCHEN_SCENE3_turn_on_the_stove_and_put": {
+     "mixed": 6,
+     "qualifying": 6,
+     "selected": 6,
+     "continuations": 48
+    },
+    "KITCHEN_SCENE4_put_the_black_bowl_in_the": {
+     "mixed": 5,
+     "qualifying": 5,
+     "selected": 5,
+     "continuations": 40
+    },
+    "LIVING_ROOM_SCENE5_put_the_white_mug_on_": {
+     "mixed": 34,
+     "qualifying": 34,
+     "selected": 34,
+     "continuations": 272
+    },
+    "STUDY_SCENE1_pick_up_the_book_and_place_": {
+     "mixed": 6,
+     "qualifying": 6,
+     "selected": 6,
+     "continuations": 48
+    },
+    "LIVING_ROOM_SCENE6_put_the_white_mug_on_": {
+     "mixed": 33,
+     "qualifying": 33,
+     "selected": 33,
+     "continuations": 264
+    },
+    "LIVING_ROOM_SCENE1_put_both_the_alphabet": {
+     "mixed": 23,
+     "qualifying": 23,
+     "selected": 23,
+     "continuations": 184
+    },
+    "KITCHEN_SCENE8_put_both_moka_pots_on_the": {
+     "mixed": 29,
+     "qualifying": 29,
+     "selected": 29,
+     "continuations": 232
+    },
+    "KITCHEN_SCENE6_put_the_yellow_and_white_": {
+     "mixed": 19,
+     "qualifying": 19,
+     "selected": 19,
+     "continuations": 152
+    }
+   },
+   "base_campaigns": {
+    "c1": 115,
+    "c2": 261
+   },
+   "base_success_T_median": 267.5
+  },
+  "0.5": {
+   "branch_call": 25,
+   "branch_step": 250,
+   "mixed_scenes": 188,
+   "qualifying_scenes": 139,
+   "selected_scenes": 139,
+   "base_rollouts": 278,
+   "episodes_continuations": 1112,
+   "episodes_controls": 40,
+   "per_task": {
+    "LIVING_ROOM_SCENE2_put_both_the_alphabet": {
+     "mixed": 21,
+     "qualifying": 21,
+     "selected": 21,
+     "continuations": 168
+    },
+    "LIVING_ROOM_SCENE2_put_both_the_cream_ch": {
+     "mixed": 12,
+     "qualifying": 8,
+     "selected": 8,
+     "continuations": 64
+    },
+    "KITCHEN_SCENE3_turn_on_the_stove_and_put": {
+     "mixed": 6,
+     "qualifying": 4,
+     "selected": 4,
+     "continuations": 32
+    },
+    "KITCHEN_SCENE4_put_the_black_bowl_in_the": {
+     "mixed": 5,
+     "qualifying": 5,
+     "selected": 5,
+     "continuations": 40
+    },
+    "LIVING_ROOM_SCENE5_put_the_white_mug_on_": {
+     "mixed": 34,
+     "qualifying": 16,
+     "selected": 16,
+     "continuations": 128
+    },
+    "STUDY_SCENE1_pick_up_the_book_and_place_": {
+     "mixed": 6,
+     "qualifying": 1,
+     "selected": 1,
+     "continuations": 8
+    },
+    "LIVING_ROOM_SCENE6_put_the_white_mug_on_": {
+     "mixed": 33,
+     "qualifying": 16,
+     "selected": 16,
+     "continuations": 128
+    },
+    "LIVING_ROOM_SCENE1_put_both_the_alphabet": {
+     "mixed": 23,
+     "qualifying": 21,
+     "selected": 21,
+     "continuations": 168
+    },
+    "KITCHEN_SCENE8_put_both_moka_pots_on_the": {
+     "mixed": 29,
+     "qualifying": 29,
+     "selected": 29,
+     "continuations": 232
+    },
+    "KITCHEN_SCENE6_put_the_yellow_and_white_": {
+     "mixed": 19,
+     "qualifying": 18,
+     "selected": 18,
+     "continuations": 144
+    }
+   },
+   "base_campaigns": {
+    "c1": 83,
+    "c2": 195
+   },
+   "base_success_T_median": 313.0
+  }
+ },
+ "shared_base_rollouts": 259,
+ "shared_scenes": 139,
+ "shared_pairs_identical": 120,
+ "controls": {
+  "n_bases": 40,
+  "pool": "shared",
+  "n_episodes": 80
+ },
+ "n_episodes": 2696,
+ "n_continuations": 2616,
+ "n_units": 654,
+ "reset_index_sources": {
+  "reconstructed": 114,
+  "plan": 456,
+  "rerun_extra": 84
+ },
+ "branch_seeds_distinct": true,
+ "branch_seed_collides_with_noise_seed_of_any_valid_L10_record": 0
+}

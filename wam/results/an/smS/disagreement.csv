@@ -1,0 +1,9 @@
+tag,outcome,measure,space,n_episodes,median,q25,q75,few,pair,s_steps_apart,H,overlap,chunks_available,status
+smS_env7,success,r_full,env7,348,0.0979896,0.0721374,0.224648,False,all,10,50,40,True,"complete, 500 of 500"
+smS_env7,success,r_ov8,env7,348,0.0645675,0.0576102,0.0748349,False,all,10,50,40,True,"complete, 500 of 500"
+smS_env7,success,r_full,env6,348,0.137405,0.120828,0.164673,False,all,10,50,40,True,"complete, 500 of 500"
+smS_env7,success,r_ov8,env6,348,0.13669,0.119653,0.160548,False,all,10,50,40,True,"complete, 500 of 500"
+smS_env7,failure,r_full,env7,152,0.80612,0.317573,0.94903,False,all,10,50,40,True,"complete, 500 of 500"
+smS_env7,failure,r_ov8,env7,152,0.219531,0.131694,0.481143,False,all,10,50,40,True,"complete, 500 of 500"
+smS_env7,failure,r_full,env6,152,0.84646,0.460389,1.38186,False,all,10,50,40,True,"complete, 500 of 500"
+smS_env7,failure,r_ov8,env6,152,0.514879,0.380879,0.754863,False,all,10,50,40,True,"complete, 500 of 500"

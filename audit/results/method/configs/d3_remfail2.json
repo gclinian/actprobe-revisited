@@ -1,0 +1,37 @@
+{
+ "name": "d3_remfail2",
+ "cls": "HazardModel",
+ "module": "method.variants.learned",
+ "direction": "D3",
+ "description": "same hazard; evidence = log P(no success until the step limit | covariates frozen at t)",
+ "config": {
+  "which": "two",
+  "ops": [
+   "cum",
+   "mean",
+   "max",
+   "last",
+   "slope"
+  ],
+  "std": "both",
+  "k": 5.0,
+  "time_feats": true,
+  "learner": "lr",
+  "loss": "pooled",
+  "l2": 1.0,
+  "max_rows": 60000,
+  "n_pairs": 60000,
+  "compose": "platt",
+  "K": 3,
+  "mono": true,
+  "gbt": {
+   "max_iter": 150,
+   "learning_rate": 0.05,
+   "max_leaf_nodes": 15,
+   "min_samples_leaf": 200,
+   "l2_regularization": 1.0
+  },
+  "evidence": "remfail",
+  "time_basis": true
+ }
+}

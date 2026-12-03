@@ -1,0 +1,222 @@
+{
+ "experiment": "E2",
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "data": "<AUDIT_ROOT>/data/safe/pi0fast_libero10",
+ "test_splits": [
+  "val_seen",
+  "val_unseen"
+ ],
+ "hs_choice": {
+  "member": "pre_mahala",
+  "rule": "highest mean over 6 (seed, protocol) cells of cross-fitted same-task still-running AUROC q .25 inside SAFE's train split",
+  "dev_means": {
+   "pre_safe_lstm": 0.6119140605206811,
+   "pre_safe_mlp": 0.5806178997110593,
+   "pre_mahala": 0.6268563200925358,
+   "hs_pca_gbt": 0.5650993188293042
+  }
+ },
+ "method_rows": {
+  "stack_shrunk": {
+   "members": [
+    "cons",
+    "gbt",
+    "self"
+   ],
+   "role": "method without hidden-state member"
+  },
+  "stack_shrunk_hs": {
+   "members": [
+    "cons",
+    "gbt",
+    "self",
+    "pre_mahala"
+   ],
+   "role": "FROZEN METHOD (with hidden-state member)"
+  },
+  "stack_lstm_target": {
+   "members": [
+    "pre_safe_lstm",
+    "cons",
+    "gbt",
+    "self",
+    "pre_mahala"
+   ],
+   "role": "VARIANT: shrinkage target SAFE-LSTM (not the frozen method)"
+  }
+ },
+ "stack_class": "method_safe.members.StackShrunkSafe (= method.variants.v2.StackShrunk, defaults: K=3, n_pairs=30000, lams=(0,10,100,1000,10000))",
+ "members": {
+  "cons": {
+   "name": "cons",
+   "cls": "Consistency",
+   "config": {}
+  },
+  "gbt": {
+   "name": "gbt",
+   "cls": "d1_gbt_all_tstd",
+   "config": {
+    "which": "all",
+    "ops": [
+     "cum",
+     "mean",
+     "max",
+     "last"
+    ],
+    "std": "both",
+    "k": 5.0,
+    "time_feats": true,
+    "learner": "gbt",
+    "loss": "balanced",
+    "l2": 1.0,
+    "max_rows": 40000,
+    "n_pairs": 60000,
+    "compose": "none",
+    "K": 2,
+    "mono": true,
+    "gbt": {
+     "max_iter": 150,
+     "learning_rate": 0.05,
+     "max_leaf_nodes": 15,
+     "min_samples_leaf": 200,
+     "l2_regularization": 1.0
+    }
+   }
+  },
+  "self": {
+   "name": "self",
+   "cls": "d7_self_tce",
+   "config": {
+    "compose": "none",
+    "kk": 3,
+    "which": "two"
+   }
+  },
+  "pre_safe_lstm": {
+   "name": "pre_safe_lstm",
+   "cls": "Precomputed",
+   "config": {
+    "model": "safe_lstm"
+   }
+  },
+  "pre_safe_mlp": {
+   "name": "pre_safe_mlp",
+   "cls": "Precomputed",
+   "config": {
+    "model": "safe_mlp"
+   }
+  },
+  "pre_mahala": {
+   "name": "pre_mahala",
+   "cls": "Precomputed",
+   "config": {
+    "model": "mahala"
+   }
+  },
+  "hs_pca_gbt": {
+   "name": "hs_pca_gbt",
+   "cls": "HSPcaGBT",
+   "config": {
+    "which": "all",
+    "ops": [
+     "cum",
+     "mean",
+     "max",
+     "last"
+    ],
+    "std": "both",
+    "k": 5.0,
+    "time_feats": true,
+    "learner": "gbt",
+    "loss": "balanced",
+    "l2": 1.0,
+    "max_rows": 40000,
+    "n_pairs": 60000,
+    "compose": "none",
+    "K": 2,
+    "mono": false,
+    "gbt": {
+     "max_iter": 150,
+     "learning_rate": 0.05,
+     "max_leaf_nodes": 15,
+     "min_samples_leaf": 200,
+     "l2_regularization": 1.0
+    },
+    "n_pc": 8,
+    "n_pc_dist": 32,
+    "feat": "pre_logits",
+    "pool": "mean"
+   }
+  }
+ },
+ "baselines": {
+  "safe_lstm": "<AUDIT_ROOT>/results/safe_own/train/lstm_encoded_mean",
+  "safe_mlp": "<AUDIT_ROOT>/results/safe_own/sweep_mlp/indep_pre_logits_1.0_lr1e-4_reg1e-2",
+  "mahala": "<AUDIT_ROOT>/results/safe_own/sweep_mahala/embed-mahala_pre_logits_mean_cumsumfalse"
+ },
+ "safe_train_args": {
+  "safe_lstm": [
+   "--feat",
+   "encoded",
+   "--pool",
+   "mean",
+   "--model",
+   "lstm",
+   "--lr",
+   "3e-4",
+   "--lambda_reg",
+   "1e-2"
+  ],
+  "safe_mlp": [
+   "--feat",
+   "pre_logits",
+   "--pool",
+   "1.0",
+   "--model",
+   "indep",
+   "--lr",
+   "1e-4",
+   "--lambda_reg",
+   "1e-2"
+  ],
+  "mahala": [
+   "--feat",
+   "pre_logits",
+   "--pool",
+   "mean",
+   "--model",
+   "embed",
+   "--lr",
+   "1e-3",
+   "--lambda_reg",
+   "1.0",
+   "--distance",
+   "mahala",
+   "--cumsum",
+   "false"
+  ]
+ },
+ "metrics": {
+  "paper": "SAFE eval_scores_roc_prc falert_early_roc_auc",
+  "run_q": [
+   0.25,
+   0.5
+  ],
+  "T_g": "longest rollout per task",
+  "fcp": {
+   "alpha": 0.2,
+   "calibration": "val_seen successes (SAFE's / round 4's procedure)"
+  },
+  "bootstrap": {
+   "nb": 2000,
+   "over": [
+    "rollout",
+    "task"
+   ]
+  }
+ }
+}

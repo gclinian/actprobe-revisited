@@ -1,0 +1,10 @@
+{
+ "name": "ref_stac",
+ "cls": "RefSTAC",
+ "module": "method.variants.stats",
+ "direction": "ref",
+ "description": "STAC-Single = cumsum of the chunk error (C's stac_cumsum)",
+ "config": {
+  "compose": "none"
+ }
+}

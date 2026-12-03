@@ -1,0 +1,17 @@
+{
+ "name": "d2_cusum_tce_acm",
+ "cls": "CUSUM",
+ "module": "method.variants.stats",
+ "direction": "D2",
+ "description": "CUSUM of standardised chunk error + two-sided CUSUM of standardised action magnitude",
+ "config": {
+  "compose": "platt",
+  "ref": "task",
+  "k": 5.0,
+  "cols": [
+   "tce",
+   "acm"
+  ],
+  "kappa": 0.5
+ }
+}

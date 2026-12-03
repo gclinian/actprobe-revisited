@@ -1,0 +1,651 @@
+rule,budget,mode,fold,params
+R0,0.025,perfold,seen_0,nothing
+R0,0.025,perfold,seen_1,timer a=0.01
+R0,0.025,perfold,seen_2,timer a=0.05
+R0,0.025,perfold,seen_3,timer a=0.01
+R0,0.025,perfold,seen_4,timer a=0.02
+R0,0.025,pooled,seen_0,timer a=0.01
+R0,0.025,pooled,seen_1,timer a=0.01
+R0,0.025,pooled,seen_2,timer a=0.01
+R0,0.025,pooled,seen_3,timer a=0.01
+R0,0.025,pooled,seen_4,timer a=0.01
+R0,0.05,perfold,seen_0,gate c=0.6061
+R0,0.05,perfold,seen_1,timer a=0.05
+R0,0.05,perfold,seen_2,timer a=0.1
+R0,0.05,perfold,seen_3,timer a=0.01
+R0,0.05,perfold,seen_4,timer a=0.02
+R0,0.05,pooled,seen_0,gate c=0.6452
+R0,0.05,pooled,seen_1,gate c=0.6452
+R0,0.05,pooled,seen_2,gate c=0.6452
+R0,0.05,pooled,seen_3,gate c=0.6452
+R0,0.05,pooled,seen_4,gate c=0.6452
+R0,0.075,perfold,seen_0,gate c=0.6061
+R0,0.075,perfold,seen_1,gate c=0.6989
+R0,0.075,perfold,seen_2,gate c=0.6452 + timer a=0.05
+R0,0.075,perfold,seen_3,gate c=0.6559
+R0,0.075,perfold,seen_4,gate c=0.6771 + timer a=0.02
+R0,0.075,pooled,seen_0,gate c=0.6061 + timer a=0.01
+R0,0.075,pooled,seen_1,gate c=0.6061 + timer a=0.01
+R0,0.075,pooled,seen_2,gate c=0.6061 + timer a=0.01
+R0,0.075,pooled,seen_3,gate c=0.6061 + timer a=0.01
+R0,0.075,pooled,seen_4,gate c=0.6061 + timer a=0.01
+R0,0.1,perfold,seen_0,gate c=0.6061 + timer a=0.01
+R0,0.1,perfold,seen_1,gate c=0.6989 + timer a=0.02
+R0,0.1,perfold,seen_2,gate c=0.5625 + timer a=0.01
+R0,0.1,perfold,seen_3,gate c=0.6559 + timer a=0.01
+R0,0.1,perfold,seen_4,gate c=0.6771 + timer a=0.02
+R0,0.1,pooled,seen_0,gate c=0.5859 + timer a=0.01
+R0,0.1,pooled,seen_1,gate c=0.5859 + timer a=0.01
+R0,0.1,pooled,seen_2,gate c=0.5859 + timer a=0.01
+R0,0.1,pooled,seen_3,gate c=0.5859 + timer a=0.01
+R0,0.1,pooled,seen_4,gate c=0.5859 + timer a=0.01
+R0,0.15,perfold,seen_0,gate c=0.5859 + timer a=0.01
+R0,0.15,perfold,seen_1,gate c=0.5938 + timer a=0.01
+R0,0.15,perfold,seen_2,gate c=0.5625 + timer a=0.1
+R0,0.15,perfold,seen_3,gate c=0.6559 + timer a=0.05
+R0,0.15,perfold,seen_4,gate c=0.5806 + timer a=0.02
+R0,0.15,pooled,seen_0,gate c=0.6061 + timer a=0.1
+R0,0.15,pooled,seen_1,gate c=0.6061 + timer a=0.1
+R0,0.15,pooled,seen_2,gate c=0.6061 + timer a=0.1
+R0,0.15,pooled,seen_3,gate c=0.6061 + timer a=0.1
+R0,0.15,pooled,seen_4,gate c=0.6061 + timer a=0.1
+R1,0.025,perfold,seen_0,det a=0.02
+R1,0.025,perfold,seen_1,det a=0.02
+R1,0.025,perfold,seen_2,det a=0.02
+R1,0.025,perfold,seen_3,det a=0.02
+R1,0.025,perfold,seen_4,det a=0.02
+R1,0.025,pooled,seen_0,det a=0.02
+R1,0.025,pooled,seen_1,det a=0.02
+R1,0.025,pooled,seen_2,det a=0.02
+R1,0.025,pooled,seen_3,det a=0.02
+R1,0.025,pooled,seen_4,det a=0.02
+R1,0.05,perfold,seen_0,det a=0.05
+R1,0.05,perfold,seen_1,det a=0.05
+R1,0.05,perfold,seen_2,det a=0.05
+R1,0.05,perfold,seen_3,det a=0.05
+R1,0.05,perfold,seen_4,det a=0.05
+R1,0.05,pooled,seen_0,det a=0.05
+R1,0.05,pooled,seen_1,det a=0.05
+R1,0.05,pooled,seen_2,det a=0.05
+R1,0.05,pooled,seen_3,det a=0.05
+R1,0.05,pooled,seen_4,det a=0.05
+R1,0.075,perfold,seen_0,det a=0.05
+R1,0.075,perfold,seen_1,det a=0.05
+R1,0.075,perfold,seen_2,det a=0.05
+R1,0.075,perfold,seen_3,det a=0.05
+R1,0.075,perfold,seen_4,det a=0.05
+R1,0.075,pooled,seen_0,det a=0.05
+R1,0.075,pooled,seen_1,det a=0.05
+R1,0.075,pooled,seen_2,det a=0.05
+R1,0.075,pooled,seen_3,det a=0.05
+R1,0.075,pooled,seen_4,det a=0.05
+R1,0.1,perfold,seen_0,det a=0.1
+R1,0.1,perfold,seen_1,det a=0.1
+R1,0.1,perfold,seen_2,det a=0.1
+R1,0.1,perfold,seen_3,det a=0.1
+R1,0.1,perfold,seen_4,det a=0.1
+R1,0.1,pooled,seen_0,det a=0.1
+R1,0.1,pooled,seen_1,det a=0.1
+R1,0.1,pooled,seen_2,det a=0.1
+R1,0.1,pooled,seen_3,det a=0.1
+R1,0.1,pooled,seen_4,det a=0.1
+R1,0.15,perfold,seen_0,det a=0.15
+R1,0.15,perfold,seen_1,det a=0.15
+R1,0.15,perfold,seen_2,det a=0.15
+R1,0.15,perfold,seen_3,det a=0.15
+R1,0.15,perfold,seen_4,det a=0.15
+R1,0.15,pooled,seen_0,det a=0.15
+R1,0.15,pooled,seen_1,det a=0.15
+R1,0.15,pooled,seen_2,det a=0.15
+R1,0.15,pooled,seen_3,det a=0.15
+R1,0.15,pooled,seen_4,det a=0.15
+R1b,0.025,perfold,seen_0,det a=0.02
+R1b,0.025,perfold,seen_1,det a=0.02
+R1b,0.025,perfold,seen_2,det a=0.02
+R1b,0.025,perfold,seen_3,det a=0.02
+R1b,0.025,perfold,seen_4,det a=0.02
+R1b,0.025,pooled,seen_0,det a=0.02
+R1b,0.025,pooled,seen_1,det a=0.02
+R1b,0.025,pooled,seen_2,det a=0.02
+R1b,0.025,pooled,seen_3,det a=0.02
+R1b,0.025,pooled,seen_4,det a=0.02
+R1b,0.05,perfold,seen_0,det a=0.05
+R1b,0.05,perfold,seen_1,det a=0.05
+R1b,0.05,perfold,seen_2,det a=0.05
+R1b,0.05,perfold,seen_3,det a=0.05
+R1b,0.05,perfold,seen_4,det a=0.05
+R1b,0.05,pooled,seen_0,det a=0.05
+R1b,0.05,pooled,seen_1,det a=0.05
+R1b,0.05,pooled,seen_2,det a=0.05
+R1b,0.05,pooled,seen_3,det a=0.05
+R1b,0.05,pooled,seen_4,det a=0.05
+R1b,0.075,perfold,seen_0,det a=0.025 + timer a=0.025
+R1b,0.075,perfold,seen_1,det a=0.05 + timer a=0.05
+R1b,0.075,perfold,seen_2,gate c=0.6452 + det a=0.02
+R1b,0.075,perfold,seen_3,det a=0.05
+R1b,0.075,perfold,seen_4,gate c=0.6771 + det a=0.02
+R1b,0.075,pooled,seen_0,gate c=0.6771 + det a=0.05
+R1b,0.075,pooled,seen_1,gate c=0.6771 + det a=0.05
+R1b,0.075,pooled,seen_2,gate c=0.6771 + det a=0.05
+R1b,0.075,pooled,seen_3,gate c=0.6771 + det a=0.05
+R1b,0.075,pooled,seen_4,gate c=0.6771 + det a=0.05
+R1b,0.1,perfold,seen_0,gate c=0.6061 + det a=0.05
+R1b,0.1,perfold,seen_1,det a=0.1
+R1b,0.1,perfold,seen_2,gate c=0.5625 + det a=0.01
+R1b,0.1,perfold,seen_3,det a=0.1
+R1b,0.1,perfold,seen_4,det a=0.075 + timer a=0.075
+R1b,0.1,pooled,seen_0,gate c=0.6061 + det a=0.05
+R1b,0.1,pooled,seen_1,gate c=0.6061 + det a=0.05
+R1b,0.1,pooled,seen_2,gate c=0.6061 + det a=0.05
+R1b,0.1,pooled,seen_3,gate c=0.6061 + det a=0.05
+R1b,0.1,pooled,seen_4,gate c=0.6061 + det a=0.05
+R1b,0.15,perfold,seen_0,gate c=0.5859 + det a=0.05
+R1b,0.15,perfold,seen_1,gate c=0.5938 + det a=0.02
+R1b,0.15,perfold,seen_2,gate c=0.5625 + det a=0.05 + timer a=0.05
+R1b,0.15,perfold,seen_3,det a=0.15
+R1b,0.15,perfold,seen_4,det a=0.15
+R1b,0.15,pooled,seen_0,gate c=0.6061 + det a=0.1
+R1b,0.15,pooled,seen_1,gate c=0.6061 + det a=0.1
+R1b,0.15,pooled,seen_2,gate c=0.6061 + det a=0.1
+R1b,0.15,pooled,seen_3,gate c=0.6061 + det a=0.1
+R1b,0.15,pooled,seen_4,gate c=0.6061 + det a=0.1
+R2,0.025,perfold,seen_0,none feasible
+R2,0.025,perfold,seen_1,none feasible
+R2,0.025,perfold,seen_2,none feasible
+R2,0.025,perfold,seen_3,none feasible
+R2,0.025,perfold,seen_4,none feasible
+R2,0.025,pooled,seen_0,none feasible
+R2,0.025,pooled,seen_1,none feasible
+R2,0.025,pooled,seen_2,none feasible
+R2,0.025,pooled,seen_3,none feasible
+R2,0.025,pooled,seen_4,none feasible
+R2,0.05,perfold,seen_0,none feasible
+R2,0.05,perfold,seen_1,none feasible
+R2,0.05,perfold,seen_2,rep k>=2
+R2,0.05,perfold,seen_3,rep k>=2
+R2,0.05,perfold,seen_4,rep k>=2
+R2,0.05,pooled,seen_0,rep k>=2
+R2,0.05,pooled,seen_1,rep k>=2
+R2,0.05,pooled,seen_2,rep k>=2
+R2,0.05,pooled,seen_3,rep k>=2
+R2,0.05,pooled,seen_4,rep k>=2
+R2,0.075,perfold,seen_0,rep k>=2
+R2,0.075,perfold,seen_1,rep k>=2
+R2,0.075,perfold,seen_2,rep k>=2
+R2,0.075,perfold,seen_3,rep k>=2
+R2,0.075,perfold,seen_4,rep k>=2
+R2,0.075,pooled,seen_0,rep k>=2
+R2,0.075,pooled,seen_1,rep k>=2
+R2,0.075,pooled,seen_2,rep k>=2
+R2,0.075,pooled,seen_3,rep k>=2
+R2,0.075,pooled,seen_4,rep k>=2
+R2,0.1,perfold,seen_0,rep k>=2
+R2,0.1,perfold,seen_1,rep k>=2
+R2,0.1,perfold,seen_2,rep k>=2
+R2,0.1,perfold,seen_3,rep k>=2
+R2,0.1,perfold,seen_4,rep k>=2
+R2,0.1,pooled,seen_0,rep k>=2
+R2,0.1,pooled,seen_1,rep k>=2
+R2,0.1,pooled,seen_2,rep k>=2
+R2,0.1,pooled,seen_3,rep k>=2
+R2,0.1,pooled,seen_4,rep k>=2
+R2,0.15,perfold,seen_0,rep k>=2
+R2,0.15,perfold,seen_1,rep k>=2
+R2,0.15,perfold,seen_2,rep k>=2
+R2,0.15,perfold,seen_3,rep k>=2
+R2,0.15,perfold,seen_4,rep k>=2
+R2,0.15,pooled,seen_0,rep k>=2
+R2,0.15,pooled,seen_1,rep k>=2
+R2,0.15,pooled,seen_2,rep k>=2
+R2,0.15,pooled,seen_3,rep k>=2
+R2,0.15,pooled,seen_4,rep k>=2
+R3,0.025,perfold,seen_0,det a=0.02
+R3,0.025,perfold,seen_1,det a=0.02
+R3,0.025,perfold,seen_2,det a=0.02
+R3,0.025,perfold,seen_3,det a=0.02
+R3,0.025,perfold,seen_4,det a=0.02
+R3,0.025,pooled,seen_0,det a=0.02
+R3,0.025,pooled,seen_1,det a=0.02
+R3,0.025,pooled,seen_2,det a=0.02
+R3,0.025,pooled,seen_3,det a=0.02
+R3,0.025,pooled,seen_4,det a=0.02
+R3,0.05,perfold,seen_0,det a=0.05
+R3,0.05,perfold,seen_1,det a=0.05
+R3,0.05,perfold,seen_2,rep k>=2 + det a=0.01 + timer a=0.01
+R3,0.05,perfold,seen_3,rep k>=2
+R3,0.05,perfold,seen_4,rep k>=2 + timer a=0.02
+R3,0.05,pooled,seen_0,rep k>=2
+R3,0.05,pooled,seen_1,rep k>=2
+R3,0.05,pooled,seen_2,rep k>=2
+R3,0.05,pooled,seen_3,rep k>=2
+R3,0.05,pooled,seen_4,rep k>=2
+R3,0.075,perfold,seen_0,rep k>=2 + det a=0.01
+R3,0.075,perfold,seen_1,rep k>=2 + det a=0.005 + timer a=0.005
+R3,0.075,perfold,seen_2,rep k>=2 + det a=0.025 + timer a=0.025
+R3,0.075,perfold,seen_3,rep k>=2 + det a=0.02
+R3,0.075,perfold,seen_4,rep k>=2 + det a=0.025 + timer a=0.025
+R3,0.075,pooled,seen_0,rep k>=2 + det a=0.02
+R3,0.075,pooled,seen_1,rep k>=2 + det a=0.02
+R3,0.075,pooled,seen_2,rep k>=2 + det a=0.02
+R3,0.075,pooled,seen_3,rep k>=2 + det a=0.02
+R3,0.075,pooled,seen_4,rep k>=2 + det a=0.02
+R3,0.1,perfold,seen_0,rep k>=2 + det a=0.01 + timer a=0.01
+R3,0.1,perfold,seen_1,rep k>=2 + det a=0.025 + timer a=0.025
+R3,0.1,perfold,seen_2,rep k>=2 + gate c=0.6452 + det a=0.01 + timer a=0.01
+R3,0.1,perfold,seen_3,rep k>=2 + det a=0.05
+R3,0.1,perfold,seen_4,rep k>=2 + det a=0.05 + timer a=0.05
+R3,0.1,pooled,seen_0,rep k>=2 + gate c=0.6989 + det a=0.05
+R3,0.1,pooled,seen_1,rep k>=2 + gate c=0.6989 + det a=0.05
+R3,0.1,pooled,seen_2,rep k>=2 + gate c=0.6989 + det a=0.05
+R3,0.1,pooled,seen_3,rep k>=2 + gate c=0.6989 + det a=0.05
+R3,0.1,pooled,seen_4,rep k>=2 + gate c=0.6989 + det a=0.05
+R3,0.15,perfold,seen_0,rep k>=2 + det a=0.1
+R3,0.15,perfold,seen_1,rep k>=2 + det a=0.05 + timer a=0.05
+R3,0.15,perfold,seen_2,rep k>=2 + gate c=0.5625 + det a=0.01 + timer a=0.01
+R3,0.15,perfold,seen_3,rep k>=2 + det a=0.05 + timer a=0.05
+R3,0.15,perfold,seen_4,rep k>=2 + gate c=0.6771 + det a=0.05 + timer a=0.05
+R3,0.15,pooled,seen_0,rep k>=2 + det a=0.075 + timer a=0.075
+R3,0.15,pooled,seen_1,rep k>=2 + det a=0.075 + timer a=0.075
+R3,0.15,pooled,seen_2,rep k>=2 + det a=0.075 + timer a=0.075
+R3,0.15,pooled,seen_3,rep k>=2 + det a=0.075 + timer a=0.075
+R3,0.15,pooled,seen_4,rep k>=2 + det a=0.075 + timer a=0.075
+R1_P,0.025,perfold,seen_0,det a=0.02
+R1_P,0.025,perfold,seen_1,det a=0.02
+R1_P,0.025,perfold,seen_2,det a=0.02
+R1_P,0.025,perfold,seen_3,det a=0.02
+R1_P,0.025,perfold,seen_4,det a=0.02
+R1_P,0.025,pooled,seen_0,det a=0.02
+R1_P,0.025,pooled,seen_1,det a=0.02
+R1_P,0.025,pooled,seen_2,det a=0.02
+R1_P,0.025,pooled,seen_3,det a=0.02
+R1_P,0.025,pooled,seen_4,det a=0.02
+R1_P,0.05,perfold,seen_0,det a=0.05
+R1_P,0.05,perfold,seen_1,det a=0.05
+R1_P,0.05,perfold,seen_2,det a=0.05
+R1_P,0.05,perfold,seen_3,det a=0.05
+R1_P,0.05,perfold,seen_4,det a=0.05
+R1_P,0.05,pooled,seen_0,det a=0.05
+R1_P,0.05,pooled,seen_1,det a=0.05
+R1_P,0.05,pooled,seen_2,det a=0.05
+R1_P,0.05,pooled,seen_3,det a=0.05
+R1_P,0.05,pooled,seen_4,det a=0.05
+R1_P,0.075,perfold,seen_0,det a=0.05
+R1_P,0.075,perfold,seen_1,det a=0.05
+R1_P,0.075,perfold,seen_2,det a=0.05
+R1_P,0.075,perfold,seen_3,det a=0.05
+R1_P,0.075,perfold,seen_4,det a=0.05
+R1_P,0.075,pooled,seen_0,det a=0.05
+R1_P,0.075,pooled,seen_1,det a=0.05
+R1_P,0.075,pooled,seen_2,det a=0.05
+R1_P,0.075,pooled,seen_3,det a=0.05
+R1_P,0.075,pooled,seen_4,det a=0.05
+R1_P,0.1,perfold,seen_0,det a=0.1
+R1_P,0.1,perfold,seen_1,det a=0.1
+R1_P,0.1,perfold,seen_2,det a=0.1
+R1_P,0.1,perfold,seen_3,det a=0.1
+R1_P,0.1,perfold,seen_4,det a=0.1
+R1_P,0.1,pooled,seen_0,det a=0.1
+R1_P,0.1,pooled,seen_1,det a=0.1
+R1_P,0.1,pooled,seen_2,det a=0.1
+R1_P,0.1,pooled,seen_3,det a=0.1
+R1_P,0.1,pooled,seen_4,det a=0.1
+R1_P,0.15,perfold,seen_0,det a=0.15
+R1_P,0.15,perfold,seen_1,det a=0.15
+R1_P,0.15,perfold,seen_2,det a=0.15
+R1_P,0.15,perfold,seen_3,det a=0.15
+R1_P,0.15,perfold,seen_4,det a=0.15
+R1_P,0.15,pooled,seen_0,det a=0.15
+R1_P,0.15,pooled,seen_1,det a=0.15
+R1_P,0.15,pooled,seen_2,det a=0.15
+R1_P,0.15,pooled,seen_3,det a=0.15
+R1_P,0.15,pooled,seen_4,det a=0.15
+R1b_P,0.025,perfold,seen_0,det a=0.02
+R1b_P,0.025,perfold,seen_1,det a=0.02
+R1b_P,0.025,perfold,seen_2,det a=0.02
+R1b_P,0.025,perfold,seen_3,det a=0.02
+R1b_P,0.025,perfold,seen_4,det a=0.025 + timer a=0.025
+R1b_P,0.025,pooled,seen_0,det a=0.02
+R1b_P,0.025,pooled,seen_1,det a=0.02
+R1b_P,0.025,pooled,seen_2,det a=0.02
+R1b_P,0.025,pooled,seen_3,det a=0.02
+R1b_P,0.025,pooled,seen_4,det a=0.02
+R1b_P,0.05,perfold,seen_0,det a=0.05
+R1b_P,0.05,perfold,seen_1,det a=0.05
+R1b_P,0.05,perfold,seen_2,det a=0.05
+R1b_P,0.05,perfold,seen_3,det a=0.05
+R1b_P,0.05,perfold,seen_4,det a=0.05
+R1b_P,0.05,pooled,seen_0,det a=0.05
+R1b_P,0.05,pooled,seen_1,det a=0.05
+R1b_P,0.05,pooled,seen_2,det a=0.05
+R1b_P,0.05,pooled,seen_3,det a=0.05
+R1b_P,0.05,pooled,seen_4,det a=0.05
+R1b_P,0.075,perfold,seen_0,det a=0.05
+R1b_P,0.075,perfold,seen_1,det a=0.05 + timer a=0.05
+R1b_P,0.075,perfold,seen_2,det a=0.05 + timer a=0.05
+R1b_P,0.075,perfold,seen_3,det a=0.05
+R1b_P,0.075,perfold,seen_4,det a=0.05
+R1b_P,0.075,pooled,seen_0,gate c=0.6771 + det a=0.05
+R1b_P,0.075,pooled,seen_1,gate c=0.6771 + det a=0.05
+R1b_P,0.075,pooled,seen_2,gate c=0.6771 + det a=0.05
+R1b_P,0.075,pooled,seen_3,gate c=0.6771 + det a=0.05
+R1b_P,0.075,pooled,seen_4,gate c=0.6771 + det a=0.05
+R1b_P,0.1,perfold,seen_0,det a=0.1
+R1b_P,0.1,perfold,seen_1,det a=0.1
+R1b_P,0.1,perfold,seen_2,det a=0.1
+R1b_P,0.1,perfold,seen_3,det a=0.1
+R1b_P,0.1,perfold,seen_4,det a=0.1
+R1b_P,0.1,pooled,seen_0,det a=0.1
+R1b_P,0.1,pooled,seen_1,det a=0.1
+R1b_P,0.1,pooled,seen_2,det a=0.1
+R1b_P,0.1,pooled,seen_3,det a=0.1
+R1b_P,0.1,pooled,seen_4,det a=0.1
+R1b_P,0.15,perfold,seen_0,det a=0.15
+R1b_P,0.15,perfold,seen_1,det a=0.15
+R1b_P,0.15,perfold,seen_2,gate c=0.6452 + det a=0.1
+R1b_P,0.15,perfold,seen_3,det a=0.15
+R1b_P,0.15,perfold,seen_4,det a=0.15
+R1b_P,0.15,pooled,seen_0,gate c=0.6061 + det a=0.1
+R1b_P,0.15,pooled,seen_1,gate c=0.6061 + det a=0.1
+R1b_P,0.15,pooled,seen_2,gate c=0.6061 + det a=0.1
+R1b_P,0.15,pooled,seen_3,gate c=0.6061 + det a=0.1
+R1b_P,0.15,pooled,seen_4,gate c=0.6061 + det a=0.1
+R3_P,0.025,perfold,seen_0,det a=0.02
+R3_P,0.025,perfold,seen_1,det a=0.02
+R3_P,0.025,perfold,seen_2,det a=0.02
+R3_P,0.025,perfold,seen_3,det a=0.02
+R3_P,0.025,perfold,seen_4,det a=0.025 + timer a=0.025
+R3_P,0.025,pooled,seen_0,det a=0.02
+R3_P,0.025,pooled,seen_1,det a=0.02
+R3_P,0.025,pooled,seen_2,det a=0.02
+R3_P,0.025,pooled,seen_3,det a=0.02
+R3_P,0.025,pooled,seen_4,det a=0.02
+R3_P,0.05,perfold,seen_0,det a=0.05
+R3_P,0.05,perfold,seen_1,det a=0.05
+R3_P,0.05,perfold,seen_2,rep k>=2 + det a=0.01 + timer a=0.01
+R3_P,0.05,perfold,seen_3,det a=0.05
+R3_P,0.05,perfold,seen_4,rep k>=2 + timer a=0.02
+R3_P,0.05,pooled,seen_0,rep k>=2
+R3_P,0.05,pooled,seen_1,rep k>=2
+R3_P,0.05,pooled,seen_2,rep k>=2
+R3_P,0.05,pooled,seen_3,rep k>=2
+R3_P,0.05,pooled,seen_4,rep k>=2
+R3_P,0.075,perfold,seen_0,rep k>=2 + det a=0.01
+R3_P,0.075,perfold,seen_1,rep k>=2 + det a=0.005 + timer a=0.005
+R3_P,0.075,perfold,seen_2,rep k>=2 + det a=0.025 + timer a=0.025
+R3_P,0.075,perfold,seen_3,rep k>=2 + det a=0.02
+R3_P,0.075,perfold,seen_4,rep k>=2 + det a=0.025 + timer a=0.025
+R3_P,0.075,pooled,seen_0,rep k>=2 + det a=0.02
+R3_P,0.075,pooled,seen_1,rep k>=2 + det a=0.02
+R3_P,0.075,pooled,seen_2,rep k>=2 + det a=0.02
+R3_P,0.075,pooled,seen_3,rep k>=2 + det a=0.02
+R3_P,0.075,pooled,seen_4,rep k>=2 + det a=0.02
+R3_P,0.1,perfold,seen_0,rep k>=2 + det a=0.01 + timer a=0.01
+R3_P,0.1,perfold,seen_1,rep k>=2 + det a=0.025 + timer a=0.025
+R3_P,0.1,perfold,seen_2,rep k>=2 + det a=0.05 + timer a=0.05
+R3_P,0.1,perfold,seen_3,rep k>=2 + det a=0.05
+R3_P,0.1,perfold,seen_4,rep k>=2 + det a=0.05 + timer a=0.05
+R3_P,0.1,pooled,seen_0,rep k>=2 + gate c=0.6989 + det a=0.05
+R3_P,0.1,pooled,seen_1,rep k>=2 + gate c=0.6989 + det a=0.05
+R3_P,0.1,pooled,seen_2,rep k>=2 + gate c=0.6989 + det a=0.05
+R3_P,0.1,pooled,seen_3,rep k>=2 + gate c=0.6989 + det a=0.05
+R3_P,0.1,pooled,seen_4,rep k>=2 + gate c=0.6989 + det a=0.05
+R3_P,0.15,perfold,seen_0,rep k>=2 + gate c=0.6061 + det a=0.05
+R3_P,0.15,perfold,seen_1,rep k>=2 + det a=0.075 + timer a=0.075
+R3_P,0.15,perfold,seen_2,rep k>=2 + gate c=0.5625 + det a=0.02
+R3_P,0.15,perfold,seen_3,rep k>=2 + det a=0.1
+R3_P,0.15,perfold,seen_4,rep k>=2 + gate c=0.6771 + det a=0.05 + timer a=0.05
+R3_P,0.15,pooled,seen_0,rep k>=2 + gate c=0.6989 + det a=0.1
+R3_P,0.15,pooled,seen_1,rep k>=2 + gate c=0.6989 + det a=0.1
+R3_P,0.15,pooled,seen_2,rep k>=2 + gate c=0.6989 + det a=0.1
+R3_P,0.15,pooled,seen_3,rep k>=2 + gate c=0.6989 + det a=0.1
+R3_P,0.15,pooled,seen_4,rep k>=2 + gate c=0.6989 + det a=0.1
+R2_j1,0.025,perfold,seen_0,rep k>=1
+R2_j1,0.025,perfold,seen_1,rep k>=1
+R2_j1,0.025,perfold,seen_2,rep k>=1
+R2_j1,0.025,perfold,seen_3,rep k>=1
+R2_j1,0.025,perfold,seen_4,rep k>=1
+R2_j1,0.025,pooled,seen_0,rep k>=1
+R2_j1,0.025,pooled,seen_1,rep k>=1
+R2_j1,0.025,pooled,seen_2,rep k>=1
+R2_j1,0.025,pooled,seen_3,rep k>=1
+R2_j1,0.025,pooled,seen_4,rep k>=1
+R2_j1,0.05,perfold,seen_0,rep k>=1
+R2_j1,0.05,perfold,seen_1,rep k>=1
+R2_j1,0.05,perfold,seen_2,rep k>=1
+R2_j1,0.05,perfold,seen_3,rep k>=1
+R2_j1,0.05,perfold,seen_4,rep k>=1
+R2_j1,0.05,pooled,seen_0,rep k>=1
+R2_j1,0.05,pooled,seen_1,rep k>=1
+R2_j1,0.05,pooled,seen_2,rep k>=1
+R2_j1,0.05,pooled,seen_3,rep k>=1
+R2_j1,0.05,pooled,seen_4,rep k>=1
+R2_j1,0.075,perfold,seen_0,rep k>=1
+R2_j1,0.075,perfold,seen_1,rep k>=1
+R2_j1,0.075,perfold,seen_2,rep k>=1
+R2_j1,0.075,perfold,seen_3,rep k>=1
+R2_j1,0.075,perfold,seen_4,rep k>=1
+R2_j1,0.075,pooled,seen_0,rep k>=1
+R2_j1,0.075,pooled,seen_1,rep k>=1
+R2_j1,0.075,pooled,seen_2,rep k>=1
+R2_j1,0.075,pooled,seen_3,rep k>=1
+R2_j1,0.075,pooled,seen_4,rep k>=1
+R2_j1,0.1,perfold,seen_0,rep k>=1
+R2_j1,0.1,perfold,seen_1,rep k>=1
+R2_j1,0.1,perfold,seen_2,rep k>=1
+R2_j1,0.1,perfold,seen_3,rep k>=1
+R2_j1,0.1,perfold,seen_4,rep k>=1
+R2_j1,0.1,pooled,seen_0,rep k>=1
+R2_j1,0.1,pooled,seen_1,rep k>=1
+R2_j1,0.1,pooled,seen_2,rep k>=1
+R2_j1,0.1,pooled,seen_3,rep k>=1
+R2_j1,0.1,pooled,seen_4,rep k>=1
+R2_j1,0.15,perfold,seen_0,rep k>=1
+R2_j1,0.15,perfold,seen_1,rep k>=1
+R2_j1,0.15,perfold,seen_2,rep k>=1
+R2_j1,0.15,perfold,seen_3,rep k>=1
+R2_j1,0.15,perfold,seen_4,rep k>=1
+R2_j1,0.15,pooled,seen_0,rep k>=1
+R2_j1,0.15,pooled,seen_1,rep k>=1
+R2_j1,0.15,pooled,seen_2,rep k>=1
+R2_j1,0.15,pooled,seen_3,rep k>=1
+R2_j1,0.15,pooled,seen_4,rep k>=1
+R2_j2,0.025,perfold,seen_0,rep k>=2
+R2_j2,0.025,perfold,seen_1,rep k>=2
+R2_j2,0.025,perfold,seen_2,rep k>=2
+R2_j2,0.025,perfold,seen_3,rep k>=2
+R2_j2,0.025,perfold,seen_4,rep k>=2
+R2_j2,0.025,pooled,seen_0,rep k>=2
+R2_j2,0.025,pooled,seen_1,rep k>=2
+R2_j2,0.025,pooled,seen_2,rep k>=2
+R2_j2,0.025,pooled,seen_3,rep k>=2
+R2_j2,0.025,pooled,seen_4,rep k>=2
+R2_j2,0.05,perfold,seen_0,rep k>=2
+R2_j2,0.05,perfold,seen_1,rep k>=2
+R2_j2,0.05,perfold,seen_2,rep k>=2
+R2_j2,0.05,perfold,seen_3,rep k>=2
+R2_j2,0.05,perfold,seen_4,rep k>=2
+R2_j2,0.05,pooled,seen_0,rep k>=2
+R2_j2,0.05,pooled,seen_1,rep k>=2
+R2_j2,0.05,pooled,seen_2,rep k>=2
+R2_j2,0.05,pooled,seen_3,rep k>=2
+R2_j2,0.05,pooled,seen_4,rep k>=2
+R2_j2,0.075,perfold,seen_0,rep k>=2
+R2_j2,0.075,perfold,seen_1,rep k>=2
+R2_j2,0.075,perfold,seen_2,rep k>=2
+R2_j2,0.075,perfold,seen_3,rep k>=2
+R2_j2,0.075,perfold,seen_4,rep k>=2
+R2_j2,0.075,pooled,seen_0,rep k>=2
+R2_j2,0.075,pooled,seen_1,rep k>=2
+R2_j2,0.075,pooled,seen_2,rep k>=2
+R2_j2,0.075,pooled,seen_3,rep k>=2
+R2_j2,0.075,pooled,seen_4,rep k>=2
+R2_j2,0.1,perfold,seen_0,rep k>=2
+R2_j2,0.1,perfold,seen_1,rep k>=2
+R2_j2,0.1,perfold,seen_2,rep k>=2
+R2_j2,0.1,perfold,seen_3,rep k>=2
+R2_j2,0.1,perfold,seen_4,rep k>=2
+R2_j2,0.1,pooled,seen_0,rep k>=2
+R2_j2,0.1,pooled,seen_1,rep k>=2
+R2_j2,0.1,pooled,seen_2,rep k>=2
+R2_j2,0.1,pooled,seen_3,rep k>=2
+R2_j2,0.1,pooled,seen_4,rep k>=2
+R2_j2,0.15,perfold,seen_0,rep k>=2
+R2_j2,0.15,perfold,seen_1,rep k>=2
+R2_j2,0.15,perfold,seen_2,rep k>=2
+R2_j2,0.15,perfold,seen_3,rep k>=2
+R2_j2,0.15,perfold,seen_4,rep k>=2
+R2_j2,0.15,pooled,seen_0,rep k>=2
+R2_j2,0.15,pooled,seen_1,rep k>=2
+R2_j2,0.15,pooled,seen_2,rep k>=2
+R2_j2,0.15,pooled,seen_3,rep k>=2
+R2_j2,0.15,pooled,seen_4,rep k>=2
+R4,0.025,perfold,seen_0,never/0.005/0.3 + timer off
+R4,0.025,perfold,seen_1,0.005/0.075/0.2 + timer 0.005
+R4,0.025,perfold,seen_2,0.005/0.005/0.005 + timer off
+R4,0.025,perfold,seen_3,0.005/0.005/0.3 + timer off
+R4,0.025,perfold,seen_4,0.005/never/0.3 + timer 0.025
+R4,0.025,pooled,seen_0,never/0.1/0.3 + timer off
+R4,0.025,pooled,seen_1,never/0.1/0.3 + timer off
+R4,0.025,pooled,seen_2,never/0.1/0.3 + timer off
+R4,0.025,pooled,seen_3,never/0.1/0.3 + timer off
+R4,0.025,pooled,seen_4,never/0.1/0.3 + timer off
+R4,0.05,perfold,seen_0,0.005/0.1/0.3 + timer 0.005
+R4,0.05,perfold,seen_1,0.02/0.075/0.3 + timer 0.025
+R4,0.05,perfold,seen_2,0.005/0.005/refuse + timer off
+R4,0.05,perfold,seen_3,never/never/refuse + timer off
+R4,0.05,perfold,seen_4,0.005/never/refuse + timer 0.025
+R4,0.05,pooled,seen_0,never/never/refuse + timer off
+R4,0.05,pooled,seen_1,never/never/refuse + timer off
+R4,0.05,pooled,seen_2,never/never/refuse + timer off
+R4,0.05,pooled,seen_3,never/never/refuse + timer off
+R4,0.05,pooled,seen_4,never/never/refuse + timer off
+R4,0.075,perfold,seen_0,0.005/0.005/refuse + timer off
+R4,0.075,perfold,seen_1,0.005/0.075/refuse + timer 0.005
+R4,0.075,perfold,seen_2,0.02/0.1/refuse + timer 0.075
+R4,0.075,perfold,seen_3,0.02/0.2/refuse + timer off
+R4,0.075,perfold,seen_4,0.02/0.15/refuse + timer 0.02
+R4,0.075,pooled,seen_0,0.005/0.15/refuse + timer off
+R4,0.075,pooled,seen_1,0.005/0.15/refuse + timer off
+R4,0.075,pooled,seen_2,0.005/0.15/refuse + timer off
+R4,0.075,pooled,seen_3,0.005/0.15/refuse + timer off
+R4,0.075,pooled,seen_4,0.005/0.15/refuse + timer off
+R4,0.1,perfold,seen_0,0.005/0.15/refuse + timer 0.005
+R4,0.1,perfold,seen_1,0.02/0.15/refuse + timer 0.02
+R4,0.1,perfold,seen_2,0.025/0.2/refuse + timer 0.1
+R4,0.1,perfold,seen_3,0.05/0.2/refuse + timer off
+R4,0.1,perfold,seen_4,0.025/0.3/refuse + timer 0.02
+R4,0.1,pooled,seen_0,0.02/0.3/refuse + timer off
+R4,0.1,pooled,seen_1,0.02/0.3/refuse + timer off
+R4,0.1,pooled,seen_2,0.02/0.3/refuse + timer off
+R4,0.1,pooled,seen_3,0.02/0.3/refuse + timer off
+R4,0.1,pooled,seen_4,0.02/0.3/refuse + timer off
+R4,0.15,perfold,seen_0,0.025/0.3/refuse + timer 0.02
+R4,0.15,perfold,seen_1,0.05/0.15/refuse + timer 0.075
+R4,0.15,perfold,seen_2,0.075/0.3/refuse + timer 0.1
+R4,0.15,perfold,seen_3,0.075/0.3/refuse + timer 0.01
+R4,0.15,perfold,seen_4,0.025/0.3/refuse + timer 0.15
+R4,0.15,pooled,seen_0,0.05/0.3/refuse + timer 0.05
+R4,0.15,pooled,seen_1,0.05/0.3/refuse + timer 0.05
+R4,0.15,pooled,seen_2,0.05/0.3/refuse + timer 0.05
+R4,0.15,pooled,seen_3,0.05/0.3/refuse + timer 0.05
+R4,0.15,pooled,seen_4,0.05/0.3/refuse + timer 0.05
+R5,0.025,perfold,seen_0,0.005/never/0.2/never/refuse + timer off
+R5,0.025,perfold,seen_1,never/0.1/never/never/refuse + timer 0.005
+R5,0.025,perfold,seen_2,never/0.005/never/0.3/refuse + timer off
+R5,0.025,perfold,seen_3,never/0.075/never/never/refuse + timer off
+R5,0.025,perfold,seen_4,never/0.005/never/never/refuse + timer 0.02
+R5,0.025,pooled,seen_0,never/0.075/0.005/never/refuse + timer off
+R5,0.025,pooled,seen_1,never/0.075/0.005/never/refuse + timer off
+R5,0.025,pooled,seen_2,never/0.075/0.005/never/refuse + timer off
+R5,0.025,pooled,seen_3,never/0.075/0.005/never/refuse + timer off
+R5,0.025,pooled,seen_4,never/0.075/0.005/never/refuse + timer off
+R5,0.05,perfold,seen_0,0.005/0.005/0.2/0.3/refuse + timer off
+R5,0.05,perfold,seen_1,0.005/0.2/0.005/never/refuse + timer 0.005
+R5,0.05,perfold,seen_2,0.02/0.005/0.005/0.3/refuse + timer 0.075
+R5,0.05,perfold,seen_3,0.005/0.075/0.2/0.3/refuse + timer off
+R5,0.05,perfold,seen_4,never/0.1/0.15/0.3/refuse + timer 0.02
+R5,0.05,pooled,seen_0,0.005/0.075/0.2/0.3/refuse + timer off
+R5,0.05,pooled,seen_1,0.005/0.075/0.2/0.3/refuse + timer off
+R5,0.05,pooled,seen_2,0.005/0.075/0.2/0.3/refuse + timer off
+R5,0.05,pooled,seen_3,0.005/0.075/0.2/0.3/refuse + timer off
+R5,0.05,pooled,seen_4,0.005/0.075/0.2/0.3/refuse + timer off
+R5,0.075,perfold,seen_0,0.025/0.15/0.2/0.3/refuse + timer 0.005
+R5,0.075,perfold,seen_1,0.005/0.3/0.15/0.2/refuse + timer 0.005
+R5,0.075,perfold,seen_2,never/0.005/0.005/refuse/refuse + timer 0.075
+R5,0.075,perfold,seen_3,never/0.075/0.005/refuse/refuse + timer off
+R5,0.075,perfold,seen_4,never/0.1/0.005/refuse/refuse + timer 0.02
+R5,0.075,pooled,seen_0,never/never/0.15/refuse/refuse + timer off
+R5,0.075,pooled,seen_1,never/never/0.15/refuse/refuse + timer off
+R5,0.075,pooled,seen_2,never/never/0.15/refuse/refuse + timer off
+R5,0.075,pooled,seen_3,never/never/0.15/refuse/refuse + timer off
+R5,0.075,pooled,seen_4,never/never/0.15/refuse/refuse + timer off
+R5,0.1,perfold,seen_0,never/never/0.2/refuse/refuse + timer off
+R5,0.1,perfold,seen_1,0.005/0.2/0.005/refuse/refuse + timer 0.005
+R5,0.1,perfold,seen_2,0.02/0.2/0.15/refuse/refuse + timer 0.075
+R5,0.1,perfold,seen_3,never/0.075/refuse/0.3/refuse + timer off
+R5,0.1,perfold,seen_4,0.005/0.1/0.3/refuse/refuse + timer 0.02
+R5,0.1,pooled,seen_0,0.005/0.1/0.2/refuse/refuse + timer off
+R5,0.1,pooled,seen_1,0.005/0.1/0.2/refuse/refuse + timer off
+R5,0.1,pooled,seen_2,0.005/0.1/0.2/refuse/refuse + timer off
+R5,0.1,pooled,seen_3,0.005/0.1/0.2/refuse/refuse + timer off
+R5,0.1,pooled,seen_4,0.005/0.1/0.2/refuse/refuse + timer off
+R5,0.15,perfold,seen_0,0.05/0.005/0.3/refuse/refuse + timer 0.005
+R5,0.15,perfold,seen_1,0.025/0.3/0.3/refuse/refuse + timer 0.005
+R5,0.15,perfold,seen_2,0.02/0.3/0.3/refuse/refuse + timer 0.15
+R5,0.15,perfold,seen_3,0.02/0.075/refuse/refuse/refuse + timer off
+R5,0.15,perfold,seen_4,never/never/refuse/refuse/refuse + timer off
+R5,0.15,pooled,seen_0,0.05/0.3/0.2/refuse/refuse + timer 0.005
+R5,0.15,pooled,seen_1,0.05/0.3/0.2/refuse/refuse + timer 0.005
+R5,0.15,pooled,seen_2,0.05/0.3/0.2/refuse/refuse + timer 0.005
+R5,0.15,pooled,seen_3,0.05/0.3/0.2/refuse/refuse + timer 0.005
+R5,0.15,pooled,seen_4,0.05/0.3/0.2/refuse/refuse + timer 0.005
+R4_P,0.025,perfold,seen_0,never/0.15/0.005 + timer off
+R4_P,0.025,perfold,seen_1,never/0.075/0.3 + timer off
+R4_P,0.025,perfold,seen_2,0.005/0.005/0.005 + timer off
+R4_P,0.025,perfold,seen_3,0.005/0.005/0.3 + timer off
+R4_P,0.025,perfold,seen_4,never/0.1/0.3 + timer off
+R4_P,0.025,pooled,seen_0,never/0.1/0.3 + timer off
+R4_P,0.025,pooled,seen_1,never/0.1/0.3 + timer off
+R4_P,0.025,pooled,seen_2,never/0.1/0.3 + timer off
+R4_P,0.025,pooled,seen_3,never/0.1/0.3 + timer off
+R4_P,0.025,pooled,seen_4,never/0.1/0.3 + timer off
+R4_P,0.05,perfold,seen_0,0.005/0.2/0.3 + timer off
+R4_P,0.05,perfold,seen_1,0.005/0.2/0.3 + timer 0.01
+R4_P,0.05,perfold,seen_2,0.005/0.005/refuse + timer off
+R4_P,0.05,perfold,seen_3,never/never/refuse + timer off
+R4_P,0.05,perfold,seen_4,0.005/never/refuse + timer 0.025
+R4_P,0.05,pooled,seen_0,never/never/refuse + timer off
+R4_P,0.05,pooled,seen_1,never/never/refuse + timer off
+R4_P,0.05,pooled,seen_2,never/never/refuse + timer off
+R4_P,0.05,pooled,seen_3,never/never/refuse + timer off
+R4_P,0.05,pooled,seen_4,never/never/refuse + timer off
+R4_P,0.075,perfold,seen_0,0.005/0.005/refuse + timer off
+R4_P,0.075,perfold,seen_1,0.005/0.075/refuse + timer 0.005
+R4_P,0.075,perfold,seen_2,0.02/0.2/refuse + timer off
+R4_P,0.075,perfold,seen_3,0.02/0.15/refuse + timer off
+R4_P,0.075,perfold,seen_4,0.02/0.15/refuse + timer 0.02
+R4_P,0.075,pooled,seen_0,0.005/0.15/refuse + timer off
+R4_P,0.075,pooled,seen_1,0.005/0.15/refuse + timer off
+R4_P,0.075,pooled,seen_2,0.005/0.15/refuse + timer off
+R4_P,0.075,pooled,seen_3,0.005/0.15/refuse + timer off
+R4_P,0.075,pooled,seen_4,0.005/0.15/refuse + timer off
+R4_P,0.1,perfold,seen_0,never/0.3/refuse + timer off
+R4_P,0.1,perfold,seen_1,0.02/0.2/refuse + timer 0.02
+R4_P,0.1,perfold,seen_2,0.05/0.2/refuse + timer off
+R4_P,0.1,perfold,seen_3,0.025/0.2/refuse + timer 0.005
+R4_P,0.1,perfold,seen_4,0.025/0.3/refuse + timer 0.02
+R4_P,0.1,pooled,seen_0,0.02/0.3/refuse + timer off
+R4_P,0.1,pooled,seen_1,0.02/0.3/refuse + timer off
+R4_P,0.1,pooled,seen_2,0.02/0.3/refuse + timer off
+R4_P,0.1,pooled,seen_3,0.02/0.3/refuse + timer off
+R4_P,0.1,pooled,seen_4,0.02/0.3/refuse + timer off
+R4_P,0.15,perfold,seen_0,0.05/0.3/refuse + timer 0.01
+R4_P,0.15,perfold,seen_1,0.075/0.2/refuse + timer 0.05
+R4_P,0.15,perfold,seen_2,0.05/0.3/refuse + timer 0.15
+R4_P,0.15,perfold,seen_3,0.1/0.2/refuse + timer off
+R4_P,0.15,perfold,seen_4,0.05/0.3/refuse + timer 0.075
+R4_P,0.15,pooled,seen_0,0.075/0.3/refuse + timer 0.01
+R4_P,0.15,pooled,seen_1,0.075/0.3/refuse + timer 0.01
+R4_P,0.15,pooled,seen_2,0.075/0.3/refuse + timer 0.01
+R4_P,0.15,pooled,seen_3,0.075/0.3/refuse + timer 0.01
+R4_P,0.15,pooled,seen_4,0.075/0.3/refuse + timer 0.01

@@ -1,0 +1,8 @@
+{
+ "config": "results/method_safe/configs/e2_frozen.json",
+ "config_sha256": "98b84b1aeac104abe42dd0068ec6548802cd16f6e689966e1fbd4e6edfcc6f93",
+ "commit": "a74f757",
+ "selftest": false,
+ "seconds_total": 161.8834171295166,
+ "nb": 2000
+}

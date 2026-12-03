@@ -1,0 +1,49 @@
+tag,window,detector,auroc
+pi0_released,official,ActProbe,84.1481
+pi0_released,official,lookup table,80.4408
+pi0_released,official,clock,68.6388
+pi0_released,official,STAC-Single,70.3314
+pi0_released,train,ActProbe,83.3947
+pi0_released,train,lookup table,80.4408
+pi0_released,train,clock,60.7486
+pi0_released,train,STAC-Single,67.7132
+smolvla_lw,official,ActProbe,83.0243
+smolvla_lw,official,lookup table,75.7463
+smolvla_lw,official,clock,53.6597
+smolvla_lw,official,STAC-Single,75.3912
+smolvla_lw,train,ActProbe,83.0117
+smolvla_lw,train,lookup table,75.7463
+smolvla_lw,train,clock,50
+smolvla_lw,train,STAC-Single,75.1959
+pi05_full,official,ActProbe,76.2065
+pi05_full,official,lookup table,77.0168
+pi05_full,official,clock,64.5027
+pi05_full,official,STAC-Single,63.8096
+pi05_full,train,ActProbe,74.8379
+pi05_full,train,lookup table,77.0168
+pi05_full,train,clock,51.8625
+pi05_full,train,STAC-Single,58.5856
+c3B_env7,official,ActProbe,79.0444
+c3B_env7,official,lookup table,65.6997
+c3B_env7,official,clock,76.3993
+c3B_env7,official,STAC-Single,75.5631
+c3B_env7,train,ActProbe,74.289
+c3B_env7,train,lookup table,65.6997
+c3B_env7,train,clock,56.5017
+c3B_env7,train,STAC-Single,66.1092
+smS_env7,official,ActProbe,81.8857
+smS_env7,official,lookup table,73.8432
+smS_env7,official,clock,62.8911
+smS_env7,official,STAC-Single,77.9442
+smS_env7,train,ActProbe,81.2662
+smS_env7,train,lookup table,73.8432
+smS_env7,train,clock,50.806
+smS_env7,train,STAC-Single,76.484
+lwL_env7,official,ActProbe,82.7653
+lwL_env7,official,lookup table,70.5381
+lwL_env7,official,clock,77.8027
+lwL_env7,official,STAC-Single,57.8251
+lwL_env7,train,ActProbe,75.4036
+lwL_env7,train,lookup table,70.5381
+lwL_env7,train,clock,56.8834
+lwL_env7,train,STAC-Single,39.5516

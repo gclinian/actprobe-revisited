@@ -1,0 +1,40 @@
+{
+ "c1_sample": 80,
+ "c1_sample_failures": 40,
+ "types_in_sample": [
+  "articulation_fail",
+  "carry_no_place",
+  "grasp_fail",
+  "lost_object",
+  "misplace",
+  "other",
+  "slow",
+  "success",
+  "undone",
+  "wrong_object"
+ ],
+ "mismatches": [],
+ "passed": true,
+ "rules_module": "src/apdata/events.py",
+ "timeline_version": "3-9f9fd64f15",
+ "task_stats": "results/own/task_stats_v3.json (frozen campaign-1 deadlines)",
+ "c2_episodes": 2000,
+ "c2_types": {
+  "success": 1356,
+  "grasp_fail": 384,
+  "articulation_fail": 15,
+  "stall": 33,
+  "misplace": 88,
+  "lost_object": 38,
+  "carry_no_place": 28,
+  "undone": 14,
+  "slow": 13,
+  "wrong_object": 29,
+  "other": 2
+ },
+ "c2_replay_cond_mismatch_steps": 64,
+ "c2_replay_pred_errors": 0,
+ "c2_min_touch_agree": 0.949238578680203,
+ "c2_label_success_vs_record": 0,
+ "built": "2026-11-20 07:31:11"
+}

@@ -1,0 +1,19 @@
+{
+ "name": "d5_bandall_rms",
+ "cls": "Bands",
+ "module": "method.variants.stats",
+ "direction": "D5",
+ "description": "band of the running mean of ALL features, instruction neighbours, rms deviation",
+ "config": {
+  "compose": "platt",
+  "which": "all",
+  "ops": [
+   "mean"
+  ],
+  "k": 5.0,
+  "agg": "rms",
+  "m": 3,
+  "tau": 0.05,
+  "neighbours": true
+ }
+}

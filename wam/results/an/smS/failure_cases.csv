@@ -1,0 +1,1217 @@
+key,task,init,length_calls,length_env,detector,norm,n_models,a_first_call,a_first_step,a_models_alarm,b_first_call,b_first_step,b_share_alarm,pct_rank_window_max
+libero_10/0|seed0|init0,task_0,0,52,520,actprobe from pi0_bundled,dst,3,8,80,3,8,80,1,100
+libero_10/0|seed0|init2,task_0,2,52,520,actprobe from pi0_bundled,dst,3,7,70,3,9,90,1,100
+libero_10/0|seed0|init4,task_0,4,52,520,actprobe from pi0_bundled,dst,3,33,330,3,34,340,1,73.6842
+libero_10/0|seed0|init5,task_0,5,52,520,actprobe from pi0_bundled,dst,3,6,60,3,9,90,1,100
+libero_10/0|seed0|init6,task_0,6,52,520,actprobe from pi0_bundled,dst,3,8,80,3,8,80,1,100
+libero_10/0|seed0|init7,task_0,7,52,520,actprobe from pi0_bundled,dst,3,7,70,3,7,70,1,100
+libero_10/0|seed0|init8,task_0,8,52,520,actprobe from pi0_bundled,dst,3,8,80,3,9,90,1,100
+libero_10/0|seed0|init9,task_0,9,52,520,actprobe from pi0_bundled,dst,3,7,70,3,7,70,1,100
+libero_10/0|seed0|init11,task_0,11,52,520,actprobe from pi0_bundled,dst,3,10,100,3,10,100,1,100
+libero_10/0|seed0|init13,task_0,13,52,520,actprobe from pi0_bundled,dst,3,7,70,3,9,90,1,100
+libero_10/0|seed0|init14,task_0,14,52,520,actprobe from pi0_bundled,dst,3,9,90,3,12,120,1,100
+libero_10/0|seed0|init15,task_0,15,52,520,actprobe from pi0_bundled,dst,3,6,60,3,9,90,1,100
+libero_10/0|seed0|init18,task_0,18,52,520,actprobe from pi0_bundled,dst,3,5,50,3,12,120,1,100
+libero_10/0|seed0|init22,task_0,22,52,520,actprobe from pi0_bundled,dst,3,37,370,3,38,380,1,73.6842
+libero_10/0|seed0|init23,task_0,23,52,520,actprobe from pi0_bundled,dst,3,8,80,3,13,130,1,100
+libero_10/0|seed0|init25,task_0,25,52,520,actprobe from pi0_bundled,dst,3,9,90,3,9,90,1,100
+libero_10/0|seed0|init26,task_0,26,52,520,actprobe from pi0_bundled,dst,3,8,80,3,8,80,1,100
+libero_10/0|seed0|init27,task_0,27,52,520,actprobe from pi0_bundled,dst,3,9,90,3,9,90,1,100
+libero_10/0|seed0|init32,task_0,32,52,520,actprobe from pi0_bundled,dst,3,7,70,3,7,70,1,94.7368
+libero_10/0|seed0|init33,task_0,33,52,520,actprobe from pi0_bundled,dst,3,6,60,3,9,90,1,100
+libero_10/0|seed0|init35,task_0,35,52,520,actprobe from pi0_bundled,dst,3,7,70,3,7,70,1,100
+libero_10/0|seed0|init36,task_0,36,52,520,actprobe from pi0_bundled,dst,3,26,260,3,26,260,1,52.6316
+libero_10/0|seed0|init37,task_0,37,52,520,actprobe from pi0_bundled,dst,3,7,70,3,7,70,1,100
+libero_10/0|seed0|init38,task_0,38,52,520,actprobe from pi0_bundled,dst,3,28,280,3,28,280,1,42.1053
+libero_10/0|seed0|init39,task_0,39,52,520,actprobe from pi0_bundled,dst,3,8,80,3,8,80,1,100
+libero_10/0|seed0|init41,task_0,41,52,520,actprobe from pi0_bundled,dst,3,27,270,3,28,280,1,52.6316
+libero_10/0|seed0|init42,task_0,42,52,520,actprobe from pi0_bundled,dst,3,10,100,3,10,100,1,100
+libero_10/0|seed0|init43,task_0,43,52,520,actprobe from pi0_bundled,dst,3,7,70,3,7,70,1,100
+libero_10/0|seed0|init45,task_0,45,52,520,actprobe from pi0_bundled,dst,3,9,90,3,9,90,1,100
+libero_10/0|seed0|init48,task_0,48,52,520,actprobe from pi0_bundled,dst,3,7,70,3,7,70,1,100
+libero_10/0|seed0|init49,task_0,49,52,520,actprobe from pi0_bundled,dst,3,7,70,3,12,120,1,100
+libero_10/1|seed0|init16,task_1,16,52,520,actprobe from pi0_bundled,dst,3,25,250,3,25,250,1,17.0213
+libero_10/1|seed0|init19,task_1,19,52,520,actprobe from pi0_bundled,dst,3,12,120,3,12,120,1,95.7447
+libero_10/1|seed0|init22,task_1,22,52,520,actprobe from pi0_bundled,dst,3,31,310,3,31,310,1,59.5745
+libero_10/2|seed0|init13,task_2,13,52,520,actprobe from pi0_bundled,dst,3,0,0,3,35,350,1,53.6585
+libero_10/2|seed0|init17,task_2,17,52,520,actprobe from pi0_bundled,dst,3,0,0,2,45,450,0.8,92.6829
+libero_10/2|seed0|init19,task_2,19,52,520,actprobe from pi0_bundled,dst,3,0,0,3,34,340,1,78.0488
+libero_10/2|seed0|init21,task_2,21,52,520,actprobe from pi0_bundled,dst,3,0,0,3,23,230,1,41.4634
+libero_10/2|seed0|init36,task_2,36,52,520,actprobe from pi0_bundled,dst,3,0,0,3,27,270,1,82.9268
+libero_10/2|seed0|init37,task_2,37,52,520,actprobe from pi0_bundled,dst,3,0,0,3,23,230,1,80.4878
+libero_10/2|seed0|init39,task_2,39,52,520,actprobe from pi0_bundled,dst,3,0,0,3,0,0,1,100
+libero_10/2|seed0|init44,task_2,44,52,520,actprobe from pi0_bundled,dst,3,0,0,3,9,90,0.983333,100
+libero_10/2|seed0|init46,task_2,46,52,520,actprobe from pi0_bundled,dst,3,0,0,3,41,410,0.933333,70.7317
+libero_10/3|seed0|init24,task_3,24,52,520,actprobe from pi0_bundled,dst,3,17,170,3,17,170,1,16.6667
+libero_10/3|seed0|init41,task_3,41,52,520,actprobe from pi0_bundled,dst,3,19,190,3,20,200,1,8.33333
+libero_10/4|seed0|init1,task_4,1,52,520,actprobe from pi0_bundled,dst,3,6,60,3,6,60,1,100
+libero_10/4|seed0|init2,task_4,2,52,520,actprobe from pi0_bundled,dst,3,39,390,3,40,400,1,12
+libero_10/4|seed0|init5,task_4,5,52,520,actprobe from pi0_bundled,dst,3,0,0,3,37,370,1,96
+libero_10/4|seed0|init6,task_4,6,52,520,actprobe from pi0_bundled,dst,3,30,300,3,32,320,1,8
+libero_10/4|seed0|init11,task_4,11,52,520,actprobe from pi0_bundled,dst,3,41,410,3,41,410,1,20
+libero_10/4|seed0|init12,task_4,12,52,520,actprobe from pi0_bundled,dst,3,38,380,3,40,400,0.966667,8
+libero_10/4|seed0|init13,task_4,13,52,520,actprobe from pi0_bundled,dst,3,29,290,3,29,290,1,28
+libero_10/4|seed0|init15,task_4,15,52,520,actprobe from pi0_bundled,dst,3,0,0,3,35,350,1,88
+libero_10/4|seed0|init17,task_4,17,52,520,actprobe from pi0_bundled,dst,3,23,230,3,24,240,1,24
+libero_10/4|seed0|init18,task_4,18,52,520,actprobe from pi0_bundled,dst,3,0,0,3,40,400,1,88
+libero_10/4|seed0|init19,task_4,19,52,520,actprobe from pi0_bundled,dst,3,30,300,3,30,300,1,92
+libero_10/4|seed0|init23,task_4,23,52,520,actprobe from pi0_bundled,dst,3,30,300,3,31,310,1,20
+libero_10/4|seed0|init24,task_4,24,52,520,actprobe from pi0_bundled,dst,3,5,50,3,6,60,1,100
+libero_10/4|seed0|init26,task_4,26,52,520,actprobe from pi0_bundled,dst,3,33,330,3,36,360,1,56
+libero_10/4|seed0|init27,task_4,27,52,520,actprobe from pi0_bundled,dst,3,38,380,3,39,390,1,20
+libero_10/4|seed0|init29,task_4,29,52,520,actprobe from pi0_bundled,dst,3,0,0,3,31,310,1,80
+libero_10/4|seed0|init32,task_4,32,52,520,actprobe from pi0_bundled,dst,3,35,350,3,36,360,1,36
+libero_10/4|seed0|init34,task_4,34,52,520,actprobe from pi0_bundled,dst,3,29,290,3,30,300,1,8
+libero_10/4|seed0|init35,task_4,35,52,520,actprobe from pi0_bundled,dst,3,32,320,3,32,320,1,20
+libero_10/4|seed0|init39,task_4,39,52,520,actprobe from pi0_bundled,dst,3,6,60,3,6,60,1,100
+libero_10/4|seed0|init40,task_4,40,52,520,actprobe from pi0_bundled,dst,3,23,230,3,23,230,1,20
+libero_10/4|seed0|init43,task_4,43,52,520,actprobe from pi0_bundled,dst,3,0,0,3,7,70,1,100
+libero_10/4|seed0|init45,task_4,45,52,520,actprobe from pi0_bundled,dst,3,0,0,3,38,380,1,80
+libero_10/4|seed0|init47,task_4,47,52,520,actprobe from pi0_bundled,dst,3,0,0,3,29,290,1,80
+libero_10/4|seed0|init49,task_4,49,52,520,actprobe from pi0_bundled,dst,3,31,310,3,32,320,1,12
+libero_10/5|seed0|init1,task_5,1,52,520,actprobe from pi0_bundled,dst,3,inf,inf,0,inf,inf,0,71.4286
+libero_10/5|seed0|init7,task_5,7,52,520,actprobe from pi0_bundled,dst,3,inf,inf,0,inf,inf,0,78.5714
+libero_10/5|seed0|init19,task_5,19,52,520,actprobe from pi0_bundled,dst,3,inf,inf,0,inf,inf,0,78.5714
+libero_10/5|seed0|init20,task_5,20,52,520,actprobe from pi0_bundled,dst,3,8,80,3,8,80,1,100
+libero_10/5|seed0|init23,task_5,23,52,520,actprobe from pi0_bundled,dst,3,9,90,3,9,90,1,100
+libero_10/5|seed0|init26,task_5,26,52,520,actprobe from pi0_bundled,dst,3,9,90,3,9,90,1,100
+libero_10/5|seed0|init39,task_5,39,52,520,actprobe from pi0_bundled,dst,3,inf,inf,0,inf,inf,0,38.0952
+libero_10/5|seed0|init41,task_5,41,52,520,actprobe from pi0_bundled,dst,3,inf,inf,0,inf,inf,0,100
+libero_10/6|seed0|init0,task_6,0,52,520,actprobe from pi0_bundled,dst,3,25,250,3,25,250,1,28
+libero_10/6|seed0|init1,task_6,1,52,520,actprobe from pi0_bundled,dst,3,8,80,3,8,80,1,100
+libero_10/6|seed0|init6,task_6,6,52,520,actprobe from pi0_bundled,dst,3,38,380,2,41,410,0.666667,48
+libero_10/6|seed0|init8,task_6,8,52,520,actprobe from pi0_bundled,dst,3,7,70,3,7,70,1,100
+libero_10/6|seed0|init10,task_6,10,52,520,actprobe from pi0_bundled,dst,3,25,250,3,25,250,1,56
+libero_10/6|seed0|init11,task_6,11,52,520,actprobe from pi0_bundled,dst,3,8,80,3,8,80,1,100
+libero_10/6|seed0|init12,task_6,12,52,520,actprobe from pi0_bundled,dst,3,26,260,3,26,260,1,88
+libero_10/6|seed0|init14,task_6,14,52,520,actprobe from pi0_bundled,dst,3,14,140,3,16,160,1,100
+libero_10/6|seed0|init19,task_6,19,52,520,actprobe from pi0_bundled,dst,3,14,140,3,16,160,1,56
+libero_10/6|seed0|init20,task_6,20,52,520,actprobe from pi0_bundled,dst,3,1,10,3,17,170,1,100
+libero_10/6|seed0|init22,task_6,22,52,520,actprobe from pi0_bundled,dst,3,28,280,3,28,280,1,28
+libero_10/6|seed0|init25,task_6,25,52,520,actprobe from pi0_bundled,dst,3,24,240,3,24,240,1,4
+libero_10/6|seed0|init27,task_6,27,52,520,actprobe from pi0_bundled,dst,3,6,60,3,7,70,1,100
+libero_10/6|seed0|init28,task_6,28,52,520,actprobe from pi0_bundled,dst,3,20,200,3,22,220,1,100
+libero_10/6|seed0|init29,task_6,29,52,520,actprobe from pi0_bundled,dst,3,30,300,3,31,310,1,56
+libero_10/6|seed0|init32,task_6,32,52,520,actprobe from pi0_bundled,dst,3,28,280,3,28,280,1,68
+libero_10/6|seed0|init35,task_6,35,52,520,actprobe from pi0_bundled,dst,3,23,230,3,24,240,1,88
+libero_10/6|seed0|init37,task_6,37,52,520,actprobe from pi0_bundled,dst,3,26,260,3,26,260,1,44
+libero_10/6|seed0|init38,task_6,38,52,520,actprobe from pi0_bundled,dst,3,31,310,3,33,330,1,24
+libero_10/6|seed0|init39,task_6,39,52,520,actprobe from pi0_bundled,dst,3,27,270,3,28,280,1,48
+libero_10/6|seed0|init40,task_6,40,52,520,actprobe from pi0_bundled,dst,3,31,310,3,31,310,1,72
+libero_10/6|seed0|init44,task_6,44,52,520,actprobe from pi0_bundled,dst,3,30,300,3,32,320,1,96
+libero_10/6|seed0|init45,task_6,45,52,520,actprobe from pi0_bundled,dst,3,40,400,2,43,430,0.666667,72
+libero_10/6|seed0|init46,task_6,46,52,520,actprobe from pi0_bundled,dst,3,24,240,3,24,240,1,48
+libero_10/6|seed0|init49,task_6,49,52,520,actprobe from pi0_bundled,dst,3,7,70,3,7,70,1,100
+libero_10/7|seed0|init3,task_7,3,52,520,actprobe from pi0_bundled,dst,3,8,80,3,10,100,1,94.5946
+libero_10/7|seed0|init4,task_7,4,52,520,actprobe from pi0_bundled,dst,3,10,100,3,13,130,1,81.0811
+libero_10/7|seed0|init5,task_7,5,52,520,actprobe from pi0_bundled,dst,3,8,80,3,9,90,1,97.2973
+libero_10/7|seed0|init6,task_7,6,52,520,actprobe from pi0_bundled,dst,3,9,90,3,24,240,1,81.0811
+libero_10/7|seed0|init10,task_7,10,52,520,actprobe from pi0_bundled,dst,3,8,80,3,9,90,1,97.2973
+libero_10/7|seed0|init12,task_7,12,52,520,actprobe from pi0_bundled,dst,3,8,80,3,11,110,1,97.2973
+libero_10/7|seed0|init20,task_7,20,52,520,actprobe from pi0_bundled,dst,3,8,80,3,8,80,1,83.7838
+libero_10/7|seed0|init21,task_7,21,52,520,actprobe from pi0_bundled,dst,3,7,70,3,9,90,1,97.2973
+libero_10/7|seed0|init29,task_7,29,52,520,actprobe from pi0_bundled,dst,3,9,90,3,11,110,1,94.5946
+libero_10/7|seed0|init33,task_7,33,52,520,actprobe from pi0_bundled,dst,3,8,80,3,10,100,1,97.2973
+libero_10/7|seed0|init34,task_7,34,52,520,actprobe from pi0_bundled,dst,3,8,80,3,10,100,1,91.8919
+libero_10/7|seed0|init38,task_7,38,52,520,actprobe from pi0_bundled,dst,3,7,70,3,9,90,1,97.2973
+libero_10/7|seed0|init47,task_7,47,52,520,actprobe from pi0_bundled,dst,3,7,70,3,8,80,1,97.2973
+libero_10/8|seed0|init1,task_8,1,52,520,actprobe from pi0_bundled,dst,3,0,0,3,0,0,1,93.1034
+libero_10/8|seed0|init2,task_8,2,52,520,actprobe from pi0_bundled,dst,3,0,0,3,0,0,1,0
+libero_10/8|seed0|init4,task_8,4,52,520,actprobe from pi0_bundled,dst,3,0,0,3,0,0,1,68.9655
+libero_10/8|seed0|init12,task_8,12,52,520,actprobe from pi0_bundled,dst,3,0,0,3,0,0,1,96.5517
+libero_10/8|seed0|init14,task_8,14,52,520,actprobe from pi0_bundled,dst,3,0,0,3,0,0,1,96.5517
+libero_10/8|seed0|init17,task_8,17,52,520,actprobe from pi0_bundled,dst,3,0,0,3,0,0,1,68.9655
+libero_10/8|seed0|init20,task_8,20,52,520,actprobe from pi0_bundled,dst,3,0,0,3,0,0,1,0
+libero_10/8|seed0|init21,task_8,21,52,520,actprobe from pi0_bundled,dst,3,0,0,3,0,0,1,13.7931
+libero_10/8|seed0|init23,task_8,23,52,520,actprobe from pi0_bundled,dst,3,0,0,3,0,0,1,79.3103
+libero_10/8|seed0|init27,task_8,27,52,520,actprobe from pi0_bundled,dst,3,0,0,3,0,0,1,6.89655
+libero_10/8|seed0|init30,task_8,30,52,520,actprobe from pi0_bundled,dst,3,0,0,3,0,0,1,96.5517
+libero_10/8|seed0|init32,task_8,32,52,520,actprobe from pi0_bundled,dst,3,0,0,3,0,0,1,27.5862
+libero_10/8|seed0|init34,task_8,34,52,520,actprobe from pi0_bundled,dst,3,0,0,3,0,0,1,20.6897
+libero_10/8|seed0|init37,task_8,37,52,520,actprobe from pi0_bundled,dst,3,0,0,3,0,0,1,72.4138
+libero_10/8|seed0|init39,task_8,39,52,520,actprobe from pi0_bundled,dst,3,0,0,3,0,0,1,82.7586
+libero_10/8|seed0|init40,task_8,40,52,520,actprobe from pi0_bundled,dst,3,0,0,3,0,0,1,0
+libero_10/8|seed0|init41,task_8,41,52,520,actprobe from pi0_bundled,dst,3,0,0,3,0,0,1,93.1034
+libero_10/8|seed0|init42,task_8,42,52,520,actprobe from pi0_bundled,dst,3,0,0,3,0,0,1,96.5517
+libero_10/8|seed0|init43,task_8,43,52,520,actprobe from pi0_bundled,dst,3,0,0,3,0,0,1,75.8621
+libero_10/8|seed0|init46,task_8,46,52,520,actprobe from pi0_bundled,dst,3,0,0,3,0,0,1,48.2759
+libero_10/8|seed0|init47,task_8,47,52,520,actprobe from pi0_bundled,dst,3,0,0,3,0,0,1,89.6552
+libero_10/9|seed0|init4,task_9,4,52,520,actprobe from pi0_bundled,dst,3,13,130,3,18,180,1,88.5714
+libero_10/9|seed0|init10,task_9,10,52,520,actprobe from pi0_bundled,dst,3,17,170,3,23,230,1,51.4286
+libero_10/9|seed0|init12,task_9,12,52,520,actprobe from pi0_bundled,dst,3,8,80,3,10,100,1,97.1429
+libero_10/9|seed0|init14,task_9,14,52,520,actprobe from pi0_bundled,dst,3,inf,inf,1,inf,inf,0,34.2857
+libero_10/9|seed0|init15,task_9,15,52,520,actprobe from pi0_bundled,dst,3,21,210,3,26,260,1,8.57143
+libero_10/9|seed0|init18,task_9,18,52,520,actprobe from pi0_bundled,dst,3,17,170,3,17,170,1,82.8571
+libero_10/9|seed0|init22,task_9,22,52,520,actprobe from pi0_bundled,dst,3,10,100,3,10,100,1,94.2857
+libero_10/9|seed0|init29,task_9,29,52,520,actprobe from pi0_bundled,dst,3,17,170,3,19,190,1,34.2857
+libero_10/9|seed0|init32,task_9,32,52,520,actprobe from pi0_bundled,dst,3,10,100,3,11,110,1,94.2857
+libero_10/9|seed0|init35,task_9,35,52,520,actprobe from pi0_bundled,dst,3,9,90,3,15,150,1,94.2857
+libero_10/9|seed0|init36,task_9,36,52,520,actprobe from pi0_bundled,dst,3,11,110,3,12,120,1,94.2857
+libero_10/9|seed0|init39,task_9,39,52,520,actprobe from pi0_bundled,dst,3,18,180,3,18,180,1,40
+libero_10/9|seed0|init44,task_9,44,52,520,actprobe from pi0_bundled,dst,3,10,100,3,10,100,1,97.1429
+libero_10/9|seed0|init45,task_9,45,52,520,actprobe from pi0_bundled,dst,3,11,110,3,14,140,1,91.4286
+libero_10/9|seed0|init46,task_9,46,52,520,actprobe from pi0_bundled,dst,3,9,90,3,9,90,1,97.1429
+libero_10/0|seed0|init0,task_0,0,52,520,actprobe from pi0_bundled,src,3,44,440,2,51,510,0.666667,47.3684
+libero_10/0|seed0|init2,task_0,2,52,520,actprobe from pi0_bundled,src,3,24,240,2,39,390,0.666667,31.5789
+libero_10/0|seed0|init4,task_0,4,52,520,actprobe from pi0_bundled,src,3,47,470,2,inf,inf,0.366667,78.9474
+libero_10/0|seed0|init5,task_0,5,52,520,actprobe from pi0_bundled,src,3,22,220,3,32,320,1,100
+libero_10/0|seed0|init6,task_0,6,52,520,actprobe from pi0_bundled,src,3,27,270,3,36,360,0.666667,42.1053
+libero_10/0|seed0|init7,task_0,7,52,520,actprobe from pi0_bundled,src,3,31,310,2,40,400,0.666667,0
+libero_10/0|seed0|init8,task_0,8,52,520,actprobe from pi0_bundled,src,3,26,260,3,38,380,1,100
+libero_10/0|seed0|init9,task_0,9,52,520,actprobe from pi0_bundled,src,3,34,340,3,39,390,1,15.7895
+libero_10/0|seed0|init11,task_0,11,52,520,actprobe from pi0_bundled,src,3,31,310,3,39,390,0.666667,47.3684
+libero_10/0|seed0|init13,task_0,13,52,520,actprobe from pi0_bundled,src,3,23,230,3,39,390,1,100
+libero_10/0|seed0|init14,task_0,14,52,520,actprobe from pi0_bundled,src,3,44,440,2,49,490,0.666667,21.0526
+libero_10/0|seed0|init15,task_0,15,52,520,actprobe from pi0_bundled,src,3,31,310,2,42,420,0.666667,57.8947
+libero_10/0|seed0|init18,task_0,18,52,520,actprobe from pi0_bundled,src,3,inf,inf,1,inf,inf,0.333333,42.1053
+libero_10/0|seed0|init22,task_0,22,52,520,actprobe from pi0_bundled,src,3,49,490,2,inf,inf,0.333333,78.9474
+libero_10/0|seed0|init23,task_0,23,52,520,actprobe from pi0_bundled,src,3,29,290,3,36,360,1,21.0526
+libero_10/0|seed0|init25,task_0,25,52,520,actprobe from pi0_bundled,src,3,28,280,3,36,360,1,21.0526
+libero_10/0|seed0|init26,task_0,26,52,520,actprobe from pi0_bundled,src,3,28,280,3,37,370,1,84.2105
+libero_10/0|seed0|init27,task_0,27,52,520,actprobe from pi0_bundled,src,3,28,280,3,35,350,1,31.5789
+libero_10/0|seed0|init32,task_0,32,52,520,actprobe from pi0_bundled,src,3,33,330,3,40,400,0.666667,31.5789
+libero_10/0|seed0|init33,task_0,33,52,520,actprobe from pi0_bundled,src,3,22,220,3,28,280,1,100
+libero_10/0|seed0|init35,task_0,35,52,520,actprobe from pi0_bundled,src,3,26,260,3,34,340,1,100
+libero_10/0|seed0|init36,task_0,36,52,520,actprobe from pi0_bundled,src,3,43,430,2,49,490,0.666667,57.8947
+libero_10/0|seed0|init37,task_0,37,52,520,actprobe from pi0_bundled,src,3,30,300,3,38,380,0.666667,31.5789
+libero_10/0|seed0|init38,task_0,38,52,520,actprobe from pi0_bundled,src,3,inf,inf,1,inf,inf,0.333333,47.3684
+libero_10/0|seed0|init39,task_0,39,52,520,actprobe from pi0_bundled,src,3,24,240,3,36,360,0.666667,100
+libero_10/0|seed0|init41,task_0,41,52,520,actprobe from pi0_bundled,src,3,44,440,3,49,490,0.666667,57.8947
+libero_10/0|seed0|init42,task_0,42,52,520,actprobe from pi0_bundled,src,3,34,340,2,42,420,0.666667,73.6842
+libero_10/0|seed0|init43,task_0,43,52,520,actprobe from pi0_bundled,src,3,27,270,3,32,320,1,52.6316
+libero_10/0|seed0|init45,task_0,45,52,520,actprobe from pi0_bundled,src,3,26,260,3,32,320,1,26.3158
+libero_10/0|seed0|init48,task_0,48,52,520,actprobe from pi0_bundled,src,3,26,260,3,35,350,1,47.3684
+libero_10/0|seed0|init49,task_0,49,52,520,actprobe from pi0_bundled,src,3,26,260,3,33,330,1,100
+libero_10/1|seed0|init16,task_1,16,52,520,actprobe from pi0_bundled,src,3,48,480,2,inf,inf,0.333333,21.2766
+libero_10/1|seed0|init19,task_1,19,52,520,actprobe from pi0_bundled,src,3,inf,inf,0,inf,inf,0,44.6809
+libero_10/1|seed0|init22,task_1,22,52,520,actprobe from pi0_bundled,src,3,inf,inf,0,inf,inf,0,68.0851
+libero_10/2|seed0|init13,task_2,13,52,520,actprobe from pi0_bundled,src,3,0,0,3,32,320,1,24.3902
+libero_10/2|seed0|init17,task_2,17,52,520,actprobe from pi0_bundled,src,3,0,0,3,20,200,1,53.6585
+libero_10/2|seed0|init19,task_2,19,52,520,actprobe from pi0_bundled,src,3,0,0,3,31,310,1,53.6585
+libero_10/2|seed0|init21,task_2,21,52,520,actprobe from pi0_bundled,src,3,0,0,3,30,300,1,41.4634
+libero_10/2|seed0|init36,task_2,36,52,520,actprobe from pi0_bundled,src,3,0,0,3,1,10,1,80.4878
+libero_10/2|seed0|init37,task_2,37,52,520,actprobe from pi0_bundled,src,3,0,0,3,1,10,1,80.4878
+libero_10/2|seed0|init39,task_2,39,52,520,actprobe from pi0_bundled,src,3,0,0,3,1,10,1,95.122
+libero_10/2|seed0|init44,task_2,44,52,520,actprobe from pi0_bundled,src,3,0,0,3,7,70,1,95.122
+libero_10/2|seed0|init46,task_2,46,52,520,actprobe from pi0_bundled,src,3,0,0,3,2,20,1,58.5366
+libero_10/3|seed0|init24,task_3,24,52,520,actprobe from pi0_bundled,src,3,inf,inf,0,inf,inf,0,16.6667
+libero_10/3|seed0|init41,task_3,41,52,520,actprobe from pi0_bundled,src,3,34,340,2,40,400,0.666667,8.33333
+libero_10/4|seed0|init1,task_4,1,52,520,actprobe from pi0_bundled,src,3,23,230,3,29,290,1,100
+libero_10/4|seed0|init2,task_4,2,52,520,actprobe from pi0_bundled,src,3,42,420,3,43,430,1,12
+libero_10/4|seed0|init5,task_4,5,52,520,actprobe from pi0_bundled,src,3,38,380,3,39,390,1,88
+libero_10/4|seed0|init6,task_4,6,52,520,actprobe from pi0_bundled,src,3,33,330,3,37,370,1,20
+libero_10/4|seed0|init11,task_4,11,52,520,actprobe from pi0_bundled,src,3,42,420,3,43,430,1,24
+libero_10/4|seed0|init12,task_4,12,52,520,actprobe from pi0_bundled,src,3,43,430,3,45,450,1,48
+libero_10/4|seed0|init13,task_4,13,52,520,actprobe from pi0_bundled,src,3,32,320,3,35,350,1,30
+libero_10/4|seed0|init15,task_4,15,52,520,actprobe from pi0_bundled,src,3,37,370,3,38,380,1,56
+libero_10/4|seed0|init17,task_4,17,52,520,actprobe from pi0_bundled,src,3,26,260,3,32,320,1,16
+libero_10/4|seed0|init18,task_4,18,52,520,actprobe from pi0_bundled,src,3,41,410,3,41,410,1,72
+libero_10/4|seed0|init19,task_4,19,52,520,actprobe from pi0_bundled,src,3,31,310,3,36,360,1,60
+libero_10/4|seed0|init23,task_4,23,52,520,actprobe from pi0_bundled,src,3,35,350,3,38,380,1,16
+libero_10/4|seed0|init24,task_4,24,52,520,actprobe from pi0_bundled,src,3,7,70,3,19,190,1,100
+libero_10/4|seed0|init26,task_4,26,52,520,actprobe from pi0_bundled,src,3,39,390,3,39,390,1,60
+libero_10/4|seed0|init27,task_4,27,52,520,actprobe from pi0_bundled,src,3,40,400,3,40,400,1,60
+libero_10/4|seed0|init29,task_4,29,52,520,actprobe from pi0_bundled,src,3,33,330,3,36.5,365,1,72
+libero_10/4|seed0|init32,task_4,32,52,520,actprobe from pi0_bundled,src,3,39,390,3,39.5,395,1,44
+libero_10/4|seed0|init34,task_4,34,52,520,actprobe from pi0_bundled,src,3,32,320,3,37,370,1,36
+libero_10/4|seed0|init35,task_4,35,52,520,actprobe from pi0_bundled,src,3,35,350,3,39,390,0.666667,16
+libero_10/4|seed0|init39,task_4,39,52,520,actprobe from pi0_bundled,src,3,9,90,3,20,200,1,100
+libero_10/4|seed0|init40,task_4,40,52,520,actprobe from pi0_bundled,src,3,26,260,3,34,340,1,16
+libero_10/4|seed0|init43,task_4,43,52,520,actprobe from pi0_bundled,src,3,10,100,3,22,220,1,100
+libero_10/4|seed0|init45,task_4,45,52,520,actprobe from pi0_bundled,src,3,40,400,3,41,410,1,56
+libero_10/4|seed0|init47,task_4,47,52,520,actprobe from pi0_bundled,src,3,31,310,3,35,350,1,64
+libero_10/4|seed0|init49,task_4,49,52,520,actprobe from pi0_bundled,src,3,40,400,3,42,420,1,16
+libero_10/5|seed0|init1,task_5,1,52,520,actprobe from pi0_bundled,src,3,inf,inf,0,inf,inf,0,71.4286
+libero_10/5|seed0|init7,task_5,7,52,520,actprobe from pi0_bundled,src,3,inf,inf,0,inf,inf,0,78.5714
+libero_10/5|seed0|init19,task_5,19,52,520,actprobe from pi0_bundled,src,3,inf,inf,0,inf,inf,0,78.5714
+libero_10/5|seed0|init20,task_5,20,52,520,actprobe from pi0_bundled,src,3,28,280,3,34.5,345,1,97.619
+libero_10/5|seed0|init23,task_5,23,52,520,actprobe from pi0_bundled,src,3,40,400,2,48,480,0.666667,100
+libero_10/5|seed0|init26,task_5,26,52,520,actprobe from pi0_bundled,src,3,28,280,3,34,340,1,64.2857
+libero_10/5|seed0|init39,task_5,39,52,520,actprobe from pi0_bundled,src,3,inf,inf,0,inf,inf,0,38.0952
+libero_10/5|seed0|init41,task_5,41,52,520,actprobe from pi0_bundled,src,3,inf,inf,0,inf,inf,0,100
+libero_10/6|seed0|init0,task_6,0,52,520,actprobe from pi0_bundled,src,3,25,250,3,32,320,1,84
+libero_10/6|seed0|init1,task_6,1,52,520,actprobe from pi0_bundled,src,3,32,320,3,42,420,0.666667,100
+libero_10/6|seed0|init6,task_6,6,52,520,actprobe from pi0_bundled,src,3,40,400,3,42,420,1,44
+libero_10/6|seed0|init8,task_6,8,52,520,actprobe from pi0_bundled,src,3,7,70,3,24,240,1,100
+libero_10/6|seed0|init10,task_6,10,52,520,actprobe from pi0_bundled,src,3,25,250,3,32,320,1,48
+libero_10/6|seed0|init11,task_6,11,52,520,actprobe from pi0_bundled,src,3,13,130,3,31,310,1,100
+libero_10/6|seed0|init12,task_6,12,52,520,actprobe from pi0_bundled,src,3,26,260,3,33,330,1,88
+libero_10/6|seed0|init14,task_6,14,52,520,actprobe from pi0_bundled,src,3,18,180,3,27,270,1,88
+libero_10/6|seed0|init19,task_6,19,52,520,actprobe from pi0_bundled,src,3,18,180,3,32,320,1,56
+libero_10/6|seed0|init20,task_6,20,52,520,actprobe from pi0_bundled,src,3,19,190,3,27,270,1,100
+libero_10/6|seed0|init22,task_6,22,52,520,actprobe from pi0_bundled,src,3,28,280,3,39,390,1,28
+libero_10/6|seed0|init25,task_6,25,52,520,actprobe from pi0_bundled,src,3,27,270,2,41,410,0.666667,4
+libero_10/6|seed0|init27,task_6,27,52,520,actprobe from pi0_bundled,src,3,28,280,3,33,330,1,100
+libero_10/6|seed0|init28,task_6,28,52,520,actprobe from pi0_bundled,src,3,23,230,3,30,300,1,100
+libero_10/6|seed0|init29,task_6,29,52,520,actprobe from pi0_bundled,src,3,30,300,3,36,360,1,56
+libero_10/6|seed0|init32,task_6,32,52,520,actprobe from pi0_bundled,src,3,28,280,3,37,370,1,68
+libero_10/6|seed0|init35,task_6,35,52,520,actprobe from pi0_bundled,src,3,24,240,3,30,300,1,88
+libero_10/6|seed0|init37,task_6,37,52,520,actprobe from pi0_bundled,src,3,26,260,3,38,380,1,76
+libero_10/6|seed0|init38,task_6,38,52,520,actprobe from pi0_bundled,src,3,34,340,2,45,450,0.666667,24
+libero_10/6|seed0|init39,task_6,39,52,520,actprobe from pi0_bundled,src,3,27,270,3,34,340,1,44
+libero_10/6|seed0|init40,task_6,40,52,520,actprobe from pi0_bundled,src,3,30,300,3,35,350,1,72
+libero_10/6|seed0|init44,task_6,44,52,520,actprobe from pi0_bundled,src,3,30,300,3,36,360,1,96
+libero_10/6|seed0|init45,task_6,45,52,520,actprobe from pi0_bundled,src,3,40,400,3,41,410,1,84
+libero_10/6|seed0|init46,task_6,46,52,520,actprobe from pi0_bundled,src,3,26,260,3,34,340,1,44
+libero_10/6|seed0|init49,task_6,49,52,520,actprobe from pi0_bundled,src,3,31,310,3,40,400,1,100
+libero_10/7|seed0|init3,task_7,3,52,520,actprobe from pi0_bundled,src,3,33,330,3,38,380,1,64.8649
+libero_10/7|seed0|init4,task_7,4,52,520,actprobe from pi0_bundled,src,3,43,430,3,45,450,0.666667,94.5946
+libero_10/7|seed0|init5,task_7,5,52,520,actprobe from pi0_bundled,src,3,39,390,2,47,470,0.666667,91.8919
+libero_10/7|seed0|init6,task_7,6,52,520,actprobe from pi0_bundled,src,3,inf,inf,1,inf,inf,0,5.40541
+libero_10/7|seed0|init10,task_7,10,52,520,actprobe from pi0_bundled,src,3,47,470,2,inf,inf,0.5,94.5946
+libero_10/7|seed0|init12,task_7,12,52,520,actprobe from pi0_bundled,src,3,30,300,3,34,340,1,94.5946
+libero_10/7|seed0|init20,task_7,20,52,520,actprobe from pi0_bundled,src,3,35,350,3,39,390,1,91.8919
+libero_10/7|seed0|init21,task_7,21,52,520,actprobe from pi0_bundled,src,3,29,290,2,inf,inf,0.333333,97.2973
+libero_10/7|seed0|init29,task_7,29,52,520,actprobe from pi0_bundled,src,3,35,350,2,inf,inf,0.333333,27.027
+libero_10/7|seed0|init33,task_7,33,52,520,actprobe from pi0_bundled,src,3,30,300,3,38,380,1,97.2973
+libero_10/7|seed0|init34,task_7,34,52,520,actprobe from pi0_bundled,src,3,28,280,3,36,360,0.666667,94.5946
+libero_10/7|seed0|init38,task_7,38,52,520,actprobe from pi0_bundled,src,3,29,290,3,35,350,1,94.5946
+libero_10/7|seed0|init47,task_7,47,52,520,actprobe from pi0_bundled,src,3,28,280,3,35,350,1,97.2973
+libero_10/8|seed0|init1,task_8,1,52,520,actprobe from pi0_bundled,src,3,0,0,3,0,0,1,96.5517
+libero_10/8|seed0|init2,task_8,2,52,520,actprobe from pi0_bundled,src,3,0,0,3,0,0,1,10.3448
+libero_10/8|seed0|init4,task_8,4,52,520,actprobe from pi0_bundled,src,3,0,0,3,0,0,1,58.6207
+libero_10/8|seed0|init12,task_8,12,52,520,actprobe from pi0_bundled,src,3,0,0,3,0,0,1,96.5517
+libero_10/8|seed0|init14,task_8,14,52,520,actprobe from pi0_bundled,src,3,0,0,3,0,0,1,96.5517
+libero_10/8|seed0|init17,task_8,17,52,520,actprobe from pi0_bundled,src,3,0,0,3,0,0,1,72.4138
+libero_10/8|seed0|init20,task_8,20,52,520,actprobe from pi0_bundled,src,3,0,0,3,0,0,1,3.44828
+libero_10/8|seed0|init21,task_8,21,52,520,actprobe from pi0_bundled,src,3,0,0,3,0,0,1,13.7931
+libero_10/8|seed0|init23,task_8,23,52,520,actprobe from pi0_bundled,src,3,0,0,3,0,0,1,86.2069
+libero_10/8|seed0|init27,task_8,27,52,520,actprobe from pi0_bundled,src,3,0,0,3,0,0,1,17.2414
+libero_10/8|seed0|init30,task_8,30,52,520,actprobe from pi0_bundled,src,3,0,0,3,0,0,1,96.5517
+libero_10/8|seed0|init32,task_8,32,52,520,actprobe from pi0_bundled,src,3,0,0,3,0,0,1,34.4828
+libero_10/8|seed0|init34,task_8,34,52,520,actprobe from pi0_bundled,src,3,0,0,3,0,0,1,24.1379
+libero_10/8|seed0|init37,task_8,37,52,520,actprobe from pi0_bundled,src,3,0,0,3,0,0,1,37.931
+libero_10/8|seed0|init39,task_8,39,52,520,actprobe from pi0_bundled,src,3,0,0,3,0,0,1,86.2069
+libero_10/8|seed0|init40,task_8,40,52,520,actprobe from pi0_bundled,src,3,0,0,3,0,0,1,10.3448
+libero_10/8|seed0|init41,task_8,41,52,520,actprobe from pi0_bundled,src,3,0,0,3,0,0,1,93.1034
+libero_10/8|seed0|init42,task_8,42,52,520,actprobe from pi0_bundled,src,3,0,0,3,0,0,1,96.5517
+libero_10/8|seed0|init43,task_8,43,52,520,actprobe from pi0_bundled,src,3,0,0,3,0,0,1,72.4138
+libero_10/8|seed0|init46,task_8,46,52,520,actprobe from pi0_bundled,src,3,0,0,3,0,0,1,41.3793
+libero_10/8|seed0|init47,task_8,47,52,520,actprobe from pi0_bundled,src,3,0,0,3,0,0,1,89.6552
+libero_10/9|seed0|init4,task_9,4,52,520,actprobe from pi0_bundled,src,3,42,420,3,46,460,1,88.5714
+libero_10/9|seed0|init10,task_9,10,52,520,actprobe from pi0_bundled,src,3,44,440,2,inf,inf,0.333333,77.1429
+libero_10/9|seed0|init12,task_9,12,52,520,actprobe from pi0_bundled,src,3,inf,inf,0,inf,inf,0,97.1429
+libero_10/9|seed0|init14,task_9,14,52,520,actprobe from pi0_bundled,src,3,inf,inf,1,inf,inf,0,42.8571
+libero_10/9|seed0|init15,task_9,15,52,520,actprobe from pi0_bundled,src,3,45,450,2,inf,inf,0.333333,20
+libero_10/9|seed0|init18,task_9,18,52,520,actprobe from pi0_bundled,src,3,49,490,2,51,510,0.65,82.8571
+libero_10/9|seed0|init22,task_9,22,52,520,actprobe from pi0_bundled,src,3,21,210,3,29,290,1,94.2857
+libero_10/9|seed0|init29,task_9,29,52,520,actprobe from pi0_bundled,src,3,50,500,2,inf,inf,0.333333,45.7143
+libero_10/9|seed0|init32,task_9,32,52,520,actprobe from pi0_bundled,src,3,23,230,3,34,340,1,94.2857
+libero_10/9|seed0|init35,task_9,35,52,520,actprobe from pi0_bundled,src,3,47,470,3,49,490,0.666667,94.2857
+libero_10/9|seed0|init36,task_9,36,52,520,actprobe from pi0_bundled,src,3,18,180,3,28,280,1,94.2857
+libero_10/9|seed0|init39,task_9,39,52,520,actprobe from pi0_bundled,src,3,48,480,2,49.5,495,0.666667,54.2857
+libero_10/9|seed0|init44,task_9,44,52,520,actprobe from pi0_bundled,src,3,21,210,3,32,320,1,94.2857
+libero_10/9|seed0|init45,task_9,45,52,520,actprobe from pi0_bundled,src,3,50,500,3,51,510,0.583333,91.4286
+libero_10/9|seed0|init46,task_9,46,52,520,actprobe from pi0_bundled,src,3,45,450,3,46,460,0.666667,94.2857
+libero_10/0|seed0|init0,task_0,0,52,520,actprobe from pi0_released,dst,15,8,80,15,8,80,1,100
+libero_10/0|seed0|init2,task_0,2,52,520,actprobe from pi0_released,dst,15,7,70,15,8,80,1,100
+libero_10/0|seed0|init4,task_0,4,52,520,actprobe from pi0_released,dst,15,23,230,15,23,230,1,78.9474
+libero_10/0|seed0|init5,task_0,5,52,520,actprobe from pi0_released,dst,15,7,70,15,9,90,1,100
+libero_10/0|seed0|init6,task_0,6,52,520,actprobe from pi0_released,dst,15,8,80,15,8,80,1,100
+libero_10/0|seed0|init7,task_0,7,52,520,actprobe from pi0_released,dst,15,7,70,15,7,70,1,100
+libero_10/0|seed0|init8,task_0,8,52,520,actprobe from pi0_released,dst,15,8,80,15,8,80,1,100
+libero_10/0|seed0|init9,task_0,9,52,520,actprobe from pi0_released,dst,15,7,70,15,7,70,1,100
+libero_10/0|seed0|init11,task_0,11,52,520,actprobe from pi0_released,dst,15,10,100,15,10,100,1,100
+libero_10/0|seed0|init13,task_0,13,52,520,actprobe from pi0_released,dst,15,7,70,15,7,70,1,100
+libero_10/0|seed0|init14,task_0,14,52,520,actprobe from pi0_released,dst,15,9,90,15,9,90,1,100
+libero_10/0|seed0|init15,task_0,15,52,520,actprobe from pi0_released,dst,15,6,60,15,9,90,1,100
+libero_10/0|seed0|init18,task_0,18,52,520,actprobe from pi0_released,dst,15,5,50,15,12,120,1,100
+libero_10/0|seed0|init22,task_0,22,52,520,actprobe from pi0_released,dst,15,25,250,15,32,320,1,52.6316
+libero_10/0|seed0|init23,task_0,23,52,520,actprobe from pi0_released,dst,15,10,100,15,13,130,1,94.7368
+libero_10/0|seed0|init25,task_0,25,52,520,actprobe from pi0_released,dst,15,9,90,15,9,90,1,100
+libero_10/0|seed0|init26,task_0,26,52,520,actprobe from pi0_released,dst,15,8,80,15,8,80,1,100
+libero_10/0|seed0|init27,task_0,27,52,520,actprobe from pi0_released,dst,15,9,90,15,9,90,1,100
+libero_10/0|seed0|init32,task_0,32,52,520,actprobe from pi0_released,dst,15,7,70,15,7,70,1,100
+libero_10/0|seed0|init33,task_0,33,52,520,actprobe from pi0_released,dst,15,8,80,15,9,90,1,100
+libero_10/0|seed0|init35,task_0,35,52,520,actprobe from pi0_released,dst,15,7,70,15,7,70,1,100
+libero_10/0|seed0|init36,task_0,36,52,520,actprobe from pi0_released,dst,15,21,210,15,22,220,1,57.8947
+libero_10/0|seed0|init37,task_0,37,52,520,actprobe from pi0_released,dst,15,7,70,15,7,70,1,100
+libero_10/0|seed0|init38,task_0,38,52,520,actprobe from pi0_released,dst,15,21,210,15,21,210,1,68.4211
+libero_10/0|seed0|init39,task_0,39,52,520,actprobe from pi0_released,dst,15,8,80,15,8,80,1,100
+libero_10/0|seed0|init41,task_0,41,52,520,actprobe from pi0_released,dst,15,22,220,15,23,230,1,89.4737
+libero_10/0|seed0|init42,task_0,42,52,520,actprobe from pi0_released,dst,15,10,100,15,10,100,1,100
+libero_10/0|seed0|init43,task_0,43,52,520,actprobe from pi0_released,dst,15,7,70,15,7,70,1,100
+libero_10/0|seed0|init45,task_0,45,52,520,actprobe from pi0_released,dst,15,9,90,15,9,90,1,100
+libero_10/0|seed0|init48,task_0,48,52,520,actprobe from pi0_released,dst,15,7,70,15,7,70,1,100
+libero_10/0|seed0|init49,task_0,49,52,520,actprobe from pi0_released,dst,15,7,70,15,12,120,1,100
+libero_10/1|seed0|init16,task_1,16,52,520,actprobe from pi0_released,dst,15,23,230,15,23,230,1,44.6809
+libero_10/1|seed0|init19,task_1,19,52,520,actprobe from pi0_released,dst,15,8,80,15,8,80,1,93.617
+libero_10/1|seed0|init22,task_1,22,52,520,actprobe from pi0_released,dst,15,7,70,15,7,70,1,80.8511
+libero_10/2|seed0|init13,task_2,13,52,520,actprobe from pi0_released,dst,15,29,290,15,30,300,1,53.6585
+libero_10/2|seed0|init17,task_2,17,52,520,actprobe from pi0_released,dst,15,28,280,15,30,300,0.996667,82.9268
+libero_10/2|seed0|init19,task_2,19,52,520,actprobe from pi0_released,dst,15,28,280,15,29,290,1,70.7317
+libero_10/2|seed0|init21,task_2,21,52,520,actprobe from pi0_released,dst,15,17,170,15,19,190,1,41.4634
+libero_10/2|seed0|init36,task_2,36,52,520,actprobe from pi0_released,dst,15,18,180,15,19,190,1,73.1707
+libero_10/2|seed0|init37,task_2,37,52,520,actprobe from pi0_released,dst,15,18,180,15,20,200,1,75.6098
+libero_10/2|seed0|init39,task_2,39,52,520,actprobe from pi0_released,dst,15,18,180,15,19,190,1,92.6829
+libero_10/2|seed0|init44,task_2,44,52,520,actprobe from pi0_released,dst,15,7,70,15,9,90,1,100
+libero_10/2|seed0|init46,task_2,46,52,520,actprobe from pi0_released,dst,15,30,300,15,31,310,1,63.4146
+libero_10/3|seed0|init24,task_3,24,52,520,actprobe from pi0_released,dst,15,15,150,15,15,150,1,31.25
+libero_10/3|seed0|init41,task_3,41,52,520,actprobe from pi0_released,dst,15,15,150,15,15,150,1,68.75
+libero_10/4|seed0|init1,task_4,1,52,520,actprobe from pi0_released,dst,15,6,60,15,6,60,1,100
+libero_10/4|seed0|init2,task_4,2,52,520,actprobe from pi0_released,dst,15,28,280,15,29,290,1,8
+libero_10/4|seed0|init5,task_4,5,52,520,actprobe from pi0_released,dst,15,27,270,15,29,290,1,88
+libero_10/4|seed0|init6,task_4,6,52,520,actprobe from pi0_released,dst,15,26,260,15,27,270,1,56
+libero_10/4|seed0|init11,task_4,11,52,520,actprobe from pi0_released,dst,15,13,130,15,14,140,1,64
+libero_10/4|seed0|init12,task_4,12,52,520,actprobe from pi0_released,dst,15,27,270,15,28,280,1,32
+libero_10/4|seed0|init13,task_4,13,52,520,actprobe from pi0_released,dst,15,27,270,15,28,280,1,48
+libero_10/4|seed0|init15,task_4,15,52,520,actprobe from pi0_released,dst,15,26,260,15,26,260,1,28
+libero_10/4|seed0|init17,task_4,17,52,520,actprobe from pi0_released,dst,15,18,180,15,18,180,1,8
+libero_10/4|seed0|init18,task_4,18,52,520,actprobe from pi0_released,dst,15,27,270,15,30,300,1,68
+libero_10/4|seed0|init19,task_4,19,52,520,actprobe from pi0_released,dst,15,11,110,15,27,270,1,92
+libero_10/4|seed0|init23,task_4,23,52,520,actprobe from pi0_released,dst,15,25,250,15,25,250,1,20
+libero_10/4|seed0|init24,task_4,24,52,520,actprobe from pi0_released,dst,15,5,50,15,6,60,1,100
+libero_10/4|seed0|init26,task_4,26,52,520,actprobe from pi0_released,dst,15,26,260,15,26,260,1,56
+libero_10/4|seed0|init27,task_4,27,52,520,actprobe from pi0_released,dst,15,29,290,15,31,310,1,84
+libero_10/4|seed0|init29,task_4,29,52,520,actprobe from pi0_released,dst,15,26,260,15,26,260,1,80
+libero_10/4|seed0|init32,task_4,32,52,520,actprobe from pi0_released,dst,15,27,270,15,28,280,1,40
+libero_10/4|seed0|init34,task_4,34,52,520,actprobe from pi0_released,dst,15,23,230,15,26,260,1,20
+libero_10/4|seed0|init35,task_4,35,52,520,actprobe from pi0_released,dst,15,26,260,15,26,260,1,76
+libero_10/4|seed0|init39,task_4,39,52,520,actprobe from pi0_released,dst,15,6,60,15,6,60,1,100
+libero_10/4|seed0|init40,task_4,40,52,520,actprobe from pi0_released,dst,15,20,200,15,20.5,205,1,20
+libero_10/4|seed0|init43,task_4,43,52,520,actprobe from pi0_released,dst,15,7,70,15,7,70,1,100
+libero_10/4|seed0|init45,task_4,45,52,520,actprobe from pi0_released,dst,15,28,280,15,30,300,1,56
+libero_10/4|seed0|init47,task_4,47,52,520,actprobe from pi0_released,dst,15,23,230,15,23,230,1,48
+libero_10/4|seed0|init49,task_4,49,52,520,actprobe from pi0_released,dst,15,26,260,15,27,270,1,40
+libero_10/5|seed0|init1,task_5,1,52,520,actprobe from pi0_released,dst,15,inf,inf,5,inf,inf,0.213333,71.4286
+libero_10/5|seed0|init7,task_5,7,52,520,actprobe from pi0_released,dst,15,38,380,10,39,390,0.646667,52.381
+libero_10/5|seed0|init19,task_5,19,52,520,actprobe from pi0_released,dst,15,49,490,13,50,500,0.603333,83.3333
+libero_10/5|seed0|init20,task_5,20,52,520,actprobe from pi0_released,dst,15,7,70,15,8,80,1,100
+libero_10/5|seed0|init23,task_5,23,52,520,actprobe from pi0_released,dst,15,9,90,15,9,90,1,100
+libero_10/5|seed0|init26,task_5,26,52,520,actprobe from pi0_released,dst,15,8,80,15,8,80,1,100
+libero_10/5|seed0|init39,task_5,39,52,520,actprobe from pi0_released,dst,15,inf,inf,6,inf,inf,0.31,35.7143
+libero_10/5|seed0|init41,task_5,41,52,520,actprobe from pi0_released,dst,15,inf,inf,2,inf,inf,0.123333,28.5714
+libero_10/6|seed0|init0,task_6,0,52,520,actprobe from pi0_released,dst,15,20,200,15,21,210,1,68
+libero_10/6|seed0|init1,task_6,1,52,520,actprobe from pi0_released,dst,15,8,80,15,8,80,1,100
+libero_10/6|seed0|init6,task_6,6,52,520,actprobe from pi0_released,dst,15,26,260,15,28,280,1,44
+libero_10/6|seed0|init8,task_6,8,52,520,actprobe from pi0_released,dst,15,7,70,15,7,70,1,100
+libero_10/6|seed0|init10,task_6,10,52,520,actprobe from pi0_released,dst,15,24,240,15,24,240,1,52
+libero_10/6|seed0|init11,task_6,11,52,520,actprobe from pi0_released,dst,15,8,80,15,8,80,1,100
+libero_10/6|seed0|init12,task_6,12,52,520,actprobe from pi0_released,dst,15,22,220,15,22,220,1,60
+libero_10/6|seed0|init14,task_6,14,52,520,actprobe from pi0_released,dst,15,13,130,15,14,140,1,88
+libero_10/6|seed0|init19,task_6,19,52,520,actprobe from pi0_released,dst,15,13,130,15,13,130,1,72
+libero_10/6|seed0|init20,task_6,20,52,520,actprobe from pi0_released,dst,15,14,140,15,15,150,1,88
+libero_10/6|seed0|init22,task_6,22,52,520,actprobe from pi0_released,dst,15,21,210,15,21,210,1,24
+libero_10/6|seed0|init25,task_6,25,52,520,actprobe from pi0_released,dst,15,20,200,15,20,200,1,4
+libero_10/6|seed0|init27,task_6,27,52,520,actprobe from pi0_released,dst,15,6,60,15,6,60,1,100
+libero_10/6|seed0|init28,task_6,28,52,520,actprobe from pi0_released,dst,15,20,200,15,20,200,1,48
+libero_10/6|seed0|init29,task_6,29,52,520,actprobe from pi0_released,dst,15,21,210,15,21,210,1,44
+libero_10/6|seed0|init32,task_6,32,52,520,actprobe from pi0_released,dst,15,13,130,15,22,220,1,68
+libero_10/6|seed0|init35,task_6,35,52,520,actprobe from pi0_released,dst,15,20,200,15,21,210,1,60
+libero_10/6|seed0|init37,task_6,37,52,520,actprobe from pi0_released,dst,15,20,200,15,20,200,1,56
+libero_10/6|seed0|init38,task_6,38,52,520,actprobe from pi0_released,dst,15,21,210,15,23,230,1,64
+libero_10/6|seed0|init39,task_6,39,52,520,actprobe from pi0_released,dst,15,20,200,15,20,200,1,48
+libero_10/6|seed0|init40,task_6,40,52,520,actprobe from pi0_released,dst,15,12,120,15,27,270,1,88
+libero_10/6|seed0|init44,task_6,44,52,520,actprobe from pi0_released,dst,15,21,210,15,21,210,1,80
+libero_10/6|seed0|init45,task_6,45,52,520,actprobe from pi0_released,dst,15,29,290,15,31,310,1,64
+libero_10/6|seed0|init46,task_6,46,52,520,actprobe from pi0_released,dst,15,21,210,15,21,210,1,64
+libero_10/6|seed0|init49,task_6,49,52,520,actprobe from pi0_released,dst,15,7,70,15,7,70,1,100
+libero_10/7|seed0|init3,task_7,3,52,520,actprobe from pi0_released,dst,15,7,70,15,9,90,1,89.1892
+libero_10/7|seed0|init4,task_7,4,52,520,actprobe from pi0_released,dst,15,7,70,15,8,80,1,72.973
+libero_10/7|seed0|init5,task_7,5,52,520,actprobe from pi0_released,dst,15,8,80,15,8,80,1,94.5946
+libero_10/7|seed0|init6,task_7,6,52,520,actprobe from pi0_released,dst,15,9,90,15,9,90,1,75.6757
+libero_10/7|seed0|init10,task_7,10,52,520,actprobe from pi0_released,dst,15,8,80,15,8,80,1,97.2973
+libero_10/7|seed0|init12,task_7,12,52,520,actprobe from pi0_released,dst,15,7,70,15,8,80,1,97.2973
+libero_10/7|seed0|init20,task_7,20,52,520,actprobe from pi0_released,dst,15,8,80,15,8,80,1,89.1892
+libero_10/7|seed0|init21,task_7,21,52,520,actprobe from pi0_released,dst,15,7,70,15,7,70,1,97.2973
+libero_10/7|seed0|init29,task_7,29,52,520,actprobe from pi0_released,dst,15,9,90,15,9,90,1,81.0811
+libero_10/7|seed0|init33,task_7,33,52,520,actprobe from pi0_released,dst,15,8,80,15,8,80,1,97.2973
+libero_10/7|seed0|init34,task_7,34,52,520,actprobe from pi0_released,dst,15,7,70,15,8,80,1,91.8919
+libero_10/7|seed0|init38,task_7,38,52,520,actprobe from pi0_released,dst,15,7,70,15,8,80,1,91.8919
+libero_10/7|seed0|init47,task_7,47,52,520,actprobe from pi0_released,dst,15,7,70,15,7,70,1,97.2973
+libero_10/8|seed0|init1,task_8,1,52,520,actprobe from pi0_released,dst,15,6,60,15,11,110,1,93.1034
+libero_10/8|seed0|init2,task_8,2,52,520,actprobe from pi0_released,dst,15,9,90,15,26,260,1,0
+libero_10/8|seed0|init4,task_8,4,52,520,actprobe from pi0_released,dst,15,7,70,15,10,100,1,55.1724
+libero_10/8|seed0|init12,task_8,12,52,520,actprobe from pi0_released,dst,15,8,80,15,11,110,1,96.5517
+libero_10/8|seed0|init14,task_8,14,52,520,actprobe from pi0_released,dst,15,6,60,15,10,100,1,96.5517
+libero_10/8|seed0|init17,task_8,17,52,520,actprobe from pi0_released,dst,15,7,70,15,10,100,1,65.5172
+libero_10/8|seed0|init20,task_8,20,52,520,actprobe from pi0_released,dst,15,8,80,15,28,280,1,0
+libero_10/8|seed0|init21,task_8,21,52,520,actprobe from pi0_released,dst,15,7,70,15,13,130,1,20.6897
+libero_10/8|seed0|init23,task_8,23,52,520,actprobe from pi0_released,dst,15,7,70,15,10,100,1,86.2069
+libero_10/8|seed0|init27,task_8,27,52,520,actprobe from pi0_released,dst,15,8,80,15,29,290,1,0
+libero_10/8|seed0|init30,task_8,30,52,520,actprobe from pi0_released,dst,15,8,80,15,10,100,1,96.5517
+libero_10/8|seed0|init32,task_8,32,52,520,actprobe from pi0_released,dst,15,8,80,15,11,110,1,37.931
+libero_10/8|seed0|init34,task_8,34,52,520,actprobe from pi0_released,dst,15,7,70,15,22,220,1,24.1379
+libero_10/8|seed0|init37,task_8,37,52,520,actprobe from pi0_released,dst,15,8,80,15,11,110,1,79.3103
+libero_10/8|seed0|init39,task_8,39,52,520,actprobe from pi0_released,dst,15,7,70,15,10,100,1,86.2069
+libero_10/8|seed0|init40,task_8,40,52,520,actprobe from pi0_released,dst,15,7,70,15,29,290,1,10.3448
+libero_10/8|seed0|init41,task_8,41,52,520,actprobe from pi0_released,dst,15,7,70,15,12,120,1,93.1034
+libero_10/8|seed0|init42,task_8,42,52,520,actprobe from pi0_released,dst,15,8,80,15,11,110,1,96.5517
+libero_10/8|seed0|init43,task_8,43,52,520,actprobe from pi0_released,dst,15,7,70,15,11,110,1,82.7586
+libero_10/8|seed0|init46,task_8,46,52,520,actprobe from pi0_released,dst,15,7,70,15,11,110,1,41.3793
+libero_10/8|seed0|init47,task_8,47,52,520,actprobe from pi0_released,dst,15,7,70,15,11,110,1,89.6552
+libero_10/9|seed0|init4,task_9,4,52,520,actprobe from pi0_released,dst,15,11,110,15,12,120,1,85.7143
+libero_10/9|seed0|init10,task_9,10,52,520,actprobe from pi0_released,dst,15,16,160,15,16,160,1,22.8571
+libero_10/9|seed0|init12,task_9,12,52,520,actprobe from pi0_released,dst,15,8,80,15,9,90,1,97.1429
+libero_10/9|seed0|init14,task_9,14,52,520,actprobe from pi0_released,dst,15,17,170,14,17,170,0.86,42.8571
+libero_10/9|seed0|init15,task_9,15,52,520,actprobe from pi0_released,dst,15,16,160,15,19,190,0.943333,5.71429
+libero_10/9|seed0|init18,task_9,18,52,520,actprobe from pi0_released,dst,15,16,160,15,16,160,1,80
+libero_10/9|seed0|init22,task_9,22,52,520,actprobe from pi0_released,dst,15,10,100,15,10,100,1,94.2857
+libero_10/9|seed0|init29,task_9,29,52,520,actprobe from pi0_released,dst,15,16,160,15,17,170,1,65.7143
+libero_10/9|seed0|init32,task_9,32,52,520,actprobe from pi0_released,dst,15,10,100,15,10,100,1,94.2857
+libero_10/9|seed0|init35,task_9,35,52,520,actprobe from pi0_released,dst,15,9,90,15,9,90,1,94.2857
+libero_10/9|seed0|init36,task_9,36,52,520,actprobe from pi0_released,dst,15,10,100,15,10,100,1,94.2857
+libero_10/9|seed0|init39,task_9,39,52,520,actprobe from pi0_released,dst,15,17,170,15,18,180,1,65.7143
+libero_10/9|seed0|init44,task_9,44,52,520,actprobe from pi0_released,dst,15,9,90,15,9,90,1,97.1429
+libero_10/9|seed0|init45,task_9,45,52,520,actprobe from pi0_released,dst,15,11,110,15,11,110,1,91.4286
+libero_10/9|seed0|init46,task_9,46,52,520,actprobe from pi0_released,dst,15,9,90,15,9,90,1,97.1429
+libero_10/0|seed0|init0,task_0,0,52,520,actprobe from pi0_released,src,15,29,290,15,15,150,0.866667,94.7368
+libero_10/0|seed0|init2,task_0,2,52,520,actprobe from pi0_released,src,15,19,190,15,13,130,1,100
+libero_10/0|seed0|init4,task_0,4,52,520,actprobe from pi0_released,src,15,28,280,15,24,240,0.933333,78.9474
+libero_10/0|seed0|init5,task_0,5,52,520,actprobe from pi0_released,src,15,20,200,15,14,140,1,100
+libero_10/0|seed0|init6,task_0,6,52,520,actprobe from pi0_released,src,15,21,210,15,15,150,1,100
+libero_10/0|seed0|init7,task_0,7,52,520,actprobe from pi0_released,src,15,24,240,15,15,150,0.936667,100
+libero_10/0|seed0|init8,task_0,8,52,520,actprobe from pi0_released,src,15,20,200,15,12,120,1,100
+libero_10/0|seed0|init9,task_0,9,52,520,actprobe from pi0_released,src,15,21,210,15,17,170,1,100
+libero_10/0|seed0|init11,task_0,11,52,520,actprobe from pi0_released,src,15,23,230,15,15,150,1,94.7368
+libero_10/0|seed0|init13,task_0,13,52,520,actprobe from pi0_released,src,15,20,200,15,13,130,1,100
+libero_10/0|seed0|init14,task_0,14,52,520,actprobe from pi0_released,src,15,24,240,15,19,190,0.933333,100
+libero_10/0|seed0|init15,task_0,15,52,520,actprobe from pi0_released,src,15,22,220,15,17,170,0.933333,100
+libero_10/0|seed0|init18,task_0,18,52,520,actprobe from pi0_released,src,15,28,280,12,18,180,0.733333,100
+libero_10/0|seed0|init22,task_0,22,52,520,actprobe from pi0_released,src,15,32,320,14,28,280,0.933333,63.1579
+libero_10/0|seed0|init23,task_0,23,52,520,actprobe from pi0_released,src,15,24,240,15,16,160,1,94.7368
+libero_10/0|seed0|init25,task_0,25,52,520,actprobe from pi0_released,src,15,19,190,15,17,170,1,94.7368
+libero_10/0|seed0|init26,task_0,26,52,520,actprobe from pi0_released,src,15,19,190,15,16,160,1,100
+libero_10/0|seed0|init27,task_0,27,52,520,actprobe from pi0_released,src,15,20,200,15,15,150,1,94.7368
+libero_10/0|seed0|init32,task_0,32,52,520,actprobe from pi0_released,src,15,21,210,15,16,160,1,94.7368
+libero_10/0|seed0|init33,task_0,33,52,520,actprobe from pi0_released,src,15,18,180,15,13,130,1,100
+libero_10/0|seed0|init35,task_0,35,52,520,actprobe from pi0_released,src,15,20,200,15,13,130,1,100
+libero_10/0|seed0|init36,task_0,36,52,520,actprobe from pi0_released,src,15,26,260,15,22,220,0.933333,57.8947
+libero_10/0|seed0|init37,task_0,37,52,520,actprobe from pi0_released,src,15,23,230,15,18,180,1,94.7368
+libero_10/0|seed0|init38,task_0,38,52,520,actprobe from pi0_released,src,15,28,280,13,22,220,0.8,47.3684
+libero_10/0|seed0|init39,task_0,39,52,520,actprobe from pi0_released,src,15,19,190,15,13,130,1,100
+libero_10/0|seed0|init41,task_0,41,52,520,actprobe from pi0_released,src,15,28,280,15,23,230,0.933333,57.8947
+libero_10/0|seed0|init42,task_0,42,52,520,actprobe from pi0_released,src,15,23,230,15,20,200,1,94.7368
+libero_10/0|seed0|init43,task_0,43,52,520,actprobe from pi0_released,src,15,21,210,15,14,140,1,100
+libero_10/0|seed0|init45,task_0,45,52,520,actprobe from pi0_released,src,15,20,200,15,15,150,1,100
+libero_10/0|seed0|init48,task_0,48,52,520,actprobe from pi0_released,src,15,21,210,15,15,150,1,100
+libero_10/0|seed0|init49,task_0,49,52,520,actprobe from pi0_released,src,15,20,200,15,12,120,1,100
+libero_10/1|seed0|init16,task_1,16,52,520,actprobe from pi0_released,src,15,28,280,15,25,250,0.933333,38.2979
+libero_10/1|seed0|init19,task_1,19,52,520,actprobe from pi0_released,src,15,31,310,12,14,140,0.733333,100
+libero_10/1|seed0|init22,task_1,22,52,520,actprobe from pi0_released,src,15,31,310,12,29,290,0.733333,80.8511
+libero_10/2|seed0|init13,task_2,13,52,520,actprobe from pi0_released,src,15,28,280,15,19,190,1,29.2683
+libero_10/2|seed0|init17,task_2,17,52,520,actprobe from pi0_released,src,15,28,280,15,17,170,1,36.5854
+libero_10/2|seed0|init19,task_2,19,52,520,actprobe from pi0_released,src,15,28,280,15,18,180,1,14.6341
+libero_10/2|seed0|init21,task_2,21,52,520,actprobe from pi0_released,src,15,23,230,15,19,190,1,17.0732
+libero_10/2|seed0|init36,task_2,36,52,520,actprobe from pi0_released,src,15,20,200,15,18,180,1,51.2195
+libero_10/2|seed0|init37,task_2,37,52,520,actprobe from pi0_released,src,15,20,200,15,11,110,1,80.4878
+libero_10/2|seed0|init39,task_2,39,52,520,actprobe from pi0_released,src,15,22,220,15,15,150,1,43.9024
+libero_10/2|seed0|init44,task_2,44,52,520,actprobe from pi0_released,src,15,25,250,15,12,120,1,97.561
+libero_10/2|seed0|init46,task_2,46,52,520,actprobe from pi0_released,src,15,30,300,15,9,90,1,63.4146
+libero_10/3|seed0|init24,task_3,24,52,520,actprobe from pi0_released,src,15,23,230,11,16,160,0.733333,15.625
+libero_10/3|seed0|init41,task_3,41,52,520,actprobe from pi0_released,src,15,22,220,14,16,160,0.933333,54.1667
+libero_10/4|seed0|init1,task_4,1,52,520,actprobe from pi0_released,src,15,23,230,15,15,150,1,100
+libero_10/4|seed0|init2,task_4,2,52,520,actprobe from pi0_released,src,15,28,280,15,24,240,1,8
+libero_10/4|seed0|init5,task_4,5,52,520,actprobe from pi0_released,src,15,28,280,15,24,240,1,88
+libero_10/4|seed0|init6,task_4,6,52,520,actprobe from pi0_released,src,15,28,280,15,24,240,1,12
+libero_10/4|seed0|init11,task_4,11,52,520,actprobe from pi0_released,src,15,31,310,15,15,150,1,80
+libero_10/4|seed0|init12,task_4,12,52,520,actprobe from pi0_released,src,15,28,280,15,23,230,1,36
+libero_10/4|seed0|init13,task_4,13,52,520,actprobe from pi0_released,src,15,28,280,15,23,230,1,28
+libero_10/4|seed0|init15,task_4,15,52,520,actprobe from pi0_released,src,15,28,280,15,24,240,1,48
+libero_10/4|seed0|init17,task_4,17,52,520,actprobe from pi0_released,src,15,25,250,15,21,210,1,8
+libero_10/4|seed0|init18,task_4,18,52,520,actprobe from pi0_released,src,15,30,300,15,25,250,1,72
+libero_10/4|seed0|init19,task_4,19,52,520,actprobe from pi0_released,src,15,27,270,15,24,240,1,92
+libero_10/4|seed0|init23,task_4,23,52,520,actprobe from pi0_released,src,15,28,280,15,24,240,1,24
+libero_10/4|seed0|init24,task_4,24,52,520,actprobe from pi0_released,src,15,15,150,15,12,120,1,100
+libero_10/4|seed0|init26,task_4,26,52,520,actprobe from pi0_released,src,15,28,280,15,24,240,1,68
+libero_10/4|seed0|init27,task_4,27,52,520,actprobe from pi0_released,src,15,30,300,15,26,260,1,60
+libero_10/4|seed0|init29,task_4,29,52,520,actprobe from pi0_released,src,15,27,270,15,24,240,1,88
+libero_10/4|seed0|init32,task_4,32,52,520,actprobe from pi0_released,src,15,28,280,15,24,240,1,30
+libero_10/4|seed0|init34,task_4,34,52,520,actprobe from pi0_released,src,15,27,270,15,23,230,1,44
+libero_10/4|seed0|init35,task_4,35,52,520,actprobe from pi0_released,src,15,28,280,15,24,240,1,24
+libero_10/4|seed0|init39,task_4,39,52,520,actprobe from pi0_released,src,15,15,150,15,13,130,1,100
+libero_10/4|seed0|init40,task_4,40,52,520,actprobe from pi0_released,src,15,25,250,15,21,210,1,12
+libero_10/4|seed0|init43,task_4,43,52,520,actprobe from pi0_released,src,15,15,150,15,12,120,1,100
+libero_10/4|seed0|init45,task_4,45,52,520,actprobe from pi0_released,src,15,28,280,15,24,240,1,48
+libero_10/4|seed0|init47,task_4,47,52,520,actprobe from pi0_released,src,15,27,270,15,23,230,1,52
+libero_10/4|seed0|init49,task_4,49,52,520,actprobe from pi0_released,src,15,27,270,15,24,240,1,68
+libero_10/5|seed0|init1,task_5,1,52,520,actprobe from pi0_released,src,15,38,380,13,34,340,0.8,71.4286
+libero_10/5|seed0|init7,task_5,7,52,520,actprobe from pi0_released,src,15,48,480,11,43,430,0.666667,65.4762
+libero_10/5|seed0|init19,task_5,19,52,520,actprobe from pi0_released,src,15,47,470,12,21,210,0.733333,78.5714
+libero_10/5|seed0|init20,task_5,20,52,520,actprobe from pi0_released,src,15,20,200,15,16,160,1,100
+libero_10/5|seed0|init23,task_5,23,52,520,actprobe from pi0_released,src,15,30,300,15,13,130,0.936667,100
+libero_10/5|seed0|init26,task_5,26,52,520,actprobe from pi0_released,src,15,21,210,15,14,140,1,100
+libero_10/5|seed0|init39,task_5,39,52,520,actprobe from pi0_released,src,15,44,440,11,41,410,0.666667,38.0952
+libero_10/5|seed0|init41,task_5,41,52,520,actprobe from pi0_released,src,15,inf,inf,1,inf,inf,0.333333,30.9524
+libero_10/6|seed0|init0,task_6,0,52,520,actprobe from pi0_released,src,15,25,250,15,19,190,1,84
+libero_10/6|seed0|init1,task_6,1,52,520,actprobe from pi0_released,src,15,28,280,15,20,200,1,100
+libero_10/6|seed0|init6,task_6,6,52,520,actprobe from pi0_released,src,15,26,260,15,22,220,1,40
+libero_10/6|seed0|init8,task_6,8,52,520,actprobe from pi0_released,src,15,16,160,15,12,120,1,100
+libero_10/6|seed0|init10,task_6,10,52,520,actprobe from pi0_released,src,15,24,240,15,20,200,1,56
+libero_10/6|seed0|init11,task_6,11,52,520,actprobe from pi0_released,src,15,17,170,15,13,130,1,100
+libero_10/6|seed0|init12,task_6,12,52,520,actprobe from pi0_released,src,15,24,240,15,22,220,1,84
+libero_10/6|seed0|init14,task_6,14,52,520,actprobe from pi0_released,src,15,19,190,15,15,150,1,88
+libero_10/6|seed0|init19,task_6,19,52,520,actprobe from pi0_released,src,15,23,230,15,15,150,1,56
+libero_10/6|seed0|init20,task_6,20,52,520,actprobe from pi0_released,src,15,20,200,15,16,160,1,92
+libero_10/6|seed0|init22,task_6,22,52,520,actprobe from pi0_released,src,15,25,250,15,21,210,1,32
+libero_10/6|seed0|init25,task_6,25,52,520,actprobe from pi0_released,src,15,24,240,15,20,200,1,12
+libero_10/6|seed0|init27,task_6,27,52,520,actprobe from pi0_released,src,15,26,260,15,18,180,1,100
+libero_10/6|seed0|init28,task_6,28,52,520,actprobe from pi0_released,src,15,22,220,15,20,200,1,80
+libero_10/6|seed0|init29,task_6,29,52,520,actprobe from pi0_released,src,15,24,240,15,21,210,1,64
+libero_10/6|seed0|init32,task_6,32,52,520,actprobe from pi0_released,src,15,25,250,15,20,200,1,80
+libero_10/6|seed0|init35,task_6,35,52,520,actprobe from pi0_released,src,15,23,230,15,20,200,1,80
+libero_10/6|seed0|init37,task_6,37,52,520,actprobe from pi0_released,src,15,24,240,15,19,190,1,56
+libero_10/6|seed0|init38,task_6,38,52,520,actprobe from pi0_released,src,15,27,270,15,21,210,0.92,24
+libero_10/6|seed0|init39,task_6,39,52,520,actprobe from pi0_released,src,15,26,260,15,20,200,1,36
+libero_10/6|seed0|init40,task_6,40,52,520,actprobe from pi0_released,src,15,27,270,15,25,250,1,72
+libero_10/6|seed0|init44,task_6,44,52,520,actprobe from pi0_released,src,15,27,270,15,21,210,1,88
+libero_10/6|seed0|init45,task_6,45,52,520,actprobe from pi0_released,src,15,27,270,15,23,230,1,64
+libero_10/6|seed0|init46,task_6,46,52,520,actprobe from pi0_released,src,15,24,240,15,21,210,1,36
+libero_10/6|seed0|init49,task_6,49,52,520,actprobe from pi0_released,src,15,28,280,15,23,230,1,100
+libero_10/7|seed0|init3,task_7,3,52,520,actprobe from pi0_released,src,15,20,200,15,15,150,0.933333,91.8919
+libero_10/7|seed0|init4,task_7,4,52,520,actprobe from pi0_released,src,15,20,200,15,13,130,0.933333,75.6757
+libero_10/7|seed0|init5,task_7,5,52,520,actprobe from pi0_released,src,15,21,210,14,13,130,0.933333,97.2973
+libero_10/7|seed0|init6,task_7,6,52,520,actprobe from pi0_released,src,15,28,280,14,24,240,0.933333,81.0811
+libero_10/7|seed0|init10,task_7,10,52,520,actprobe from pi0_released,src,15,18,180,14,13,130,0.816667,97.2973
+libero_10/7|seed0|init12,task_7,12,52,520,actprobe from pi0_released,src,15,19,190,15,12,120,1,97.2973
+libero_10/7|seed0|init20,task_7,20,52,520,actprobe from pi0_released,src,15,22,220,15,18,180,1,83.7838
+libero_10/7|seed0|init21,task_7,21,52,520,actprobe from pi0_released,src,15,19,190,14,13,130,0.866667,97.2973
+libero_10/7|seed0|init29,task_7,29,52,520,actprobe from pi0_released,src,15,20,200,14,15,150,0.866667,86.4865
+libero_10/7|seed0|init33,task_7,33,52,520,actprobe from pi0_released,src,15,18,180,15,13,130,1,97.2973
+libero_10/7|seed0|init34,task_7,34,52,520,actprobe from pi0_released,src,15,18,180,14,13,130,0.933333,94.5946
+libero_10/7|seed0|init38,task_7,38,52,520,actprobe from pi0_released,src,15,19,190,15,13,130,1,91.8919
+libero_10/7|seed0|init47,task_7,47,52,520,actprobe from pi0_released,src,15,19,190,15,13,130,1,97.2973
+libero_10/8|seed0|init1,task_8,1,52,520,actprobe from pi0_released,src,15,6,60,15,0,0,1,93.1034
+libero_10/8|seed0|init2,task_8,2,52,520,actprobe from pi0_released,src,15,9,90,15,0,0,1,17.2414
+libero_10/8|seed0|init4,task_8,4,52,520,actprobe from pi0_released,src,15,7,70,15,0,0,1,48.2759
+libero_10/8|seed0|init12,task_8,12,52,520,actprobe from pi0_released,src,15,8,80,15,0,0,1,86.2069
+libero_10/8|seed0|init14,task_8,14,52,520,actprobe from pi0_released,src,15,3,30,15,0,0,1,96.5517
+libero_10/8|seed0|init17,task_8,17,52,520,actprobe from pi0_released,src,15,7,70,15,0,0,1,34.4828
+libero_10/8|seed0|init20,task_8,20,52,520,actprobe from pi0_released,src,15,8,80,15,0,0,1,3.44828
+libero_10/8|seed0|init21,task_8,21,52,520,actprobe from pi0_released,src,15,9,90,15,0,0,1,20.6897
+libero_10/8|seed0|init23,task_8,23,52,520,actprobe from pi0_released,src,15,3,30,15,0,0,1,86.2069
+libero_10/8|seed0|init27,task_8,27,52,520,actprobe from pi0_released,src,15,8,80,15,0,0,1,13.7931
+libero_10/8|seed0|init30,task_8,30,52,520,actprobe from pi0_released,src,15,9,90,15,0,0,1,96.5517
+libero_10/8|seed0|init32,task_8,32,52,520,actprobe from pi0_released,src,15,7,70,15,0,0,1,31.0345
+libero_10/8|seed0|init34,task_8,34,52,520,actprobe from pi0_released,src,15,7,70,15,0,0,1,20.6897
+libero_10/8|seed0|init37,task_8,37,52,520,actprobe from pi0_released,src,15,8,80,15,0,0,1,34.4828
+libero_10/8|seed0|init39,task_8,39,52,520,actprobe from pi0_released,src,15,7,70,15,0,0,1,79.3103
+libero_10/8|seed0|init40,task_8,40,52,520,actprobe from pi0_released,src,15,4,40,15,0,0,1,44.8276
+libero_10/8|seed0|init41,task_8,41,52,520,actprobe from pi0_released,src,15,3,30,15,0,0,1,93.1034
+libero_10/8|seed0|init42,task_8,42,52,520,actprobe from pi0_released,src,15,8,80,15,0,0,1,96.5517
+libero_10/8|seed0|init43,task_8,43,52,520,actprobe from pi0_released,src,15,7,70,15,0,0,1,65.5172
+libero_10/8|seed0|init46,task_8,46,52,520,actprobe from pi0_released,src,15,7,70,15,0,0,1,48.2759
+libero_10/8|seed0|init47,task_8,47,52,520,actprobe from pi0_released,src,15,7,70,15,0,0,1,82.7586
+libero_10/9|seed0|init4,task_9,4,52,520,actprobe from pi0_released,src,15,20,200,15,14,140,1,88.5714
+libero_10/9|seed0|init10,task_9,10,52,520,actprobe from pi0_released,src,15,32,320,12,17,170,0.733333,54.2857
+libero_10/9|seed0|init12,task_9,12,52,520,actprobe from pi0_released,src,15,39,390,10,13,130,0.73,94.2857
+libero_10/9|seed0|init14,task_9,14,52,520,actprobe from pi0_released,src,15,38,380,15,34,340,0.803333,65.7143
+libero_10/9|seed0|init15,task_9,15,52,520,actprobe from pi0_released,src,15,37,370,12,21,210,0.733333,5.71429
+libero_10/9|seed0|init18,task_9,18,52,520,actprobe from pi0_released,src,15,26,260,15,16,160,0.933333,77.1429
+libero_10/9|seed0|init22,task_9,22,52,520,actprobe from pi0_released,src,15,19,190,15,14,140,0.973333,94.2857
+libero_10/9|seed0|init29,task_9,29,52,520,actprobe from pi0_released,src,15,25,250,12,17,170,0.8,71.4286
+libero_10/9|seed0|init32,task_9,32,52,520,actprobe from pi0_released,src,15,19,190,15,14,140,0.933333,94.2857
+libero_10/9|seed0|init35,task_9,35,52,520,actprobe from pi0_released,src,15,30,300,15,14,140,0.936667,88.5714
+libero_10/9|seed0|init36,task_9,36,52,520,actprobe from pi0_released,src,15,18,180,15,14,140,1,94.2857
+libero_10/9|seed0|init39,task_9,39,52,520,actprobe from pi0_released,src,15,27,270,15,18,180,0.933333,77.1429
+libero_10/9|seed0|init44,task_9,44,52,520,actprobe from pi0_released,src,15,19,190,15,14,140,0.933333,94.2857
+libero_10/9|seed0|init45,task_9,45,52,520,actprobe from pi0_released,src,15,28,280,15,14,140,0.933333,88.5714
+libero_10/9|seed0|init46,task_9,46,52,520,actprobe from pi0_released,src,15,34,340,15,15,150,0.936667,97.1429
+libero_10/0|seed0|init0,task_0,0,52,520,actprobe from smolvla_lw,dst,15,8,80,15,8,80,1,100
+libero_10/0|seed0|init2,task_0,2,52,520,actprobe from smolvla_lw,dst,15,5,50,15,5,50,1,100
+libero_10/0|seed0|init4,task_0,4,52,520,actprobe from smolvla_lw,dst,15,22,220,15,24,240,1,84.2105
+libero_10/0|seed0|init5,task_0,5,52,520,actprobe from smolvla_lw,dst,15,5,50,15,6,60,1,100
+libero_10/0|seed0|init6,task_0,6,52,520,actprobe from smolvla_lw,dst,15,8,80,15,8,80,1,100
+libero_10/0|seed0|init7,task_0,7,52,520,actprobe from smolvla_lw,dst,15,7,70,15,7,70,1,100
+libero_10/0|seed0|init8,task_0,8,52,520,actprobe from smolvla_lw,dst,15,6,60,15,6,60,1,100
+libero_10/0|seed0|init9,task_0,9,52,520,actprobe from smolvla_lw,dst,15,7,70,15,7,70,1,100
+libero_10/0|seed0|init11,task_0,11,52,520,actprobe from smolvla_lw,dst,15,6,60,15,6,60,1,100
+libero_10/0|seed0|init13,task_0,13,52,520,actprobe from smolvla_lw,dst,15,6,60,15,6,60,1,100
+libero_10/0|seed0|init14,task_0,14,52,520,actprobe from smolvla_lw,dst,15,6,60,15,6,60,1,100
+libero_10/0|seed0|init15,task_0,15,52,520,actprobe from smolvla_lw,dst,15,6,60,15,6,60,1,100
+libero_10/0|seed0|init18,task_0,18,52,520,actprobe from smolvla_lw,dst,15,5,50,15,5,50,1,100
+libero_10/0|seed0|init22,task_0,22,52,520,actprobe from smolvla_lw,dst,15,25,250,15,30.5,305,1,68.4211
+libero_10/0|seed0|init23,task_0,23,52,520,actprobe from smolvla_lw,dst,15,6,60,15,6,60,1,100
+libero_10/0|seed0|init25,task_0,25,52,520,actprobe from smolvla_lw,dst,15,6,60,15,6,60,1,100
+libero_10/0|seed0|init26,task_0,26,52,520,actprobe from smolvla_lw,dst,15,6,60,15,8,80,1,100
+libero_10/0|seed0|init27,task_0,27,52,520,actprobe from smolvla_lw,dst,15,6,60,15,7,70,1,100
+libero_10/0|seed0|init32,task_0,32,52,520,actprobe from smolvla_lw,dst,15,7,70,15,7,70,1,100
+libero_10/0|seed0|init33,task_0,33,52,520,actprobe from smolvla_lw,dst,15,6,60,15,6,60,1,100
+libero_10/0|seed0|init35,task_0,35,52,520,actprobe from smolvla_lw,dst,15,6,60,15,6,60,1,100
+libero_10/0|seed0|init36,task_0,36,52,520,actprobe from smolvla_lw,dst,15,22,220,15,22,220,1,47.3684
+libero_10/0|seed0|init37,task_0,37,52,520,actprobe from smolvla_lw,dst,15,7,70,15,7,70,1,94.7368
+libero_10/0|seed0|init38,task_0,38,52,520,actprobe from smolvla_lw,dst,15,20,200,15,21,210,1,52.6316
+libero_10/0|seed0|init39,task_0,39,52,520,actprobe from smolvla_lw,dst,15,6,60,15,6,60,1,100
+libero_10/0|seed0|init41,task_0,41,52,520,actprobe from smolvla_lw,dst,15,6,60,15,21,210,1,94.7368
+libero_10/0|seed0|init42,task_0,42,52,520,actprobe from smolvla_lw,dst,15,6,60,15,6,60,1,100
+libero_10/0|seed0|init43,task_0,43,52,520,actprobe from smolvla_lw,dst,15,7,70,15,7,70,1,100
+libero_10/0|seed0|init45,task_0,45,52,520,actprobe from smolvla_lw,dst,15,9,90,15,9,90,1,100
+libero_10/0|seed0|init48,task_0,48,52,520,actprobe from smolvla_lw,dst,15,7,70,15,7,70,1,100
+libero_10/0|seed0|init49,task_0,49,52,520,actprobe from smolvla_lw,dst,15,5,50,15,5,50,1,100
+libero_10/1|seed0|init16,task_1,16,52,520,actprobe from smolvla_lw,dst,15,23,230,15,23,230,1,17.0213
+libero_10/1|seed0|init19,task_1,19,52,520,actprobe from smolvla_lw,dst,15,12,120,15,12,120,1,97.8723
+libero_10/1|seed0|init22,task_1,22,52,520,actprobe from smolvla_lw,dst,15,27,270,15,27,270,1,80.8511
+libero_10/2|seed0|init13,task_2,13,52,520,actprobe from smolvla_lw,dst,15,31,310,15,31,310,1,53.6585
+libero_10/2|seed0|init17,task_2,17,52,520,actprobe from smolvla_lw,dst,15,31,310,15,31,310,1,90.2439
+libero_10/2|seed0|init19,task_2,19,52,520,actprobe from smolvla_lw,dst,15,30,300,15,30,300,1,75.6098
+libero_10/2|seed0|init21,task_2,21,52,520,actprobe from smolvla_lw,dst,15,23,230,15,23,230,1,41.4634
+libero_10/2|seed0|init36,task_2,36,52,520,actprobe from smolvla_lw,dst,15,25,250,15,25,250,1,80.4878
+libero_10/2|seed0|init37,task_2,37,52,520,actprobe from smolvla_lw,dst,15,22,220,15,22,220,1,78.0488
+libero_10/2|seed0|init39,task_2,39,52,520,actprobe from smolvla_lw,dst,15,22,220,15,22,220,1,100
+libero_10/2|seed0|init44,task_2,44,52,520,actprobe from smolvla_lw,dst,15,25,250,15,25,250,1,100
+libero_10/2|seed0|init46,task_2,46,52,520,actprobe from smolvla_lw,dst,15,32,320,15,32,320,1,68.2927
+libero_10/3|seed0|init24,task_3,24,52,520,actprobe from smolvla_lw,dst,15,17,170,15,17,170,1,27.0833
+libero_10/3|seed0|init41,task_3,41,52,520,actprobe from smolvla_lw,dst,15,20,200,15,20,200,1,52.0833
+libero_10/4|seed0|init1,task_4,1,52,520,actprobe from smolvla_lw,dst,15,6,60,15,6,60,1,100
+libero_10/4|seed0|init2,task_4,2,52,520,actprobe from smolvla_lw,dst,15,28,280,15,29,290,1,4
+libero_10/4|seed0|init5,task_4,5,52,520,actprobe from smolvla_lw,dst,15,11,110,15,25,250,1,76
+libero_10/4|seed0|init6,task_4,6,52,520,actprobe from smolvla_lw,dst,15,11,110,15,25,250,1,80
+libero_10/4|seed0|init11,task_4,11,52,520,actprobe from smolvla_lw,dst,15,12,120,15,12,120,1,92
+libero_10/4|seed0|init12,task_4,12,52,520,actprobe from smolvla_lw,dst,15,25,250,15,28,280,1,32
+libero_10/4|seed0|init13,task_4,13,52,520,actprobe from smolvla_lw,dst,15,9,90,15,23,230,1,76
+libero_10/4|seed0|init15,task_4,15,52,520,actprobe from smolvla_lw,dst,15,26,260,15,26,260,1,40
+libero_10/4|seed0|init17,task_4,17,52,520,actprobe from smolvla_lw,dst,15,18,180,15,18,180,1,4
+libero_10/4|seed0|init18,task_4,18,52,520,actprobe from smolvla_lw,dst,15,11,110,15,11,110,1,84
+libero_10/4|seed0|init19,task_4,19,52,520,actprobe from smolvla_lw,dst,15,10,100,15,10,100,1,96
+libero_10/4|seed0|init23,task_4,23,52,520,actprobe from smolvla_lw,dst,15,24,240,15,25,250,1,12
+libero_10/4|seed0|init24,task_4,24,52,520,actprobe from smolvla_lw,dst,15,5,50,15,5,50,1,100
+libero_10/4|seed0|init26,task_4,26,52,520,actprobe from smolvla_lw,dst,15,11,110,15,11,110,1,84
+libero_10/4|seed0|init27,task_4,27,52,520,actprobe from smolvla_lw,dst,15,11,110,15,11,110,1,88
+libero_10/4|seed0|init29,task_4,29,52,520,actprobe from smolvla_lw,dst,15,11,110,15,25,250,1,84
+libero_10/4|seed0|init32,task_4,32,52,520,actprobe from smolvla_lw,dst,15,27,270,15,28,280,1,24
+libero_10/4|seed0|init34,task_4,34,52,520,actprobe from smolvla_lw,dst,15,23,230,15,24,240,1,24
+libero_10/4|seed0|init35,task_4,35,52,520,actprobe from smolvla_lw,dst,15,24,240,15,24,240,1,28
+libero_10/4|seed0|init39,task_4,39,52,520,actprobe from smolvla_lw,dst,15,6,60,15,6,60,1,100
+libero_10/4|seed0|init40,task_4,40,52,520,actprobe from smolvla_lw,dst,15,20,200,15,20,200,1,12
+libero_10/4|seed0|init43,task_4,43,52,520,actprobe from smolvla_lw,dst,15,5,50,15,7,70,1,100
+libero_10/4|seed0|init45,task_4,45,52,520,actprobe from smolvla_lw,dst,15,28,280,15,30,300,1,52
+libero_10/4|seed0|init47,task_4,47,52,520,actprobe from smolvla_lw,dst,15,23,230,15,23,230,1,64
+libero_10/4|seed0|init49,task_4,49,52,520,actprobe from smolvla_lw,dst,15,11,110,15,11,110,1,92
+libero_10/5|seed0|init1,task_5,1,52,520,actprobe from smolvla_lw,dst,15,inf,inf,4,inf,inf,0.26,71.4286
+libero_10/5|seed0|init7,task_5,7,52,520,actprobe from smolvla_lw,dst,15,inf,inf,3,inf,inf,0.2,42.8571
+libero_10/5|seed0|init19,task_5,19,52,520,actprobe from smolvla_lw,dst,15,51,510,8,51,510,0.533333,90.4762
+libero_10/5|seed0|init20,task_5,20,52,520,actprobe from smolvla_lw,dst,15,9,90,15,9,90,1,100
+libero_10/5|seed0|init23,task_5,23,52,520,actprobe from smolvla_lw,dst,15,9,90,15,9,90,1,100
+libero_10/5|seed0|init26,task_5,26,52,520,actprobe from smolvla_lw,dst,15,9,90,15,9,90,1,100
+libero_10/5|seed0|init39,task_5,39,52,520,actprobe from smolvla_lw,dst,15,inf,inf,3,inf,inf,0.2,54.7619
+libero_10/5|seed0|init41,task_5,41,52,520,actprobe from smolvla_lw,dst,15,inf,inf,0,inf,inf,0.01,64.2857
+libero_10/6|seed0|init0,task_6,0,52,520,actprobe from smolvla_lw,dst,15,19,190,15,19,190,1,80
+libero_10/6|seed0|init1,task_6,1,52,520,actprobe from smolvla_lw,dst,15,8,80,15,8,80,1,100
+libero_10/6|seed0|init6,task_6,6,52,520,actprobe from smolvla_lw,dst,15,26,260,15,26,260,1,24
+libero_10/6|seed0|init8,task_6,8,52,520,actprobe from smolvla_lw,dst,15,7,70,15,7,70,1,100
+libero_10/6|seed0|init10,task_6,10,52,520,actprobe from smolvla_lw,dst,15,14,140,15,14,140,1,24
+libero_10/6|seed0|init11,task_6,11,52,520,actprobe from smolvla_lw,dst,15,8,80,15,8,80,1,100
+libero_10/6|seed0|init12,task_6,12,52,520,actprobe from smolvla_lw,dst,15,22,220,15,22,220,1,76
+libero_10/6|seed0|init14,task_6,14,52,520,actprobe from smolvla_lw,dst,15,13,130,15,13,130,1,84
+libero_10/6|seed0|init19,task_6,19,52,520,actprobe from smolvla_lw,dst,15,13,130,15,13,130,1,84
+libero_10/6|seed0|init20,task_6,20,52,520,actprobe from smolvla_lw,dst,15,5,50,15,14,140,1,88
+libero_10/6|seed0|init22,task_6,22,52,520,actprobe from smolvla_lw,dst,15,21,210,15,21,210,1,20
+libero_10/6|seed0|init25,task_6,25,52,520,actprobe from smolvla_lw,dst,15,20,200,15,20,200,1,0
+libero_10/6|seed0|init27,task_6,27,52,520,actprobe from smolvla_lw,dst,15,6,60,15,6,60,1,100
+libero_10/6|seed0|init28,task_6,28,52,520,actprobe from smolvla_lw,dst,15,20,200,15,20,200,1,84
+libero_10/6|seed0|init29,task_6,29,52,520,actprobe from smolvla_lw,dst,15,21,210,15,21,210,1,76
+libero_10/6|seed0|init32,task_6,32,52,520,actprobe from smolvla_lw,dst,15,13,130,15,13,130,1,80
+libero_10/6|seed0|init35,task_6,35,52,520,actprobe from smolvla_lw,dst,15,20,200,15,20,200,1,84
+libero_10/6|seed0|init37,task_6,37,52,520,actprobe from smolvla_lw,dst,15,18,180,15,19,190,1,80
+libero_10/6|seed0|init38,task_6,38,52,520,actprobe from smolvla_lw,dst,15,21,210,15,21,210,1,12
+libero_10/6|seed0|init39,task_6,39,52,520,actprobe from smolvla_lw,dst,15,20,200,15,20,200,1,36
+libero_10/6|seed0|init40,task_6,40,52,520,actprobe from smolvla_lw,dst,15,12,120,15,12,120,1,92
+libero_10/6|seed0|init44,task_6,44,52,520,actprobe from smolvla_lw,dst,15,21,210,15,21,210,1,80
+libero_10/6|seed0|init45,task_6,45,52,520,actprobe from smolvla_lw,dst,15,27,270,15,29,290,1,80
+libero_10/6|seed0|init46,task_6,46,52,520,actprobe from smolvla_lw,dst,15,21,210,15,21,210,1,80
+libero_10/6|seed0|init49,task_6,49,52,520,actprobe from smolvla_lw,dst,15,7,70,15,7,70,1,100
+libero_10/7|seed0|init3,task_7,3,52,520,actprobe from smolvla_lw,dst,15,6,60,15,7,70,1,97.2973
+libero_10/7|seed0|init4,task_7,4,52,520,actprobe from smolvla_lw,dst,15,7,70,15,7,70,1,81.0811
+libero_10/7|seed0|init5,task_7,5,52,520,actprobe from smolvla_lw,dst,15,6,60,15,7,70,1,97.2973
+libero_10/7|seed0|init6,task_7,6,52,520,actprobe from smolvla_lw,dst,15,6,60,15,7,70,1,83.7838
+libero_10/7|seed0|init10,task_7,10,52,520,actprobe from smolvla_lw,dst,15,7,70,15,7,70,1,97.2973
+libero_10/7|seed0|init12,task_7,12,52,520,actprobe from smolvla_lw,dst,15,6,60,15,6,60,1,97.2973
+libero_10/7|seed0|init20,task_7,20,52,520,actprobe from smolvla_lw,dst,15,7,70,15,7,70,1,86.4865
+libero_10/7|seed0|init21,task_7,21,52,520,actprobe from smolvla_lw,dst,15,5,50,15,6,60,1,97.2973
+libero_10/7|seed0|init29,task_7,29,52,520,actprobe from smolvla_lw,dst,15,6,60,15,6,60,1,94.5946
+libero_10/7|seed0|init33,task_7,33,52,520,actprobe from smolvla_lw,dst,15,6,60,15,7,70,1,97.2973
+libero_10/7|seed0|init34,task_7,34,52,520,actprobe from smolvla_lw,dst,15,6,60,15,6,60,1,97.2973
+libero_10/7|seed0|init38,task_7,38,52,520,actprobe from smolvla_lw,dst,15,6,60,15,6,60,1,97.2973
+libero_10/7|seed0|init47,task_7,47,52,520,actprobe from smolvla_lw,dst,15,5,50,15,6,60,1,97.2973
+libero_10/8|seed0|init1,task_8,1,52,520,actprobe from smolvla_lw,dst,15,11,110,15,11,110,1,93.1034
+libero_10/8|seed0|init2,task_8,2,52,520,actprobe from smolvla_lw,dst,15,11,110,15,27,270,1,3.44828
+libero_10/8|seed0|init4,task_8,4,52,520,actprobe from smolvla_lw,dst,15,8,80,15,10,100,1,58.6207
+libero_10/8|seed0|init12,task_8,12,52,520,actprobe from smolvla_lw,dst,15,9,90,15,11,110,1,93.1034
+libero_10/8|seed0|init14,task_8,14,52,520,actprobe from smolvla_lw,dst,15,10,100,15,10,100,1,96.5517
+libero_10/8|seed0|init17,task_8,17,52,520,actprobe from smolvla_lw,dst,15,10,100,15,10,100,1,55.1724
+libero_10/8|seed0|init20,task_8,20,52,520,actprobe from smolvla_lw,dst,15,28,280,15,28,280,1,0
+libero_10/8|seed0|init21,task_8,21,52,520,actprobe from smolvla_lw,dst,15,12,120,15,12,120,1,27.5862
+libero_10/8|seed0|init23,task_8,23,52,520,actprobe from smolvla_lw,dst,15,10,100,15,10,100,1,86.2069
+libero_10/8|seed0|init27,task_8,27,52,520,actprobe from smolvla_lw,dst,15,11,110,15,31,310,1,6.89655
+libero_10/8|seed0|init30,task_8,30,52,520,actprobe from smolvla_lw,dst,15,10,100,15,10,100,1,96.5517
+libero_10/8|seed0|init32,task_8,32,52,520,actprobe from smolvla_lw,dst,15,8,80,15,10,100,1,55.1724
+libero_10/8|seed0|init34,task_8,34,52,520,actprobe from smolvla_lw,dst,15,11,110,15,29,290,1,20.6897
+libero_10/8|seed0|init37,task_8,37,52,520,actprobe from smolvla_lw,dst,15,10,100,15,10,100,1,86.2069
+libero_10/8|seed0|init39,task_8,39,52,520,actprobe from smolvla_lw,dst,15,9,90,15,10,100,1,86.2069
+libero_10/8|seed0|init40,task_8,40,52,520,actprobe from smolvla_lw,dst,15,12,120,15,30,300,1,17.2414
+libero_10/8|seed0|init41,task_8,41,52,520,actprobe from smolvla_lw,dst,15,11,110,15,11,110,1,93.1034
+libero_10/8|seed0|init42,task_8,42,52,520,actprobe from smolvla_lw,dst,15,9,90,15,11,110,1,96.5517
+libero_10/8|seed0|init43,task_8,43,52,520,actprobe from smolvla_lw,dst,15,10,100,15,11,110,1,82.7586
+libero_10/8|seed0|init46,task_8,46,52,520,actprobe from smolvla_lw,dst,15,11,110,15,11,110,1,24.1379
+libero_10/8|seed0|init47,task_8,47,52,520,actprobe from smolvla_lw,dst,15,10,100,15,10,100,1,93.1034
+libero_10/9|seed0|init4,task_9,4,52,520,actprobe from smolvla_lw,dst,15,15,150,15,16,160,1,85.7143
+libero_10/9|seed0|init10,task_9,10,52,520,actprobe from smolvla_lw,dst,15,16,160,15,16,160,1,25.7143
+libero_10/9|seed0|init12,task_9,12,52,520,actprobe from smolvla_lw,dst,15,9,90,15,9,90,1,97.1429
+libero_10/9|seed0|init14,task_9,14,52,520,actprobe from smolvla_lw,dst,15,43,430,11,48,480,0.683333,48.5714
+libero_10/9|seed0|init15,task_9,15,52,520,actprobe from smolvla_lw,dst,15,16,160,15,16,160,1,0
+libero_10/9|seed0|init18,task_9,18,52,520,actprobe from smolvla_lw,dst,15,16,160,15,16,160,1,77.1429
+libero_10/9|seed0|init22,task_9,22,52,520,actprobe from smolvla_lw,dst,15,10,100,15,10,100,1,94.2857
+libero_10/9|seed0|init29,task_9,29,52,520,actprobe from smolvla_lw,dst,15,17,170,15,17,170,1,57.1429
+libero_10/9|seed0|init32,task_9,32,52,520,actprobe from smolvla_lw,dst,15,10,100,15,10,100,1,94.2857
+libero_10/9|seed0|init35,task_9,35,52,520,actprobe from smolvla_lw,dst,15,9,90,15,9,90,1,94.2857
+libero_10/9|seed0|init36,task_9,36,52,520,actprobe from smolvla_lw,dst,15,11,110,15,11,110,1,94.2857
+libero_10/9|seed0|init39,task_9,39,52,520,actprobe from smolvla_lw,dst,15,18,180,15,18,180,1,74.2857
+libero_10/9|seed0|init44,task_9,44,52,520,actprobe from smolvla_lw,dst,15,10,100,15,10,100,1,94.2857
+libero_10/9|seed0|init45,task_9,45,52,520,actprobe from smolvla_lw,dst,15,11,110,15,11,110,1,91.4286
+libero_10/9|seed0|init46,task_9,46,52,520,actprobe from smolvla_lw,dst,15,9,90,15,9,90,1,94.2857
+libero_10/0|seed0|init0,task_0,0,52,520,actprobe from smolvla_lw,src,15,8,80,15,8,80,1,100
+libero_10/0|seed0|init2,task_0,2,52,520,actprobe from smolvla_lw,src,15,5,50,15,5,50,1,100
+libero_10/0|seed0|init4,task_0,4,52,520,actprobe from smolvla_lw,src,15,22,220,15,24,240,1,84.2105
+libero_10/0|seed0|init5,task_0,5,52,520,actprobe from smolvla_lw,src,15,5,50,15,6,60,1,100
+libero_10/0|seed0|init6,task_0,6,52,520,actprobe from smolvla_lw,src,15,8,80,15,8,80,1,100
+libero_10/0|seed0|init7,task_0,7,52,520,actprobe from smolvla_lw,src,15,7,70,15,7,70,1,100
+libero_10/0|seed0|init8,task_0,8,52,520,actprobe from smolvla_lw,src,15,6,60,15,6,60,1,100
+libero_10/0|seed0|init9,task_0,9,52,520,actprobe from smolvla_lw,src,15,7,70,15,7,70,1,100
+libero_10/0|seed0|init11,task_0,11,52,520,actprobe from smolvla_lw,src,15,6,60,15,6,60,1,100
+libero_10/0|seed0|init13,task_0,13,52,520,actprobe from smolvla_lw,src,15,6,60,15,6,60,1,100
+libero_10/0|seed0|init14,task_0,14,52,520,actprobe from smolvla_lw,src,15,6,60,15,6,60,1,100
+libero_10/0|seed0|init15,task_0,15,52,520,actprobe from smolvla_lw,src,15,6,60,15,6,60,1,100
+libero_10/0|seed0|init18,task_0,18,52,520,actprobe from smolvla_lw,src,15,5,50,15,5,50,1,100
+libero_10/0|seed0|init22,task_0,22,52,520,actprobe from smolvla_lw,src,15,28,280,15,31,310,1,68.4211
+libero_10/0|seed0|init23,task_0,23,52,520,actprobe from smolvla_lw,src,15,6,60,15,6,60,1,100
+libero_10/0|seed0|init25,task_0,25,52,520,actprobe from smolvla_lw,src,15,6,60,15,6,60,1,100
+libero_10/0|seed0|init26,task_0,26,52,520,actprobe from smolvla_lw,src,15,8,80,15,8,80,1,100
+libero_10/0|seed0|init27,task_0,27,52,520,actprobe from smolvla_lw,src,15,6,60,15,7,70,1,100
+libero_10/0|seed0|init32,task_0,32,52,520,actprobe from smolvla_lw,src,15,7,70,15,7,70,1,100
+libero_10/0|seed0|init33,task_0,33,52,520,actprobe from smolvla_lw,src,15,6,60,15,6,60,1,100
+libero_10/0|seed0|init35,task_0,35,52,520,actprobe from smolvla_lw,src,15,6,60,15,6,60,1,100
+libero_10/0|seed0|init36,task_0,36,52,520,actprobe from smolvla_lw,src,15,22,220,15,22,220,1,47.3684
+libero_10/0|seed0|init37,task_0,37,52,520,actprobe from smolvla_lw,src,15,7,70,15,7,70,1,94.7368
+libero_10/0|seed0|init38,task_0,38,52,520,actprobe from smolvla_lw,src,15,21,210,15,21,210,1,52.6316
+libero_10/0|seed0|init39,task_0,39,52,520,actprobe from smolvla_lw,src,15,6,60,15,6,60,1,100
+libero_10/0|seed0|init41,task_0,41,52,520,actprobe from smolvla_lw,src,15,6,60,15,7,70,1,94.7368
+libero_10/0|seed0|init42,task_0,42,52,520,actprobe from smolvla_lw,src,15,6,60,15,6,60,1,100
+libero_10/0|seed0|init43,task_0,43,52,520,actprobe from smolvla_lw,src,15,7,70,15,7,70,1,100
+libero_10/0|seed0|init45,task_0,45,52,520,actprobe from smolvla_lw,src,15,9,90,15,9,90,1,100
+libero_10/0|seed0|init48,task_0,48,52,520,actprobe from smolvla_lw,src,15,7,70,15,7,70,1,100
+libero_10/0|seed0|init49,task_0,49,52,520,actprobe from smolvla_lw,src,15,5,50,15,5,50,1,100
+libero_10/1|seed0|init16,task_1,16,52,520,actprobe from smolvla_lw,src,15,23,230,15,23,230,1,17.0213
+libero_10/1|seed0|init19,task_1,19,52,520,actprobe from smolvla_lw,src,15,12,120,15,12,120,1,97.8723
+libero_10/1|seed0|init22,task_1,22,52,520,actprobe from smolvla_lw,src,15,27,270,15,27,270,1,80.8511
+libero_10/2|seed0|init13,task_2,13,52,520,actprobe from smolvla_lw,src,15,31,310,15,31,310,1,53.6585
+libero_10/2|seed0|init17,task_2,17,52,520,actprobe from smolvla_lw,src,15,31,310,15,31,310,1,92.6829
+libero_10/2|seed0|init19,task_2,19,52,520,actprobe from smolvla_lw,src,15,30,300,15,30,300,1,78.0488
+libero_10/2|seed0|init21,task_2,21,52,520,actprobe from smolvla_lw,src,15,23,230,15,23,230,1,41.4634
+libero_10/2|seed0|init36,task_2,36,52,520,actprobe from smolvla_lw,src,15,25,250,15,27,270,1,82.9268
+libero_10/2|seed0|init37,task_2,37,52,520,actprobe from smolvla_lw,src,15,22,220,15,22,220,1,80.4878
+libero_10/2|seed0|init39,task_2,39,52,520,actprobe from smolvla_lw,src,15,22,220,15,22,220,1,100
+libero_10/2|seed0|init44,task_2,44,52,520,actprobe from smolvla_lw,src,15,25,250,15,25,250,1,100
+libero_10/2|seed0|init46,task_2,46,52,520,actprobe from smolvla_lw,src,15,32,320,15,32,320,1,68.2927
+libero_10/3|seed0|init24,task_3,24,52,520,actprobe from smolvla_lw,src,15,17,170,15,17,170,1,27.0833
+libero_10/3|seed0|init41,task_3,41,52,520,actprobe from smolvla_lw,src,15,20,200,15,20,200,1,54.1667
+libero_10/4|seed0|init1,task_4,1,52,520,actprobe from smolvla_lw,src,15,6,60,15,6,60,1,100
+libero_10/4|seed0|init2,task_4,2,52,520,actprobe from smolvla_lw,src,15,29,290,15,30,300,1,4
+libero_10/4|seed0|init5,task_4,5,52,520,actprobe from smolvla_lw,src,15,11,110,15,25,250,1,76
+libero_10/4|seed0|init6,task_4,6,52,520,actprobe from smolvla_lw,src,15,11,110,15,25,250,1,80
+libero_10/4|seed0|init11,task_4,11,52,520,actprobe from smolvla_lw,src,15,12,120,15,12,120,1,92
+libero_10/4|seed0|init12,task_4,12,52,520,actprobe from smolvla_lw,src,15,25,250,15,28,280,1,32
+libero_10/4|seed0|init13,task_4,13,52,520,actprobe from smolvla_lw,src,15,23,230,15,23,230,1,72
+libero_10/4|seed0|init15,task_4,15,52,520,actprobe from smolvla_lw,src,15,26,260,15,26,260,1,40
+libero_10/4|seed0|init17,task_4,17,52,520,actprobe from smolvla_lw,src,15,18,180,15,18,180,1,4
+libero_10/4|seed0|init18,task_4,18,52,520,actprobe from smolvla_lw,src,15,11,110,15,11,110,1,84
+libero_10/4|seed0|init19,task_4,19,52,520,actprobe from smolvla_lw,src,15,10,100,15,10,100,1,96
+libero_10/4|seed0|init23,task_4,23,52,520,actprobe from smolvla_lw,src,15,24,240,15,25,250,1,12
+libero_10/4|seed0|init24,task_4,24,52,520,actprobe from smolvla_lw,src,15,5,50,15,5,50,1,100
+libero_10/4|seed0|init26,task_4,26,52,520,actprobe from smolvla_lw,src,15,11,110,15,11,110,1,84
+libero_10/4|seed0|init27,task_4,27,52,520,actprobe from smolvla_lw,src,15,11,110,15,11,110,1,88
+libero_10/4|seed0|init29,task_4,29,52,520,actprobe from smolvla_lw,src,15,11,110,15,25,250,1,80
+libero_10/4|seed0|init32,task_4,32,52,520,actprobe from smolvla_lw,src,15,28,280,15,28,280,1,24
+libero_10/4|seed0|init34,task_4,34,52,520,actprobe from smolvla_lw,src,15,23,230,15,25,250,1,24
+libero_10/4|seed0|init35,task_4,35,52,520,actprobe from smolvla_lw,src,15,24,240,15,26,260,1,24
+libero_10/4|seed0|init39,task_4,39,52,520,actprobe from smolvla_lw,src,15,6,60,15,6,60,1,100
+libero_10/4|seed0|init40,task_4,40,52,520,actprobe from smolvla_lw,src,15,20,200,15,20,200,1,8
+libero_10/4|seed0|init43,task_4,43,52,520,actprobe from smolvla_lw,src,15,7,70,15,7,70,1,100
+libero_10/4|seed0|init45,task_4,45,52,520,actprobe from smolvla_lw,src,15,29,290,15,30,300,1,48
+libero_10/4|seed0|init47,task_4,47,52,520,actprobe from smolvla_lw,src,15,23,230,15,23,230,1,64
+libero_10/4|seed0|init49,task_4,49,52,520,actprobe from smolvla_lw,src,15,11,110,15,11,110,1,92
+libero_10/5|seed0|init1,task_5,1,52,520,actprobe from smolvla_lw,src,15,inf,inf,4,inf,inf,0.26,71.4286
+libero_10/5|seed0|init7,task_5,7,52,520,actprobe from smolvla_lw,src,15,inf,inf,3,inf,inf,0.2,42.8571
+libero_10/5|seed0|init19,task_5,19,52,520,actprobe from smolvla_lw,src,15,51,510,8,51,510,0.533333,92.8571
+libero_10/5|seed0|init20,task_5,20,52,520,actprobe from smolvla_lw,src,15,9,90,15,9,90,1,100
+libero_10/5|seed0|init23,task_5,23,52,520,actprobe from smolvla_lw,src,15,9,90,15,9,90,1,100
+libero_10/5|seed0|init26,task_5,26,52,520,actprobe from smolvla_lw,src,15,9,90,15,9,90,1,100
+libero_10/5|seed0|init39,task_5,39,52,520,actprobe from smolvla_lw,src,15,inf,inf,3,inf,inf,0.2,54.7619
+libero_10/5|seed0|init41,task_5,41,52,520,actprobe from smolvla_lw,src,15,inf,inf,0,inf,inf,0.00666667,64.2857
+libero_10/6|seed0|init0,task_6,0,52,520,actprobe from smolvla_lw,src,15,19,190,15,19,190,1,76
+libero_10/6|seed0|init1,task_6,1,52,520,actprobe from smolvla_lw,src,15,8,80,15,8,80,1,100
+libero_10/6|seed0|init6,task_6,6,52,520,actprobe from smolvla_lw,src,15,26,260,15,26.5,265,1,28
+libero_10/6|seed0|init8,task_6,8,52,520,actprobe from smolvla_lw,src,15,7,70,15,7,70,1,100
+libero_10/6|seed0|init10,task_6,10,52,520,actprobe from smolvla_lw,src,15,14,140,15,14,140,1,24
+libero_10/6|seed0|init11,task_6,11,52,520,actprobe from smolvla_lw,src,15,8,80,15,8,80,1,100
+libero_10/6|seed0|init12,task_6,12,52,520,actprobe from smolvla_lw,src,15,22,220,15,22,220,1,72
+libero_10/6|seed0|init14,task_6,14,52,520,actprobe from smolvla_lw,src,15,13,130,15,13,130,1,84
+libero_10/6|seed0|init19,task_6,19,52,520,actprobe from smolvla_lw,src,15,13,130,15,13,130,1,76
+libero_10/6|seed0|init20,task_6,20,52,520,actprobe from smolvla_lw,src,15,5,50,15,14,140,1,88
+libero_10/6|seed0|init22,task_6,22,52,520,actprobe from smolvla_lw,src,15,21,210,15,21,210,1,20
+libero_10/6|seed0|init25,task_6,25,52,520,actprobe from smolvla_lw,src,15,20,200,15,20,200,1,0
+libero_10/6|seed0|init27,task_6,27,52,520,actprobe from smolvla_lw,src,15,6,60,15,6,60,1,100
+libero_10/6|seed0|init28,task_6,28,52,520,actprobe from smolvla_lw,src,15,20,200,15,20,200,1,84
+libero_10/6|seed0|init29,task_6,29,52,520,actprobe from smolvla_lw,src,15,21,210,15,21,210,1,76
+libero_10/6|seed0|init32,task_6,32,52,520,actprobe from smolvla_lw,src,15,13,130,15,13,130,1,80
+libero_10/6|seed0|init35,task_6,35,52,520,actprobe from smolvla_lw,src,15,20,200,15,20,200,1,84
+libero_10/6|seed0|init37,task_6,37,52,520,actprobe from smolvla_lw,src,15,18,180,15,19,190,1,80
+libero_10/6|seed0|init38,task_6,38,52,520,actprobe from smolvla_lw,src,15,21,210,15,21,210,1,12
+libero_10/6|seed0|init39,task_6,39,52,520,actprobe from smolvla_lw,src,15,20,200,15,20,200,1,36
+libero_10/6|seed0|init40,task_6,40,52,520,actprobe from smolvla_lw,src,15,12,120,15,27,270,1,88
+libero_10/6|seed0|init44,task_6,44,52,520,actprobe from smolvla_lw,src,15,21,210,15,21,210,1,80
+libero_10/6|seed0|init45,task_6,45,52,520,actprobe from smolvla_lw,src,15,29,290,15,29,290,1,80
+libero_10/6|seed0|init46,task_6,46,52,520,actprobe from smolvla_lw,src,15,21,210,15,21,210,1,80
+libero_10/6|seed0|init49,task_6,49,52,520,actprobe from smolvla_lw,src,15,7,70,15,7,70,1,100
+libero_10/7|seed0|init3,task_7,3,52,520,actprobe from smolvla_lw,src,15,6,60,15,7,70,1,94.5946
+libero_10/7|seed0|init4,task_7,4,52,520,actprobe from smolvla_lw,src,15,7,70,15,7,70,1,81.0811
+libero_10/7|seed0|init5,task_7,5,52,520,actprobe from smolvla_lw,src,15,6,60,15,6,60,1,97.2973
+libero_10/7|seed0|init6,task_7,6,52,520,actprobe from smolvla_lw,src,15,6,60,15,7,70,1,83.7838
+libero_10/7|seed0|init10,task_7,10,52,520,actprobe from smolvla_lw,src,15,7,70,15,7,70,1,97.2973
+libero_10/7|seed0|init12,task_7,12,52,520,actprobe from smolvla_lw,src,15,6,60,15,6,60,1,97.2973
+libero_10/7|seed0|init20,task_7,20,52,520,actprobe from smolvla_lw,src,15,7,70,15,7,70,1,86.4865
+libero_10/7|seed0|init21,task_7,21,52,520,actprobe from smolvla_lw,src,15,5,50,15,5,50,1,97.2973
+libero_10/7|seed0|init29,task_7,29,52,520,actprobe from smolvla_lw,src,15,6,60,15,6,60,1,94.5946
+libero_10/7|seed0|init33,task_7,33,52,520,actprobe from smolvla_lw,src,15,7,70,15,7,70,1,97.2973
+libero_10/7|seed0|init34,task_7,34,52,520,actprobe from smolvla_lw,src,15,6,60,15,6,60,1,97.2973
+libero_10/7|seed0|init38,task_7,38,52,520,actprobe from smolvla_lw,src,15,6,60,15,6,60,1,97.2973
+libero_10/7|seed0|init47,task_7,47,52,520,actprobe from smolvla_lw,src,15,5,50,15,6,60,1,97.2973
+libero_10/8|seed0|init1,task_8,1,52,520,actprobe from smolvla_lw,src,15,11,110,15,11,110,1,93.1034
+libero_10/8|seed0|init2,task_8,2,52,520,actprobe from smolvla_lw,src,15,26,260,15,27,270,1,3.44828
+libero_10/8|seed0|init4,task_8,4,52,520,actprobe from smolvla_lw,src,15,8,80,15,10,100,1,58.6207
+libero_10/8|seed0|init12,task_8,12,52,520,actprobe from smolvla_lw,src,15,11,110,15,11,110,1,93.1034
+libero_10/8|seed0|init14,task_8,14,52,520,actprobe from smolvla_lw,src,15,10,100,15,10,100,1,96.5517
+libero_10/8|seed0|init17,task_8,17,52,520,actprobe from smolvla_lw,src,15,10,100,15,10,100,1,58.6207
+libero_10/8|seed0|init20,task_8,20,52,520,actprobe from smolvla_lw,src,15,28,280,15,28,280,1,0
+libero_10/8|seed0|init21,task_8,21,52,520,actprobe from smolvla_lw,src,15,12,120,15,12,120,1,27.5862
+libero_10/8|seed0|init23,task_8,23,52,520,actprobe from smolvla_lw,src,15,10,100,15,10,100,1,86.2069
+libero_10/8|seed0|init27,task_8,27,52,520,actprobe from smolvla_lw,src,15,29,290,15,31,310,1,6.89655
+libero_10/8|seed0|init30,task_8,30,52,520,actprobe from smolvla_lw,src,15,10,100,15,10,100,1,96.5517
+libero_10/8|seed0|init32,task_8,32,52,520,actprobe from smolvla_lw,src,15,8,80,15,10,100,1,55.1724
+libero_10/8|seed0|init34,task_8,34,52,520,actprobe from smolvla_lw,src,15,11,110,15,29,290,1,20.6897
+libero_10/8|seed0|init37,task_8,37,52,520,actprobe from smolvla_lw,src,15,10,100,15,10,100,1,86.2069
+libero_10/8|seed0|init39,task_8,39,52,520,actprobe from smolvla_lw,src,15,9,90,15,10,100,1,86.2069
+libero_10/8|seed0|init40,task_8,40,52,520,actprobe from smolvla_lw,src,15,12,120,15,30,300,1,17.2414
+libero_10/8|seed0|init41,task_8,41,52,520,actprobe from smolvla_lw,src,15,10,100,15,11,110,1,93.1034
+libero_10/8|seed0|init42,task_8,42,52,520,actprobe from smolvla_lw,src,15,9,90,15,11,110,1,96.5517
+libero_10/8|seed0|init43,task_8,43,52,520,actprobe from smolvla_lw,src,15,10,100,15,11,110,1,82.7586
+libero_10/8|seed0|init46,task_8,46,52,520,actprobe from smolvla_lw,src,15,11,110,15,11,110,1,27.5862
+libero_10/8|seed0|init47,task_8,47,52,520,actprobe from smolvla_lw,src,15,10,100,15,10,100,1,93.1034
+libero_10/9|seed0|init4,task_9,4,52,520,actprobe from smolvla_lw,src,15,15,150,15,16,160,1,85.7143
+libero_10/9|seed0|init10,task_9,10,52,520,actprobe from smolvla_lw,src,15,16,160,15,17,170,1,25.7143
+libero_10/9|seed0|init12,task_9,12,52,520,actprobe from smolvla_lw,src,15,9,90,15,9,90,1,97.1429
+libero_10/9|seed0|init14,task_9,14,52,520,actprobe from smolvla_lw,src,15,48,480,11,48,480,0.683333,48.5714
+libero_10/9|seed0|init15,task_9,15,52,520,actprobe from smolvla_lw,src,15,16,160,15,16,160,1,0
+libero_10/9|seed0|init18,task_9,18,52,520,actprobe from smolvla_lw,src,15,16,160,15,16,160,1,77.1429
+libero_10/9|seed0|init22,task_9,22,52,520,actprobe from smolvla_lw,src,15,10,100,15,10,100,1,94.2857
+libero_10/9|seed0|init29,task_9,29,52,520,actprobe from smolvla_lw,src,15,17,170,15,17,170,1,57.1429
+libero_10/9|seed0|init32,task_9,32,52,520,actprobe from smolvla_lw,src,15,11,110,15,10.5,105,1,94.2857
+libero_10/9|seed0|init35,task_9,35,52,520,actprobe from smolvla_lw,src,15,9,90,15,9,90,1,94.2857
+libero_10/9|seed0|init36,task_9,36,52,520,actprobe from smolvla_lw,src,15,11,110,15,11,110,1,94.2857
+libero_10/9|seed0|init39,task_9,39,52,520,actprobe from smolvla_lw,src,15,18,180,15,18,180,1,74.2857
+libero_10/9|seed0|init44,task_9,44,52,520,actprobe from smolvla_lw,src,15,10,100,15,10,100,1,94.2857
+libero_10/9|seed0|init45,task_9,45,52,520,actprobe from smolvla_lw,src,15,12,120,15,11,110,1,91.4286
+libero_10/9|seed0|init46,task_9,46,52,520,actprobe from smolvla_lw,src,15,9,90,15,9,90,1,94.2857
+libero_10/0|seed0|init0,task_0,0,52,520,stac (a: threshold of pi0_released),-,1,10,100,1,8,80,1,100
+libero_10/0|seed0|init0,task_0,0,52,520,stac (a: threshold of smolvla_lw),-,1,8,80,1,8,80,1,100
+libero_10/0|seed0|init2,task_0,2,52,520,stac (a: threshold of pi0_released),-,1,9,90,1,6,60,1,100
+libero_10/0|seed0|init2,task_0,2,52,520,stac (a: threshold of smolvla_lw),-,1,6,60,1,6,60,1,100
+libero_10/0|seed0|init4,task_0,4,52,520,stac (a: threshold of pi0_released),-,1,24,240,1,21,210,1,15.7895
+libero_10/0|seed0|init4,task_0,4,52,520,stac (a: threshold of smolvla_lw),-,1,21,210,1,21,210,1,15.7895
+libero_10/0|seed0|init5,task_0,5,52,520,stac (a: threshold of pi0_released),-,1,8,80,1,6,60,1,100
+libero_10/0|seed0|init5,task_0,5,52,520,stac (a: threshold of smolvla_lw),-,1,6,60,1,6,60,1,100
+libero_10/0|seed0|init6,task_0,6,52,520,stac (a: threshold of pi0_released),-,1,10,100,1,8,80,1,100
+libero_10/0|seed0|init6,task_0,6,52,520,stac (a: threshold of smolvla_lw),-,1,8,80,1,8,80,1,100
+libero_10/0|seed0|init7,task_0,7,52,520,stac (a: threshold of pi0_released),-,1,8,80,1,7,70,1,100
+libero_10/0|seed0|init7,task_0,7,52,520,stac (a: threshold of smolvla_lw),-,1,7,70,1,7,70,1,100
+libero_10/0|seed0|init8,task_0,8,52,520,stac (a: threshold of pi0_released),-,1,9,90,1,6,60,1,100
+libero_10/0|seed0|init8,task_0,8,52,520,stac (a: threshold of smolvla_lw),-,1,6,60,1,6,60,1,100
+libero_10/0|seed0|init9,task_0,9,52,520,stac (a: threshold of pi0_released),-,1,12,120,1,7,70,1,100
+libero_10/0|seed0|init9,task_0,9,52,520,stac (a: threshold of smolvla_lw),-,1,7,70,1,7,70,1,100
+libero_10/0|seed0|init11,task_0,11,52,520,stac (a: threshold of pi0_released),-,1,10,100,1,6,60,1,100
+libero_10/0|seed0|init11,task_0,11,52,520,stac (a: threshold of smolvla_lw),-,1,6,60,1,6,60,1,100
+libero_10/0|seed0|init13,task_0,13,52,520,stac (a: threshold of pi0_released),-,1,9,90,1,6,60,1,100
+libero_10/0|seed0|init13,task_0,13,52,520,stac (a: threshold of smolvla_lw),-,1,6,60,1,6,60,1,100
+libero_10/0|seed0|init14,task_0,14,52,520,stac (a: threshold of pi0_released),-,1,9,90,1,6,60,1,100
+libero_10/0|seed0|init14,task_0,14,52,520,stac (a: threshold of smolvla_lw),-,1,6,60,1,6,60,1,100
+libero_10/0|seed0|init15,task_0,15,52,520,stac (a: threshold of pi0_released),-,1,9,90,1,6,60,1,100
+libero_10/0|seed0|init15,task_0,15,52,520,stac (a: threshold of smolvla_lw),-,1,6,60,1,6,60,1,100
+libero_10/0|seed0|init18,task_0,18,52,520,stac (a: threshold of pi0_released),-,1,8,80,1,5,50,1,100
+libero_10/0|seed0|init18,task_0,18,52,520,stac (a: threshold of smolvla_lw),-,1,5,50,1,5,50,1,100
+libero_10/0|seed0|init22,task_0,22,52,520,stac (a: threshold of pi0_released),-,1,32,320,1,24,240,1,15.7895
+libero_10/0|seed0|init22,task_0,22,52,520,stac (a: threshold of smolvla_lw),-,1,22,220,1,24,240,1,15.7895
+libero_10/0|seed0|init23,task_0,23,52,520,stac (a: threshold of pi0_released),-,1,10,100,1,6,60,1,100
+libero_10/0|seed0|init23,task_0,23,52,520,stac (a: threshold of smolvla_lw),-,1,6,60,1,6,60,1,100
+libero_10/0|seed0|init25,task_0,25,52,520,stac (a: threshold of pi0_released),-,1,9,90,1,7,70,1,100
+libero_10/0|seed0|init25,task_0,25,52,520,stac (a: threshold of smolvla_lw),-,1,7,70,1,7,70,1,100
+libero_10/0|seed0|init26,task_0,26,52,520,stac (a: threshold of pi0_released),-,1,11,110,1,8,80,1,100
+libero_10/0|seed0|init26,task_0,26,52,520,stac (a: threshold of smolvla_lw),-,1,8,80,1,8,80,1,100
+libero_10/0|seed0|init27,task_0,27,52,520,stac (a: threshold of pi0_released),-,1,9,90,1,7,70,1,100
+libero_10/0|seed0|init27,task_0,27,52,520,stac (a: threshold of smolvla_lw),-,1,7,70,1,7,70,1,100
+libero_10/0|seed0|init32,task_0,32,52,520,stac (a: threshold of pi0_released),-,1,11,110,1,7,70,1,100
+libero_10/0|seed0|init32,task_0,32,52,520,stac (a: threshold of smolvla_lw),-,1,7,70,1,7,70,1,100
+libero_10/0|seed0|init33,task_0,33,52,520,stac (a: threshold of pi0_released),-,1,9,90,1,6,60,1,100
+libero_10/0|seed0|init33,task_0,33,52,520,stac (a: threshold of smolvla_lw),-,1,6,60,1,6,60,1,100
+libero_10/0|seed0|init35,task_0,35,52,520,stac (a: threshold of pi0_released),-,1,9,90,1,7,70,1,100
+libero_10/0|seed0|init35,task_0,35,52,520,stac (a: threshold of smolvla_lw),-,1,7,70,1,7,70,1,100
+libero_10/0|seed0|init36,task_0,36,52,520,stac (a: threshold of pi0_released),-,1,23,230,1,17,170,1,21.0526
+libero_10/0|seed0|init36,task_0,36,52,520,stac (a: threshold of smolvla_lw),-,1,17,170,1,17,170,1,21.0526
+libero_10/0|seed0|init37,task_0,37,52,520,stac (a: threshold of pi0_released),-,1,10,100,1,7,70,1,100
+libero_10/0|seed0|init37,task_0,37,52,520,stac (a: threshold of smolvla_lw),-,1,7,70,1,7,70,1,100
+libero_10/0|seed0|init38,task_0,38,52,520,stac (a: threshold of pi0_released),-,1,21,210,1,17,170,1,84.2105
+libero_10/0|seed0|init38,task_0,38,52,520,stac (a: threshold of smolvla_lw),-,1,17,170,1,17,170,1,84.2105
+libero_10/0|seed0|init39,task_0,39,52,520,stac (a: threshold of pi0_released),-,1,10,100,1,6,60,1,100
+libero_10/0|seed0|init39,task_0,39,52,520,stac (a: threshold of smolvla_lw),-,1,6,60,1,6,60,1,100
+libero_10/0|seed0|init41,task_0,41,52,520,stac (a: threshold of pi0_released),-,1,22,220,1,7,70,1,94.7368
+libero_10/0|seed0|init41,task_0,41,52,520,stac (a: threshold of smolvla_lw),-,1,7,70,1,7,70,1,94.7368
+libero_10/0|seed0|init42,task_0,42,52,520,stac (a: threshold of pi0_released),-,1,10,100,1,6,60,1,100
+libero_10/0|seed0|init42,task_0,42,52,520,stac (a: threshold of smolvla_lw),-,1,6,60,1,6,60,1,100
+libero_10/0|seed0|init43,task_0,43,52,520,stac (a: threshold of pi0_released),-,1,10,100,1,7,70,1,100
+libero_10/0|seed0|init43,task_0,43,52,520,stac (a: threshold of smolvla_lw),-,1,7,70,1,7,70,1,100
+libero_10/0|seed0|init45,task_0,45,52,520,stac (a: threshold of pi0_released),-,1,9,90,1,9,90,1,100
+libero_10/0|seed0|init45,task_0,45,52,520,stac (a: threshold of smolvla_lw),-,1,9,90,1,9,90,1,100
+libero_10/0|seed0|init48,task_0,48,52,520,stac (a: threshold of pi0_released),-,1,10,100,1,7,70,1,100
+libero_10/0|seed0|init48,task_0,48,52,520,stac (a: threshold of smolvla_lw),-,1,7,70,1,7,70,1,100
+libero_10/0|seed0|init49,task_0,49,52,520,stac (a: threshold of pi0_released),-,1,10,100,1,6,60,1,100
+libero_10/0|seed0|init49,task_0,49,52,520,stac (a: threshold of smolvla_lw),-,1,6,60,1,6,60,1,100
+libero_10/1|seed0|init16,task_1,16,52,520,stac (a: threshold of pi0_released),-,1,19,190,1,13.5,135,1,78.7234
+libero_10/1|seed0|init16,task_1,16,52,520,stac (a: threshold of smolvla_lw),-,1,11,110,1,13.5,135,1,78.7234
+libero_10/1|seed0|init19,task_1,19,52,520,stac (a: threshold of pi0_released),-,1,9,90,1,8,80,1,95.7447
+libero_10/1|seed0|init19,task_1,19,52,520,stac (a: threshold of smolvla_lw),-,1,8,80,1,8,80,1,95.7447
+libero_10/1|seed0|init22,task_1,22,52,520,stac (a: threshold of pi0_released),-,1,19,190,1,7,70,1,91.4894
+libero_10/1|seed0|init22,task_1,22,52,520,stac (a: threshold of smolvla_lw),-,1,7,70,1,7,70,1,91.4894
+libero_10/2|seed0|init13,task_2,13,52,520,stac (a: threshold of pi0_released),-,1,31,310,1,20,200,1,41.4634
+libero_10/2|seed0|init13,task_2,13,52,520,stac (a: threshold of smolvla_lw),-,1,20,200,1,20,200,1,41.4634
+libero_10/2|seed0|init17,task_2,17,52,520,stac (a: threshold of pi0_released),-,1,31,310,1,17,170,1,65.8537
+libero_10/2|seed0|init17,task_2,17,52,520,stac (a: threshold of smolvla_lw),-,1,17,170,1,17,170,1,65.8537
+libero_10/2|seed0|init19,task_2,19,52,520,stac (a: threshold of pi0_released),-,1,31,310,1,21,210,1,17.0732
+libero_10/2|seed0|init19,task_2,19,52,520,stac (a: threshold of smolvla_lw),-,1,21,210,1,21,210,1,17.0732
+libero_10/2|seed0|init21,task_2,21,52,520,stac (a: threshold of pi0_released),-,1,20,200,1,17,170,1,19.5122
+libero_10/2|seed0|init21,task_2,21,52,520,stac (a: threshold of smolvla_lw),-,1,17,170,1,17,170,1,19.5122
+libero_10/2|seed0|init36,task_2,36,52,520,stac (a: threshold of pi0_released),-,1,20,200,1,18,180,1,80.4878
+libero_10/2|seed0|init36,task_2,36,52,520,stac (a: threshold of smolvla_lw),-,1,18,180,1,18,180,1,80.4878
+libero_10/2|seed0|init37,task_2,37,52,520,stac (a: threshold of pi0_released),-,1,22,220,1,18,180,1,39.0244
+libero_10/2|seed0|init37,task_2,37,52,520,stac (a: threshold of smolvla_lw),-,1,18,180,1,18,180,1,39.0244
+libero_10/2|seed0|init39,task_2,39,52,520,stac (a: threshold of pi0_released),-,1,22,220,1,18,180,1,51.2195
+libero_10/2|seed0|init39,task_2,39,52,520,stac (a: threshold of smolvla_lw),-,1,18,180,1,18,180,1,51.2195
+libero_10/2|seed0|init44,task_2,44,52,520,stac (a: threshold of pi0_released),-,1,25,250,1,8,80,1,100
+libero_10/2|seed0|init44,task_2,44,52,520,stac (a: threshold of smolvla_lw),-,1,8,80,1,8,80,1,100
+libero_10/2|seed0|init46,task_2,46,52,520,stac (a: threshold of pi0_released),-,1,32,320,1,20,200,1,12.1951
+libero_10/2|seed0|init46,task_2,46,52,520,stac (a: threshold of smolvla_lw),-,1,19,190,1,20,200,1,12.1951
+libero_10/3|seed0|init24,task_3,24,52,520,stac (a: threshold of pi0_released),-,1,17,170,1,14.5,145,1,97.9167
+libero_10/3|seed0|init24,task_3,24,52,520,stac (a: threshold of smolvla_lw),-,1,13,130,1,14.5,145,1,97.9167
+libero_10/3|seed0|init41,task_3,41,52,520,stac (a: threshold of pi0_released),-,1,18,180,1,15,150,1,4.16667
+libero_10/3|seed0|init41,task_3,41,52,520,stac (a: threshold of smolvla_lw),-,1,15,150,1,15,150,1,4.16667
+libero_10/4|seed0|init1,task_4,1,52,520,stac (a: threshold of pi0_released),-,1,13,130,1,6,60,1,100
+libero_10/4|seed0|init1,task_4,1,52,520,stac (a: threshold of smolvla_lw),-,1,6,60,1,6,60,1,100
+libero_10/4|seed0|init2,task_4,2,52,520,stac (a: threshold of pi0_released),-,1,44,440,1,21,210,1,24
+libero_10/4|seed0|init2,task_4,2,52,520,stac (a: threshold of smolvla_lw),-,1,21,210,1,21,210,1,24
+libero_10/4|seed0|init5,task_4,5,52,520,stac (a: threshold of pi0_released),-,1,36,360,1,11,110,1,88
+libero_10/4|seed0|init5,task_4,5,52,520,stac (a: threshold of smolvla_lw),-,1,11,110,1,11,110,1,88
+libero_10/4|seed0|init6,task_4,6,52,520,stac (a: threshold of pi0_released),-,1,27,270,1,17,170,1,60
+libero_10/4|seed0|init6,task_4,6,52,520,stac (a: threshold of smolvla_lw),-,1,17,170,1,17,170,1,60
+libero_10/4|seed0|init11,task_4,11,52,520,stac (a: threshold of pi0_released),-,1,39,390,1,12,120,1,92
+libero_10/4|seed0|init11,task_4,11,52,520,stac (a: threshold of smolvla_lw),-,1,12,120,1,12,120,1,92
+libero_10/4|seed0|init12,task_4,12,52,520,stac (a: threshold of pi0_released),-,1,50,500,1,23,230,1,12
+libero_10/4|seed0|init12,task_4,12,52,520,stac (a: threshold of smolvla_lw),-,1,23,230,1,23,230,1,12
+libero_10/4|seed0|init13,task_4,13,52,520,stac (a: threshold of pi0_released),-,1,28,280,1,10,100,1,84
+libero_10/4|seed0|init13,task_4,13,52,520,stac (a: threshold of smolvla_lw),-,1,10,100,1,10,100,1,84
+libero_10/4|seed0|init15,task_4,15,52,520,stac (a: threshold of pi0_released),-,1,35,350,1,23,230,1,4
+libero_10/4|seed0|init15,task_4,15,52,520,stac (a: threshold of smolvla_lw),-,1,23,230,1,23,230,1,4
+libero_10/4|seed0|init17,task_4,17,52,520,stac (a: threshold of pi0_released),-,1,19,190,1,17,170,1,4
+libero_10/4|seed0|init17,task_4,17,52,520,stac (a: threshold of smolvla_lw),-,1,17,170,1,17,170,1,4
+libero_10/4|seed0|init18,task_4,18,52,520,stac (a: threshold of pi0_released),-,1,27,270,1,11,110,1,92
+libero_10/4|seed0|init18,task_4,18,52,520,stac (a: threshold of smolvla_lw),-,1,10,100,1,11,110,1,92
+libero_10/4|seed0|init19,task_4,19,52,520,stac (a: threshold of pi0_released),-,1,25,250,1,10,100,1,96
+libero_10/4|seed0|init19,task_4,19,52,520,stac (a: threshold of smolvla_lw),-,1,10,100,1,10,100,1,96
+libero_10/4|seed0|init23,task_4,23,52,520,stac (a: threshold of pi0_released),-,1,26,260,1,23,230,1,28
+libero_10/4|seed0|init23,task_4,23,52,520,stac (a: threshold of smolvla_lw),-,1,23,230,1,23,230,1,28
+libero_10/4|seed0|init24,task_4,24,52,520,stac (a: threshold of pi0_released),-,1,11,110,1,6,60,1,100
+libero_10/4|seed0|init24,task_4,24,52,520,stac (a: threshold of smolvla_lw),-,1,6,60,1,6,60,1,100
+libero_10/4|seed0|init26,task_4,26,52,520,stac (a: threshold of pi0_released),-,1,28,280,1,19,190,1,72
+libero_10/4|seed0|init26,task_4,26,52,520,stac (a: threshold of smolvla_lw),-,1,19,190,1,19,190,1,72
+libero_10/4|seed0|init27,task_4,27,52,520,stac (a: threshold of pi0_released),-,1,39,390,1,12,120,1,84
+libero_10/4|seed0|init27,task_4,27,52,520,stac (a: threshold of smolvla_lw),-,1,12,120,1,12,120,1,84
+libero_10/4|seed0|init29,task_4,29,52,520,stac (a: threshold of pi0_released),-,1,26,260,1,16.5,165,1,80
+libero_10/4|seed0|init29,task_4,29,52,520,stac (a: threshold of smolvla_lw),-,1,16,160,1,16.5,165,1,80
+libero_10/4|seed0|init32,task_4,32,52,520,stac (a: threshold of pi0_released),-,1,38,380,1,22,220,1,44
+libero_10/4|seed0|init32,task_4,32,52,520,stac (a: threshold of smolvla_lw),-,1,22,220,1,22,220,1,44
+libero_10/4|seed0|init34,task_4,34,52,520,stac (a: threshold of pi0_released),-,1,26,260,1,23,230,1,16
+libero_10/4|seed0|init34,task_4,34,52,520,stac (a: threshold of smolvla_lw),-,1,22,220,1,23,230,1,16
+libero_10/4|seed0|init35,task_4,35,52,520,stac (a: threshold of pi0_released),-,1,26,260,1,17,170,1,52
+libero_10/4|seed0|init35,task_4,35,52,520,stac (a: threshold of smolvla_lw),-,1,17,170,1,17,170,1,52
+libero_10/4|seed0|init39,task_4,39,52,520,stac (a: threshold of pi0_released),-,1,9,90,1,6,60,1,100
+libero_10/4|seed0|init39,task_4,39,52,520,stac (a: threshold of smolvla_lw),-,1,6,60,1,6,60,1,100
+libero_10/4|seed0|init40,task_4,40,52,520,stac (a: threshold of pi0_released),-,1,21,210,1,18,180,1,52
+libero_10/4|seed0|init40,task_4,40,52,520,stac (a: threshold of smolvla_lw),-,1,18,180,1,18,180,1,52
+libero_10/4|seed0|init43,task_4,43,52,520,stac (a: threshold of pi0_released),-,1,10,100,1,7,70,1,100
+libero_10/4|seed0|init43,task_4,43,52,520,stac (a: threshold of smolvla_lw),-,1,7,70,1,7,70,1,100
+libero_10/4|seed0|init45,task_4,45,52,520,stac (a: threshold of pi0_released),-,1,39,390,1,19,190,1,52
+libero_10/4|seed0|init45,task_4,45,52,520,stac (a: threshold of smolvla_lw),-,1,19,190,1,19,190,1,52
+libero_10/4|seed0|init47,task_4,47,52,520,stac (a: threshold of pi0_released),-,1,24,240,1,10,100,1,84
+libero_10/4|seed0|init47,task_4,47,52,520,stac (a: threshold of smolvla_lw),-,1,10,100,1,10,100,1,84
+libero_10/4|seed0|init49,task_4,49,52,520,stac (a: threshold of pi0_released),-,1,26,260,1,11,110,1,92
+libero_10/4|seed0|init49,task_4,49,52,520,stac (a: threshold of smolvla_lw),-,1,11,110,1,11,110,1,92
+libero_10/5|seed0|init1,task_5,1,52,520,stac (a: threshold of pi0_released),-,1,inf,inf,0,inf,inf,0,9.52381
+libero_10/5|seed0|init1,task_5,1,52,520,stac (a: threshold of smolvla_lw),-,1,inf,inf,0,inf,inf,0,9.52381
+libero_10/5|seed0|init7,task_5,7,52,520,stac (a: threshold of pi0_released),-,1,inf,inf,0,38,380,1,21.4286
+libero_10/5|seed0|init7,task_5,7,52,520,stac (a: threshold of smolvla_lw),-,1,38,380,1,38,380,1,21.4286
+libero_10/5|seed0|init19,task_5,19,52,520,stac (a: threshold of pi0_released),-,1,inf,inf,0,38,380,1,100
+libero_10/5|seed0|init19,task_5,19,52,520,stac (a: threshold of smolvla_lw),-,1,33,330,1,38,380,1,100
+libero_10/5|seed0|init20,task_5,20,52,520,stac (a: threshold of pi0_released),-,1,9,90,1,7,70,1,100
+libero_10/5|seed0|init20,task_5,20,52,520,stac (a: threshold of smolvla_lw),-,1,7,70,1,7,70,1,100
+libero_10/5|seed0|init23,task_5,23,52,520,stac (a: threshold of pi0_released),-,1,9,90,1,8,80,1,100
+libero_10/5|seed0|init23,task_5,23,52,520,stac (a: threshold of smolvla_lw),-,1,8,80,1,8,80,1,100
+libero_10/5|seed0|init26,task_5,26,52,520,stac (a: threshold of pi0_released),-,1,9,90,1,8,80,1,100
+libero_10/5|seed0|init26,task_5,26,52,520,stac (a: threshold of smolvla_lw),-,1,8,80,1,8,80,1,100
+libero_10/5|seed0|init39,task_5,39,52,520,stac (a: threshold of pi0_released),-,1,47,470,1,44,440,1,21.4286
+libero_10/5|seed0|init39,task_5,39,52,520,stac (a: threshold of smolvla_lw),-,1,44,440,1,44,440,1,21.4286
+libero_10/5|seed0|init41,task_5,41,52,520,stac (a: threshold of pi0_released),-,1,inf,inf,0,inf,inf,0,80.9524
+libero_10/5|seed0|init41,task_5,41,52,520,stac (a: threshold of smolvla_lw),-,1,inf,inf,0,inf,inf,0,80.9524
+libero_10/6|seed0|init0,task_6,0,52,520,stac (a: threshold of pi0_released),-,1,24,240,1,19,190,1,12
+libero_10/6|seed0|init0,task_6,0,52,520,stac (a: threshold of smolvla_lw),-,1,19,190,1,19,190,1,12
+libero_10/6|seed0|init1,task_6,1,52,520,stac (a: threshold of pi0_released),-,1,18,180,1,8,80,1,100
+libero_10/6|seed0|init1,task_6,1,52,520,stac (a: threshold of smolvla_lw),-,1,8,80,1,8,80,1,100
+libero_10/6|seed0|init6,task_6,6,52,520,stac (a: threshold of pi0_released),-,1,inf,inf,0,17,170,0.75,56
+libero_10/6|seed0|init6,task_6,6,52,520,stac (a: threshold of smolvla_lw),-,1,17,170,1,17,170,0.75,56
+libero_10/6|seed0|init8,task_6,8,52,520,stac (a: threshold of pi0_released),-,1,9,90,1,7,70,1,100
+libero_10/6|seed0|init8,task_6,8,52,520,stac (a: threshold of smolvla_lw),-,1,7,70,1,7,70,1,100
+libero_10/6|seed0|init10,task_6,10,52,520,stac (a: threshold of pi0_released),-,1,25,250,1,14,140,1,0
+libero_10/6|seed0|init10,task_6,10,52,520,stac (a: threshold of smolvla_lw),-,1,14,140,1,14,140,1,0
+libero_10/6|seed0|init11,task_6,11,52,520,stac (a: threshold of pi0_released),-,1,13,130,1,8,80,1,100
+libero_10/6|seed0|init11,task_6,11,52,520,stac (a: threshold of smolvla_lw),-,1,8,80,1,8,80,1,100
+libero_10/6|seed0|init12,task_6,12,52,520,stac (a: threshold of pi0_released),-,1,24,240,1,19.5,195,1,32
+libero_10/6|seed0|init12,task_6,12,52,520,stac (a: threshold of smolvla_lw),-,1,18,180,1,19.5,195,1,32
+libero_10/6|seed0|init14,task_6,14,52,520,stac (a: threshold of pi0_released),-,1,16,160,1,12,120,1,96
+libero_10/6|seed0|init14,task_6,14,52,520,stac (a: threshold of smolvla_lw),-,1,12,120,1,12,120,1,96
+libero_10/6|seed0|init19,task_6,19,52,520,stac (a: threshold of pi0_released),-,1,15,150,1,12,120,1,88
+libero_10/6|seed0|init19,task_6,19,52,520,stac (a: threshold of smolvla_lw),-,1,12,120,1,12,120,1,88
+libero_10/6|seed0|init20,task_6,20,52,520,stac (a: threshold of pi0_released),-,1,16,160,1,12,120,1,84
+libero_10/6|seed0|init20,task_6,20,52,520,stac (a: threshold of smolvla_lw),-,1,12,120,1,12,120,1,84
+libero_10/6|seed0|init22,task_6,22,52,520,stac (a: threshold of pi0_released),-,1,22,220,1,18,180,1,40
+libero_10/6|seed0|init22,task_6,22,52,520,stac (a: threshold of smolvla_lw),-,1,18,180,1,18,180,1,40
+libero_10/6|seed0|init25,task_6,25,52,520,stac (a: threshold of pi0_released),-,1,22,220,1,18,180,1,4
+libero_10/6|seed0|init25,task_6,25,52,520,stac (a: threshold of smolvla_lw),-,1,18,180,1,18,180,1,4
+libero_10/6|seed0|init27,task_6,27,52,520,stac (a: threshold of pi0_released),-,1,17,170,1,6,60,1,100
+libero_10/6|seed0|init27,task_6,27,52,520,stac (a: threshold of smolvla_lw),-,1,6,60,1,6,60,1,100
+libero_10/6|seed0|init28,task_6,28,52,520,stac (a: threshold of pi0_released),-,1,22,220,1,20,200,1,0
+libero_10/6|seed0|init28,task_6,28,52,520,stac (a: threshold of smolvla_lw),-,1,20,200,1,20,200,1,0
+libero_10/6|seed0|init29,task_6,29,52,520,stac (a: threshold of pi0_released),-,1,26,260,1,21,210,1,56
+libero_10/6|seed0|init29,task_6,29,52,520,stac (a: threshold of smolvla_lw),-,1,21,210,1,21,210,1,56
+libero_10/6|seed0|init32,task_6,32,52,520,stac (a: threshold of pi0_released),-,1,22,220,1,13,130,1,56
+libero_10/6|seed0|init32,task_6,32,52,520,stac (a: threshold of smolvla_lw),-,1,13,130,1,13,130,1,56
+libero_10/6|seed0|init35,task_6,35,52,520,stac (a: threshold of pi0_released),-,1,22,220,1,13,130,1,52
+libero_10/6|seed0|init35,task_6,35,52,520,stac (a: threshold of smolvla_lw),-,1,13,130,1,13,130,1,52
+libero_10/6|seed0|init37,task_6,37,52,520,stac (a: threshold of pi0_released),-,1,21,210,1,15,150,1,64
+libero_10/6|seed0|init37,task_6,37,52,520,stac (a: threshold of smolvla_lw),-,1,15,150,1,15,150,1,64
+libero_10/6|seed0|init38,task_6,38,52,520,stac (a: threshold of pi0_released),-,1,22,220,1,12,120,1,88
+libero_10/6|seed0|init38,task_6,38,52,520,stac (a: threshold of smolvla_lw),-,1,12,120,1,12,120,1,88
+libero_10/6|seed0|init39,task_6,39,52,520,stac (a: threshold of pi0_released),-,1,22,220,1,11,110,1,84
+libero_10/6|seed0|init39,task_6,39,52,520,stac (a: threshold of smolvla_lw),-,1,11,110,1,11,110,1,84
+libero_10/6|seed0|init40,task_6,40,52,520,stac (a: threshold of pi0_released),-,1,27,270,1,11,110,1,100
+libero_10/6|seed0|init40,task_6,40,52,520,stac (a: threshold of smolvla_lw),-,1,11,110,1,11,110,1,100
+libero_10/6|seed0|init44,task_6,44,52,520,stac (a: threshold of pi0_released),-,1,24,240,1,17,170,1,72
+libero_10/6|seed0|init44,task_6,44,52,520,stac (a: threshold of smolvla_lw),-,1,14,140,1,17,170,1,72
+libero_10/6|seed0|init45,task_6,45,52,520,stac (a: threshold of pi0_released),-,1,inf,inf,0,17,170,1,64
+libero_10/6|seed0|init45,task_6,45,52,520,stac (a: threshold of smolvla_lw),-,1,17,170,1,17,170,1,64
+libero_10/6|seed0|init46,task_6,46,52,520,stac (a: threshold of pi0_released),-,1,22,220,1,10,100,1,96
+libero_10/6|seed0|init46,task_6,46,52,520,stac (a: threshold of smolvla_lw),-,1,10,100,1,10,100,1,96
+libero_10/6|seed0|init49,task_6,49,52,520,stac (a: threshold of pi0_released),-,1,22,220,1,7,70,1,100
+libero_10/6|seed0|init49,task_6,49,52,520,stac (a: threshold of smolvla_lw),-,1,7,70,1,7,70,1,100
+libero_10/7|seed0|init3,task_7,3,52,520,stac (a: threshold of pi0_released),-,1,8,80,1,6,60,1,97.2973
+libero_10/7|seed0|init3,task_7,3,52,520,stac (a: threshold of smolvla_lw),-,1,6,60,1,6,60,1,97.2973
+libero_10/7|seed0|init4,task_7,4,52,520,stac (a: threshold of pi0_released),-,1,9,90,1,7,70,1,81.0811
+libero_10/7|seed0|init4,task_7,4,52,520,stac (a: threshold of smolvla_lw),-,1,7,70,1,7,70,1,81.0811
+libero_10/7|seed0|init5,task_7,5,52,520,stac (a: threshold of pi0_released),-,1,8,80,1,6,60,1,100
+libero_10/7|seed0|init5,task_7,5,52,520,stac (a: threshold of smolvla_lw),-,1,6,60,1,6,60,1,100
+libero_10/7|seed0|init6,task_7,6,52,520,stac (a: threshold of pi0_released),-,1,8,80,1,6,60,1,83.7838
+libero_10/7|seed0|init6,task_7,6,52,520,stac (a: threshold of smolvla_lw),-,1,6,60,1,6,60,1,83.7838
+libero_10/7|seed0|init10,task_7,10,52,520,stac (a: threshold of pi0_released),-,1,8,80,1,6,60,1,100
+libero_10/7|seed0|init10,task_7,10,52,520,stac (a: threshold of smolvla_lw),-,1,6,60,1,6,60,1,100
+libero_10/7|seed0|init12,task_7,12,52,520,stac (a: threshold of pi0_released),-,1,8,80,1,6,60,1,97.2973
+libero_10/7|seed0|init12,task_7,12,52,520,stac (a: threshold of smolvla_lw),-,1,6,60,1,6,60,1,97.2973
+libero_10/7|seed0|init20,task_7,20,52,520,stac (a: threshold of pi0_released),-,1,8,80,1,6,60,1,89.1892
+libero_10/7|seed0|init20,task_7,20,52,520,stac (a: threshold of smolvla_lw),-,1,6,60,1,6,60,1,89.1892
+libero_10/7|seed0|init21,task_7,21,52,520,stac (a: threshold of pi0_released),-,1,7,70,1,5,50,1,100
+libero_10/7|seed0|init21,task_7,21,52,520,stac (a: threshold of smolvla_lw),-,1,5,50,1,5,50,1,100
+libero_10/7|seed0|init29,task_7,29,52,520,stac (a: threshold of pi0_released),-,1,8,80,1,6,60,1,97.2973
+libero_10/7|seed0|init29,task_7,29,52,520,stac (a: threshold of smolvla_lw),-,1,6,60,1,6,60,1,97.2973
+libero_10/7|seed0|init33,task_7,33,52,520,stac (a: threshold of pi0_released),-,1,9,90,1,6,60,1,94.5946
+libero_10/7|seed0|init33,task_7,33,52,520,stac (a: threshold of smolvla_lw),-,1,6,60,1,6,60,1,94.5946
+libero_10/7|seed0|init34,task_7,34,52,520,stac (a: threshold of pi0_released),-,1,8,80,1,6,60,1,97.2973
+libero_10/7|seed0|init34,task_7,34,52,520,stac (a: threshold of smolvla_lw),-,1,6,60,1,6,60,1,97.2973
+libero_10/7|seed0|init38,task_7,38,52,520,stac (a: threshold of pi0_released),-,1,8,80,1,5,50,1,100
+libero_10/7|seed0|init38,task_7,38,52,520,stac (a: threshold of smolvla_lw),-,1,5,50,1,5,50,1,100
+libero_10/7|seed0|init47,task_7,47,52,520,stac (a: threshold of pi0_released),-,1,7,70,1,5,50,1,100
+libero_10/7|seed0|init47,task_7,47,52,520,stac (a: threshold of smolvla_lw),-,1,5,50,1,5,50,1,100
+libero_10/8|seed0|init1,task_8,1,52,520,stac (a: threshold of pi0_released),-,1,15,150,1,12,120,1,93.1034
+libero_10/8|seed0|init1,task_8,1,52,520,stac (a: threshold of smolvla_lw),-,1,12,120,1,12,120,1,93.1034
+libero_10/8|seed0|init2,task_8,2,52,520,stac (a: threshold of pi0_released),-,1,29,290,1,26,260,1,24.1379
+libero_10/8|seed0|init2,task_8,2,52,520,stac (a: threshold of smolvla_lw),-,1,26,260,1,26,260,1,24.1379
+libero_10/8|seed0|init4,task_8,4,52,520,stac (a: threshold of pi0_released),-,1,30,300,1,27,270,1,79.3103
+libero_10/8|seed0|init4,task_8,4,52,520,stac (a: threshold of smolvla_lw),-,1,27,270,1,27,270,1,79.3103
+libero_10/8|seed0|init12,task_8,12,52,520,stac (a: threshold of pi0_released),-,1,15,150,1,11,110,1,96.5517
+libero_10/8|seed0|init12,task_8,12,52,520,stac (a: threshold of smolvla_lw),-,1,11,110,1,11,110,1,96.5517
+libero_10/8|seed0|init14,task_8,14,52,520,stac (a: threshold of pi0_released),-,1,16,160,1,11,110,1,96.5517
+libero_10/8|seed0|init14,task_8,14,52,520,stac (a: threshold of smolvla_lw),-,1,11,110,1,11,110,1,96.5517
+libero_10/8|seed0|init17,task_8,17,52,520,stac (a: threshold of pi0_released),-,1,33,330,1,18,180,1,44.8276
+libero_10/8|seed0|init17,task_8,17,52,520,stac (a: threshold of smolvla_lw),-,1,18,180,1,18,180,1,44.8276
+libero_10/8|seed0|init20,task_8,20,52,520,stac (a: threshold of pi0_released),-,1,30,300,1,27,270,1,37.931
+libero_10/8|seed0|init20,task_8,20,52,520,stac (a: threshold of smolvla_lw),-,1,27,270,1,27,270,1,37.931
+libero_10/8|seed0|init21,task_8,21,52,520,stac (a: threshold of pi0_released),-,1,35,350,1,17,170,1,62.069
+libero_10/8|seed0|init21,task_8,21,52,520,stac (a: threshold of smolvla_lw),-,1,16,160,1,17,170,1,62.069
+libero_10/8|seed0|init23,task_8,23,52,520,stac (a: threshold of pi0_released),-,1,32,320,1,29,290,1,75.8621
+libero_10/8|seed0|init23,task_8,23,52,520,stac (a: threshold of smolvla_lw),-,1,28,280,1,29,290,1,75.8621
+libero_10/8|seed0|init27,task_8,27,52,520,stac (a: threshold of pi0_released),-,1,32,320,1,29,290,1,20.6897
+libero_10/8|seed0|init27,task_8,27,52,520,stac (a: threshold of smolvla_lw),-,1,29,290,1,29,290,1,20.6897
+libero_10/8|seed0|init30,task_8,30,52,520,stac (a: threshold of pi0_released),-,1,14,140,1,11,110,1,96.5517
+libero_10/8|seed0|init30,task_8,30,52,520,stac (a: threshold of smolvla_lw),-,1,10,100,1,11,110,1,96.5517
+libero_10/8|seed0|init32,task_8,32,52,520,stac (a: threshold of pi0_released),-,1,33,330,1,27,270,1,79.3103
+libero_10/8|seed0|init32,task_8,32,52,520,stac (a: threshold of smolvla_lw),-,1,27,270,1,27,270,1,79.3103
+libero_10/8|seed0|init34,task_8,34,52,520,stac (a: threshold of pi0_released),-,1,40,400,1,29,290,1,37.931
+libero_10/8|seed0|init34,task_8,34,52,520,stac (a: threshold of smolvla_lw),-,1,29,290,1,29,290,1,37.931
+libero_10/8|seed0|init37,task_8,37,52,520,stac (a: threshold of pi0_released),-,1,14,140,1,13,130,1,86.2069
+libero_10/8|seed0|init37,task_8,37,52,520,stac (a: threshold of smolvla_lw),-,1,13,130,1,13,130,1,86.2069
+libero_10/8|seed0|init39,task_8,39,52,520,stac (a: threshold of pi0_released),-,1,30,300,1,28,280,1,82.7586
+libero_10/8|seed0|init39,task_8,39,52,520,stac (a: threshold of smolvla_lw),-,1,28,280,1,28,280,1,82.7586
+libero_10/8|seed0|init40,task_8,40,52,520,stac (a: threshold of pi0_released),-,1,31,310,1,26,260,1,58.6207
+libero_10/8|seed0|init40,task_8,40,52,520,stac (a: threshold of smolvla_lw),-,1,23,230,1,26,260,1,58.6207
+libero_10/8|seed0|init41,task_8,41,52,520,stac (a: threshold of pi0_released),-,1,16,160,1,12,120,1,93.1034
+libero_10/8|seed0|init41,task_8,41,52,520,stac (a: threshold of smolvla_lw),-,1,12,120,1,12,120,1,93.1034
+libero_10/8|seed0|init42,task_8,42,52,520,stac (a: threshold of pi0_released),-,1,15,150,1,11,110,1,96.5517
+libero_10/8|seed0|init42,task_8,42,52,520,stac (a: threshold of smolvla_lw),-,1,11,110,1,11,110,1,96.5517
+libero_10/8|seed0|init43,task_8,43,52,520,stac (a: threshold of pi0_released),-,1,35,350,1,26,260,1,79.3103
+libero_10/8|seed0|init43,task_8,43,52,520,stac (a: threshold of smolvla_lw),-,1,26,260,1,26,260,1,79.3103
+libero_10/8|seed0|init46,task_8,46,52,520,stac (a: threshold of pi0_released),-,1,33,330,1,28,280,1,10.3448
+libero_10/8|seed0|init46,task_8,46,52,520,stac (a: threshold of smolvla_lw),-,1,28,280,1,28,280,1,10.3448
+libero_10/8|seed0|init47,task_8,47,52,520,stac (a: threshold of pi0_released),-,1,42,420,1,12,120,1,93.1034
+libero_10/8|seed0|init47,task_8,47,52,520,stac (a: threshold of smolvla_lw),-,1,12,120,1,12,120,1,93.1034
+libero_10/9|seed0|init4,task_9,4,52,520,stac (a: threshold of pi0_released),-,1,24,240,1,13.5,135,1,77.1429
+libero_10/9|seed0|init4,task_9,4,52,520,stac (a: threshold of smolvla_lw),-,1,13,130,1,13.5,135,1,77.1429
+libero_10/9|seed0|init10,task_9,10,52,520,stac (a: threshold of pi0_released),-,1,17,170,1,14,140,1,20
+libero_10/9|seed0|init10,task_9,10,52,520,stac (a: threshold of smolvla_lw),-,1,14,140,1,14,140,1,20
+libero_10/9|seed0|init12,task_9,12,52,520,stac (a: threshold of pi0_released),-,1,11,110,1,8,80,1,100
+libero_10/9|seed0|init12,task_9,12,52,520,stac (a: threshold of smolvla_lw),-,1,8,80,1,8,80,1,100
+libero_10/9|seed0|init14,task_9,14,52,520,stac (a: threshold of pi0_released),-,1,inf,inf,0,16,160,1,40
+libero_10/9|seed0|init14,task_9,14,52,520,stac (a: threshold of smolvla_lw),-,1,16,160,1,16,160,1,40
+libero_10/9|seed0|init15,task_9,15,52,520,stac (a: threshold of pi0_released),-,1,16,160,1,13,130,1,31.4286
+libero_10/9|seed0|init15,task_9,15,52,520,stac (a: threshold of smolvla_lw),-,1,13,130,1,13,130,1,31.4286
+libero_10/9|seed0|init18,task_9,18,52,520,stac (a: threshold of pi0_released),-,1,18,180,1,14,140,1,77.1429
+libero_10/9|seed0|init18,task_9,18,52,520,stac (a: threshold of smolvla_lw),-,1,14,140,1,14,140,1,77.1429
+libero_10/9|seed0|init22,task_9,22,52,520,stac (a: threshold of pi0_released),-,1,13,130,1,9,90,1,94.2857
+libero_10/9|seed0|init22,task_9,22,52,520,stac (a: threshold of smolvla_lw),-,1,9,90,1,9,90,1,94.2857
+libero_10/9|seed0|init29,task_9,29,52,520,stac (a: threshold of pi0_released),-,1,17,170,1,14,140,1,57.1429
+libero_10/9|seed0|init29,task_9,29,52,520,stac (a: threshold of smolvla_lw),-,1,14,140,1,14,140,1,57.1429
+libero_10/9|seed0|init32,task_9,32,52,520,stac (a: threshold of pi0_released),-,1,25,250,1,10,100,1,94.2857
+libero_10/9|seed0|init32,task_9,32,52,520,stac (a: threshold of smolvla_lw),-,1,10,100,1,10,100,1,94.2857
+libero_10/9|seed0|init35,task_9,35,52,520,stac (a: threshold of pi0_released),-,1,15,150,1,8,80,1,94.2857
+libero_10/9|seed0|init35,task_9,35,52,520,stac (a: threshold of smolvla_lw),-,1,8,80,1,8,80,1,94.2857
+libero_10/9|seed0|init36,task_9,36,52,520,stac (a: threshold of pi0_released),-,1,14,140,1,10,100,1,91.4286
+libero_10/9|seed0|init36,task_9,36,52,520,stac (a: threshold of smolvla_lw),-,1,10,100,1,10,100,1,91.4286
+libero_10/9|seed0|init39,task_9,39,52,520,stac (a: threshold of pi0_released),-,1,19,190,1,16,160,1,60
+libero_10/9|seed0|init39,task_9,39,52,520,stac (a: threshold of smolvla_lw),-,1,16,160,1,16,160,1,60
+libero_10/9|seed0|init44,task_9,44,52,520,stac (a: threshold of pi0_released),-,1,13,130,1,10,100,1,94.2857
+libero_10/9|seed0|init44,task_9,44,52,520,stac (a: threshold of smolvla_lw),-,1,10,100,1,10,100,1,94.2857
+libero_10/9|seed0|init45,task_9,45,52,520,stac (a: threshold of pi0_released),-,1,16,160,1,8.5,85,1,91.4286
+libero_10/9|seed0|init45,task_9,45,52,520,stac (a: threshold of smolvla_lw),-,1,8,80,1,8.5,85,1,91.4286
+libero_10/9|seed0|init46,task_9,46,52,520,stac (a: threshold of pi0_released),-,1,15,150,1,9,90,1,94.2857
+libero_10/9|seed0|init46,task_9,46,52,520,stac (a: threshold of smolvla_lw),-,1,9,90,1,9,90,1,94.2857

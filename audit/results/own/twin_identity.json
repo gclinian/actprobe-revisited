@@ -1,0 +1,31 @@
+{
+ "counts": {
+  "pairs": 2000,
+  "identical_after_init": 2000,
+  "identical_settled": 1749,
+  "identical_state0": 2000,
+  "identical_fix": 750,
+  "identical_body": 750,
+  "identical_emb0_row0": 750,
+  "pairs_shifted": 1250,
+  "identical_emb0_row0_shifted": 0,
+  "identical_md5_init": 2000,
+  "pairs_exact": 750,
+  "identical_emb0_row0_exact": 750
+ },
+ "max_abs_diff": {
+  "after_init": 0.0,
+  "settled": 0.9746057211937245,
+  "state0": 0.0,
+  "fix": 0.019732205056954596,
+  "body": 0.019732205056954596,
+  "emb0_row0": 1.416015625,
+  "emb0_row0_shifted": 1.416015625,
+  "emb0_row0_exact": 0.0
+ },
+ "emb0_row0_median_abs_diff": {
+  "shifted": 0.415740966796875,
+  "exact": 0.0
+ },
+ "notes": "after_init = sim_state_after_init (state set from the LIBERO init file), settled = sim state after the 10 settle steps = state at the first policy call (time entry excluded), state0 = proprio state fed to the policy at call 0, fix = fixture positions after reset, body = all model body positions after reset, emb0_row0 = first-call hidden states (4 x 960) of row 0"
+}

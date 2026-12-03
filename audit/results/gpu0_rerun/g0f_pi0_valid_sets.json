@@ -1,0 +1,167 @@
+{
+ "built": "2026-11-21 13:54:10",
+ "mode": "complete",
+ "campaign3b_valid": {
+  "campaign": "campaign3b",
+  "built": "2026-11-21 13:54:09",
+  "planned": 1500,
+  "included": 1500,
+  "gpu1_originals": 426,
+  "gpu1_reruns_of_gpu0_keys": 1074,
+  "missing": 0,
+  "gpu0_keys": 1074,
+  "complete": true,
+  "rerun_done_file": true,
+  "label": "COMPLETE",
+  "rerun_dirs": [
+   "data/pi0_nominal/campaign3b",
+   "data/pi0_nominal/campaign3b_gpu1"
+  ]
+ },
+ "other_sets": [
+  {
+   "target": "_diag_fp32_gpu1",
+   "source": "_diag_fp32",
+   "keys": 51,
+   "records": 51,
+   "records_not_gpu1": 0,
+   "error_records": 0,
+   "duplicate_keys": 0,
+   "passing_in_this_dir": 51,
+   "passing_total": 51,
+   "crash_rerun_batches": [],
+   "done_file": true,
+   "usable_as_is": true,
+   "valid_dir": "data/pi0_nominal/_diag_fp32_gpu1 (DATA_MAP of g0b_valid.py)"
+  },
+  {
+   "target": "_diag_replan10_gpu1",
+   "source": "_diag_replan10",
+   "keys": 100,
+   "records": 100,
+   "records_not_gpu1": 0,
+   "error_records": 0,
+   "duplicate_keys": 0,
+   "passing_in_this_dir": 100,
+   "passing_total": 100,
+   "crash_rerun_batches": [],
+   "done_file": true,
+   "usable_as_is": true,
+   "valid_dir": "data/pi0_nominal/_diag_replan10_gpu1 (DATA_MAP of g0b_valid.py)"
+  },
+  {
+   "target": "_diag_replan50_gpu1",
+   "source": "_diag_replan50",
+   "keys": 100,
+   "records": 100,
+   "records_not_gpu1": 0,
+   "error_records": 0,
+   "duplicate_keys": 0,
+   "passing_in_this_dir": 100,
+   "passing_total": 100,
+   "crash_rerun_batches": [],
+   "done_file": true,
+   "usable_as_is": true,
+   "valid_dir": "data/pi0_nominal/_diag_replan50_gpu1 (DATA_MAP of g0b_valid.py)"
+  },
+  {
+   "target": "_validate_gpu1",
+   "source": "_validate",
+   "keys": 20,
+   "records": 20,
+   "records_not_gpu1": 0,
+   "error_records": 0,
+   "duplicate_keys": 0,
+   "passing_in_this_dir": 20,
+   "passing_total": 20,
+   "crash_rerun_batches": [],
+   "done_file": true,
+   "usable_as_is": true,
+   "valid_dir": "data/pi0_nominal/_validate_gpu1 (DATA_MAP of g0b_valid.py)"
+  },
+  {
+   "target": "_validate_rerun_gpu1",
+   "source": "_validate_rerun",
+   "keys": 2,
+   "records": 2,
+   "records_not_gpu1": 0,
+   "error_records": 0,
+   "duplicate_keys": 0,
+   "passing_in_this_dir": 2,
+   "passing_total": 2,
+   "crash_rerun_batches": [],
+   "done_file": true,
+   "usable_as_is": true,
+   "valid_dir": "data/pi0_nominal/_validate_rerun_gpu1 (DATA_MAP of g0b_valid.py)"
+  }
+ ],
+ "check_summaries": {
+  "campaign3b_gpu1": {
+   "target": "campaign3b_gpu1",
+   "keys": 1074,
+   "with_passing_rerun": 1074,
+   "missing": 0,
+   "failed_rows": 0,
+   "complete": true,
+   "rerun_dirs": [
+    "campaign3b_gpu1"
+   ]
+  },
+  "_diag_fp32_gpu1": {
+   "target": "_diag_fp32_gpu1",
+   "keys": 51,
+   "with_passing_rerun": 51,
+   "missing": 0,
+   "failed_rows": 0,
+   "complete": true,
+   "rerun_dirs": [
+    "_diag_fp32_gpu1"
+   ]
+  },
+  "_diag_replan10_gpu1": {
+   "target": "_diag_replan10_gpu1",
+   "keys": 100,
+   "with_passing_rerun": 100,
+   "missing": 0,
+   "failed_rows": 0,
+   "complete": true,
+   "rerun_dirs": [
+    "_diag_replan10_gpu1"
+   ]
+  },
+  "_diag_replan50_gpu1": {
+   "target": "_diag_replan50_gpu1",
+   "keys": 100,
+   "with_passing_rerun": 100,
+   "missing": 0,
+   "failed_rows": 0,
+   "complete": true,
+   "rerun_dirs": [
+    "_diag_replan50_gpu1"
+   ]
+  },
+  "_validate_gpu1": {
+   "target": "_validate_gpu1",
+   "keys": 20,
+   "with_passing_rerun": 20,
+   "missing": 0,
+   "failed_rows": 0,
+   "complete": true,
+   "rerun_dirs": [
+    "_validate_gpu1"
+   ]
+  },
+  "_validate_rerun_gpu1": {
+   "target": "_validate_rerun_gpu1",
+   "keys": 2,
+   "with_passing_rerun": 2,
+   "missing": 0,
+   "failed_rows": 0,
+   "complete": true,
+   "rerun_dirs": [
+    "_validate_rerun_gpu1"
+   ]
+  }
+ },
+ "label": "COMPLETE"
+}

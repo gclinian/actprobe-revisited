@@ -1,0 +1,378 @@
+{
+ "n_rollouts": 500,
+ "n_tasks": 10,
+ "total_calls": 35867,
+ "success_rate": 0.596,
+ "tokens_per_call": {
+  "min": 7,
+  "median": 23.0,
+  "max": 256
+ },
+ "npz_keys_and_per_call_shape": {
+  "actions": [
+   10,
+   7
+  ],
+  "state": [
+   8
+  ],
+  "raw_actions": [
+   256
+  ],
+  "raw_actions_len": [],
+  "decode_step": [],
+  "n_tokens": [],
+  "token_metrics": [
+   4
+  ],
+  "feat_pre_logits_mean": [
+   2048
+  ],
+  "feat_pre_logits_0.0": [
+   2048
+  ],
+  "feat_pre_logits_1.0": [
+   2048
+  ],
+  "feat_encoded_mean_bf16bits": [
+   2048
+  ],
+  "feat_encoded_0.0_bf16bits": [
+   2048
+  ],
+  "feat_encoded_1.0_bf16bits": [
+   2048
+  ]
+ },
+ "checks": {
+  "filename_matches_record": "500/500",
+  "prompt_matches_task_description": "500/500",
+  "episode_idx_0_49_per_task": true,
+  "policy_steps_contiguous": true,
+  "replan_steps": [
+   5
+  ],
+  "num_steps_wait": [
+   10
+  ],
+  "pred_horizon": [
+   10
+  ],
+  "dim_action": [
+   7
+  ],
+  "first_call_state_xyz_sd_across_rollouts": [
+   0.8398000001907349,
+   0.060600001364946365,
+   0.6495000123977661
+  ],
+  "max_within_episode_eef_step": 7.485252857208252,
+  "median_within_episode_max_step": 0.4762531518936157,
+  "boundary_jump_min_median": [
+   0.800996720790863,
+   2.1123874187469482
+  ],
+  "decode_step_equals_n_tokens": true
+ },
+ "per_task": [
+  {
+   "task_id": 0,
+   "description": "put both the alphabet soup and the tomato sauce in the basket",
+   "n": 50,
+   "n_success": 42,
+   "n_fail": 8,
+   "calls_success_min_med_max": [
+    49,
+    53.0,
+    70
+   ],
+   "calls_fail_min_med_max": [
+    104,
+    104.0,
+    104
+   ],
+   "endstep_success_min_med_max": [
+    252,
+    271.5,
+    357
+   ],
+   "endstep_fail_min_med_max": [
+    530,
+    530.0,
+    530
+   ],
+   "task_min_step": 49
+  },
+  {
+   "task_id": 1,
+   "description": "put both the cream cheese box and the butter in the basket",
+   "n": 50,
+   "n_success": 47,
+   "n_fail": 3,
+   "calls_success_min_med_max": [
+    47,
+    50.0,
+    66
+   ],
+   "calls_fail_min_med_max": [
+    104,
+    104.0,
+    104
+   ],
+   "endstep_success_min_med_max": [
+    242,
+    258.0,
+    335
+   ],
+   "endstep_fail_min_med_max": [
+    530,
+    530.0,
+    530
+   ],
+   "task_min_step": 47
+  },
+  {
+   "task_id": 2,
+   "description": "turn on the stove and put the moka pot on it",
+   "n": 50,
+   "n_success": 18,
+   "n_fail": 32,
+   "calls_success_min_med_max": [
+    45,
+    48.0,
+    52
+   ],
+   "calls_fail_min_med_max": [
+    104,
+    104.0,
+    104
+   ],
+   "endstep_success_min_med_max": [
+    231,
+    248.5,
+    268
+   ],
+   "endstep_fail_min_med_max": [
+    530,
+    530.0,
+    530
+   ],
+   "task_min_step": 45
+  },
+  {
+   "task_id": 3,
+   "description": "put the black bowl in the bottom drawer of the cabinet and close it",
+   "n": 50,
+   "n_success": 19,
+   "n_fail": 31,
+   "calls_success_min_med_max": [
+    41,
+    44.0,
+    72
+   ],
+   "calls_fail_min_med_max": [
+    104,
+    104.0,
+    104
+   ],
+   "endstep_success_min_med_max": [
+    210,
+    229.0,
+    365
+   ],
+   "endstep_fail_min_med_max": [
+    530,
+    530.0,
+    530
+   ],
+   "task_min_step": 41
+  },
+  {
+   "task_id": 4,
+   "description": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+   "n": 50,
+   "n_success": 45,
+   "n_fail": 5,
+   "calls_success_min_med_max": [
+    42,
+    47.0,
+    98
+   ],
+   "calls_fail_min_med_max": [
+    104,
+    104.0,
+    104
+   ],
+   "endstep_success_min_med_max": [
+    219,
+    244.0,
+    496
+   ],
+   "endstep_fail_min_med_max": [
+    530,
+    530.0,
+    530
+   ],
+   "task_min_step": 42
+  },
+  {
+   "task_id": 5,
+   "description": "pick up the book and place it in the back compartment of the caddy",
+   "n": 50,
+   "n_success": 24,
+   "n_fail": 26,
+   "calls_success_min_med_max": [
+    29,
+    33.0,
+    46
+   ],
+   "calls_fail_min_med_max": [
+    104,
+    104.0,
+    104
+   ],
+   "endstep_success_min_med_max": [
+    153,
+    173.5,
+    236
+   ],
+   "endstep_fail_min_med_max": [
+    530,
+    530.0,
+    530
+   ],
+   "task_min_step": 29
+  },
+  {
+   "task_id": 6,
+   "description": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+   "n": 50,
+   "n_success": 39,
+   "n_fail": 11,
+   "calls_success_min_med_max": [
+    39,
+    46.0,
+    103
+   ],
+   "calls_fail_min_med_max": [
+    104,
+    104.0,
+    104
+   ],
+   "endstep_success_min_med_max": [
+    203,
+    235.0,
+    523
+   ],
+   "endstep_fail_min_med_max": [
+    530,
+    530.0,
+    530
+   ],
+   "task_min_step": 39
+  },
+  {
+   "task_id": 7,
+   "description": "put both the alphabet soup and the cream cheese box in the basket",
+   "n": 50,
+   "n_success": 49,
+   "n_fail": 1,
+   "calls_success_min_med_max": [
+    45,
+    51.0,
+    73
+   ],
+   "calls_fail_min_med_max": [
+    104,
+    104.0,
+    104
+   ],
+   "endstep_success_min_med_max": [
+    232,
+    264.0,
+    373
+   ],
+   "endstep_fail_min_med_max": [
+    530,
+    530.0,
+    530
+   ],
+   "task_min_step": 45
+  },
+  {
+   "task_id": 8,
+   "description": "put both moka pots on the stove",
+   "n": 50,
+   "n_success": 0,
+   "n_fail": 50,
+   "calls_success_min_med_max": null,
+   "calls_fail_min_med_max": [
+    104,
+    104.0,
+    104
+   ],
+   "endstep_success_min_med_max": null,
+   "endstep_fail_min_med_max": [
+    530,
+    530.0,
+    530
+   ],
+   "task_min_step": 104
+  },
+  {
+   "task_id": 9,
+   "description": "put the yellow and white mug in the microwave and close it",
+   "n": 50,
+   "n_success": 15,
+   "n_fail": 35,
+   "calls_success_min_med_max": [
+    48,
+    53.0,
+    99
+   ],
+   "calls_fail_min_med_max": [
+    104,
+    104.0,
+    104
+   ],
+   "endstep_success_min_med_max": [
+    248,
+    274.0,
+    504
+   ],
+   "endstep_fail_min_med_max": [
+    530,
+    530.0,
+    530
+   ],
+   "task_min_step": 48
+  }
+ ],
+ "calls_by_outcome": {
+  "success": [
+   29,
+   49.0,
+   103
+  ],
+  "fail": [
+   104,
+   104.0,
+   104
+  ]
+ },
+ "endstep_by_outcome": {
+  "success": [
+   153,
+   254.0,
+   523
+  ],
+  "fail": [
+   530,
+   "...",
+   530
+  ]
+ },
+ "fail_calls_values": [
+  104
+ ]
+}

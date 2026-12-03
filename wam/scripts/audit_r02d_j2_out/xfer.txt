@@ -1,0 +1,5 @@
+XFER c3B_env7 -> pi0_released {"n": 15, "pooled": [76.395, 6.278], "same": [61.982, 4.007]}
+XFER c3B_env7 -> lwL_env7 {"n": 15, "pooled": [48.407, 6.133], "same": [40.315, 4.82]}
+XFER smS_env7 -> c3B_env7 {"n": 15, "pooled": [72.204, 2.984], "same": [64.187, 0.725]}
+XFER pi0_released -> c3B_env7 {"n": 15, "pooled": [74.043, 4.068], "same": [59.582, 4.251]}
+XFER lwL_env7 -> c3B_env7 {"n": 15, "pooled": [72.366, 5.215], "same": [52.974, 5.203]}

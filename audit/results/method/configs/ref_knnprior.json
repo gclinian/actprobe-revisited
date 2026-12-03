@@ -1,0 +1,8 @@
+{
+ "name": "ref_knnprior",
+ "cls": "RefKnnPrior",
+ "module": "method.variants.stats",
+ "direction": "ref",
+ "description": "kNN prior: softmax(cos/0.05)-weighted fit failure rate in instruction-embedding space (C's lang_knn)",
+ "config": {}
+}

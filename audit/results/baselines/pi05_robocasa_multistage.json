@@ -1,0 +1,29 @@
+[
+ {
+  "split": "allseen",
+  "run": "run_1",
+  "n_test": 46,
+  "n_fail": 24,
+  "stac_cumsum": 79.16666666666667,
+  "stac_perstep": 78.59848484848484,
+  "cosine_knn": 77.08333333333333
+ },
+ {
+  "split": "allseen",
+  "run": "run_2",
+  "n_test": 46,
+  "n_fail": 24,
+  "stac_cumsum": 81.81818181818183,
+  "stac_perstep": 82.19696969696969,
+  "cosine_knn": 74.0530303030303
+ },
+ {
+  "split": "allseen",
+  "run": "run_3",
+  "n_test": 46,
+  "n_fail": 24,
+  "stac_cumsum": 82.00757575757575,
+  "stac_perstep": 76.51515151515152,
+  "cosine_knn": 59.28030303030303
+ }
+]

@@ -1,0 +1,31 @@
+{
+ "token": "929ac21",
+ "head": "929ac215ca3a039ac8108ec32273829d32566431",
+ "started": "2026-11-21 04:33:40 CST",
+ "pid": 2074782,
+ "guards": [
+  "run token 929ac21 = HEAD 929ac215ca3a039ac8108ec32273829d32566431",
+  "valid sets complete; protocol keys md5 ca9bbe983bac35b0b531d956a2aa1bbd; lock 2160 episodes",
+  "J7_COMPLETE present",
+  "results/rep_probes rebuilt from valid data: True (baseline matched pairs on)",
+  "frozen config results/method_own/configs/rim.json md5 edb12781d3993ce7cfdd30c9ead6841a (frozen 2026-11-20 12:15); pickle md5 65f1df4d4c76bb2202dc0ce2787287cf",
+  "campaign 8: 1000 of 1000 planned keys finished on GPU 1",
+  "campaign 4 GPU-1 records per level {10.0: 248, 1.0: 500, 3.0: 500}; campaign4_valid per level {0.0: 500, 0.1: 500, 10.0: 500, 1.0: 500, 3.0: 500}",
+  "results/pre: stage: S-C2   mode: real   finished: 2026-11-20 23:26:14   failed steps: 0; preds_seed0.npz md5 6552e753e0ddcc848d0d15d8bf2e162a",
+  "locked LIBERO-10 episodes: 1080 (campaigns 1 + 2); scoring units {'seen_0': 120, 'seen_1': 120, 'seen_2': 120, 'seen_3': 120, 'seen_4': 600}",
+  "geometry predictor covers 990 of the locked LIBERO-10 episodes",
+  "RUN_STARTED.json absent"
+ ],
+ "checks": {
+  "token = HEAD": true,
+  "J7_COMPLETE": true,
+  "rep_probes rebuilt": true,
+  "all_gbt pickle md5 = config": true,
+  "rim.json + rim.py unchanged since ce103d5 and committed": true,
+  "campaign 8 complete on GPU 1": true,
+  "campaign 4: 1 / 3 mm complete on GPU 1; campaign4_valid complete, 1 / 3 mm identical": true,
+  "results/pre rebuilt (geometry predictor)": true,
+  "probe caches cover every locked LIBERO-10 episode (same fold in all three)": true,
+  "RESULT.json absent": true
+ }
+}

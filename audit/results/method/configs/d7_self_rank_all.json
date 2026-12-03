@@ -1,0 +1,36 @@
+{
+ "name": "d7_self_rank_all",
+ "cls": "SelfRefEvidence",
+ "module": "method.variants.learned",
+ "direction": "D7",
+ "description": "ranking-loss linear model on integrated self-referenced ALL features (first 3 calls)",
+ "config": {
+  "which": "all",
+  "ops": [
+   "cum",
+   "mean",
+   "max",
+   "last",
+   "slope"
+  ],
+  "std": "none",
+  "k": 5.0,
+  "time_feats": true,
+  "learner": "lr",
+  "loss": "rank",
+  "l2": 3.0,
+  "max_rows": 60000,
+  "n_pairs": 60000,
+  "compose": "platt",
+  "K": 3,
+  "mono": true,
+  "gbt": {
+   "max_iter": 150,
+   "learning_rate": 0.05,
+   "max_leaf_nodes": 15,
+   "min_samples_leaf": 200,
+   "l2_regularization": 1.0
+  },
+  "kk": 3
+ }
+}

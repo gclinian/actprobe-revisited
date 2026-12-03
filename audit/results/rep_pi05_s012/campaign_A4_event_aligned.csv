@@ -1,0 +1,155 @@
+series,fail_type,offset,n_pairs_with_event,n_pairs,n_inits,share,init_lo,init_hi,pairs
+tce (per call),ALL,-50,97,64,37.0,0.5625,0.41303485162180814,0.6981132075471698,E
+tce (per call),ALL,-40,97,62,35.0,0.6451612903225806,0.5185185185185185,0.76390931372549,E
+tce (per call),ALL,-30,97,60,34.0,0.6166666666666667,0.4657475200755786,0.7656333111702127,E
+tce (per call),ALL,-20,97,56,32.0,0.6785714285714286,0.5434506263817244,0.8043780193236714,E
+tce (per call),ALL,-10,97,51,29.0,0.5882352941176471,0.43394654088050316,0.7547266076241818,E
+tce (per call),ALL,0,97,49,28.0,0.7142857142857143,0.5686009538950715,0.851063829787234,E
+tce (per call),ALL,10,97,48,28.0,0.8125,0.6666666666666666,0.9245400943396226,E
+tce (per call),ALL,20,97,45,27.0,0.5555555555555556,0.358974358974359,0.7368636755823985,E
+tce (per call),ALL,30,97,43,26.0,0.627906976744186,0.4650955149501661,0.785768398268398,E
+tce (per call),ALL,40,97,40,25.0,0.65,0.4633677298311445,0.8181818181818182,E
+tce (per call),ALL,50,97,37,24.0,0.5945945945945946,0.41025641025641024,0.775069444444444,E
+tce (per call),grasp_fail,-50,29,17,10.0,0.5882352941176471,0.3076923076923077,0.8668749999999988,E
+tce (per call),grasp_fail,-40,29,17,10.0,0.7647058823529411,0.5555555555555556,0.9473684210526315,E
+tce (per call),grasp_fail,-30,29,16,9.0,0.6875,0.42857142857142855,0.9285714285714286,E
+tce (per call),grasp_fail,-20,29,15,8.0,0.6,0.35714285714285715,0.8461538461538461,E
+tce (per call),grasp_fail,-10,29,14,7.0,0.5,0.16666666666666666,0.8125,E
+tce (per call),grasp_fail,0,29,14,7.0,0.6428571428571429,0.3333333333333333,0.9166666666666666,E
+tce (per call),grasp_fail,10,29,14,7.0,0.9285714285714286,0.75,1.0,E
+tce (per call),grasp_fail,20,29,14,7.0,0.42857142857142855,0.0,0.8333333333333334,E
+tce (per call),grasp_fail,30,29,13,7.0,0.6153846153846154,0.3333333333333333,0.9090909090909091,E
+tce (per call),grasp_fail,40,29,12,7.0,0.9166666666666666,0.6666666666666666,1.0,E
+tce (per call),grasp_fail,50,29,10,6.0,0.9,0.5714285714285714,1.0,E
+tce (per call),lost_object,-50,22,12,8.0,0.25,0.0,0.5625,E
+tce (per call),lost_object,-40,22,12,8.0,0.5833333333333334,0.3333333333333333,0.8181818181818182,E
+tce (per call),lost_object,-30,22,12,8.0,0.5,0.16666666666666666,0.8888888888888888,E
+tce (per call),lost_object,-20,22,12,8.0,0.5833333333333334,0.2220238095238095,0.9,E
+tce (per call),lost_object,-10,22,10,7.0,0.4,0.1111111111111111,0.8339285714285682,E
+tce (per call),lost_object,0,22,10,7.0,0.6,0.14285714285714285,1.0,E
+tce (per call),lost_object,10,22,10,7.0,0.9,0.6,1.0,E
+tce (per call),lost_object,20,22,9,7.0,0.6666666666666666,0.16666666666666666,1.0,E
+tce (per call),lost_object,30,22,8,6.0,0.625,0.0,1.0,E
+tce (per call),lost_object,40,22,7,5.0,0.5714285714285714,0.0,1.0,E
+tce (per call),lost_object,50,22,7,5.0,0.5714285714285714,0.0,1.0,E
+tce (per call),misplace,-50,20,15,10.0,0.3333333333333333,0.1111111111111111,0.6,E
+tce (per call),misplace,-40,20,14,9.0,0.35714285714285715,0.07142857142857142,0.6666666666666666,E
+tce (per call),misplace,-30,20,13,9.0,0.7692307692307693,0.4166666666666667,1.0,E
+tce (per call),misplace,-20,20,12,8.0,0.75,0.42857142857142855,1.0,E
+tce (per call),misplace,-10,20,12,8.0,0.5833333333333334,0.2,0.9002272727272715,E
+tce (per call),misplace,0,20,11,8.0,0.8181818181818182,0.5555555555555556,1.0,E
+tce (per call),misplace,10,20,10,7.0,0.6,0.25,1.0,E
+tce (per call),misplace,20,20,10,7.0,0.3,0.0,0.6666666666666666,E
+tce (per call),misplace,30,20,10,7.0,0.6,0.25,1.0,E
+tce (per call),misplace,40,20,10,7.0,0.6,0.16666666666666666,0.9090909090909091,E
+tce (per call),misplace,50,20,9,7.0,0.3333333333333333,0.0,0.6666666666666666,E
+tce (per call),stall,-50,6,5,3.0,1.0,1.0,1.0,E
+tce (per call),stall,-40,6,4,2.0,0.75,0.5,1.0,E
+tce (per call),stall,-30,6,4,2.0,0.0,0.0,0.0,E
+tce (per call),stall,-20,6,3,2.0,0.3333333333333333,0.0,0.5,E
+tce (per call),stall,-10,6,2,1.0,0.5,0.5,0.5,E
+tce (per call),stall,0,6,2,1.0,0.0,0.0,0.0,E
+tce (per call),stall,10,6,2,1.0,0.0,0.0,0.0,E
+tce (per call),stall,20,6,0,,,,,E
+tce (per call),stall,30,6,0,,,,,E
+tce (per call),stall,40,6,0,,,,,E
+tce (per call),stall,50,6,0,,,,,E
+tce (per call),undone,-50,18,13,8.0,0.8461538461538461,0.6,1.0,E
+tce (per call),undone,-40,18,13,8.0,0.8461538461538461,0.5833333333333334,1.0,E
+tce (per call),undone,-30,18,13,8.0,0.7692307692307693,0.4,1.0,E
+tce (per call),undone,-20,18,12,7.0,1.0,1.0,1.0,E
+tce (per call),undone,-10,18,11,7.0,0.8181818181818182,0.42857142857142855,1.0,E
+tce (per call),undone,0,18,10,6.0,0.9,0.6666666666666666,1.0,E
+tce (per call),undone,10,18,10,6.0,1.0,1.0,1.0,E
+tce (per call),undone,20,18,10,6.0,0.8,0.38461538461538464,1.0,E
+tce (per call),undone,30,18,10,6.0,0.6,0.27702020202020206,1.0,E
+tce (per call),undone,40,18,9,5.0,0.5555555555555556,0.0,1.0,E
+tce (per call),undone,50,18,9,5.0,0.5555555555555556,0.0,1.0,E
+tce (per call),wrong_object,-50,2,2,1.0,1.0,1.0,1.0,E
+tce (per call),wrong_object,-40,2,2,1.0,0.5,0.5,0.5,E
+tce (per call),wrong_object,-30,2,2,1.0,0.0,0.0,0.0,E
+tce (per call),wrong_object,-20,2,2,1.0,0.0,0.0,0.0,E
+tce (per call),wrong_object,-10,2,2,1.0,1.0,1.0,1.0,E
+tce (per call),wrong_object,0,2,2,1.0,1.0,1.0,1.0,E
+tce (per call),wrong_object,10,2,2,1.0,0.5,0.5,0.5,E
+tce (per call),wrong_object,20,2,2,1.0,1.0,1.0,1.0,E
+tce (per call),wrong_object,30,2,2,1.0,1.0,1.0,1.0,E
+tce (per call),wrong_object,40,2,2,1.0,0.0,0.0,0.0,E
+tce (per call),wrong_object,50,2,2,1.0,0.5,0.5,0.5,E
+stac_single (cumulative),ALL,-50,97,64,37.0,0.578125,0.4307638888888889,0.7254981024667931,E
+stac_single (cumulative),ALL,-40,97,62,35.0,0.5967741935483871,0.453125,0.7361293859649122,E
+stac_single (cumulative),ALL,-30,97,60,34.0,0.6333333333333333,0.48606770833333335,0.7719864176570455,E
+stac_single (cumulative),ALL,-20,97,56,32.0,0.5714285714285714,0.39654359141184126,0.7358490566037735,E
+stac_single (cumulative),ALL,-10,97,51,29.0,0.5686274509803921,0.39021002710027103,0.7446808510638298,E
+stac_single (cumulative),ALL,0,97,49,28.0,0.5306122448979592,0.3447595281306715,0.7143530997304579,E
+stac_single (cumulative),ALL,10,97,48,28.0,0.6458333333333334,0.47271464646464645,0.8108108108108109,E
+stac_single (cumulative),ALL,20,97,45,27.0,0.6888888888888889,0.5208125,0.8421052631578947,E
+stac_single (cumulative),ALL,30,97,43,26.0,0.6976744186046512,0.5427472527472527,0.8421310629514962,E
+stac_single (cumulative),ALL,40,97,40,25.0,0.7,0.53328125,0.8438100961538458,E
+stac_single (cumulative),ALL,50,97,37,24.0,0.7297297297297297,0.5525657894736843,0.8787878787878788,E
+stac_single (cumulative),grasp_fail,-50,29,17,10.0,0.6470588235294118,0.42838345864661653,0.8888888888888888,E
+stac_single (cumulative),grasp_fail,-40,29,17,10.0,0.7058823529411765,0.45443181818181816,0.9474937343358388,E
+stac_single (cumulative),grasp_fail,-30,29,16,9.0,0.625,0.38461538461538464,0.8571428571428571,E
+stac_single (cumulative),grasp_fail,-20,29,15,8.0,0.5333333333333333,0.23076923076923078,0.8333333333333334,E
+stac_single (cumulative),grasp_fail,-10,29,14,7.0,0.6428571428571429,0.25,1.0,E
+stac_single (cumulative),grasp_fail,0,29,14,7.0,0.5,0.08333333333333333,0.875,E
+stac_single (cumulative),grasp_fail,10,29,14,7.0,0.7142857142857143,0.2857142857142857,1.0,E
+stac_single (cumulative),grasp_fail,20,29,14,7.0,0.6428571428571429,0.25,1.0,E
+stac_single (cumulative),grasp_fail,30,29,13,7.0,0.6923076923076923,0.3569327731092437,1.0,E
+stac_single (cumulative),grasp_fail,40,29,12,7.0,0.75,0.45454545454545453,1.0,E
+stac_single (cumulative),grasp_fail,50,29,10,6.0,0.9,0.6666666666666666,1.0,E
+stac_single (cumulative),lost_object,-50,22,12,8.0,0.4166666666666667,0.1,0.7777777777777778,E
+stac_single (cumulative),lost_object,-40,22,12,8.0,0.4166666666666667,0.1,0.7777777777777778,E
+stac_single (cumulative),lost_object,-30,22,12,8.0,0.5833333333333334,0.2727272727272727,1.0,E
+stac_single (cumulative),lost_object,-20,22,12,8.0,0.5,0.1875,0.8891666666666651,E
+stac_single (cumulative),lost_object,-10,22,10,7.0,0.4,0.1111111111111111,0.8339285714285682,E
+stac_single (cumulative),lost_object,0,22,10,7.0,0.4,0.1111111111111111,0.8339285714285682,E
+stac_single (cumulative),lost_object,10,22,10,7.0,0.7,0.2857142857142857,1.0,E
+stac_single (cumulative),lost_object,20,22,9,7.0,0.8888888888888888,0.5714285714285714,1.0,E
+stac_single (cumulative),lost_object,30,22,8,6.0,0.875,0.5,1.0,E
+stac_single (cumulative),lost_object,40,22,7,5.0,0.8571428571428571,0.4,1.0,E
+stac_single (cumulative),lost_object,50,22,7,5.0,0.8571428571428571,0.4,1.0,E
+stac_single (cumulative),misplace,-50,20,15,10.0,0.7333333333333333,0.43727678571428574,0.9375,E
+stac_single (cumulative),misplace,-40,20,14,9.0,0.6428571428571429,0.3333333333333333,0.875,E
+stac_single (cumulative),misplace,-30,20,13,9.0,0.6923076923076923,0.33269230769230773,0.9333333333333333,E
+stac_single (cumulative),misplace,-20,20,12,8.0,0.75,0.3747159090909091,1.0,E
+stac_single (cumulative),misplace,-10,20,12,8.0,0.6666666666666666,0.2853896103896104,0.9090909090909091,E
+stac_single (cumulative),misplace,0,20,11,8.0,0.6363636363636364,0.1424107142857143,0.9090909090909091,E
+stac_single (cumulative),misplace,10,20,10,7.0,0.5,0.0,0.8,E
+stac_single (cumulative),misplace,20,20,10,7.0,0.5,0.0,0.8,E
+stac_single (cumulative),misplace,30,20,10,7.0,0.5,0.0,0.8,E
+stac_single (cumulative),misplace,40,20,10,7.0,0.5,0.0,0.8,E
+stac_single (cumulative),misplace,50,20,9,7.0,0.4444444444444444,0.0,0.8,E
+stac_single (cumulative),stall,-50,6,5,3.0,0.4,0.0,1.0,E
+stac_single (cumulative),stall,-40,6,4,2.0,0.25,0.0,0.5,E
+stac_single (cumulative),stall,-30,6,4,2.0,0.25,0.0,0.5,E
+stac_single (cumulative),stall,-20,6,3,2.0,0.0,0.0,0.0,E
+stac_single (cumulative),stall,-10,6,2,1.0,0.0,0.0,0.0,E
+stac_single (cumulative),stall,0,6,2,1.0,0.0,0.0,0.0,E
+stac_single (cumulative),stall,10,6,2,1.0,0.0,0.0,0.0,E
+stac_single (cumulative),stall,20,6,0,,,,,E
+stac_single (cumulative),stall,30,6,0,,,,,E
+stac_single (cumulative),stall,40,6,0,,,,,E
+stac_single (cumulative),stall,50,6,0,,,,,E
+stac_single (cumulative),undone,-50,18,13,8.0,0.46153846153846156,0.1,0.9,E
+stac_single (cumulative),undone,-40,18,13,8.0,0.6923076923076923,0.3333333333333333,1.0,E
+stac_single (cumulative),undone,-30,18,13,8.0,0.7692307692307693,0.4,1.0,E
+stac_single (cumulative),undone,-20,18,12,7.0,0.75,0.3333333333333333,1.0,E
+stac_single (cumulative),undone,-10,18,11,7.0,0.7272727272727273,0.2857142857142857,1.0,E
+stac_single (cumulative),undone,0,18,10,6.0,0.7,0.2222222222222222,1.0,E
+stac_single (cumulative),undone,10,18,10,6.0,0.8,0.3333333333333333,1.0,E
+stac_single (cumulative),undone,20,18,10,6.0,0.8,0.3333333333333333,1.0,E
+stac_single (cumulative),undone,30,18,10,6.0,0.8,0.3333333333333333,1.0,E
+stac_single (cumulative),undone,40,18,9,5.0,0.7777777777777778,0.3333333333333333,1.0,E
+stac_single (cumulative),undone,50,18,9,5.0,0.7777777777777778,0.3333333333333333,1.0,E
+stac_single (cumulative),wrong_object,-50,2,2,1.0,1.0,1.0,1.0,E
+stac_single (cumulative),wrong_object,-40,2,2,1.0,0.5,0.5,0.5,E
+stac_single (cumulative),wrong_object,-30,2,2,1.0,0.5,0.5,0.5,E
+stac_single (cumulative),wrong_object,-20,2,2,1.0,0.0,0.0,0.0,E
+stac_single (cumulative),wrong_object,-10,2,2,1.0,0.0,0.0,0.0,E
+stac_single (cumulative),wrong_object,0,2,2,1.0,0.5,0.5,0.5,E
+stac_single (cumulative),wrong_object,10,2,2,1.0,0.5,0.5,0.5,E
+stac_single (cumulative),wrong_object,20,2,2,1.0,0.5,0.5,0.5,E
+stac_single (cumulative),wrong_object,30,2,2,1.0,0.5,0.5,0.5,E
+stac_single (cumulative),wrong_object,40,2,2,1.0,0.5,0.5,0.5,E
+stac_single (cumulative),wrong_object,50,2,2,1.0,0.5,0.5,0.5,E

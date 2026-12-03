@@ -1,0 +1,281 @@
+{
+ "ratio_c3B_env7": {
+  "tce": [
+   1.558,
+   67.26
+  ],
+  "acm": [
+   0.9624,
+   48.36
+  ],
+  "n": 500,
+  "fail": 32
+ },
+ "ratio_c3A_env7": {
+  "tce": [
+   0.6638,
+   44.74
+  ],
+  "acm": [
+   0.9982,
+   65.79
+  ],
+  "n": 200,
+  "fail": 2
+ },
+ "B_n": 500,
+ "B_fail": 32,
+ "B_fail_by_task": {
+  "0": 3,
+  "1": 3,
+  "2": 1,
+  "3": 1,
+  "4": 4,
+  "5": 1,
+  "6": 2,
+  "8": 11,
+  "9": 6
+ },
+ "B_first363_fail": 20,
+ "B_first363_by_task": {
+  "0": 2,
+  "1": 1,
+  "2": 1,
+  "3": 1,
+  "4": 1,
+  "5": 1,
+  "6": 2,
+  "8": 8,
+  "9": 3
+ },
+ "A_feat_n": 200,
+ "A_feat_fail": 2,
+ "B_early_actprobe": [
+  68.750000000625,
+  14.814814813903846,
+  15
+ ],
+ "B_early_clock": [
+  34.374999999375,
+  16.666666666346153,
+  5
+ ],
+ "B_early_official": [
+  80.20833333270832,
+  38.39031338997863,
+  15
+ ],
+ "B_folds_B_fail_test": [
+  [
+   "seen",
+   "fold0",
+   9,
+   4,
+   100
+  ],
+  [
+   "seen",
+   "fold1",
+   4,
+   7,
+   100
+  ],
+  [
+   "seen",
+   "fold2",
+   12,
+   4,
+   100
+  ],
+  [
+   "seen",
+   "fold3",
+   2,
+   8,
+   100
+  ],
+  [
+   "seen",
+   "fold4",
+   5,
+   6,
+   100
+  ],
+  [
+   "unseen",
+   "fold0",
+   11,
+   5,
+   100
+  ],
+  [
+   "unseen",
+   "fold1",
+   4,
+   7,
+   100
+  ],
+  [
+   "unseen",
+   "fold2",
+   5,
+   12,
+   100
+  ],
+  [
+   "unseen",
+   "fold3",
+   4,
+   6,
+   100
+  ],
+  [
+   "unseen",
+   "fold4",
+   8,
+   4,
+   100
+  ]
+ ],
+ "B_folds_A": [
+  [
+   "allseen",
+   "split0",
+   92,
+   13,
+   1,
+   18
+  ],
+  [
+   "allseen",
+   "split1",
+   92,
+   13,
+   1,
+   18
+  ],
+  [
+   "allseen",
+   "split2",
+   92,
+   13,
+   1,
+   18
+  ],
+  [
+   "unseen",
+   "split0",
+   150,
+   5,
+   11,
+   16
+  ],
+  [
+   "unseen",
+   "split1",
+   150,
+   9,
+   10,
+   13
+  ],
+  [
+   "unseen",
+   "split2",
+   150,
+   8,
+   10,
+   14
+  ]
+ ],
+ "B_actprobe_auroc_pp": 79.044,
+ "A_actprobe_auroc_mean": [
+  67.673,
+  8.699,
+  3
+ ],
+ "B_actprobe_auroc_same_task_pp": 70.182,
+ "A_actprobe_auroc_same_task_mean": [
+  66.667,
+  11.005,
+  3
+ ],
+ "B_stac_auroc_pp": 75.563,
+ "A_stac_auroc_mean": [
+  67.64,
+  9.239,
+  3
+ ],
+ "B_stac_auroc_same_task_pp": 69.922,
+ "A_stac_auroc_same_task_mean": [
+  71.287,
+  13.79,
+  3
+ ],
+ "B_task_prior_auroc_pp": 65.7,
+ "A_task_prior_auroc_mean": [
+  64.898,
+  0.0,
+  3
+ ],
+ "B_task_prior_auroc_same_task_pp": 50.0,
+ "A_task_prior_auroc_same_task_mean": [
+  50.0,
+  0.0,
+  3
+ ],
+ "B_clock_auroc_pp": 76.399,
+ "A_clock_auroc_mean": [
+  55.063,
+  0.0,
+  3
+ ],
+ "B_clock_auroc_same_task_pp": 50.0,
+ "A_clock_auroc_same_task_mean": [
+  50.0,
+  0.0,
+  3
+ ],
+ "B_actprobe_f1_a015": [
+  29.5804,
+  14.1469,
+  15
+ ],
+ "B_actprobe_tdet_a015": [
+  0.3102,
+  0.1213,
+  15
+ ],
+ "paired_cols": [
+  "x",
+  "y",
+  "task",
+  "n_pairs",
+  "succ_x",
+  "succ_y",
+  "diff_x_minus_y",
+  "both_succ",
+  "x_only",
+  "y_only",
+  "both_fail",
+  "mcnemar_exact_p",
+  "phi",
+  "phi_within_task",
+  "icc_pairwise_within_task",
+  "phi_per_task_mean",
+  "n_tasks_phi_defined",
+  "diff_lo_init",
+  "diff_hi_init",
+  "diff_lo_task",
+  "diff_hi_task",
+  "len_all_n",
+  "len_all_mean_x",
+  "len_all_mean_y",
+  "len_all_diff_mean",
+  "len_all_diff_median",
+  "len_all_identical_share",
+  "len_all_spearman",
+  "len_all_wilcoxon_p",
+  "len_both_succ_n"
+ ],
+ "paired_n": 11
+}

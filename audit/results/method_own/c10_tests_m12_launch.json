@@ -1,0 +1,107 @@
+{
+ "created": "2026-11-21 15:14:08 +0800",
+ "tests": [
+  {
+   "test": "campaign10_m12: STOP first, 3,008 q .25 + 2,224 q .50 episodes, q .25 units first",
+   "ok": true
+  },
+  {
+   "test": "seeds: crc32 rule for i = 4..11, all distinct, none equal to campaign 10's (i = 0..3)",
+   "ok": true,
+   "n": 5232
+  },
+  {
+   "test": "items = campaign 10's cont-0 item with only key / idx / unit / cont_index / branch_seed changed",
+   "ok": true
+  },
+  {
+   "test": "verify_lock_m12 on campaign10_m12",
+   "ok": true
+  },
+  {
+   "test": "worker filter C10M12_Q=0.25: only units of q = 0.25 are claimed",
+   "ok": true,
+   "got": [
+    0.25
+   ]
+  },
+  {
+   "test": "worker filter C10M12_Q=0.5: only units of q = 0.5 are claimed",
+   "ok": true,
+   "got": [
+    0.5
+   ]
+  },
+  {
+   "test": "q_filter: '0.5' -> {0.5}, '' -> all",
+   "ok": true
+  },
+  {
+   "test": "real call: refused (STOP present in campaign10_m12; RERUNS_DONE exists)",
+   "ok": true,
+   "err": "<AUDIT_ROOT>/data/smolvla_nominal/campaign10_m12/STOP exists (created with the plan; remove it deliberately to launch)"
+  },
+  {
+   "test": "--q 75 -> refused",
+   "ok": true
+  },
+  {
+   "test": "no --q -> refused",
+   "ok": true
+  },
+  {
+   "test": "9 workers -> refused",
+   "ok": true
+  },
+  {
+   "test": "test overrides ignored without dry run (refused on the real directory's STOP)",
+   "ok": true
+  },
+  {
+   "test": "dry run, no RERUNS_DONE -> refused",
+   "ok": true,
+   "err": "D: <AUDIT_ROOT>/scratch/c10/tests/does_not_exist does not exist (the GPU-0 re-runs are not declared finished)"
+  },
+  {
+   "test": "dry run, STOP present -> refused",
+   "ok": true
+  },
+  {
+   "test": "dry run, edited plan line -> refused (hash)",
+   "ok": true
+  },
+  {
+   "test": "dry run, campaign 10's session ap-roll-campaign10 running -> refused",
+   "ok": true,
+   "err": ", 3008 for branch time(s) [0.25]\n[c10m12_launch] REFUSED: campaign 10 is still running (tmux ap-roll-campaign10 exists); the extension starts after it"
+  },
+  {
+   "test": "dry run, extension session exists -> refused",
+   "ok": true
+  },
+  {
+   "test": "dry run, MIN_FREE_MIB above free -> refused",
+   "ok": true
+  },
+  {
+   "test": "dry run --q 25: all checks pass, 7 workers with C10M12_Q set, 3008 episodes, nothing started",
+   "ok": false,
+   "disk": "[c10m12_launch] LOCK ok: 5232 planned episodes, 3008 for branch time(s) [0.25]\n[c10m12_launch] REFUSED: GPU 1 has 6899 MiB free < 7000 MiB needed for the first worker"
+  },
+  {
+   "test": "dry run --q 50: all checks pass, 7 workers with C10M12_Q set, 2224 episodes, nothing started",
+   "ok": false,
+   "disk": "[c10m12_launch] LOCK ok: 5232 planned episodes, 2224 for branch time(s) [0.5]\n[c10m12_launch] REFUSED: GPU 1 has 6899 MiB free < 7000 MiB needed for the first worker"
+  },
+  {
+   "test": "dry run --q both: all checks pass, 7 workers with C10M12_Q set, 5232 episodes, nothing started",
+   "ok": false,
+   "disk": "[c10m12_launch] LOCK ok: 5232 planned episodes, 5232 for branch time(s) [0.25, 0.5]\n[c10m12_launch] REFUSED: GPU 1 has 6933 MiB free < 7000 MiB needed for the first worker"
+  },
+  {
+   "test": "campaign10_m12 untouched by the tests (STOP present, no launches.txt, LOCK verifies)",
+   "ok": true
+  }
+ ],
+ "all_ok": false
+}

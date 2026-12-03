@@ -1,0 +1,318 @@
+{
+ "pi0_libero": {
+  "info": {
+   "folds": [
+    "unseen_0",
+    "unseen_1",
+    "unseen_2",
+    "unseen_3",
+    "unseen_4"
+   ],
+   "n_test_total": 500,
+   "n_test_unique": 500,
+   "n_episodes": 500,
+   "n_fail": 134,
+   "n_tasks": 10,
+   "succ_len_median_per_task": {
+    "min": 36.0,
+    "median": 50.0,
+    "max": 82.0
+   },
+   "succ_len_pooled_q90": 60.0,
+   "fail_len_median": 104.0,
+   "n_tasks_without_success": 0,
+   "n_val_succ_per_fold": [
+    97,
+    85,
+    87,
+    92,
+    91
+   ],
+   "n_test_tasks_per_fold": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  "kinds": {
+   "full": [
+    "probe",
+    [
+     "seed0",
+     "seed1",
+     "seed2"
+    ]
+   ],
+   "feat_only": [
+    "probe",
+    [
+     "seed0",
+     "seed1",
+     "seed2"
+    ]
+   ],
+   "stac_cumsum": [
+    "det",
+    [
+     "det"
+    ]
+   ]
+  }
+ },
+ "openvla_libero": {
+  "info": {
+   "folds": [
+    "unseen_0",
+    "unseen_1",
+    "unseen_2",
+    "unseen_3",
+    "unseen_4"
+   ],
+   "n_test_total": 500,
+   "n_test_unique": 500,
+   "n_episodes": 500,
+   "n_fail": 212,
+   "n_tasks": 10,
+   "succ_len_median_per_task": {
+    "min": 186.5,
+    "median": 271.0,
+    "max": 431.0
+   },
+   "succ_len_pooled_q90": 402.0,
+   "fail_len_median": 520.0,
+   "n_tasks_without_success": 0,
+   "n_val_succ_per_fold": [
+    77,
+    66,
+    73,
+    69,
+    75
+   ],
+   "n_test_tasks_per_fold": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  "kinds": {
+   "full": [
+    "probe",
+    [
+     "seed0",
+     "seed1",
+     "seed2"
+    ]
+   ],
+   "feat_only": [
+    "probe",
+    [
+     "seed0",
+     "seed1",
+     "seed2"
+    ]
+   ],
+   "stac_cumsum": [
+    "det",
+    [
+     "det"
+    ]
+   ]
+  }
+ },
+ "groot_robocasa": {
+  "info": {
+   "folds": [
+    "unseen_0",
+    "unseen_1",
+    "unseen_2",
+    "unseen_3",
+    "unseen_4",
+    "unseen_5"
+   ],
+   "n_test_total": 4390,
+   "n_test_unique": 4390,
+   "n_episodes": 4390,
+   "n_fail": 1592,
+   "n_tasks": 22,
+   "succ_len_median_per_task": {
+    "min": 16.0,
+    "median": 34.5,
+    "max": 85.0
+   },
+   "succ_len_pooled_q90": 57.0,
+   "fail_len_median": 90.0,
+   "n_tasks_without_success": 0,
+   "n_val_succ_per_fold": [
+    667,
+    672,
+    739,
+    719,
+    708,
+    750
+   ],
+   "n_test_tasks_per_fold": [
+    4,
+    4,
+    4,
+    4,
+    3,
+    3
+   ]
+  },
+  "kinds": {
+   "full": [
+    "probe",
+    [
+     "seed0",
+     "seed1",
+     "seed2"
+    ]
+   ],
+   "feat_only": [
+    "probe",
+    [
+     "seed0",
+     "seed1",
+     "seed2"
+    ]
+   ],
+   "stac_cumsum": [
+    "det",
+    [
+     "det"
+    ]
+   ]
+  }
+ },
+ "pi05_robocasa": {
+  "info": {
+   "folds": [
+    "unseen_0",
+    "unseen_1",
+    "unseen_2",
+    "unseen_3",
+    "unseen_4",
+    "unseen_5"
+   ],
+   "n_test_total": 1197,
+   "n_test_unique": 1197,
+   "n_episodes": 1197,
+   "n_fail": 214,
+   "n_tasks": 24,
+   "succ_len_median_per_task": {
+    "min": 6.0,
+    "median": 12.0,
+    "max": 37.0
+   },
+   "succ_len_pooled_q90": 21.0,
+   "fail_len_median": 25.0,
+   "n_tasks_without_success": 0,
+   "n_val_succ_per_fold": [
+    261,
+    255,
+    254,
+    263,
+    254,
+    248
+   ],
+   "n_test_tasks_per_fold": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ]
+  },
+  "kinds": {
+   "full": [
+    "probe",
+    [
+     "seed0",
+     "seed1",
+     "seed2"
+    ]
+   ],
+   "feat_only": [
+    "probe",
+    [
+     "seed0",
+     "seed1",
+     "seed2"
+    ]
+   ],
+   "stac_cumsum": [
+    "det",
+    [
+     "det"
+    ]
+   ]
+  }
+ },
+ "pi05_robocasa_multistage": {
+  "info": {
+   "folds": [
+    "unseen_0",
+    "unseen_1",
+    "unseen_2",
+    "unseen_3",
+    "unseen_4"
+   ],
+   "n_test_total": 250,
+   "n_test_unique": 250,
+   "n_episodes": 250,
+   "n_fail": 128,
+   "n_tasks": 5,
+   "succ_len_median_per_task": {
+    "min": 26.0,
+    "median": 34.0,
+    "max": 57.0
+   },
+   "succ_len_pooled_q90": 60.0,
+   "fail_len_median": 71.0,
+   "n_tasks_without_success": 0,
+   "n_val_succ_per_fold": [
+    30,
+    35,
+    27,
+    27,
+    33
+   ],
+   "n_test_tasks_per_fold": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "kinds": {
+   "full": [
+    "probe",
+    [
+     "seed0",
+     "seed1",
+     "seed2"
+    ]
+   ],
+   "feat_only": [
+    "probe",
+    [
+     "seed0",
+     "seed1",
+     "seed2"
+    ]
+   ],
+   "stac_cumsum": [
+    "det",
+    [
+     "det"
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,9 @@
+tag,outcome,measure,space,n_episodes,median,q25,q75,few,pair,s_steps_apart,H,overlap,chunks_available,status
+c3B_env7,success,r_full,env7,468,0.132631,0.116955,0.150582,False,all,8,16,8,True,"complete, 500 of 500"
+c3B_env7,success,r_ov8,env7,468,0.132631,0.116955,0.150582,False,all,8,16,8,True,"complete, 500 of 500"
+c3B_env7,success,r_full,env6,468,0.278949,0.246123,0.311165,False,all,8,16,8,True,"complete, 500 of 500"
+c3B_env7,success,r_ov8,env6,468,0.278949,0.246123,0.311165,False,all,8,16,8,True,"complete, 500 of 500"
+c3B_env7,failure,r_full,env7,32,0.24329,0.19821,0.418713,False,all,8,16,8,True,"complete, 500 of 500"
+c3B_env7,failure,r_ov8,env7,32,0.24329,0.19821,0.418713,False,all,8,16,8,True,"complete, 500 of 500"
+c3B_env7,failure,r_full,env6,32,0.585373,0.478557,0.811301,False,all,8,16,8,True,"complete, 500 of 500"
+c3B_env7,failure,r_ov8,env6,32,0.585373,0.478557,0.811301,False,all,8,16,8,True,"complete, 500 of 500"

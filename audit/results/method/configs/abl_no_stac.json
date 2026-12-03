@@ -1,0 +1,24 @@
+{
+ "name": "abl_no_stac",
+ "cls": "StackShrunkAbl",
+ "module": "method.variants.v3",
+ "direction": "abl",
+ "description": "stack without STAC-Single (members d1_gbt_all_tstd, d7_self_tce; shrinkage target = d1 alone)",
+ "config": {
+  "members": [
+   "d1_gbt_all_tstd",
+   "d7_self_tce"
+  ],
+  "K": 3,
+  "n_pairs": 30000,
+  "lams": [
+   0.0,
+   10.0,
+   100.0,
+   1000.0,
+   10000.0
+  ],
+  "weight_loss": "rank",
+  "prior": "shrunk"
+ }
+}

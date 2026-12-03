@@ -1,0 +1,12 @@
+task,n,n_success,n_fail,success_pct,env_steps_mean,env_steps_succ_median,env_steps_fail_median,calls_mean,exec_calls_mean,shadow_calls_mean,end_reasons
+ALL,500,468,32,93.6,270,245.5,520,34.15,34.15,0,max_steps:32 success:468
+task_0,50,47,3,94,285.1,267,520,36.02,36.02,0,max_steps:3 success:47
+task_1,50,47,3,94,270.7,251,520,34.3,34.3,0,max_steps:3 success:47
+task_2,50,49,1,98,252,248,520,31.98,31.98,0,max_steps:1 success:49
+task_3,50,49,1,98,231.1,220,520,29.26,29.26,0,max_steps:1 success:49
+task_4,50,46,4,92,257.1,233,520,32.5,32.5,0,max_steps:4 success:46
+task_5,50,49,1,98,191.8,174,520,24.36,24.36,0,max_steps:1 success:49
+task_6,50,48,2,96,236.8,220,520,30,30,0,max_steps:2 success:48
+task_7,50,50,0,100,254.3,252,,32.26,32.26,0,success:50
+task_8,50,39,11,78,426.4,396,520,53.6,53.6,0,max_steps:11 success:39
+task_9,50,44,6,88,294.5,257.5,520,37.26,37.26,0,max_steps:6 success:44

@@ -1,0 +1,13 @@
+{
+  "benchmark": "pi0_libero",
+  "split": "unseen",
+  "run": "run_2",
+  "auc": 58.31567796610169,
+  "checkpoint_sha256": "c76e8f1d4ec1b3a655dc04d1ea96df37736aad371a72b1af6e394c1dbffee321",
+  "counts": {
+    "train": 239,
+    "val": 111,
+    "test": 150
+  },
+  "reference_auc": 58.31567796610169
+}

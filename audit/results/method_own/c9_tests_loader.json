@@ -1,0 +1,11 @@
+{
+ "created": "2026-11-21 04:19:22 +0800",
+ "tests": [
+  {
+   "test": "existing loader scripts/rep_dataset.py:one() reads the dummy campaign-9 record",
+   "ok": true,
+   "err": null
+  }
+ ],
+ "all_ok": true
+}

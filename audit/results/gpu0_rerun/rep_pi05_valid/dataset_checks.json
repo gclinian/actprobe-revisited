@@ -1,0 +1,83 @@
+{
+ "built": "2026-11-21 03:14:34",
+ "chunk_scores_r10_vs_ownaudit_extra": {
+  "smolvla_episodes": 20,
+  "max_abs_diff": 0.0,
+  "passed": true
+ },
+ "status": {
+  "cv": {
+   "dir": "data/pi05_nominal/campaign6_valid",
+   "group": "campaign",
+   "finished": 1500,
+   "crashed": 0,
+   "planned": 1500,
+   "per_seed": {
+    "0": 500,
+    "1": 500,
+    "2": 500
+   }
+  },
+  "val": {
+   "dir": "data/pi05_nominal/_validate",
+   "group": "validation",
+   "finished": 20,
+   "crashed": 0,
+   "planned": 20,
+   "per_seed": {
+    "0": 20
+   }
+  },
+  "valrerun": {
+   "dir": "data/pi05_nominal/_validate_rerun",
+   "group": "validation",
+   "finished": 2,
+   "crashed": 0,
+   "planned": 2,
+   "per_seed": {
+    "0": 2
+   }
+  }
+ },
+ "calls": {
+  "episodes": 1522,
+  "n_calls_eq_ceil_T_over_5": true,
+  "failures_100_calls": true,
+  "calls_total": 85375
+ },
+ "scene_vs_smolvla_c1_seed0": {
+  "episodes": 1522,
+  "mismatches": {},
+  "passed": true,
+  "obj_pos_after_first_step_max_diff_m": 0.0,
+  "episodes_with_obj_pos_after_first_step_diff": 0
+ },
+ "replicates_per_cell": {
+  "campaign": {
+   "3": 500
+  },
+  "validation": {
+   "1": 18,
+   "2": 2
+  }
+ },
+ "row_layout_per_source": {
+  "cv": {
+   "lean/2 rows": 1500
+  },
+  "val": {
+   "lean/2 rows": 20
+  },
+  "valrerun": {
+   "lean/2 rows": 2
+  }
+ },
+ "main_group_keys_finished_more_than_once": 0,
+ "main_crashed_keys": "crashed_keys.txt not present",
+ "seed_filter": [
+  0,
+  1,
+  2
+ ],
+ "policy": "pi05"
+}

@@ -1,0 +1,25 @@
+{
+ "created": "2026-11-21 04:19:14 +0800",
+ "tests": [
+  {
+   "test": "worker: STOP file -> exit 0 before loading anything",
+   "ok": true,
+   "rc": 0,
+   "out": "[04:19:12] STOP file found -> exiting before loading anything",
+   "wall_s": 0.12
+  },
+  {
+   "test": "worker: CUDA_VISIBLE_DEVICES='' -> gpuguard refuses (exit 97) before the policy",
+   "ok": true,
+   "rc": 97,
+   "err": "[gpuguard] REFUSED: CUDA_VISIBLE_DEVICES='', must be '1' (GPU 0 is broken and must not be used; see DECISIONS.md)"
+  },
+  {
+   "test": "worker: states file not in LOCK.json -> refused before the guard",
+   "ok": true,
+   "rc": 1,
+   "err": "[c9_rollout] REFUSED: sha256 differs from <AUDIT_ROOT>/data/smolvla_nominal/campaign9/LOCK.json for ['scratch/c9/tests/fake_states.npy']"
+  }
+ ],
+ "all_ok": true
+}

@@ -1,0 +1,433 @@
+benchmark,cell,detector,metric,point,lo,hi,n_valid
+pi0_libero,allseen_run_1,full,i_pooled_q25_all,0.7868663594470046,0.7724654377880185,0.8001152073732719,2000
+pi0_libero,allseen_run_1,full,iii_within_q25_atrisk,0.6917293233082706,0.5413533834586466,0.8270676691729323,2000
+pi0_libero,allseen_run_1,lang_time,i_pooled_q25_all,0.7796658986175115,0.7796658986175116,0.7796658986175116,2000
+pi0_libero,allseen_run_1,lang_time,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+pi0_libero,allseen_run_1,lang_only,i_pooled_q25_all,0.7750576036866359,0.7750576036866359,0.7750576036866359,2000
+pi0_libero,allseen_run_1,lang_only,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+pi0_libero,allseen_run_1,feat_only,i_pooled_q25_all,0.6751152073732718,0.6007920506912443,0.7425259216589861,2000
+pi0_libero,allseen_run_1,feat_only,iii_within_q25_atrisk,0.518796992481203,0.40601503759398494,0.6390977443609023,2000
+pi0_libero,allseen_run_1,task_prior,i_pooled_q25_all,0.7785138248847926,0.7785138248847926,0.7785138248847926,2000
+pi0_libero,allseen_run_1,task_prior,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+pi0_libero,allseen_run_1,lang_logreg,i_pooled_q25_all,0.7762096774193548,0.7762096774193549,0.7762096774193549,2000
+pi0_libero,allseen_run_1,lang_logreg,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+pi0_libero,allseen_run_1,full - lang_time,i_pooled_q25_all,0.007200460829493105,-0.007200460829493105,0.020449308755760343,2000
+pi0_libero,allseen_run_1,full - lang_time,iii_within_q25_atrisk,0.19172932330827064,0.041353383458646586,0.3270676691729323,2000
+pi0_libero,allseen_run_1,full - lang_only,i_pooled_q25_all,0.011808755760368661,-0.002592165898617438,0.02505760368663601,2000
+pi0_libero,allseen_run_1,full - lang_only,iii_within_q25_atrisk,0.19172932330827064,0.041353383458646586,0.3270676691729323,2000
+pi0_libero,allseen_run_2,full,i_pooled_q25_all,0.8006912442396313,0.7759216589861752,0.8248847926267281,2000
+pi0_libero,allseen_run_2,full,iii_within_q25_atrisk,0.5639097744360902,0.42105263157894735,0.706766917293233,2000
+pi0_libero,allseen_run_2,lang_time,i_pooled_q25_all,0.7796658986175115,0.7796658986175116,0.7796658986175116,2000
+pi0_libero,allseen_run_2,lang_time,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+pi0_libero,allseen_run_2,lang_only,i_pooled_q25_all,0.7796658986175115,0.7796658986175116,0.7796658986175116,2000
+pi0_libero,allseen_run_2,lang_only,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+pi0_libero,allseen_run_2,feat_only,i_pooled_q25_all,0.625,0.5443548387096774,0.7119959677419354,2000
+pi0_libero,allseen_run_2,feat_only,iii_within_q25_atrisk,0.48872180451127817,0.3609022556390977,0.6390977443609023,2000
+pi0_libero,allseen_run_2,task_prior,i_pooled_q25_all,0.7785138248847926,0.7785138248847926,0.7785138248847926,2000
+pi0_libero,allseen_run_2,task_prior,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+pi0_libero,allseen_run_2,lang_logreg,i_pooled_q25_all,0.7762096774193548,0.7762096774193549,0.7762096774193549,2000
+pi0_libero,allseen_run_2,lang_logreg,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+pi0_libero,allseen_run_2,full - lang_time,i_pooled_q25_all,0.021025345622119884,-0.00374423963133641,0.045218894009216526,2000
+pi0_libero,allseen_run_2,full - lang_time,iii_within_q25_atrisk,0.06390977443609025,-0.07894736842105265,0.20676691729323304,2000
+pi0_libero,allseen_run_2,full - lang_only,i_pooled_q25_all,0.021025345622119884,-0.00374423963133641,0.045218894009216526,2000
+pi0_libero,allseen_run_2,full - lang_only,iii_within_q25_atrisk,0.06390977443609025,-0.07894736842105265,0.20676691729323304,2000
+pi0_libero,allseen_run_3,full,i_pooled_q25_all,0.8035714285714286,0.7880040322580646,0.8174107142857142,2000
+pi0_libero,allseen_run_3,full,iii_within_q25_atrisk,0.6466165413533834,0.49624060150375937,0.7894736842105263,2000
+pi0_libero,allseen_run_3,lang_time,i_pooled_q25_all,0.7762096774193548,0.7762096774193549,0.7762096774193549,2000
+pi0_libero,allseen_run_3,lang_time,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+pi0_libero,allseen_run_3,lang_only,i_pooled_q25_all,0.7750576036866359,0.7750576036866359,0.7750576036866359,2000
+pi0_libero,allseen_run_3,lang_only,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+pi0_libero,allseen_run_3,feat_only,i_pooled_q25_all,0.6330645161290323,0.543778801843318,0.717741935483871,2000
+pi0_libero,allseen_run_3,feat_only,iii_within_q25_atrisk,0.5037593984962406,0.3533834586466165,0.6541353383458647,2000
+pi0_libero,allseen_run_3,task_prior,i_pooled_q25_all,0.7785138248847926,0.7785138248847926,0.7785138248847926,2000
+pi0_libero,allseen_run_3,task_prior,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+pi0_libero,allseen_run_3,lang_logreg,i_pooled_q25_all,0.7762096774193548,0.7762096774193549,0.7762096774193549,2000
+pi0_libero,allseen_run_3,lang_logreg,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+pi0_libero,allseen_run_3,full - lang_time,i_pooled_q25_all,0.027361751152073843,0.011794354838709676,0.04120103686635931,2000
+pi0_libero,allseen_run_3,full - lang_time,iii_within_q25_atrisk,0.14661654135338342,-0.003759398496240629,0.2894736842105263,2000
+pi0_libero,allseen_run_3,full - lang_only,i_pooled_q25_all,0.028513824884792704,0.012946428571428649,0.04235311059907828,2000
+pi0_libero,allseen_run_3,full - lang_only,iii_within_q25_atrisk,0.14661654135338342,-0.003759398496240629,0.2894736842105263,2000
+pi0_libero,unseen_run_1,full,i_pooled_q25_all,0.7837357954545455,0.7141068892045455,0.8569069602272726,2000
+pi0_libero,unseen_run_1,full,iii_within_q25_atrisk,0.5785714285714286,0.42020833333333335,0.7273809523809524,2000
+pi0_libero,unseen_run_1,lang_time,i_pooled_q25_all,0.6953125,0.6953125,0.6953125,2000
+pi0_libero,unseen_run_1,lang_time,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+pi0_libero,unseen_run_1,lang_only,i_pooled_q25_all,0.7485795454545454,0.7485795454545454,0.7485795454545454,2000
+pi0_libero,unseen_run_1,lang_only,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+pi0_libero,unseen_run_1,feat_only,i_pooled_q25_all,0.6770241477272727,0.5853737571022728,0.7768155184659091,2000
+pi0_libero,unseen_run_1,feat_only,iii_within_q25_atrisk,0.5714285714285714,0.4297321428571429,0.7035863095238095,2000
+pi0_libero,unseen_run_1,task_prior,i_pooled_q25_all,0.5,0.5,0.5,2000
+pi0_libero,unseen_run_1,task_prior,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+pi0_libero,unseen_run_1,lang_logreg,i_pooled_q25_all,0.7485795454545454,0.7485795454545454,0.7485795454545454,2000
+pi0_libero,unseen_run_1,lang_logreg,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+pi0_libero,unseen_run_1,full - lang_time,i_pooled_q25_all,0.08842329545454553,0.018794389204545434,0.16159446022727267,2000
+pi0_libero,unseen_run_1,full - lang_time,iii_within_q25_atrisk,0.07857142857142863,-0.07979166666666666,0.22738095238095235,2000
+pi0_libero,unseen_run_1,full - lang_only,i_pooled_q25_all,0.03515625000000011,-0.034472656249999976,0.10832741477272725,2000
+pi0_libero,unseen_run_1,full - lang_only,iii_within_q25_atrisk,0.07857142857142863,-0.07979166666666666,0.22738095238095235,2000
+pi0_libero,unseen_run_2,full,i_pooled_q25_all,0.5794491525423728,0.543697033898305,0.6152078919491525,2000
+pi0_libero,unseen_run_2,full,iii_within_q25_atrisk,0.5709677419354838,0.46530241935483874,0.6766330645161289,2000
+pi0_libero,unseen_run_2,lang_time,i_pooled_q25_all,0.5,0.5,0.5,2000
+pi0_libero,unseen_run_2,lang_time,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+pi0_libero,unseen_run_2,lang_only,i_pooled_q25_all,0.566207627118644,0.566207627118644,0.566207627118644,2000
+pi0_libero,unseen_run_2,lang_only,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+pi0_libero,unseen_run_2,feat_only,i_pooled_q25_all,0.7327860169491527,0.6310911016949152,0.8286679025423729,2000
+pi0_libero,unseen_run_2,feat_only,iii_within_q25_atrisk,0.6669354838709678,0.5491935483870968,0.7814516129032258,2000
+pi0_libero,unseen_run_2,task_prior,i_pooled_q25_all,0.5,0.5,0.5,2000
+pi0_libero,unseen_run_2,task_prior,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+pi0_libero,unseen_run_2,lang_logreg,i_pooled_q25_all,0.5529661016949152,0.5529661016949152,0.5529661016949152,2000
+pi0_libero,unseen_run_2,lang_logreg,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+pi0_libero,unseen_run_2,full - lang_time,i_pooled_q25_all,0.07944915254237284,0.04369703389830504,0.11520789194915246,2000
+pi0_libero,unseen_run_2,full - lang_time,iii_within_q25_atrisk,0.07096774193548383,-0.03469758064516128,0.17663306451612895,2000
+pi0_libero,unseen_run_2,full - lang_only,i_pooled_q25_all,0.013241525423728806,-0.022510593220338992,0.049000264830508435,2000
+pi0_libero,unseen_run_2,full - lang_only,iii_within_q25_atrisk,0.07096774193548383,-0.03469758064516128,0.17663306451612895,2000
+pi0_libero,unseen_run_3,full,i_pooled_q25_all,0.7659801136363635,0.7162553267045455,0.8156960227272727,2000
+pi0_libero,unseen_run_3,full,iii_within_q25_atrisk,0.5797619047619048,0.4226190476190476,0.7428571428571429,2000
+pi0_libero,unseen_run_3,lang_time,i_pooled_q25_all,0.7485795454545454,0.7485795454545454,0.7485795454545454,2000
+pi0_libero,unseen_run_3,lang_time,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+pi0_libero,unseen_run_3,lang_only,i_pooled_q25_all,0.7485795454545454,0.7485795454545454,0.7485795454545454,2000
+pi0_libero,unseen_run_3,lang_only,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+pi0_libero,unseen_run_3,feat_only,i_pooled_q25_all,0.6935369318181819,0.5877130681818182,0.7936789772727273,2000
+pi0_libero,unseen_run_3,feat_only,iii_within_q25_atrisk,0.5595238095238095,0.40476190476190477,0.7130952380952381,2000
+pi0_libero,unseen_run_3,task_prior,i_pooled_q25_all,0.5,0.5,0.5,2000
+pi0_libero,unseen_run_3,task_prior,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+pi0_libero,unseen_run_3,lang_logreg,i_pooled_q25_all,0.7485795454545454,0.7485795454545454,0.7485795454545454,2000
+pi0_libero,unseen_run_3,lang_logreg,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+pi0_libero,unseen_run_3,full - lang_time,i_pooled_q25_all,0.01740056818181812,-0.03232421874999992,0.06711647727272729,2000
+pi0_libero,unseen_run_3,full - lang_time,iii_within_q25_atrisk,0.07976190476190481,-0.07738095238095238,0.24285714285714288,2000
+pi0_libero,unseen_run_3,full - lang_only,i_pooled_q25_all,0.01740056818181812,-0.03232421874999992,0.06711647727272729,2000
+pi0_libero,unseen_run_3,full - lang_only,iii_within_q25_atrisk,0.07976190476190481,-0.07738095238095238,0.24285714285714288,2000
+openvla_libero,allseen_run_1,full,i_pooled_q25_all,0.7678236397748592,0.7166979362101313,0.8138133208255158,2000
+openvla_libero,allseen_run_1,full,iii_within_q25_atrisk,0.7035175879396985,0.592964824120603,0.8040201005025126,2000
+openvla_libero,allseen_run_1,lang_time,i_pooled_q25_all,0.6275797373358349,0.6275797373358349,0.6275797373358349,2000
+openvla_libero,allseen_run_1,lang_time,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+openvla_libero,allseen_run_1,lang_only,i_pooled_q25_all,0.6212476547842402,0.6212476547842402,0.6212476547842402,2000
+openvla_libero,allseen_run_1,lang_only,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+openvla_libero,allseen_run_1,feat_only,i_pooled_q25_all,0.7706378986866792,0.7045028142589118,0.8297373358348968,2000
+openvla_libero,allseen_run_1,feat_only,iii_within_q25_atrisk,0.7839195979899497,0.6884422110552764,0.864321608040201,2000
+openvla_libero,allseen_run_1,task_prior,i_pooled_q25_all,0.652673545966229,0.6526735459662288,0.6526735459662288,2000
+openvla_libero,allseen_run_1,task_prior,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+openvla_libero,allseen_run_1,lang_logreg,i_pooled_q25_all,0.652673545966229,0.6526735459662288,0.6526735459662288,2000
+openvla_libero,allseen_run_1,lang_logreg,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+openvla_libero,allseen_run_1,full - lang_time,i_pooled_q25_all,0.1402439024390243,0.0891181988742964,0.1862335834896809,2000
+openvla_libero,allseen_run_1,full - lang_time,iii_within_q25_atrisk,0.20351758793969854,0.09296482412060303,0.3040201005025126,2000
+openvla_libero,allseen_run_1,full - lang_only,i_pooled_q25_all,0.14657598499061908,0.09545028142589118,0.19256566604127567,2000
+openvla_libero,allseen_run_1,full - lang_only,iii_within_q25_atrisk,0.20351758793969854,0.09296482412060303,0.3040201005025126,2000
+openvla_libero,allseen_run_2,full,i_pooled_q25_all,0.7288930581613509,0.667905722326454,0.7833137898686678,2000
+openvla_libero,allseen_run_2,full,iii_within_q25_atrisk,0.7185929648241206,0.6080402010050251,0.8241206030150754,2000
+openvla_libero,allseen_run_2,lang_time,i_pooled_q25_all,0.6275797373358349,0.6275797373358349,0.6275797373358349,2000
+openvla_libero,allseen_run_2,lang_time,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+openvla_libero,allseen_run_2,lang_only,i_pooled_q25_all,0.6371951219512195,0.6371951219512195,0.6371951219512195,2000
+openvla_libero,allseen_run_2,lang_only,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+openvla_libero,allseen_run_2,feat_only,i_pooled_q25_all,0.6604127579737337,0.5763954033771107,0.7359404315196998,2000
+openvla_libero,allseen_run_2,feat_only,iii_within_q25_atrisk,0.6231155778894473,0.507537688442211,0.7286432160804021,2000
+openvla_libero,allseen_run_2,task_prior,i_pooled_q25_all,0.652673545966229,0.6526735459662288,0.6526735459662288,2000
+openvla_libero,allseen_run_2,task_prior,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+openvla_libero,allseen_run_2,lang_logreg,i_pooled_q25_all,0.652673545966229,0.6526735459662288,0.6526735459662288,2000
+openvla_libero,allseen_run_2,lang_logreg,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+openvla_libero,allseen_run_2,full - lang_time,i_pooled_q25_all,0.10131332082551592,0.040325984990619054,0.1557340525328329,2000
+openvla_libero,allseen_run_2,full - lang_time,iii_within_q25_atrisk,0.2185929648241206,0.1080402010050251,0.3241206030150754,2000
+openvla_libero,allseen_run_2,full - lang_only,i_pooled_q25_all,0.09169793621013134,0.030710600375234473,0.14611866791744832,2000
+openvla_libero,allseen_run_2,full - lang_only,iii_within_q25_atrisk,0.2185929648241206,0.1080402010050251,0.3241206030150754,2000
+openvla_libero,allseen_run_3,full,i_pooled_q25_all,0.7612570356472796,0.7077861163227017,0.8100375234521576,2000
+openvla_libero,allseen_run_3,full,iii_within_q25_atrisk,0.6934673366834171,0.592964824120603,0.7839195979899497,2000
+openvla_libero,allseen_run_3,lang_time,i_pooled_q25_all,0.6275797373358349,0.6275797373358349,0.6275797373358349,2000
+openvla_libero,allseen_run_3,lang_time,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+openvla_libero,allseen_run_3,lang_only,i_pooled_q25_all,0.6118667917448405,0.6118667917448405,0.6118667917448405,2000
+openvla_libero,allseen_run_3,lang_only,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+openvla_libero,allseen_run_3,feat_only,i_pooled_q25_all,0.7148217636022515,0.6453916510318949,0.784263602251407,2000
+openvla_libero,allseen_run_3,feat_only,iii_within_q25_atrisk,0.6884422110552764,0.5678391959798995,0.8090452261306532,2000
+openvla_libero,allseen_run_3,task_prior,i_pooled_q25_all,0.652673545966229,0.6526735459662288,0.6526735459662288,2000
+openvla_libero,allseen_run_3,task_prior,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+openvla_libero,allseen_run_3,lang_logreg,i_pooled_q25_all,0.652673545966229,0.6526735459662288,0.6526735459662288,2000
+openvla_libero,allseen_run_3,lang_logreg,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+openvla_libero,allseen_run_3,full - lang_time,i_pooled_q25_all,0.1336772983114447,0.08020637898686678,0.18245778611632268,2000
+openvla_libero,allseen_run_3,full - lang_time,iii_within_q25_atrisk,0.1934673366834171,0.09296482412060303,0.2839195979899497,2000
+openvla_libero,allseen_run_3,full - lang_only,i_pooled_q25_all,0.14939024390243916,0.09591932457786123,0.19817073170731714,2000
+openvla_libero,allseen_run_3,full - lang_only,iii_within_q25_atrisk,0.1934673366834171,0.09296482412060303,0.2839195979899497,2000
+openvla_libero,unseen_run_1,full,i_pooled_q25_all,0.7532128888061091,0.6939746693983982,0.8083488545352951,2000
+openvla_libero,unseen_run_1,full,iii_within_q25_atrisk,0.6196395276569298,0.5189403356121816,0.7184897451833435,2000
+openvla_libero,unseen_run_1,lang_time,i_pooled_q25_all,0.6303780964797914,0.6303780964797914,0.6303780964797914,2000
+openvla_libero,unseen_run_1,lang_time,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+openvla_libero,unseen_run_1,lang_only,i_pooled_q25_all,0.5838144905941516,0.5838144905941516,0.5838144905941516,2000
+openvla_libero,unseen_run_1,lang_only,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+openvla_libero,unseen_run_1,feat_only,i_pooled_q25_all,0.7135406965915441,0.6267368224995344,0.7888014527845036,2000
+openvla_libero,unseen_run_1,feat_only,iii_within_q25_atrisk,0.6494717215661902,0.5463020509633313,0.745183343691734,2000
+openvla_libero,unseen_run_1,task_prior,i_pooled_q25_all,0.5,0.5,0.5,2000
+openvla_libero,unseen_run_1,task_prior,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+openvla_libero,unseen_run_1,lang_logreg,i_pooled_q25_all,0.6769417023654312,0.6769417023654312,0.6769417023654312,2000
+openvla_libero,unseen_run_1,lang_logreg,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+openvla_libero,unseen_run_1,full - lang_time,i_pooled_q25_all,0.12283479232631778,0.06359657291860685,0.17797075805550377,2000
+openvla_libero,unseen_run_1,full - lang_time,iii_within_q25_atrisk,0.11963952765692976,0.018940335612181527,0.21848974518334352,2000
+openvla_libero,unseen_run_1,full - lang_only,i_pooled_q25_all,0.16939839821195757,0.11016017880424664,0.22453436394114357,2000
+openvla_libero,unseen_run_1,full - lang_only,iii_within_q25_atrisk,0.11963952765692976,0.018940335612181527,0.21848974518334352,2000
+openvla_libero,unseen_run_2,full,i_pooled_q25_all,0.7884149748556528,0.7371856956602719,0.8368457813373067,2000
+openvla_libero,unseen_run_2,full,iii_within_q25_atrisk,0.7097576134244873,0.6140459912989434,0.797405220633934,2000
+openvla_libero,unseen_run_2,lang_time,i_pooled_q25_all,0.6303780964797914,0.6303780964797914,0.6303780964797914,2000
+openvla_libero,unseen_run_2,lang_time,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+openvla_libero,unseen_run_2,lang_only,i_pooled_q25_all,0.5838144905941516,0.5838144905941516,0.5838144905941516,2000
+openvla_libero,unseen_run_2,lang_only,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+openvla_libero,unseen_run_2,feat_only,i_pooled_q25_all,0.6423915067982865,0.5509266157571243,0.7273235239336934,2000
+openvla_libero,unseen_run_2,feat_only,iii_within_q25_atrisk,0.5705407085146054,0.467355500310752,0.6687383467992541,2000
+openvla_libero,unseen_run_2,task_prior,i_pooled_q25_all,0.5,0.5,0.5,2000
+openvla_libero,unseen_run_2,task_prior,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+openvla_libero,unseen_run_2,lang_logreg,i_pooled_q25_all,0.6769417023654312,0.6769417023654312,0.6769417023654312,2000
+openvla_libero,unseen_run_2,lang_logreg,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+openvla_libero,unseen_run_2,full - lang_time,i_pooled_q25_all,0.15803687837586144,0.10680759918048052,0.20646768485751532,2000
+openvla_libero,unseen_run_2,full - lang_time,iii_within_q25_atrisk,0.2097576134244873,0.11404599129894344,0.297405220633934,2000
+openvla_libero,unseen_run_2,full - lang_only,i_pooled_q25_all,0.20460048426150124,0.15337120506612031,0.2530312907431551,2000
+openvla_libero,unseen_run_2,full - lang_only,iii_within_q25_atrisk,0.2097576134244873,0.11404599129894344,0.297405220633934,2000
+openvla_libero,unseen_run_3,full,i_pooled_q25_all,0.704,0.639585,0.7656149999999998,2000
+openvla_libero,unseen_run_3,full,iii_within_q25_atrisk,0.69454770755886,0.6152416356877324,0.7794299876084263,2000
+openvla_libero,unseen_run_3,lang_time,i_pooled_q25_all,0.5,0.5,0.5,2000
+openvla_libero,unseen_run_3,lang_time,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+openvla_libero,unseen_run_3,lang_only,i_pooled_q25_all,0.53,0.53,0.53,2000
+openvla_libero,unseen_run_3,lang_only,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+openvla_libero,unseen_run_3,feat_only,i_pooled_q25_all,0.7302000000000001,0.66217,0.7914149999999999,2000
+openvla_libero,unseen_run_3,feat_only,iii_within_q25_atrisk,0.7329615861214375,0.6474597273853779,0.8104244114002477,2000
+openvla_libero,unseen_run_3,task_prior,i_pooled_q25_all,0.5,0.5,0.5,2000
+openvla_libero,unseen_run_3,task_prior,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+openvla_libero,unseen_run_3,lang_logreg,i_pooled_q25_all,0.43,0.43,0.43,2000
+openvla_libero,unseen_run_3,lang_logreg,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+openvla_libero,unseen_run_3,full - lang_time,i_pooled_q25_all,0.20399999999999996,0.13958499999999996,0.2656149999999999,2000
+openvla_libero,unseen_run_3,full - lang_time,iii_within_q25_atrisk,0.19454770755885997,0.11524163568773238,0.2794299876084263,2000
+openvla_libero,unseen_run_3,full - lang_only,i_pooled_q25_all,0.17399999999999993,0.10958499999999992,0.23561499999999985,2000
+openvla_libero,unseen_run_3,full - lang_only,iii_within_q25_atrisk,0.19454770755885997,0.11524163568773238,0.2794299876084263,2000
+groot_robocasa,allseen_run_1,full,i_pooled_q25_all,0.8235207100591716,0.8099284284719805,0.8370518621649843,2000
+groot_robocasa,allseen_run_1,full,iii_within_q25_atrisk,0.6493212669683258,0.60004828886862,0.6976849923868768,2000
+groot_robocasa,allseen_run_1,lang_time,i_pooled_q25_all,0.7944483118691263,0.7927427775844066,0.7961411199095022,2000
+groot_robocasa,allseen_run_1,lang_time,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+groot_robocasa,allseen_run_1,lang_only,i_pooled_q25_all,0.7548642533936651,0.7514832057083188,0.7584407631395753,2000
+groot_robocasa,allseen_run_1,lang_only,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+groot_robocasa,allseen_run_1,feat_only,i_pooled_q25_all,0.763844413505047,0.7371358336233902,0.7886877828054298,2000
+groot_robocasa,allseen_run_1,feat_only,iii_within_q25_atrisk,0.6484728506787331,0.5959673399355829,0.6975896335123105,2000
+groot_robocasa,allseen_run_1,task_prior,i_pooled_q25_all,0.7885355029585799,0.7885355029585799,0.7885355029585799,2000
+groot_robocasa,allseen_run_1,task_prior,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+groot_robocasa,allseen_run_1,lang_logreg,i_pooled_q25_all,0.7885355029585799,0.7885355029585799,0.7885355029585799,2000
+groot_robocasa,allseen_run_1,lang_logreg,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+groot_robocasa,allseen_run_1,full - lang_time,i_pooled_q25_all,0.029072398190045257,0.015583231813435395,0.04287406456665513,2000
+groot_robocasa,allseen_run_1,full - lang_time,iii_within_q25_atrisk,0.14932126696832582,0.10004828886862008,0.19768499238687676,2000
+groot_robocasa,allseen_run_1,full - lang_only,i_pooled_q25_all,0.06865645666550646,0.054886333971458416,0.0826925252349461,2000
+groot_robocasa,allseen_run_1,full - lang_only,iii_within_q25_atrisk,0.14932126696832582,0.10004828886862008,0.19768499238687676,2000
+groot_robocasa,allseen_run_2,full,i_pooled_q25_all,0.8136877828054299,0.799085668290985,0.8284121562826313,2000
+groot_robocasa,allseen_run_2,full,iii_within_q25_atrisk,0.6438929168990518,0.5968074243830257,0.690701847573565,2000
+groot_robocasa,allseen_run_2,lang_time,i_pooled_q25_all,0.7926905673512007,0.7914763531152106,0.7939089148973199,2000
+groot_robocasa,allseen_run_2,lang_time,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+groot_robocasa,allseen_run_2,lang_only,i_pooled_q25_all,0.7478506787330317,0.7446389879916464,0.7511052253741733,2000
+groot_robocasa,allseen_run_2,lang_only,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+groot_robocasa,allseen_run_2,feat_only,i_pooled_q25_all,0.745936303515489,0.7196830403759137,0.7693873999303864,2000
+groot_robocasa,allseen_run_2,feat_only,iii_within_q25_atrisk,0.6129392080312326,0.5619151835945548,0.6626102813022864,2000
+groot_robocasa,allseen_run_2,task_prior,i_pooled_q25_all,0.7885355029585799,0.7885355029585799,0.7885355029585799,2000
+groot_robocasa,allseen_run_2,task_prior,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+groot_robocasa,allseen_run_2,lang_logreg,i_pooled_q25_all,0.7885355029585799,0.7885355029585799,0.7885355029585799,2000
+groot_robocasa,allseen_run_2,lang_logreg,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+groot_robocasa,allseen_run_2,full - lang_time,i_pooled_q25_all,0.020997215454229168,0.0066512573964497305,0.035655238426731684,2000
+groot_robocasa,allseen_run_2,full - lang_time,iii_within_q25_atrisk,0.14389291689905181,0.09680742438302566,0.19070184757356504,2000
+groot_robocasa,allseen_run_2,full - lang_only,i_pooled_q25_all,0.06583710407239818,0.0515829490080055,0.08063174382178902,2000
+groot_robocasa,allseen_run_2,full - lang_only,iii_within_q25_atrisk,0.14389291689905181,0.09680742438302566,0.19070184757356504,2000
+groot_robocasa,allseen_run_3,full,i_pooled_q25_all,0.820840584754612,0.8086827793247476,0.8334937347720153,2000
+groot_robocasa,allseen_run_3,full,iii_within_q25_atrisk,0.6189127972819932,0.5661603301202573,0.6692448875685241,2000
+groot_robocasa,allseen_run_3,lang_time,i_pooled_q25_all,0.7888531152105812,0.7855855160111382,0.7923861164288201,2000
+groot_robocasa,allseen_run_3,lang_time,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+groot_robocasa,allseen_run_3,lang_only,i_pooled_q25_all,0.7929298642533937,0.7912982944657153,0.794522385137487,2000
+groot_robocasa,allseen_run_3,lang_only,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+groot_robocasa,allseen_run_3,feat_only,i_pooled_q25_all,0.7774321266968325,0.7529466150365471,0.8015846893491124,2000
+groot_robocasa,allseen_run_3,feat_only,iii_within_q25_atrisk,0.6497734994337486,0.5998210329228278,0.6991055184816175,2000
+groot_robocasa,allseen_run_3,task_prior,i_pooled_q25_all,0.7885355029585799,0.7885355029585799,0.7885355029585799,2000
+groot_robocasa,allseen_run_3,task_prior,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+groot_robocasa,allseen_run_3,lang_logreg,i_pooled_q25_all,0.7885355029585799,0.7885355029585799,0.7885355029585799,2000
+groot_robocasa,allseen_run_3,lang_logreg,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+groot_robocasa,allseen_run_3,full - lang_time,i_pooled_q25_all,0.031987469544030755,0.019393599895579542,0.044400887573964556,2000
+groot_robocasa,allseen_run_3,full - lang_time,iii_within_q25_atrisk,0.11891279728199322,0.06616033012025739,0.16924488756852404,2000
+groot_robocasa,allseen_run_3,full - lang_only,i_pooled_q25_all,0.027910720501218234,0.016129698920988592,0.04014716759484856,2000
+groot_robocasa,allseen_run_3,full - lang_only,iii_within_q25_atrisk,0.11891279728199322,0.06616033012025739,0.16924488756852404,2000
+groot_robocasa,unseen_run_1,full,i_pooled_q25_all,0.7042736088592493,0.6858327087603373,0.7215221162572527,2000
+groot_robocasa,unseen_run_1,full,iii_within_q25_atrisk,0.5815634166166025,0.5336013501172162,0.6245590359907242,2000
+groot_robocasa,unseen_run_1,lang_time,i_pooled_q25_all,0.6352761377425638,0.6322292412330346,0.6379750578686,2000
+groot_robocasa,unseen_run_1,lang_time,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+groot_robocasa,unseen_run_1,lang_only,i_pooled_q25_all,0.5808885761775113,0.5801747784677822,0.5815706672479019,2000
+groot_robocasa,unseen_run_1,lang_only,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+groot_robocasa,unseen_run_1,feat_only,i_pooled_q25_all,0.7011673141831605,0.6753821367024585,0.7260939587220981,2000
+groot_robocasa,unseen_run_1,feat_only,iii_within_q25_atrisk,0.6104534049545888,0.5652460161182673,0.6535424033743201,2000
+groot_robocasa,unseen_run_1,task_prior,i_pooled_q25_all,0.5,0.5,0.5,2000
+groot_robocasa,unseen_run_1,task_prior,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+groot_robocasa,unseen_run_1,lang_logreg,i_pooled_q25_all,0.6673409505746071,0.6673409505746072,0.6673409505746072,2000
+groot_robocasa,unseen_run_1,lang_logreg,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+groot_robocasa,unseen_run_1,full - lang_time,i_pooled_q25_all,0.06899747111668553,0.05080299055747606,0.08598738617475805,2000
+groot_robocasa,unseen_run_1,full - lang_time,iii_within_q25_atrisk,0.08156341661660249,0.03360135011721616,0.1245590359907242,2000
+groot_robocasa,unseen_run_1,full - lang_only,i_pooled_q25_all,0.12338503268173795,0.10489846864898496,0.14037708275974586,2000
+groot_robocasa,unseen_run_1,full - lang_only,iii_within_q25_atrisk,0.08156341661660249,0.03360135011721616,0.1245590359907242,2000
+groot_robocasa,unseen_run_2,full,i_pooled_q25_all,0.5612923981983639,0.5484159562000184,0.574655471550694,2000
+groot_robocasa,unseen_run_2,full,iii_within_q25_atrisk,0.6380240943045901,0.6028112903062887,0.6749092472677782,2000
+groot_robocasa,unseen_run_2,lang_time,i_pooled_q25_all,0.5365635628274658,0.5329463875356192,0.5402197180347459,2000
+groot_robocasa,unseen_run_2,lang_time,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+groot_robocasa,unseen_run_2,lang_only,i_pooled_q25_all,0.46371679382296166,0.462595683196985,0.46505911618714957,2000
+groot_robocasa,unseen_run_2,lang_only,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+groot_robocasa,unseen_run_2,feat_only,i_pooled_q25_all,0.6831831969850171,0.6652120484419524,0.7018639121242761,2000
+groot_robocasa,unseen_run_2,feat_only,iii_within_q25_atrisk,0.6237963642644329,0.5892617551020739,0.6590067476953821,2000
+groot_robocasa,unseen_run_2,task_prior,i_pooled_q25_all,0.5,0.5,0.5,2000
+groot_robocasa,unseen_run_2,task_prior,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+groot_robocasa,unseen_run_2,lang_logreg,i_pooled_q25_all,0.5400404448938321,0.5400404448938322,0.5400404448938322,2000
+groot_robocasa,unseen_run_2,lang_logreg,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+groot_robocasa,unseen_run_2,full - lang_time,i_pooled_q25_all,0.024728835370898095,0.011600216012501227,0.03783364164904865,2000
+groot_robocasa,unseen_run_2,full - lang_time,iii_within_q25_atrisk,0.13802409430459006,0.1028112903062887,0.17490924726777818,2000
+groot_robocasa,unseen_run_2,full - lang_only,i_pooled_q25_all,0.09757560437540219,0.08462275369978862,0.11068879837301221,2000
+groot_robocasa,unseen_run_2,full - lang_only,iii_within_q25_atrisk,0.13802409430459006,0.1028112903062887,0.17490924726777818,2000
+groot_robocasa,unseen_run_3,full,i_pooled_q25_all,0.6366157711419475,0.6242297617214781,0.6489160435813848,2000
+groot_robocasa,unseen_run_3,full,iii_within_q25_atrisk,0.6496262219666475,0.612005526422018,0.6885105472892827,2000
+groot_robocasa,unseen_run_3,lang_time,i_pooled_q25_all,0.6306816787267416,0.6265701804883382,0.6350182574586154,2000
+groot_robocasa,unseen_run_3,lang_time,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+groot_robocasa,unseen_run_3,lang_only,i_pooled_q25_all,0.6493530400091037,0.6487191051223523,0.6500091482530184,2000
+groot_robocasa,unseen_run_3,lang_only,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+groot_robocasa,unseen_run_3,feat_only,i_pooled_q25_all,0.7805501446985874,0.7625261896633666,0.7980447282634162,2000
+groot_robocasa,unseen_run_3,feat_only,iii_within_q25_atrisk,0.6280477285796435,0.5886489437576106,0.6663396773915289,2000
+groot_robocasa,unseen_run_3,task_prior,i_pooled_q25_all,0.5,0.5,0.5,2000
+groot_robocasa,unseen_run_3,task_prior,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+groot_robocasa,unseen_run_3,lang_logreg,i_pooled_q25_all,0.586585983537607,0.5865859835376072,0.5865859835376072,2000
+groot_robocasa,unseen_run_3,lang_logreg,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+groot_robocasa,unseen_run_3,full - lang_time,i_pooled_q25_all,0.005934092415205816,-0.00703835349295924,0.01897983591157875,2000
+groot_robocasa,unseen_run_3,full - lang_time,iii_within_q25_atrisk,0.14962622196664754,0.11200552642201804,0.18851054728928276,2000
+groot_robocasa,unseen_run_3,full - lang_only,i_pooled_q25_all,-0.012737268867156204,-0.02524591508189918,-0.0004756254839091159,2000
+groot_robocasa,unseen_run_3,full - lang_only,iii_within_q25_atrisk,0.14962622196664754,0.11200552642201804,0.18851054728928276,2000
+pi05_robocasa,allseen_run_1,full,i_pooled_q25_all,0.6796892341842398,0.6341842397336293,0.7243118756936736,2000
+pi05_robocasa,allseen_run_1,full,iii_within_q25_atrisk,0.5532544378698225,0.47041420118343197,0.6303756438588678,2000
+pi05_robocasa,allseen_run_1,lang_time,i_pooled_q25_all,0.6764150943396227,0.6381756381798003,0.7139317425083241,2000
+pi05_robocasa,allseen_run_1,lang_time,iii_within_q25_atrisk,0.5162721893491125,0.447822295247725,0.5828546555539943,2000
+pi05_robocasa,allseen_run_1,lang_only,i_pooled_q25_all,0.6771920088790233,0.6468271365149834,0.7059933407325194,2000
+pi05_robocasa,allseen_run_1,lang_only,iii_within_q25_atrisk,0.5369822485207101,0.4692959947522766,0.6021532564510427,2000
+pi05_robocasa,allseen_run_1,feat_only,i_pooled_q25_all,0.5370144284128745,0.4585252497225305,0.6131021087680355,2000
+pi05_robocasa,allseen_run_1,feat_only,iii_within_q25_atrisk,0.5251479289940828,0.44102138392168605,0.6048732202847544,2000
+pi05_robocasa,allseen_run_1,task_prior,i_pooled_q25_all,0.6817980022197558,0.6817980022197558,0.6817980022197558,2000
+pi05_robocasa,allseen_run_1,task_prior,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+pi05_robocasa,allseen_run_1,lang_logreg,i_pooled_q25_all,0.6910099889012208,0.6389470033296337,0.7386903440621531,2000
+pi05_robocasa,allseen_run_1,lang_logreg,iii_within_q25_atrisk,0.5754437869822485,0.5101748832062946,0.6385625836680052,2000
+pi05_robocasa,allseen_run_1,full - lang_time,i_pooled_q25_all,0.0032741398446171077,-0.026585738068812384,0.035965593784683586,2000
+pi05_robocasa,allseen_run_1,full - lang_time,iii_within_q25_atrisk,0.03698224852071008,-0.04090975544922912,0.11077844311377244,2000
+pi05_robocasa,allseen_run_1,full - lang_only,i_pooled_q25_all,0.002497225305216455,-0.03668562708102109,0.043675083240843494,2000
+pi05_robocasa,allseen_run_1,full - lang_only,iii_within_q25_atrisk,0.016272189349112454,-0.06529458847415266,0.10272352116992864,2000
+pi05_robocasa,allseen_run_2,full,i_pooled_q25_all,0.6820754716981132,0.6420005549389567,0.719700332963374,2000
+pi05_robocasa,allseen_run_2,full,iii_within_q25_atrisk,0.5910404624277457,0.5057795163112087,0.6752911373260738,2000
+pi05_robocasa,allseen_run_2,lang_time,i_pooled_q25_all,0.6690899001109878,0.6341773029966703,0.7008407325194228,2000
+pi05_robocasa,allseen_run_2,lang_time,iii_within_q25_atrisk,0.523121387283237,0.4578311877076412,0.5896184223639624,2000
+pi05_robocasa,allseen_run_2,lang_only,i_pooled_q25_all,0.6538290788013318,0.616646781354051,0.6852427857935627,2000
+pi05_robocasa,allseen_run_2,lang_only,iii_within_q25_atrisk,0.4913294797687861,0.4244152823920266,0.5563665731281086,2000
+pi05_robocasa,allseen_run_2,feat_only,i_pooled_q25_all,0.6516648168701442,0.6017133740288568,0.7003329633740288,2000
+pi05_robocasa,allseen_run_2,feat_only,iii_within_q25_atrisk,0.6445086705202312,0.5681784561592255,0.7196618497109826,2000
+pi05_robocasa,allseen_run_2,task_prior,i_pooled_q25_all,0.6817980022197558,0.6817980022197558,0.6817980022197558,2000
+pi05_robocasa,allseen_run_2,task_prior,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+pi05_robocasa,allseen_run_2,lang_logreg,i_pooled_q25_all,0.6519422863485017,0.606875693673696,0.7006700887902331,2000
+pi05_robocasa,allseen_run_2,lang_logreg,iii_within_q25_atrisk,0.5606936416184971,0.4970925982592139,0.6235795454545454,2000
+pi05_robocasa,allseen_run_2,full - lang_time,i_pooled_q25_all,0.012985571587125433,-0.008437846836847868,0.035517480577136475,2000
+pi05_robocasa,allseen_run_2,full - lang_time,iii_within_q25_atrisk,0.06791907514450868,-0.007384634888438105,0.14655172413793105,2000
+pi05_robocasa,allseen_run_2,full - lang_only,i_pooled_q25_all,0.028246392896781436,0.004936182019977728,0.05155521642619313,2000
+pi05_robocasa,allseen_run_2,full - lang_only,iii_within_q25_atrisk,0.09971098265895956,0.019886363636363646,0.1810507718524458,2000
+pi05_robocasa,allseen_run_3,full,i_pooled_q25_all,0.7073251942286348,0.6775804661487237,0.7350749167591565,2000
+pi05_robocasa,allseen_run_3,full,iii_within_q25_atrisk,0.7018072289156626,0.618600914347183,0.7791411042944786,2000
+pi05_robocasa,allseen_run_3,lang_time,i_pooled_q25_all,0.6865704772475028,0.6551054384017758,0.7163762486126526,2000
+pi05_robocasa,allseen_run_3,lang_time,iii_within_q25_atrisk,0.5753012048192772,0.5090361445783133,0.6394718755454705,2000
+pi05_robocasa,allseen_run_3,lang_only,i_pooled_q25_all,0.6992785793562708,0.6613193673695894,0.7354675360710322,2000
+pi05_robocasa,allseen_run_3,lang_only,iii_within_q25_atrisk,0.572289156626506,0.5060413888208449,0.6343384127267853,2000
+pi05_robocasa,allseen_run_3,feat_only,i_pooled_q25_all,0.656992230854606,0.6072683129855716,0.7042216981132076,2000
+pi05_robocasa,allseen_run_3,feat_only,iii_within_q25_atrisk,0.6626506024096386,0.5762035592739648,0.7441510695187165,2000
+pi05_robocasa,allseen_run_3,task_prior,i_pooled_q25_all,0.6817980022197558,0.6817980022197558,0.6817980022197558,2000
+pi05_robocasa,allseen_run_3,task_prior,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+pi05_robocasa,allseen_run_3,lang_logreg,i_pooled_q25_all,0.7181465038845728,0.679010821309656,0.7564428412874583,2000
+pi05_robocasa,allseen_run_3,lang_logreg,iii_within_q25_atrisk,0.6024096385542169,0.5387973593570609,0.664663612267001,2000
+pi05_robocasa,allseen_run_3,full - lang_time,i_pooled_q25_all,0.02075471698113207,-0.02154134295227523,0.06570477247502782,2000
+pi05_robocasa,allseen_run_3,full - lang_time,iii_within_q25_atrisk,0.12650602409638545,0.02743486696230601,0.22836141990345016,2000
+pi05_robocasa,allseen_run_3,full - lang_only,i_pooled_q25_all,0.008046614872364022,-0.039347946725860145,0.055553551609322946,2000
+pi05_robocasa,allseen_run_3,full - lang_only,iii_within_q25_atrisk,0.12951807228915657,0.03894034361184169,0.2200675017745664,2000
+pi05_robocasa,unseen_run_1,full,i_pooled_q25_all,0.7612975008558713,0.7092498288257446,0.8123095686408764,2000
+pi05_robocasa,unseen_run_1,full,iii_within_q25_atrisk,0.7252304147465438,0.6376717573339328,0.8112683849163707,2000
+pi05_robocasa,unseen_run_1,lang_time,i_pooled_q25_all,0.4581051009928107,0.42754193769257104,0.487462555631633,2000
+pi05_robocasa,unseen_run_1,lang_time,iii_within_q25_atrisk,0.5457949308755761,0.4997068598068598,0.5911714209982756,2000
+pi05_robocasa,unseen_run_1,lang_only,i_pooled_q25_all,0.40803663129065393,0.37243024649092776,0.440603603218076,2000
+pi05_robocasa,unseen_run_1,lang_only,iii_within_q25_atrisk,0.5417626728110599,0.49449072890025575,0.5831056338028169,2000
+pi05_robocasa,unseen_run_1,feat_only,i_pooled_q25_all,0.6491783635741184,0.58798142759329,0.7098617767887709,2000
+pi05_robocasa,unseen_run_1,feat_only,iii_within_q25_atrisk,0.7183179723502304,0.6331987939043273,0.8061949120995244,2000
+pi05_robocasa,unseen_run_1,task_prior,i_pooled_q25_all,0.5,0.5,0.5,2000
+pi05_robocasa,unseen_run_1,task_prior,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+pi05_robocasa,unseen_run_1,lang_logreg,i_pooled_q25_all,0.3365285861006505,0.2981812735364601,0.3737247517973296,2000
+pi05_robocasa,unseen_run_1,lang_logreg,iii_within_q25_atrisk,0.5400345622119815,0.4903191344845586,0.5874455341288631,2000
+pi05_robocasa,unseen_run_1,full - lang_time,i_pooled_q25_all,0.3031923998630606,0.2524531410475864,0.35541231598767536,2000
+pi05_robocasa,unseen_run_1,full - lang_time,iii_within_q25_atrisk,0.17943548387096775,0.08999303135888499,0.2684071576118066,2000
+pi05_robocasa,unseen_run_1,full - lang_only,i_pooled_q25_all,0.3532608695652174,0.30305653029784324,0.4083073005819924,2000
+pi05_robocasa,unseen_run_1,full - lang_only,iii_within_q25_atrisk,0.18346774193548387,0.0951157581881319,0.2747576423810358,2000
+pi05_robocasa,unseen_run_2,full,i_pooled_q25_all,0.7632080610021785,0.6670683551198257,0.847777096949891,2000
+pi05_robocasa,unseen_run_2,full,iii_within_q25_atrisk,0.7513368983957219,0.646072374227714,0.8455495128324939,2000
+pi05_robocasa,unseen_run_2,lang_time,i_pooled_q25_all,0.6243872549019608,0.5277079929193901,0.7137254901960783,2000
+pi05_robocasa,unseen_run_2,lang_time,iii_within_q25_atrisk,0.5704099821746881,0.4877513111888112,0.6475127849021337,2000
+pi05_robocasa,unseen_run_2,lang_only,i_pooled_q25_all,0.6162173202614378,0.5218290441176471,0.7052117374727668,2000
+pi05_robocasa,unseen_run_2,lang_only,iii_within_q25_atrisk,0.5998217468805704,0.5184337308730873,0.6710420306736555,2000
+pi05_robocasa,unseen_run_2,feat_only,i_pooled_q25_all,0.7399237472766884,0.6488970588235294,0.8314372276688452,2000
+pi05_robocasa,unseen_run_2,feat_only,iii_within_q25_atrisk,0.7183600713012478,0.6127622377622378,0.8195163453051801,2000
+pi05_robocasa,unseen_run_2,task_prior,i_pooled_q25_all,0.5,0.5,0.5,2000
+pi05_robocasa,unseen_run_2,task_prior,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+pi05_robocasa,unseen_run_2,lang_logreg,i_pooled_q25_all,0.693150871459695,0.6051759940087146,0.7683874591503268,2000
+pi05_robocasa,unseen_run_2,lang_logreg,iii_within_q25_atrisk,0.5570409982174688,0.46613796224579856,0.646513680494263,2000
+pi05_robocasa,unseen_run_2,full - lang_time,i_pooled_q25_all,0.13882080610021774,0.05642871732026142,0.2261165577342047,2000
+pi05_robocasa,unseen_run_2,full - lang_time,iii_within_q25_atrisk,0.18092691622103385,0.0882081458145815,0.27677767776777673,2000
+pi05_robocasa,unseen_run_2,full - lang_only,i_pooled_q25_all,0.1469907407407407,0.03525326797385623,0.25377008442265775,2000
+pi05_robocasa,unseen_run_2,full - lang_only,iii_within_q25_atrisk,0.1515151515151515,0.04815481548154821,0.25393549465240645,2000
+pi05_robocasa,unseen_run_3,full,i_pooled_q25_all,0.70248,0.650316,0.7536919999999999,2000
+pi05_robocasa,unseen_run_3,full,iii_within_q25_atrisk,0.6193118756936737,0.5311601262182327,0.7059601496920682,2000
+pi05_robocasa,unseen_run_3,lang_time,i_pooled_q25_all,0.6473199999999999,0.605636,0.694923,2000
+pi05_robocasa,unseen_run_3,lang_time,iii_within_q25_atrisk,0.43146503884572696,0.3501456714761376,0.522202320804413,2000
+pi05_robocasa,unseen_run_3,lang_only,i_pooled_q25_all,0.6873600000000001,0.65028,0.72648,2000
+pi05_robocasa,unseen_run_3,lang_only,iii_within_q25_atrisk,0.5011098779134295,0.41224233983286906,0.5830130260181604,2000
+pi05_robocasa,unseen_run_3,feat_only,i_pooled_q25_all,0.72672,0.67952,0.7756019999999999,2000
+pi05_robocasa,unseen_run_3,feat_only,iii_within_q25_atrisk,0.6692563817980022,0.5863754109495742,0.7497251972942502,2000
+pi05_robocasa,unseen_run_3,task_prior,i_pooled_q25_all,0.5,0.5,0.5,2000
+pi05_robocasa,unseen_run_3,task_prior,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+pi05_robocasa,unseen_run_3,lang_logreg,i_pooled_q25_all,0.6344799999999999,0.576957,0.68956,2000
+pi05_robocasa,unseen_run_3,lang_logreg,iii_within_q25_atrisk,0.5155382907880133,0.43613382333299944,0.596365968549446,2000
+pi05_robocasa,unseen_run_3,full - lang_time,i_pooled_q25_all,0.0551600000000001,0.011908000000000042,0.09860599999999999,2000
+pi05_robocasa,unseen_run_3,full - lang_time,iii_within_q25_atrisk,0.18784683684794679,0.08669873102597767,0.2891312198499265,2000
+pi05_robocasa,unseen_run_3,full - lang_only,i_pooled_q25_all,0.015119999999999911,-0.022326000000000006,0.05235999999999996,2000
+pi05_robocasa,unseen_run_3,full - lang_only,iii_within_q25_atrisk,0.1182019977802442,0.029063402943203285,0.21313062040561617,2000
+pi05_robocasa_multistage,allseen_run_1,full,i_pooled_q25_all,0.8428030303030303,0.7821969696969697,0.8996212121212122,2000
+pi05_robocasa_multistage,allseen_run_1,full,iii_within_q25_atrisk,0.8924731182795699,0.7741935483870968,0.978494623655914,2000
+pi05_robocasa_multistage,allseen_run_1,lang_time,i_pooled_q25_all,0.6903409090909091,0.6808712121212122,0.6998106060606061,2000
+pi05_robocasa_multistage,allseen_run_1,lang_time,iii_within_q25_atrisk,0.478494623655914,0.42473118279569894,0.532258064516129,2000
+pi05_robocasa_multistage,allseen_run_1,lang_only,i_pooled_q25_all,0.6837121212121211,0.6666666666666666,0.6979166666666666,2000
+pi05_robocasa_multistage,allseen_run_1,lang_only,iii_within_q25_atrisk,0.4731182795698925,0.43548387096774194,0.532258064516129,2000
+pi05_robocasa_multistage,allseen_run_1,feat_only,i_pooled_q25_all,0.8125,0.6949810606060606,0.9110321969696967,2000
+pi05_robocasa_multistage,allseen_run_1,feat_only,iii_within_q25_atrisk,0.8064516129032258,0.6559139784946236,0.9247311827956989,2000
+pi05_robocasa_multistage,allseen_run_1,task_prior,i_pooled_q25_all,0.6941287878787878,0.6941287878787878,0.6941287878787878,2000
+pi05_robocasa_multistage,allseen_run_1,task_prior,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+pi05_robocasa_multistage,allseen_run_1,lang_logreg,i_pooled_q25_all,0.6751893939393938,0.6581439393939394,0.6922348484848485,2000
+pi05_robocasa_multistage,allseen_run_1,lang_logreg,iii_within_q25_atrisk,0.45698924731182794,0.42473118279569894,0.510752688172043,2000
+pi05_robocasa_multistage,allseen_run_1,full - lang_time,i_pooled_q25_all,0.15246212121212122,0.09088541666666669,0.21025094696969682,2000
+pi05_robocasa_multistage,allseen_run_1,full - lang_time,iii_within_q25_atrisk,0.4139784946236559,0.28494623655913975,0.5161290322580645,2000
+pi05_robocasa_multistage,allseen_run_1,full - lang_only,i_pooled_q25_all,0.15909090909090917,0.09656723484848492,0.2187736742424241,2000
+pi05_robocasa_multistage,allseen_run_1,full - lang_only,iii_within_q25_atrisk,0.4193548387096774,0.29032258064516125,0.521505376344086,2000
+pi05_robocasa_multistage,allseen_run_2,full,i_pooled_q25_all,0.8219696969696969,0.7424242424242424,0.8920454545454546,2000
+pi05_robocasa_multistage,allseen_run_2,full,iii_within_q25_atrisk,0.7849462365591398,0.6236559139784946,0.9247311827956989,2000
+pi05_robocasa_multistage,allseen_run_2,lang_time,i_pooled_q25_all,0.699810606060606,0.6695075757575758,0.7301136363636364,2000
+pi05_robocasa_multistage,allseen_run_2,lang_time,iii_within_q25_atrisk,0.5,0.42473118279569894,0.5752688172043011,2000
+pi05_robocasa_multistage,allseen_run_2,lang_only,i_pooled_q25_all,0.6922348484848484,0.6619318181818182,0.7301136363636364,2000
+pi05_robocasa_multistage,allseen_run_2,lang_only,iii_within_q25_atrisk,0.489247311827957,0.42473118279569894,0.5752688172043011,2000
+pi05_robocasa_multistage,allseen_run_2,feat_only,i_pooled_q25_all,0.7973484848484849,0.6912878787878788,0.8977272727272727,2000
+pi05_robocasa_multistage,allseen_run_2,feat_only,iii_within_q25_atrisk,0.7741935483870968,0.6129032258064516,0.9139784946236559,2000
+pi05_robocasa_multistage,allseen_run_2,task_prior,i_pooled_q25_all,0.6941287878787878,0.6941287878787878,0.6941287878787878,2000
+pi05_robocasa_multistage,allseen_run_2,task_prior,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+pi05_robocasa_multistage,allseen_run_2,lang_logreg,i_pooled_q25_all,0.6714015151515151,0.6363399621212121,0.6960227272727273,2000
+pi05_robocasa_multistage,allseen_run_2,lang_logreg,iii_within_q25_atrisk,0.45698924731182794,0.42473118279569894,0.510752688172043,2000
+pi05_robocasa_multistage,allseen_run_2,full - lang_time,i_pooled_q25_all,0.12215909090909094,0.0378551136363636,0.19412878787878785,2000
+pi05_robocasa_multistage,allseen_run_2,full - lang_time,iii_within_q25_atrisk,0.28494623655913975,0.12365591397849462,0.41397849462365593,2000
+pi05_robocasa_multistage,allseen_run_2,full - lang_only,i_pooled_q25_all,0.1297348484848485,0.0445075757575758,0.20359848484848486,2000
+pi05_robocasa_multistage,allseen_run_2,full - lang_only,iii_within_q25_atrisk,0.29569892473118276,0.13440860215053774,0.42473118279569894,2000
+pi05_robocasa_multistage,allseen_run_3,full,i_pooled_q25_all,0.821969696969697,0.7575757575757576,0.8787878787878788,2000
+pi05_robocasa_multistage,allseen_run_3,full,iii_within_q25_atrisk,0.7634408602150538,0.6129032258064516,0.9139784946236559,2000
+pi05_robocasa_multistage,allseen_run_3,lang_time,i_pooled_q25_all,0.6751893939393939,0.6581439393939394,0.6922348484848485,2000
+pi05_robocasa_multistage,allseen_run_3,lang_time,iii_within_q25_atrisk,0.45698924731182794,0.42473118279569894,0.510752688172043,2000
+pi05_robocasa_multistage,allseen_run_3,lang_only,i_pooled_q25_all,0.6941287878787878,0.6808712121212122,0.7073863636363636,2000
+pi05_robocasa_multistage,allseen_run_3,lang_only,iii_within_q25_atrisk,0.5,0.42473118279569894,0.5752688172043011,2000
+pi05_robocasa_multistage,allseen_run_3,feat_only,i_pooled_q25_all,0.7897727272727272,0.6893939393939394,0.884469696969697,2000
+pi05_robocasa_multistage,allseen_run_3,feat_only,iii_within_q25_atrisk,0.7311827956989247,0.5913978494623656,0.8709677419354839,2000
+pi05_robocasa_multistage,allseen_run_3,task_prior,i_pooled_q25_all,0.6941287878787878,0.6941287878787878,0.6941287878787878,2000
+pi05_robocasa_multistage,allseen_run_3,task_prior,iii_within_q25_atrisk,0.5,0.5,0.5,2000
+pi05_robocasa_multistage,allseen_run_3,lang_logreg,i_pooled_q25_all,0.6070075757575757,0.4895833333333333,0.7244318181818182,2000
+pi05_robocasa_multistage,allseen_run_3,lang_logreg,iii_within_q25_atrisk,0.5,0.44623655913978494,0.553763440860215,2000
+pi05_robocasa_multistage,allseen_run_3,full - lang_time,i_pooled_q25_all,0.1467803030303031,0.08330965909090912,0.2054924242424242,2000
+pi05_robocasa_multistage,allseen_run_3,full - lang_time,iii_within_q25_atrisk,0.3064516129032258,0.14516129032258068,0.45698924731182794,2000
+pi05_robocasa_multistage,allseen_run_3,full - lang_only,i_pooled_q25_all,0.12784090909090917,0.061553030303030276,0.18465909090909094,2000
+pi05_robocasa_multistage,allseen_run_3,full - lang_only,iii_within_q25_atrisk,0.26344086021505375,0.08602150537634412,0.42473118279569894,2000

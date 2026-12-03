@@ -1,0 +1,951 @@
+{
+ "V1": {
+  "c1": {
+   "n": 2600,
+   "maxdiff": {
+    "tce": 0.0,
+    "stac_energy": 0.0,
+    "samp_var": 0.0,
+    "stac_multi": 0.0,
+    "acm": 0.0,
+    "instr_gap": 0.0
+   }
+  },
+  "c2": {
+   "n": 1024,
+   "maxdiff": {
+    "tce": 0.0,
+    "stac_energy": 0.0,
+    "samp_var": 0.0,
+    "stac_multi": 0.0,
+    "acm": 0.0,
+    "instr_gap": 0.0
+   }
+  }
+ },
+ "V3": {
+  "folds": {
+   "libero_10": {
+    "seen_0": "equal",
+    "seen_1": "equal",
+    "seen_2": "equal",
+    "seen_3": "equal",
+    "seen_4": "equal",
+    "unseen_0": "equal",
+    "unseen_1": "equal",
+    "unseen_2": "equal",
+    "unseen_3": "equal",
+    "unseen_4": "equal"
+   },
+   "libero_spatial": {
+    "seen_0": "equal",
+    "seen_1": "equal",
+    "seen_2": "equal",
+    "seen_3": "equal",
+    "seen_4": "equal",
+    "unseen_0": "equal",
+    "unseen_1": "equal",
+    "unseen_2": "equal",
+    "unseen_3": "equal",
+    "unseen_4": "equal"
+   },
+   "libero_goal": {
+    "seen_0": "equal",
+    "seen_1": "equal",
+    "seen_2": "equal",
+    "seen_3": "equal",
+    "seen_4": "equal",
+    "unseen_0": "equal",
+    "unseen_1": "equal",
+    "unseen_2": "equal",
+    "unseen_3": "equal",
+    "unseen_4": "equal"
+   },
+   "libero_object": {
+    "seen_0": "equal",
+    "seen_1": "equal",
+    "seen_2": "equal",
+    "seen_3": "equal",
+    "seen_4": "equal",
+    "unseen_0": "equal",
+    "unseen_1": "equal",
+    "unseen_2": "equal",
+    "unseen_3": "equal",
+    "unseen_4": "equal"
+   }
+  },
+  "rows": [
+   {
+    "setting": "libero_10",
+    "protocol": "seen",
+    "detector": "stac_single",
+    "window": "q025",
+    "metric": "same-task at-risk",
+    "mine": 69.88538681948424,
+    "ref": 69.88538681948424,
+    "pairs_mine": 3490,
+    "pairs_ref": 3490.0
+   },
+   {
+    "setting": "libero_10",
+    "protocol": "seen",
+    "detector": "stac_single",
+    "window": "q025",
+    "metric": "pooled (paper)",
+    "mine": 75.41140273180737,
+    "ref": 75.41140273180737,
+    "pairs_mine": 42902,
+    "pairs_ref": 42902
+   },
+   {
+    "setting": "libero_10",
+    "protocol": "seen",
+    "detector": "stac_single",
+    "window": "q050",
+    "metric": "same-task at-risk",
+    "mine": 82.10671573137074,
+    "ref": 82.10671573137076,
+    "pairs_mine": 2174,
+    "pairs_ref": 2174.0
+   },
+   {
+    "setting": "libero_10",
+    "protocol": "seen",
+    "detector": "task_prior",
+    "window": "q025",
+    "metric": "same-task at-risk",
+    "mine": 50.0,
+    "ref": 50.0,
+    "pairs_mine": 3490,
+    "pairs_ref": 3490.0
+   },
+   {
+    "setting": "libero_10",
+    "protocol": "seen",
+    "detector": "task_prior",
+    "window": "q025",
+    "metric": "pooled (paper)",
+    "mine": 76.0593911705748,
+    "ref": 76.0593911705748,
+    "pairs_mine": 42902,
+    "pairs_ref": 42902
+   },
+   {
+    "setting": "libero_10",
+    "protocol": "seen",
+    "detector": "task_prior",
+    "window": "q050",
+    "metric": "same-task at-risk",
+    "mine": 50.0,
+    "ref": 50.0,
+    "pairs_mine": 2174,
+    "pairs_ref": 2174.0
+   },
+   {
+    "setting": "libero_10",
+    "protocol": "unseen",
+    "detector": "stac_single",
+    "window": "q025",
+    "metric": "same-task at-risk",
+    "mine": 69.71181227930288,
+    "ref": 69.71181227930289,
+    "pairs_mine": 17558,
+    "pairs_ref": 17558.0
+   },
+   {
+    "setting": "libero_10",
+    "protocol": "unseen",
+    "detector": "stac_single",
+    "window": "q025",
+    "metric": "pooled (paper)",
+    "mine": 70.43250531556293,
+    "ref": 70.43250531556293,
+    "pairs_mine": 38566,
+    "pairs_ref": 38566
+   },
+   {
+    "setting": "libero_10",
+    "protocol": "unseen",
+    "detector": "stac_single",
+    "window": "q050",
+    "metric": "same-task at-risk",
+    "mine": 82.96895094616939,
+    "ref": 82.9689509461694,
+    "pairs_mine": 10886,
+    "pairs_ref": 10886.0
+   },
+   {
+    "setting": "libero_10",
+    "protocol": "unseen",
+    "detector": "task_prior",
+    "window": "q025",
+    "metric": "same-task at-risk",
+    "mine": 50.0,
+    "ref": 50.0,
+    "pairs_mine": 17558,
+    "pairs_ref": 17558.0
+   },
+   {
+    "setting": "libero_10",
+    "protocol": "unseen",
+    "detector": "task_prior",
+    "window": "q025",
+    "metric": "pooled (paper)",
+    "mine": 50.0,
+    "ref": 50.0,
+    "pairs_mine": 38566,
+    "pairs_ref": 38566
+   },
+   {
+    "setting": "libero_10",
+    "protocol": "unseen",
+    "detector": "task_prior",
+    "window": "q050",
+    "metric": "same-task at-risk",
+    "mine": 50.0,
+    "ref": 50.0,
+    "pairs_mine": 10886,
+    "pairs_ref": 10886.0
+   },
+   {
+    "setting": "libero_spatial",
+    "protocol": "seen",
+    "detector": "stac_single",
+    "window": "q025",
+    "metric": "same-task at-risk",
+    "mine": 59.827213822894166,
+    "ref": 59.827213822894166,
+    "pairs_mine": 463,
+    "pairs_ref": 463.0
+   },
+   {
+    "setting": "libero_spatial",
+    "protocol": "seen",
+    "detector": "stac_single",
+    "window": "q025",
+    "metric": "pooled (paper)",
+    "mine": 81.44403473296063,
+    "ref": 81.44403473296063,
+    "pairs_mine": 8407,
+    "pairs_ref": 8407
+   },
+   {
+    "setting": "libero_spatial",
+    "protocol": "seen",
+    "detector": "stac_single",
+    "window": "q050",
+    "metric": "same-task at-risk",
+    "mine": 81.875,
+    "ref": 81.875,
+    "pairs_mine": 320,
+    "pairs_ref": 320.0
+   },
+   {
+    "setting": "libero_spatial",
+    "protocol": "seen",
+    "detector": "task_prior",
+    "window": "q025",
+    "metric": "same-task at-risk",
+    "mine": 50.0,
+    "ref": 50.0,
+    "pairs_mine": 463,
+    "pairs_ref": 463.0
+   },
+   {
+    "setting": "libero_spatial",
+    "protocol": "seen",
+    "detector": "task_prior",
+    "window": "q025",
+    "metric": "pooled (paper)",
+    "mine": 87.31414297609135,
+    "ref": 87.31414297609136,
+    "pairs_mine": 8407,
+    "pairs_ref": 8407
+   },
+   {
+    "setting": "libero_spatial",
+    "protocol": "seen",
+    "detector": "task_prior",
+    "window": "q050",
+    "metric": "same-task at-risk",
+    "mine": 50.0,
+    "ref": 50.0,
+    "pairs_mine": 320,
+    "pairs_ref": 320.0
+   },
+   {
+    "setting": "libero_spatial",
+    "protocol": "unseen",
+    "detector": "stac_single",
+    "window": "q025",
+    "metric": "same-task at-risk",
+    "mine": 58.749492488834754,
+    "ref": 58.749492488834754,
+    "pairs_mine": 2463,
+    "pairs_ref": 2463.0
+   },
+   {
+    "setting": "libero_spatial",
+    "protocol": "unseen",
+    "detector": "stac_single",
+    "window": "q025",
+    "metric": "pooled (paper)",
+    "mine": 71.60161507402422,
+    "ref": 71.60161507402422,
+    "pairs_mine": 6687,
+    "pairs_ref": 6687
+   },
+   {
+    "setting": "libero_spatial",
+    "protocol": "unseen",
+    "detector": "stac_single",
+    "window": "q050",
+    "metric": "same-task at-risk",
+    "mine": 82.11959739490823,
+    "ref": 82.11959739490823,
+    "pairs_mine": 1689,
+    "pairs_ref": 1689.0
+   },
+   {
+    "setting": "libero_spatial",
+    "protocol": "unseen",
+    "detector": "task_prior",
+    "window": "q025",
+    "metric": "same-task at-risk",
+    "mine": 50.0,
+    "ref": 50.0,
+    "pairs_mine": 2463,
+    "pairs_ref": 2463.0
+   },
+   {
+    "setting": "libero_spatial",
+    "protocol": "unseen",
+    "detector": "task_prior",
+    "window": "q025",
+    "metric": "pooled (paper)",
+    "mine": 50.0,
+    "ref": 50.0,
+    "pairs_mine": 6687,
+    "pairs_ref": 6687
+   },
+   {
+    "setting": "libero_spatial",
+    "protocol": "unseen",
+    "detector": "task_prior",
+    "window": "q050",
+    "metric": "same-task at-risk",
+    "mine": 50.0,
+    "ref": 50.0,
+    "pairs_mine": 1689,
+    "pairs_ref": 1689.0
+   },
+   {
+    "setting": "libero_goal",
+    "protocol": "seen",
+    "detector": "stac_single",
+    "window": "q025",
+    "metric": "same-task at-risk",
+    "mine": 75.1004016064257,
+    "ref": 75.1004016064257,
+    "pairs_mine": 498,
+    "pairs_ref": 498.0
+   },
+   {
+    "setting": "libero_goal",
+    "protocol": "seen",
+    "detector": "stac_single",
+    "window": "q025",
+    "metric": "pooled (paper)",
+    "mine": 83.38093538022135,
+    "ref": 83.38093538022136,
+    "pairs_mine": 5602,
+    "pairs_ref": 5602
+   },
+   {
+    "setting": "libero_goal",
+    "protocol": "seen",
+    "detector": "stac_single",
+    "window": "q050",
+    "metric": "same-task at-risk",
+    "mine": 73.52941176470588,
+    "ref": 73.52941176470588,
+    "pairs_mine": 68,
+    "pairs_ref": 68.0
+   },
+   {
+    "setting": "libero_goal",
+    "protocol": "seen",
+    "detector": "task_prior",
+    "window": "q025",
+    "metric": "same-task at-risk",
+    "mine": 50.0,
+    "ref": 50.0,
+    "pairs_mine": 498,
+    "pairs_ref": 498.0
+   },
+   {
+    "setting": "libero_goal",
+    "protocol": "seen",
+    "detector": "task_prior",
+    "window": "q025",
+    "metric": "pooled (paper)",
+    "mine": 71.86719028918243,
+    "ref": 71.86719028918243,
+    "pairs_mine": 5602,
+    "pairs_ref": 5602
+   },
+   {
+    "setting": "libero_goal",
+    "protocol": "seen",
+    "detector": "task_prior",
+    "window": "q050",
+    "metric": "same-task at-risk",
+    "mine": 50.0,
+    "ref": 50.0,
+    "pairs_mine": 68,
+    "pairs_ref": 68.0
+   },
+   {
+    "setting": "libero_goal",
+    "protocol": "unseen",
+    "detector": "stac_single",
+    "window": "q025",
+    "metric": "same-task at-risk",
+    "mine": 76.35658914728683,
+    "ref": 76.35658914728683,
+    "pairs_mine": 2580,
+    "pairs_ref": 2580.0
+   },
+   {
+    "setting": "libero_goal",
+    "protocol": "unseen",
+    "detector": "stac_single",
+    "window": "q025",
+    "metric": "pooled (paper)",
+    "mine": 80.4745889387145,
+    "ref": 80.4745889387145,
+    "pairs_mine": 5352,
+    "pairs_ref": 5352
+   },
+   {
+    "setting": "libero_goal",
+    "protocol": "unseen",
+    "detector": "stac_single",
+    "window": "q050",
+    "metric": "same-task at-risk",
+    "mine": 73.02452316076294,
+    "ref": 73.02452316076294,
+    "pairs_mine": 367,
+    "pairs_ref": 367.0
+   },
+   {
+    "setting": "libero_goal",
+    "protocol": "unseen",
+    "detector": "task_prior",
+    "window": "q025",
+    "metric": "same-task at-risk",
+    "mine": 50.0,
+    "ref": 50.0,
+    "pairs_mine": 2580,
+    "pairs_ref": 2580.0
+   },
+   {
+    "setting": "libero_goal",
+    "protocol": "unseen",
+    "detector": "task_prior",
+    "window": "q025",
+    "metric": "pooled (paper)",
+    "mine": 50.0,
+    "ref": 50.0,
+    "pairs_mine": 5352,
+    "pairs_ref": 5352
+   },
+   {
+    "setting": "libero_goal",
+    "protocol": "unseen",
+    "detector": "task_prior",
+    "window": "q050",
+    "metric": "same-task at-risk",
+    "mine": 50.0,
+    "ref": 50.0,
+    "pairs_mine": 367,
+    "pairs_ref": 367.0
+   },
+   {
+    "setting": "libero_object",
+    "protocol": "seen",
+    "detector": "stac_single",
+    "window": "q025",
+    "metric": "same-task at-risk",
+    "mine": 81.10749185667753,
+    "ref": 81.10749185667753,
+    "pairs_mine": 307,
+    "pairs_ref": 307.0
+   },
+   {
+    "setting": "libero_object",
+    "protocol": "seen",
+    "detector": "stac_single",
+    "window": "q025",
+    "metric": "pooled (paper)",
+    "mine": 78.95071542130366,
+    "ref": 78.95071542130366,
+    "pairs_mine": 3145,
+    "pairs_ref": 3145
+   },
+   {
+    "setting": "libero_object",
+    "protocol": "seen",
+    "detector": "stac_single",
+    "window": "q050",
+    "metric": "same-task at-risk",
+    "mine": 100.0,
+    "ref": 100.0,
+    "pairs_mine": 130,
+    "pairs_ref": 130.0
+   },
+   {
+    "setting": "libero_object",
+    "protocol": "seen",
+    "detector": "task_prior",
+    "window": "q025",
+    "metric": "same-task at-risk",
+    "mine": 50.0,
+    "ref": 50.0,
+    "pairs_mine": 307,
+    "pairs_ref": 307.0
+   },
+   {
+    "setting": "libero_object",
+    "protocol": "seen",
+    "detector": "task_prior",
+    "window": "q025",
+    "metric": "pooled (paper)",
+    "mine": 65.29411764705883,
+    "ref": 65.29411764705883,
+    "pairs_mine": 3145,
+    "pairs_ref": 3145
+   },
+   {
+    "setting": "libero_object",
+    "protocol": "seen",
+    "detector": "task_prior",
+    "window": "q050",
+    "metric": "same-task at-risk",
+    "mine": 50.0,
+    "ref": 50.0,
+    "pairs_mine": 130,
+    "pairs_ref": 130.0
+   },
+   {
+    "setting": "libero_object",
+    "protocol": "unseen",
+    "detector": "stac_single",
+    "window": "q025",
+    "metric": "same-task at-risk",
+    "mine": 81.51975683890578,
+    "ref": 81.51975683890578,
+    "pairs_mine": 1645,
+    "pairs_ref": 1645.0
+   },
+   {
+    "setting": "libero_object",
+    "protocol": "unseen",
+    "detector": "stac_single",
+    "window": "q025",
+    "metric": "pooled (paper)",
+    "mine": 79.84962406015038,
+    "ref": 79.84962406015038,
+    "pairs_mine": 3325,
+    "pairs_ref": 3325
+   },
+   {
+    "setting": "libero_object",
+    "protocol": "unseen",
+    "detector": "stac_single",
+    "window": "q050",
+    "metric": "same-task at-risk",
+    "mine": 99.04632152588556,
+    "ref": 99.04632152588556,
+    "pairs_mine": 734,
+    "pairs_ref": 734.0
+   },
+   {
+    "setting": "libero_object",
+    "protocol": "unseen",
+    "detector": "task_prior",
+    "window": "q025",
+    "metric": "same-task at-risk",
+    "mine": 50.0,
+    "ref": 50.0,
+    "pairs_mine": 1645,
+    "pairs_ref": 1645.0
+   },
+   {
+    "setting": "libero_object",
+    "protocol": "unseen",
+    "detector": "task_prior",
+    "window": "q025",
+    "metric": "pooled (paper)",
+    "mine": 50.0,
+    "ref": 50.0,
+    "pairs_mine": 3325,
+    "pairs_ref": 3325
+   },
+   {
+    "setting": "libero_object",
+    "protocol": "unseen",
+    "detector": "task_prior",
+    "window": "q050",
+    "metric": "same-task at-risk",
+    "mine": 50.0,
+    "ref": 50.0,
+    "pairs_mine": 734,
+    "pairs_ref": 734.0
+   },
+   {
+    "setting": "all40",
+    "protocol": "seen",
+    "detector": "stac_single",
+    "window": "q025",
+    "metric": "same-task at-risk",
+    "mine": 70.1765447667087,
+    "ref": 70.1765447667087,
+    "pairs_mine": 4758,
+    "pairs_ref": 4758.0
+   },
+   {
+    "setting": "all40",
+    "protocol": "seen",
+    "detector": "stac_single",
+    "window": "q025",
+    "metric": "pooled (paper)",
+    "mine": 81.6715836507891,
+    "ref": 81.6715836507891,
+    "pairs_mine": 209478,
+    "pairs_ref": 209478
+   },
+   {
+    "setting": "all40",
+    "protocol": "seen",
+    "detector": "stac_single",
+    "window": "q050",
+    "metric": "same-task at-risk",
+    "mine": 82.72659732540862,
+    "ref": 82.72659732540862,
+    "pairs_mine": 2692,
+    "pairs_ref": 2692.0
+   },
+   {
+    "setting": "all40",
+    "protocol": "seen",
+    "detector": "task_prior",
+    "window": "q025",
+    "metric": "same-task at-risk",
+    "mine": 50.0,
+    "ref": 50.0,
+    "pairs_mine": 4758,
+    "pairs_ref": 4758.0
+   },
+   {
+    "setting": "all40",
+    "protocol": "seen",
+    "detector": "task_prior",
+    "window": "q025",
+    "metric": "pooled (paper)",
+    "mine": 82.41867881114007,
+    "ref": 82.41867881114007,
+    "pairs_mine": 209478,
+    "pairs_ref": 209478
+   },
+   {
+    "setting": "all40",
+    "protocol": "seen",
+    "detector": "task_prior",
+    "window": "q050",
+    "metric": "same-task at-risk",
+    "mine": 50.0,
+    "ref": 50.0,
+    "pairs_mine": 2692,
+    "pairs_ref": 2692.0
+   },
+   {
+    "setting": "all40",
+    "protocol": "unseen",
+    "detector": "stac_single",
+    "window": "q025",
+    "metric": "same-task at-risk",
+    "mine": 70.10640930462756,
+    "ref": 70.10640930462758,
+    "pairs_mine": 24246,
+    "pairs_ref": 24246.0
+   },
+   {
+    "setting": "all40",
+    "protocol": "unseen",
+    "detector": "stac_single",
+    "window": "q025",
+    "metric": "pooled (paper)",
+    "mine": 80.01118852667446,
+    "ref": 80.01118852667446,
+    "pairs_mine": 196630,
+    "pairs_ref": 196630
+   },
+   {
+    "setting": "all40",
+    "protocol": "unseen",
+    "detector": "stac_single",
+    "window": "q050",
+    "metric": "same-task at-risk",
+    "mine": 83.46007604562737,
+    "ref": 83.46007604562737,
+    "pairs_mine": 13676,
+    "pairs_ref": 13676.0
+   },
+   {
+    "setting": "all40",
+    "protocol": "unseen",
+    "detector": "task_prior",
+    "window": "q025",
+    "metric": "same-task at-risk",
+    "mine": 50.0,
+    "ref": 50.0,
+    "pairs_mine": 24246,
+    "pairs_ref": 24246.0
+   },
+   {
+    "setting": "all40",
+    "protocol": "unseen",
+    "detector": "task_prior",
+    "window": "q025",
+    "metric": "pooled (paper)",
+    "mine": 50.0,
+    "ref": 50.0,
+    "pairs_mine": 196630,
+    "pairs_ref": 196630
+   },
+   {
+    "setting": "all40",
+    "protocol": "unseen",
+    "detector": "task_prior",
+    "window": "q050",
+    "metric": "same-task at-risk",
+    "mine": 50.0,
+    "ref": 50.0,
+    "pairs_mine": 13676,
+    "pairs_ref": 13676.0
+   }
+  ]
+ },
+ "V4": {
+  "n_ref_eps": 2024,
+  "n_store_eps_on_ref_keys": 2024,
+  "in_E_disagree": 0,
+  "pairs": [
+   {
+    "window": "q=0.25",
+    "mine": 62.5668449197861,
+    "mine_pairs": 561,
+    "mine_scene": [
+     56.673477465165135,
+     68.53659238061684
+    ],
+    "mine_task": [
+     56.30652043836014,
+     70.86908693246654
+    ],
+    "ref_csv": 62.56684491978609,
+    "ref_csv_pairs": 561,
+    "ref_csv_scene": [
+     56.673477465165135,
+     68.53659238061684
+    ],
+    "ref_csv_task": [
+     56.30652043836013,
+     70.86908693246654
+    ],
+    "direct": 62.56684491978609,
+    "direct_pairs": 561,
+    "direct_scene": [
+     56.673477465165135,
+     68.53659238061684
+    ]
+   },
+   {
+    "window": "q=0.50",
+    "mine": 74.06417112299465,
+    "mine_pairs": 374,
+    "mine_scene": [
+     68.07890741465894,
+     79.7152936021034
+    ],
+    "mine_task": [
+     66.66430594900851,
+     81.95897414230184
+    ],
+    "ref_csv": 74.06417112299465,
+    "ref_csv_pairs": 374,
+    "ref_csv_scene": [
+     68.07890741465896,
+     79.71529360210342
+    ],
+    "ref_csv_task": [
+     66.6643059490085,
+     81.95897414230184
+    ],
+    "direct": 74.06417112299465,
+    "direct_pairs": 374,
+    "direct_scene": [
+     68.07890741465896,
+     79.71529360210342
+    ]
+   }
+  ]
+ },
+ "V5": [
+  {
+   "q": 0.25,
+   "contrast": "a",
+   "mine": 69.80237575241037,
+   "ref": 69.80237575241037,
+   "mine_scene": [
+    65.85320864526538,
+    73.6532168510189
+   ],
+   "ref_scene": [
+    65.85320864526537,
+    73.6532168510189
+   ],
+   "mine_task": [
+    61.045335202202786,
+    80.390667752443
+   ],
+   "ref_task": [
+    61.04533520220278,
+    80.390667752443
+   ],
+   "pairs_mine": 93865,
+   "pairs_ref": 93865.0
+  },
+  {
+   "q": 0.25,
+   "contrast": "b",
+   "mine": 60.739856801909305,
+   "ref": 60.73985680190931,
+   "mine_scene": [
+    55.65202206812775,
+    65.86971066969663
+   ],
+   "ref_scene": [
+    55.65202206812775,
+    65.86971066969663
+   ],
+   "mine_task": [
+    53.929343167162216,
+    69.60459324847814
+   ],
+   "ref_task": [
+    53.929343167162216,
+    69.60459324847814
+   ],
+   "pairs_mine": 838,
+   "pairs_ref": 838.0
+  },
+  {
+   "q": 0.25,
+   "contrast": "c",
+   "mine": 69.88401216851021,
+   "ref": 69.88401216851021,
+   "mine_scene": [
+    65.91474864735409,
+    73.75249271462309
+   ],
+   "ref_scene": [
+    65.91474864735407,
+    73.75249271462309
+   ],
+   "mine_task": [
+    61.11706627995962,
+    80.48816082308731
+   ],
+   "ref_task": [
+    61.11706627995962,
+    80.48816082308731
+   ],
+   "pairs_mine": 93027,
+   "pairs_ref": 93027.0
+  },
+  {
+   "q": 0.5,
+   "contrast": "a",
+   "mine": 84.03813652729811,
+   "ref": 84.03813652729811,
+   "mine_scene": [
+    81.10302276675263,
+    86.92585012928396
+   ],
+   "ref_scene": [
+    81.10302276675263,
+    86.92585012928396
+   ],
+   "mine_task": [
+    71.69110651388726,
+    92.5424789563962
+   ],
+   "ref_task": [
+    71.69110651388726,
+    92.5424789563962
+   ],
+   "pairs_mine": 54436,
+   "pairs_ref": 54436.0
+  },
+  {
+   "q": 0.5,
+   "contrast": "b",
+   "mine": 72.97297297297297,
+   "ref": 72.97297297297297,
+   "mine_scene": [
+    67.18727507197697,
+    78.32880351841061
+   ],
+   "ref_scene": [
+    67.18727507197697,
+    78.32880351841061
+   ],
+   "mine_task": [
+    66.10161466358501,
+    80.7061079599528
+   ],
+   "ref_task": [
+    66.10161466358501,
+    80.7061079599528
+   ],
+   "pairs_mine": 555,
+   "pairs_ref": 555.0
+  },
+  {
+   "q": 0.5,
+   "contrast": "c",
+   "mine": 84.15211298973664,
+   "ref": 84.15211298973664,
+   "mine_scene": [
+    81.2058034381645,
+    87.02805959783623
+   ],
+   "ref_scene": [
+    81.2058034381645,
+    87.02805959783623
+   ],
+   "mine_task": [
+    71.70159627623461,
+    92.65327360996378
+   ],
+   "ref_task": [
+    71.7015962762346,
+    92.65327360996378
+   ],
+   "pairs_mine": 53881,
+   "pairs_ref": 53881.0
+  }
+ ]
+}

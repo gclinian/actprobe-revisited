@@ -1,0 +1,114 @@
+{
+ "planted_means": {
+  "planted_q0.25": {
+   "stac_single": 47.52,
+   "ceiling": 69.59,
+   "a|share": 52.3,
+   "a|outcome": 49.47,
+   "a+b|share": 57.09,
+   "a+b|outcome": 52.48,
+   "a+c|share": 64.89,
+   "a+c|outcome": 60.46,
+   "a+b+c|share": 66.67,
+   "a+b+c|outcome": 58.51
+  },
+  "planted_q0.5": {
+   "stac_single": 50.84,
+   "ceiling": 72.66,
+   "a|share": 49.16,
+   "a|outcome": 51.8,
+   "a+b|share": 54.68,
+   "a+b|outcome": 54.92,
+   "a+c|share": 64.99,
+   "a+c|outcome": 62.59,
+   "a+b+c|share": 64.51,
+   "a+b+c|outcome": 57.07
+  },
+  "noise_q0.25": {
+   "stac_single": 50.59,
+   "ceiling": 65.9,
+   "a|share": 50.48,
+   "a|outcome": 50.53,
+   "a+b|share": 51.54,
+   "a+b|outcome": 50.85,
+   "a+c|share": 49.73,
+   "a+c|outcome": 47.77,
+   "a+b+c|share": 50.85,
+   "a+b+c|outcome": 47.07
+  },
+  "noise_q0.5": {
+   "stac_single": 51.94,
+   "ceiling": 66.44,
+   "a|share": 47.7,
+   "a|outcome": 48.85,
+   "a+b|share": 50.65,
+   "a+b|outcome": 50.79,
+   "a+c|share": 49.42,
+   "a+c|outcome": 50.29,
+   "a+b+c|share": 50.43,
+   "a+b+c|outcome": 50.29
+  }
+ },
+ "noise_coverage": {
+  "stac_single": {
+   "mean": 51.26,
+   "se": 0.78,
+   "task_cov": "19/20",
+   "scene_cov": "19/20"
+  },
+  "ceiling": {
+   "mean": 66.17,
+   "se": 0.78,
+   "task_cov": "0/20",
+   "scene_cov": "0/20"
+  },
+  "a|share": {
+   "mean": 49.09,
+   "se": 0.98,
+   "task_cov": "19/20",
+   "scene_cov": "19/20"
+  },
+  "a|outcome": {
+   "mean": 49.69,
+   "se": 1.04,
+   "task_cov": "18/20",
+   "scene_cov": "18/20"
+  },
+  "a+b|share": {
+   "mean": 51.1,
+   "se": 0.82,
+   "task_cov": "16/20",
+   "scene_cov": "19/20"
+  },
+  "a+b|outcome": {
+   "mean": 50.82,
+   "se": 1.1,
+   "task_cov": "15/20",
+   "scene_cov": "18/20"
+  },
+  "a+c|share": {
+   "mean": 49.58,
+   "se": 0.99,
+   "task_cov": "16/20",
+   "scene_cov": "18/20"
+  },
+  "a+c|outcome": {
+   "mean": 49.03,
+   "se": 1.19,
+   "task_cov": "15/20",
+   "scene_cov": "18/20"
+  },
+  "a+b+c|share": {
+   "mean": 50.64,
+   "se": 0.85,
+   "task_cov": "18/20",
+   "scene_cov": "20/20"
+  },
+  "a+b+c|outcome": {
+   "mean": 48.68,
+   "se": 0.92,
+   "task_cov": "18/20",
+   "scene_cov": "18/20"
+  }
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "name": "r3_comp_res10",
+ "kind": "saved_ref",
+ "description": "round 3 composed detector (prior + 10-feature residual evidence), saved val scores",
+ "saved": [
+  "comp_ev_res10",
+  "ev_res10",
+  "round 3 composed detector (prior + 10-feature residual evidence), saved val scores"
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "name": "m1_lv2_hs_noclock",
+ "cls": "LevelsV2",
+ "module": "method.variants.m1_levels",
+ "direction": "M1",
+ "description": "m1_lv2_noclock + hidden-state member m1_hs_pca_gbt on the two pi0.5 settings (development candidate (c))",
+ "config": {
+  "members": [
+   "ref_stac",
+   "d1_gbt2_tstd"
+  ],
+  "K": 3,
+  "clock": false,
+  "min_succ_task": 5,
+  "hs_settings": [
+   "pi05_robocasa",
+   "pi05_robocasa_multistage"
+  ],
+  "hs_member": "m1_hs_pca_gbt"
+ }
+}

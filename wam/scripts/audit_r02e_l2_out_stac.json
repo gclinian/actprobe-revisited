@@ -1,0 +1,32 @@
+{
+ "stac": {
+  "fold_taus": [
+   0.48570407770181956,
+   0.5096242927216195,
+   0.5684976342477297,
+   0.3370722205671546,
+   0.43003655929823187
+  ],
+  "tau": 0.48570407770181956,
+  "succ_win": 0.15637860082304528,
+  "succ_any": 0.7283950617283951,
+  "fail_alarmed": 14,
+  "n_fail": 14,
+  "first_steps": {
+   "task_0/loader_row_39": 72,
+   "task_0/loader_row_49": 96,
+   "task_3/loader_row_2": 136,
+   "task_3/loader_row_21": 152,
+   "task_3/loader_row_24": 144,
+   "task_3/loader_row_34": 144,
+   "task_4/loader_row_40": 240,
+   "task_4/loader_row_42": 72,
+   "task_6/loader_row_25": 112,
+   "task_7/loader_row_23": 112,
+   "task_8/loader_row_49": 160,
+   "task_9/loader_row_13": 168,
+   "task_9/loader_row_35": 152,
+   "task_9/loader_row_49": 88
+  }
+ }
+}

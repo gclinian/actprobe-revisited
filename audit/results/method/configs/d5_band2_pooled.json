@@ -1,0 +1,20 @@
+{
+ "name": "d5_band2_pooled",
+ "cls": "Bands",
+ "module": "method.variants.stats",
+ "direction": "D5",
+ "description": "as d5_band2_nn but shrunk to the pooled band (no instruction neighbours)",
+ "config": {
+  "compose": "platt",
+  "which": "two",
+  "ops": [
+   "mean",
+   "max"
+  ],
+  "k": 5.0,
+  "agg": "max",
+  "m": 3,
+  "tau": 0.05,
+  "neighbours": false
+ }
+}

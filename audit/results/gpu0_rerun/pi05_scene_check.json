@@ -1,0 +1,15 @@
+{
+ "gpu0_keys": 1070,
+ "keys_with_passing_rerun": 1070,
+ "by_kind": {
+  "new": 903,
+  "linked": 167
+ },
+ "failed_rows": 0,
+ "keys_failed_without_passing_rerun": 0,
+ "missing": 0,
+ "scene_not_identical": 0,
+ "bit_identical_of_passing": 0,
+ "outcome_changed_of_passing": 76,
+ "complete": true
+}

@@ -1,0 +1,2621 @@
+{
+ "meta": {
+  "commit": "c90efa7",
+  "date": "2026-11-20 12:15",
+  "pre": "built from results/pre/main (M6, signal b; stage: S-C1   mode: real   finished: 2026-11-20 11:22:21   failed steps: 0)",
+  "twin_records": {
+   "10.0": 248,
+   "1.0": 500,
+   "3.0": 500
+  },
+  "seconds": 481.9
+ },
+ "rows": {
+  "rim_exact_m1_stac": {
+   "source": "exact_m1",
+   "evidence": "stac",
+   "privileged": true,
+   "label": "exact twin, m = 1",
+   "n_eps": 1760,
+   "n_fail": 673,
+   "n_scenes": 320,
+   "n_tasks": 8,
+   "fits": {
+    "0": {
+     "kappa": 1.0,
+     "kappa_loglik": {
+      "0.25": -0.4683171205302081,
+      "0.5": -0.4258497482519552,
+      "1.0": -0.4177952888129118,
+      "2.0": -0.43723241772062743,
+      "4.0": -0.46792005598827996,
+      "8.0": -0.4956672461819614,
+      "16.0": -0.5149794947181261,
+      "32.0": -0.526582977393168,
+      "64.0": -0.5330012022644967
+     },
+     "a": 0.7970456963192711,
+     "b": 1.4453653869423018,
+     "c": -1.2866816905846876,
+     "task_prior": {
+      "nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket": 0.6475409836065574,
+      "nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it": 0.0392156862745098,
+      "nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it": 0.0392156862745098,
+      "nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate": 0.4344262295081967,
+      "nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate": 0.5163934426229508,
+      "nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket": 0.3524590163934426,
+      "nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove": 0.5392156862745098,
+      "nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it": 0.27450980392156865
+     },
+     "pooled_rate": 0.36477272727272725
+    },
+    "1": {
+     "kappa": 1.0,
+     "kappa_loglik": {
+      "0.25": -0.5871568799712582,
+      "0.5": -0.5156381293085738,
+      "1.0": -0.4838381583709036,
+      "2.0": -0.48573891951609205,
+      "4.0": -0.5047938287866279,
+      "8.0": -0.5255295166482231,
+      "16.0": -0.5409018235170533,
+      "32.0": -0.550375558052375,
+      "64.0": -0.5556639316468162
+     },
+     "a": 0.5985687602857971,
+     "b": 1.3786121706596626,
+     "c": -1.27483759224452,
+     "task_prior": {
+      "nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket": 0.6229508196721312,
+      "nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it": 0.12745098039215685,
+      "nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it": 0.00980392156862745,
+      "nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate": 0.4262295081967213,
+      "nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate": 0.5983606557377049,
+      "nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket": 0.3360655737704918,
+      "nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove": 0.5490196078431373,
+      "nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it": 0.47058823529411764
+     },
+     "pooled_rate": 0.4
+    }
+   },
+   "run0": 74.27728305434414,
+   "run0_pairs": 38293,
+   "stac_run0": 50.0,
+   "d_run0": 24.27728305434414,
+   "d_run0_scene": [
+    20.850151378189977,
+    27.593819634830556
+   ],
+   "d_run0_task": [
+    19.982860267586286,
+    28.512848307199288
+   ],
+   "run25": 80.753662549291,
+   "run25_pairs": 38293,
+   "stac_run25": 70.1694826730734,
+   "d_run25": 10.58417987621759,
+   "d_run25_scene": [
+    6.948926568679116,
+    14.662306123938754
+   ],
+   "d_run25_task": [
+    5.494208033103107,
+    15.897413598524365
+   ],
+   "run50": 86.54888405240473,
+   "run50_pairs": 23433,
+   "stac_run50": 84.61571288354031,
+   "d_run50": 1.933171168864419,
+   "d_run50_scene": [
+    -0.17447045942866665,
+    4.366569073993413
+   ],
+   "d_run50_task": [
+    -1.0228389455797386,
+    6.465348372085538
+   ],
+   "paper": 87.16352536990651,
+   "stac_paper": 73.2150727494217,
+   "far_sd": 14.218038699827549,
+   "far_max": 34.90566037735849,
+   "fr_free": {
+    "primary": 6.590012736833828,
+    "primary_ci": [
+     -2.883357747287939,
+     16.020472067765557
+    ],
+    "at5": 5.523967699475499,
+    "at5_ci": [
+     -5.594131022564326,
+     17.630487805218607
+    ],
+    "at10": 3.141534830863918,
+    "at10_ci": [
+     -3.103199231973572,
+     17.654526059149998
+    ],
+    "level_mean": 45.75749497465214
+   },
+   "fr_charged": {
+    "primary": -180.57492039838166,
+    "primary_ci": [
+     -252.34860287890805,
+     -150.00929609455562
+    ],
+    "at5": -181.64096543573996,
+    "at5_ci": [
+     -253.05781922775535,
+     -146.47128589733737
+    ],
+    "at10": -184.02339830435153,
+    "at10_ci": [
+     -250.1912956274532,
+     -151.34394450968819
+    ],
+    "level_mean": -141.40743816056332
+   },
+   "charge_points": 187.16493313521545,
+   "breakeven_speedup": 28.401300666550583,
+   "rehearsal_calls_per_attempt": 35.78465909090909
+  },
+  "rim_exact_m1_all_gbt": {
+   "source": "exact_m1",
+   "evidence": "all_gbt",
+   "privileged": true,
+   "label": "exact twin, m = 1",
+   "n_eps": 1760,
+   "n_fail": 673,
+   "n_scenes": 320,
+   "n_tasks": 8,
+   "fits": {
+    "0": {
+     "kappa": 1.0,
+     "kappa_loglik": {
+      "0.25": -0.4683171205302081,
+      "0.5": -0.4258497482519552,
+      "1.0": -0.4177952888129118,
+      "2.0": -0.43723241772062743,
+      "4.0": -0.46792005598827996,
+      "8.0": -0.4956672461819614,
+      "16.0": -0.5149794947181261,
+      "32.0": -0.526582977393168,
+      "64.0": -0.5330012022644967
+     },
+     "a": 0.7743255969304762,
+     "b": 0.9862079163436499,
+     "c": 0.9103071569157288,
+     "task_prior": {
+      "nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket": 0.6475409836065574,
+      "nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it": 0.0392156862745098,
+      "nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it": 0.0392156862745098,
+      "nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate": 0.4344262295081967,
+      "nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate": 0.5163934426229508,
+      "nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket": 0.3524590163934426,
+      "nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove": 0.5392156862745098,
+      "nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it": 0.27450980392156865
+     },
+     "pooled_rate": 0.36477272727272725
+    },
+    "1": {
+     "kappa": 1.0,
+     "kappa_loglik": {
+      "0.25": -0.5871568799712582,
+      "0.5": -0.5156381293085738,
+      "1.0": -0.4838381583709036,
+      "2.0": -0.48573891951609205,
+      "4.0": -0.5047938287866279,
+      "8.0": -0.5255295166482231,
+      "16.0": -0.5409018235170533,
+      "32.0": -0.550375558052375,
+      "64.0": -0.5556639316468162
+     },
+     "a": 0.5613029775855022,
+     "b": 0.9572407191928546,
+     "c": 0.7176540208320566,
+     "task_prior": {
+      "nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket": 0.6229508196721312,
+      "nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it": 0.12745098039215685,
+      "nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it": 0.00980392156862745,
+      "nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate": 0.4262295081967213,
+      "nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate": 0.5983606557377049,
+      "nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket": 0.3360655737704918,
+      "nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove": 0.5490196078431373,
+      "nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it": 0.47058823529411764
+     },
+     "pooled_rate": 0.4
+    }
+   },
+   "run0": 74.27728305434414,
+   "run0_pairs": 38293,
+   "stac_run0": 50.0,
+   "d_run0": 24.27728305434414,
+   "d_run0_scene": [
+    20.850151378189977,
+    27.593819634830556
+   ],
+   "d_run0_task": [
+    19.982860267586286,
+    28.512848307199288
+   ],
+   "run25": 80.97694095526597,
+   "run25_pairs": 38293,
+   "stac_run25": 70.1694826730734,
+   "d_run25": 10.80745828219257,
+   "d_run25_scene": [
+    7.020405407325181,
+    15.017596953995914
+   ],
+   "d_run25_task": [
+    5.143057045129471,
+    16.665467814849794
+   ],
+   "run50": 86.10079801988648,
+   "run50_pairs": 23433,
+   "stac_run50": 84.61571288354031,
+   "d_run50": 1.4850851363461715,
+   "d_run50_scene": [
+    -0.9497799232642091,
+    4.06422915855915
+   ],
+   "d_run50_task": [
+    -1.147089114405663,
+    4.987401433732595
+   ],
+   "paper": 86.96984628861605,
+   "stac_paper": 73.2150727494217,
+   "far_sd": 15.74375864006335,
+   "far_max": 39.62264150943396,
+   "fr_free": {
+    "primary": 8.772547895679528,
+    "primary_ci": [
+     -0.9509514205503483,
+     19.201292224326696
+    ],
+    "at5": 9.180318226601322,
+    "at5_ci": [
+     -4.602931757912485,
+     20.774151672519167
+    ],
+    "at10": 8.004374807490748,
+    "at10_ci": [
+     -1.2758628268994405,
+     20.74643726004517
+    ],
+    "level_mean": 47.940030133497835
+   },
+   "fr_charged": {
+    "primary": -178.3923852395359,
+    "primary_ci": [
+     -249.23279877658626,
+     -146.85438704053232
+    ],
+    "at5": -177.98461490861413,
+    "at5_ci": [
+     -251.26534591218368,
+     -144.98123958847185
+    ],
+    "at10": -179.16055832772471,
+    "at10_ci": [
+     -247.30404409106026,
+     -146.99793984653874
+    ],
+    "level_mean": -139.22490300171762
+   },
+   "charge_points": 187.16493313521545,
+   "breakeven_speedup": 21.33529908994786,
+   "rehearsal_calls_per_attempt": 35.78465909090909
+  },
+  "rim_exact_m2_stac": {
+   "source": "exact_m2",
+   "evidence": "stac",
+   "privileged": true,
+   "label": "exact twin, m = 2",
+   "n_eps": 1760,
+   "n_fail": 673,
+   "n_scenes": 320,
+   "n_tasks": 8,
+   "fits": {
+    "0": {
+     "kappa": 1.0,
+     "kappa_loglik": {
+      "0.25": -0.43107719044014464,
+      "0.5": -0.39935006701546893,
+      "1.0": -0.3887426659252422,
+      "2.0": -0.4019653206795606,
+      "4.0": -0.43271379776985497,
+      "8.0": -0.467855139081818,
+      "16.0": -0.49668521315644354,
+      "32.0": -0.5159191697243926,
+      "64.0": -0.5272145790254377
+     },
+     "a": 0.7715145430140714,
+     "b": 1.384516433782928,
+     "c": -1.226570748314163,
+     "task_prior": {
+      "nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket": 0.6475409836065574,
+      "nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it": 0.0392156862745098,
+      "nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it": 0.0392156862745098,
+      "nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate": 0.4344262295081967,
+      "nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate": 0.5163934426229508,
+      "nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket": 0.3524590163934426,
+      "nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove": 0.5392156862745098,
+      "nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it": 0.27450980392156865
+     },
+     "pooled_rate": 0.36477272727272725
+    },
+    "1": {
+     "kappa": 1.0,
+     "kappa_loglik": {
+      "0.25": -0.5170752949967024,
+      "0.5": -0.4718845183836901,
+      "1.0": -0.4484977692397479,
+      "2.0": -0.4501923712870679,
+      "4.0": -0.471393223598687,
+      "8.0": -0.4994973414855014,
+      "16.0": -0.5237587560435875,
+      "32.0": -0.5403328867027178,
+      "64.0": -0.5501887035912333
+     },
+     "a": 0.6619344965374817,
+     "b": 1.331847747775465,
+     "c": -1.2188780968511719,
+     "task_prior": {
+      "nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket": 0.6229508196721312,
+      "nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it": 0.12745098039215685,
+      "nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it": 0.00980392156862745,
+      "nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate": 0.4262295081967213,
+      "nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate": 0.5983606557377049,
+      "nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket": 0.3360655737704918,
+      "nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove": 0.5490196078431373,
+      "nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it": 0.47058823529411764
+     },
+     "pooled_rate": 0.4
+    }
+   },
+   "run0": 79.24947118272269,
+   "run0_pairs": 38293,
+   "stac_run0": 50.0,
+   "d_run0": 29.249471182722687,
+   "d_run0_scene": [
+    25.650035145943505,
+    32.6055867191481
+   ],
+   "d_run0_task": [
+    24.352427320292797,
+    33.858974685826965
+   ],
+   "run25": 83.391220327475,
+   "run25_pairs": 38293,
+   "stac_run25": 70.1694826730734,
+   "d_run25": 13.221737654401593,
+   "d_run25_scene": [
+    8.848707324097568,
+    17.71123395846491
+   ],
+   "d_run25_task": [
+    6.881988350969841,
+    19.909683824157852
+   ],
+   "run50": 87.65843041864038,
+   "run50_pairs": 23433,
+   "stac_run50": 84.61571288354031,
+   "d_run50": 3.042717535100067,
+   "d_run50_scene": [
+    0.5688144844498918,
+    5.971888086937918
+   ],
+   "d_run50_task": [
+    -0.907000510986208,
+    9.033919804541103
+   ],
+   "paper": 88.6248100849998,
+   "stac_paper": 73.2150727494217,
+   "far_sd": 15.212911659813354,
+   "far_max": 40.56603773584906,
+   "fr_free": {
+    "primary": 7.722213370426172,
+    "primary_ci": [
+     -1.4286602556744332,
+     19.674354797062986
+    ],
+    "at5": 7.068075782889636,
+    "at5_ci": [
+     -4.43055227930619,
+     19.660414315224198
+    ],
+    "at10": 4.875264402328845,
+    "at10_ci": [
+     -1.4708283062605005,
+     21.77684055361034
+    ],
+    "level_mean": 46.88969560824448
+   },
+   "fr_charged": {
+    "primary": -366.6076529000048,
+    "primary_ci": [
+     -533.924994422054,
+     -303.4887463747665
+    ],
+    "at5": -367.26179048754125,
+    "at5_ci": [
+     -534.5719434990119,
+     -302.9082833821828
+    ],
+    "at10": -369.45460186810203,
+    "at10_ci": [
+     -534.4300259995503,
+     -303.2757430285864
+    ],
+    "level_mean": -327.44017066218635
+   },
+   "charge_points": 374.3298662704309,
+   "breakeven_speedup": 48.47442673677022,
+   "rehearsal_calls_per_attempt": 71.56931818181818
+  },
+  "rim_exact_m2_all_gbt": {
+   "source": "exact_m2",
+   "evidence": "all_gbt",
+   "privileged": true,
+   "label": "exact twin, m = 2",
+   "n_eps": 1760,
+   "n_fail": 673,
+   "n_scenes": 320,
+   "n_tasks": 8,
+   "fits": {
+    "0": {
+     "kappa": 1.0,
+     "kappa_loglik": {
+      "0.25": -0.43107719044014464,
+      "0.5": -0.39935006701546893,
+      "1.0": -0.3887426659252422,
+      "2.0": -0.4019653206795606,
+      "4.0": -0.43271379776985497,
+      "8.0": -0.467855139081818,
+      "16.0": -0.49668521315644354,
+      "32.0": -0.5159191697243926,
+      "64.0": -0.5272145790254377
+     },
+     "a": 0.7558883326921558,
+     "b": 0.9442598946813842,
+     "c": 0.8750049543878043,
+     "task_prior": {
+      "nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket": 0.6475409836065574,
+      "nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it": 0.0392156862745098,
+      "nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it": 0.0392156862745098,
+      "nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate": 0.4344262295081967,
+      "nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate": 0.5163934426229508,
+      "nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket": 0.3524590163934426,
+      "nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove": 0.5392156862745098,
+      "nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it": 0.27450980392156865
+     },
+     "pooled_rate": 0.36477272727272725
+    },
+    "1": {
+     "kappa": 1.0,
+     "kappa_loglik": {
+      "0.25": -0.5170752949967024,
+      "0.5": -0.4718845183836901,
+      "1.0": -0.4484977692397479,
+      "2.0": -0.4501923712870679,
+      "4.0": -0.471393223598687,
+      "8.0": -0.4994973414855014,
+      "16.0": -0.5237587560435875,
+      "32.0": -0.5403328867027178,
+      "64.0": -0.5501887035912333
+     },
+     "a": 0.6291496388261524,
+     "b": 0.9218063928738697,
+     "c": 0.7002544313210607,
+     "task_prior": {
+      "nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket": 0.6229508196721312,
+      "nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it": 0.12745098039215685,
+      "nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it": 0.00980392156862745,
+      "nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate": 0.4262295081967213,
+      "nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate": 0.5983606557377049,
+      "nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket": 0.3360655737704918,
+      "nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove": 0.5490196078431373,
+      "nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it": 0.47058823529411764
+     },
+     "pooled_rate": 0.4
+    }
+   },
+   "run0": 79.24947118272269,
+   "run0_pairs": 38293,
+   "stac_run0": 50.0,
+   "d_run0": 29.249471182722687,
+   "d_run0_scene": [
+    25.650035145943505,
+    32.6055867191481
+   ],
+   "d_run0_task": [
+    24.352427320292797,
+    33.858974685826965
+   ],
+   "run25": 82.83106573002898,
+   "run25_pairs": 38293,
+   "stac_run25": 70.1694826730734,
+   "d_run25": 12.661583056955578,
+   "d_run25_scene": [
+    8.540064166281255,
+    17.008454859417895
+   ],
+   "d_run25_task": [
+    6.549270794900556,
+    18.800240016319545
+   ],
+   "run50": 87.2700891904579,
+   "run50_pairs": 23433,
+   "stac_run50": 84.61571288354031,
+   "d_run50": 2.654376306917584,
+   "d_run50_scene": [
+    0.037024339052277366,
+    5.655516438657049
+   ],
+   "d_run50_task": [
+    -0.8612520963307236,
+    7.78281501420522
+   ],
+   "paper": 88.35119560902832,
+   "stac_paper": 73.2150727494217,
+   "far_sd": 16.433473487217263,
+   "far_max": 43.956043956043956,
+   "fr_free": {
+    "primary": 8.385603852233302,
+    "primary_ci": [
+     0.28818511335505553,
+     22.63332314323529
+    ],
+    "at5": 11.164275858920426,
+    "at5_ci": [
+     -4.50868807162341,
+     23.601988935869638
+    ],
+    "at10": 8.772292634523104,
+    "at10_ci": [
+     0.4147417501958941,
+     24.489952396028706
+    ],
+    "level_mean": 47.553086090051615
+   },
+   "fr_charged": {
+    "primary": -365.94426241819764,
+    "primary_ci": [
+     -530.3132733163035,
+     -301.8252346725543
+    ],
+    "at5": -363.1655904115105,
+    "at5_ci": [
+     -529.8622498811451,
+     -301.42771885832235
+    ],
+    "at10": -365.5575736359078,
+    "at10_ci": [
+     -533.1621246666125,
+     -300.90632659040944
+    ],
+    "level_mean": -326.77678018037926
+   },
+   "charge_points": 374.3298662704309,
+   "breakeven_speedup": 44.639583847111645,
+   "rehearsal_calls_per_attempt": 71.56931818181818
+  },
+  "rim_exact_m4_stac": {
+   "source": "exact_m4",
+   "evidence": "stac",
+   "privileged": true,
+   "label": "exact twin, m = 4",
+   "n_eps": 1760,
+   "n_fail": 673,
+   "n_scenes": 320,
+   "n_tasks": 8,
+   "fits": {
+    "0": {
+     "kappa": 1.0,
+     "kappa_loglik": {
+      "0.25": -0.37126950068237047,
+      "0.5": -0.35446734488964904,
+      "1.0": -0.3483551828366001,
+      "2.0": -0.35801828248208173,
+      "4.0": -0.3853821809189556,
+      "8.0": -0.42465640042442115,
+      "16.0": -0.46424805819178167,
+      "32.0": -0.4951446413995222,
+      "64.0": -0.5152684441994947
+     },
+     "a": 0.8133086532670981,
+     "b": 1.3344508196104317,
+     "c": -1.155199526818826,
+     "task_prior": {
+      "nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket": 0.6475409836065574,
+      "nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it": 0.0392156862745098,
+      "nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it": 0.0392156862745098,
+      "nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate": 0.4344262295081967,
+      "nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate": 0.5163934426229508,
+      "nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket": 0.3524590163934426,
+      "nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove": 0.5392156862745098,
+      "nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it": 0.27450980392156865
+     },
+     "pooled_rate": 0.36477272727272725
+    },
+    "1": {
+     "kappa": 1.0,
+     "kappa_loglik": {
+      "0.25": -0.45006163899552665,
+      "0.5": -0.42999055119166124,
+      "1.0": -0.41851059569819654,
+      "2.0": -0.4204024557984633,
+      "4.0": -0.4382069315966611,
+      "8.0": -0.4677184947593317,
+      "16.0": -0.49908004785080895,
+      "32.0": -0.5241741858897899,
+      "64.0": -0.54075935533899
+     },
+     "a": 0.6962675256724749,
+     "b": 1.2604065295898375,
+     "c": -1.152546578515092,
+     "task_prior": {
+      "nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket": 0.6229508196721312,
+      "nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it": 0.12745098039215685,
+      "nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it": 0.00980392156862745,
+      "nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate": 0.4262295081967213,
+      "nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate": 0.5983606557377049,
+      "nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket": 0.3360655737704918,
+      "nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove": 0.5490196078431373,
+      "nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it": 0.47058823529411764
+     },
+     "pooled_rate": 0.4
+    }
+   },
+   "run0": 83.2136421800329,
+   "run0_pairs": 38293,
+   "stac_run0": 50.0,
+   "d_run0": 33.213642180032906,
+   "d_run0_scene": [
+    29.539654367770616,
+    36.360354858652734
+   ],
+   "d_run0_task": [
+    28.47985869751011,
+    37.113766706247944
+   ],
+   "run25": 85.70234768756691,
+   "run25_pairs": 38293,
+   "stac_run25": 70.1694826730734,
+   "d_run25": 15.53286501449351,
+   "d_run25_scene": [
+    10.946551744307827,
+    20.257643155056158
+   ],
+   "d_run25_task": [
+    7.789752316127817,
+    23.558010736520647
+   ],
+   "run50": 88.47778773524517,
+   "run50_pairs": 23433,
+   "stac_run50": 84.61571288354031,
+   "d_run50": 3.862074851704861,
+   "d_run50_scene": [
+    0.9188663513827436,
+    7.104231981999889
+   ],
+   "d_run50_task": [
+    -0.8295594004860949,
+    10.695896575664587
+   ],
+   "paper": 90.01902571893949,
+   "stac_paper": 73.2150727494217,
+   "far_sd": 17.211027655875238,
+   "far_max": 45.28301886792453,
+   "fr_free": {
+    "primary": 11.102229196428251,
+    "primary_ci": [
+     0.9899982768409978,
+     23.41991503594839
+    ],
+    "at5": 9.713219064505836,
+    "at5_ci": [
+     -2.0603382778435884,
+     24.302937633616395
+    ],
+    "at10": 13.6823223513181,
+    "at10_ci": [
+     1.114759192479723,
+     25.353201733036574
+    ],
+    "level_mean": 50.26971143424657
+   },
+   "fr_charged": {
+    "primary": -737.5575033444336,
+    "primary_ci": [
+     -1083.758782299457,
+     -607.5823489074735
+    ],
+    "at5": -738.946513476356,
+    "at5_ci": [
+     -1083.7340583718808,
+     -606.0601829992236
+    ],
+    "at10": -734.9774101895437,
+    "at10_ci": [
+     -1083.623476702215,
+     -607.6674268284412
+    ],
+    "level_mean": -698.3900211066152
+   },
+   "charge_points": 748.6597325408618,
+   "breakeven_speedup": 67.43328022643566,
+   "rehearsal_calls_per_attempt": 143.13863636363635
+  },
+  "rim_exact_m4_all_gbt": {
+   "source": "exact_m4",
+   "evidence": "all_gbt",
+   "privileged": true,
+   "label": "exact twin, m = 4",
+   "n_eps": 1760,
+   "n_fail": 673,
+   "n_scenes": 320,
+   "n_tasks": 8,
+   "fits": {
+    "0": {
+     "kappa": 1.0,
+     "kappa_loglik": {
+      "0.25": -0.37126950068237047,
+      "0.5": -0.35446734488964904,
+      "1.0": -0.3483551828366001,
+      "2.0": -0.35801828248208173,
+      "4.0": -0.3853821809189556,
+      "8.0": -0.42465640042442115,
+      "16.0": -0.46424805819178167,
+      "32.0": -0.4951446413995222,
+      "64.0": -0.5152684441994947
+     },
+     "a": 0.8028850665054994,
+     "b": 0.9057099036132104,
+     "c": 0.8581973519271158,
+     "task_prior": {
+      "nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket": 0.6475409836065574,
+      "nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it": 0.0392156862745098,
+      "nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it": 0.0392156862745098,
+      "nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate": 0.4344262295081967,
+      "nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate": 0.5163934426229508,
+      "nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket": 0.3524590163934426,
+      "nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove": 0.5392156862745098,
+      "nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it": 0.27450980392156865
+     },
+     "pooled_rate": 0.36477272727272725
+    },
+    "1": {
+     "kappa": 1.0,
+     "kappa_loglik": {
+      "0.25": -0.45006163899552665,
+      "0.5": -0.42999055119166124,
+      "1.0": -0.41851059569819654,
+      "2.0": -0.4204024557984633,
+      "4.0": -0.4382069315966611,
+      "8.0": -0.4677184947593317,
+      "16.0": -0.49908004785080895,
+      "32.0": -0.5241741858897899,
+      "64.0": -0.54075935533899
+     },
+     "a": 0.6658672024773336,
+     "b": 0.8715189508300433,
+     "c": 0.6600941412755946,
+     "task_prior": {
+      "nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket": 0.6229508196721312,
+      "nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it": 0.12745098039215685,
+      "nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it": 0.00980392156862745,
+      "nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate": 0.4262295081967213,
+      "nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate": 0.5983606557377049,
+      "nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket": 0.3360655737704918,
+      "nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove": 0.5490196078431373,
+      "nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it": 0.47058823529411764
+     },
+     "pooled_rate": 0.4
+    }
+   },
+   "run0": 83.2136421800329,
+   "run0_pairs": 38293,
+   "stac_run0": 50.0,
+   "d_run0": 33.213642180032906,
+   "d_run0_scene": [
+    29.539654367770616,
+    36.360354858652734
+   ],
+   "d_run0_task": [
+    28.47985869751011,
+    37.113766706247944
+   ],
+   "run25": 85.18005901861959,
+   "run25_pairs": 38293,
+   "stac_run25": 70.1694826730734,
+   "d_run25": 15.010576345546184,
+   "d_run25_scene": [
+    10.543258933826829,
+    19.67115438317507
+   ],
+   "d_run25_task": [
+    7.617339449162541,
+    22.48912562355108
+   ],
+   "run50": 88.1619937694704,
+   "run50_pairs": 23433,
+   "stac_run50": 84.61571288354031,
+   "d_run50": 3.546280885930088,
+   "d_run50_scene": [
+    0.6477922825161078,
+    6.8507951203589705
+   ],
+   "d_run50_task": [
+    -0.8475811831589987,
+    9.868880759587327
+   ],
+   "paper": 89.7592356862262,
+   "stac_paper": 73.2150727494217,
+   "far_sd": 18.66395045773412,
+   "far_max": 47.25274725274725,
+   "fr_free": {
+    "primary": 12.717431127617688,
+    "primary_ci": [
+     2.320972169754854,
+     25.27856134753698
+    ],
+    "at5": 11.552637444775144,
+    "at5_ci": [
+     -1.422063321847321,
+     25.810615930582216
+    ],
+    "at10": 15.930741909717291,
+    "at10_ci": [
+     1.829441403434637,
+     27.267847214896545
+    ],
+    "level_mean": 51.884913365436
+   },
+   "fr_charged": {
+    "primary": -735.9423014132442,
+    "primary_ci": [
+     -1081.2884804138114,
+     -606.7001598294668
+    ],
+    "at5": -737.1070950960867,
+    "at5_ci": [
+     -1081.1857046543666,
+     -605.3227885342344
+    ],
+    "at10": -732.7289906311445,
+    "at10_ci": [
+     -1078.7536699397006,
+     -607.0732870145738
+    ],
+    "level_mean": -696.7748191754258
+   },
+   "charge_points": 748.6597325408618,
+   "breakeven_speedup": 58.86878608015749,
+   "rehearsal_calls_per_attempt": 143.13863636363635
+  },
+  "rim_disp_1mm_stac": {
+   "source": "disp_1mm",
+   "evidence": "stac",
+   "privileged": true,
+   "label": "1 mm twin, m = 1",
+   "n_eps": 1440,
+   "n_fail": 566,
+   "n_scenes": 320,
+   "n_tasks": 8,
+   "fits": {
+    "0": {
+     "kappa": 2.0,
+     "kappa_loglik": {
+      "0.25": -0.5824367100516751,
+      "0.5": -0.5087149911703424,
+      "1.0": -0.4738819693555542,
+      "2.0": -0.47235594744280957,
+      "4.0": -0.4882872555355639,
+      "8.0": -0.5066888845371729,
+      "16.0": -0.520593187391101,
+      "32.0": -0.5292700023866426,
+      "64.0": -0.5341706725247412
+     },
+     "a": 0.6739212385692358,
+     "b": 1.4120343558374584,
+     "c": -1.3073365070769538,
+     "task_prior": {
+      "nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket": 0.6372549019607843,
+      "nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate": 0.4411764705882353,
+      "nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate": 0.5294117647058824,
+      "nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket": 0.35294117647058826,
+      "nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it": 0.036585365853658534,
+      "nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it": 0.036585365853658534,
+      "nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove": 0.573170731707317,
+      "nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it": 0.2804878048780488
+     },
+     "pooled_rate": 0.37222222222222223
+    },
+    "1": {
+     "kappa": 2.0,
+     "kappa_loglik": {
+      "0.25": -0.6705183990216543,
+      "0.5": -0.5779147894412034,
+      "1.0": -0.527780076347483,
+      "2.0": -0.5150265225550373,
+      "4.0": -0.5235133116090713,
+      "8.0": -0.5373846542965026,
+      "16.0": -0.548679091765839,
+      "32.0": -0.5558859397029547,
+      "64.0": -0.5599692586011231
+     },
+     "a": 0.6377506083498715,
+     "b": 1.4308101547798941,
+     "c": -1.2637952722518344,
+     "task_prior": {
+      "nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket": 0.6176470588235294,
+      "nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate": 0.43137254901960786,
+      "nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate": 0.6176470588235294,
+      "nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket": 0.3431372549019608,
+      "nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it": 0.13414634146341464,
+      "nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it": 0.012195121951219513,
+      "nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove": 0.573170731707317,
+      "nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it": 0.5121951219512195
+     },
+     "pooled_rate": 0.41388888888888886
+    }
+   },
+   "run0": 69.10733549083064,
+   "run0_pairs": 25956,
+   "stac_run0": 50.0,
+   "d_run0": 19.107335490830636,
+   "d_run0_scene": [
+    14.801430611818066,
+    23.533691158654054
+   ],
+   "d_run0_task": [
+    15.2660837641466,
+    21.80965680837345
+   ],
+   "run25": 78.26706734473724,
+   "run25_pairs": 25956,
+   "stac_run25": 70.46155031591925,
+   "d_run25": 7.805517028817988,
+   "d_run25_scene": [
+    4.357116472857137,
+    11.458749331620561
+   ],
+   "d_run25_task": [
+    1.9918353131973416,
+    13.9297579496915
+   ],
+   "run50": 85.632,
+   "run50_pairs": 15625,
+   "stac_run50": 84.448,
+   "d_run50": 1.1840000000000117,
+   "d_run50_scene": [
+    -1.19378313967998,
+    3.7498839468877128
+   ],
+   "d_run50_task": [
+    -1.3524889492210117,
+    5.0761102025412015
+   ],
+   "paper": 84.810362425676,
+   "stac_paper": 73.25956288579621,
+   "far_sd": 16.792765821742442,
+   "far_max": 41.17647058823529,
+   "fr_free": {
+    "primary": 9.247346648254194,
+    "primary_ci": [
+     -1.8079061276231283,
+     14.6936222775754
+    ],
+    "at5": 8.484999999785003,
+    "at5_ci": [
+     -4.325785162727808,
+     17.532360555610097
+    ],
+    "at10": 5.303457662344655,
+    "at10_ci": [
+     -2.45648967173632,
+     14.991158896050457
+    ],
+    "level_mean": 45.560761621052414
+   },
+   "fr_charged": {
+    "primary": -166.30389010086242,
+    "primary_ci": [
+     -243.74786579711895,
+     -139.03465440704983
+    ],
+    "at5": -167.0662367493316,
+    "at5_ci": [
+     -242.8583374223804,
+     -140.82627553128003
+    ],
+    "at10": -170.24777908677197,
+    "at10_ci": [
+     -244.25297782825362,
+     -137.9980558415973
+    ],
+    "level_mean": -129.9904751280642
+   },
+   "charge_points": 175.5512367491166,
+   "breakeven_speedup": 18.98395760715415,
+   "rehearsal_calls_per_attempt": 34.50069444444444
+  },
+  "rim_disp_1mm_all_gbt": {
+   "source": "disp_1mm",
+   "evidence": "all_gbt",
+   "privileged": true,
+   "label": "1 mm twin, m = 1",
+   "n_eps": 1440,
+   "n_fail": 566,
+   "n_scenes": 320,
+   "n_tasks": 8,
+   "fits": {
+    "0": {
+     "kappa": 2.0,
+     "kappa_loglik": {
+      "0.25": -0.5824367100516751,
+      "0.5": -0.5087149911703424,
+      "1.0": -0.4738819693555542,
+      "2.0": -0.47235594744280957,
+      "4.0": -0.4882872555355639,
+      "8.0": -0.5066888845371729,
+      "16.0": -0.520593187391101,
+      "32.0": -0.5292700023866426,
+      "64.0": -0.5341706725247412
+     },
+     "a": 0.6185083635715795,
+     "b": 0.9776565943751189,
+     "c": 0.8490947984223677,
+     "task_prior": {
+      "nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket": 0.6372549019607843,
+      "nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate": 0.4411764705882353,
+      "nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate": 0.5294117647058824,
+      "nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket": 0.35294117647058826,
+      "nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it": 0.036585365853658534,
+      "nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it": 0.036585365853658534,
+      "nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove": 0.573170731707317,
+      "nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it": 0.2804878048780488
+     },
+     "pooled_rate": 0.37222222222222223
+    },
+    "1": {
+     "kappa": 2.0,
+     "kappa_loglik": {
+      "0.25": -0.6705183990216543,
+      "0.5": -0.5779147894412034,
+      "1.0": -0.527780076347483,
+      "2.0": -0.5150265225550373,
+      "4.0": -0.5235133116090713,
+      "8.0": -0.5373846542965026,
+      "16.0": -0.548679091765839,
+      "32.0": -0.5558859397029547,
+      "64.0": -0.5599692586011231
+     },
+     "a": 0.5911562965309229,
+     "b": 0.9943770496603136,
+     "c": 0.8035088308881966,
+     "task_prior": {
+      "nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket": 0.6176470588235294,
+      "nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate": 0.43137254901960786,
+      "nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate": 0.6176470588235294,
+      "nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket": 0.3431372549019608,
+      "nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it": 0.13414634146341464,
+      "nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it": 0.012195121951219513,
+      "nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove": 0.573170731707317,
+      "nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it": 0.5121951219512195
+     },
+     "pooled_rate": 0.41388888888888886
+    }
+   },
+   "run0": 69.10733549083064,
+   "run0_pairs": 25956,
+   "stac_run0": 50.0,
+   "d_run0": 19.107335490830636,
+   "d_run0_scene": [
+    14.801430611818066,
+    23.533691158654054
+   ],
+   "d_run0_task": [
+    15.2660837641466,
+    21.80965680837345
+   ],
+   "run25": 77.7411773770997,
+   "run25_pairs": 25956,
+   "stac_run25": 70.46155031591925,
+   "d_run25": 7.279627061180449,
+   "d_run25_scene": [
+    4.018025798197322,
+    10.75120086694665
+   ],
+   "d_run25_task": [
+    1.6046619834478928,
+    13.06549637996499
+   ],
+   "run50": 84.8064,
+   "run50_pairs": 15625,
+   "stac_run50": 84.448,
+   "d_run50": 0.35840000000000316,
+   "d_run50_scene": [
+    -2.39613528890952,
+    3.308929593443379
+   ],
+   "d_run50_task": [
+    -2.6035605112312448,
+    3.6624100171652416
+   ],
+   "paper": 84.69107950034834,
+   "stac_paper": 73.25956288579621,
+   "far_sd": 18.798952305943192,
+   "far_max": 52.94117647058824,
+   "fr_free": {
+    "primary": 7.706939714217843,
+    "primary_ci": [
+     -1.1082114942902324,
+     16.92641127720711
+    ],
+    "at5": -3.775949647329142,
+    "at5_ci": [
+     -4.294003703581755,
+     20.503437574220776
+    ],
+    "at10": 7.413286218829747,
+    "at10_ci": [
+     -1.4655565824364314,
+     17.903057352239863
+    ],
+    "level_mean": 44.020354687016074
+   },
+   "fr_charged": {
+    "primary": -167.84429703489877,
+    "primary_ci": [
+     -241.19010938751939,
+     -136.78195204677087
+    ],
+    "at5": -179.32718639644577,
+    "at5_ci": [
+     -241.82525390846502,
+     -136.9026802034367
+    ],
+    "at10": -168.13795053028684,
+    "at10_ci": [
+     -240.53416545413185,
+     -136.0509131420863
+    ],
+    "level_mean": -131.53088206210057
+   },
+   "charge_points": 175.5512367491166,
+   "breakeven_speedup": 22.77833267921609,
+   "rehearsal_calls_per_attempt": 34.50069444444444
+  },
+  "rim_disp_3mm_stac": {
+   "source": "disp_3mm",
+   "evidence": "stac",
+   "privileged": true,
+   "label": "3 mm twin, m = 1",
+   "n_eps": 1440,
+   "n_fail": 566,
+   "n_scenes": 320,
+   "n_tasks": 8,
+   "fits": {
+    "0": {
+     "kappa": 8.0,
+     "kappa_loglik": {
+      "0.25": -0.7955121724774676,
+      "0.5": -0.6672033330879419,
+      "1.0": -0.5843587164434284,
+      "2.0": -0.5439497828538821,
+      "4.0": -0.5314833462984576,
+      "8.0": -0.5312404436985005,
+      "16.0": -0.5339521809243556,
+      "32.0": -0.5363238707691399,
+      "64.0": -0.5378188456990941
+     },
+     "a": 0.1931159225437802,
+     "b": 1.4530132424446167,
+     "c": -1.4578528693764816,
+     "task_prior": {
+      "nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket": 0.6372549019607843,
+      "nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate": 0.4411764705882353,
+      "nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate": 0.5294117647058824,
+      "nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket": 0.35294117647058826,
+      "nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it": 0.036585365853658534,
+      "nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it": 0.036585365853658534,
+      "nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove": 0.573170731707317,
+      "nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it": 0.2804878048780488
+     },
+     "pooled_rate": 0.37222222222222223
+    },
+    "1": {
+     "kappa": 2.0,
+     "kappa_loglik": {
+      "0.25": -0.713246359776699,
+      "0.5": -0.6081646756633854,
+      "1.0": -0.5475707521136488,
+      "2.0": -0.5269417788880573,
+      "4.0": -0.5301854992286701,
+      "8.0": -0.5409341114962426,
+      "16.0": -0.5505109736664703,
+      "32.0": -0.5568164266597739,
+      "64.0": -0.5604381415233636
+     },
+     "a": 0.5083288608245132,
+     "b": 1.401795922660881,
+     "c": -1.3157816280370094,
+     "task_prior": {
+      "nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket": 0.6176470588235294,
+      "nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate": 0.43137254901960786,
+      "nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate": 0.6176470588235294,
+      "nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket": 0.3431372549019608,
+      "nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it": 0.13414634146341464,
+      "nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it": 0.012195121951219513,
+      "nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove": 0.573170731707317,
+      "nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it": 0.5121951219512195
+     },
+     "pooled_rate": 0.41388888888888886
+    }
+   },
+   "run0": 61.10147942672214,
+   "run0_pairs": 25956,
+   "stac_run0": 50.0,
+   "d_run0": 11.101479426722143,
+   "d_run0_scene": [
+    6.101196838761853,
+    15.929554566975472
+   ],
+   "d_run0_task": [
+    8.551038907644829,
+    14.458963712981829
+   ],
+   "run25": 72.81938665433812,
+   "run25_pairs": 25956,
+   "stac_run25": 70.46155031591925,
+   "d_run25": 2.3578363384188634,
+   "d_run25_scene": [
+    -0.4810317682568058,
+    5.339546789218822
+   ],
+   "d_run25_task": [
+    0.6652254261072766,
+    4.2731407350351684
+   ],
+   "run50": 85.4656,
+   "run50_pairs": 15625,
+   "stac_run50": 84.448,
+   "d_run50": 1.0176000000000016,
+   "d_run50_scene": [
+    -0.5566662534312797,
+    2.745397553837352
+   ],
+   "d_run50_task": [
+    -0.508959245118928,
+    3.5460673736766437
+   ],
+   "paper": 81.89086726179868,
+   "stac_paper": 73.25956288579621,
+   "far_sd": 18.50646709880615,
+   "far_max": 47.2972972972973,
+   "fr_free": {
+    "primary": 5.958132507852629,
+    "primary_ci": [
+     -3.18044071495479,
+     12.851089066856616
+    ],
+    "at5": 6.43555359212197,
+    "at5_ci": [
+     -6.491572780868047,
+     15.11964941526231
+    ],
+    "at10": 5.053739490656632,
+    "at10_ci": [
+     -3.958407686975505,
+     13.763808680503253
+    ],
+    "level_mean": 42.271547480650845
+   },
+   "fr_charged": {
+    "primary": -170.37755653808375,
+    "primary_ci": [
+     -254.09981438030772,
+     -144.85784607493724
+    ],
+    "at5": -169.9001354538144,
+    "at5_ci": [
+     -250.22829635114596,
+     -144.7104768330135
+    ],
+    "at10": -171.28194955527977,
+    "at10_ci": [
+     -255.58907656226407,
+     -143.97875345662564
+    ],
+    "level_mean": -134.06414156528552
+   },
+   "charge_points": 176.3356890459364,
+   "breakeven_speedup": 29.595798484429736,
+   "rehearsal_calls_per_attempt": 34.65486111111111
+  },
+  "rim_disp_3mm_all_gbt": {
+   "source": "disp_3mm",
+   "evidence": "all_gbt",
+   "privileged": true,
+   "label": "3 mm twin, m = 1",
+   "n_eps": 1440,
+   "n_fail": 566,
+   "n_scenes": 320,
+   "n_tasks": 8,
+   "fits": {
+    "0": {
+     "kappa": 8.0,
+     "kappa_loglik": {
+      "0.25": -0.7955121724774676,
+      "0.5": -0.6672033330879419,
+      "1.0": -0.5843587164434284,
+      "2.0": -0.5439497828538821,
+      "4.0": -0.5314833462984576,
+      "8.0": -0.5312404436985005,
+      "16.0": -0.5339521809243556,
+      "32.0": -0.5363238707691399,
+      "64.0": -0.5378188456990941
+     },
+     "a": 0.128484459325023,
+     "b": 1.008133098588241,
+     "c": 0.7633420850475964,
+     "task_prior": {
+      "nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket": 0.6372549019607843,
+      "nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate": 0.4411764705882353,
+      "nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate": 0.5294117647058824,
+      "nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket": 0.35294117647058826,
+      "nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it": 0.036585365853658534,
+      "nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it": 0.036585365853658534,
+      "nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove": 0.573170731707317,
+      "nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it": 0.2804878048780488
+     },
+     "pooled_rate": 0.37222222222222223
+    },
+    "1": {
+     "kappa": 2.0,
+     "kappa_loglik": {
+      "0.25": -0.713246359776699,
+      "0.5": -0.6081646756633854,
+      "1.0": -0.5475707521136488,
+      "2.0": -0.5269417788880573,
+      "4.0": -0.5301854992286701,
+      "8.0": -0.5409341114962426,
+      "16.0": -0.5505109736664703,
+      "32.0": -0.5568164266597739,
+      "64.0": -0.5604381415233636
+     },
+     "a": 0.4469052548894826,
+     "b": 0.9768140482348641,
+     "c": 0.7163717152361291,
+     "task_prior": {
+      "nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket": 0.6176470588235294,
+      "nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate": 0.43137254901960786,
+      "nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate": 0.6176470588235294,
+      "nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket": 0.3431372549019608,
+      "nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it": 0.13414634146341464,
+      "nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it": 0.012195121951219513,
+      "nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove": 0.573170731707317,
+      "nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it": 0.5121951219512195
+     },
+     "pooled_rate": 0.41388888888888886
+    }
+   },
+   "run0": 61.10147942672214,
+   "run0_pairs": 25956,
+   "stac_run0": 50.0,
+   "d_run0": 11.101479426722143,
+   "d_run0_scene": [
+    6.101196838761853,
+    15.929554566975472
+   ],
+   "d_run0_task": [
+    8.551038907644829,
+    14.458963712981829
+   ],
+   "run25": 73.06981044845122,
+   "run25_pairs": 25956,
+   "stac_run25": 70.46155031591925,
+   "d_run25": 2.608260132531967,
+   "d_run25_scene": [
+    -0.7970729511983456,
+    5.956415662484824
+   ],
+   "d_run25_task": [
+    -0.38771803693291845,
+    4.925000614245399
+   ],
+   "run50": 84.6208,
+   "run50_pairs": 15625,
+   "stac_run50": 84.448,
+   "d_run50": 0.1728000000000094,
+   "d_run50_scene": [
+    -1.9860027889942145,
+    2.2209339280513816
+   ],
+   "d_run50_task": [
+    -1.8058130459185395,
+    2.0719477690056185
+   ],
+   "paper": 82.94922476224421,
+   "stac_paper": 73.25956288579621,
+   "far_sd": 18.845258492915267,
+   "far_max": 45.88235294117647,
+   "fr_free": {
+    "primary": 8.422121298563594,
+    "primary_ci": [
+     -1.7459430360805226,
+     15.943247085438479
+    ],
+    "at5": 8.082597172873797,
+    "at5_ci": [
+     -3.7203079800569685,
+     19.64543362922321
+    ],
+    "at10": 8.190368500532564,
+    "at10_ci": [
+     -1.9082073945686706,
+     16.85055874252614
+    ],
+    "level_mean": 44.735536271361816
+   },
+   "fr_charged": {
+    "primary": -167.91356774737278,
+    "primary_ci": [
+     -250.89274349394918,
+     -140.1175825232344
+    ],
+    "at5": -168.2530918730626,
+    "at5_ci": [
+     -250.36927416390532,
+     -138.53162032760125
+    ],
+    "at10": -168.14532054540382,
+    "at10_ci": [
+     -251.9471341481533,
+     -140.93276566200754
+    ],
+    "level_mean": -131.60015277457458
+   },
+   "charge_points": 176.3356890459364,
+   "breakeven_speedup": 20.93720605472765,
+   "rehearsal_calls_per_attempt": 34.65486111111111
+  },
+  "rim_disp_10mm_subset_stac": {
+   "source": "disp_10mm_subset",
+   "evidence": "stac",
+   "privileged": true,
+   "label": "10 mm twin, m = 1 (GPU-1 SUBSET of scenes)",
+   "n_eps": 763,
+   "n_fail": 300,
+   "n_scenes": 170,
+   "n_tasks": 8,
+   "fits": {
+    "0": {
+     "kappa": 4.0,
+     "kappa_loglik": {
+      "0.25": -0.839141593548424,
+      "0.5": -0.6967013357157965,
+      "1.0": -0.605509314677018,
+      "2.0": -0.5623503514561317,
+      "4.0": -0.5508293002438946,
+      "8.0": -0.5528596394208074,
+      "16.0": -0.5576702611226478,
+      "32.0": -0.5614930546211907,
+      "64.0": -0.5638541803428404
+     },
+     "a": 0.8061114142770208,
+     "b": 1.501453674014511,
+     "c": -1.3182843613759874,
+     "task_prior": {
+      "nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate": 0.40425531914893614,
+      "nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate": 0.41935483870967744,
+      "nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket": 0.3116883116883117,
+      "nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket": 0.5,
+      "nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it": 0.029411764705882353,
+      "nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove": 0.5740740740740741,
+      "nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it": 0.32,
+      "nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it": 0.08823529411764706
+     },
+     "pooled_rate": 0.3422459893048128
+    },
+    "1": {
+     "kappa": 8.0,
+     "kappa_loglik": {
+      "0.25": -0.8903198767599558,
+      "0.5": -0.7363885294927505,
+      "1.0": -0.6336608944841643,
+      "2.0": -0.5798604015589133,
+      "4.0": -0.5597282398708825,
+      "8.0": -0.5557112913450523,
+      "16.0": -0.5567456298365676,
+      "32.0": -0.5583977919939704,
+      "64.0": -0.5595784323859332
+     },
+     "a": 0.2898388204257691,
+     "b": 1.2363380048690824,
+     "c": -1.2725962451125814,
+     "task_prior": {
+      "nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate": 0.40476190476190477,
+      "nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate": 0.582089552238806,
+      "nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket": 0.34615384615384615,
+      "nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket": 0.6153846153846154,
+      "nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove": 0.7222222222222222,
+      "nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it": 0.54,
+      "nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it": 0.15217391304347827,
+      "nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it": 0.023809523809523808
+     },
+     "pooled_rate": 0.442159383033419
+    }
+   },
+   "run0": 58.70199011281531,
+   "run0_pairs": 7889,
+   "stac_run0": 50.0,
+   "d_run0": 8.70199011281531,
+   "d_run0_scene": [
+    1.4376965174611955,
+    15.966445157061724
+   ],
+   "d_run0_task": [
+    2.4881190166106517,
+    12.871303356473073
+   ],
+   "run25": 70.36379769299025,
+   "run25_pairs": 7889,
+   "stac_run25": 67.39764228672836,
+   "d_run25": 2.9661554062618904,
+   "d_run25_scene": [
+    -0.5527473301783127,
+    6.666951532169457
+   ],
+   "d_run25_task": [
+    -2.11495199993938,
+    7.049266247379457
+   ],
+   "run50": 85.12645523885989,
+   "run50_pairs": 4982,
+   "stac_run50": 84.4439983942192,
+   "d_run50": 0.6824568446406971,
+   "d_run50_scene": [
+    -2.631745573304293,
+    3.8595055852610116
+   ],
+   "d_run50_task": [
+    -0.5190949316671208,
+    2.603555479749436
+   ],
+   "paper": 80.1182933209324,
+   "stac_paper": 67.6916816834273,
+   "far_sd": 28.242331351444193,
+   "far_max": 86.11111111111111,
+   "fr_free": {
+    "primary": 5.927229343620111,
+    "primary_ci": [
+     -7.526007335274508,
+     16.50605425424764
+    ],
+    "at5": 10.705947369033655,
+    "at5_ci": [
+     -8.354299342547094,
+     18.811746885337133
+    ],
+    "at10": -1.9627969684267157,
+    "at10_ci": [
+     -10.390129641945215,
+     18.7067167731449
+    ],
+    "level_mean": 35.860208963288315
+   },
+   "fr_charged": {
+    "primary": -185.3527706563799,
+    "primary_ci": [
+     -258.65037566687374,
+     -158.16142707662257
+    ],
+    "at5": -180.57405263096635,
+    "at5_ci": [
+     -261.3969357692544,
+     -154.3905721345002
+    ],
+    "at10": -193.24279696842672,
+    "at10_ci": [
+     -258.525542900405,
+     -157.94191284332737
+    ],
+    "level_mean": -155.41979103671167
+   },
+   "charge_points": 191.28,
+   "breakeven_speedup": 32.27140184914356,
+   "rehearsal_calls_per_attempt": 37.604193971166445
+  },
+  "rim_disp_10mm_subset_all_gbt": {
+   "source": "disp_10mm_subset",
+   "evidence": "all_gbt",
+   "privileged": true,
+   "label": "10 mm twin, m = 1 (GPU-1 SUBSET of scenes)",
+   "n_eps": 763,
+   "n_fail": 300,
+   "n_scenes": 170,
+   "n_tasks": 8,
+   "fits": {
+    "0": {
+     "kappa": 4.0,
+     "kappa_loglik": {
+      "0.25": -0.839141593548424,
+      "0.5": -0.6967013357157965,
+      "1.0": -0.605509314677018,
+      "2.0": -0.5623503514561317,
+      "4.0": -0.5508293002438946,
+      "8.0": -0.5528596394208074,
+      "16.0": -0.5576702611226478,
+      "32.0": -0.5614930546211907,
+      "64.0": -0.5638541803428404
+     },
+     "a": 0.6960472571611288,
+     "b": 1.0287768603346819,
+     "c": 0.9728308927421879,
+     "task_prior": {
+      "nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate": 0.40425531914893614,
+      "nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate": 0.41935483870967744,
+      "nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket": 0.3116883116883117,
+      "nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket": 0.5,
+      "nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it": 0.029411764705882353,
+      "nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove": 0.5740740740740741,
+      "nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it": 0.32,
+      "nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it": 0.08823529411764706
+     },
+     "pooled_rate": 0.3422459893048128
+    },
+    "1": {
+     "kappa": 8.0,
+     "kappa_loglik": {
+      "0.25": -0.8903198767599558,
+      "0.5": -0.7363885294927505,
+      "1.0": -0.6336608944841643,
+      "2.0": -0.5798604015589133,
+      "4.0": -0.5597282398708825,
+      "8.0": -0.5557112913450523,
+      "16.0": -0.5567456298365676,
+      "32.0": -0.5583977919939704,
+      "64.0": -0.5595784323859332
+     },
+     "a": 0.2097032230229285,
+     "b": 0.8648608958124808,
+     "c": 0.5293586550630635,
+     "task_prior": {
+      "nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate": 0.40476190476190477,
+      "nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate": 0.582089552238806,
+      "nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket": 0.34615384615384615,
+      "nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket": 0.6153846153846154,
+      "nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove": 0.7222222222222222,
+      "nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it": 0.54,
+      "nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it": 0.15217391304347827,
+      "nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it": 0.023809523809523808
+     },
+     "pooled_rate": 0.442159383033419
+    }
+   },
+   "run0": 58.70199011281531,
+   "run0_pairs": 7889,
+   "stac_run0": 50.0,
+   "d_run0": 8.70199011281531,
+   "d_run0_scene": [
+    1.4376965174611955,
+    15.966445157061724
+   ],
+   "d_run0_task": [
+    2.4881190166106517,
+    12.871303356473073
+   ],
+   "run25": 70.43985295981747,
+   "run25_pairs": 7889,
+   "stac_run25": 67.39764228672836,
+   "d_run25": 3.042210673089116,
+   "d_run25_scene": [
+    -1.376376243407062,
+    7.541738089281053
+   ],
+   "d_run25_task": [
+    -2.6755619067743583,
+    8.53663159721531
+   ],
+   "run50": 83.21959052589321,
+   "run50_pairs": 4982,
+   "stac_run50": 84.4439983942192,
+   "d_run50": -1.224407868325983,
+   "d_run50_scene": [
+    -6.0566223044352565,
+    3.1538153531646422
+   ],
+   "d_run50_task": [
+    -2.7825700433708813,
+    1.4800902667876925
+   ],
+   "paper": 80.53391850258676,
+   "stac_paper": 67.6916816834273,
+   "far_sd": 28.172450987894305,
+   "far_max": 83.33333333333334,
+   "fr_free": {
+    "primary": 9.967355227309508,
+    "primary_ci": [
+     -3.097336818594927,
+     18.896307516497476
+    ],
+    "at5": 14.692541667456684,
+    "at5_ci": [
+     -4.249205907526478,
+     22.17139707878079
+    ],
+    "at10": 8.414566666725129,
+    "at10_ci": [
+     -5.763517231878198,
+     21.210547942045988
+    ],
+    "level_mean": 39.90033484697771
+   },
+   "fr_charged": {
+    "primary": -181.31264477269048,
+    "primary_ci": [
+     -255.96296870482752,
+     -154.6208207313235
+    ],
+    "at5": -176.58745833254332,
+    "at5_ci": [
+     -253.7282705109784,
+     -152.97178307868452
+    ],
+    "at10": -182.86543333327486,
+    "at10_ci": [
+     -256.087393937355,
+     -154.01633083566423
+    ],
+    "level_mean": -151.3796651530223
+   },
+   "charge_points": 191.28,
+   "breakeven_speedup": 19.19064743232115,
+   "rehearsal_calls_per_attempt": 37.604193971166445
+  },
+  "rim_disp_3mm_m2_stac": {
+   "source": "disp_3mm_m2",
+   "evidence": "stac",
+   "privileged": true,
+   "label": "3 mm twin, m = 2 (campaign 4 + campaign 8 seed 2)",
+   "n_eps": 796,
+   "n_fail": 316,
+   "n_scenes": 227,
+   "n_tasks": 8,
+   "fits": {
+    "0": {
+     "kappa": 8.0,
+     "kappa_loglik": {
+      "0.25": -0.725361273391749,
+      "0.5": -0.6269343760155226,
+      "1.0": -0.5526070823654471,
+      "2.0": -0.5081015127451725,
+      "4.0": -0.4909890534520578,
+      "8.0": -0.49081436845825044,
+      "16.0": -0.4965346910493013,
+      "32.0": -0.502081406366947,
+      "64.0": -0.5058174224401708
+     },
+     "a": 0.2777061672149324,
+     "b": 1.4673592527816741,
+     "c": -1.4583108031522112,
+     "task_prior": {
+      "nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket": 0.7121212121212122,
+      "nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate": 0.5645161290322581,
+      "nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate": 0.6724137931034483,
+      "nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket": 0.30952380952380953,
+      "nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it": 0.06382978723404255,
+      "nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it": 0.03773584905660377,
+      "nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove": 0.5428571428571428,
+      "nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it": 0.2765957446808511
+     },
+     "pooled_rate": 0.4137055837563452
+    },
+    "1": {
+     "kappa": 4.0,
+     "kappa_loglik": {
+      "0.25": -0.6867135355200271,
+      "0.5": -0.6064806950205488,
+      "1.0": -0.5489263191293452,
+      "2.0": -0.5189796687615056,
+      "4.0": -0.5134992915814842,
+      "8.0": -0.521777446400183,
+      "16.0": -0.5331098174394279,
+      "32.0": -0.5421066949600659,
+      "64.0": -0.5478304926649211
+     },
+     "a": 0.5310163551022629,
+     "b": 1.4633066996932207,
+     "c": -1.3096148931850686,
+     "task_prior": {
+      "nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket": 0.6142857142857143,
+      "nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate": 0.4696969696969697,
+      "nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate": 0.5925925925925926,
+      "nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket": 0.3620689655172414,
+      "nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it": 0.1276595744680851,
+      "nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it": 0.02,
+      "nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove": 0.3684210526315789,
+      "nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it": 0.37142857142857144
+     },
+     "pooled_rate": 0.3805970149253731
+    }
+   },
+   "run0": 65.46086508753862,
+   "run0_pairs": 7768,
+   "stac_run0": 50.0,
+   "d_run0": 15.460865087538622,
+   "d_run0_scene": [
+    8.424800759048884,
+    22.307816067544362
+   ],
+   "d_run0_task": [
+    12.525620587565477,
+    17.661401462949215
+   ],
+   "run25": 74.16323377960865,
+   "run25_pairs": 7768,
+   "stac_run25": 68.79505664263645,
+   "d_run25": 5.368177136972193,
+   "d_run25_scene": [
+    1.780920382623305,
+    9.503979236696535
+   ],
+   "d_run25_task": [
+    1.5300775518759053,
+    8.596133586822207
+   ],
+   "run50": 86.9784502521779,
+   "run50_pairs": 4362,
+   "stac_run50": 85.8321870701513,
+   "d_run50": 1.146263182026587,
+   "d_run50_scene": [
+    -0.8183968558189239,
+    3.2755518830369748
+   ],
+   "d_run50_task": [
+    -0.36019841441200634,
+    4.961491954030413
+   ],
+   "paper": 84.21518151815181,
+   "stac_paper": 73.87986798679869,
+   "far_sd": 25.914743192600305,
+   "far_max": 69.23076923076923,
+   "fr_free": {
+    "primary": 5.029714545740329,
+    "primary_ci": [
+     -5.113854237809951,
+     13.780138436282686
+    ],
+    "at5": 3.1398734197716465,
+    "at5_ci": [
+     -8.112275120960646,
+     16.921857539032523
+    ],
+    "at10": 6.057153817018403,
+    "at10_ci": [
+     -7.782002482484379,
+     17.448862517566763
+    ],
+    "level_mean": 34.04602383287223
+   },
+   "fr_charged": {
+    "primary": -345.90066520109514,
+    "primary_ci": [
+     -554.9642845446257,
+     -273.8785752126806
+    ],
+    "at5": -347.7905063270638,
+    "at5_ci": [
+     -555.3807371429064,
+     -273.78303330505895
+    ],
+    "at10": -344.87322592981707,
+    "at10_ci": [
+     -559.6630995168023,
+     -271.8597340554146
+    ],
+    "level_mean": -316.8843559139632
+   },
+   "charge_points": 350.93037974683546,
+   "breakeven_speedup": 69.77143067573066,
+   "rehearsal_calls_per_attempt": 69.6570351758794
+  },
+  "rim_disp_3mm_m2_all_gbt": {
+   "source": "disp_3mm_m2",
+   "evidence": "all_gbt",
+   "privileged": true,
+   "label": "3 mm twin, m = 2 (campaign 4 + campaign 8 seed 2)",
+   "n_eps": 796,
+   "n_fail": 316,
+   "n_scenes": 227,
+   "n_tasks": 8,
+   "fits": {
+    "0": {
+     "kappa": 8.0,
+     "kappa_loglik": {
+      "0.25": -0.725361273391749,
+      "0.5": -0.6269343760155226,
+      "1.0": -0.5526070823654471,
+      "2.0": -0.5081015127451725,
+      "4.0": -0.4909890534520578,
+      "8.0": -0.49081436845825044,
+      "16.0": -0.4965346910493013,
+      "32.0": -0.502081406366947,
+      "64.0": -0.5058174224401708
+     },
+     "a": 0.2053793198311353,
+     "b": 1.0159884901281668,
+     "c": 0.7998030550227924,
+     "task_prior": {
+      "nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket": 0.7121212121212122,
+      "nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate": 0.5645161290322581,
+      "nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate": 0.6724137931034483,
+      "nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket": 0.30952380952380953,
+      "nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it": 0.06382978723404255,
+      "nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it": 0.03773584905660377,
+      "nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove": 0.5428571428571428,
+      "nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it": 0.2765957446808511
+     },
+     "pooled_rate": 0.4137055837563452
+    },
+    "1": {
+     "kappa": 4.0,
+     "kappa_loglik": {
+      "0.25": -0.6867135355200271,
+      "0.5": -0.6064806950205488,
+      "1.0": -0.5489263191293452,
+      "2.0": -0.5189796687615056,
+      "4.0": -0.5134992915814842,
+      "8.0": -0.521777446400183,
+      "16.0": -0.5331098174394279,
+      "32.0": -0.5421066949600659,
+      "64.0": -0.5478304926649211
+     },
+     "a": 0.44757912412804285,
+     "b": 1.0091031798634071,
+     "c": 0.7951546133470054,
+     "task_prior": {
+      "nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket": 0.6142857142857143,
+      "nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate": 0.4696969696969697,
+      "nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate": 0.5925925925925926,
+      "nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket": 0.3620689655172414,
+      "nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it": 0.1276595744680851,
+      "nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it": 0.02,
+      "nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove": 0.3684210526315789,
+      "nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it": 0.37142857142857144
+     },
+     "pooled_rate": 0.3805970149253731
+    }
+   },
+   "run0": 65.46086508753862,
+   "run0_pairs": 7768,
+   "stac_run0": 50.0,
+   "d_run0": 15.460865087538622,
+   "d_run0_scene": [
+    8.424800759048884,
+    22.307816067544362
+   ],
+   "d_run0_task": [
+    12.525620587565477,
+    17.661401462949215
+   ],
+   "run25": 75.05792996910402,
+   "run25_pairs": 7768,
+   "stac_run25": 68.79505664263645,
+   "d_run25": 6.26287332646757,
+   "d_run25_scene": [
+    2.2155470140277522,
+    10.58433060909245
+   ],
+   "d_run25_task": [
+    0.8158566546762477,
+    10.873459717933565
+   ],
+   "run50": 85.21320495185695,
+   "run50_pairs": 4362,
+   "stac_run50": 85.8321870701513,
+   "d_run50": -0.6189821182943547,
+   "d_run50_scene": [
+    -3.3183867056031118,
+    1.8020047006231679
+   ],
+   "d_run50_task": [
+    -2.723283218666323,
+    1.286827813820983
+   ],
+   "paper": 84.57623762376238,
+   "stac_paper": 73.87986798679869,
+   "far_sd": 23.336362394493296,
+   "far_max": 64.1025641025641,
+   "fr_free": {
+    "primary": 7.653265733809316,
+    "primary_ci": [
+     -4.879117835999883,
+     15.59877321224298
+    ],
+    "at5": 10.433544311672414,
+    "at5_ci": [
+     -7.9155935127864,
+     18.94446851920545
+    ],
+    "at10": 7.010740311824627,
+    "at10_ci": [
+     -6.02494852352546,
+     21.182895793334133
+    ],
+    "level_mean": 36.669575020941224
+   },
+   "fr_charged": {
+    "primary": -343.2771140130261,
+    "primary_ci": [
+     -555.1675820326637,
+     -272.7646270092755
+    ],
+    "at5": -340.496835435163,
+    "at5_ci": [
+     -557.9775474874635,
+     -273.0814193188439
+    ],
+    "at10": -343.9196394350108,
+    "at10_ci": [
+     -557.0657194850339,
+     -271.81303494986474
+    ],
+    "level_mean": -314.2608047258942
+   },
+   "charge_points": 350.93037974683546,
+   "breakeven_speedup": 45.853677626343746,
+   "rehearsal_calls_per_attempt": 69.6570351758794
+  },
+  "rim_disp_3mm_m1_on_m2set_stac": {
+   "source": "disp_3mm_m1_on_m2set",
+   "evidence": "stac",
+   "privileged": true,
+   "label": "3 mm twin, m = 1, on the m = 2 episode set",
+   "n_eps": 796,
+   "n_fail": 316,
+   "n_scenes": 227,
+   "n_tasks": 8,
+   "fits": {
+    "0": {
+     "kappa": 8.0,
+     "kappa_loglik": {
+      "0.25": -0.7830320488245964,
+      "0.5": -0.6521564412866058,
+      "1.0": -0.5659729723648604,
+      "2.0": -0.5220036227833454,
+      "4.0": -0.5065627487240697,
+      "8.0": -0.5043422645581591,
+      "16.0": -0.5059353016221994,
+      "32.0": -0.5077255168443164,
+      "64.0": -0.5089278393652084
+     },
+     "a": 0.14848469095913525,
+     "b": 1.4476728845483675,
+     "c": -1.4590115696451742,
+     "task_prior": {
+      "nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket": 0.7121212121212122,
+      "nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate": 0.5645161290322581,
+      "nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate": 0.6724137931034483,
+      "nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket": 0.30952380952380953,
+      "nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it": 0.06382978723404255,
+      "nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it": 0.03773584905660377,
+      "nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove": 0.5428571428571428,
+      "nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it": 0.2765957446808511
+     },
+     "pooled_rate": 0.4137055837563452
+    },
+    "1": {
+     "kappa": 2.0,
+     "kappa_loglik": {
+      "0.25": -0.6595844012545948,
+      "0.5": -0.5675810352886678,
+      "1.0": -0.5176227438008878,
+      "2.0": -0.5047927078794889,
+      "4.0": -0.5132076434506907,
+      "8.0": -0.5271323628375717,
+      "16.0": -0.5385575273090918,
+      "32.0": -0.5458920614893638,
+      "64.0": -0.5500653386217017
+     },
+     "a": 0.5376269860165486,
+     "b": 1.4687408511163333,
+     "c": -1.330461185905852,
+     "task_prior": {
+      "nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket": 0.6142857142857143,
+      "nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate": 0.4696969696969697,
+      "nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate": 0.5925925925925926,
+      "nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket": 0.3620689655172414,
+      "nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it": 0.1276595744680851,
+      "nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it": 0.02,
+      "nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove": 0.3684210526315789,
+      "nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it": 0.37142857142857144
+     },
+     "pooled_rate": 0.3805970149253731
+    }
+   },
+   "run0": 62.01725025746653,
+   "run0_pairs": 7768,
+   "stac_run0": 50.0,
+   "d_run0": 12.017250257466529,
+   "d_run0_scene": [
+    5.337086766270092,
+    18.690573775218137
+   ],
+   "d_run0_task": [
+    10.285563697980203,
+    15.189203932679812
+   ],
+   "run25": 70.85478887744593,
+   "run25_pairs": 7768,
+   "stac_run25": 68.79505664263645,
+   "d_run25": 2.0597322348094735,
+   "d_run25_scene": [
+    -1.2634315165353474,
+    5.469232659127767
+   ],
+   "d_run25_task": [
+    -0.00039891495133230714,
+    4.408586563379719
+   ],
+   "run50": 86.08436497019716,
+   "run50_pairs": 4362,
+   "stac_run50": 85.8321870701513,
+   "d_run50": 0.25217790004585083,
+   "d_run50_scene": [
+    -1.282369693121695,
+    2.0142966756870533
+   ],
+   "d_run50_task": [
+    -1.1243809541511058,
+    3.3283375469939758
+   ],
+   "paper": 83.54851485148515,
+   "stac_paper": 73.87986798679869,
+   "far_sd": 25.56784195221351,
+   "far_max": 69.23076923076923,
+   "fr_free": {
+    "primary": 6.320344313314133,
+    "primary_ci": [
+     -4.993808901677596,
+     13.026219784204283
+    ],
+    "at5": 1.982770747358483,
+    "at5_ci": [
+     -7.60042566454362,
+     17.18234248581307
+    ],
+    "at10": 9.456189380842552,
+    "at10_ci": [
+     -9.05671549844864,
+     17.531770485792755
+    ],
+    "level_mean": 35.336653600446034
+   },
+   "fr_charged": {
+    "primary": -169.8442126487112,
+    "primary_ci": [
+     -275.1176714699769,
+     -137.25409018593263
+    ],
+    "at5": -174.18178621466683,
+    "at5_ci": [
+     -272.96940308412223,
+     -136.7122033215749
+    ],
+    "at10": -166.70836758118278,
+    "at10_ci": [
+     -276.835652253919,
+     -135.37900758320643
+    ],
+    "level_mean": -140.82790336157927
+   },
+   "charge_points": 176.16455696202533,
+   "breakeven_speedup": 27.872620260723068,
+   "rehearsal_calls_per_attempt": 34.96733668341709
+  },
+  "rim_disp_3mm_m1_on_m2set_all_gbt": {
+   "source": "disp_3mm_m1_on_m2set",
+   "evidence": "all_gbt",
+   "privileged": true,
+   "label": "3 mm twin, m = 1, on the m = 2 episode set",
+   "n_eps": 796,
+   "n_fail": 316,
+   "n_scenes": 227,
+   "n_tasks": 8,
+   "fits": {
+    "0": {
+     "kappa": 8.0,
+     "kappa_loglik": {
+      "0.25": -0.7830320488245964,
+      "0.5": -0.6521564412866058,
+      "1.0": -0.5659729723648604,
+      "2.0": -0.5220036227833454,
+      "4.0": -0.5065627487240697,
+      "8.0": -0.5043422645581591,
+      "16.0": -0.5059353016221994,
+      "32.0": -0.5077255168443164,
+      "64.0": -0.5089278393652084
+     },
+     "a": 0.08167361955823978,
+     "b": 1.0062385015347366,
+     "c": 0.7764100799402758,
+     "task_prior": {
+      "nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket": 0.7121212121212122,
+      "nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate": 0.5645161290322581,
+      "nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate": 0.6724137931034483,
+      "nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket": 0.30952380952380953,
+      "nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it": 0.06382978723404255,
+      "nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it": 0.03773584905660377,
+      "nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove": 0.5428571428571428,
+      "nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it": 0.2765957446808511
+     },
+     "pooled_rate": 0.4137055837563452
+    },
+    "1": {
+     "kappa": 2.0,
+     "kappa_loglik": {
+      "0.25": -0.6595844012545948,
+      "0.5": -0.5675810352886678,
+      "1.0": -0.5176227438008878,
+      "2.0": -0.5047927078794889,
+      "4.0": -0.5132076434506907,
+      "8.0": -0.5271323628375717,
+      "16.0": -0.5385575273090918,
+      "32.0": -0.5458920614893638,
+      "64.0": -0.5500653386217017
+     },
+     "a": 0.4772831458450997,
+     "b": 1.012282438450178,
+     "c": 0.7897313465103828,
+     "task_prior": {
+      "nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket": 0.6142857142857143,
+      "nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate": 0.4696969696969697,
+      "nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate": 0.5925925925925926,
+      "nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket": 0.3620689655172414,
+      "nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it": 0.1276595744680851,
+      "nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it": 0.02,
+      "nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove": 0.3684210526315789,
+      "nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it": 0.37142857142857144
+     },
+     "pooled_rate": 0.3805970149253731
+    }
+   },
+   "run0": 62.01725025746653,
+   "run0_pairs": 7768,
+   "stac_run0": 50.0,
+   "d_run0": 12.017250257466529,
+   "d_run0_scene": [
+    5.337086766270092,
+    18.690573775218137
+   ],
+   "d_run0_task": [
+    10.285563697980203,
+    15.189203932679812
+   ],
+   "run25": 73.17842430484038,
+   "run25_pairs": 7768,
+   "stac_run25": 68.79505664263645,
+   "d_run25": 4.3833676622039235,
+   "d_run25_scene": [
+    0.4281124233302126,
+    8.594300646115123
+   ],
+   "d_run25_task": [
+    -0.2539683411768457,
+    8.510536372970789
+   ],
+   "run50": 84.98395231545163,
+   "run50_pairs": 4362,
+   "stac_run50": 85.8321870701513,
+   "d_run50": -0.8482347546996749,
+   "d_run50_scene": [
+    -3.4190163668773317,
+    1.4818651408996797
+   ],
+   "d_run50_task": [
+    -2.669702560755234,
+    0.7368896913045734
+   ],
+   "paper": 84.35181518151815,
+   "stac_paper": 73.87986798679869,
+   "far_sd": 22.07526893958553,
+   "far_max": 64.1025641025641,
+   "fr_free": {
+    "primary": 5.550982200071385,
+    "primary_ci": [
+     -4.217735028889522,
+     16.079604020104252
+    ],
+    "at5": 3.3273558388116484,
+    "at5_ci": [
+     -6.948016118679842,
+     19.0262683516824
+    ],
+    "at10": 7.285212886628223,
+    "at10_ci": [
+     -7.509380375627984,
+     20.956055727575965
+    ],
+    "level_mean": 34.56729148720329
+   },
+   "fr_charged": {
+    "primary": -170.61357476195394,
+    "primary_ci": [
+     -273.8721216613775,
+     -135.91221131873579
+    ],
+    "at5": -172.83720112321367,
+    "at5_ci": [
+     -274.8190391183694,
+     -133.2187432468894
+    ],
+    "at10": -168.8793440753971,
+    "at10_ci": [
+     -273.90121930323187,
+     -134.41256296805193
+    ],
+    "level_mean": -141.59726547482202
+   },
+   "charge_points": 176.16455696202533,
+   "breakeven_speedup": 31.735745245185598,
+   "rehearsal_calls_per_attempt": 34.96733668341709
+  },
+  "rim_geometry_pre_stac": {
+   "source": "geometry_pre",
+   "evidence": "stac",
+   "privileged": false,
+   "label": "scene-geometry predictor of Paper B (M6, signal b, out of fold), no simulator",
+   "n_eps": 1760,
+   "n_fail": 673,
+   "n_scenes": 320,
+   "n_tasks": 8,
+   "fits": {
+    "0": {
+     "kappa": null,
+     "kappa_loglik": null,
+     "a": 0.2637741407760884,
+     "b": 1.5080754207300267,
+     "c": -1.4783240870252499,
+     "task_prior": {
+      "nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket": 0.6475409836065574,
+      "nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it": 0.0392156862745098,
+      "nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it": 0.0392156862745098,
+      "nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate": 0.4344262295081967,
+      "nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate": 0.5163934426229508,
+      "nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket": 0.3524590163934426,
+      "nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove": 0.5392156862745098,
+      "nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it": 0.27450980392156865
+     },
+     "pooled_rate": 0.36477272727272725
+    },
+    "1": {
+     "kappa": null,
+     "kappa_loglik": null,
+     "a": 0.036850402962806623,
+     "b": 1.4149286291700414,
+     "c": -1.3762933812702367,
+     "task_prior": {
+      "nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket": 0.6229508196721312,
+      "nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it": 0.12745098039215685,
+      "nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it": 0.00980392156862745,
+      "nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate": 0.4262295081967213,
+      "nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate": 0.5983606557377049,
+      "nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket": 0.3360655737704918,
+      "nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove": 0.5490196078431373,
+      "nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it": 0.47058823529411764
+     },
+     "pooled_rate": 0.4
+    }
+   },
+   "run0": 53.57376021727209,
+   "run0_pairs": 38293,
+   "stac_run0": 50.0,
+   "d_run0": 3.5737602172720884,
+   "d_run0_scene": [
+    -2.500262828653485,
+    9.502973319585415
+   ],
+   "d_run0_task": [
+    -2.512175067247541,
+    10.676144945033888
+   ],
+   "run25": 70.80406340584442,
+   "run25_pairs": 38293,
+   "stac_run25": 70.1694826730734,
+   "d_run25": 0.6345807327710133,
+   "d_run25_scene": [
+    -0.6471457664469604,
+    2.1207564963398524
+   ],
+   "d_run25_task": [
+    -0.434241213464286,
+    2.177218465918287
+   ],
+   "run50": 85.02112405581872,
+   "run50_pairs": 23433,
+   "stac_run50": 84.61571288354031,
+   "d_run50": 0.40541117227840573,
+   "d_run50_scene": [
+    -0.35843008757386163,
+    1.25112174725811
+   ],
+   "d_run50_task": [
+    0.011451096089975368,
+    1.4708573180123306
+   ],
+   "paper": 81.2420098824238,
+   "stac_paper": 73.2150727494217,
+   "far_sd": 20.347882509290574,
+   "far_max": 48.275862068965516,
+   "fr_free": {
+    "primary": 2.5703855750008673,
+    "primary_ci": [
+     -4.435731517528245,
+     12.097732462368926
+    ],
+    "at5": 2.714004457837227,
+    "at5_ci": [
+     -7.87533988274811,
+     14.933166725440358
+    ],
+    "at10": 4.090680447439041,
+    "at10_ci": [
+     -4.663656840321222,
+     12.130348678829812
+    ],
+    "level_mean": 41.737867812819175
+   },
+   "fr_charged": {
+    "primary": 2.5703855750008673,
+    "primary_ci": [
+     -4.435731517528245,
+     12.097732462368926
+    ],
+    "at5": 2.714004457837227,
+    "at5_ci": [
+     -7.87533988274811,
+     14.933166725440358
+    ],
+    "at10": 4.090680447439041,
+    "at10_ci": [
+     -4.663656840321222,
+     12.130348678829812
+    ],
+    "level_mean": 41.737867812819175
+   },
+   "charge_points": 0.0,
+   "breakeven_speedup": null,
+   "rehearsal_calls_per_attempt": 0.0
+  },
+  "rim_geometry_pre_all_gbt": {
+   "source": "geometry_pre",
+   "evidence": "all_gbt",
+   "privileged": false,
+   "label": "scene-geometry predictor of Paper B (M6, signal b, out of fold), no simulator",
+   "n_eps": 1760,
+   "n_fail": 673,
+   "n_scenes": 320,
+   "n_tasks": 8,
+   "fits": {
+    "0": {
+     "kappa": null,
+     "kappa_loglik": null,
+     "a": 0.22752158437461298,
+     "b": 1.0471002749016414,
+     "c": 0.8363765144519492,
+     "task_prior": {
+      "nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket": 0.6475409836065574,
+      "nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it": 0.0392156862745098,
+      "nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it": 0.0392156862745098,
+      "nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate": 0.4344262295081967,
+      "nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate": 0.5163934426229508,
+      "nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket": 0.3524590163934426,
+      "nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove": 0.5392156862745098,
+      "nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it": 0.27450980392156865
+     },
+     "pooled_rate": 0.36477272727272725
+    },
+    "1": {
+     "kappa": null,
+     "kappa_loglik": null,
+     "a": -0.02944118697632197,
+     "b": 0.9906953106759466,
+     "c": 0.6680377085183492,
+     "task_prior": {
+      "nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket": 0.6229508196721312,
+      "nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it": 0.12745098039215685,
+      "nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it": 0.00980392156862745,
+      "nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate": 0.4262295081967213,
+      "nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate": 0.5983606557377049,
+      "nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket": 0.3360655737704918,
+      "nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove": 0.5490196078431373,
+      "nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it": 0.47058823529411764
+     },
+     "pooled_rate": 0.4
+    }
+   },
+   "run0": 47.46037134724362,
+   "run0_pairs": 38293,
+   "stac_run0": 50.0,
+   "d_run0": -2.5396286527563774,
+   "d_run0_scene": [
+    -8.894032948964671,
+    3.812995771550362
+   ],
+   "d_run0_task": [
+    -5.092144361008727,
+    0.23335702440179773
+   ],
+   "run25": 71.05476196693913,
+   "run25_pairs": 38293,
+   "stac_run25": 70.1694826730734,
+   "d_run25": 0.8852792938657217,
+   "d_run25_scene": [
+    -2.30302479174059,
+    3.634489031928043
+   ],
+   "d_run25_task": [
+    -2.629437804484242,
+    4.65066874799594
+   ],
+   "run50": 83.04954551273845,
+   "run50_pairs": 23433,
+   "stac_run50": 84.61571288354031,
+   "d_run50": -1.566167370801864,
+   "d_run50_scene": [
+    -3.653917439124251,
+    0.2774843069480361
+   ],
+   "d_run50_task": [
+    -4.220894614145391,
+    0.7986091276339964
+   ],
+   "paper": 82.3411215592877,
+   "stac_paper": 73.2150727494217,
+   "far_sd": 18.483309609662555,
+   "far_max": 51.64835164835166,
+   "fr_free": {
+    "primary": 7.132287419046219,
+    "primary_ci": [
+     -2.334581389996628,
+     15.28493338878146
+    ],
+    "at5": 7.340431970564936,
+    "at5_ci": [
+     -6.104483420693495,
+     18.565128338402612
+    ],
+    "at10": 5.032619526267503,
+    "at10_ci": [
+     -2.8184440556064416,
+     15.287651694570464
+    ],
+    "level_mean": 46.29976965686453
+   },
+   "fr_charged": {
+    "primary": 7.132287419046219,
+    "primary_ci": [
+     -2.334581389996628,
+     15.28493338878146
+    ],
+    "at5": 7.340431970564936,
+    "at5_ci": [
+     -6.104483420693495,
+     18.565128338402612
+    ],
+    "at10": 5.032619526267503,
+    "at10_ci": [
+     -2.8184440556064416,
+     15.287651694570464
+    ],
+    "level_mean": 46.29976965686453
+   },
+   "charge_points": 0.0,
+   "breakeven_speedup": null,
+   "rehearsal_calls_per_attempt": 0.0
+  }
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "tag": "c3_smoke_B",
+ "status": "completeness unknown, 20 episodes",
+ "n_present": 20,
+ "n_planned": null,
+ "complete": null,
+ "n_missing": null,
+ "n_error_records_skipped": 0,
+ "n_unparsable_lines": 0,
+ "by_task_id": {
+  "0": 2,
+  "1": 2,
+  "2": 2,
+  "3": 2,
+  "4": 2,
+  "5": 2,
+  "6": 2,
+  "7": 2,
+  "8": 2,
+  "9": 2
+ },
+ "origin": "<WAM_ROOT>/data/c3_smoke_B_nas8",
+ "checked": "2026-11-20 17:55 CST"
+}

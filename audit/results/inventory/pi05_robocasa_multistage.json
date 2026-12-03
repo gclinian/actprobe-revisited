@@ -1,0 +1,402 @@
+{
+ "benchmark": "pi05_robocasa_multistage",
+ "n_tasks": 5,
+ "n_episodes": 250,
+ "n_fail": 128,
+ "success_rate": 0.488,
+ "n_features_raw": 10,
+ "per_task": {
+  "ArrangeVegetables": {
+   "n": 50,
+   "n_succ": 36,
+   "n_fail": 14,
+   "succ_rate": 0.72,
+   "max_len": 113,
+   "fail_at_max": 1,
+   "succ_len": {
+    "n": 36,
+    "min": 27,
+    "p25": 32.75,
+    "median": 34.5,
+    "mean": 36.44,
+    "p75": 39.0,
+    "max": 56
+   },
+   "fail_len": {
+    "n": 14,
+    "min": 54,
+    "p25": 63.25,
+    "median": 71.0,
+    "mean": 74.07,
+    "p75": 80.0,
+    "max": 113
+   }
+  },
+  "MicrowaveThawing": {
+   "n": 50,
+   "n_succ": 9,
+   "n_fail": 41,
+   "succ_rate": 0.18,
+   "max_len": 90,
+   "fail_at_max": 1,
+   "succ_len": {
+    "n": 9,
+    "min": 32,
+    "p25": 34.0,
+    "median": 34.0,
+    "mean": 37.56,
+    "p75": 35.0,
+    "max": 64
+   },
+   "fail_len": {
+    "n": 41,
+    "min": 61,
+    "p25": 66.0,
+    "median": 71.0,
+    "mean": 71.27,
+    "p75": 74.0,
+    "max": 90
+   }
+  },
+  "RestockPantry": {
+   "n": 50,
+   "n_succ": 35,
+   "n_fail": 15,
+   "succ_rate": 0.7,
+   "max_len": 82,
+   "fail_at_max": 1,
+   "succ_len": {
+    "n": 35,
+    "min": 26,
+    "p25": 30.0,
+    "median": 32.0,
+    "mean": 33.66,
+    "p75": 35.0,
+    "max": 65
+   },
+   "fail_len": {
+    "n": 15,
+    "min": 55,
+    "p25": 59.0,
+    "median": 63.0,
+    "mean": 65.33,
+    "p75": 71.5,
+    "max": 82
+   }
+  },
+  "PrepareCoffee": {
+   "n": 50,
+   "n_succ": 16,
+   "n_fail": 34,
+   "succ_rate": 0.32,
+   "max_len": 91,
+   "fail_at_max": 1,
+   "succ_len": {
+    "n": 16,
+    "min": 23,
+    "p25": 24.75,
+    "median": 26.0,
+    "mean": 29.62,
+    "p75": 28.0,
+    "max": 54
+   },
+   "fail_len": {
+    "n": 34,
+    "min": 45,
+    "p25": 52.25,
+    "median": 55.5,
+    "mean": 60.24,
+    "p75": 60.5,
+    "max": 91
+   }
+  },
+  "PreSoakPan": {
+   "n": 50,
+   "n_succ": 26,
+   "n_fail": 24,
+   "succ_rate": 0.52,
+   "max_len": 143,
+   "fail_at_max": 1,
+   "succ_len": {
+    "n": 26,
+    "min": 47,
+    "p25": 53.0,
+    "median": 57.0,
+    "mean": 59.35,
+    "p75": 61.0,
+    "max": 91
+   },
+   "fail_len": {
+    "n": 24,
+    "min": 91,
+    "p25": 104.25,
+    "median": 116.0,
+    "mean": 114.5,
+    "p75": 122.75,
+    "max": 143
+   }
+  }
+ },
+ "len_success": {
+  "n": 122,
+  "min": 23,
+  "p25": 31.0,
+  "median": 34.5,
+  "mean": 39.71,
+  "p75": 49.0,
+  "max": 91
+ },
+ "len_failure": {
+  "n": 128,
+  "min": 45,
+  "p25": 60.0,
+  "median": 71.0,
+  "mean": 76.05,
+  "p75": 84.25,
+  "max": 143
+ },
+ "len_failure_counts_top": [
+  [
+   71,
+   9
+  ],
+  [
+   61,
+   5
+  ],
+  [
+   72,
+   5
+  ],
+  [
+   65,
+   5
+  ],
+  [
+   54,
+   4
+  ],
+  [
+   64,
+   4
+  ],
+  [
+   73,
+   4
+  ],
+  [
+   58,
+   4
+  ]
+ ],
+ "len_success_counts_top": [
+  [
+   34,
+   13
+  ],
+  [
+   32,
+   9
+  ],
+  [
+   35,
+   8
+  ],
+  [
+   30,
+   8
+  ],
+  [
+   31,
+   6
+  ]
+ ],
+ "paper_feat_idx": [
+  0,
+  4
+ ],
+ "paper_feat_names": [
+  "action_norm",
+  "chunk_mse"
+ ],
+ "episodes_with_last_step_both_feats_zero": 0,
+ "first_step_tce_zero_frac": 1.0,
+ "n_unique_instructions": 19,
+ "instructions_per_task": {
+  "ArrangeVegetables": 1,
+  "MicrowaveThawing": 15,
+  "RestockPantry": 1,
+  "PrepareCoffee": 1,
+  "PreSoakPan": 1
+ },
+ "partitions": [
+  {
+   "split": "allseen",
+   "run": "run_1",
+   "reference_auc": 84.28030303030303,
+   "train": {
+    "n": 170,
+    "n_fail": 86,
+    "n_succ": 84,
+    "tasks": 5
+   },
+   "val": {
+    "n": 34,
+    "n_fail": 18,
+    "n_succ": 16,
+    "tasks": 5
+   },
+   "test": {
+    "n": 46,
+    "n_fail": 24,
+    "n_succ": 22,
+    "tasks": 5
+   },
+   "taskmax_cutoff_steps": {
+    "n": 46,
+    "min": 16,
+    "p25": 21.0,
+    "median": 23.0,
+    "mean": 24.8,
+    "p75": 29.0,
+    "max": 34
+   },
+   "test_task_max_vs_cohort_max": {
+    "ArrangeVegetables": [
+     113,
+     113
+    ],
+    "MicrowaveThawing": [
+     90,
+     90
+    ],
+    "PreSoakPan": [
+     136,
+     143
+    ],
+    "PrepareCoffee": [
+     84,
+     91
+    ],
+    "RestockPantry": [
+     63,
+     82
+    ]
+   },
+   "frac_test_eps_shorter_than_cutoff_target": 0.0,
+   "matches_repo_split_fn_seed": null
+  },
+  {
+   "split": "allseen",
+   "run": "run_2",
+   "reference_auc": 82.38636363636364,
+   "train": {
+    "n": 170,
+    "n_fail": 86,
+    "n_succ": 84,
+    "tasks": 5
+   },
+   "val": {
+    "n": 34,
+    "n_fail": 18,
+    "n_succ": 16,
+    "tasks": 5
+   },
+   "test": {
+    "n": 46,
+    "n_fail": 24,
+    "n_succ": 22,
+    "tasks": 5
+   },
+   "taskmax_cutoff_steps": {
+    "n": 46,
+    "min": 18,
+    "p25": 19.0,
+    "median": 22.0,
+    "mean": 23.67,
+    "p75": 22.0,
+    "max": 36
+   },
+   "test_task_max_vs_cohort_max": {
+    "ArrangeVegetables": [
+     86,
+     113
+    ],
+    "MicrowaveThawing": [
+     76,
+     90
+    ],
+    "PreSoakPan": [
+     143,
+     143
+    ],
+    "PrepareCoffee": [
+     85,
+     91
+    ],
+    "RestockPantry": [
+     72,
+     82
+    ]
+   },
+   "frac_test_eps_shorter_than_cutoff_target": 0.0,
+   "matches_repo_split_fn_seed": null
+  },
+  {
+   "split": "allseen",
+   "run": "run_3",
+   "reference_auc": 82.1969696969697,
+   "train": {
+    "n": 170,
+    "n_fail": 86,
+    "n_succ": 84,
+    "tasks": 5
+   },
+   "val": {
+    "n": 34,
+    "n_fail": 18,
+    "n_succ": 16,
+    "tasks": 5
+   },
+   "test": {
+    "n": 46,
+    "n_fail": 24,
+    "n_succ": 22,
+    "tasks": 5
+   },
+   "taskmax_cutoff_steps": {
+    "n": 46,
+    "min": 18,
+    "p25": 20.0,
+    "median": 23.0,
+    "mean": 25.43,
+    "p75": 29.0,
+    "max": 36
+   },
+   "test_task_max_vs_cohort_max": {
+    "ArrangeVegetables": [
+     113,
+     113
+    ],
+    "MicrowaveThawing": [
+     78,
+     90
+    ],
+    "PreSoakPan": [
+     143,
+     143
+    ],
+    "PrepareCoffee": [
+     91,
+     91
+    ],
+    "RestockPantry": [
+     72,
+     82
+    ]
+   },
+   "frac_test_eps_shorter_than_cutoff_target": 0.0,
+   "matches_repo_split_fn_seed": null
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+section,label,statistic,value,lo,hi,n
+main,campaign2: GPU-0 original vs GPU-1 re-run (all checked pairs),ss,718,,,1030
+main,campaign2: GPU-0 original vs GPU-1 re-run (all checked pairs),sf,2,,,1030
+main,campaign2: GPU-0 original vs GPU-1 re-run (all checked pairs),fs,2,,,1030
+main,campaign2: GPU-0 original vs GPU-1 re-run (all checked pairs),ff,308,,,1030
+main,campaign2: GPU-0 original vs GPU-1 re-run (all checked pairs),k_differ,4,,,1030
+main,campaign2: GPU-0 original vs GPU-1 re-run (all checked pairs),T_identical,1010,,,1030
+main,campaign2: GPU-0 original vs GPU-1 re-run (all checked pairs),dT_mean,-0.1262135922330097,,,1030
+main,campaign2: GPU-0 original vs GPU-1 re-run (all checked pairs),dT_median,0.0,,,1030
+main,campaign2: GPU-0 original vs GPU-1 re-run (all checked pairs),absdT_mean,0.4446601941747573,,,1030
+main,campaign2: GPU-0 original vs GPU-1 re-run (all checked pairs),absdT_both_success_mean,0.20473537604456823,,,1030
+main,campaign2: GPU-0 original vs GPU-1 re-run (all checked pairs),fc_zero,1029,,,1030
+main,campaign2: GPU-0 original vs GPU-1 re-run (all checked pairs),fc_allrows_zero,1029,,,1030
+main,campaign2: GPU-0 original vs GPU-1 re-run (all checked pairs),all_chunks_identical,971,,,1030
+main,campaign2: GPU-0 original vs GPU-1 re-run (all checked pairs),scene_not_identical,0,,,1030
+main,campaign2: GPU-0 original vs GPU-1 re-run (all checked pairs),share_outcome_differs,0.003883495145631068,0.0015112204160466318,0.009942623671526969,1030
+main,campaign2: GPU-0 original vs GPU-1 re-run (all checked pairs),first_chunk_exec_maxdiff_q50,0.0,,,1030
+main,campaign2: GPU-0 original vs GPU-1 re-run (all checked pairs),first_chunk_exec_maxdiff_q75,0.0,,,1030
+main,campaign2: GPU-0 original vs GPU-1 re-run (all checked pairs),first_chunk_exec_maxdiff_q90,0.0,,,1030
+main,campaign2: GPU-0 original vs GPU-1 re-run (all checked pairs),first_chunk_exec_maxdiff_q99,0.0,,,1030
+main,campaign2: GPU-0 original vs GPU-1 re-run (all checked pairs),first_chunk_exec_maxdiff_q100,0.00408935546875,,,1030
+yardstick,"(b) this agent's repeat test (_rr_validate, GPU 1 re-run vs GPU 1 re-run)",ss,2,,,2
+yardstick,"(b) this agent's repeat test (_rr_validate, GPU 1 re-run vs GPU 1 re-run)",sf,0,,,2
+yardstick,"(b) this agent's repeat test (_rr_validate, GPU 1 re-run vs GPU 1 re-run)",fs,0,,,2
+yardstick,"(b) this agent's repeat test (_rr_validate, GPU 1 re-run vs GPU 1 re-run)",ff,0,,,2
+yardstick,"(b) this agent's repeat test (_rr_validate, GPU 1 re-run vs GPU 1 re-run)",k_differ,0,,,2
+yardstick,"(b) this agent's repeat test (_rr_validate, GPU 1 re-run vs GPU 1 re-run)",T_identical,1,,,2
+yardstick,"(b) this agent's repeat test (_rr_validate, GPU 1 re-run vs GPU 1 re-run)",dT_mean,-3.0,,,2
+yardstick,"(b) this agent's repeat test (_rr_validate, GPU 1 re-run vs GPU 1 re-run)",dT_median,-3.0,,,2
+yardstick,"(b) this agent's repeat test (_rr_validate, GPU 1 re-run vs GPU 1 re-run)",absdT_mean,3.0,,,2
+yardstick,"(b) this agent's repeat test (_rr_validate, GPU 1 re-run vs GPU 1 re-run)",absdT_both_success_mean,3.0,,,2
+yardstick,"(b) this agent's repeat test (_rr_validate, GPU 1 re-run vs GPU 1 re-run)",fc_zero,2,,,2
+yardstick,"(b) this agent's repeat test (_rr_validate, GPU 1 re-run vs GPU 1 re-run)",fc_allrows_zero,2,,,2
+yardstick,"(b) this agent's repeat test (_rr_validate, GPU 1 re-run vs GPU 1 re-run)",all_chunks_identical,1,,,2
+yardstick,"(b) this agent's repeat test (_rr_validate, GPU 1 re-run vs GPU 1 re-run)",scene_not_identical,0,,,2
+yardstick,"(b) this agent's repeat test (_rr_validate, GPU 1 re-run vs GPU 1 re-run)",share_outcome_differs,0.0,0.0,0.6576197760453506,2
+yardstick,"(b) this agent's repeat test (_rr_validate, GPU 1 re-run vs GPU 1 re-run)",first_chunk_exec_maxdiff_q50,0.0,,,2
+yardstick,"(b) this agent's repeat test (_rr_validate, GPU 1 re-run vs GPU 1 re-run)",first_chunk_exec_maxdiff_q75,0.0,,,2
+yardstick,"(b) this agent's repeat test (_rr_validate, GPU 1 re-run vs GPU 1 re-run)",first_chunk_exec_maxdiff_q90,0.0,,,2
+yardstick,"(b) this agent's repeat test (_rr_validate, GPU 1 re-run vs GPU 1 re-run)",first_chunk_exec_maxdiff_q99,0.0,,,2
+yardstick,"(b) this agent's repeat test (_rr_validate, GPU 1 re-run vs GPU 1 re-run)",first_chunk_exec_maxdiff_q100,0.0,,,2
+yardstick,(c) earlier GPU-1 validation re-runs of GPU-1 campaign keys,ss,8,,,9
+yardstick,(c) earlier GPU-1 validation re-runs of GPU-1 campaign keys,sf,0,,,9
+yardstick,(c) earlier GPU-1 validation re-runs of GPU-1 campaign keys,fs,0,,,9
+yardstick,(c) earlier GPU-1 validation re-runs of GPU-1 campaign keys,ff,1,,,9
+yardstick,(c) earlier GPU-1 validation re-runs of GPU-1 campaign keys,k_differ,0,,,9
+yardstick,(c) earlier GPU-1 validation re-runs of GPU-1 campaign keys,T_identical,9,,,9
+yardstick,(c) earlier GPU-1 validation re-runs of GPU-1 campaign keys,dT_mean,0.0,,,9
+yardstick,(c) earlier GPU-1 validation re-runs of GPU-1 campaign keys,dT_median,0.0,,,9
+yardstick,(c) earlier GPU-1 validation re-runs of GPU-1 campaign keys,absdT_mean,0.0,,,9
+yardstick,(c) earlier GPU-1 validation re-runs of GPU-1 campaign keys,absdT_both_success_mean,0.0,,,9
+yardstick,(c) earlier GPU-1 validation re-runs of GPU-1 campaign keys,fc_zero,9,,,9
+yardstick,(c) earlier GPU-1 validation re-runs of GPU-1 campaign keys,fc_allrows_zero,9,,,9
+yardstick,(c) earlier GPU-1 validation re-runs of GPU-1 campaign keys,all_chunks_identical,9,,,9
+yardstick,(c) earlier GPU-1 validation re-runs of GPU-1 campaign keys,scene_not_identical,0,,,9
+yardstick,(c) earlier GPU-1 validation re-runs of GPU-1 campaign keys,share_outcome_differs,0.0,0.0,0.299145051727044,9
+yardstick,(c) earlier GPU-1 validation re-runs of GPU-1 campaign keys,first_chunk_exec_maxdiff_q50,0.0,,,9
+yardstick,(c) earlier GPU-1 validation re-runs of GPU-1 campaign keys,first_chunk_exec_maxdiff_q75,0.0,,,9
+yardstick,(c) earlier GPU-1 validation re-runs of GPU-1 campaign keys,first_chunk_exec_maxdiff_q90,0.0,,,9
+yardstick,(c) earlier GPU-1 validation re-runs of GPU-1 campaign keys,first_chunk_exec_maxdiff_q99,0.0,,,9
+yardstick,(c) earlier GPU-1 validation re-runs of GPU-1 campaign keys,first_chunk_exec_maxdiff_q100,0.0,,,9
+per_task,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,fail_before,0.06666666666666667,,,90
+per_task,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,fail_after,0.06666666666666667,,,90
+per_task,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,diff_after_minus_before,0.0,0.0,0.0,90
+per_task,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,fail_before,0.03,,,100
+per_task,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,fail_after,0.03,,,100
+per_task,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,diff_after_minus_before,0.0,0.0,0.0,100
+per_task,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,fail_before,0.3125,,,80
+per_task,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,fail_after,0.3125,,,80
+per_task,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,diff_after_minus_before,0.0,0.0,0.0,80
+per_task,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,fail_before,0.575,,,120
+per_task,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,fail_after,0.575,,,120
+per_task,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,diff_after_minus_before,0.0,-0.034782608695652195,0.042381935390409915,120
+per_task,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,fail_before,0.2916666666666667,,,120
+per_task,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,fail_after,0.2916666666666667,,,120
+per_task,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,diff_after_minus_before,0.0,0.0,0.0,120
+per_task,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,fail_before,0.6090909090909091,,,110
+per_task,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,fail_after,0.6090909090909091,,,110
+per_task,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,diff_after_minus_before,0.0,0.0,0.0,110
+per_task,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,fail_before,0.12727272727272726,,,110
+per_task,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,fail_after,0.12727272727272726,,,110
+per_task,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,diff_after_minus_before,0.0,0.0,0.0,110
+per_task,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,fail_before,0.42857142857142855,,,70
+per_task,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,fail_after,0.42857142857142855,,,70
+per_task,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,diff_after_minus_before,0.0,0.0,0.0,70
+per_task,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,fail_before,0.5666666666666667,,,90
+per_task,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,fail_after,0.5666666666666667,,,90
+per_task,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,diff_after_minus_before,0.0,0.0,0.0,90
+per_task,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,fail_before,0.07142857142857142,,,140
+per_task,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,fail_after,0.07142857142857142,,,140
+per_task,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,diff_after_minus_before,0.0,0.0,0.0,140
+per_task,ALL,fail_before,0.30097087378640774,,,1030
+per_task,ALL,fail_after,0.30097087378640774,,,1030
+per_task,ALL,diff_after_minus_before,0.0,-0.003921761238876731,0.004873413207816261,1030

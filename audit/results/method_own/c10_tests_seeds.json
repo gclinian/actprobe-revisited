@@ -1,0 +1,71 @@
+{
+ "created": "2026-11-21 05:15:50 +0800",
+ "tests": [
+  {
+   "test": "branch_point(.25) = (13, 130), (.50) = (25, 250) for the LIBERO-10 limit 500",
+   "ok": true
+  },
+  {
+   "test": "branch_point on other limits (220 -> .25: call 6 step 60; 300 -> .5: 15/150; 280 -> .25: 7/70)",
+   "ok": true
+  },
+  {
+   "test": "branch seeds distinct over all base keys x q x index 0..11 (m = 12 extension included)",
+   "ok": true,
+   "n": 9480
+  },
+  {
+   "test": "branch seed deterministic and depends on each argument",
+   "ok": true
+  },
+  {
+   "test": "no branch seed equals a base noise seed",
+   "ok": true
+  },
+  {
+   "test": "keys: control / continuation format",
+   "ok": true
+  },
+  {
+   "test": "control: generator never swapped; stand-in saw the base stream at every call",
+   "ok": true
+  },
+  {
+   "test": "continuation: swapped exactly from call 13",
+   "ok": true
+  },
+  {
+   "test": "continuation: base stream before call 13, not after",
+   "ok": true
+  },
+  {
+   "test": "continuations: calls 0-12 equal to the control's; two continuations differ at every call >= 13",
+   "ok": true
+  },
+  {
+   "test": "continuation: generator states from call 13 == fresh manual_seed(branch_seed) stream",
+   "ok": true
+  },
+  {
+   "test": "control: generator states == base stream",
+   "ok": true
+  },
+  {
+   "test": "RNG audit counters 0 (stand-in consumes only the generator)",
+   "ok": true,
+   "torch_cpu_changed_in_call": 0,
+   "torch_cuda_changed_in_call": 0,
+   "np_changed_in_call": 0,
+   "np_changed_between_calls": 0
+  },
+  {
+   "test": "RNG audit detects a policy consuming torch global RNG / np.random",
+   "ok": true,
+   "torch_cpu_changed_in_call": 3,
+   "torch_cuda_changed_in_call": 0,
+   "np_changed_in_call": 3,
+   "np_changed_between_calls": 0
+  }
+ ],
+ "all_ok": true
+}

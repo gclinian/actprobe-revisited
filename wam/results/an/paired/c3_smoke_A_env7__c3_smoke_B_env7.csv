@@ -1,0 +1,12 @@
+x,y,task,n_pairs,succ_x,succ_y,diff_x_minus_y,both_succ,x_only,y_only,both_fail,mcnemar_exact_p,phi,phi_within_task,icc_pairwise_within_task,phi_per_task_mean,n_tasks_phi_defined,diff_lo_init,diff_hi_init,diff_lo_task,diff_hi_task,len_all_n,len_all_mean_x,len_all_mean_y,len_all_diff_mean,len_all_diff_median,len_all_identical_share,len_all_spearman,len_all_wilcoxon_p,len_both_succ_n,len_both_succ_mean_x,len_both_succ_mean_y,len_both_succ_diff_mean,len_both_succ_diff_median,len_both_succ_identical_share,len_both_succ_spearman,len_both_succ_wilcoxon_p
+c3_smoke_A_env7,c3_smoke_B_env7,ALL,20,100,85,15,17,3,0,0,0.25,,,-0.333333,,0,5,25,0,30,20,248.55,292.8,-44.25,-8,0,0.514695,0.184915,17,251.882,252.706,-0.823529,-3,0,0.894479,0.740227
+c3_smoke_A_env7,c3_smoke_B_env7,task_0,2,100,100,0,2,0,0,0,1,,,,,,,,,,2,263,267,-4,-4,0,,,2,263,267,-4,-4,0,,
+c3_smoke_A_env7,c3_smoke_B_env7,task_1,2,100,100,0,2,0,0,0,1,,,,,,,,,,2,263,255.5,7.5,7.5,0,,,2,263,255.5,7.5,7.5,0,,
+c3_smoke_A_env7,c3_smoke_B_env7,task_2,2,100,100,0,2,0,0,0,1,,,,,,,,,,2,241.5,240,1.5,1.5,0,,,2,241.5,240,1.5,1.5,0,,
+c3_smoke_A_env7,c3_smoke_B_env7,task_3,2,100,50,50,1,1,0,0,1,,,,,,,,,,2,218,364,-146,-146,0,,,1,217,208,9,9,0,,
+c3_smoke_A_env7,c3_smoke_B_env7,task_4,2,100,50,50,1,1,0,0,1,,,,,,,,,,2,223,382,-159,-159,0,,,1,231,244,-13,-13,0,,
+c3_smoke_A_env7,c3_smoke_B_env7,task_5,2,100,100,0,2,0,0,0,1,,,,,,,,,,2,172.5,180.5,-8,-8,0,,,2,172.5,180.5,-8,-8,0,,
+c3_smoke_A_env7,c3_smoke_B_env7,task_6,2,100,100,0,2,0,0,0,1,,,,,,,,,,2,228,228,0,0,0,,,2,228,228,0,0,0,,
+c3_smoke_A_env7,c3_smoke_B_env7,task_7,2,100,100,0,2,0,0,0,1,,,,,,,,,,2,238.5,248,-9.5,-9.5,0,,,2,238.5,248,-9.5,-9.5,0,,
+c3_smoke_A_env7,c3_smoke_B_env7,task_8,2,100,100,0,2,0,0,0,1,,,,,,,,,,2,387.5,384.5,3,3,0,,,2,387.5,384.5,3,3,0,,
+c3_smoke_A_env7,c3_smoke_B_env7,task_9,2,100,50,50,1,1,0,0,1,,,,,,,,,,2,250.5,378.5,-128,-128,0,,,1,246,237,9,9,0,,

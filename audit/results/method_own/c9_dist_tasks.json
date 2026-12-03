@@ -1,0 +1,543 @@
+[
+ {
+  "task": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+  "n_objects": 2,
+  "objects": [
+   "chefmate_8_frypan_1",
+   "moka_pot_1"
+  ],
+  "articulated": [
+   "flat_stove_1_button"
+  ],
+  "fixtures": [
+   "flat_stove_1"
+  ],
+  "n_coords_tested": 13,
+  "bonferroni_threshold": 0.0038461538461538464,
+  "worst_coord": "robot0_joint6",
+  "worst_ks": 0.191,
+  "worst_ks_p": 0.0545910634642109,
+  "n_coords_below_thr": 0,
+  "n_const_different": 0,
+  "clf_lr": {
+   "auc": 0.4887,
+   "lo": 0.3807915,
+   "hi": 0.6236705000000001,
+   "p": 0.5771144278606966,
+   "n_perm": 200
+  },
+  "clf_gbt": {
+   "auc": 0.53908,
+   "lo": 0.40399825,
+   "hi": 0.6160690000000001,
+   "p": 0.21782178217821782,
+   "n_perm": 100
+  },
+  "clf_robot_lr": {
+   "auc": 0.5373000000000001,
+   "lo": 0.371905,
+   "hi": 0.595778,
+   "p": 0.3034825870646766,
+   "n_perm": 200
+  },
+  "bench_states_with_inair": 0.0,
+  "samp_states_with_inair": 0.0,
+  "bench_states_pen_gt5mm": 0.0,
+  "samp_states_pen_gt5mm": 0.0,
+  "bench_states_dxy_gt2cm": 0.0,
+  "samp_states_dxy_gt2cm": 0.0,
+  "readback_state_max": 0.0,
+  "readback_bench_max": 0.0,
+  "readback_body_pos_max": 0.0,
+  "readback_fix_pos_max": 0.0,
+  "fixture_note": "benchmark fixture poses from 100 campaign-1 episodes (GPU 1)",
+  "verdict": "indistinguishable"
+ },
+ {
+  "task": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it",
+  "n_objects": 2,
+  "objects": [
+   "akita_black_bowl_1",
+   "wine_bottle_1"
+  ],
+  "articulated": [
+   "white_cabinet_1_top_level",
+   "white_cabinet_1_middle_level",
+   "white_cabinet_1_bottom_level"
+  ],
+  "fixtures": [
+   "white_cabinet_1",
+   "wine_rack_1"
+  ],
+  "n_coords_tested": 16,
+  "bonferroni_threshold": 0.003125,
+  "worst_coord": "robot0_joint3",
+  "worst_ks": 0.162,
+  "worst_ks_p": 0.14854683300597737,
+  "n_coords_below_thr": 0,
+  "n_const_different": 0,
+  "clf_lr": {
+   "auc": 0.44854000000000005,
+   "lo": 0.3800635,
+   "hi": 0.5959219999999998,
+   "p": 0.8308457711442786,
+   "n_perm": 200
+  },
+  "clf_gbt": {
+   "auc": 0.5571,
+   "lo": 0.385321,
+   "hi": 0.5976989999999999,
+   "p": 0.19801980198019803,
+   "n_perm": 100
+  },
+  "clf_robot_lr": {
+   "auc": 0.49088000000000004,
+   "lo": 0.3694,
+   "hi": 0.5808525000000001,
+   "p": 0.48756218905472637,
+   "n_perm": 200
+  },
+  "bench_states_with_inair": 0.0,
+  "samp_states_with_inair": 0.006,
+  "bench_states_pen_gt5mm": 0.0,
+  "samp_states_pen_gt5mm": 0.005,
+  "bench_states_dxy_gt2cm": 0.0,
+  "samp_states_dxy_gt2cm": 0.017,
+  "readback_state_max": 0.0,
+  "readback_bench_max": 0.0,
+  "readback_body_pos_max": 0.0,
+  "readback_fix_pos_max": 0.0,
+  "fixture_note": "benchmark fixture poses from 100 campaign-1 episodes (GPU 1)",
+  "verdict": "indistinguishable"
+ },
+ {
+  "task": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it",
+  "n_objects": 2,
+  "objects": [
+   "porcelain_mug_1",
+   "white_yellow_mug_1"
+  ],
+  "articulated": [
+   "microwave_1_microjoint"
+  ],
+  "fixtures": [
+   "microwave_1"
+  ],
+  "n_coords_tested": 14,
+  "bonferroni_threshold": 0.0035714285714285718,
+  "worst_coord": "robot0_joint2",
+  "worst_ks": 0.142,
+  "worst_ks_p": 0.268628282735696,
+  "n_coords_below_thr": 0,
+  "n_const_different": 0,
+  "clf_lr": {
+   "auc": 0.40135999999999994,
+   "lo": 0.375831,
+   "hi": 0.598803,
+   "p": 0.9601990049751243,
+   "n_perm": 200
+  },
+  "clf_gbt": {
+   "auc": 0.45936,
+   "lo": 0.42317849999999996,
+   "hi": 0.6006679999999996,
+   "p": 0.7920792079207921,
+   "n_perm": 100
+  },
+  "clf_robot_lr": {
+   "auc": 0.38814000000000004,
+   "lo": 0.372502,
+   "hi": 0.5874484999999999,
+   "p": 0.9502487562189055,
+   "n_perm": 200
+  },
+  "bench_states_with_inair": 0.0,
+  "samp_states_with_inair": 0.0,
+  "bench_states_pen_gt5mm": 0.0,
+  "samp_states_pen_gt5mm": 0.0,
+  "bench_states_dxy_gt2cm": 0.0,
+  "samp_states_dxy_gt2cm": 0.0,
+  "readback_state_max": 0.0,
+  "readback_bench_max": 0.0,
+  "readback_body_pos_max": 0.0,
+  "readback_fix_pos_max": 0.0,
+  "fixture_note": "benchmark fixture poses from 100 campaign-1 episodes (GPU 1)",
+  "verdict": "indistinguishable"
+ },
+ {
+  "task": "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove",
+  "n_objects": 2,
+  "objects": [
+   "moka_pot_1",
+   "moka_pot_2"
+  ],
+  "articulated": [
+   "flat_stove_1_button"
+  ],
+  "fixtures": [
+   "flat_stove_1"
+  ],
+  "n_coords_tested": 14,
+  "bonferroni_threshold": 0.0035714285714285718,
+  "worst_coord": "moka_pot_2.x",
+  "worst_ks": 0.18,
+  "worst_ks_p": 0.08138785794943663,
+  "n_coords_below_thr": 0,
+  "n_const_different": 0,
+  "clf_lr": {
+   "auc": 0.53494,
+   "lo": 0.3786534999999999,
+   "hi": 0.5881160000000002,
+   "p": 0.26865671641791045,
+   "n_perm": 200
+  },
+  "clf_gbt": {
+   "auc": 0.5914400000000001,
+   "lo": 0.40687625,
+   "hi": 0.587738,
+   "p": 0.0297029702970297,
+   "n_perm": 100
+  },
+  "clf_robot_lr": {
+   "auc": 0.49260000000000004,
+   "lo": 0.384687,
+   "hi": 0.5875045,
+   "p": 0.5373134328358209,
+   "n_perm": 200
+  },
+  "bench_states_with_inair": 0.0,
+  "samp_states_with_inair": 0.0,
+  "bench_states_pen_gt5mm": 0.0,
+  "samp_states_pen_gt5mm": 0.0,
+  "bench_states_dxy_gt2cm": 0.0,
+  "samp_states_dxy_gt2cm": 0.0,
+  "readback_state_max": 0.0,
+  "readback_bench_max": 0.0,
+  "readback_body_pos_max": 0.0,
+  "readback_fix_pos_max": 0.0,
+  "fixture_note": "benchmark fixture poses from 100 campaign-1 episodes (GPU 1)",
+  "verdict": "different in: object-pose classifier GBT"
+ },
+ {
+  "task": "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket",
+  "n_objects": 5,
+  "objects": [
+   "alphabet_soup_1",
+   "basket_1",
+   "cream_cheese_1",
+   "ketchup_1",
+   "tomato_sauce_1"
+  ],
+  "articulated": [],
+  "fixtures": [],
+  "n_coords_tested": 17,
+  "bonferroni_threshold": 0.0029411764705882353,
+  "worst_coord": "ketchup_1.y",
+  "worst_ks": 0.194,
+  "worst_ks_p": 0.04875351541876265,
+  "n_coords_below_thr": 0,
+  "n_const_different": 0,
+  "clf_lr": {
+   "auc": 0.46171999999999996,
+   "lo": 0.37371550000000003,
+   "hi": 0.6098105,
+   "p": 0.6865671641791045,
+   "n_perm": 200
+  },
+  "clf_gbt": {
+   "auc": 0.46418,
+   "lo": 0.3849025,
+   "hi": 0.5959554999999999,
+   "p": 0.7821782178217822,
+   "n_perm": 100
+  },
+  "clf_robot_lr": {
+   "auc": 0.55256,
+   "lo": 0.38675699999999996,
+   "hi": 0.5854945,
+   "p": 0.14427860696517414,
+   "n_perm": 200
+  },
+  "bench_states_with_inair": 1.0,
+  "samp_states_with_inair": 1.0,
+  "bench_states_pen_gt5mm": 1.0,
+  "samp_states_pen_gt5mm": 1.0,
+  "bench_states_dxy_gt2cm": 0.02,
+  "samp_states_dxy_gt2cm": 0.002,
+  "readback_state_max": 0.0,
+  "readback_bench_max": 0.0,
+  "readback_body_pos_max": 0.0,
+  "readback_fix_pos_max": 0.0,
+  "fixture_note": "benchmark fixture poses from 100 campaign-1 episodes (GPU 1)",
+  "verdict": "indistinguishable"
+ },
+ {
+  "task": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket",
+  "n_objects": 8,
+  "objects": [
+   "alphabet_soup_1",
+   "basket_1",
+   "butter_1",
+   "cream_cheese_1",
+   "ketchup_1",
+   "milk_1",
+   "orange_juice_1",
+   "tomato_sauce_1"
+  ],
+  "articulated": [],
+  "fixtures": [],
+  "n_coords_tested": 23,
+  "bonferroni_threshold": 0.002173913043478261,
+  "worst_coord": "robot0_joint4",
+  "worst_ks": 0.244,
+  "worst_ks_p": 0.005671926120674822,
+  "n_coords_below_thr": 0,
+  "n_const_different": 0,
+  "clf_lr": {
+   "auc": 0.39332,
+   "lo": 0.3939595,
+   "hi": 0.584421,
+   "p": 0.9751243781094527,
+   "n_perm": 200
+  },
+  "clf_gbt": {
+   "auc": 0.46797999999999995,
+   "lo": 0.402058,
+   "hi": 0.5958509999999999,
+   "p": 0.7722772277227723,
+   "n_perm": 100
+  },
+  "clf_robot_lr": {
+   "auc": 0.58668,
+   "lo": 0.37705900000000003,
+   "hi": 0.6035145000000001,
+   "p": 0.04975124378109453,
+   "n_perm": 200
+  },
+  "bench_states_with_inair": 1.0,
+  "samp_states_with_inair": 1.0,
+  "bench_states_pen_gt5mm": 1.0,
+  "samp_states_pen_gt5mm": 1.0,
+  "bench_states_dxy_gt2cm": 0.06,
+  "samp_states_dxy_gt2cm": 0.028,
+  "readback_state_max": 0.0,
+  "readback_bench_max": 0.0,
+  "readback_body_pos_max": 0.0,
+  "readback_fix_pos_max": 0.0,
+  "fixture_note": "benchmark fixture poses from 100 campaign-1 episodes (GPU 1)",
+  "verdict": "indistinguishable"
+ },
+ {
+  "task": "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket",
+  "n_objects": 8,
+  "objects": [
+   "alphabet_soup_1",
+   "basket_1",
+   "butter_1",
+   "cream_cheese_1",
+   "ketchup_1",
+   "milk_1",
+   "orange_juice_1",
+   "tomato_sauce_1"
+  ],
+  "articulated": [],
+  "fixtures": [],
+  "n_coords_tested": 23,
+  "bonferroni_threshold": 0.002173913043478261,
+  "worst_coord": "tomato_sauce_1.x",
+  "worst_ks": 0.181,
+  "worst_ks_p": 0.07856405557005786,
+  "n_coords_below_thr": 0,
+  "n_const_different": 0,
+  "clf_lr": {
+   "auc": 0.5969599999999999,
+   "lo": 0.38723399999999997,
+   "hi": 0.5977185,
+   "p": 0.03482587064676617,
+   "n_perm": 200
+  },
+  "clf_gbt": {
+   "auc": 0.49548000000000003,
+   "lo": 0.3866965,
+   "hi": 0.6068859999999999,
+   "p": 0.5247524752475248,
+   "n_perm": 100
+  },
+  "clf_robot_lr": {
+   "auc": 0.44915999999999995,
+   "lo": 0.36539550000000004,
+   "hi": 0.5990245000000001,
+   "p": 0.7611940298507462,
+   "n_perm": 200
+  },
+  "bench_states_with_inair": 1.0,
+  "samp_states_with_inair": 1.0,
+  "bench_states_pen_gt5mm": 1.0,
+  "samp_states_pen_gt5mm": 1.0,
+  "bench_states_dxy_gt2cm": 0.0,
+  "samp_states_dxy_gt2cm": 0.019,
+  "readback_state_max": 0.0,
+  "readback_bench_max": 0.0,
+  "readback_body_pos_max": 0.0,
+  "readback_fix_pos_max": 0.0,
+  "fixture_note": "benchmark fixture poses from 100 campaign-1 episodes (GPU 1)",
+  "verdict": "different in: object-pose classifier LR"
+ },
+ {
+  "task": "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate",
+  "n_objects": 5,
+  "objects": [
+   "plate_1",
+   "plate_2",
+   "porcelain_mug_1",
+   "red_coffee_mug_1",
+   "white_yellow_mug_1"
+  ],
+  "articulated": [],
+  "fixtures": [],
+  "n_coords_tested": 17,
+  "bonferroni_threshold": 0.0029411764705882353,
+  "worst_coord": "plate_2.x",
+  "worst_ks": 0.166,
+  "worst_ks_p": 0.1306806946041363,
+  "n_coords_below_thr": 0,
+  "n_const_different": 0,
+  "clf_lr": {
+   "auc": 0.45496,
+   "lo": 0.385848,
+   "hi": 0.6034215,
+   "p": 0.8059701492537313,
+   "n_perm": 200
+  },
+  "clf_gbt": {
+   "auc": 0.47454,
+   "lo": 0.39959449999999996,
+   "hi": 0.6052964999999999,
+   "p": 0.7029702970297029,
+   "n_perm": 100
+  },
+  "clf_robot_lr": {
+   "auc": 0.44706,
+   "lo": 0.38071000000000005,
+   "hi": 0.6109285000000001,
+   "p": 0.8109452736318408,
+   "n_perm": 200
+  },
+  "bench_states_with_inair": 0.0,
+  "samp_states_with_inair": 0.0,
+  "bench_states_pen_gt5mm": 0.0,
+  "samp_states_pen_gt5mm": 0.0,
+  "bench_states_dxy_gt2cm": 0.0,
+  "samp_states_dxy_gt2cm": 0.0,
+  "readback_state_max": 0.0,
+  "readback_bench_max": 0.0,
+  "readback_body_pos_max": 0.0,
+  "readback_fix_pos_max": 0.0,
+  "fixture_note": "benchmark fixture poses from 100 campaign-1 episodes (GPU 1)",
+  "verdict": "indistinguishable"
+ },
+ {
+  "task": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate",
+  "n_objects": 4,
+  "objects": [
+   "chocolate_pudding_1",
+   "plate_1",
+   "porcelain_mug_1",
+   "red_coffee_mug_1"
+  ],
+  "articulated": [],
+  "fixtures": [],
+  "n_coords_tested": 15,
+  "bonferroni_threshold": 0.0033333333333333335,
+  "worst_coord": "robot0_joint5",
+  "worst_ks": 0.252,
+  "worst_ks_p": 0.0038348429882562036,
+  "n_coords_below_thr": 0,
+  "n_const_different": 0,
+  "clf_lr": {
+   "auc": 0.4636199999999999,
+   "lo": 0.36669450000000003,
+   "hi": 0.6052065,
+   "p": 0.7014925373134329,
+   "n_perm": 200
+  },
+  "clf_gbt": {
+   "auc": 0.53436,
+   "lo": 0.4074355,
+   "hi": 0.6134354999999999,
+   "p": 0.26732673267326734,
+   "n_perm": 100
+  },
+  "clf_robot_lr": {
+   "auc": 0.59538,
+   "lo": 0.393195,
+   "hi": 0.598533,
+   "p": 0.03980099502487562,
+   "n_perm": 200
+  },
+  "bench_states_with_inair": 0.0,
+  "samp_states_with_inair": 0.0,
+  "bench_states_pen_gt5mm": 0.0,
+  "samp_states_pen_gt5mm": 0.0,
+  "bench_states_dxy_gt2cm": 0.04,
+  "samp_states_dxy_gt2cm": 0.021,
+  "readback_state_max": 0.0,
+  "readback_bench_max": 0.0,
+  "readback_body_pos_max": 0.0,
+  "readback_fix_pos_max": 0.0,
+  "fixture_note": "benchmark fixture poses from 100 campaign-1 episodes (GPU 1)",
+  "verdict": "indistinguishable"
+ },
+ {
+  "task": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+  "n_objects": 2,
+  "objects": [
+   "black_book_1",
+   "white_yellow_mug_1"
+  ],
+  "articulated": [],
+  "fixtures": [
+   "desk_caddy_1"
+  ],
+  "n_coords_tested": 14,
+  "bonferroni_threshold": 0.0035714285714285718,
+  "worst_coord": "desk_caddy_1.x",
+  "worst_ks": 0.204,
+  "worst_ks_p": 0.0008834917261972783,
+  "n_coords_below_thr": 1,
+  "n_const_different": 0,
+  "clf_lr": {
+   "auc": 0.49593999999999994,
+   "lo": 0.366306,
+   "hi": 0.578622,
+   "p": 0.472636815920398,
+   "n_perm": 200
+  },
+  "clf_gbt": {
+   "auc": 0.42008,
+   "lo": 0.3920935,
+   "hi": 0.5796884999999999,
+   "p": 0.900990099009901,
+   "n_perm": 100
+  },
+  "clf_robot_lr": {
+   "auc": 0.44246,
+   "lo": 0.39431250000000007,
+   "hi": 0.5957705,
+   "p": 0.8059701492537313,
+   "n_perm": 200
+  },
+  "bench_states_with_inair": 0.0,
+  "samp_states_with_inair": 0.0,
+  "bench_states_pen_gt5mm": 0.0,
+  "samp_states_pen_gt5mm": 0.0,
+  "bench_states_dxy_gt2cm": 0.0,
+  "samp_states_dxy_gt2cm": 0.0,
+  "readback_state_max": 0.0,
+  "readback_bench_max": 0.0,
+  "readback_body_pos_max": 0.0,
+  "readback_fix_pos_max": 0.0,
+  "fixture_note": "benchmark fixture poses from 100 campaign-1 episodes (GPU 1)",
+  "verdict": "different in: desk_caddy_1.x"
+ }
+]

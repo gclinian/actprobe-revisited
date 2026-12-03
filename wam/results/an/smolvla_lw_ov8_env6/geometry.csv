@@ -1,0 +1,2 @@
+tag,policy,H,s,overlap,tce_defined,overlap_fraction,action_dim,n_episodes,n_fail,success_rate,calls_mean,calls_mean_fail,calls_mean_succ,env_steps_mean,env_steps_source,max_env_steps
+smolvla_lw_ov8_env6,"SmolVLA (lerobot/smolvla_libero, LeRobot 0.7.0), earlier run 2026-11-17-actprobe",50,10,40,True,0.8,6,3000,956,0.681333,33.5813,50,25.9022,332.806,recorded,500

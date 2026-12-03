@@ -1,0 +1,12 @@
+set_a,set_b,quantity,window,pair,value_a,value_b,ratio_a_over_b,n_succ_a,n_succ_b,status_a,status_b
+c3A_env7,c3B_env7,episode-mean TCE,whole,all,0.02395249398,0.02325587601,1.029954493,486,468,"complete, 500 of 500","complete, 500 of 500"
+c3A_env7,c3B_env7,episode-mean TCE,early,all,0.01784757233,0.01633454508,1.092627449,486,468,"complete, 500 of 500","complete, 500 of 500"
+c3A_env7,c3B_env7,episode-mean ACM,whole,all,0.4324950654,0.4325791217,0.9998056857,486,468,"complete, 500 of 500","complete, 500 of 500"
+c3A_env7,c3B_env7,episode-mean ACM,early,all,0.4234247357,0.4265905847,0.9925787181,486,468,"complete, 500 of 500","complete, 500 of 500"
+c3A_env7,c3B_env7,"r = sqrt(TCE)/ACM (r_full env7, Table 6)",whole,all,0.138883,0.132631,1.047138301,486,468,"complete, 500 of 500","complete, 500 of 500"
+c3A_env7,c3B_env7,episode-mean TCE,whole,arm A exec->mon vs arm B all,0.02111210053,0.02325587601,0.9078179006,486,468,"complete, 500 of 500","complete, 500 of 500"
+c3A_env7,c3B_env7,episode-mean TCE,early,arm A exec->mon vs arm B all,0.01308651675,0.01633454508,0.8011558746,486,468,"complete, 500 of 500","complete, 500 of 500"
+c3A_env7,c3B_env7,"r = sqrt(TCE)/ACM (r_full env7, Table 6)",whole,arm A exec->mon vs arm B all,0.135698,0.132631,1.023124307,486,468,"complete, 500 of 500","complete, 500 of 500"
+c3A_env7,c3B_env7,episode-mean TCE,whole,arm A mon->exec vs arm B all,0.02482315874,0.02325587601,1.067392978,486,468,"complete, 500 of 500","complete, 500 of 500"
+c3A_env7,c3B_env7,episode-mean TCE,early,arm A mon->exec vs arm B all,0.01690035909,0.01633454508,1.034639104,486,468,"complete, 500 of 500","complete, 500 of 500"
+c3A_env7,c3B_env7,"r = sqrt(TCE)/ACM (r_full env7, Table 6)",whole,arm A mon->exec vs arm B all,0.141692,0.132631,1.068317362,486,468,"complete, 500 of 500","complete, 500 of 500"

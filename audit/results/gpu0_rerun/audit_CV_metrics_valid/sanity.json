@@ -1,0 +1,503 @@
+{
+ "a": [
+  {
+   "benchmark": "pi0_libero",
+   "protocol": "seen",
+   "detector": "task_prior",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "benchmark": "pi0_libero",
+   "protocol": "seen",
+   "detector": "step_index",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "benchmark": "pi0_libero",
+   "protocol": "seen",
+   "detector": "lang_only",
+   "values": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "benchmark": "pi0_libero",
+   "protocol": "seen",
+   "detector": "lang_logreg",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "benchmark": "pi0_libero",
+   "protocol": "seen",
+   "detector": "lang_knn",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "benchmark": "pi0_libero",
+   "protocol": "unseen",
+   "detector": "task_prior",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "benchmark": "pi0_libero",
+   "protocol": "unseen",
+   "detector": "step_index",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "benchmark": "pi0_libero",
+   "protocol": "unseen",
+   "detector": "lang_only",
+   "values": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "benchmark": "pi0_libero",
+   "protocol": "unseen",
+   "detector": "lang_logreg",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "benchmark": "pi0_libero",
+   "protocol": "unseen",
+   "detector": "lang_knn",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "benchmark": "openvla_libero",
+   "protocol": "seen",
+   "detector": "task_prior",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "benchmark": "openvla_libero",
+   "protocol": "seen",
+   "detector": "step_index",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "benchmark": "openvla_libero",
+   "protocol": "seen",
+   "detector": "lang_only",
+   "values": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "benchmark": "openvla_libero",
+   "protocol": "seen",
+   "detector": "lang_logreg",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "benchmark": "openvla_libero",
+   "protocol": "seen",
+   "detector": "lang_knn",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "benchmark": "openvla_libero",
+   "protocol": "unseen",
+   "detector": "task_prior",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "benchmark": "openvla_libero",
+   "protocol": "unseen",
+   "detector": "step_index",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "benchmark": "openvla_libero",
+   "protocol": "unseen",
+   "detector": "lang_only",
+   "values": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "benchmark": "openvla_libero",
+   "protocol": "unseen",
+   "detector": "lang_logreg",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "benchmark": "openvla_libero",
+   "protocol": "unseen",
+   "detector": "lang_knn",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "benchmark": "groot_robocasa",
+   "protocol": "seen",
+   "detector": "task_prior",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "benchmark": "groot_robocasa",
+   "protocol": "seen",
+   "detector": "step_index",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "benchmark": "groot_robocasa",
+   "protocol": "seen",
+   "detector": "lang_only",
+   "values": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "benchmark": "groot_robocasa",
+   "protocol": "seen",
+   "detector": "lang_logreg",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "benchmark": "groot_robocasa",
+   "protocol": "seen",
+   "detector": "lang_knn",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "benchmark": "groot_robocasa",
+   "protocol": "unseen",
+   "detector": "task_prior",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "benchmark": "groot_robocasa",
+   "protocol": "unseen",
+   "detector": "step_index",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "benchmark": "groot_robocasa",
+   "protocol": "unseen",
+   "detector": "lang_only",
+   "values": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "benchmark": "groot_robocasa",
+   "protocol": "unseen",
+   "detector": "lang_logreg",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "benchmark": "groot_robocasa",
+   "protocol": "unseen",
+   "detector": "lang_knn",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "benchmark": "pi05_robocasa",
+   "protocol": "seen",
+   "detector": "task_prior",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "benchmark": "pi05_robocasa",
+   "protocol": "seen",
+   "detector": "step_index",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "benchmark": "pi05_robocasa",
+   "protocol": "unseen",
+   "detector": "task_prior",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "benchmark": "pi05_robocasa",
+   "protocol": "unseen",
+   "detector": "step_index",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "benchmark": "pi05_robocasa_multistage",
+   "protocol": "seen",
+   "detector": "task_prior",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "benchmark": "pi05_robocasa_multistage",
+   "protocol": "seen",
+   "detector": "step_index",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "benchmark": "pi05_robocasa_multistage",
+   "protocol": "unseen",
+   "detector": "task_prior",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  },
+  {
+   "benchmark": "pi05_robocasa_multistage",
+   "protocol": "unseen",
+   "detector": "step_index",
+   "values": [
+    0.5
+   ],
+   "pass_": true
+  }
+ ],
+ "b": {
+  "pi0_libero/seen/full": [
+   0.501384069400631,
+   0.038693997299798194,
+   200
+  ],
+  "pi0_libero/seen/stac_cumsum": [
+   0.5029652996845426,
+   0.040263959051629286,
+   200
+  ],
+  "pi0_libero/unseen/full": [
+   0.49767901618929017,
+   0.036622616110380556,
+   200
+  ],
+  "pi0_libero/unseen/stac_cumsum": [
+   0.5024283935242839,
+   0.03587579955496761,
+   200
+  ],
+  "openvla_libero/seen/full": [
+   0.5009608208955224,
+   0.029596215441817945,
+   200
+  ],
+  "openvla_libero/seen/stac_cumsum": [
+   0.5015648320895523,
+   0.02636370859603,
+   200
+  ],
+  "openvla_libero/unseen/full": [
+   0.5002827215424546,
+   0.02815266291510335,
+   200
+  ],
+  "openvla_libero/unseen/stac_cumsum": [
+   0.49926770485724886,
+   0.0299007790963774,
+   200
+  ],
+  "groot_robocasa/seen/full": [
+   0.4993981930859404,
+   0.01167535473035432,
+   200
+  ],
+  "groot_robocasa/seen/stac_cumsum": [
+   0.499670536847607,
+   0.012151291985356926,
+   200
+  ],
+  "groot_robocasa/unseen/full": [
+   0.5010978663223726,
+   0.011240120090134243,
+   200
+  ],
+  "groot_robocasa/unseen/stac_cumsum": [
+   0.5002781094675881,
+   0.011654053060980132,
+   200
+  ],
+  "pi05_robocasa/seen/full": [
+   0.4959880028228652,
+   0.026113989992014922,
+   200
+  ],
+  "pi05_robocasa/seen/stac_cumsum": [
+   0.5010338743824982,
+   0.02315216073210174,
+   200
+  ],
+  "pi05_robocasa/unseen/full": [
+   0.5000456318796155,
+   0.023007989546718545,
+   200
+  ],
+  "pi05_robocasa/unseen/stac_cumsum": [
+   0.5022829873206075,
+   0.02541430156876535,
+   200
+  ],
+  "pi05_robocasa_multistage/seen/full": [
+   0.5000049212598425,
+   0.04344683713789261,
+   200
+  ],
+  "pi05_robocasa_multistage/seen/stac_cumsum": [
+   0.5070767716535433,
+   0.04287639157968998,
+   200
+  ],
+  "pi05_robocasa_multistage/unseen/full": [
+   0.4999529780564263,
+   0.04254508069591663,
+   200
+  ],
+  "pi05_robocasa_multistage/unseen/stac_cumsum": [
+   0.4937421630094045,
+   0.04228978588486578,
+   200
+  ]
+ },
+ "c": [
+  {
+   "benchmark": "pi0_libero",
+   "round1": 79.7,
+   "cv_mean": 83.25170068027211,
+   "cv_sd": 0.6486885926117762,
+   "official_mean": 83.45578231292518
+  },
+  {
+   "benchmark": "openvla_libero",
+   "round1": 75.3,
+   "cv_mean": 75.13385783751298,
+   "cv_sd": 1.8709633511860402,
+   "official_mean": 75.13385783751298
+  },
+  {
+   "benchmark": "groot_robocasa",
+   "round1": 81.9,
+   "cv_mean": 83.39840694996704,
+   "cv_sd": 0.17005848755935585,
+   "official_mean": 83.39840694996704
+  },
+  {
+   "benchmark": "pi05_robocasa",
+   "round1": 69.0,
+   "cv_mean": 76.62049158217101,
+   "cv_sd": 0.3117220853576343,
+   "official_mean": 75.26776788689484
+  },
+  {
+   "benchmark": "pi05_robocasa_multistage",
+   "round1": 82.9,
+   "cv_mean": 76.84176809737347,
+   "cv_sd": 0.05547888557235003,
+   "official_mean": 76.43604527012599
+  }
+ ]
+}

@@ -1,0 +1,106 @@
+{
+ "device": "cuda",
+ "model": "Qwen/Qwen3-Embedding-0.6B",
+ "pi0_libero": {
+  "st_doc": {
+   "per_task": {
+    "task_0": 0.7019793231533141,
+    "task_1": 0.7220447886359872,
+    "task_2": 0.596413877239289,
+    "task_3": 0.6700111996726911,
+    "task_4": 0.7074962272028006,
+    "task_5": 0.6068035889832957,
+    "task_6": 0.6607858000135914,
+    "task_7": 0.7040349715128922,
+    "task_8": 0.7172269532301948,
+    "task_9": 0.6984273784632634
+   },
+   "min": 0.596413877239289,
+   "mean": 0.678522410810732
+  },
+  "st_query": {
+   "per_task": {
+    "task_0": 0.6027416247610303,
+    "task_1": 0.6372930849934,
+    "task_2": 0.4747168361574977,
+    "task_3": 0.5769593752364622,
+    "task_4": 0.620231604499701,
+    "task_5": 0.5537071591694067,
+    "task_6": 0.5802041100988758,
+    "task_7": 0.5845703948174248,
+    "task_8": 0.5995164028635217,
+    "task_9": 0.5842627880544891
+   },
+   "min": 0.4747168361574977,
+   "mean": 0.581420338065181
+  },
+  "hf_doc": {
+   "per_task": {
+    "task_0": 0.7022415766927529,
+    "task_1": 0.7225141888066519,
+    "task_2": 0.5974636430385488,
+    "task_3": 0.6708654751751348,
+    "task_4": 0.7066168229702703,
+    "task_5": 0.6076145576888127,
+    "task_6": 0.6607624252473838,
+    "task_7": 0.7046223016082123,
+    "task_8": 0.7179005477935955,
+    "task_9": 0.6986804989713145
+   },
+   "min": 0.5974636430385488,
+   "mean": 0.6789282037992678
+  },
+  "hf_query": {
+   "per_task": {
+    "task_0": 0.6033008815115893,
+    "task_1": 0.6371734189939477,
+    "task_2": 0.4739525570915286,
+    "task_3": 0.5777809964923343,
+    "task_4": 0.6209200969252308,
+    "task_5": 0.5556295346498772,
+    "task_6": 0.5806940443741178,
+    "task_7": 0.5863771073635383,
+    "task_8": 0.5974503757476997,
+    "task_9": 0.5866028022318288
+   },
+   "min": 0.4739525570915286,
+   "mean": 0.5819881815381692
+  }
+ },
+ "pi05_robocasa": {
+  "st_doc": {
+   "min": 0.737036201948943,
+   "median": 0.8638271165959188,
+   "mean": 0.853578065528399
+  },
+  "st_query": {
+   "min": 0.6065658364910235,
+   "median": 0.7692656511903304,
+   "mean": 0.7571585200705512
+  },
+  "hf_doc": {
+   "min": 0.7360617057782469,
+   "median": 0.8637875262033008,
+   "mean": 0.8539462733475854
+  },
+  "hf_query": {
+   "min": 0.6043064793552679,
+   "median": 0.7702090934293537,
+   "mean": 0.7572068042381455
+  }
+ },
+ "notes": [
+  "Neither prescribed variant reaches ~0.99 against pi0_libero task_embeddings.npy: best = document/no-prompt last-token pooling, cosine mean 0.679, min 0.597 (query-prompt variant: mean 0.582, min 0.474). sentence-transformers and plain-transformers implementations agree (st_vs_hf maxabs).",
+  "Extra diagnostic (not used): Qwen3-Embedding-0.6B last-layer MEAN pooling, no prompt: pi0_libero cos mean 0.530; pi05_robocasa qwen3_emb.pkl cos mean 0.961 (first 40 instr) -> the RoboCasa vectors look like unnormalized mean-pooled hidden states (norm ~85-94), the pi0_libero vectors are unit-norm and match none of the tried variants (last-token, mean, mean w/o EOS, first token; with/without query prompt; fp32).",
+  "Inter-task cosine structure of the chosen variant correlates r=0.92 with the shipped pi0_libero vectors' inter-task structure (shipped mean inter-task cos 0.83, ours 0.55).",
+  "Chosen for exp B: hf_doc (= st_doc), L2-normalized, as instructed (better of the two prescribed variants)."
+ ],
+ "st_vs_hf_doc_maxabs": 0.002901718020439148,
+ "st_vs_hf_query_maxabs": 0.002645798958837986,
+ "shipped_norms": {
+  "pi0_libero": 1.0,
+  "pi05_robocasa_median": 85.15673828125
+ },
+ "chosen": "hf_doc",
+ "n_instructions_embedded": 87
+}

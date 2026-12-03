@@ -1,0 +1,177 @@
+{
+ "created": "2026-11-21 15:37:38 +0800",
+ "tests": [
+  {
+   "test": "status_of thresholds: (8, lower 0.1) state; (8, lower 0) in between; (3.9, upper 7.9) at ceiling; (3.9, upper 8) in between; NaN None",
+   "ok": true
+  },
+  {
+   "test": "rules: both in between after m = 4 -> extend q = .50 first, q = .25 only if q = .50 does not decide for the branch-supervised direction",
+   "ok": true,
+   "actions": [
+    "both branch times in between after m = 4: extend q = .50 first (scripts/c10m12_launch.sh --q 50), then q = .25 only if q = .50 did not decide for the branch-supervised direction (DR-B3)"
+   ]
+  },
+  {
+   "test": "rules: q .50 state, q .25 in between -> branch-supervised (DR-B2) and q .25 not extended (DR-B3)",
+   "ok": true,
+   "actions": [
+    "q = .50: a branch-supervised monitor is pursued for the mid-episode regime, whatever q = .25 says (DR-B2)",
+    "q = .25 in between, but q = .50 decided for the branch-supervised direction: q = .25 is not extended (DR-B3)"
+   ]
+  },
+  {
+   "test": "rules: q .25 state, q .50 in between -> DR-B1 branch-supervised, m = 12 at q .50",
+   "ok": true,
+   "actions": [
+    "q = .25: the information is in the state -> next direction is a branch-supervised monitor, and campaign 9's budget goes to its training data (DR-B1)",
+    "q = .50 in between: m = 12 continuations at q = .50 before deciding (scripts/c10m12_launch.sh --q 50) (DR-B1 / DR-B2 / DR-B3)"
+   ]
+  },
+  {
+   "test": "rules: at ceiling at both (m = 4) -> search ends (DR-B2)",
+   "ok": true,
+   "actions": [
+    "at the ceiling at BOTH branch times: run-time monitors are at the ceiling inside a scene and the search for better ones ends (DR-B2)"
+   ]
+  },
+  {
+   "test": "rules: ceiling at both reached with m = 4 at q .25 and m = 12 at q .50 (DR-B3)",
+   "ok": true,
+   "actions": [
+    "at the ceiling at BOTH branch times: run-time monitors are at the ceiling inside a scene and the search for better ones ends (DR-B2, m = 12 at an extended branch time, DR-B3)"
+   ]
+  },
+  {
+   "test": "rules: still in between after 12 -> tie-break: met -> branch-supervised; not met -> campaign 9; missing -> asks for c10_regress",
+   "ok": true,
+   "a1": "h the interval excluding zero: the branch-supervised monitor is the next direction (DR-B3)",
+   "a2": "16) runs as prepared and run-time monitors inside a scene are not screened further (DR-B3)"
+  },
+  {
+   "test": "rules: both undecided, q .50 extended and still in between: q .25 not extended if the q .50 tie-break decides for the branch-supervised direction, extended if not, conditional while the tie-break is missing",
+   "ok": true,
+   "b1": [
+    "q = .25 in between, but q = .50 decided for the branch-supervised direction (tie-break): q = .25 is not extended (DR-B3)",
+    "q = .50 still in between after 12 -> no further continuations; tie-break Q53 (b): privileged state regression - STAC-Single = 5.0, task CI [0.5, 9.0] -> at least 4 with the interval excluding zero: the branch-supervised monitor is the next direction (DR-B3)"
+   ],
+   "b2": [
+    "q = .25 in between: m = 12 continuations at q = .25 before deciding (scripts/c10m12_launch.sh --q 25) (DR-B1 / DR-B2 / DR-B3)",
+    "q = .50 still in between after 12 -> no further continuations; tie-break Q53 (b): privileged state regression - STAC-Single = 5.0, task CI [-0.5, 9.0] -> not (>= 4 with the interval excluding zero): campaign 9 (D16) runs as prepared and run-time monitors inside a scene are not screened further (DR-B3)"
+   ],
+   "b3": [
+    "q = .25 in between: whether q = .25 is extended depends on q = .50's tie-break (extended only if q = .50 did not decide for the branch-supervised direction) (DR-B3)",
+    "q = .50 still in between after 12: tie-break input (Q53 (b) on the m = 12 shares) missing: run scripts/c10_regress.py, then this script (DR-B3)"
+   ]
+  },
+  {
+   "test": "rules: no usable pairs at a branch time -> not decidable",
+   "ok": true
+  },
+  {
+   "test": "fixture q .50 copy (ceiling 100 vs synthetic STAC): DR-B2 case 'state' met, others not",
+   "ok": true,
+   "d": 50.35971223021583
+  },
+  {
+   "test": "fixture mirror at both (ceiling == STAC pair by pair, d = 0): 'ceiling at both' met",
+   "ok": true,
+   "d": 0.0
+  },
+  {
+   "test": "fixture mirror6 at both (6 <= d < 8): 'extend' met, rules line: extend q = .50 first",
+   "ok": true,
+   "d": 6.474820143884891,
+   "actions": [
+    "both branch times in between after m = 4: extend q = .50 first (scripts/c10m12_launch.sh --q 50), then q = .25 only if q = .50 did not decide for the branch-supervised direction (DR-B3)"
+   ]
+  },
+  {
+   "test": "md: DR-B2 table, 'what the rules say' and the pair accounting per task are written",
+   "ok": true
+  },
+  {
+   "test": "unchanged m = 4 (state): every value of the old script's JSON identical in the new one (with and without the default extension dir), CSV identical, old md lines in order",
+   "ok": true,
+   "d1": null,
+   "d2": null,
+   "csv": true,
+   "md": true
+  },
+  {
+   "test": "unchanged m = 4 (ceiling_both): every value of the old script's JSON identical in the new one (with and without the default extension dir), CSV identical, old md lines in order",
+   "ok": true,
+   "d1": null,
+   "d2": null,
+   "csv": true,
+   "md": true
+  },
+  {
+   "test": "unchanged m = 4 (extend_both): every value of the old script's JSON identical in the new one (with and without the default extension dir), CSV identical, old md lines in order",
+   "ok": true,
+   "d1": null,
+   "d2": null,
+   "csv": true,
+   "md": true
+  },
+  {
+   "test": "extension at q .50 only: m = 4 results identical to the run without extension, m12 block only at q .50",
+   "ok": true,
+   "diff": null
+  },
+  {
+   "test": "m = 12: bases with fewer than 12 prefix-identical continuations counted correctly; minimum 1 per base",
+   "ok": true,
+   "lt12": 151,
+   "dist": {
+    "8": 2,
+    "9": 10,
+    "10": 38,
+    "11": 101,
+    "12": 127
+   }
+  },
+  {
+   "test": "m = 12 ceiling == independent recomputation (share of failing among all available prefix-identical of 12)",
+   "ok": true,
+   "value": 55.036,
+   "n": 139
+  },
+  {
+   "test": "m = 12 split half: halves even / odd continuation index, pairs with 12 counted on both bases",
+   "ok": true,
+   "n": 26
+  },
+  {
+   "test": "split half m = 12 on a toy pair: even half sees all failures (A_even 100), odd half none for pair 0 (A_odd 75)",
+   "ok": true,
+   "A_even": 100.0,
+   "A_odd": 75.0
+  },
+  {
+   "test": "rules line uses m = 12 at the extended branch time and m = 4 at the other; DR-B3 block present at q .50 only",
+   "ok": true,
+   "status": {
+    "0.25": "in between",
+    "0.5": "in between"
+   },
+   "actions": [
+    "q = .25 in between: whether q = .25 is extended depends on q = .50's tie-break (extended only if q = .50 did not decide for the branch-supervised direction) (DR-B3)",
+    "q = .50 still in between after 12: tie-break input (Q53 (b) on the m = 12 shares) missing: run scripts/c10_regress.py, then this script (DR-B3)"
+   ]
+  },
+  {
+   "test": "partial extension: refused without --partial (exit 2); with it every m = 12 heading labelled 'PARTIAL extension'",
+   "ok": true
+  },
+  {
+   "test": "c10_regress.extension_targets: merged m = 12 counts per base == independent counts",
+   "ok": true
+  },
+  {
+   "test": "c10_regress.extension_targets: no extension directory -> None",
+   "ok": true
+  }
+ ],
+ "all_ok": true
+}

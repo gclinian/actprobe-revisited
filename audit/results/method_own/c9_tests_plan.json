@@ -1,0 +1,76 @@
+{
+ "created": "2026-11-21 04:15:54 +0800",
+ "tests": [
+  {
+   "test": "plan counts: train seed 0 = 5000, test seed 0 = 1000, test seed 1 = 1000, total 7000",
+   "ok": true,
+   "counts": {
+    "train|0": 5000,
+    "test|0": 1000,
+    "test|1": 1000
+   }
+  },
+  {
+   "test": "per task: 500 train episodes, 200 test episodes (100 scenes x 2 seeds)",
+   "ok": true
+  },
+  {
+   "test": "keys unique",
+   "ok": true
+  },
+  {
+   "test": "plan idx = position",
+   "ok": true
+  },
+  {
+   "test": "units: 700 units of 10 episodes of one task / seed / split; every key in exactly one unit",
+   "ok": true
+  },
+  {
+   "test": "LOCK test_keys == the plan's test keys (2000)",
+   "ok": true
+  },
+  {
+   "test": "LOCK sha256 (plan, units, 10 states + 10 meta files) match",
+   "ok": true,
+   "n_files": 22
+  },
+  {
+   "test": "scene seeds pairwise distinct over all 11,000 scenes (train / test / reserve, all tasks)",
+   "ok": true,
+   "n": 11000
+  },
+  {
+   "test": "plan rows / seeds consistent with the scene meta files",
+   "ok": true,
+   "bad": 0
+  },
+  {
+   "test": "test scenes distinct from every training scene (min pose distance > 0, per task)",
+   "ok": true,
+   "min_per_task_m": [
+    0.0016214063720114606,
+    0.0010829838666413627,
+    0.0015363871073891485,
+    0.0019756461874725468,
+    0.015074589906453344,
+    0.028180526757587143,
+    0.026855334034165148,
+    0.01964903631598079,
+    0.013289020323177166,
+    0.0061204177104031724
+   ]
+  },
+  {
+   "test": "no duplicate scene within train / within test",
+   "ok": true,
+   "train_min": 0.0016277085456137157,
+   "test_min": 0.003686430458644504
+  },
+  {
+   "test": "STOP file present in the campaign directory",
+   "ok": true
+  }
+ ],
+ "all_ok": true
+}

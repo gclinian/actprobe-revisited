@@ -1,0 +1,821 @@
+part,setting,protocol,detector,metric,mine,audited,abs_diff,printed_match,exact,note
+a,pi0_libero,seen,full,PAPER (seed mean),83.25170068027211,83.25170068027211,0.0,True,True,
+a,pi0_libero,seen,full,PAPER (ensemble),83.68367346938776,83.68367346938776,0.0,True,True,
+a,pi0_libero,seen,full,RUN q25 (seed mean),58.49106203995794,58.49106203995794,0.0,True,True,
+a,pi0_libero,seen,full,RUN q25 (ensemble),56.94006309148265,56.94006309148265,0.0,True,True,
+a,pi0_libero,seen,full,RUN q50 (seed mean),76.74731182795699,76.74731182795699,0.0,True,True,
+a,pi0_libero,seen,full,RUN q50 (ensemble),77.41935483870968,77.41935483870968,0.0,True,True,
+a,pi0_libero,seen,feat_only,PAPER (seed mean),76.55782312925169,76.55782312925169,0.0,True,True,
+a,pi0_libero,seen,feat_only,PAPER (ensemble),74.71428571428571,74.71428571428571,0.0,True,True,
+a,pi0_libero,seen,feat_only,RUN q25 (seed mean),60.62039957939012,60.62039957939012,0.0,True,True,
+a,pi0_libero,seen,feat_only,RUN q25 (ensemble),59.148264984227126,59.148264984227126,0.0,True,True,
+a,pi0_libero,seen,feat_only,RUN q50 (seed mean),71.90860215053763,71.90860215053763,0.0,True,True,
+a,pi0_libero,seen,feat_only,RUN q50 (ensemble),70.96774193548387,70.96774193548387,0.0,True,True,
+a,pi0_libero,seen,lang_only,PAPER (seed mean),82.32312925170068,82.32312925170068,0.0,True,True,
+a,pi0_libero,seen,lang_only,PAPER (ensemble),82.28571428571428,82.28571428571428,0.0,True,True,
+a,pi0_libero,seen,lang_only,RUN q25 (seed mean),50.0,50.0,0.0,True,True,
+a,pi0_libero,seen,lang_only,RUN q25 (ensemble),50.0,50.0,0.0,True,True,
+a,pi0_libero,seen,lang_only,RUN q50 (seed mean),50.0,50.0,0.0,True,True,
+a,pi0_libero,seen,lang_only,RUN q50 (ensemble),50.0,50.0,0.0,True,True,
+a,pi0_libero,seen,stac_cumsum,PAPER (det),65.91836734693878,65.91836734693878,0.0,True,True,
+a,pi0_libero,seen,stac_cumsum,RUN q25 (det),65.61514195583597,65.61514195583597,0.0,True,True,
+a,pi0_libero,seen,stac_cumsum,RUN q50 (det),77.41935483870968,77.41935483870968,0.0,True,True,
+a,pi0_libero,seen,task_prior,PAPER (det),83.41836734693877,83.41836734693877,0.0,True,True,
+a,pi0_libero,seen,task_prior,RUN q25 (det),50.0,50.0,0.0,True,True,
+a,pi0_libero,seen,task_prior,RUN q50 (det),50.0,50.0,0.0,True,True,
+a,pi0_libero,seen,ev_bal10,PAPER (seed mean),63.92857142857142,63.92857142857142,0.0,True,True,
+a,pi0_libero,seen,ev_bal10,PAPER (ensemble),67.57142857142857,67.57142857142857,0.0,True,True,
+a,pi0_libero,seen,ev_bal10,RUN q25 (seed mean),57.04521556256572,57.04521556256572,0.0,True,True,
+a,pi0_libero,seen,ev_bal10,RUN q25 (ensemble),53.62776025236593,53.62776025236593,0.0,True,True,
+a,pi0_libero,seen,ev_bal10,RUN q50 (seed mean),70.2956989247312,70.2956989247312,0.0,True,True,
+a,pi0_libero,seen,ev_bal10,RUN q50 (ensemble),73.38709677419355,73.38709677419355,0.0,True,True,
+a,pi0_libero,seen,comp_ev_res10,PAPER (seed mean),85.08163265306123,85.08163265306123,0.0,True,True,
+a,pi0_libero,seen,comp_ev_res10,PAPER (ensemble),85.08163265306122,85.08163265306122,0.0,True,True,
+a,pi0_libero,seen,comp_ev_res10,RUN q25 (seed mean),56.72975814931651,56.72975814931651,0.0,True,True,
+a,pi0_libero,seen,comp_ev_res10,RUN q25 (ensemble),56.46687697160884,56.46687697160884,0.0,True,True,
+a,pi0_libero,seen,comp_ev_res10,RUN q50 (seed mean),71.10215053763442,71.10215053763442,0.0,True,True,
+a,pi0_libero,seen,comp_ev_res10,RUN q50 (ensemble),71.7741935483871,71.7741935483871,0.0,True,True,
+a,pi0_libero,unseen,full,PAPER (seed mean),72.15029761904762,72.15029761904762,0.0,True,True,
+a,pi0_libero,unseen,full,PAPER (ensemble),73.13616071428571,73.13616071428571,0.0,True,True,
+a,pi0_libero,unseen,full,RUN q25 (seed mean),60.030095475300946,60.030095475300946,0.0,True,True,
+a,pi0_libero,unseen,full,RUN q25 (ensemble),58.997509339975096,58.997509339975096,0.0,True,True,
+a,pi0_libero,unseen,full,RUN q50 (seed mean),66.00371254309202,66.00371254309202,0.0,True,True,
+a,pi0_libero,unseen,full,RUN q50 (ensemble),62.68894192521878,62.68894192521878,0.0,True,True,
+a,pi0_libero,unseen,feat_only,PAPER (seed mean),69.39732142857143,69.39732142857143,0.0,True,True,
+a,pi0_libero,unseen,feat_only,PAPER (ensemble),67.60044642857143,67.60044642857143,0.0,True,True,
+a,pi0_libero,unseen,feat_only,RUN q25 (seed mean),59.9159402241594,59.9159402241594,0.0,True,True,
+a,pi0_libero,unseen,feat_only,RUN q25 (ensemble),59.27770859277709,59.27770859277709,0.0,True,True,
+a,pi0_libero,unseen,feat_only,RUN q50 (seed mean),73.1901352426412,73.1901352426412,0.0,True,True,
+a,pi0_libero,unseen,feat_only,RUN q50 (ensemble),72.47414478918058,72.47414478918058,0.0,True,True,
+a,pi0_libero,unseen,lang_only,PAPER (seed mean),69.56845238095238,69.56845238095238,0.0,True,True,
+a,pi0_libero,unseen,lang_only,PAPER (ensemble),70.33482142857143,70.33482142857143,0.0,True,True,
+a,pi0_libero,unseen,lang_only,RUN q25 (seed mean),50.0,50.0,0.0,True,True,
+a,pi0_libero,unseen,lang_only,RUN q25 (ensemble),50.0,50.0,0.0,True,True,
+a,pi0_libero,unseen,lang_only,RUN q50 (seed mean),50.0,50.0,0.0,True,True,
+a,pi0_libero,unseen,lang_only,RUN q50 (ensemble),50.0,50.0,0.0,True,True,
+a,pi0_libero,unseen,stac_cumsum,PAPER (det),59.15178571428571,59.15178571428571,0.0,True,True,
+a,pi0_libero,unseen,stac_cumsum,RUN q25 (det),65.1307596513076,65.1307596513076,0.0,True,True,
+a,pi0_libero,unseen,stac_cumsum,RUN q50 (det),77.80429594272077,77.80429594272077,0.0,True,True,
+a,pi0_libero,unseen,task_prior,PAPER (det),50.0,50.0,0.0,True,True,
+a,pi0_libero,unseen,task_prior,RUN q25 (det),50.0,50.0,0.0,True,True,
+a,pi0_libero,unseen,task_prior,RUN q50 (det),50.0,50.0,0.0,True,True,
+a,pi0_libero,unseen,ev_bal10,PAPER (seed mean),62.7139136904762,62.7139136904762,0.0,True,True,
+a,pi0_libero,unseen,ev_bal10,PAPER (ensemble),70.87053571428571,70.87053571428571,0.0,True,True,
+a,pi0_libero,unseen,ev_bal10,RUN q25 (seed mean),59.947073474470734,59.947073474470734,0.0,True,True,
+a,pi0_libero,unseen,ev_bal10,RUN q25 (ensemble),62.35990037359901,62.35990037359901,0.0,True,True,
+a,pi0_libero,unseen,ev_bal10,RUN q50 (seed mean),69.55714664545214,69.55714664545214,0.0,True,True,
+a,pi0_libero,unseen,ev_bal10,RUN q50 (ensemble),70.72394590294351,70.72394590294351,0.0,True,True,
+a,pi0_libero,unseen,comp_ev_res10,PAPER (seed mean),71.03794642857143,71.03794642857143,0.0,True,True,
+a,pi0_libero,unseen,comp_ev_res10,PAPER (ensemble),71.83035714285714,71.83035714285714,0.0,True,True,
+a,pi0_libero,unseen,comp_ev_res10,RUN q25 (seed mean),58.29182233291822,58.29182233291822,0.0,True,True,
+a,pi0_libero,unseen,comp_ev_res10,RUN q25 (ensemble),59.26214196762142,59.26214196762142,0.0,True,True,
+a,pi0_libero,unseen,comp_ev_res10,RUN q50 (seed mean),65.55290373906125,65.55290373906125,0.0,True,True,
+a,pi0_libero,unseen,comp_ev_res10,RUN q50 (ensemble),69.05330151153541,69.05330151153541,0.0,True,True,
+b,pi0_libero,seen,full,far_sd,24.087511748886453,24.087511748886453,0.0,True,True,
+b,pi0_libero,seen,full,far_max,70.11494252873564,70.11494252873564,0.0,True,True,
+b,pi0_libero,seen,full,fpr015 (fold mean),14.532803071255705,14.532803071255705,0.0,True,True,
+b,pi0_libero,seen,full,tpr015 (fold mean),58.46853325474016,58.46853325474016,0.0,True,True,
+b,pi0_libero,seen,full,informedness_within x100 (fold mean),7.130617039549256,7.1306170395492545,1.7763568394002505e-15,True,True,
+b,pi0_libero,seen,feat_only,far_sd,21.621111216646437,21.621111216646437,0.0,True,True,
+b,pi0_libero,seen,feat_only,far_max,66.66666666666667,66.66666666666667,0.0,True,True,
+b,pi0_libero,seen,feat_only,fpr015 (fold mean),12.51338175914676,12.51338175914676,0.0,True,True,
+b,pi0_libero,seen,feat_only,tpr015 (fold mean),51.56286472148542,51.56286472148542,0.0,True,True,
+b,pi0_libero,seen,feat_only,informedness_within x100 (fold mean),14.640101659598919,14.640101659598919,0.0,True,True,
+b,pi0_libero,seen,stac_cumsum,far_sd,12.027143014909342,12.027143014909342,0.0,True,True,
+b,pi0_libero,seen,stac_cumsum,far_max,34.0,34.0,0.0,True,True,
+b,pi0_libero,seen,stac_cumsum,fpr015 (fold mean),12.846898297100882,12.846898297100882,0.0,True,True,
+b,pi0_libero,seen,stac_cumsum,tpr015 (fold mean),26.1780135573239,26.1780135573239,0.0,True,True,
+b,pi0_libero,seen,stac_cumsum,informedness_within x100 (fold mean),17.949157412096504,17.9491574120965,3.552713678800501e-15,True,True,
+b,pi0_libero,seen,task_prior,far_sd,44.09585518440984,44.09585518440984,0.0,True,True,
+b,pi0_libero,seen,task_prior,far_max,100.0,100.0,0.0,True,True,
+b,pi0_libero,seen,task_prior,fpr015 (fold mean),17.4837495415539,17.4837495415539,0.0,True,True,
+b,pi0_libero,seen,task_prior,tpr015 (fold mean),64.27590136555655,64.27590136555655,0.0,True,True,
+b,pi0_libero,seen,task_prior,informedness_within x100 (fold mean),0.0,0.0,0.0,True,True,
+b,pi0_libero,unseen,full,far_sd,44.276265673805916,44.276265673805916,0.0,True,True,
+b,pi0_libero,unseen,full,far_max,100.0,100.0,0.0,True,True,
+b,pi0_libero,unseen,full,fpr015 (fold mean),25.280073848266223,25.280073848266223,0.0,True,True,
+b,pi0_libero,unseen,full,tpr015 (fold mean),48.697649241958665,48.69764924195865,1.4210854715202004e-14,True,True,
+b,pi0_libero,unseen,full,informedness_within x100 (fold mean),6.0251862605450235,6.0251862605450235,0.0,True,True,
+b,pi0_libero,unseen,feat_only,far_sd,30.50340979473908,30.50340979473908,0.0,True,True,
+b,pi0_libero,unseen,feat_only,far_max,92.98245614035086,92.98245614035086,0.0,True,True,
+b,pi0_libero,unseen,feat_only,fpr015 (fold mean),17.679652106428943,17.679652106428943,0.0,True,True,
+b,pi0_libero,unseen,feat_only,tpr015 (fold mean),42.08614112921917,42.086141129219165,7.105427357601002e-15,True,True,
+b,pi0_libero,unseen,feat_only,informedness_within x100 (fold mean),7.775654074661181,7.77565407466118,8.881784197001252e-16,True,True,
+b,pi0_libero,unseen,stac_cumsum,far_sd,15.550085051937504,15.550085051937504,0.0,True,True,
+b,pi0_libero,unseen,stac_cumsum,far_max,44.0,44.0,0.0,True,True,
+b,pi0_libero,unseen,stac_cumsum,fpr015 (fold mean),16.927963003652145,16.927963003652145,0.0,True,True,
+b,pi0_libero,unseen,stac_cumsum,tpr015 (fold mean),27.879141040996586,27.879141040996586,0.0,True,True,
+b,pi0_libero,unseen,stac_cumsum,informedness_within x100 (fold mean),17.87875181912517,17.878751819125174,3.552713678800501e-15,True,True,
+b,pi0_libero,unseen,task_prior,far_sd,0.0,0.0,0.0,True,True,
+b,pi0_libero,unseen,task_prior,far_max,0.0,0.0,0.0,True,True,
+b,pi0_libero,unseen,task_prior,fpr015 (fold mean),0.0,0.0,0.0,True,True,
+b,pi0_libero,unseen,task_prior,tpr015 (fold mean),0.0,0.0,0.0,True,True,
+b,pi0_libero,unseen,task_prior,informedness_within x100 (fold mean),0.0,0.0,0.0,True,True,
+c,pi0_libero,seen,full_global [seed0] B=5%,test failure time saved %,39.35798455912231,39.35798455912231,0.0,True,True,params equal
+c,pi0_libero,seen,full_global [seed0] B=5%,test successes lost %,6.557377049180328,6.557377049180328,0.0,True,True,params equal
+c,pi0_libero,seen,full_global [seed0] B=10%,test failure time saved %,49.402681836651766,49.402681836651766,0.0,True,True,params equal
+c,pi0_libero,seen,full_global [seed0] B=10%,test successes lost %,8.743169398907105,8.743169398907105,0.0,True,True,params equal
+c,pi0_libero,seen,full_global [seed1] B=5%,test failure time saved %,42.23486387647298,42.23486387647298,0.0,True,True,params equal
+c,pi0_libero,seen,full_global [seed1] B=5%,test successes lost %,6.284153005464481,6.284153005464481,0.0,True,True,params equal
+c,pi0_libero,seen,full_global [seed1] B=10%,test failure time saved %,53.91304347826087,53.91304347826087,0.0,True,True,params equal
+c,pi0_libero,seen,full_global [seed1] B=10%,test successes lost %,8.743169398907105,8.743169398907105,0.0,True,True,params equal
+c,pi0_libero,seen,full_global [seed2] B=5%,test failure time saved %,36.253555465258025,36.253555465258025,0.0,True,True,params equal
+c,pi0_libero,seen,full_global [seed2] B=5%,test successes lost %,7.377049180327869,7.377049180327869,0.0,True,True,params equal
+c,pi0_libero,seen,full_global [seed2] B=10%,test failure time saved %,46.51767574156847,46.51767574156847,0.0,True,True,params equal
+c,pi0_libero,seen,full_global [seed2] B=10%,test successes lost %,9.562841530054644,9.562841530054644,0.0,True,True,params equal
+c,pi0_libero,seen,gate+feat_only_global OR timer [seed0] B=5%,test failure time saved %,53.92929703372613,53.92929703372613,0.0,True,True,params equal
+c,pi0_libero,seen,gate+feat_only_global OR timer [seed0] B=5%,test successes lost %,3.551912568306011,3.551912568306011,0.0,True,True,params equal
+c,pi0_libero,seen,gate+feat_only_global OR timer [seed0] B=10%,test failure time saved %,61.21901665989435,61.21901665989435,0.0,True,True,params equal
+c,pi0_libero,seen,gate+feat_only_global OR timer [seed0] B=10%,test successes lost %,10.655737704918032,10.655737704918032,0.0,True,True,params equal
+c,pi0_libero,seen,gate+feat_only_global OR timer [seed1] B=5%,test failure time saved %,56.798049573344166,56.798049573344166,0.0,True,True,params equal
+c,pi0_libero,seen,gate+feat_only_global OR timer [seed1] B=5%,test successes lost %,4.098360655737705,4.098360655737705,0.0,True,True,params equal
+c,pi0_libero,seen,gate+feat_only_global OR timer [seed1] B=10%,test failure time saved %,65.33116619260463,65.33116619260463,0.0,True,True,params equal
+c,pi0_libero,seen,gate+feat_only_global OR timer [seed1] B=10%,test successes lost %,13.114754098360656,13.114754098360656,0.0,True,True,params equal
+c,pi0_libero,seen,gate+feat_only_global OR timer [seed2] B=5%,test failure time saved %,58.1796017878911,58.1796017878911,0.0,True,True,params equal
+c,pi0_libero,seen,gate+feat_only_global OR timer [seed2] B=5%,test successes lost %,4.644808743169399,4.644808743169399,0.0,True,True,params equal
+c,pi0_libero,seen,gate+feat_only_global OR timer [seed2] B=10%,test failure time saved %,63.234457537586344,63.234457537586344,0.0,True,True,params equal
+c,pi0_libero,seen,gate+feat_only_global OR timer [seed2] B=10%,test successes lost %,10.382513661202186,10.382513661202186,0.0,True,True,params equal
+c,pi0_libero,seen,gate+full_global OR timer [seed0] B=5%,test failure time saved %,57.12312068264933,57.12312068264933,0.0,True,True,params equal
+c,pi0_libero,seen,gate+full_global OR timer [seed0] B=5%,test successes lost %,6.557377049180328,6.557377049180328,0.0,True,True,params equal
+c,pi0_libero,seen,gate+full_global OR timer [seed0] B=10%,test failure time saved %,61.21901665989435,61.21901665989435,0.0,True,True,params equal
+c,pi0_libero,seen,gate+full_global OR timer [seed0] B=10%,test successes lost %,10.655737704918032,10.655737704918032,0.0,True,True,params equal
+c,pi0_libero,seen,gate+full_global OR timer [seed1] B=5%,test failure time saved %,56.39171068671271,56.39171068671271,0.0,True,True,params equal
+c,pi0_libero,seen,gate+full_global OR timer [seed1] B=5%,test successes lost %,6.557377049180328,6.557377049180328,0.0,True,True,params equal
+c,pi0_libero,seen,gate+full_global OR timer [seed1] B=10%,test failure time saved %,61.21901665989435,61.21901665989435,0.0,True,True,params equal
+c,pi0_libero,seen,gate+full_global OR timer [seed1] B=10%,test successes lost %,10.655737704918032,10.655737704918032,0.0,True,True,params equal
+c,pi0_libero,seen,gate+full_global OR timer [seed2] B=5%,test failure time saved %,56.407964242177975,56.407964242177975,0.0,True,True,params equal
+c,pi0_libero,seen,gate+full_global OR timer [seed2] B=5%,test successes lost %,7.377049180327869,7.377049180327869,0.0,True,True,params equal
+c,pi0_libero,seen,gate+full_global OR timer [seed2] B=10%,test failure time saved %,61.21901665989435,61.21901665989435,0.0,True,True,params equal
+c,pi0_libero,seen,gate+full_global OR timer [seed2] B=10%,test successes lost %,10.655737704918032,10.655737704918032,0.0,True,True,params equal
+c,pi0_libero,seen,gate+stac_cumsum_tasknorm_global OR timer [det] B=5%,test failure time saved %,56.85493701747257,56.85493701747257,0.0,True,True,params equal
+c,pi0_libero,seen,gate+stac_cumsum_tasknorm_global OR timer [det] B=5%,test successes lost %,4.098360655737705,4.098360655737705,0.0,True,True,params equal
+c,pi0_libero,seen,gate+stac_cumsum_tasknorm_global OR timer [det] B=10%,test failure time saved %,63.94148720032508,63.94148720032508,0.0,True,True,params equal
+c,pi0_libero,seen,gate+stac_cumsum_tasknorm_global OR timer [det] B=10%,test successes lost %,10.92896174863388,10.92896174863388,0.0,True,True,params equal
+c,pi0_libero,seen,gate+timer [det] B=5%,test failure time saved %,48.858187728565625,48.858187728565625,0.0,True,True,params equal
+c,pi0_libero,seen,gate+timer [det] B=5%,test successes lost %,3.0054644808743167,3.0054644808743167,0.0,True,True,params equal
+c,pi0_libero,seen,gate+timer [det] B=10%,test failure time saved %,61.21901665989435,61.21901665989435,0.0,True,True,params equal
+c,pi0_libero,seen,gate+timer [det] B=10%,test successes lost %,10.655737704918032,10.655737704918032,0.0,True,True,params equal
+c,pi0_libero,seen,task_gate [det] B=5%,test failure time saved %,39.284843559528646,39.284843559528646,0.0,True,True,params equal
+c,pi0_libero,seen,task_gate [det] B=5%,test successes lost %,0.819672131147541,0.819672131147541,0.0,True,True,params equal
+c,pi0_libero,seen,task_gate [det] B=10%,test failure time saved %,52.344575375863464,52.344575375863464,0.0,True,True,params equal
+c,pi0_libero,seen,task_gate [det] B=10%,test successes lost %,8.743169398907105,8.743169398907105,0.0,True,True,params equal
+c,pi0_libero,seen,timer [det] B=5%,test failure time saved %,9.573344169036977,9.573344169036977,0.0,True,True,params equal
+c,pi0_libero,seen,timer [det] B=5%,test successes lost %,2.185792349726776,2.185792349726776,0.0,True,True,params equal
+c,pi0_libero,seen,timer [det] B=10%,test failure time saved %,16.261682242990656,16.261682242990656,0.0,True,True,params equal
+c,pi0_libero,seen,timer [det] B=10%,test successes lost %,5.191256830601093,5.191256830601093,0.0,True,True,params equal
+a,openvla_libero,seen,full,PAPER (seed mean),75.13385783751298,75.13385783751298,0.0,True,True,
+a,openvla_libero,seen,full,PAPER (ensemble),76.55302409441074,76.55302409441074,0.0,True,True,
+a,openvla_libero,seen,full,RUN q25 (seed mean),66.68221393034827,66.68221393034827,0.0,True,True,
+a,openvla_libero,seen,full,RUN q25 (ensemble),68.56343283582089,68.56343283582089,0.0,True,True,
+a,openvla_libero,seen,full,RUN q50 (seed mean),73.2919254658385,73.2919254658385,0.0,True,True,
+a,openvla_libero,seen,full,RUN q50 (ensemble),75.31055900621118,75.31055900621118,0.0,True,True,
+a,openvla_libero,seen,feat_only,PAPER (seed mean),72.3214773534393,72.3214773534393,0.0,True,True,
+a,openvla_libero,seen,feat_only,PAPER (ensemble),72.7421734141944,72.7421734141944,0.0,True,True,
+a,openvla_libero,seen,feat_only,RUN q25 (seed mean),68.65671641791046,68.65671641791046,0.0,True,True,
+a,openvla_libero,seen,feat_only,RUN q25 (ensemble),68.47014925373134,68.47014925373134,0.0,True,True,
+a,openvla_libero,seen,feat_only,RUN q50 (seed mean),73.49896480331265,73.49896480331265,0.0,True,True,
+a,openvla_libero,seen,feat_only,RUN q50 (ensemble),75.0,75.0,0.0,True,True,
+a,openvla_libero,seen,lang_only,PAPER (seed mean),62.730153526744246,62.730153526744246,0.0,True,True,
+a,openvla_libero,seen,lang_only,PAPER (ensemble),65.36633338796919,65.36633338796919,0.0,True,True,
+a,openvla_libero,seen,lang_only,RUN q25 (seed mean),50.0,50.0,0.0,True,True,
+a,openvla_libero,seen,lang_only,RUN q25 (ensemble),50.0,50.0,0.0,True,True,
+a,openvla_libero,seen,lang_only,RUN q50 (seed mean),50.0,50.0,0.0,True,True,
+a,openvla_libero,seen,lang_only,RUN q50 (ensemble),50.0,50.0,0.0,True,True,
+a,openvla_libero,seen,stac_cumsum,PAPER (det),50.15571217833143,50.15571217833143,0.0,True,True,
+a,openvla_libero,seen,stac_cumsum,RUN q25 (det),54.01119402985075,54.01119402985075,0.0,True,True,
+a,openvla_libero,seen,stac_cumsum,RUN q50 (det),47.670807453416145,47.670807453416145,0.0,True,True,
+a,openvla_libero,seen,task_prior,PAPER (det),69.38206851335846,69.38206851335846,0.0,True,True,
+a,openvla_libero,seen,task_prior,RUN q25 (det),50.0,50.0,0.0,True,True,
+a,openvla_libero,seen,task_prior,RUN q50 (det),50.0,50.0,0.0,True,True,
+a,openvla_libero,seen,ev_bal10,PAPER (seed mean),68.52701742883681,68.52701742883681,0.0,True,True,
+a,openvla_libero,seen,ev_bal10,PAPER (ensemble),70.29995082773316,70.29995082773316,0.0,True,True,
+a,openvla_libero,seen,ev_bal10,RUN q25 (seed mean),69.40298507462687,69.40298507462687,0.0,True,True,
+a,openvla_libero,seen,ev_bal10,RUN q25 (ensemble),72.10820895522389,72.10820895522389,0.0,True,True,
+a,openvla_libero,seen,ev_bal10,RUN q50 (seed mean),77.95031055900621,77.95031055900621,0.0,True,True,
+a,openvla_libero,seen,ev_bal10,RUN q50 (ensemble),79.96894409937887,79.96894409937887,0.0,True,True,
+a,openvla_libero,seen,comp_ev_res10,PAPER (seed mean),76.16510954488335,76.16510954488335,0.0,True,True,
+a,openvla_libero,seen,comp_ev_res10,PAPER (ensemble),76.9136207179151,76.9136207179151,0.0,True,True,
+a,openvla_libero,seen,comp_ev_res10,RUN q25 (seed mean),66.51119402985076,66.51119402985076,0.0,True,True,
+a,openvla_libero,seen,comp_ev_res10,RUN q25 (ensemble),69.1231343283582,69.1231343283582,0.0,True,True,
+a,openvla_libero,seen,comp_ev_res10,RUN q50 (seed mean),73.70600414078675,73.70600414078675,0.0,True,True,
+a,openvla_libero,seen,comp_ev_res10,RUN q50 (ensemble),75.31055900621118,75.31055900621118,0.0,True,True,
+a,openvla_libero,unseen,full,PAPER (seed mean),62.80836874409821,62.80836874409821,0.0,True,True,
+a,openvla_libero,unseen,full,PAPER (ensemble),64.81940509915015,64.81940509915015,0.0,True,True,
+a,openvla_libero,unseen,full,RUN q25 (seed mean),63.131874922753674,63.131874922753674,0.0,True,True,
+a,openvla_libero,unseen,full,RUN q25 (ensemble),64.55320726733407,64.55320726733407,0.0,True,True,
+a,openvla_libero,unseen,full,RUN q50 (seed mean),72.11261816687218,72.11261816687218,0.0,True,True,
+a,openvla_libero,unseen,full,RUN q50 (ensemble),73.27373612823675,73.27373612823675,0.0,True,True,
+a,openvla_libero,unseen,feat_only,PAPER (seed mean),65.42728989612843,65.42728989612843,0.0,True,True,
+a,openvla_libero,unseen,feat_only,PAPER (ensemble),64.69546742209631,64.69546742209631,0.0,True,True,
+a,openvla_libero,unseen,feat_only,RUN q25 (seed mean),67.37115313311085,67.37115313311085,0.0,True,True,
+a,openvla_libero,unseen,feat_only,RUN q25 (ensemble),66.48127549128662,66.48127549128662,0.0,True,True,
+a,openvla_libero,unseen,feat_only,RUN q50 (seed mean),73.67447595561036,73.67447595561036,0.0,True,True,
+a,openvla_libero,unseen,feat_only,RUN q50 (ensemble),75.0,75.0,0.0,True,True,
+a,openvla_libero,unseen,lang_only,PAPER (seed mean),53.366973559962226,53.366973559962226,0.0,True,True,
+a,openvla_libero,unseen,lang_only,PAPER (ensemble),54.567988668555245,54.567988668555245,0.0,True,True,
+a,openvla_libero,unseen,lang_only,RUN q25 (seed mean),50.0,50.0,0.0,True,True,
+a,openvla_libero,unseen,lang_only,RUN q25 (ensemble),50.0,50.0,0.0,True,True,
+a,openvla_libero,unseen,lang_only,RUN q50 (seed mean),50.0,50.0,0.0,True,True,
+a,openvla_libero,unseen,lang_only,RUN q50 (ensemble),50.0,50.0,0.0,True,True,
+a,openvla_libero,unseen,stac_cumsum,PAPER (det),50.26558073654391,50.26558073654391,0.0,True,True,
+a,openvla_libero,unseen,stac_cumsum,RUN q25 (det),53.911753800519094,53.911753800519094,0.0,True,True,
+a,openvla_libero,unseen,stac_cumsum,RUN q50 (det),48.45869297163995,48.45869297163995,0.0,True,True,
+a,openvla_libero,unseen,task_prior,PAPER (det),50.0,50.0,0.0,True,True,
+a,openvla_libero,unseen,task_prior,RUN q25 (det),50.0,50.0,0.0,True,True,
+a,openvla_libero,unseen,task_prior,RUN q50 (det),50.0,50.0,0.0,True,True,
+a,openvla_libero,unseen,ev_bal10,PAPER (seed mean),64.6571057601511,64.6571057601511,0.0,True,True,
+a,openvla_libero,unseen,ev_bal10,PAPER (ensemble),68.04178470254958,68.04178470254958,0.0,True,True,
+a,openvla_libero,unseen,ev_bal10,RUN q25 (seed mean),68.32282783339512,68.32282783339512,0.0,True,True,
+a,openvla_libero,unseen,ev_bal10,RUN q25 (ensemble),71.83908045977012,71.83908045977012,0.0,True,True,
+a,openvla_libero,unseen,ev_bal10,RUN q50 (seed mean),73.45355528154542,73.45355528154542,0.0,True,True,
+a,openvla_libero,unseen,ev_bal10,RUN q50 (ensemble),77.62022194821209,77.62022194821209,0.0,True,True,
+a,openvla_libero,unseen,comp_ev_res10,PAPER (seed mean),61.42587346553352,61.42587346553352,0.0,True,True,
+a,openvla_libero,unseen,comp_ev_res10,PAPER (ensemble),63.43838526912181,63.43838526912181,0.0,True,True,
+a,openvla_libero,unseen,comp_ev_res10,RUN q25 (seed mean),63.82400197750586,63.82400197750586,0.0,True,True,
+a,openvla_libero,unseen,comp_ev_res10,RUN q25 (ensemble),65.66555431961439,65.66555431961439,0.0,True,True,
+a,openvla_libero,unseen,comp_ev_res10,RUN q50 (seed mean),69.15330867242088,69.15330867242088,0.0,True,True,
+a,openvla_libero,unseen,comp_ev_res10,RUN q50 (ensemble),72.59556103575832,72.59556103575832,0.0,True,True,
+b,openvla_libero,seen,full,far_sd,28.916648466091186,28.916648466091186,0.0,True,True,
+b,openvla_libero,seen,full,far_max,92.3076923076923,92.3076923076923,0.0,True,True,
+b,openvla_libero,seen,full,fpr015 (fold mean),15.465197183490579,15.465197183490579,0.0,True,True,
+b,openvla_libero,seen,full,tpr015 (fold mean),45.30303030303031,45.30303030303031,0.0,True,True,
+b,openvla_libero,seen,full,informedness_within x100 (fold mean),17.367737275422215,17.36773727542221,3.552713678800501e-15,True,True,
+b,openvla_libero,seen,feat_only,far_sd,16.609255235473835,16.609255235473835,0.0,True,True,
+b,openvla_libero,seen,feat_only,far_max,45.53846153846154,45.53846153846154,0.0,True,True,
+b,openvla_libero,seen,feat_only,fpr015 (fold mean),11.806518048481813,11.806518048481813,0.0,True,True,
+b,openvla_libero,seen,feat_only,tpr015 (fold mean),39.17168197656002,39.17168197656002,0.0,True,True,
+b,openvla_libero,seen,feat_only,informedness_within x100 (fold mean),23.790285152596415,23.790285152596415,0.0,True,True,
+b,openvla_libero,seen,stac_cumsum,far_sd,8.625498990363027,8.625498990363027,0.0,True,True,
+b,openvla_libero,seen,stac_cumsum,far_max,30.0,30.0,0.0,True,True,
+b,openvla_libero,seen,stac_cumsum,fpr015 (fold mean),10.483426567587879,10.483426567587879,0.0,True,True,
+b,openvla_libero,seen,stac_cumsum,tpr015 (fold mean),22.24685883222469,22.24685883222468,7.105427357601002e-15,True,True,
+b,openvla_libero,seen,stac_cumsum,informedness_within x100 (fold mean),12.73862151191566,12.73862151191566,0.0,True,True,
+b,openvla_libero,seen,task_prior,far_sd,48.30458915396479,48.30458915396479,0.0,True,True,
+b,openvla_libero,seen,task_prior,far_max,100.0,100.0,0.0,True,True,
+b,openvla_libero,seen,task_prior,fpr015 (fold mean),19.089713617767387,19.089713617767387,0.0,True,True,
+b,openvla_libero,seen,task_prior,tpr015 (fold mean),44.823672262696654,44.823672262696654,0.0,True,True,
+b,openvla_libero,seen,task_prior,informedness_within x100 (fold mean),0.0,0.0,0.0,True,True,
+b,openvla_libero,unseen,full,far_sd,25.115606409157312,25.115606409157312,0.0,True,True,
+b,openvla_libero,unseen,full,far_max,68.14150761519183,68.14150761519183,0.0,True,True,
+b,openvla_libero,unseen,full,fpr015 (fold mean),15.392948355312674,15.392948355312674,0.0,True,True,
+b,openvla_libero,unseen,full,tpr015 (fold mean),26.377813219918483,26.37781321991848,3.552713678800501e-15,True,True,
+b,openvla_libero,unseen,full,informedness_within x100 (fold mean),13.606669069879176,13.606669069879176,0.0,True,True,
+b,openvla_libero,unseen,feat_only,far_sd,17.29229762132908,17.29229762132908,0.0,True,True,
+b,openvla_libero,unseen,feat_only,far_max,56.0,56.0,0.0,True,True,
+b,openvla_libero,unseen,feat_only,fpr015 (fold mean),13.860288195969995,13.860288195969995,0.0,True,True,
+b,openvla_libero,unseen,feat_only,tpr015 (fold mean),35.39595819551027,35.39595819551026,7.105427357601002e-15,True,True,
+b,openvla_libero,unseen,feat_only,informedness_within x100 (fold mean),25.689891186494368,25.689891186494368,0.0,True,True,
+b,openvla_libero,unseen,stac_cumsum,far_sd,13.476937150105222,13.476937150105222,0.0,True,True,
+b,openvla_libero,unseen,stac_cumsum,far_max,46.666666666666664,46.666666666666664,0.0,True,True,
+b,openvla_libero,unseen,stac_cumsum,fpr015 (fold mean),16.089540257974477,16.08954025797448,3.552713678800501e-15,True,True,
+b,openvla_libero,unseen,stac_cumsum,tpr015 (fold mean),27.380233304085486,27.380233304085486,0.0,True,True,
+b,openvla_libero,unseen,stac_cumsum,informedness_within x100 (fold mean),14.445662381134131,14.445662381134126,5.329070518200751e-15,True,True,
+b,openvla_libero,unseen,task_prior,far_sd,0.0,0.0,0.0,True,True,
+b,openvla_libero,unseen,task_prior,far_max,0.0,0.0,0.0,True,True,
+b,openvla_libero,unseen,task_prior,fpr015 (fold mean),0.0,0.0,0.0,True,True,
+b,openvla_libero,unseen,task_prior,tpr015 (fold mean),0.0,0.0,0.0,True,True,
+b,openvla_libero,unseen,task_prior,informedness_within x100 (fold mean),0.0,0.0,0.0,True,True,
+c,openvla_libero,seen,full_global [seed0] B=5%,test failure time saved %,17.22423802612482,17.22423802612482,0.0,True,True,params equal
+c,openvla_libero,seen,full_global [seed0] B=5%,test successes lost %,4.166666666666666,4.166666666666666,0.0,True,True,params equal
+c,openvla_libero,seen,full_global [seed0] B=10%,test failure time saved %,39.512880986937596,39.512880986937596,0.0,True,True,params equal
+c,openvla_libero,seen,full_global [seed0] B=10%,test successes lost %,11.458333333333332,11.458333333333332,0.0,True,True,params equal
+c,openvla_libero,seen,full_global [seed1] B=5%,test failure time saved %,22.67235123367199,22.67235123367199,0.0,True,True,params equal
+c,openvla_libero,seen,full_global [seed1] B=5%,test successes lost %,4.861111111111112,4.861111111111112,0.0,True,True,params equal
+c,openvla_libero,seen,full_global [seed1] B=10%,test failure time saved %,37.01197387518142,37.01197387518142,0.0,True,True,params equal
+c,openvla_libero,seen,full_global [seed1] B=10%,test successes lost %,9.375,9.375,0.0,True,True,params equal
+c,openvla_libero,seen,full_global [seed2] B=5%,test failure time saved %,20.25943396226415,20.25943396226415,0.0,True,True,params equal
+c,openvla_libero,seen,full_global [seed2] B=5%,test successes lost %,4.513888888888888,4.513888888888888,0.0,True,True,params equal
+c,openvla_libero,seen,full_global [seed2] B=10%,test failure time saved %,40.98421625544267,40.98421625544267,0.0,True,True,params equal
+c,openvla_libero,seen,full_global [seed2] B=10%,test successes lost %,10.76388888888889,10.76388888888889,0.0,True,True,params equal
+c,openvla_libero,seen,gate+feat_only_global OR timer [seed0] B=5%,test failure time saved %,18.386248185776488,18.386248185776488,0.0,True,True,params equal
+c,openvla_libero,seen,gate+feat_only_global OR timer [seed0] B=5%,test successes lost %,4.861111111111112,4.861111111111112,0.0,True,True,params equal
+c,openvla_libero,seen,gate+feat_only_global OR timer [seed0] B=10%,test failure time saved %,41.33980406386067,41.33980406386067,0.0,True,True,params equal
+c,openvla_libero,seen,gate+feat_only_global OR timer [seed0] B=10%,test successes lost %,10.416666666666668,10.416666666666668,0.0,True,True,params equal
+c,openvla_libero,seen,gate+feat_only_global OR timer [seed1] B=5%,test failure time saved %,21.547532656023222,21.547532656023222,0.0,True,True,params equal
+c,openvla_libero,seen,gate+feat_only_global OR timer [seed1] B=5%,test successes lost %,3.4722222222222223,3.4722222222222223,0.0,True,True,params equal
+c,openvla_libero,seen,gate+feat_only_global OR timer [seed1] B=10%,test failure time saved %,42.060050798258345,42.060050798258345,0.0,True,True,params equal
+c,openvla_libero,seen,gate+feat_only_global OR timer [seed1] B=10%,test successes lost %,10.069444444444445,10.069444444444445,0.0,True,True,params equal
+c,openvla_libero,seen,gate+feat_only_global OR timer [seed2] B=5%,test failure time saved %,16.920355587808416,16.920355587808416,0.0,True,True,params equal
+c,openvla_libero,seen,gate+feat_only_global OR timer [seed2] B=5%,test successes lost %,4.166666666666666,4.166666666666666,0.0,True,True,params equal
+c,openvla_libero,seen,gate+feat_only_global OR timer [seed2] B=10%,test failure time saved %,34.43486937590711,34.43486937590711,0.0,True,True,params equal
+c,openvla_libero,seen,gate+feat_only_global OR timer [seed2] B=10%,test successes lost %,9.375,9.375,0.0,True,True,params equal
+c,openvla_libero,seen,gate+full_global OR timer [seed0] B=5%,test failure time saved %,21.839622641509436,21.839622641509436,0.0,True,True,params equal
+c,openvla_libero,seen,gate+full_global OR timer [seed0] B=5%,test successes lost %,6.25,6.25,0.0,True,True,params equal
+c,openvla_libero,seen,gate+full_global OR timer [seed0] B=10%,test failure time saved %,47.88098693759071,47.88098693759071,0.0,True,True,params equal
+c,openvla_libero,seen,gate+full_global OR timer [seed0] B=10%,test successes lost %,14.583333333333334,14.583333333333334,0.0,True,True,params equal
+c,openvla_libero,seen,gate+full_global OR timer [seed1] B=5%,test failure time saved %,29.544629898403485,29.544629898403485,0.0,True,True,params equal
+c,openvla_libero,seen,gate+full_global OR timer [seed1] B=5%,test successes lost %,7.986111111111111,7.986111111111111,0.0,True,True,params equal
+c,openvla_libero,seen,gate+full_global OR timer [seed1] B=10%,test failure time saved %,42.45192307692307,42.45192307692307,0.0,True,True,params equal
+c,openvla_libero,seen,gate+full_global OR timer [seed1] B=10%,test successes lost %,12.152777777777777,12.152777777777777,0.0,True,True,params equal
+c,openvla_libero,seen,gate+full_global OR timer [seed2] B=5%,test failure time saved %,25.236756168359943,25.236756168359943,0.0,True,True,params equal
+c,openvla_libero,seen,gate+full_global OR timer [seed2] B=5%,test successes lost %,5.902777777777778,5.902777777777778,0.0,True,True,params equal
+c,openvla_libero,seen,gate+full_global OR timer [seed2] B=10%,test failure time saved %,44.76959361393323,44.76959361393323,0.0,True,True,params equal
+c,openvla_libero,seen,gate+full_global OR timer [seed2] B=10%,test successes lost %,11.805555555555555,11.805555555555555,0.0,True,True,params equal
+c,openvla_libero,seen,gate+stac_cumsum_tasknorm_global OR timer [det] B=5%,test failure time saved %,19.28519593613933,19.28519593613933,0.0,True,True,params equal
+c,openvla_libero,seen,gate+stac_cumsum_tasknorm_global OR timer [det] B=5%,test successes lost %,4.513888888888888,4.513888888888888,0.0,True,True,params equal
+c,openvla_libero,seen,gate+stac_cumsum_tasknorm_global OR timer [det] B=10%,test failure time saved %,35.341981132075475,35.341981132075475,0.0,True,True,params equal
+c,openvla_libero,seen,gate+stac_cumsum_tasknorm_global OR timer [det] B=10%,test successes lost %,8.680555555555555,8.680555555555555,0.0,True,True,params equal
+c,openvla_libero,seen,gate+timer [det] B=5%,test failure time saved %,17.452830188679243,17.452830188679243,0.0,True,True,params equal
+c,openvla_libero,seen,gate+timer [det] B=5%,test successes lost %,4.513888888888888,4.513888888888888,0.0,True,True,params equal
+c,openvla_libero,seen,gate+timer [det] B=10%,test failure time saved %,26.23820754716981,26.23820754716981,0.0,True,True,params equal
+c,openvla_libero,seen,gate+timer [det] B=10%,test successes lost %,6.944444444444445,6.944444444444445,0.0,True,True,params equal
+c,openvla_libero,seen,task_gate [det] B=5%,test failure time saved %,17.452830188679243,17.452830188679243,0.0,True,True,params equal
+c,openvla_libero,seen,task_gate [det] B=5%,test successes lost %,4.513888888888888,4.513888888888888,0.0,True,True,params equal
+c,openvla_libero,seen,task_gate [det] B=10%,test failure time saved %,17.452830188679243,17.452830188679243,0.0,True,True,params equal
+c,openvla_libero,seen,task_gate [det] B=10%,test successes lost %,4.513888888888888,4.513888888888888,0.0,True,True,params equal
+c,openvla_libero,seen,timer [det] B=5%,test failure time saved %,9.095609579100145,9.095609579100145,0.0,True,True,params equal
+c,openvla_libero,seen,timer [det] B=5%,test successes lost %,2.7777777777777777,2.7777777777777777,0.0,True,True,params equal
+c,openvla_libero,seen,timer [det] B=10%,test failure time saved %,21.010522496371554,21.010522496371554,0.0,True,True,params equal
+c,openvla_libero,seen,timer [det] B=10%,test successes lost %,10.76388888888889,10.76388888888889,0.0,True,True,params equal
+a,groot_robocasa,seen,full,PAPER (seed mean),83.39840694996704,83.39840694996704,0.0,True,True,
+a,groot_robocasa,seen,full,PAPER (ensemble),83.61694054464259,83.61694054464259,0.0,True,True,
+a,groot_robocasa,seen,full,RUN q25 (seed mean),64.8441972174519,64.8441972174519,0.0,True,True,
+a,groot_robocasa,seen,full,RUN q25 (ensemble),65.26170387515866,65.26170387515866,0.0,True,True,
+a,groot_robocasa,seen,full,RUN q50 (seed mean),66.93838033667511,66.93838033667511,0.0,True,True,
+a,groot_robocasa,seen,full,RUN q50 (ensemble),67.67544270589337,67.67544270589337,0.0,True,True,
+a,groot_robocasa,seen,feat_only,PAPER (seed mean),76.98309882134056,76.98309882134056,0.0,True,True,
+a,groot_robocasa,seen,feat_only,PAPER (ensemble),77.49369657807824,77.49369657807824,0.0,True,True,
+a,groot_robocasa,seen,feat_only,RUN q25 (seed mean),64.24873690236194,64.24873690236194,0.0,True,True,
+a,groot_robocasa,seen,feat_only,RUN q25 (ensemble),64.71664302247443,64.71664302247443,0.0,True,True,
+a,groot_robocasa,seen,feat_only,RUN q50 (seed mean),66.45741590930385,66.45741590930385,0.0,True,True,
+a,groot_robocasa,seen,feat_only,RUN q50 (ensemble),67.93778693900497,67.93778693900497,0.0,True,True,
+a,groot_robocasa,seen,lang_only,PAPER (seed mean),80.4009792101208,80.4009792101208,0.0,True,True,
+a,groot_robocasa,seen,lang_only,PAPER (ensemble),80.49626958663472,80.49626958663472,0.0,True,True,
+a,groot_robocasa,seen,lang_only,RUN q25 (seed mean),50.0,50.0,0.0,True,True,
+a,groot_robocasa,seen,lang_only,RUN q25 (ensemble),50.0,50.0,0.0,True,True,
+a,groot_robocasa,seen,lang_only,RUN q50 (seed mean),50.0,50.0,0.0,True,True,
+a,groot_robocasa,seen,lang_only,RUN q50 (ensemble),50.0,50.0,0.0,True,True,
+a,groot_robocasa,seen,stac_cumsum,PAPER (det),73.05424647446188,73.05424647446188,0.0,True,True,
+a,groot_robocasa,seen,stac_cumsum,RUN q25 (det),64.38437989994773,64.38437989994773,0.0,True,True,
+a,groot_robocasa,seen,stac_cumsum,RUN q50 (det),63.74964864611636,63.74964864611636,0.0,True,True,
+a,groot_robocasa,seen,task_prior,PAPER (det),80.22499231016204,80.22499231016204,0.0,True,True,
+a,groot_robocasa,seen,task_prior,RUN q25 (det),50.0,50.0,0.0,True,True,
+a,groot_robocasa,seen,task_prior,RUN q50 (det),50.0,50.0,0.0,True,True,
+a,groot_robocasa,seen,ev_bal10,PAPER (seed mean),75.35921459624795,75.35921459624795,0.0,True,True,
+a,groot_robocasa,seen,ev_bal10,PAPER (ensemble),76.89422599816342,76.89422599816342,0.0,True,True,
+a,groot_robocasa,seen,ev_bal10,RUN q25 (seed mean),68.05794071529904,68.05794071529904,0.0,True,True,
+a,groot_robocasa,seen,ev_bal10,RUN q25 (ensemble),69.60539087583065,69.60539087583065,0.0,True,True,
+a,groot_robocasa,seen,ev_bal10,RUN q50 (seed mean),72.27895936787533,72.27895936787533,0.0,True,True,
+a,groot_robocasa,seen,ev_bal10,RUN q50 (ensemble),74.07008338798839,74.07008338798839,0.0,True,True,
+a,groot_robocasa,seen,comp_ev_res10,PAPER (seed mean),84.58784339523372,84.58784339523372,0.0,True,True,
+a,groot_robocasa,seen,comp_ev_res10,PAPER (ensemble),85.03310559438518,85.03310559438518,0.0,True,True,
+a,groot_robocasa,seen,comp_ev_res10,RUN q25 (seed mean),68.6110903705916,68.6110903705916,0.0,True,True,
+a,groot_robocasa,seen,comp_ev_res10,RUN q25 (ensemble),69.96565369969387,69.96565369969387,0.0,True,True,
+a,groot_robocasa,seen,comp_ev_res10,RUN q50 (seed mean),72.35703800868235,72.35703800868235,0.0,True,True,
+a,groot_robocasa,seen,comp_ev_res10,RUN q50 (ensemble),73.5032324557294,73.5032324557294,0.0,True,True,
+a,groot_robocasa,unseen,full,PAPER (seed mean),64.46009855944307,64.46009855944307,0.0,True,True,
+a,groot_robocasa,unseen,full,PAPER (ensemble),64.87514542720128,64.87514542720128,0.0,True,True,
+a,groot_robocasa,unseen,full,RUN q25 (seed mean),63.08317287838759,63.08317287838759,0.0,True,True,
+a,groot_robocasa,unseen,full,RUN q25 (ensemble),64.12302043375077,64.12302043375077,0.0,True,True,
+a,groot_robocasa,unseen,full,RUN q50 (seed mean),66.35694348176318,66.35694348176318,0.0,True,True,
+a,groot_robocasa,unseen,full,RUN q50 (ensemble),67.48374889942114,67.48374889942114,0.0,True,True,
+a,groot_robocasa,unseen,feat_only,PAPER (seed mean),72.67044540922979,72.67044540922979,0.0,True,True,
+a,groot_robocasa,unseen,feat_only,PAPER (ensemble),72.87768508271616,72.87768508271616,0.0,True,True,
+a,groot_robocasa,unseen,feat_only,RUN q25 (seed mean),62.17877914931515,62.17877914931515,0.0,True,True,
+a,groot_robocasa,unseen,feat_only,RUN q25 (ensemble),62.82370852426228,62.82370852426228,0.0,True,True,
+a,groot_robocasa,unseen,feat_only,RUN q50 (seed mean),65.88642650630999,65.88642650630999,0.0,True,True,
+a,groot_robocasa,unseen,feat_only,RUN q50 (ensemble),67.85747737959198,67.85747737959198,0.0,True,True,
+a,groot_robocasa,unseen,lang_only,PAPER (seed mean),54.66998666326155,54.66998666326155,0.0,True,True,
+a,groot_robocasa,unseen,lang_only,PAPER (ensemble),55.592633580204875,55.592633580204875,0.0,True,True,
+a,groot_robocasa,unseen,lang_only,RUN q25 (seed mean),50.0,50.0,0.0,True,True,
+a,groot_robocasa,unseen,lang_only,RUN q25 (ensemble),50.0,50.0,0.0,True,True,
+a,groot_robocasa,unseen,lang_only,RUN q50 (seed mean),50.0,50.0,0.0,True,True,
+a,groot_robocasa,unseen,lang_only,RUN q50 (ensemble),50.0,50.0,0.0,True,True,
+a,groot_robocasa,unseen,stac_cumsum,PAPER (det),69.63423285377827,69.63423285377827,0.0,True,True,
+a,groot_robocasa,unseen,stac_cumsum,RUN q25 (det),64.21257668253803,64.21257668253803,0.0,True,True,
+a,groot_robocasa,unseen,stac_cumsum,RUN q50 (det),63.34650905752983,63.34650905752983,0.0,True,True,
+a,groot_robocasa,unseen,task_prior,PAPER (det),50.0,50.0,0.0,True,True,
+a,groot_robocasa,unseen,task_prior,RUN q25 (det),50.0,50.0,0.0,True,True,
+a,groot_robocasa,unseen,task_prior,RUN q50 (det),50.0,50.0,0.0,True,True,
+a,groot_robocasa,unseen,ev_bal10,PAPER (seed mean),69.57819017621519,69.57819017621519,0.0,True,True,
+a,groot_robocasa,unseen,ev_bal10,PAPER (ensemble),70.6919497176584,70.6919497176584,0.0,True,True,
+a,groot_robocasa,unseen,ev_bal10,RUN q25 (seed mean),64.7256593578817,64.7256593578817,0.0,True,True,
+a,groot_robocasa,unseen,ev_bal10,RUN q25 (ensemble),65.79697598399929,65.79697598399929,0.0,True,True,
+a,groot_robocasa,unseen,ev_bal10,RUN q50 (seed mean),70.046146256783,70.046146256783,0.0,True,True,
+a,groot_robocasa,unseen,ev_bal10,RUN q50 (ensemble),72.05185365579513,72.05185365579513,0.0,True,True,
+a,groot_robocasa,unseen,comp_ev_res10,PAPER (seed mean),69.1413883450148,69.1413883450148,0.0,True,True,
+a,groot_robocasa,unseen,comp_ev_res10,PAPER (ensemble),70.48764223489685,70.48764223489685,0.0,True,True,
+a,groot_robocasa,unseen,comp_ev_res10,RUN q25 (seed mean),64.09963630212299,64.09963630212299,0.0,True,True,
+a,groot_robocasa,unseen,comp_ev_res10,RUN q25 (ensemble),65.9074286908369,65.9074286908369,0.0,True,True,
+a,groot_robocasa,unseen,comp_ev_res10,RUN q50 (seed mean),69.0020793915438,69.0020793915438,0.0,True,True,
+a,groot_robocasa,unseen,comp_ev_res10,RUN q50 (ensemble),71.17513722110863,71.17513722110863,0.0,True,True,
+b,groot_robocasa,seen,full,far_sd,36.00520427814538,36.00520427814538,0.0,True,True,
+b,groot_robocasa,seen,full,far_max,100.0,100.0,0.0,True,True,
+b,groot_robocasa,seen,full,fpr015 (fold mean),15.762401189527935,15.762401189527933,1.7763568394002505e-15,True,True,
+b,groot_robocasa,seen,full,tpr015 (fold mean),63.15780719492185,63.15780719492185,0.0,True,True,
+b,groot_robocasa,seen,full,informedness_within x100 (fold mean),14.303900589794301,14.3039005897943,1.7763568394002505e-15,True,True,
+b,groot_robocasa,seen,feat_only,far_sd,23.553136088666616,23.553136088666616,0.0,True,True,
+b,groot_robocasa,seen,feat_only,far_max,69.6969696969697,69.6969696969697,0.0,True,True,
+b,groot_robocasa,seen,feat_only,fpr015 (fold mean),15.618135228016918,15.618135228016918,0.0,True,True,
+b,groot_robocasa,seen,feat_only,tpr015 (fold mean),50.66073463344076,50.66073463344076,0.0,True,True,
+b,groot_robocasa,seen,feat_only,informedness_within x100 (fold mean),17.915845623296008,17.915845623296008,0.0,True,True,
+b,groot_robocasa,seen,stac_cumsum,far_sd,21.655456398300466,21.655456398300466,0.0,True,True,
+b,groot_robocasa,seen,stac_cumsum,far_max,70.17543859649122,70.17543859649122,0.0,True,True,
+b,groot_robocasa,seen,stac_cumsum,fpr015 (fold mean),14.514977889510735,14.514977889510737,1.7763568394002505e-15,True,True,
+b,groot_robocasa,seen,stac_cumsum,tpr015 (fold mean),41.589424869040236,41.58942486904023,7.105427357601002e-15,True,True,
+b,groot_robocasa,seen,stac_cumsum,informedness_within x100 (fold mean),16.31807737051251,16.31807737051251,0.0,True,True,
+b,groot_robocasa,seen,task_prior,far_sd,47.67312946227962,47.67312946227962,0.0,True,True,
+b,groot_robocasa,seen,task_prior,far_max,100.0,100.0,0.0,True,True,
+b,groot_robocasa,seen,task_prior,fpr015 (fold mean),17.116686793393953,17.116686793393953,0.0,True,True,
+b,groot_robocasa,seen,task_prior,tpr015 (fold mean),57.851306518510306,57.851306518510306,0.0,True,True,
+b,groot_robocasa,seen,task_prior,informedness_within x100 (fold mean),0.0,0.0,0.0,True,True,
+b,groot_robocasa,unseen,full,far_sd,38.422249846718906,38.422249846718906,0.0,True,True,
+b,groot_robocasa,unseen,full,far_max,100.0,100.0,0.0,True,True,
+b,groot_robocasa,unseen,full,fpr015 (fold mean),31.864888059335033,31.864888059335033,0.0,True,True,
+b,groot_robocasa,unseen,full,tpr015 (fold mean),56.80494073925271,56.80494073925271,0.0,True,True,
+b,groot_robocasa,unseen,full,informedness_within x100 (fold mean),13.832134821468573,13.832134821468575,1.7763568394002505e-15,True,True,
+b,groot_robocasa,unseen,feat_only,far_sd,27.021840970006107,27.021840970006107,0.0,True,True,
+b,groot_robocasa,unseen,feat_only,far_max,71.03386809269163,71.03386809269163,0.0,True,True,
+b,groot_robocasa,unseen,feat_only,fpr015 (fold mean),18.56942546036284,18.56942546036284,0.0,True,True,
+b,groot_robocasa,unseen,feat_only,tpr015 (fold mean),47.506862807204335,47.506862807204335,0.0,True,True,
+b,groot_robocasa,unseen,feat_only,informedness_within x100 (fold mean),15.683096803355289,15.683096803355287,1.7763568394002505e-15,True,True,
+b,groot_robocasa,unseen,stac_cumsum,far_sd,25.507509571755428,25.507509571755428,0.0,True,True,
+b,groot_robocasa,unseen,stac_cumsum,far_max,84.21052631578947,84.21052631578947,0.0,True,True,
+b,groot_robocasa,unseen,stac_cumsum,fpr015 (fold mean),18.48876413565499,18.48876413565499,0.0,True,True,
+b,groot_robocasa,unseen,stac_cumsum,tpr015 (fold mean),42.63957695917779,42.63957695917779,0.0,True,True,
+b,groot_robocasa,unseen,stac_cumsum,informedness_within x100 (fold mean),16.111143924905623,16.111143924905626,3.552713678800501e-15,True,True,
+b,groot_robocasa,unseen,task_prior,far_sd,0.0,0.0,0.0,True,True,
+b,groot_robocasa,unseen,task_prior,far_max,0.0,0.0,0.0,True,True,
+b,groot_robocasa,unseen,task_prior,fpr015 (fold mean),0.0,0.0,0.0,True,True,
+b,groot_robocasa,unseen,task_prior,tpr015 (fold mean),0.0,0.0,0.0,True,True,
+b,groot_robocasa,unseen,task_prior,informedness_within x100 (fold mean),0.0,0.0,0.0,True,True,
+c,groot_robocasa,seen,full_global [seed0] B=5%,test failure time saved %,40.480178671133444,40.480178671133444,0.0,True,True,params equal
+c,groot_robocasa,seen,full_global [seed0] B=5%,test successes lost %,5.146533238027162,5.146533238027162,0.0,True,True,params equal
+c,groot_robocasa,seen,full_global [seed0] B=10%,test failure time saved %,56.7573981016192,56.7573981016192,0.0,True,True,params equal
+c,groot_robocasa,seen,full_global [seed0] B=10%,test successes lost %,10.578984989278057,10.578984989278057,0.0,True,True,params equal
+c,groot_robocasa,seen,full_global [seed1] B=5%,test failure time saved %,40.359436069235066,40.359436069235066,0.0,True,True,params equal
+c,groot_robocasa,seen,full_global [seed1] B=5%,test successes lost %,4.681915654038598,4.681915654038598,0.0,True,True,params equal
+c,groot_robocasa,seen,full_global [seed1] B=10%,test failure time saved %,55.27638190954774,55.27638190954774,0.0,True,True,params equal
+c,groot_robocasa,seen,full_global [seed1] B=10%,test successes lost %,10.400285918513223,10.400285918513223,0.0,True,True,params equal
+c,groot_robocasa,seen,full_global [seed2] B=5%,test failure time saved %,39.247627024008935,39.247627024008935,0.0,True,True,params equal
+c,groot_robocasa,seen,full_global [seed2] B=5%,test successes lost %,5.2894924946390285,5.2894924946390285,0.0,True,True,params equal
+c,groot_robocasa,seen,full_global [seed2] B=10%,test failure time saved %,55.93523171412619,55.93523171412619,0.0,True,True,params equal
+c,groot_robocasa,seen,full_global [seed2] B=10%,test successes lost %,10.614724803431022,10.614724803431022,0.0,True,True,params equal
+c,groot_robocasa,seen,gate+feat_only_global OR timer [seed0] B=5%,test failure time saved %,39.843662758235624,39.843662758235624,0.0,True,True,params equal
+c,groot_robocasa,seen,gate+feat_only_global OR timer [seed0] B=5%,test successes lost %,4.6461758398856325,4.6461758398856325,0.0,True,True,params equal
+c,groot_robocasa,seen,gate+feat_only_global OR timer [seed0] B=10%,test failure time saved %,54.71105527638191,54.71105527638191,0.0,True,True,params equal
+c,groot_robocasa,seen,gate+feat_only_global OR timer [seed0] B=10%,test successes lost %,10.04288777698356,10.04288777698356,0.0,True,True,params equal
+c,groot_robocasa,seen,gate+feat_only_global OR timer [seed1] B=5%,test failure time saved %,36.91931881630374,36.91931881630374,0.0,True,True,params equal
+c,groot_robocasa,seen,gate+feat_only_global OR timer [seed1] B=5%,test successes lost %,4.360257326661901,4.360257326661901,0.0,True,True,params equal
+c,groot_robocasa,seen,gate+feat_only_global OR timer [seed1] B=10%,test failure time saved %,54.594500279173644,54.594500279173644,0.0,True,True,params equal
+c,groot_robocasa,seen,gate+feat_only_global OR timer [seed1] B=10%,test successes lost %,9.43531093638313,9.43531093638313,0.0,True,True,params equal
+c,groot_robocasa,seen,gate+feat_only_global OR timer [seed2] B=5%,test failure time saved %,39.1820212171971,39.1820212171971,0.0,True,True,params equal
+c,groot_robocasa,seen,gate+feat_only_global OR timer [seed2] B=5%,test successes lost %,4.610436025732667,4.610436025732667,0.0,True,True,params equal
+c,groot_robocasa,seen,gate+feat_only_global OR timer [seed2] B=10%,test failure time saved %,56.39098269123395,56.39098269123395,0.0,True,True,params equal
+c,groot_robocasa,seen,gate+feat_only_global OR timer [seed2] B=10%,test successes lost %,10.007147962830592,10.007147962830592,0.0,True,True,params equal
+c,groot_robocasa,seen,gate+full_global OR timer [seed0] B=5%,test failure time saved %,40.331518704634284,40.331518704634284,0.0,True,True,params equal
+c,groot_robocasa,seen,gate+full_global OR timer [seed0] B=5%,test successes lost %,4.610436025732667,4.610436025732667,0.0,True,True,params equal
+c,groot_robocasa,seen,gate+full_global OR timer [seed0] B=10%,test failure time saved %,56.7573981016192,56.7573981016192,0.0,True,True,params equal
+c,groot_robocasa,seen,gate+full_global OR timer [seed0] B=10%,test successes lost %,10.578984989278057,10.578984989278057,0.0,True,True,params equal
+c,groot_robocasa,seen,gate+full_global OR timer [seed1] B=5%,test failure time saved %,40.359436069235066,40.359436069235066,0.0,True,True,params equal
+c,groot_robocasa,seen,gate+full_global OR timer [seed1] B=5%,test successes lost %,4.681915654038598,4.681915654038598,0.0,True,True,params equal
+c,groot_robocasa,seen,gate+full_global OR timer [seed1] B=10%,test failure time saved %,58.06811836962591,58.06811836962591,0.0,True,True,params equal
+c,groot_robocasa,seen,gate+full_global OR timer [seed1] B=10%,test successes lost %,10.078627591136526,10.078627591136526,0.0,True,True,params equal
+c,groot_robocasa,seen,gate+full_global OR timer [seed2] B=5%,test failure time saved %,40.80122836404244,40.80122836404244,0.0,True,True,params equal
+c,groot_robocasa,seen,gate+full_global OR timer [seed2] B=5%,test successes lost %,4.6461758398856325,4.6461758398856325,0.0,True,True,params equal
+c,groot_robocasa,seen,gate+full_global OR timer [seed2] B=10%,test failure time saved %,58.065326633165824,58.065326633165824,0.0,True,True,params equal
+c,groot_robocasa,seen,gate+full_global OR timer [seed2] B=10%,test successes lost %,10.293066476054324,10.293066476054324,0.0,True,True,params equal
+c,groot_robocasa,seen,gate+stac_cumsum_tasknorm_global OR timer [det] B=5%,test failure time saved %,33.22794528196538,33.22794528196538,0.0,True,True,params equal
+c,groot_robocasa,seen,gate+stac_cumsum_tasknorm_global OR timer [det] B=5%,test successes lost %,4.8606147248034315,4.8606147248034315,0.0,True,True,params equal
+c,groot_robocasa,seen,gate+stac_cumsum_tasknorm_global OR timer [det] B=10%,test failure time saved %,49.59031267448353,49.59031267448353,0.0,True,True,params equal
+c,groot_robocasa,seen,gate+stac_cumsum_tasknorm_global OR timer [det] B=10%,test successes lost %,10.293066476054324,10.293066476054324,0.0,True,True,params equal
+c,groot_robocasa,seen,gate+timer [det] B=5%,test failure time saved %,33.22794528196538,33.22794528196538,0.0,True,True,params equal
+c,groot_robocasa,seen,gate+timer [det] B=5%,test successes lost %,4.8606147248034315,4.8606147248034315,0.0,True,True,params equal
+c,groot_robocasa,seen,gate+timer [det] B=10%,test failure time saved %,49.59031267448353,49.59031267448353,0.0,True,True,params equal
+c,groot_robocasa,seen,gate+timer [det] B=10%,test successes lost %,10.293066476054324,10.293066476054324,0.0,True,True,params equal
+c,groot_robocasa,seen,task_gate [det] B=5%,test failure time saved %,29.396984924623116,29.396984924623116,0.0,True,True,params equal
+c,groot_robocasa,seen,task_gate [det] B=5%,test successes lost %,4.717655468191565,4.717655468191565,0.0,True,True,params equal
+c,groot_robocasa,seen,task_gate [det] B=10%,test failure time saved %,43.278894472361806,43.278894472361806,0.0,True,True,params equal
+c,groot_robocasa,seen,task_gate [det] B=10%,test successes lost %,9.685489635453894,9.685489635453894,0.0,True,True,params equal
+c,groot_robocasa,seen,timer [det] B=5%,test failure time saved %,24.77177554438861,24.77177554438861,0.0,True,True,params equal
+c,groot_robocasa,seen,timer [det] B=5%,test successes lost %,4.96783416726233,4.96783416726233,0.0,True,True,params equal
+c,groot_robocasa,seen,timer [det] B=10%,test failure time saved %,33.0820770519263,33.0820770519263,0.0,True,True,params equal
+c,groot_robocasa,seen,timer [det] B=10%,test successes lost %,9.54253037884203,9.54253037884203,0.0,True,True,params equal
+a,pi05_robocasa,seen,full,PAPER (seed mean),76.62049158217101,76.62049158217101,0.0,True,True,
+a,pi05_robocasa,seen,full,PAPER (ensemble),77.48131575189223,77.48131575189223,0.0,True,True,
+a,pi05_robocasa,seen,full,RUN q25 (seed mean),65.97271230298753,65.97271230298753,0.0,True,True,
+a,pi05_robocasa,seen,full,RUN q25 (ensemble),66.6196189131969,66.6196189131969,0.0,True,True,
+a,pi05_robocasa,seen,full,RUN q50 (seed mean),68.84057971014492,68.84057971014492,0.0,True,True,
+a,pi05_robocasa,seen,full,RUN q50 (ensemble),68.47826086956522,68.47826086956522,0.0,True,True,
+a,pi05_robocasa,seen,feat_only,PAPER (seed mean),69.69145205566399,69.69145205566399,0.0,True,True,
+a,pi05_robocasa,seen,feat_only,PAPER (ensemble),68.33436473556434,68.33436473556434,0.0,True,True,
+a,pi05_robocasa,seen,feat_only,RUN q25 (seed mean),64.72594683603857,64.72594683603857,0.0,True,True,
+a,pi05_robocasa,seen,feat_only,RUN q25 (ensemble),64.82004234297813,64.82004234297813,0.0,True,True,
+a,pi05_robocasa,seen,feat_only,RUN q50 (seed mean),69.92753623188405,69.92753623188405,0.0,True,True,
+a,pi05_robocasa,seen,feat_only,RUN q50 (ensemble),76.08695652173914,76.08695652173914,0.0,True,True,
+a,pi05_robocasa,seen,lang_only,PAPER (seed mean),72.77296456736644,72.77296456736644,0.0,True,True,
+a,pi05_robocasa,seen,lang_only,PAPER (ensemble),73.7551768458133,73.7551768458133,0.0,True,True,
+a,pi05_robocasa,seen,lang_only,RUN q25 (seed mean),53.82262996941897,53.82262996941897,0.0,True,True,
+a,pi05_robocasa,seen,lang_only,RUN q25 (ensemble),54.41072688779111,54.41072688779111,0.0,True,True,
+a,pi05_robocasa,seen,lang_only,RUN q50 (seed mean),46.55797101449275,46.55797101449275,0.0,True,True,
+a,pi05_robocasa,seen,lang_only,RUN q50 (ensemble),40.76086956521739,40.76086956521739,0.0,True,True,
+a,pi05_robocasa,seen,stac_cumsum,PAPER (det),68.58190127100491,68.58190127100491,0.0,True,True,
+a,pi05_robocasa,seen,stac_cumsum,RUN q25 (det),71.48906139731828,71.48906139731828,0.0,True,True,
+a,pi05_robocasa,seen,stac_cumsum,RUN q50 (det),72.82608695652173,72.82608695652173,0.0,True,True,
+a,pi05_robocasa,seen,task_prior,PAPER (det),74.98690912552959,74.98690912552959,0.0,True,True,
+a,pi05_robocasa,seen,task_prior,RUN q25 (det),50.0,50.0,0.0,True,True,
+a,pi05_robocasa,seen,task_prior,RUN q50 (det),50.0,50.0,0.0,True,True,
+a,pi05_robocasa,seen,ev_bal10,PAPER (seed mean),71.64873613557386,71.64873613557386,0.0,True,True,
+a,pi05_robocasa,seen,ev_bal10,PAPER (ensemble),73.03755890893513,73.03755890893513,0.0,True,True,
+a,pi05_robocasa,seen,ev_bal10,RUN q25 (seed mean),69.91296165608092,69.91296165608092,0.0,True,True,
+a,pi05_robocasa,seen,ev_bal10,RUN q25 (ensemble),71.06563161609033,71.06563161609033,0.0,True,True,
+a,pi05_robocasa,seen,ev_bal10,RUN q50 (seed mean),72.10144927536231,72.10144927536231,0.0,True,True,
+a,pi05_robocasa,seen,ev_bal10,RUN q50 (ensemble),76.08695652173914,76.08695652173914,0.0,True,True,
+a,pi05_robocasa,seen,comp_ev_res10,PAPER (seed mean),80.04673045492771,80.04673045492771,0.0,True,True,
+a,pi05_robocasa,seen,comp_ev_res10,PAPER (ensemble),80.55886133193697,80.55886133193697,0.0,True,True,
+a,pi05_robocasa,seen,comp_ev_res10,RUN q25 (seed mean),70.54810632792284,70.54810632792284,0.0,True,True,
+a,pi05_robocasa,seen,comp_ev_res10,RUN q25 (ensemble),71.84191954834156,71.84191954834156,0.0,True,True,
+a,pi05_robocasa,seen,comp_ev_res10,RUN q50 (seed mean),76.08695652173913,76.08695652173913,0.0,True,True,
+a,pi05_robocasa,seen,comp_ev_res10,RUN q50 (ensemble),76.08695652173914,76.08695652173914,0.0,True,True,
+a,pi05_robocasa,unseen,full,PAPER (seed mean),66.01158831611015,66.01158831611015,0.0,True,True,
+a,pi05_robocasa,unseen,full,PAPER (ensemble),65.43515919001254,65.43515919001254,0.0,True,True,
+a,pi05_robocasa,unseen,full,RUN q25 (seed mean),65.81905160001858,65.81905160001858,0.0,True,True,
+a,pi05_robocasa,unseen,full,RUN q25 (ensemble),65.020203427616,65.020203427616,0.0,True,True,
+a,pi05_robocasa,unseen,full,RUN q50 (seed mean),69.81519507186859,69.81519507186859,0.0,True,True,
+a,pi05_robocasa,unseen,full,RUN q50 (ensemble),70.4312114989733,70.4312114989733,0.0,True,True,
+a,pi05_robocasa,unseen,feat_only,PAPER (seed mean),69.24815323656492,69.24815323656492,0.0,True,True,
+a,pi05_robocasa,unseen,feat_only,PAPER (ensemble),69.33874917866316,69.33874917866316,0.0,True,True,
+a,pi05_robocasa,unseen,feat_only,RUN q25 (seed mean),64.38855603548373,64.38855603548373,0.0,True,True,
+a,pi05_robocasa,unseen,feat_only,RUN q25 (ensemble),64.70670196460917,64.70670196460917,0.0,True,True,
+a,pi05_robocasa,unseen,feat_only,RUN q50 (seed mean),71.35523613963039,71.35523613963039,0.0,True,True,
+a,pi05_robocasa,unseen,feat_only,RUN q50 (ensemble),72.48459958932239,72.48459958932239,0.0,True,True,
+a,pi05_robocasa,unseen,lang_only,PAPER (seed mean),58.497102920972466,58.497102920972466,0.0,True,True,
+a,pi05_robocasa,unseen,lang_only,PAPER (ensemble),58.70915715907054,58.70915715907054,0.0,True,True,
+a,pi05_robocasa,unseen,lang_only,RUN q25 (seed mean),51.05661604198598,51.05661604198598,0.0,True,True,
+a,pi05_robocasa,unseen,lang_only,RUN q25 (ensemble),51.62324090845757,51.62324090845757,0.0,True,True,
+a,pi05_robocasa,unseen,lang_only,RUN q50 (seed mean),48.39151266255989,48.39151266255989,0.0,True,True,
+a,pi05_robocasa,unseen,lang_only,RUN q50 (ensemble),49.69199178644764,49.69199178644764,0.0,True,True,
+a,pi05_robocasa,unseen,stac_cumsum,PAPER (det),70.31240666626844,70.31240666626844,0.0,True,True,
+a,pi05_robocasa,unseen,stac_cumsum,RUN q25 (det),70.83739724118713,70.83739724118713,0.0,True,True,
+a,pi05_robocasa,unseen,stac_cumsum,RUN q50 (det),72.68993839835728,72.68993839835728,0.0,True,True,
+a,pi05_robocasa,unseen,task_prior,PAPER (det),50.0,50.0,0.0,True,True,
+a,pi05_robocasa,unseen,task_prior,RUN q25 (det),50.0,50.0,0.0,True,True,
+a,pi05_robocasa,unseen,task_prior,RUN q50 (det),50.0,50.0,0.0,True,True,
+a,pi05_robocasa,unseen,ev_bal10,PAPER (seed mean),71.07550325548054,71.07550325548054,0.0,True,True,
+a,pi05_robocasa,unseen,ev_bal10,PAPER (ensemble),72.04468072397108,72.04468072397108,0.0,True,True,
+a,pi05_robocasa,unseen,ev_bal10,RUN q25 (seed mean),68.58250894059728,68.58250894059728,0.0,True,True,
+a,pi05_robocasa,unseen,ev_bal10,RUN q25 (ensemble),69.00515535739167,69.00515535739167,0.0,True,True,
+a,pi05_robocasa,unseen,ev_bal10,RUN q50 (seed mean),73.0321697467488,73.0321697467488,0.0,True,True,
+a,pi05_robocasa,unseen,ev_bal10,RUN q50 (ensemble),72.27926078028747,72.27926078028747,0.0,True,True,
+a,pi05_robocasa,unseen,comp_ev_res10,PAPER (seed mean),68.546781355156,68.546781355156,0.0,True,True,
+a,pi05_robocasa,unseen,comp_ev_res10,PAPER (ensemble),68.31431814109074,68.31431814109074,0.0,True,True,
+a,pi05_robocasa,unseen,comp_ev_res10,RUN q25 (seed mean),66.96391249825834,66.96391249825834,0.0,True,True,
+a,pi05_robocasa,unseen,comp_ev_res10,RUN q25 (ensemble),68.48265291904696,68.48265291904696,0.0,True,True,
+a,pi05_robocasa,unseen,comp_ev_res10,RUN q50 (seed mean),70.67077344284736,70.67077344284736,0.0,True,True,
+a,pi05_robocasa,unseen,comp_ev_res10,RUN q50 (ensemble),72.48459958932239,72.48459958932239,0.0,True,True,
+b,pi05_robocasa,seen,full,far_sd,25.230790245021012,25.230790245021012,0.0,True,True,
+b,pi05_robocasa,seen,full,far_max,91.66666666666667,91.66666666666667,0.0,True,True,
+b,pi05_robocasa,seen,full,fpr015 (fold mean),15.227540769477786,15.227540769477784,1.7763568394002505e-15,True,True,
+b,pi05_robocasa,seen,full,tpr015 (fold mean),51.48314549430273,51.48314549430273,0.0,True,True,
+b,pi05_robocasa,seen,full,informedness_within x100 (fold mean),16.71258659302168,16.71258659302168,0.0,True,True,
+b,pi05_robocasa,seen,feat_only,far_sd,19.285241545358307,19.285241545358307,0.0,True,True,
+b,pi05_robocasa,seen,feat_only,far_max,68.56368563685636,68.56368563685636,0.0,True,True,
+b,pi05_robocasa,seen,feat_only,fpr015 (fold mean),15.682395353277615,15.682395353277613,1.7763568394002505e-15,True,True,
+b,pi05_robocasa,seen,feat_only,tpr015 (fold mean),44.520145569704475,44.520145569704475,0.0,True,True,
+b,pi05_robocasa,seen,feat_only,informedness_within x100 (fold mean),19.36386741835547,19.363867418355465,3.552713678800501e-15,True,True,
+b,pi05_robocasa,seen,stac_cumsum,far_sd,16.389593779322205,16.389593779322205,0.0,True,True,
+b,pi05_robocasa,seen,stac_cumsum,far_max,73.17073170731707,73.17073170731707,0.0,True,True,
+b,pi05_robocasa,seen,stac_cumsum,fpr015 (fold mean),13.620172971940878,13.620172971940878,0.0,True,True,
+b,pi05_robocasa,seen,stac_cumsum,tpr015 (fold mean),39.316960068127685,39.316960068127685,0.0,True,True,
+b,pi05_robocasa,seen,stac_cumsum,informedness_within x100 (fold mean),24.40587771411442,24.40587771411443,7.105427357601002e-15,True,True,
+b,pi05_robocasa,seen,task_prior,far_sd,44.720012987523155,44.720012987523155,0.0,True,True,
+b,pi05_robocasa,seen,task_prior,far_max,100.0,100.0,0.0,True,True,
+b,pi05_robocasa,seen,task_prior,fpr015 (fold mean),24.30925981374923,24.30925981374923,0.0,True,True,
+b,pi05_robocasa,seen,task_prior,tpr015 (fold mean),56.916151051854214,56.916151051854214,0.0,True,True,
+b,pi05_robocasa,seen,task_prior,informedness_within x100 (fold mean),0.0,0.0,0.0,True,True,
+b,pi05_robocasa,unseen,full,far_sd,31.005730843473373,31.005730843473373,0.0,True,True,
+b,pi05_robocasa,unseen,full,far_max,100.0,100.0,0.0,True,True,
+b,pi05_robocasa,unseen,full,fpr015 (fold mean),19.12839367967573,19.128393679675735,3.552713678800501e-15,True,True,
+b,pi05_robocasa,unseen,full,tpr015 (fold mean),40.20312547866311,40.20312547866311,0.0,True,True,
+b,pi05_robocasa,unseen,full,informedness_within x100 (fold mean),14.312844767374157,14.312844767374155,1.7763568394002505e-15,True,True,
+b,pi05_robocasa,unseen,feat_only,far_sd,18.849795519215572,18.849795519215572,0.0,True,True,
+b,pi05_robocasa,unseen,feat_only,far_max,83.739837398374,83.739837398374,0.0,True,True,
+b,pi05_robocasa,unseen,feat_only,fpr015 (fold mean),14.199712533045867,14.199712533045867,0.0,True,True,
+b,pi05_robocasa,unseen,feat_only,tpr015 (fold mean),39.971797169377815,39.971797169377815,0.0,True,True,
+b,pi05_robocasa,unseen,feat_only,informedness_within x100 (fold mean),20.130064498330103,20.130064498330103,0.0,True,True,
+b,pi05_robocasa,unseen,stac_cumsum,far_sd,18.039882865120138,18.039882865120138,0.0,True,True,
+b,pi05_robocasa,unseen,stac_cumsum,far_max,78.04878048780488,78.04878048780488,0.0,True,True,
+b,pi05_robocasa,unseen,stac_cumsum,fpr015 (fold mean),14.290537367460443,14.290537367460445,1.7763568394002505e-15,True,True,
+b,pi05_robocasa,unseen,stac_cumsum,tpr015 (fold mean),43.53015003216617,43.53015003216617,0.0,True,True,
+b,pi05_robocasa,unseen,stac_cumsum,informedness_within x100 (fold mean),26.92570543957177,26.92570543957177,0.0,True,True,
+b,pi05_robocasa,unseen,task_prior,far_sd,0.0,0.0,0.0,True,True,
+b,pi05_robocasa,unseen,task_prior,far_max,0.0,0.0,0.0,True,True,
+b,pi05_robocasa,unseen,task_prior,fpr015 (fold mean),0.0,0.0,0.0,True,True,
+b,pi05_robocasa,unseen,task_prior,tpr015 (fold mean),0.0,0.0,0.0,True,True,
+b,pi05_robocasa,unseen,task_prior,informedness_within x100 (fold mean),0.0,0.0,0.0,True,True,
+c,pi05_robocasa,seen,full_global [seed0] B=5%,test failure time saved %,34.08766928011404,34.08766928011404,0.0,True,True,params equal
+c,pi05_robocasa,seen,full_global [seed0] B=5%,test successes lost %,4.476093591047812,4.476093591047812,0.0,True,True,params equal
+c,pi05_robocasa,seen,full_global [seed0] B=10%,test failure time saved %,42.03492516037063,42.03492516037063,0.0,True,True,params equal
+c,pi05_robocasa,seen,full_global [seed0] B=10%,test successes lost %,8.138351983723297,8.138351983723297,0.0,True,True,params equal
+c,pi05_robocasa,seen,full_global [seed1] B=5%,test failure time saved %,33.05416963649323,33.05416963649323,0.0,True,True,params equal
+c,pi05_robocasa,seen,full_global [seed1] B=5%,test successes lost %,4.069175991861648,4.069175991861648,0.0,True,True,params equal
+c,pi05_robocasa,seen,full_global [seed1] B=10%,test failure time saved %,41.928011404134,41.928011404134,0.0,True,True,params equal
+c,pi05_robocasa,seen,full_global [seed1] B=10%,test successes lost %,8.341810783316378,8.341810783316378,0.0,True,True,params equal
+c,pi05_robocasa,seen,full_global [seed2] B=5%,test failure time saved %,35.53100498930862,35.53100498930862,0.0,True,True,params equal
+c,pi05_robocasa,seen,full_global [seed2] B=5%,test successes lost %,3.255340793489318,3.255340793489318,0.0,True,True,params equal
+c,pi05_robocasa,seen,full_global [seed2] B=10%,test failure time saved %,44.61867426942266,44.61867426942266,0.0,True,True,params equal
+c,pi05_robocasa,seen,full_global [seed2] B=10%,test successes lost %,8.341810783316378,8.341810783316378,0.0,True,True,params equal
+c,pi05_robocasa,seen,gate+feat_only_global OR timer [seed0] B=5%,test failure time saved %,34.55096222380613,34.55096222380613,0.0,True,True,params equal
+c,pi05_robocasa,seen,gate+feat_only_global OR timer [seed0] B=5%,test successes lost %,5.188199389623601,5.188199389623601,0.0,True,True,params equal
+c,pi05_robocasa,seen,gate+feat_only_global OR timer [seed0] B=10%,test failure time saved %,44.90377761938703,44.90377761938703,0.0,True,True,params equal
+c,pi05_robocasa,seen,gate+feat_only_global OR timer [seed0] B=10%,test successes lost %,10.376398779247202,10.376398779247202,0.0,True,True,params equal
+c,pi05_robocasa,seen,gate+feat_only_global OR timer [seed1] B=5%,test failure time saved %,34.51532430506059,34.51532430506059,0.0,True,True,params equal
+c,pi05_robocasa,seen,gate+feat_only_global OR timer [seed1] B=5%,test successes lost %,5.0864699898270604,5.0864699898270604,0.0,True,True,params equal
+c,pi05_robocasa,seen,gate+feat_only_global OR timer [seed1] B=10%,test failure time saved %,49.82181040627227,49.82181040627227,0.0,True,True,params equal
+c,pi05_robocasa,seen,gate+feat_only_global OR timer [seed1] B=10%,test successes lost %,10.986775178026448,10.986775178026448,0.0,True,True,params equal
+c,pi05_robocasa,seen,gate+feat_only_global OR timer [seed2] B=5%,test failure time saved %,35.56664290805417,35.56664290805417,0.0,True,True,params equal
+c,pi05_robocasa,seen,gate+feat_only_global OR timer [seed2] B=5%,test successes lost %,4.883011190233978,4.883011190233978,0.0,True,True,params equal
+c,pi05_robocasa,seen,gate+feat_only_global OR timer [seed2] B=10%,test failure time saved %,48.62794012829651,48.62794012829651,0.0,True,True,params equal
+c,pi05_robocasa,seen,gate+feat_only_global OR timer [seed2] B=10%,test successes lost %,8.44354018311292,8.44354018311292,0.0,True,True,params equal
+c,pi05_robocasa,seen,gate+full_global OR timer [seed0] B=5%,test failure time saved %,34.08766928011404,34.08766928011404,0.0,True,True,params equal
+c,pi05_robocasa,seen,gate+full_global OR timer [seed0] B=5%,test successes lost %,4.476093591047812,4.476093591047812,0.0,True,True,params equal
+c,pi05_robocasa,seen,gate+full_global OR timer [seed0] B=10%,test failure time saved %,44.90377761938703,44.90377761938703,0.0,True,True,params equal
+c,pi05_robocasa,seen,gate+full_global OR timer [seed0] B=10%,test successes lost %,10.376398779247202,10.376398779247202,0.0,True,True,params equal
+c,pi05_robocasa,seen,gate+full_global OR timer [seed1] B=5%,test failure time saved %,33.05416963649323,33.05416963649323,0.0,True,True,params equal
+c,pi05_robocasa,seen,gate+full_global OR timer [seed1] B=5%,test successes lost %,4.069175991861648,4.069175991861648,0.0,True,True,params equal
+c,pi05_robocasa,seen,gate+full_global OR timer [seed1] B=10%,test failure time saved %,47.87954383464006,47.87954383464006,0.0,True,True,params equal
+c,pi05_robocasa,seen,gate+full_global OR timer [seed1] B=10%,test successes lost %,8.341810783316378,8.341810783316378,0.0,True,True,params equal
+c,pi05_robocasa,seen,gate+full_global OR timer [seed2] B=5%,test failure time saved %,35.53100498930862,35.53100498930862,0.0,True,True,params equal
+c,pi05_robocasa,seen,gate+full_global OR timer [seed2] B=5%,test successes lost %,3.255340793489318,3.255340793489318,0.0,True,True,params equal
+c,pi05_robocasa,seen,gate+full_global OR timer [seed2] B=10%,test failure time saved %,44.90377761938703,44.90377761938703,0.0,True,True,params equal
+c,pi05_robocasa,seen,gate+full_global OR timer [seed2] B=10%,test successes lost %,10.376398779247202,10.376398779247202,0.0,True,True,params equal
+c,pi05_robocasa,seen,gate+stac_cumsum_tasknorm_global OR timer [det] B=5%,test failure time saved %,28.599429793300068,28.599429793300068,0.0,True,True,params equal
+c,pi05_robocasa,seen,gate+stac_cumsum_tasknorm_global OR timer [det] B=5%,test successes lost %,4.476093591047812,4.476093591047812,0.0,True,True,params equal
+c,pi05_robocasa,seen,gate+stac_cumsum_tasknorm_global OR timer [det] B=10%,test failure time saved %,44.90377761938703,44.90377761938703,0.0,True,True,params equal
+c,pi05_robocasa,seen,gate+stac_cumsum_tasknorm_global OR timer [det] B=10%,test successes lost %,10.376398779247202,10.376398779247202,0.0,True,True,params equal
+c,pi05_robocasa,seen,gate+timer [det] B=5%,test failure time saved %,28.599429793300068,28.599429793300068,0.0,True,True,params equal
+c,pi05_robocasa,seen,gate+timer [det] B=5%,test successes lost %,4.476093591047812,4.476093591047812,0.0,True,True,params equal
+c,pi05_robocasa,seen,gate+timer [det] B=10%,test failure time saved %,44.90377761938703,44.90377761938703,0.0,True,True,params equal
+c,pi05_robocasa,seen,gate+timer [det] B=10%,test successes lost %,10.376398779247202,10.376398779247202,0.0,True,True,params equal
+c,pi05_robocasa,seen,task_gate [det] B=5%,test failure time saved %,18.727726300784035,18.727726300784035,0.0,True,True,params equal
+c,pi05_robocasa,seen,task_gate [det] B=5%,test successes lost %,4.27263479145473,4.27263479145473,0.0,True,True,params equal
+c,pi05_robocasa,seen,task_gate [det] B=10%,test failure time saved %,31.272273699215962,31.272273699215962,0.0,True,True,params equal
+c,pi05_robocasa,seen,task_gate [det] B=10%,test successes lost %,9.053916581892167,9.053916581892167,0.0,True,True,params equal
+c,pi05_robocasa,seen,timer [det] B=5%,test failure time saved %,21.863863150392017,21.863863150392017,0.0,True,True,params equal
+c,pi05_robocasa,seen,timer [det] B=5%,test successes lost %,2.441505595116989,2.441505595116989,0.0,True,True,params equal
+c,pi05_robocasa,seen,timer [det] B=10%,test failure time saved %,36.22594440484676,36.22594440484676,0.0,True,True,params equal
+c,pi05_robocasa,seen,timer [det] B=10%,test successes lost %,8.036622583926754,8.036622583926754,0.0,True,True,params equal
+a,pi05_robocasa_multistage,seen,full,PAPER (seed mean),76.84176809737347,76.84176809737347,0.0,True,True,
+a,pi05_robocasa_multistage,seen,full,PAPER (ensemble),77.7706598334401,77.7706598334401,0.0,True,True,
+a,pi05_robocasa_multistage,seen,full,RUN q25 (seed mean),66.0761154855643,66.0761154855643,0.0,True,True,
+a,pi05_robocasa_multistage,seen,full,RUN q25 (ensemble),69.29133858267717,69.29133858267717,0.0,True,True,
+a,pi05_robocasa_multistage,seen,full,RUN q50 (seed mean),68.42105263157895,68.42105263157895,0.0,True,True,
+a,pi05_robocasa_multistage,seen,full,RUN q50 (ensemble),63.1578947368421,63.1578947368421,0.0,True,True,
+a,pi05_robocasa_multistage,seen,feat_only,PAPER (seed mean),74.05509288917361,74.05509288917361,0.0,True,True,
+a,pi05_robocasa_multistage,seen,feat_only,PAPER (ensemble),75.68866111467008,75.68866111467008,0.0,True,True,
+a,pi05_robocasa_multistage,seen,feat_only,RUN q25 (seed mean),69.81627296587928,69.81627296587928,0.0,True,True,
+a,pi05_robocasa_multistage,seen,feat_only,RUN q25 (ensemble),70.07874015748031,70.07874015748031,0.0,True,True,
+a,pi05_robocasa_multistage,seen,feat_only,RUN q50 (seed mean),68.42105263157895,68.42105263157895,0.0,True,True,
+a,pi05_robocasa_multistage,seen,feat_only,RUN q50 (ensemble),68.42105263157895,68.42105263157895,0.0,True,True,
+a,pi05_robocasa_multistage,seen,lang_only,PAPER (seed mean),72.32009395686525,72.32009395686525,0.0,True,True,
+a,pi05_robocasa_multistage,seen,lang_only,PAPER (ensemble),72.30941704035875,72.30941704035875,0.0,True,True,
+a,pi05_robocasa_multistage,seen,lang_only,RUN q25 (seed mean),48.62204724409449,48.62204724409449,0.0,True,True,
+a,pi05_robocasa_multistage,seen,lang_only,RUN q25 (ensemble),46.653543307086615,46.653543307086615,0.0,True,True,
+a,pi05_robocasa_multistage,seen,lang_only,RUN q50 (seed mean),50.43859649122807,50.43859649122807,0.0,True,True,
+a,pi05_robocasa_multistage,seen,lang_only,RUN q50 (ensemble),38.15789473684211,38.15789473684211,0.0,True,True,
+a,pi05_robocasa_multistage,seen,stac_cumsum,PAPER (det),77.25816784112747,77.25816784112747,0.0,True,True,
+a,pi05_robocasa_multistage,seen,stac_cumsum,RUN q25 (det),70.07874015748031,70.07874015748031,0.0,True,True,
+a,pi05_robocasa_multistage,seen,stac_cumsum,RUN q50 (det),65.78947368421053,65.78947368421053,0.0,True,True,
+a,pi05_robocasa_multistage,seen,task_prior,PAPER (det),73.2222934016656,73.2222934016656,0.0,True,True,
+a,pi05_robocasa_multistage,seen,task_prior,RUN q25 (det),50.0,50.0,0.0,True,True,
+a,pi05_robocasa_multistage,seen,task_prior,RUN q50 (det),50.0,50.0,0.0,True,True,
+a,pi05_robocasa_multistage,seen,ev_bal10,PAPER (seed mean),71.20435618193464,71.20435618193464,0.0,True,True,
+a,pi05_robocasa_multistage,seen,ev_bal10,PAPER (ensemble),72.26137091607944,72.26137091607944,0.0,True,True,
+a,pi05_robocasa_multistage,seen,ev_bal10,RUN q25 (seed mean),68.1758530183727,68.1758530183727,0.0,True,True,
+a,pi05_robocasa_multistage,seen,ev_bal10,RUN q25 (ensemble),67.91338582677166,67.91338582677166,0.0,True,True,
+a,pi05_robocasa_multistage,seen,ev_bal10,RUN q50 (seed mean),64.03508771929823,64.03508771929823,0.0,True,True,
+a,pi05_robocasa_multistage,seen,ev_bal10,RUN q50 (ensemble),63.1578947368421,63.1578947368421,0.0,True,True,
+a,pi05_robocasa_multistage,seen,comp_ev_res10,PAPER (seed mean),79.28678197736495,79.28678197736495,0.0,True,True,
+a,pi05_robocasa_multistage,seen,comp_ev_res10,PAPER (ensemble),79.37219730941703,79.37219730941703,0.0,True,True,
+a,pi05_robocasa_multistage,seen,comp_ev_res10,RUN q25 (seed mean),69.48818897637796,69.48818897637796,0.0,True,True,
+a,pi05_robocasa_multistage,seen,comp_ev_res10,RUN q25 (ensemble),70.07874015748031,70.07874015748031,0.0,True,True,
+a,pi05_robocasa_multistage,seen,comp_ev_res10,RUN q50 (seed mean),72.80701754385964,72.80701754385964,0.0,True,True,
+a,pi05_robocasa_multistage,seen,comp_ev_res10,RUN q50 (ensemble),71.05263157894737,71.05263157894737,0.0,True,True,
+a,pi05_robocasa_multistage,unseen,full,PAPER (seed mean),69.84931150948299,69.84931150948299,0.0,True,True,
+a,pi05_robocasa_multistage,unseen,full,PAPER (ensemble),69.75837879968823,69.75837879968823,0.0,True,True,
+a,pi05_robocasa_multistage,unseen,full,RUN q25 (seed mean),69.72962382445141,69.72962382445141,0.0,True,True,
+a,pi05_robocasa_multistage,unseen,full,RUN q25 (ensemble),69.63166144200626,69.63166144200626,0.0,True,True,
+a,pi05_robocasa_multistage,unseen,full,RUN q50 (seed mean),66.66666666666666,66.66666666666666,0.0,True,True,
+a,pi05_robocasa_multistage,unseen,full,RUN q50 (ensemble),68.58638743455498,68.58638743455498,0.0,True,True,
+a,pi05_robocasa_multistage,unseen,feat_only,PAPER (seed mean),72.08365809301117,72.08365809301117,0.0,True,True,
+a,pi05_robocasa_multistage,unseen,feat_only,PAPER (ensemble),71.5900233826968,71.5900233826968,0.0,True,True,
+a,pi05_robocasa_multistage,unseen,feat_only,RUN q25 (seed mean),71.98275862068965,71.98275862068965,0.0,True,True,
+a,pi05_robocasa_multistage,unseen,feat_only,RUN q25 (ensemble),71.43416927899686,71.43416927899686,0.0,True,True,
+a,pi05_robocasa_multistage,unseen,feat_only,RUN q50 (seed mean),56.54450261780105,56.54450261780105,0.0,True,True,
+a,pi05_robocasa_multistage,unseen,feat_only,RUN q50 (ensemble),57.32984293193717,57.32984293193717,0.0,True,True,
+a,pi05_robocasa_multistage,unseen,lang_only,PAPER (seed mean),49.29202390231229,49.29202390231229,0.0,True,True,
+a,pi05_robocasa_multistage,unseen,lang_only,PAPER (ensemble),50.25331254871395,50.25331254871395,0.0,True,True,
+a,pi05_robocasa_multistage,unseen,lang_only,RUN q25 (seed mean),49.693051201671885,49.693051201671885,0.0,True,True,
+a,pi05_robocasa_multistage,unseen,lang_only,RUN q25 (ensemble),48.55015673981191,48.55015673981191,0.0,True,True,
+a,pi05_robocasa_multistage,unseen,lang_only,RUN q50 (seed mean),50.0,50.0,0.0,True,True,
+a,pi05_robocasa_multistage,unseen,lang_only,RUN q50 (ensemble),50.0,50.0,0.0,True,True,
+a,pi05_robocasa_multistage,unseen,stac_cumsum,PAPER (det),71.86282151208107,71.86282151208107,0.0,True,True,
+a,pi05_robocasa_multistage,unseen,stac_cumsum,RUN q25 (det),71.74764890282131,71.74764890282131,0.0,True,True,
+a,pi05_robocasa_multistage,unseen,stac_cumsum,RUN q50 (det),66.49214659685863,66.49214659685863,0.0,True,True,
+a,pi05_robocasa_multistage,unseen,task_prior,PAPER (det),50.0,50.0,0.0,True,True,
+a,pi05_robocasa_multistage,unseen,task_prior,RUN q25 (det),50.0,50.0,0.0,True,True,
+a,pi05_robocasa_multistage,unseen,task_prior,RUN q50 (det),50.0,50.0,0.0,True,True,
+a,pi05_robocasa_multistage,unseen,ev_bal10,PAPER (seed mean),70.06365289685633,70.06365289685633,0.0,True,True,
+a,pi05_robocasa_multistage,unseen,ev_bal10,PAPER (ensemble),72.564302416212,72.564302416212,0.0,True,True,
+a,pi05_robocasa_multistage,unseen,ev_bal10,RUN q25 (seed mean),69.95167189132707,69.95167189132707,0.0,True,True,
+a,pi05_robocasa_multistage,unseen,ev_bal10,RUN q25 (ensemble),72.47257053291536,72.47257053291536,0.0,True,True,
+a,pi05_robocasa_multistage,unseen,ev_bal10,RUN q50 (seed mean),62.129144851657934,62.129144851657934,0.0,True,True,
+a,pi05_robocasa_multistage,unseen,ev_bal10,RUN q50 (ensemble),64.92146596858639,64.92146596858639,0.0,True,True,
+a,pi05_robocasa_multistage,unseen,comp_ev_res10,PAPER (seed mean),70.34294621979735,70.34294621979735,0.0,True,True,
+a,pi05_robocasa_multistage,unseen,comp_ev_res10,PAPER (ensemble),71.70693686671864,71.70693686671864,0.0,True,True,
+a,pi05_robocasa_multistage,unseen,comp_ev_res10,RUN q25 (seed mean),70.18025078369907,70.18025078369907,0.0,True,True,
+a,pi05_robocasa_multistage,unseen,comp_ev_res10,RUN q25 (ensemble),71.53213166144201,71.53213166144201,0.0,True,True,
+a,pi05_robocasa_multistage,unseen,comp_ev_res10,RUN q50 (seed mean),68.93542757417103,68.93542757417103,0.0,True,True,
+a,pi05_robocasa_multistage,unseen,comp_ev_res10,RUN q50 (ensemble),65.96858638743456,65.96858638743456,0.0,True,True,
+b,pi05_robocasa_multistage,seen,full,far_sd,42.154494348238046,42.154494348238046,0.0,True,True,
+b,pi05_robocasa_multistage,seen,full,far_max,100.0,100.0,0.0,True,True,
+b,pi05_robocasa_multistage,seen,full,fpr015 (fold mean),13.344444444444443,13.344444444444443,0.0,True,True,
+b,pi05_robocasa_multistage,seen,full,tpr015 (fold mean),47.90769230769231,47.90769230769231,0.0,True,True,
+b,pi05_robocasa_multistage,seen,full,informedness_within x100 (fold mean),9.003496503496505,9.003496503496503,1.7763568394002505e-15,True,True,
+b,pi05_robocasa_multistage,seen,feat_only,far_sd,22.073995051817946,22.073995051817946,0.0,True,True,
+b,pi05_robocasa_multistage,seen,feat_only,far_max,59.25925925925926,59.25925925925926,0.0,True,True,
+b,pi05_robocasa_multistage,seen,feat_only,fpr015 (fold mean),14.4,14.4,0.0,True,True,
+b,pi05_robocasa_multistage,seen,feat_only,tpr015 (fold mean),52.86153846153846,52.86153846153846,0.0,True,True,
+b,pi05_robocasa_multistage,seen,feat_only,informedness_within x100 (fold mean),22.641155141155142,22.641155141155135,7.105427357601002e-15,True,True,
+b,pi05_robocasa_multistage,seen,stac_cumsum,far_sd,9.230445300406393,9.230445300406393,0.0,True,True,
+b,pi05_robocasa_multistage,seen,stac_cumsum,far_max,23.076923076923077,23.076923076923077,0.0,True,True,
+b,pi05_robocasa_multistage,seen,stac_cumsum,fpr015 (fold mean),8.966666666666667,8.966666666666665,1.7763568394002505e-15,True,True,
+b,pi05_robocasa_multistage,seen,stac_cumsum,tpr015 (fold mean),51.569230769230764,51.56923076923077,7.105427357601002e-15,True,True,
+b,pi05_robocasa_multistage,seen,stac_cumsum,informedness_within x100 (fold mean),31.86091686091686,31.86091686091686,0.0,True,True,
+b,pi05_robocasa_multistage,seen,task_prior,far_sd,44.7213595499958,44.7213595499958,0.0,True,True,
+b,pi05_robocasa_multistage,seen,task_prior,far_max,100.0,100.0,0.0,True,True,
+b,pi05_robocasa_multistage,seen,task_prior,fpr015 (fold mean),7.4,7.4,0.0,True,True,
+b,pi05_robocasa_multistage,seen,task_prior,tpr015 (fold mean),32.06153846153846,32.06153846153846,0.0,True,True,
+b,pi05_robocasa_multistage,seen,task_prior,informedness_within x100 (fold mean),0.0,0.0,0.0,True,True,
+b,pi05_robocasa_multistage,unseen,full,far_sd,9.129013340550376,9.129013340550376,0.0,True,True,
+b,pi05_robocasa_multistage,unseen,full,far_max,21.309523809523807,21.309523809523807,0.0,True,True,
+b,pi05_robocasa_multistage,unseen,full,fpr015 (fold mean),5.848392348392348,5.8483923483923475,8.881784197001252e-16,True,True,
+b,pi05_robocasa_multistage,unseen,full,tpr015 (fold mean),20.63960055566942,20.63960055566942,0.0,True,True,
+b,pi05_robocasa_multistage,unseen,full,informedness_within x100 (fold mean),14.791208207277075,14.791208207277073,1.7763568394002505e-15,True,True,
+b,pi05_robocasa_multistage,unseen,feat_only,far_sd,6.455163315444774,6.455163315444774,0.0,True,True,
+b,pi05_robocasa_multistage,unseen,feat_only,far_max,16.666666666666668,16.666666666666668,0.0,True,True,
+b,pi05_robocasa_multistage,unseen,feat_only,fpr015 (fold mean),6.235449735449735,6.235449735449735,0.0,True,True,
+b,pi05_robocasa_multistage,unseen,feat_only,tpr015 (fold mean),27.788595112841886,27.788595112841886,0.0,True,True,
+b,pi05_robocasa_multistage,unseen,feat_only,informedness_within x100 (fold mean),21.553145377392152,21.55314537739215,3.552713678800501e-15,True,True,
+b,pi05_robocasa_multistage,unseen,stac_cumsum,far_sd,8.636736191309017,8.636736191309017,0.0,True,True,
+b,pi05_robocasa_multistage,unseen,stac_cumsum,far_max,23.076923076923077,23.076923076923077,0.0,True,True,
+b,pi05_robocasa_multistage,unseen,stac_cumsum,fpr015 (fold mean),9.924908424908425,9.924908424908425,0.0,True,True,
+b,pi05_robocasa_multistage,unseen,stac_cumsum,tpr015 (fold mean),48.98667759786842,48.986677597868415,7.105427357601002e-15,True,True,
+b,pi05_robocasa_multistage,unseen,stac_cumsum,informedness_within x100 (fold mean),39.061769172959984,39.061769172959984,0.0,True,True,
+b,pi05_robocasa_multistage,unseen,task_prior,far_sd,0.0,0.0,0.0,True,True,
+b,pi05_robocasa_multistage,unseen,task_prior,far_max,0.0,0.0,0.0,True,True,
+b,pi05_robocasa_multistage,unseen,task_prior,fpr015 (fold mean),0.0,0.0,0.0,True,True,
+b,pi05_robocasa_multistage,unseen,task_prior,tpr015 (fold mean),0.0,0.0,0.0,True,True,
+b,pi05_robocasa_multistage,unseen,task_prior,informedness_within x100 (fold mean),0.0,0.0,0.0,True,True,
+c,pi05_robocasa_multistage,seen,full_global [seed0] B=5%,test failure time saved %,0.0,0.0,0.0,True,True,params equal
+c,pi05_robocasa_multistage,seen,full_global [seed0] B=5%,test successes lost %,0.0,0.0,0.0,True,True,params equal
+c,pi05_robocasa_multistage,seen,full_global [seed0] B=10%,test failure time saved %,41.386748844375965,41.386748844375965,0.0,True,True,params equal
+c,pi05_robocasa_multistage,seen,full_global [seed0] B=10%,test successes lost %,10.655737704918032,10.655737704918032,0.0,True,True,params equal
+c,pi05_robocasa_multistage,seen,full_global [seed1] B=5%,test failure time saved %,0.0,0.0,0.0,True,True,params equal
+c,pi05_robocasa_multistage,seen,full_global [seed1] B=5%,test successes lost %,0.0,0.0,0.0,True,True,params equal
+c,pi05_robocasa_multistage,seen,full_global [seed1] B=10%,test failure time saved %,40.36979969183359,40.36979969183359,0.0,True,True,params equal
+c,pi05_robocasa_multistage,seen,full_global [seed1] B=10%,test successes lost %,9.836065573770492,9.836065573770492,0.0,True,True,params equal
+c,pi05_robocasa_multistage,seen,full_global [seed2] B=5%,test failure time saved %,0.0,0.0,0.0,True,True,params equal
+c,pi05_robocasa_multistage,seen,full_global [seed2] B=5%,test successes lost %,0.0,0.0,0.0,True,True,params equal
+c,pi05_robocasa_multistage,seen,full_global [seed2] B=10%,test failure time saved %,55.72675911658963,55.72675911658963,0.0,True,True,params equal
+c,pi05_robocasa_multistage,seen,full_global [seed2] B=10%,test successes lost %,20.491803278688526,20.491803278688526,0.0,True,True,params equal
+c,pi05_robocasa_multistage,seen,gate+feat_only_global OR timer [seed0] B=5%,test failure time saved %,0.0,0.0,0.0,True,True,params equal
+c,pi05_robocasa_multistage,seen,gate+feat_only_global OR timer [seed0] B=5%,test successes lost %,0.0,0.0,0.0,True,True,params equal
+c,pi05_robocasa_multistage,seen,gate+feat_only_global OR timer [seed0] B=10%,test failure time saved %,41.294298921417564,41.294298921417564,0.0,True,True,params equal
+c,pi05_robocasa_multistage,seen,gate+feat_only_global OR timer [seed0] B=10%,test successes lost %,12.295081967213115,12.295081967213115,0.0,True,True,params equal
+c,pi05_robocasa_multistage,seen,gate+feat_only_global OR timer [seed1] B=5%,test failure time saved %,0.0,0.0,0.0,True,True,params equal
+c,pi05_robocasa_multistage,seen,gate+feat_only_global OR timer [seed1] B=5%,test successes lost %,0.0,0.0,0.0,True,True,params equal
+c,pi05_robocasa_multistage,seen,gate+feat_only_global OR timer [seed1] B=10%,test failure time saved %,41.59219311761685,41.59219311761685,0.0,True,True,params equal
+c,pi05_robocasa_multistage,seen,gate+feat_only_global OR timer [seed1] B=10%,test successes lost %,12.295081967213115,12.295081967213115,0.0,True,True,params equal
+c,pi05_robocasa_multistage,seen,gate+feat_only_global OR timer [seed2] B=5%,test failure time saved %,0.0,0.0,0.0,True,True,params equal
+c,pi05_robocasa_multistage,seen,gate+feat_only_global OR timer [seed2] B=5%,test successes lost %,0.0,0.0,0.0,True,True,params equal
+c,pi05_robocasa_multistage,seen,gate+feat_only_global OR timer [seed2] B=10%,test failure time saved %,38.88032871083718,38.88032871083718,0.0,True,True,params equal
+c,pi05_robocasa_multistage,seen,gate+feat_only_global OR timer [seed2] B=10%,test successes lost %,10.655737704918032,10.655737704918032,0.0,True,True,params equal
+c,pi05_robocasa_multistage,seen,gate+full_global OR timer [seed0] B=5%,test failure time saved %,0.0,0.0,0.0,True,True,params equal
+c,pi05_robocasa_multistage,seen,gate+full_global OR timer [seed0] B=5%,test successes lost %,0.0,0.0,0.0,True,True,params equal
+c,pi05_robocasa_multistage,seen,gate+full_global OR timer [seed0] B=10%,test failure time saved %,38.88032871083718,38.88032871083718,0.0,True,True,params equal
+c,pi05_robocasa_multistage,seen,gate+full_global OR timer [seed0] B=10%,test successes lost %,10.655737704918032,10.655737704918032,0.0,True,True,params equal
+c,pi05_robocasa_multistage,seen,gate+full_global OR timer [seed1] B=5%,test failure time saved %,0.0,0.0,0.0,True,True,params equal
+c,pi05_robocasa_multistage,seen,gate+full_global OR timer [seed1] B=5%,test successes lost %,0.0,0.0,0.0,True,True,params equal
+c,pi05_robocasa_multistage,seen,gate+full_global OR timer [seed1] B=10%,test failure time saved %,46.440677966101696,46.440677966101696,0.0,True,True,params equal
+c,pi05_robocasa_multistage,seen,gate+full_global OR timer [seed1] B=10%,test successes lost %,13.934426229508196,13.934426229508196,0.0,True,True,params equal
+c,pi05_robocasa_multistage,seen,gate+full_global OR timer [seed2] B=5%,test failure time saved %,0.0,0.0,0.0,True,True,params equal
+c,pi05_robocasa_multistage,seen,gate+full_global OR timer [seed2] B=5%,test successes lost %,0.0,0.0,0.0,True,True,params equal
+c,pi05_robocasa_multistage,seen,gate+full_global OR timer [seed2] B=10%,test failure time saved %,55.72675911658963,55.72675911658963,0.0,True,True,params equal
+c,pi05_robocasa_multistage,seen,gate+full_global OR timer [seed2] B=10%,test successes lost %,20.491803278688526,20.491803278688526,0.0,True,True,params equal
+c,pi05_robocasa_multistage,seen,gate+stac_cumsum_tasknorm_global OR timer [det] B=5%,test failure time saved %,0.0,0.0,0.0,True,True,params equal
+c,pi05_robocasa_multistage,seen,gate+stac_cumsum_tasknorm_global OR timer [det] B=5%,test successes lost %,0.0,0.0,0.0,True,True,params equal
+c,pi05_robocasa_multistage,seen,gate+stac_cumsum_tasknorm_global OR timer [det] B=10%,test failure time saved %,53.72367745249102,53.72367745249102,0.0,True,True,params equal
+c,pi05_robocasa_multistage,seen,gate+stac_cumsum_tasknorm_global OR timer [det] B=10%,test successes lost %,22.131147540983605,22.131147540983605,0.0,True,True,params equal
+c,pi05_robocasa_multistage,seen,gate+timer [det] B=5%,test failure time saved %,0.0,0.0,0.0,True,True,params equal
+c,pi05_robocasa_multistage,seen,gate+timer [det] B=5%,test successes lost %,0.0,0.0,0.0,True,True,params equal
+c,pi05_robocasa_multistage,seen,gate+timer [det] B=10%,test failure time saved %,38.88032871083718,38.88032871083718,0.0,True,True,params equal
+c,pi05_robocasa_multistage,seen,gate+timer [det] B=10%,test successes lost %,10.655737704918032,10.655737704918032,0.0,True,True,params equal
+c,pi05_robocasa_multistage,seen,task_gate [det] B=5%,test failure time saved %,0.0,0.0,0.0,True,True,params equal
+c,pi05_robocasa_multistage,seen,task_gate [det] B=5%,test successes lost %,0.0,0.0,0.0,True,True,params equal
+c,pi05_robocasa_multistage,seen,task_gate [det] B=10%,test failure time saved %,33.857216230097585,33.857216230097585,0.0,True,True,params equal
+c,pi05_robocasa_multistage,seen,task_gate [det] B=10%,test successes lost %,10.655737704918032,10.655737704918032,0.0,True,True,params equal
+c,pi05_robocasa_multistage,seen,timer [det] B=5%,test failure time saved %,0.0,0.0,0.0,True,True,params equal
+c,pi05_robocasa_multistage,seen,timer [det] B=5%,test successes lost %,0.0,0.0,0.0,True,True,params equal
+c,pi05_robocasa_multistage,seen,timer [det] B=10%,test failure time saved %,28.536209553158702,28.536209553158702,0.0,True,True,params equal
+c,pi05_robocasa_multistage,seen,timer [det] B=10%,test successes lost %,9.01639344262295,9.01639344262295,0.0,True,True,params equal

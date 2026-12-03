@@ -1,0 +1,11 @@
+kind,fold,n_train,fail_train,groups_train,tasks_train,n_val,fail_val,groups_val,tasks_val,n_test,fail_test,groups_test,tasks_test,unseen_tasks
+seen,fold0,1914,625,319,10,486,153,81,10,600,178,100,10,
+seen,fold1,1914,594,319,10,486,140,81,10,600,222,100,10,
+seen,fold2,1908,664,318,10,486,129,81,10,606,163,101,10,
+seen,fold3,1914,591,319,10,486,165,81,10,600,200,100,10,
+seen,fold4,1932,639,322,10,474,124,79,10,594,193,99,10,
+unseen,fold0,1698,492,283,8,702,194,117,8,600,270,100,2,task_7 task_8
+unseen,fold1,1680,575,280,8,720,308,120,8,600,73,100,2,task_1 task_5
+unseen,fold2,1668,545,278,8,732,267,122,8,600,144,100,2,task_3 task_4
+unseen,fold3,1668,509,278,8,732,238,122,8,600,209,100,2,task_0 task_2
+unseen,fold4,1680,488,280,8,720,208,120,8,600,260,100,2,task_6 task_9

@@ -1,0 +1,287 @@
+file,row,col,before,after,zero_before,zero_after,flips,difference
+S0_status.csv,level_um=0,fail_task,"[0.174, 0.4140499999999997]","[0.178, 0.414]",excludes 0,excludes 0,False,False
+S0_status.csv,level_um=100,fail_init,"[0.256, 0.322]","[0.252, 0.32]",excludes 0,excludes 0,False,False
+S0_status.csv,level_um=100,fail_minus_level0_init,"[-0.038, 0.03]","[-0.04, 0.028]",includes 0,includes 0,False,True
+S0_status.csv,level_um=100,fail_minus_level0_task,"[-0.042, 0.04]","[-0.042, 0.034]",includes 0,includes 0,False,True
+S0_status.csv,level_um=100,fail_task,"[0.154, 0.4320499999999997]","[0.15595, 0.4240499999999997]",excludes 0,excludes 0,False,False
+S0_status.csv,level_um=1000,fail_minus_level0_task,"[-0.048, 0.052]","[-0.048, 0.054]",includes 0,includes 0,False,True
+S0_status.csv,level_um=10000,fail_minus_level0_init,"[-0.014, 0.078]","[-0.014, 0.08]",includes 0,includes 0,False,True
+S0_status.csv,level_um=10000,fail_minus_level0_task,"[-0.004, 0.072]","[-0.006, 0.076]",includes 0,includes 0,False,True
+S0_status.csv,level_um=3000,fail_minus_level0_init,"[-0.05005, 0.036]","[-0.05, 0.036]",includes 0,includes 0,False,True
+S0_status.csv,level_um=3000,fail_minus_level0_task,"[-0.054, 0.042]","[-0.054049999999999994, 0.046]",includes 0,includes 0,False,True
+S0_status.csv,level_um=ref: campaign 1 seed 0 (original recording),fail_init,"[0.258, 0.33]","[0.256, 0.328]",excludes 0,excludes 0,False,False
+S0_status.csv,level_um=ref: campaign 1 seed 0 (original recording),fail_task,"[0.18, 0.416]","[0.178, 0.414]",excludes 0,excludes 0,False,False
+S0_status.csv,level_um=ref: campaign 2 seeds 2-5 (per scene mean),fail_init,"[0.29398749999999996, 0.351]","[0.29398749999999996, 0.3505]",excludes 0,excludes 0,False,False
+S1_rerun_floor.csv,stat=(a) same outcome | by= | value=,share_init,"[0.994, 1.0]","[1.0, 1.0]",excludes 0,excludes 0,False,False
+S1_rerun_floor.csv,stat=(a) same outcome | by= | value=,share_task,"[0.994, 1.0]","[1.0, 1.0]",excludes 0,excludes 0,False,False
+S1_rerun_floor.csv,stat=(b) same outcome and same length | by= | value=,share_init,"[0.968, 0.992]","[0.964, 0.99]",excludes 0,excludes 0,False,False
+S1_rerun_floor.csv,stat=(b) same outcome and same length | by= | value=,share_task,"[0.96, 1.0]","[0.954, 0.996]",excludes 0,excludes 0,False,False
+S1_rerun_floor.csv,stat=(c) bit-identical executed actions (whole episode) | by= | value=,share_init,"[0.936, 0.97]","[0.924, 0.962]",excludes 0,excludes 0,False,False
+S1_rerun_floor.csv,stat=(c) bit-identical executed actions (whole episode) | by= | value=,share_task,"[0.916, 0.988]","[0.894, 0.984]",excludes 0,excludes 0,False,False
+S2_same_noise.csv,row 1,dis_minus_fresh_init,"[-0.0625125, -0.004987500000000068]","[-0.059512499999999996, 0.0005]",excludes 0,includes 0,True,True
+S2_same_noise.csv,row 1,dis_minus_fresh_task,"[-0.0675125, 0.001]","[-0.066, 0.008]",includes 0,includes 0,False,True
+S2_same_noise.csv,row 1,dis_vs_c1_init,"[0.124, 0.184]","[0.128, 0.188]",excludes 0,excludes 0,False,False
+S2_same_noise.csv,row 1,dis_vs_c1_task,"[0.094, 0.218]","[0.098, 0.224]",excludes 0,excludes 0,False,False
+S2_same_noise.csv,row 1,dis_vs_level0_init,"[0.12395, 0.182]","[0.128, 0.188]",excludes 0,excludes 0,False,False
+S2_same_noise.csv,row 1,dis_vs_level0_task,"[0.09, 0.218]","[0.098, 0.224]",excludes 0,excludes 0,False,False
+S2_same_noise.csv,row 1,floor_level0_vs_c1_init,"[0.0, 0.006]","[0.0, 0.0]",includes 0,includes 0,False,False
+S2_same_noise.csv,row 1,floor_level0_vs_c1_task,"[0.0, 0.006]","[0.0, 0.0]",includes 0,includes 0,False,False
+S2_same_noise.csv,row 1,fresh_noise_level0_vs_s2_5_init,"[0.162, 0.2095]","[0.1635, 0.2115]",excludes 0,excludes 0,False,False
+S2_same_noise.csv,row 1,fresh_noise_level0_vs_s2_5_task,"[0.1165, 0.253]","[0.1204875, 0.253]",excludes 0,excludes 0,False,False
+S2_same_noise.csv,row 2,dis_minus_fresh_init,"[0.0475, 0.126]","[0.0455, 0.124]",excludes 0,excludes 0,False,True
+S2_same_noise.csv,row 2,dis_minus_fresh_task,"[0.044, 0.14301249999999993]","[0.0399875, 0.14201249999999993]",excludes 0,excludes 0,False,True
+S2_same_noise.csv,row 2,dis_vs_c1_init,"[0.238, 0.31]","[0.236, 0.308]",excludes 0,excludes 0,False,False
+S2_same_noise.csv,row 2,dis_vs_c1_task,"[0.188, 0.3560499999999997]","[0.186, 0.356]",excludes 0,excludes 0,False,False
+S2_same_noise.csv,row 2,dis_vs_level0_init,"[0.236, 0.3080499999999997]","[0.236, 0.308]",excludes 0,excludes 0,False,False
+S2_same_noise.csv,row 2,dis_vs_level0_task,"[0.18595, 0.356]","[0.186, 0.356]",excludes 0,excludes 0,False,False
+S2_same_noise.csv,row 2,floor_level0_vs_c1_init,"[0.0, 0.006]","[0.0, 0.0]",includes 0,includes 0,False,False
+S2_same_noise.csv,row 2,floor_level0_vs_c1_task,"[0.0, 0.006]","[0.0, 0.0]",includes 0,includes 0,False,False
+S2_same_noise.csv,row 2,fresh_noise_level0_vs_s2_5_init,"[0.162, 0.2095]","[0.1635, 0.2115]",excludes 0,excludes 0,False,False
+S2_same_noise.csv,row 2,fresh_noise_level0_vs_s2_5_task,"[0.1165, 0.253]","[0.1204875, 0.253]",excludes 0,excludes 0,False,False
+S2_same_noise.csv,row 3,dis_minus_fresh_init,"[-0.0145, 0.0535]","[-0.0165, 0.051]",includes 0,includes 0,False,True
+S2_same_noise.csv,row 3,dis_minus_fresh_task,"[-0.03, 0.064]","[-0.0315, 0.0615]",includes 0,includes 0,False,True
+S2_same_noise.csv,row 3,dis_vs_c1_init,"[0.17195, 0.24]","[0.17, 0.238]",excludes 0,excludes 0,False,False
+S2_same_noise.csv,row 3,dis_vs_c1_task,"[0.152, 0.264]","[0.15, 0.2560499999999997]",excludes 0,excludes 0,False,False
+S2_same_noise.csv,row 3,dis_vs_level0_task,"[0.146, 0.262]","[0.15, 0.2560499999999997]",excludes 0,excludes 0,False,False
+S2_same_noise.csv,row 3,floor_level0_vs_c1_init,"[0.0, 0.006]","[0.0, 0.0]",includes 0,includes 0,False,False
+S2_same_noise.csv,row 3,floor_level0_vs_c1_task,"[0.0, 0.006]","[0.0, 0.0]",includes 0,includes 0,False,False
+S2_same_noise.csv,row 3,fresh_noise_level0_vs_s2_5_init,"[0.162, 0.2095]","[0.1635, 0.2115]",excludes 0,excludes 0,False,False
+S2_same_noise.csv,row 3,fresh_noise_level0_vs_s2_5_task,"[0.1165, 0.253]","[0.1204875, 0.253]",excludes 0,excludes 0,False,False
+S2_same_noise.csv,row 4,dis_minus_fresh_init,"[0.025, 0.1045]","[0.0234875, 0.102]",excludes 0,excludes 0,False,True
+S2_same_noise.csv,row 4,dis_minus_fresh_task,"[0.028, 0.111]","[0.025475, 0.10901249999999993]",excludes 0,excludes 0,False,True
+S2_same_noise.csv,row 4,dis_vs_c1_init,"[0.216, 0.288]","[0.214, 0.286]",excludes 0,excludes 0,False,False
+S2_same_noise.csv,row 4,dis_vs_c1_task,"[0.164, 0.332]","[0.162, 0.33]",excludes 0,excludes 0,False,False
+S2_same_noise.csv,row 4,dis_vs_level0_task,"[0.16, 0.332]","[0.162, 0.33]",excludes 0,excludes 0,False,False
+S2_same_noise.csv,row 4,floor_level0_vs_c1_init,"[0.0, 0.006]","[0.0, 0.0]",includes 0,includes 0,False,False
+S2_same_noise.csv,row 4,floor_level0_vs_c1_task,"[0.0, 0.006]","[0.0, 0.0]",includes 0,includes 0,False,False
+S2_same_noise.csv,row 4,fresh_noise_level0_vs_s2_5_init,"[0.162, 0.2095]","[0.1635, 0.2115]",excludes 0,excludes 0,False,False
+S2_same_noise.csv,row 4,fresh_noise_level0_vs_s2_5_task,"[0.1165, 0.253]","[0.1204875, 0.253]",excludes 0,excludes 0,False,False
+S3_different_noise.csv,level=0 | group=KITCHEN/STUDY (5 tasks),d_init,"[-0.008999999999999996, 0.044000000000000004]","[-0.005674999999999999, 0.049]",includes 0,includes 0,False,True
+S3_different_noise.csv,level=0 | group=KITCHEN/STUDY (5 tasks),d_task,"[-0.0033333333333333288, 0.03266666666666667]","[0.008333333333333335, 0.03266666666666667]",includes 0,excludes 0,True,True
+S3_different_noise.csv,level=0 | group=KITCHEN/STUDY (5 tasks),icc_cross_init,"[0.34691150081945954, 0.5844434497176835]","[0.34124589575365266, 0.5794938724347761]",excludes 0,excludes 0,False,True
+S3_different_noise.csv,level=0 | group=KITCHEN/STUDY (5 tasks),icc_diff_init,"[-0.18537990704145893, 0.0245213669113929]","[-0.19183749832999486, 0.01653718870611782]",includes 0,includes 0,False,True
+S3_different_noise.csv,level=0 | group=KITCHEN/STUDY (5 tasks),icc_diff_task,"[-0.120997759707272, -0.004878429101608073]","[-0.120997759707272, -0.04866462864098433]",excludes 0,excludes 0,False,True
+S3_different_noise.csv,level=0 | group=pooled,d_init,"[-0.009833333333333331, 0.031]","[-0.008833333333333332, 0.033833333333333326]",includes 0,includes 0,False,True
+S3_different_noise.csv,level=0 | group=pooled,d_task,"[-0.005666666666666661, 0.025670833333333313]","[-0.0031666666666666588, 0.026833333333333327]",includes 0,includes 0,False,True
+S3_different_noise.csv,level=0 | group=pooled,icc_cross_init,"[0.38163278928120037, 0.521191690820864]","[0.37969646922050754, 0.5200082480912862]",excludes 0,excludes 0,False,True
+S3_different_noise.csv,level=0 | group=pooled,icc_diff_init,"[-0.09385782215571052, 0.022698969707102255]","[-0.09577542225410961, 0.021092963777289878]",includes 0,includes 0,False,True
+S3_different_noise.csv,level=0 | group=pooled,icc_diff_task,"[-0.07298004503420122, 0.014546335453446859]","[-0.07490425327859791, 0.010190646540221077]",includes 0,includes 0,False,True
+S3_different_noise.csv,level=100 | group=KITCHEN/STUDY (5 tasks),d_init,"[-0.009333333333333329, 0.048008333333333306]","[-0.0016749999999999962, 0.060333333333333336]",includes 0,includes 0,False,True
+S3_different_noise.csv,level=100 | group=KITCHEN/STUDY (5 tasks),d_task,"[-0.01666666666666666, 0.0688888888888889]","[0.003333333333333335, 0.07666666666666665]",includes 0,excludes 0,True,True
+S3_different_noise.csv,level=100 | group=KITCHEN/STUDY (5 tasks),icc_cross_init,"[0.2886157939982133, 0.5537855882291173]","[0.26837083176116516, 0.5281924949132242]",excludes 0,excludes 0,False,True
+S3_different_noise.csv,level=100 | group=KITCHEN/STUDY (5 tasks),icc_diff_init,"[-0.24605080929839382, -0.00401931463712097]","[-0.27455012453957417, -0.03082670274774769]",excludes 0,excludes 0,False,True
+S3_different_noise.csv,level=100 | group=KITCHEN/STUDY (5 tasks),icc_diff_task,"[-0.28773877375645124, 0.04627853630726658]","[-0.28853240172337713, -0.019033292725904982]",includes 0,excludes 0,True,True
+S3_different_noise.csv,level=100 | group=pooled,d_init,"[-0.015333333333333327, 0.02683333333333334]","[-0.010999999999999996, 0.0325083333333333]",includes 0,includes 0,False,True
+S3_different_noise.csv,level=100 | group=pooled,d_task,"[-0.02716666666666667, 0.04517499999999995]","[-0.022170833333333338, 0.04849999999999995]",includes 0,includes 0,False,True
+S3_different_noise.csv,level=100 | group=pooled,icc_cross_init,"[0.3692728906888264, 0.515534136396944]","[0.3589406687019345, 0.5058996589620974]",excludes 0,excludes 0,False,True
+S3_different_noise.csv,level=100 | group=pooled,icc_diff_init,"[-0.11097483051993501, 0.019131230293438196]","[-0.12228923911999397, 0.008928179834406946]",includes 0,includes 0,False,True
+S3_different_noise.csv,level=100 | group=pooled,icc_diff_task,"[-0.17721054614970574, 0.06269603918154697]","[-0.18341611891385146, 0.04991264311315054]",includes 0,includes 0,False,True
+S3_different_noise.csv,level=1000 | group=KITCHEN/STUDY (5 tasks),d_init,"[0.021666666666666674, 0.09366666666666666]","[0.026991666666666667, 0.09733333333333334]",excludes 0,excludes 0,False,True
+S3_different_noise.csv,level=1000 | group=KITCHEN/STUDY (5 tasks),d_task,"[0.014655555555555559, 0.11633333333333333]","[0.02166666666666667, 0.11888888888888895]",excludes 0,excludes 0,False,True
+S3_different_noise.csv,level=1000 | group=KITCHEN/STUDY (5 tasks),icc_cross_init,"[0.2249708252606079, 0.4756549298203593]","[0.20555561798668334, 0.4641732539359512]",excludes 0,excludes 0,False,True
+S3_different_noise.csv,level=1000 | group=KITCHEN/STUDY (5 tasks),icc_diff_init,"[-0.3211490185015258, -0.07903330624035308]","[-0.3343507133776115, -0.09350303523520766]",excludes 0,excludes 0,False,True
+S3_different_noise.csv,level=1000 | group=KITCHEN/STUDY (5 tasks),icc_diff_task,"[-0.36666931003151726, -0.05625977381797902]","[-0.36666931003151726, -0.08681267132163412]",excludes 0,excludes 0,False,True
+S3_different_noise.csv,level=1000 | group=pooled,d_init,"[0.021495833333333332, 0.07333333333333332]","[0.02383333333333335, 0.07549999999999998]",excludes 0,excludes 0,False,True
+S3_different_noise.csv,level=1000 | group=pooled,d_task,"[0.021829166666666674, 0.07833749999999999]","[0.024162500000000017, 0.07917083333333334]",excludes 0,excludes 0,False,True
+S3_different_noise.csv,level=1000 | group=pooled,icc_cross_init,"[0.2800590553124651, 0.42899222198696235]","[0.2753679266903871, 0.4234032223727402]",excludes 0,excludes 0,False,True
+S3_different_noise.csv,level=1000 | group=pooled,icc_diff_init,"[-0.20626745725135323, -0.06559319385968836]","[-0.21179688670127664, -0.07086550795264908]",excludes 0,excludes 0,False,True
+S3_different_noise.csv,level=1000 | group=pooled,icc_diff_task,"[-0.23855542958468196, -0.05633126850953273]","[-0.24401160065277516, -0.06333699637951871]",excludes 0,excludes 0,False,True
+S3_different_noise.csv,level=10000 | group=KITCHEN/STUDY (5 tasks),d_init,"[0.07832499999999999, 0.15966666666666668]","[0.080325, 0.16099999999999998]",excludes 0,excludes 0,False,True
+S3_different_noise.csv,level=10000 | group=KITCHEN/STUDY (5 tasks),d_task,"[0.042222222222222223, 0.21841666666666665]","[0.04333333333333334, 0.22000000000000008]",excludes 0,excludes 0,False,True
+S3_different_noise.csv,level=10000 | group=KITCHEN/STUDY (5 tasks),icc_cross_init,"[-0.02262040756513285, 0.24023520329750664]","[-0.03232011410708553, 0.23263862820385853]",includes 0,includes 0,False,True
+S3_different_noise.csv,level=10000 | group=KITCHEN/STUDY (5 tasks),icc_diff_init,"[-0.5761523047713518, -0.29692623658217165]","[-0.5829562242283439, -0.3067985588039198]",excludes 0,excludes 0,False,True
+S3_different_noise.csv,level=10000 | group=KITCHEN/STUDY (5 tasks),icc_diff_task,"[-0.6549688485711155, -0.21765075210021165]","[-0.6549688485711155, -0.2276884125440964]",excludes 0,excludes 0,False,True
+S3_different_noise.csv,level=10000 | group=pooled,d_init,"[0.08116666666666669, 0.1466708333333333]","[0.08250000000000005, 0.14749999999999996]",excludes 0,excludes 0,False,True
+S3_different_noise.csv,level=10000 | group=pooled,d_task,"[0.06899166666666671, 0.16817083333333327]","[0.06966249999999999, 0.1688375]",excludes 0,excludes 0,False,True
+S3_different_noise.csv,level=10000 | group=pooled,icc_cross_init,"[0.09005700416390842, 0.2505766457997168]","[0.08850825222548589, 0.2484334609808495]",excludes 0,excludes 0,False,True
+S3_different_noise.csv,level=10000 | group=pooled,icc_diff_init,"[-0.4045423874395115, -0.23291938215378072]","[-0.4057240966378683, -0.2377574672703264]",excludes 0,excludes 0,False,True
+S3_different_noise.csv,level=10000 | group=pooled,icc_diff_task,"[-0.46233538775152927, -0.2009073210084098]","[-0.4643047618726307, -0.2043523392625542]",excludes 0,excludes 0,False,True
+S3_different_noise.csv,level=3000 | group=KITCHEN/STUDY (5 tasks),d_init,"[0.024325, 0.09766666666666664]","[0.025991666666666673, 0.09899999999999999]",excludes 0,excludes 0,False,True
+S3_different_noise.csv,level=3000 | group=KITCHEN/STUDY (5 tasks),d_task,"[0.020000000000000004, 0.09501190476190474]","[0.02245833333333334, 0.09566666666666665]",excludes 0,excludes 0,False,True
+S3_different_noise.csv,level=3000 | group=KITCHEN/STUDY (5 tasks),icc_cross_init,"[0.16240721742174313, 0.4176983220987594]","[0.1520413705957539, 0.41210762474543444]",excludes 0,excludes 0,False,True
+S3_different_noise.csv,level=3000 | group=KITCHEN/STUDY (5 tasks),icc_diff_init,"[-0.3880247614260022, -0.13026430314834472]","[-0.39591325058231297, -0.13694006834856828]",excludes 0,excludes 0,False,True
+S3_different_noise.csv,level=3000 | group=KITCHEN/STUDY (5 tasks),icc_diff_task,"[-0.4313247767823788, -0.12136383203447731]","[-0.4313247767823788, -0.1379618816983577]",excludes 0,excludes 0,False,True
+S3_different_noise.csv,level=3000 | group=pooled,d_init,"[0.060666666666666653, 0.12317083333333333]","[0.06199999999999999, 0.12350416666666668]",excludes 0,excludes 0,False,True
+S3_different_noise.csv,level=3000 | group=pooled,d_task,"[0.05414166666666666, 0.13383333333333328]","[0.05516249999999998, 0.13383750000000008]",excludes 0,excludes 0,False,True
+S3_different_noise.csv,level=3000 | group=pooled,icc_cross_init,"[0.13170934040689594, 0.2914688523279896]","[0.13018939430331583, 0.28880086484898576]",excludes 0,excludes 0,False,True
+S3_different_noise.csv,level=3000 | group=pooled,icc_diff_init,"[-0.36535257889272066, -0.1927535813189491]","[-0.36826864752509875, -0.19562387555225172]",excludes 0,excludes 0,False,True
+S3_different_noise.csv,level=3000 | group=pooled,icc_diff_task,"[-0.36444295717158454, -0.20089935167019682]","[-0.36444295717158454, -0.20794262193187313]",excludes 0,excludes 0,False,True
+S3_different_noise.csv,level=A3 fixture shift shifted | group=-,d_init,"[0.0256, 0.092]","[0.0287999999999999, 0.0952]",excludes 0,excludes 0,False,True
+S3_different_noise.csv,level=A3 fixture shift shifted | group=-,d_task,"[0.0263799999999999, 0.0872066666666666]","[0.0268142857142857, 0.092]",excludes 0,excludes 0,False,True
+S3_different_noise.csv,level=c1s0 | group=KITCHEN/STUDY (5 tasks),d_init,"[-0.0056666666666666645, 0.0480083333333333]","[-0.005674999999999999, 0.049]",includes 0,includes 0,False,True
+S3_different_noise.csv,level=c1s0 | group=KITCHEN/STUDY (5 tasks),icc_cross_init,"[0.3404736053711429, 0.5792198433223418]","[0.34124589575365266, 0.5794938724347761]",excludes 0,excludes 0,False,True
+S3_different_noise.csv,level=c1s0 | group=KITCHEN/STUDY (5 tasks),icc_diff_init,"[-0.1930409566724583, 0.01766407136115525]","[-0.19183749832999486, 0.01653718870611782]",includes 0,includes 0,False,True
+S3_different_noise.csv,level=c1s0 | group=KITCHEN/STUDY (5 tasks),icc_diff_task,"[-0.120997759707272, -0.04869015889910137]","[-0.120997759707272, -0.04866462864098433]",excludes 0,excludes 0,False,True
+S3_different_noise.csv,level=c1s0 | group=pooled,d_init,"[-0.009004166666666666, 0.033833333333333326]","[-0.008833333333333332, 0.033833333333333326]",includes 0,includes 0,False,True
+S3_different_noise.csv,level=c1s0 | group=pooled,icc_cross_init,"[0.38055802536371625, 0.5179396540208911]","[0.37969646922050754, 0.5200082480912862]",excludes 0,excludes 0,False,True
+S3_different_noise.csv,level=c1s0 | group=pooled,icc_diff_init,"[-0.09645120157303434, 0.02099085519770164]","[-0.09577542225410961, 0.021092963777289878]",includes 0,includes 0,False,True
+S3_different_noise.csv,level=c1s0 | group=pooled,icc_diff_task,"[-0.07500706561633869, 0.010112684919192615]","[-0.07490425327859791, 0.010190646540221077]",includes 0,includes 0,False,True
+S4_replicate_reference.csv,level=0 (re-run) #2,init,"[0.7524167059380321, 0.831992056588041]","[0.750690472438112, 0.8305191101056527]",excludes 0,excludes 0,False,False
+S4_replicate_reference.csv,level=0 (re-run) #2,task,"[0.7442843024728932, 0.8561062708195026]","[0.7421846520249475, 0.8513367897837126]",excludes 0,excludes 0,False,False
+S4_replicate_reference.csv,level=0 (re-run) #3,init,"[0.7795834879705059, 0.8607261697165673]","[0.7775570725339308, 0.8596139291245714]",excludes 0,excludes 0,False,False
+S4_replicate_reference.csv,level=0 (re-run) #3,task,"[0.7716761155005644, 0.888447617330635]","[0.768691929640218, 0.8822054544127159]",excludes 0,excludes 0,False,False
+S4_replicate_reference.csv,level=0 (re-run) #4,init,"[0.7956816913445777, 0.8797754672588368]","[0.7939976666014945, 0.8784872726013264]",excludes 0,excludes 0,False,False
+S4_replicate_reference.csv,level=0 (re-run) #4,task,"[0.7888866233524523, 0.9092818774860223]","[0.7855216275586728, 0.9028985063513102]",excludes 0,excludes 0,False,False
+S4_replicate_reference.csv,level=0 (re-run),init,"[0.7001845525034122, 0.7709241538001163]","[0.6979104999857958, 0.768673968566668]",excludes 0,excludes 0,False,False
+S4_replicate_reference.csv,level=0 (re-run),task,"[0.6882703789996618, 0.7903813991353509]","[0.6872086850380669, 0.7862155278431128]",excludes 0,excludes 0,False,False
+S4_replicate_reference.csv,level=0.1 mm #2,init,"[0.7592778690582134, 0.8421867210848576]","[0.7477968764489841, 0.8335159983549735]",excludes 0,excludes 0,False,False
+S4_replicate_reference.csv,level=0.1 mm #2,task,"[0.7267409845576078, 0.8856342577773358]","[0.7207884772296289, 0.872754879678813]",excludes 0,excludes 0,False,False
+S4_replicate_reference.csv,level=0.1 mm #3,init,"[0.7821503071696763, 0.8700653761850867]","[0.7707152447530453, 0.8602769860356556]",excludes 0,excludes 0,False,False
+S4_replicate_reference.csv,level=0.1 mm #3,task,"[0.7441890203124398, 0.9129829074022391]","[0.7387790627578563, 0.9003404893037302]",excludes 0,excludes 0,False,False
+S4_replicate_reference.csv,level=0.1 mm #4,init,"[0.7946560767590618, 0.8855226838169208]","[0.7815089444451636, 0.8756513392287236]",excludes 0,excludes 0,False,False
+S4_replicate_reference.csv,level=0.1 mm #4,task,"[0.7545676332548906, 0.925907522526157]","[0.7489492763109186, 0.9121340887629836]",excludes 0,excludes 0,False,False
+S4_replicate_reference.csv,level=0.1 mm,init,"[0.707044373263063, 0.7806719268937485]","[0.6981191032838756, 0.7726594210731995]",excludes 0,excludes 0,False,False
+S4_replicate_reference.csv,level=0.1 mm,task,"[0.6858669479373474, 0.8201944591362194]","[0.6818296673710834, 0.8105804804565393]",excludes 0,excludes 0,False,False
+S4_replicate_reference.csv,level=1 mm #2,init,"[0.6890710794143559, 0.7757846664680806]","[0.6845877833328672, 0.7717390107336748]",excludes 0,excludes 0,False,False
+S4_replicate_reference.csv,level=1 mm #2,task,"[0.6661616349717473, 0.7747698760729392]","[0.664386935919039, 0.7713153072777823]",excludes 0,excludes 0,False,False
+S4_replicate_reference.csv,level=1 mm #3,init,"[0.7070132945294784, 0.8001266358027166]","[0.7031554811828226, 0.796701895586208]",excludes 0,excludes 0,False,False
+S4_replicate_reference.csv,level=1 mm #3,task,"[0.6859022953191277, 0.7961925541494881]","[0.6835356212052641, 0.7926752263809189]",excludes 0,excludes 0,False,False
+S4_replicate_reference.csv,level=1 mm #4,init,"[0.7176700981727028, 0.8159002731979905]","[0.71430196880966, 0.8131119695956016]",excludes 0,excludes 0,False,False
+S4_replicate_reference.csv,level=1 mm #4,task,"[0.6952079005061482, 0.8111254905065213]","[0.6932213035156912, 0.8085584960668182]",excludes 0,excludes 0,False,False
+S4_replicate_reference.csv,level=1 mm,init,"[0.6497031522123342, 0.7243017497455132]","[0.6463399416858474, 0.7218337386726545]",excludes 0,excludes 0,False,False
+S4_replicate_reference.csv,level=1 mm,task,"[0.6281108590016647, 0.7312099573479857]","[0.6269131341404666, 0.728692450192126]",excludes 0,excludes 0,False,False
+S4_replicate_reference.csv,level=10 mm #2,init,"[0.5590008480411137, 0.6600756273655444]","[0.5584860657738598, 0.6577776270180821]",excludes 0,excludes 0,False,False
+S4_replicate_reference.csv,level=10 mm #2,task,"[0.5208068321782618, 0.6686402616027739]","[0.520184698223511, 0.6673911146574345]",excludes 0,excludes 0,False,False
+S4_replicate_reference.csv,level=10 mm #3,init,"[0.5656476969465563, 0.6746296009228084]","[0.5634112015793911, 0.6724811958539979]",excludes 0,excludes 0,False,False
+S4_replicate_reference.csv,level=10 mm #3,task,"[0.5206773682695076, 0.6899479929436826]","[0.5200711912541413, 0.6883645018428032]",excludes 0,excludes 0,False,False
+S4_replicate_reference.csv,level=10 mm #4,init,"[0.569340674432196, 0.6846652557697959]","[0.5685168454857287, 0.6837736839486214]",excludes 0,excludes 0,False,False
+S4_replicate_reference.csv,level=10 mm #4,task,"[0.5241080171555085, 0.706278264963244]","[0.5233182312935966, 0.7057073520177343]",excludes 0,excludes 0,False,False
+S4_replicate_reference.csv,level=10 mm,init,"[0.5483646284844261, 0.630271393181008]","[0.5467380998274607, 0.6284489729087132]",excludes 0,excludes 0,False,False
+S4_replicate_reference.csv,level=10 mm,task,"[0.5178546781108679, 0.6326104638029953]","[0.516010266108341, 0.6321660839971385]",excludes 0,excludes 0,False,False
+S4_replicate_reference.csv,level=3 mm #2,init,"[0.590372894309718, 0.6914992774444273]","[0.5895169998299841, 0.6889741201579772]",excludes 0,excludes 0,False,False
+S4_replicate_reference.csv,level=3 mm #2,task,"[0.5910050113641903, 0.7071998879816779]","[0.5903610847115851, 0.7000686474078732]",excludes 0,excludes 0,False,False
+S4_replicate_reference.csv,level=3 mm #3,init,"[0.5973260834434108, 0.7074605402846066]","[0.5955960786581408, 0.7045245157638308]",excludes 0,excludes 0,False,False
+S4_replicate_reference.csv,level=3 mm #3,task,"[0.5956104289045767, 0.7227067176919455]","[0.5951124504744255, 0.7175784910406319]",excludes 0,excludes 0,False,False
+S4_replicate_reference.csv,level=3 mm #4,init,"[0.6000082349187293, 0.7158191184230933]","[0.5982882852458719, 0.7134949557731357]",excludes 0,excludes 0,False,False
+S4_replicate_reference.csv,level=3 mm #4,task,"[0.5978210354980986, 0.733712644796168]","[0.5974184100863539, 0.7280383550750746]",excludes 0,excludes 0,False,False
+S4_replicate_reference.csv,level=3 mm,init,"[0.5748504766784565, 0.6570334292722912]","[0.5735731175310939, 0.6552011643262613]",excludes 0,excludes 0,False,False
+S4_replicate_reference.csv,level=3 mm,task,"[0.5766636992491256, 0.669234392873736]","[0.5759199551734273, 0.6647749132309908]",excludes 0,excludes 0,False,False
+S4_replicate_reference.csv,level=ref: c1 seed 0 recording #2,init,"[0.7496490431624864, 0.8287340992968203]","[0.750690472438112, 0.8305191101056527]",excludes 0,excludes 0,False,False
+S4_replicate_reference.csv,level=ref: c1 seed 0 recording #2,task,"[0.741772260223634, 0.8511051502350323]","[0.7421846520249475, 0.8513367897837126]",excludes 0,excludes 0,False,False
+S4_replicate_reference.csv,level=ref: c1 seed 0 recording #3,init,"[0.7761266588852065, 0.8572479948610774]","[0.7775570725339308, 0.8596139291245714]",excludes 0,excludes 0,False,False
+S4_replicate_reference.csv,level=ref: c1 seed 0 recording #3,task,"[0.7684007989512335, 0.8822054544127159]","[0.768691929640218, 0.8822054544127159]",excludes 0,excludes 0,False,False
+S4_replicate_reference.csv,level=ref: c1 seed 0 recording #4,init,"[0.7925736904522238, 0.8765408101073239]","[0.7939976666014945, 0.8784872726013264]",excludes 0,excludes 0,False,False
+S4_replicate_reference.csv,level=ref: c1 seed 0 recording #4,task,"[0.783702386743161, 0.9024413886595393]","[0.7855216275586728, 0.9028985063513102]",excludes 0,excludes 0,False,False
+S4_replicate_reference.csv,level=ref: c1 seed 0 recording,init,"[0.6968500901321716, 0.7685535698966242]","[0.6979104999857958, 0.768673968566668]",excludes 0,excludes 0,False,False
+S4_replicate_reference.csv,level=ref: c1 seed 0 recording,task,"[0.6863668523533971, 0.786161010325184]","[0.6872086850380669, 0.7862155278431128]",excludes 0,excludes 0,False,False
+S6_stac_single_q025.csv,series=0 (re-run),init,"[0.6672389910639511, 0.7817245732859138]","[0.6660959927425911, 0.7793437520859756]",excludes 0,excludes 0,False,False
+S6_stac_single_q025.csv,series=0 (re-run),task,"[0.5989199356515218, 0.8447386908112768]","[0.5976692991822079, 0.8430410156058068]",excludes 0,excludes 0,False,False
+S6_stac_single_q025.csv,series=0.1 mm,init,"[0.6201712802768166, 0.7447776208116654]","[0.6192241535397429, 0.7429484301650352]",excludes 0,excludes 0,False,False
+S6_stac_single_q025.csv,series=0.1 mm,task,"[0.5766589337424028, 0.8361822508260512]","[0.5766043163175275, 0.8337749573538135]",excludes 0,excludes 0,False,False
+S6_stac_single_q025.csv,series=ref: c1 seed 0 recording (all scenes),init,"[0.666989685711677, 0.7799659319913441]","[0.6660959927425911, 0.7791725284834761]",excludes 0,excludes 0,False,False
+S6_stac_single_q025.csv,series=ref: c1 seed 0 recording (all scenes),task,"[0.5989049641258546, 0.8432273574530339]","[0.5974377207747315, 0.8428321990069653]",excludes 0,excludes 0,False,False
+S6_stac_single_q025.csv,series=ref: seeds 2-5 (all scenes),init,"[0.6603195681514108, 0.7440223408119135]","[0.6571915660201906, 0.7406211170129026]",excludes 0,excludes 0,False,False
+S6_stac_single_q025.csv,series=ref: seeds 2-5 (all scenes),task,"[0.6017273956218684, 0.822783692739027]","[0.5969178128964804, 0.821215455754983]",excludes 0,excludes 0,False,False
+summary.md,S0. Data status / table 1 / - | - | - | - | - | - | - | - | - #2,[init],"[29.4, 35.1]","[29.4, 35.0]",excludes 0,excludes 0,False,False
+summary.md,S0. Data status / table 1 / - | - | - | - | - | - | - | - | -,[init],"[25.8, 33.0]","[25.6, 32.8]",excludes 0,excludes 0,False,False
+summary.md,S0. Data status / table 1 / - | - | - | - | - | - | - | - | -,[task],"[18.0, 41.6]","[17.8, 41.4]",excludes 0,excludes 0,False,False
+summary.md,S0. Data status / table 1 / - | - | - | -,[task],"[17.4, 41.4]","[17.8, 41.4]",excludes 0,excludes 0,False,False
+summary.md,S0. Data status / table 1 / 0.1 mm,[init],"[-3.8, 3.0]","[-4.0, 2.8]",includes 0,includes 0,False,False
+summary.md,S0. Data status / table 1 / 0.1 mm,[task],"[-4.2, 4.0]","[-4.2, 3.4]",includes 0,includes 0,False,False
+summary.md,S0. Data status / table 1 / 1 mm,[task],"[-4.8, 5.2]","[-4.8, 5.4]",includes 0,includes 0,False,False
+summary.md,S0. Data status / table 1 / 10 mm,[init],"[-1.4, 7.8]","[-1.4, 8.0]",includes 0,includes 0,False,False
+summary.md,S0. Data status / table 1 / 10 mm,[task],"[-0.4, 7.2]","[-0.6, 7.6]",includes 0,includes 0,False,False
+summary.md,S0. Data status / table 1 / 3 mm,[task],"[-5.4, 4.2]","[-5.4, 4.6]",includes 0,includes 0,False,False
+summary.md,S1. Re-run floor: level 0 against the campaign-1 seed-0 recording of the same sc / table 1 / (a) same outcome,[init],"[99.4, 100.0]","[100.0, 100.0]",excludes 0,excludes 0,False,True
+summary.md,S1. Re-run floor: level 0 against the campaign-1 seed-0 recording of the same sc / table 1 / (a) same outcome,[task],"[99.4, 100.0]","[100.0, 100.0]",excludes 0,excludes 0,False,True
+summary.md,S1. Re-run floor: level 0 against the campaign-1 seed-0 recording of the same sc / table 1 / (b) same outcome and same length,[init],"[96.8, 99.2]","[96.4, 99.0]",excludes 0,excludes 0,False,True
+summary.md,S1. Re-run floor: level 0 against the campaign-1 seed-0 recording of the same sc / table 1 / (b) same outcome and same length,[task],"[96.0, 100.0]","[95.4, 99.6]",excludes 0,excludes 0,False,True
+summary.md,S1. Re-run floor: level 0 against the campaign-1 seed-0 recording of the same sc / table 1 / (c) bit-identical executed actions (whole episode),[init],"[93.6, 97.0]","[92.4, 96.2]",excludes 0,excludes 0,False,True
+summary.md,S1. Re-run floor: level 0 against the campaign-1 seed-0 recording of the same sc / table 1 / (c) bit-identical executed actions (whole episode),[task],"[91.6, 98.8]","[89.4, 98.4]",excludes 0,excludes 0,False,True
+summary.md,S2. Same-noise curve: perturbed episode against the level-0 re-run (same noise s / table 1 / 0.1 mm,[init],"[-6.3, -0.5]","[-6.0, 0.1]",excludes 0,includes 0,True,True
+summary.md,S2. Same-noise curve: perturbed episode against the level-0 re-run (same noise s / table 1 / 0.1 mm,[task],"[9.0, 21.8]","[9.8, 22.4]",excludes 0,excludes 0,False,True
+summary.md,S2. Same-noise curve: perturbed episode against the level-0 re-run (same noise s / table 1 / 0.1 mm,flips vs c1 S->F / F->S,"[0.0, 0.6]","[0.0, 0.0]",includes 0,includes 0,False,True
+summary.md,S2. Same-noise curve: perturbed episode against the level-0 re-run (same noise s / table 1 / 0.1 mm,level - fresh (points),"[-6.8, 0.1]","[-6.6, 0.8]",includes 0,includes 0,False,True
+summary.md,S2. Same-noise curve: perturbed episode against the level-0 re-run (same noise s / table 1 / 0.1 mm,same outcome (both succ),"[12.4, 18.4]","[12.8, 18.8]",excludes 0,excludes 0,False,True
+summary.md,S2. Same-noise curve: perturbed episode against the level-0 re-run (same noise s / table 1 / 1 mm,[init],"[-1.5, 5.3]","[-1.7, 5.1]",includes 0,includes 0,False,True
+summary.md,S2. Same-noise curve: perturbed episode against the level-0 re-run (same noise s / table 1 / 1 mm,[task],"[14.6, 26.2]","[15.0, 25.6]",excludes 0,excludes 0,False,True
+summary.md,S2. Same-noise curve: perturbed episode against the level-0 re-run (same noise s / table 1 / 1 mm,flips vs c1 S->F / F->S,"[0.0, 0.6]","[0.0, 0.0]",includes 0,includes 0,False,True
+summary.md,S2. Same-noise curve: perturbed episode against the level-0 re-run (same noise s / table 1 / 1 mm,level - fresh (points),"[-3.0, 6.4]","[-3.1, 6.2]",includes 0,includes 0,False,True
+summary.md,S2. Same-noise curve: perturbed episode against the level-0 re-run (same noise s / table 1 / 1 mm,same outcome (both succ),"[17.2, 24.0]","[17.0, 23.8]",excludes 0,excludes 0,False,True
+summary.md,S2. Same-noise curve: perturbed episode against the level-0 re-run (same noise s / table 1 / 10 mm,[init],"[4.8, 12.6]","[4.5, 12.4]",excludes 0,excludes 0,False,True
+summary.md,S2. Same-noise curve: perturbed episode against the level-0 re-run (same noise s / table 1 / 10 mm,flips vs c1 S->F / F->S,"[0.0, 0.6]","[0.0, 0.0]",includes 0,includes 0,False,True
+summary.md,S2. Same-noise curve: perturbed episode against the level-0 re-run (same noise s / table 1 / 10 mm,level - fresh (points),"[4.4, 14.3]","[4.0, 14.2]",excludes 0,excludes 0,False,True
+summary.md,S2. Same-noise curve: perturbed episode against the level-0 re-run (same noise s / table 1 / 10 mm,same outcome (both succ),"[23.8, 31.0]","[23.6, 30.8]",excludes 0,excludes 0,False,True
+summary.md,S2. Same-noise curve: perturbed episode against the level-0 re-run (same noise s / table 1 / 3 mm,[init],"[2.5, 10.4]","[2.3, 10.2]",excludes 0,excludes 0,False,True
+summary.md,S2. Same-noise curve: perturbed episode against the level-0 re-run (same noise s / table 1 / 3 mm,[task],"[16.0, 33.2]","[16.2, 33.0]",excludes 0,excludes 0,False,True
+summary.md,S2. Same-noise curve: perturbed episode against the level-0 re-run (same noise s / table 1 / 3 mm,flips vs c1 S->F / F->S,"[0.0, 0.6]","[0.0, 0.0]",includes 0,includes 0,False,True
+summary.md,S2. Same-noise curve: perturbed episode against the level-0 re-run (same noise s / table 1 / 3 mm,level - fresh (points),"[2.8, 11.1]","[2.5, 10.9]",excludes 0,excludes 0,False,True
+summary.md,S2. Same-noise curve: perturbed episode against the level-0 re-run (same noise s / table 1 / 3 mm,same outcome (both succ),"[21.6, 28.8]","[21.4, 28.6]",excludes 0,excludes 0,False,True
+summary.md,S3. Different-noise curve: level episode against the exact replicates of seeds 2 / table 1 / - | - | - | - | - | -,[init],"[2.6, 9.2]","[2.9, 9.5]",excludes 0,excludes 0,False,True
+summary.md,S3. Different-noise curve: level episode against the exact replicates of seeds 2 / table 1 / - | - | - | - | - | -,[task],"[2.6, 8.7]","[2.7, 9.2]",excludes 0,excludes 0,False,True
+summary.md,S3. Different-noise curve: level episode against the exact replicates of seeds 2 / table 1 / 0 (re-run),[init],"[-0.185, 0.025]","[-0.192, 0.017]",includes 0,includes 0,False,True
+summary.md,S3. Different-noise curve: level episode against the exact replicates of seeds 2 / table 1 / 0 (re-run),[task],"[-0.121, -0.005]","[-0.121, -0.049]",excludes 0,excludes 0,False,True
+summary.md,S3. Different-noise curve: level episode against the exact replicates of seeds 2 / table 1 / 0.1 mm,[init],"[-0.246, -0.004]","[-0.275, -0.031]",excludes 0,excludes 0,False,True
+summary.md,S3. Different-noise curve: level episode against the exact replicates of seeds 2 / table 1 / 0.1 mm,[task],"[-0.288, 0.046]","[-0.289, -0.019]",includes 0,excludes 0,True,True
+summary.md,S3. Different-noise curve: level episode against the exact replicates of seeds 2 / table 1 / 1 mm,[init],"[-0.321, -0.079]","[-0.334, -0.094]",excludes 0,excludes 0,False,True
+summary.md,S3. Different-noise curve: level episode against the exact replicates of seeds 2 / table 1 / 1 mm,[task],"[-0.367, -0.056]","[-0.367, -0.087]",excludes 0,excludes 0,False,True
+summary.md,S3. Different-noise curve: level episode against the exact replicates of seeds 2 / table 1 / 10 mm,[init],"[-0.576, -0.297]","[-0.583, -0.307]",excludes 0,excludes 0,False,True
+summary.md,S3. Different-noise curve: level episode against the exact replicates of seeds 2 / table 1 / 10 mm,[task],"[-0.655, -0.218]","[-0.655, -0.228]",excludes 0,excludes 0,False,True
+summary.md,S3. Different-noise curve: level episode against the exact replicates of seeds 2 / table 1 / 3 mm,[init],"[-0.388, -0.130]","[-0.396, -0.137]",excludes 0,excludes 0,False,True
+summary.md,S3. Different-noise curve: level episode against the exact replicates of seeds 2 / table 1 / 3 mm,[task],"[-0.431, -0.121]","[-0.431, -0.138]",excludes 0,excludes 0,False,True
+summary.md,S3. Different-noise curve: level episode against the exact replicates of seeds 2 / table 1 / pooled #2,[init],"[-0.111, 0.019]","[-0.122, 0.009]",includes 0,includes 0,False,True
+summary.md,S3. Different-noise curve: level episode against the exact replicates of seeds 2 / table 1 / pooled #2,[task],"[-0.177, 0.063]","[-0.183, 0.050]",includes 0,includes 0,False,True
+summary.md,S3. Different-noise curve: level episode against the exact replicates of seeds 2 / table 1 / pooled #3,[init],"[-0.405, -0.233]","[-0.406, -0.238]",excludes 0,excludes 0,False,True
+summary.md,S3. Different-noise curve: level episode against the exact replicates of seeds 2 / table 1 / pooled #3,[task],"[-0.462, -0.201]","[-0.464, -0.204]",excludes 0,excludes 0,False,True
+summary.md,S3. Different-noise curve: level episode against the exact replicates of seeds 2 / table 1 / pooled #4,[init],"[-0.206, -0.066]","[-0.212, -0.071]",excludes 0,excludes 0,False,True
+summary.md,S3. Different-noise curve: level episode against the exact replicates of seeds 2 / table 1 / pooled #4,[task],"[-0.239, -0.056]","[-0.244, -0.063]",excludes 0,excludes 0,False,True
+summary.md,S3. Different-noise curve: level episode against the exact replicates of seeds 2 / table 1 / pooled #5,[init],"[-0.365, -0.193]","[-0.368, -0.196]",excludes 0,excludes 0,False,True
+summary.md,S3. Different-noise curve: level episode against the exact replicates of seeds 2 / table 1 / pooled #5,[task],"[-0.364, -0.201]","[-0.364, -0.208]",excludes 0,excludes 0,False,True
+summary.md,S3. Different-noise curve: level episode against the exact replicates of seeds 2 / table 1 / pooled,[init],"[-0.094, 0.023]","[-0.096, 0.021]",includes 0,includes 0,False,True
+summary.md,S3. Different-noise curve: level episode against the exact replicates of seeds 2 / table 1 / pooled,[task],"[-0.073, 0.015]","[-0.075, 0.010]",includes 0,includes 0,False,True
+summary.md,S3. Different-noise curve: level episode against the exact replicates of seeds 2 / table 1 / ref: c1 seed 0 recording,[init],"[-0.193, 0.018]","[-0.192, 0.017]",includes 0,includes 0,False,True
+summary.md,S4. Replicate reference: episodes scored by the failure fraction of m exact repl / table 1 / 0 (re-run) #2,[init],"[75.2, 83.2]","[75.1, 83.1]",excludes 0,excludes 0,False,False
+summary.md,S4. Replicate reference: episodes scored by the failure fraction of m exact repl / table 1 / 0 (re-run) #2,[task],"[74.4, 85.6]","[74.2, 85.1]",excludes 0,excludes 0,False,False
+summary.md,S4. Replicate reference: episodes scored by the failure fraction of m exact repl / table 1 / 0 (re-run) #3,[init],"[78.0, 86.1]","[77.8, 86.0]",excludes 0,excludes 0,False,False
+summary.md,S4. Replicate reference: episodes scored by the failure fraction of m exact repl / table 1 / 0 (re-run) #3,[task],"[77.2, 88.8]","[76.9, 88.2]",excludes 0,excludes 0,False,False
+summary.md,S4. Replicate reference: episodes scored by the failure fraction of m exact repl / table 1 / 0 (re-run) #4,[init],"[79.6, 88.0]","[79.4, 87.8]",excludes 0,excludes 0,False,False
+summary.md,S4. Replicate reference: episodes scored by the failure fraction of m exact repl / table 1 / 0 (re-run) #4,[task],"[78.9, 90.9]","[78.6, 90.3]",excludes 0,excludes 0,False,False
+summary.md,S4. Replicate reference: episodes scored by the failure fraction of m exact repl / table 1 / 0 (re-run),[init],"[70.0, 77.1]","[69.8, 76.9]",excludes 0,excludes 0,False,False
+summary.md,S4. Replicate reference: episodes scored by the failure fraction of m exact repl / table 1 / 0 (re-run),[task],"[68.8, 79.0]","[68.7, 78.6]",excludes 0,excludes 0,False,False
+summary.md,S4. Replicate reference: episodes scored by the failure fraction of m exact repl / table 1 / 0.1 mm #2,[init],"[75.9, 84.2]","[74.8, 83.4]",excludes 0,excludes 0,False,False
+summary.md,S4. Replicate reference: episodes scored by the failure fraction of m exact repl / table 1 / 0.1 mm #2,[task],"[72.7, 88.6]","[72.1, 87.3]",excludes 0,excludes 0,False,False
+summary.md,S4. Replicate reference: episodes scored by the failure fraction of m exact repl / table 1 / 0.1 mm #3,[init],"[78.2, 87.0]","[77.1, 86.0]",excludes 0,excludes 0,False,False
+summary.md,S4. Replicate reference: episodes scored by the failure fraction of m exact repl / table 1 / 0.1 mm #3,[task],"[74.4, 91.3]","[73.9, 90.0]",excludes 0,excludes 0,False,False
+summary.md,S4. Replicate reference: episodes scored by the failure fraction of m exact repl / table 1 / 0.1 mm #4,[init],"[79.5, 88.6]","[78.2, 87.6]",excludes 0,excludes 0,False,False
+summary.md,S4. Replicate reference: episodes scored by the failure fraction of m exact repl / table 1 / 0.1 mm #4,[task],"[75.5, 92.6]","[74.9, 91.2]",excludes 0,excludes 0,False,False
+summary.md,S4. Replicate reference: episodes scored by the failure fraction of m exact repl / table 1 / 0.1 mm,[init],"[70.7, 78.1]","[69.8, 77.3]",excludes 0,excludes 0,False,False
+summary.md,S4. Replicate reference: episodes scored by the failure fraction of m exact repl / table 1 / 0.1 mm,[task],"[68.6, 82.0]","[68.2, 81.1]",excludes 0,excludes 0,False,False
+summary.md,S4. Replicate reference: episodes scored by the failure fraction of m exact repl / table 1 / 1 mm #2,[init],"[68.9, 77.6]","[68.5, 77.2]",excludes 0,excludes 0,False,False
+summary.md,S4. Replicate reference: episodes scored by the failure fraction of m exact repl / table 1 / 1 mm #2,[task],"[66.6, 77.5]","[66.4, 77.1]",excludes 0,excludes 0,False,False
+summary.md,S4. Replicate reference: episodes scored by the failure fraction of m exact repl / table 1 / 1 mm #3,[init],"[70.7, 80.0]","[70.3, 79.7]",excludes 0,excludes 0,False,False
+summary.md,S4. Replicate reference: episodes scored by the failure fraction of m exact repl / table 1 / 1 mm #3,[task],"[68.6, 79.6]","[68.4, 79.3]",excludes 0,excludes 0,False,False
+summary.md,S4. Replicate reference: episodes scored by the failure fraction of m exact repl / table 1 / 1 mm #4,[init],"[71.8, 81.6]","[71.4, 81.3]",excludes 0,excludes 0,False,False
+summary.md,S4. Replicate reference: episodes scored by the failure fraction of m exact repl / table 1 / 1 mm #4,[task],"[69.5, 81.1]","[69.3, 80.9]",excludes 0,excludes 0,False,False
+summary.md,S4. Replicate reference: episodes scored by the failure fraction of m exact repl / table 1 / 1 mm,[init],"[65.0, 72.4]","[64.6, 72.2]",excludes 0,excludes 0,False,False
+summary.md,S4. Replicate reference: episodes scored by the failure fraction of m exact repl / table 1 / 1 mm,[task],"[62.8, 73.1]","[62.7, 72.9]",excludes 0,excludes 0,False,False
+summary.md,S4. Replicate reference: episodes scored by the failure fraction of m exact repl / table 1 / 10 mm #2,[init],"[55.9, 66.0]","[55.8, 65.8]",excludes 0,excludes 0,False,False
+summary.md,S4. Replicate reference: episodes scored by the failure fraction of m exact repl / table 1 / 10 mm #2,[task],"[52.1, 66.9]","[52.0, 66.7]",excludes 0,excludes 0,False,False
+summary.md,S4. Replicate reference: episodes scored by the failure fraction of m exact repl / table 1 / 10 mm #3,[init],"[56.6, 67.5]","[56.3, 67.2]",excludes 0,excludes 0,False,False
+summary.md,S4. Replicate reference: episodes scored by the failure fraction of m exact repl / table 1 / 10 mm #3,[task],"[52.1, 69.0]","[52.0, 68.8]",excludes 0,excludes 0,False,False
+summary.md,S4. Replicate reference: episodes scored by the failure fraction of m exact repl / table 1 / 10 mm #4,[init],"[56.9, 68.5]","[56.9, 68.4]",excludes 0,excludes 0,False,False
+summary.md,S4. Replicate reference: episodes scored by the failure fraction of m exact repl / table 1 / 10 mm #4,[task],"[52.4, 70.6]","[52.3, 70.6]",excludes 0,excludes 0,False,False
+summary.md,S4. Replicate reference: episodes scored by the failure fraction of m exact repl / table 1 / 10 mm,[init],"[54.8, 63.0]","[54.7, 62.8]",excludes 0,excludes 0,False,False
+summary.md,S4. Replicate reference: episodes scored by the failure fraction of m exact repl / table 1 / 10 mm,[task],"[51.8, 63.3]","[51.6, 63.2]",excludes 0,excludes 0,False,False
+summary.md,S4. Replicate reference: episodes scored by the failure fraction of m exact repl / table 1 / 3 mm #2,[init],"[59.0, 69.1]","[59.0, 68.9]",excludes 0,excludes 0,False,False
+summary.md,S4. Replicate reference: episodes scored by the failure fraction of m exact repl / table 1 / 3 mm #2,[task],"[59.1, 70.7]","[59.0, 70.0]",excludes 0,excludes 0,False,False
+summary.md,S4. Replicate reference: episodes scored by the failure fraction of m exact repl / table 1 / 3 mm #3,[init],"[59.7, 70.7]","[59.6, 70.5]",excludes 0,excludes 0,False,False
+summary.md,S4. Replicate reference: episodes scored by the failure fraction of m exact repl / table 1 / 3 mm #3,[task],"[59.6, 72.3]","[59.5, 71.8]",excludes 0,excludes 0,False,False
+summary.md,S4. Replicate reference: episodes scored by the failure fraction of m exact repl / table 1 / 3 mm #4,[init],"[60.0, 71.6]","[59.8, 71.3]",excludes 0,excludes 0,False,False
+summary.md,S4. Replicate reference: episodes scored by the failure fraction of m exact repl / table 1 / 3 mm #4,[task],"[59.8, 73.4]","[59.7, 72.8]",excludes 0,excludes 0,False,False
+summary.md,S4. Replicate reference: episodes scored by the failure fraction of m exact repl / table 1 / 3 mm,[init],"[57.5, 65.7]","[57.4, 65.5]",excludes 0,excludes 0,False,False
+summary.md,S4. Replicate reference: episodes scored by the failure fraction of m exact repl / table 1 / 3 mm,[task],"[57.7, 66.9]","[57.6, 66.5]",excludes 0,excludes 0,False,False
+summary.md,S4. Replicate reference: episodes scored by the failure fraction of m exact repl / table 1 / ref: c1 seed 0 recording #2,[init],"[75.0, 82.9]","[75.1, 83.1]",excludes 0,excludes 0,False,False
+summary.md,S4. Replicate reference: episodes scored by the failure fraction of m exact repl / table 1 / ref: c1 seed 0 recording #3,[init],"[77.6, 85.7]","[77.8, 86.0]",excludes 0,excludes 0,False,False
+summary.md,S4. Replicate reference: episodes scored by the failure fraction of m exact repl / table 1 / ref: c1 seed 0 recording #3,[task],"[76.8, 88.2]","[76.9, 88.2]",excludes 0,excludes 0,False,False
+summary.md,S4. Replicate reference: episodes scored by the failure fraction of m exact repl / table 1 / ref: c1 seed 0 recording #4,[init],"[79.3, 87.7]","[79.4, 87.8]",excludes 0,excludes 0,False,False
+summary.md,S4. Replicate reference: episodes scored by the failure fraction of m exact repl / table 1 / ref: c1 seed 0 recording #4,[task],"[78.4, 90.2]","[78.6, 90.3]",excludes 0,excludes 0,False,False
+summary.md,S4. Replicate reference: episodes scored by the failure fraction of m exact repl / table 1 / ref: c1 seed 0 recording,[init],"[69.7, 76.9]","[69.8, 76.9]",excludes 0,excludes 0,False,False
+summary.md,S4. Replicate reference: episodes scored by the failure fraction of m exact repl / table 1 / ref: c1 seed 0 recording,[task],"[68.6, 78.6]","[68.7, 78.6]",excludes 0,excludes 0,False,False
+summary.md,S6. Run-level check: STAC-Single same-task AUROC at q = 0.25 / table 1 / 0 (re-run),[init],"[66.7, 78.2]","[66.6, 77.9]",excludes 0,excludes 0,False,False
+summary.md,S6. Run-level check: STAC-Single same-task AUROC at q = 0.25 / table 1 / 0 (re-run),[task],"[59.9, 84.5]","[59.8, 84.3]",excludes 0,excludes 0,False,False
+summary.md,S6. Run-level check: STAC-Single same-task AUROC at q = 0.25 / table 1 / 0.1 mm,[init],"[62.0, 74.5]","[61.9, 74.3]",excludes 0,excludes 0,False,False
+summary.md,S6. Run-level check: STAC-Single same-task AUROC at q = 0.25 / table 1 / 0.1 mm,[task],"[57.7, 83.6]","[57.7, 83.4]",excludes 0,excludes 0,False,False
+summary.md,S6. Run-level check: STAC-Single same-task AUROC at q = 0.25 / table 1 / ref: c1 seed 0 recording (all scenes),[init],"[66.7, 78.0]","[66.6, 77.9]",excludes 0,excludes 0,False,False
+summary.md,S6. Run-level check: STAC-Single same-task AUROC at q = 0.25 / table 1 / ref: c1 seed 0 recording (all scenes),[task],"[59.9, 84.3]","[59.7, 84.3]",excludes 0,excludes 0,False,False
+summary.md,S6. Run-level check: STAC-Single same-task AUROC at q = 0.25 / table 1 / ref: seeds 2-5 (all scenes),[init],"[66.0, 74.4]","[65.7, 74.1]",excludes 0,excludes 0,False,False
+summary.md,S6. Run-level check: STAC-Single same-task AUROC at q = 0.25 / table 1 / ref: seeds 2-5 (all scenes),[task],"[60.2, 82.3]","[59.7, 82.1]",excludes 0,excludes 0,False,False

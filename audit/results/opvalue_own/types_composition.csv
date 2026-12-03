@@ -1,0 +1,241 @@
+setting,budget,row,rule,seed,n_infeasible_seeds,type,saved_calls,share_of_saved,share_of_saved_sd,n_seeds
+all40,0.1,(1) task gate,task_gate,det,0,grasp_fail,8980.0,0.5936012691697514,0.0,1
+all40,0.1,(1) task gate,task_gate,det,0,misplace,2280.0,0.15071390798519302,0.0,1
+all40,0.1,(1) task gate,task_gate,det,0,lost_object,566.0,0.03741406663141195,0.0,1
+all40,0.1,(1) task gate,task_gate,det,0,wrong_object,1066.0,0.07046536224219989,0.0,1
+all40,0.1,(1) task gate,task_gate,det,0,articulation_fail,0.0,0.0,0.0,1
+all40,0.1,(1) task gate,task_gate,det,0,carry_no_place,622.0,0.0411158117398202,0.0,1
+all40,0.1,(1) task gate,task_gate,det,0,slow,516.0,0.034108937070333155,0.0,1
+all40,0.1,(1) task gate,task_gate,det,0,other,1098.0,0.07258064516129033,0.0,1
+all40,0.1,(2) timer,timer,det,0,grasp_fail,4735.0,0.518336070060208,0.0,1
+all40,0.1,(2) timer,timer,det,0,misplace,1687.0,0.1846743295019157,0.0,1
+all40,0.1,(2) timer,timer,det,0,lost_object,829.0,0.09074986316365627,0.0,1
+all40,0.1,(2) timer,timer,det,0,wrong_object,280.0,0.03065134099616858,0.0,1
+all40,0.1,(2) timer,timer,det,0,articulation_fail,345.0,0.03776683087027915,0.0,1
+all40,0.1,(2) timer,timer,det,0,carry_no_place,386.0,0.04225506294471812,0.0,1
+all40,0.1,(2) timer,timer,det,0,slow,133.0,0.014559386973180077,0.0,1
+all40,0.1,(2) timer,timer,det,0,other,740.0,0.0810071154898741,0.0,1
+all40,0.1,(3) gate + timer,gate+timer,det,0,grasp_fail,9657.0,0.5874087591240876,0.0,1
+all40,0.1,(3) gate + timer,gate+timer,det,0,misplace,2455.0,0.149330900243309,0.0,1
+all40,0.1,(3) gate + timer,gate+timer,det,0,lost_object,754.0,0.04586374695863747,0.0,1
+all40,0.1,(3) gate + timer,gate+timer,det,0,wrong_object,1123.0,0.06830900243309003,0.0,1
+all40,0.1,(3) gate + timer,gate+timer,det,0,articulation_fail,101.0,0.006143552311435523,0.0,1
+all40,0.1,(3) gate + timer,gate+timer,det,0,carry_no_place,606.0,0.03686131386861314,0.0,1
+all40,0.1,(3) gate + timer,gate+timer,det,0,slow,523.0,0.03181265206812652,0.0,1
+all40,0.1,(3) gate + timer,gate+timer,det,0,other,1221.0,0.07427007299270073,0.0,1
+all40,0.1,(5) STAC-Single alone,stac_cumsum_global,det,0,grasp_fail,9471.0,0.5904981607332128,0.0,1
+all40,0.1,(5) STAC-Single alone,stac_cumsum_global,det,0,misplace,1885.0,0.11752603030114096,0.0,1
+all40,0.1,(5) STAC-Single alone,stac_cumsum_global,det,0,lost_object,1203.0,0.07500467610200137,0.0,1
+all40,0.1,(5) STAC-Single alone,stac_cumsum_global,det,0,wrong_object,982.0,0.06122576220462622,0.0,1
+all40,0.1,(5) STAC-Single alone,stac_cumsum_global,det,0,articulation_fail,589.0,0.036722987717438746,0.0,1
+all40,0.1,(5) STAC-Single alone,stac_cumsum_global,det,0,carry_no_place,477.0,0.029740008728723736,0.0,1
+all40,0.1,(5) STAC-Single alone,stac_cumsum_global,det,0,slow,377.0,0.023505206060228195,0.0,1
+all40,0.1,(5) STAC-Single alone,stac_cumsum_global,det,0,other,1055.0,0.06577716815262796,0.0,1
+all40,0.1,(6) gate + STAC-Single OR timer,gate+stac_cumsum_global OR timer,det,0,grasp_fail,11399.0,0.599285000788602,0.0,1
+all40,0.1,(6) gate + STAC-Single OR timer,gate+stac_cumsum_global OR timer,det,0,misplace,2168.0,0.11397928605225803,0.0,1
+all40,0.1,(6) gate + STAC-Single OR timer,gate+stac_cumsum_global OR timer,det,0,lost_object,1301.0,0.06839808632564008,0.0,1
+all40,0.1,(6) gate + STAC-Single OR timer,gate+stac_cumsum_global OR timer,det,0,wrong_object,1244.0,0.06540139845433994,0.0,1
+all40,0.1,(6) gate + STAC-Single OR timer,gate+stac_cumsum_global OR timer,det,0,articulation_fail,544.0,0.028599968455917144,0.0,1
+all40,0.1,(6) gate + STAC-Single OR timer,gate+stac_cumsum_global OR timer,det,0,carry_no_place,530.0,0.027863939855948688,0.0,1
+all40,0.1,(6) gate + STAC-Single OR timer,gate+stac_cumsum_global OR timer,det,0,slow,549.0,0.028862835813048736,0.0,1
+all40,0.1,(6) gate + STAC-Single OR timer,gate+stac_cumsum_global OR timer,det,0,other,1286.0,0.0676094842542453,0.0,1
+all40,0.1,(R0) replicate gate,rep_gate,det,0,grasp_fail,9910.0,0.5796677585400094,0.0,1
+all40,0.1,(R0) replicate gate,rep_gate,det,0,misplace,2350.0,0.13745905474964903,0.0,1
+all40,0.1,(R0) replicate gate,rep_gate,det,0,lost_object,1064.0,0.062236780533458116,0.0,1
+all40,0.1,(R0) replicate gate,rep_gate,det,0,wrong_object,1174.0,0.06867103416003743,0.0,1
+all40,0.1,(R0) replicate gate,rep_gate,det,0,articulation_fail,600.0,0.03509592887225082,0.0,1
+all40,0.1,(R0) replicate gate,rep_gate,det,0,carry_no_place,372.0,0.021759475900795508,0.0,1
+all40,0.1,(R0) replicate gate,rep_gate,det,0,slow,310.0,0.018132896583996257,0.0,1
+all40,0.1,(R0) replicate gate,rep_gate,det,0,other,1316.0,0.07697707065980346,0.0,1
+all40,0.1,"(R6) replicate gate, then (6)",rep+gate+stac_cumsum_global OR timer,det,0,grasp_fail,11769.0,0.5789551357733176,0.0,1
+all40,0.1,"(R6) replicate gate, then (6)",rep+gate+stac_cumsum_global OR timer,det,0,misplace,2717.0,0.13365800865800867,0.0,1
+all40,0.1,"(R6) replicate gate, then (6)",rep+gate+stac_cumsum_global OR timer,det,0,lost_object,1443.0,0.07098583234946872,0.0,1
+all40,0.1,"(R6) replicate gate, then (6)",rep+gate+stac_cumsum_global OR timer,det,0,wrong_object,1314.0,0.06463990554899646,0.0,1
+all40,0.1,"(R6) replicate gate, then (6)",rep+gate+stac_cumsum_global OR timer,det,0,articulation_fail,714.0,0.03512396694214876,0.0,1
+all40,0.1,"(R6) replicate gate, then (6)",rep+gate+stac_cumsum_global OR timer,det,0,carry_no_place,500.0,0.024596615505706416,0.0,1
+all40,0.1,"(R6) replicate gate, then (6)",rep+gate+stac_cumsum_global OR timer,det,0,slow,386.0,0.01898858717040535,0.0,1
+all40,0.1,"(R6) replicate gate, then (6)",rep+gate+stac_cumsum_global OR timer,det,0,other,1485.0,0.07305194805194805,0.0,1
+all40,0.1,(P) full alone,full_global,mean,0,grasp_fail,10465.333333333334,0.5775303926942413,0.005530381248697083,3
+all40,0.1,(P) full alone,full_global,mean,0,misplace,2459.3333333333335,0.1357121991421373,0.0019120518977716622,3
+all40,0.1,(P) full alone,full_global,mean,0,lost_object,1309.6666666666667,0.07227413731955475,0.0007110323791557033,3
+all40,0.1,(P) full alone,full_global,mean,0,wrong_object,1178.3333333333333,0.06502181291095868,0.0016070202117186064,3
+all40,0.1,(P) full alone,full_global,mean,0,articulation_fail,510.0,0.028143834307467145,0.0005683375185015058,3
+all40,0.1,(P) full alone,full_global,mean,0,carry_no_place,571.3333333333334,0.03153077913777816,0.00277222248381503,3
+all40,0.1,(P) full alone,full_global,mean,0,slow,418.3333333333333,0.023081656219718385,0.001474487417210352,3
+all40,0.1,(P) full alone,full_global,mean,0,other,1208.6666666666667,0.06670518826814416,0.0025007455602044765,3
+all40,0.1,(P6) gate + full OR timer,gate+full_global OR timer,mean,0,grasp_fail,11315.666666666666,0.5748020464975555,0.009121565071386976,3
+all40,0.1,(P6) gate + full OR timer,gate+full_global OR timer,mean,0,misplace,2811.6666666666665,0.1428195532077385,0.009220100323571498,3
+all40,0.1,(P6) gate + full OR timer,gate+full_global OR timer,mean,0,lost_object,1298.0,0.06593554132797631,0.0028564488684177753,3
+all40,0.1,(P6) gate + full OR timer,gate+full_global OR timer,mean,0,wrong_object,1229.3333333333333,0.0624465913220033,0.0009500889801735792,3
+all40,0.1,(P6) gate + full OR timer,gate+full_global OR timer,mean,0,articulation_fail,473.3333333333333,0.024043847563537418,0.000744811204952678,3
+all40,0.1,(P6) gate + full OR timer,gate+full_global OR timer,mean,0,carry_no_place,662.3333333333334,0.033642309647054114,0.004350641303482759,3
+all40,0.1,(P6) gate + full OR timer,gate+full_global OR timer,mean,0,slow,529.0,0.026871895076356775,0.0008396778491014584,3
+all40,0.1,(P6) gate + full OR timer,gate+full_global OR timer,mean,0,other,1367.0,0.06943821535777807,0.0013443023643998834,3
+all40,0.05,(1) task gate,task_gate,det,0,grasp_fail,6450.0,0.6268221574344023,0.0,1
+all40,0.05,(1) task gate,task_gate,det,0,misplace,1286.0,0.1249757045675413,0.0,1
+all40,0.05,(1) task gate,task_gate,det,0,lost_object,366.0,0.035568513119533525,0.0,1
+all40,0.05,(1) task gate,task_gate,det,0,wrong_object,1022.0,0.09931972789115646,0.0,1
+all40,0.05,(1) task gate,task_gate,det,0,articulation_fail,0.0,0.0,0.0,1
+all40,0.05,(1) task gate,task_gate,det,0,carry_no_place,150.0,0.014577259475218658,0.0,1
+all40,0.05,(1) task gate,task_gate,det,0,slow,416.0,0.04042759961127308,0.0,1
+all40,0.05,(1) task gate,task_gate,det,0,other,600.0,0.05830903790087463,0.0,1
+all40,0.05,(2) timer,timer,det,0,grasp_fail,3093.0,0.5163606010016695,0.0,1
+all40,0.05,(2) timer,timer,det,0,misplace,1182.0,0.1973288814691152,0.0,1
+all40,0.05,(2) timer,timer,det,0,lost_object,490.0,0.08180300500834725,0.0,1
+all40,0.05,(2) timer,timer,det,0,wrong_object,149.0,0.024874791318864775,0.0,1
+all40,0.05,(2) timer,timer,det,0,articulation_fail,225.0,0.037562604340567615,0.0,1
+all40,0.05,(2) timer,timer,det,0,carry_no_place,234.0,0.039065108514190316,0.0,1
+all40,0.05,(2) timer,timer,det,0,slow,72.0,0.012020033388981636,0.0,1
+all40,0.05,(2) timer,timer,det,0,other,545.0,0.09098497495826377,0.0,1
+all40,0.05,(3) gate + timer,gate+timer,det,0,grasp_fail,6636.0,0.6007604562737643,0.0,1
+all40,0.05,(3) gate + timer,gate+timer,det,0,misplace,1490.0,0.13489045808437444,0.0,1
+all40,0.05,(3) gate + timer,gate+timer,det,0,lost_object,569.0,0.051511859496650374,0.0,1
+all40,0.05,(3) gate + timer,gate+timer,det,0,wrong_object,1105.0,0.10003621220351258,0.0,1
+all40,0.05,(3) gate + timer,gate+timer,det,0,articulation_fail,101.0,0.009143581386927394,0.0,1
+all40,0.05,(3) gate + timer,gate+timer,det,0,carry_no_place,107.0,0.009686764439616151,0.0,1
+all40,0.05,(3) gate + timer,gate+timer,det,0,slow,236.0,0.021365200072424408,0.0,1
+all40,0.05,(3) gate + timer,gate+timer,det,0,other,802.0,0.0726054680427304,0.0,1
+all40,0.05,(5) STAC-Single alone,stac_cumsum_global,det,0,grasp_fail,8316.0,0.6094540124587761,0.0,1
+all40,0.05,(5) STAC-Single alone,stac_cumsum_global,det,0,misplace,1378.0,0.10098937339684866,0.0,1
+all40,0.05,(5) STAC-Single alone,stac_cumsum_global,det,0,lost_object,1032.0,0.07563209967020887,0.0,1
+all40,0.05,(5) STAC-Single alone,stac_cumsum_global,det,0,wrong_object,831.0,0.06090142909490656,0.0,1
+all40,0.05,(5) STAC-Single alone,stac_cumsum_global,det,0,articulation_fail,503.0,0.036863319897398314,0.0,1
+all40,0.05,(5) STAC-Single alone,stac_cumsum_global,det,0,carry_no_place,374.0,0.027409307438622205,0.0,1
+all40,0.05,(5) STAC-Single alone,stac_cumsum_global,det,0,slow,305.0,0.022352510076951264,0.0,1
+all40,0.05,(5) STAC-Single alone,stac_cumsum_global,det,0,other,906.0,0.06639794796628802,0.0,1
+all40,0.05,(6) gate + STAC-Single OR timer,gate+stac_cumsum_global OR timer,det,0,grasp_fail,8676.0,0.6031701890989989,0.0,1
+all40,0.05,(6) gate + STAC-Single OR timer,gate+stac_cumsum_global OR timer,det,0,misplace,1660.0,0.11540600667408231,0.0,1
+all40,0.05,(6) gate + STAC-Single OR timer,gate+stac_cumsum_global OR timer,det,0,lost_object,952.0,0.06618464961067853,0.0,1
+all40,0.05,(6) gate + STAC-Single OR timer,gate+stac_cumsum_global OR timer,det,0,wrong_object,1179.0,0.08196607341490544,0.0,1
+all40,0.05,(6) gate + STAC-Single OR timer,gate+stac_cumsum_global OR timer,det,0,articulation_fail,368.0,0.025583982202447165,0.0,1
+all40,0.05,(6) gate + STAC-Single OR timer,gate+stac_cumsum_global OR timer,det,0,carry_no_place,257.0,0.017867074527252502,0.0,1
+all40,0.05,(6) gate + STAC-Single OR timer,gate+stac_cumsum_global OR timer,det,0,slow,279.0,0.01939655172413793,0.0,1
+all40,0.05,(6) gate + STAC-Single OR timer,gate+stac_cumsum_global OR timer,det,0,other,1013.0,0.07042547274749722,0.0,1
+all40,0.05,(P) full alone,full_global,mean,0,grasp_fail,9072.666666666666,0.5848664817128623,0.006192453468894348,3
+all40,0.05,(P) full alone,full_global,mean,0,misplace,1969.3333333333333,0.1268937337371854,0.006076056997749654,3
+all40,0.05,(P) full alone,full_global,mean,0,lost_object,1140.6666666666667,0.07354659235508978,0.0011786433241157985,3
+all40,0.05,(P) full alone,full_global,mean,0,wrong_object,1107.0,0.0713438210915423,0.0013363924621178321,3
+all40,0.05,(P) full alone,full_global,mean,0,articulation_fail,461.3333333333333,0.029746869015396787,0.0007261280019631865,3
+all40,0.05,(P) full alone,full_global,mean,0,carry_no_place,426.6666666666667,0.027524058930280846,0.001534503835874879,3
+all40,0.05,(P) full alone,full_global,mean,0,slow,349.6666666666667,0.02254152981758027,0.00027832555605359635,3
+all40,0.05,(P) full alone,full_global,mean,0,other,985.3333333333334,0.06353691334006245,0.003073545048390584,3
+all40,0.05,(P6) gate + full OR timer,gate+full_global OR timer,mean,0,grasp_fail,9164.333333333334,0.5870557674928104,0.00897737950346199,3
+all40,0.05,(P6) gate + full OR timer,gate+full_global OR timer,mean,0,misplace,2005.6666666666667,0.12847816206839027,0.0035205877836985175,3
+all40,0.05,(P6) gate + full OR timer,gate+full_global OR timer,mean,0,lost_object,1104.6666666666667,0.07075125265471684,0.0038138330506680344,3
+all40,0.05,(P6) gate + full OR timer,gate+full_global OR timer,mean,0,wrong_object,1146.6666666666667,0.07346097066040236,0.0024707440325074,3
+all40,0.05,(P6) gate + full OR timer,gate+full_global OR timer,mean,0,articulation_fail,438.0,0.028048147938968263,0.0022222232109297695,3
+all40,0.05,(P6) gate + full OR timer,gate+full_global OR timer,mean,0,carry_no_place,384.3333333333333,0.02460826309982909,0.003634409991096508,3
+all40,0.05,(P6) gate + full OR timer,gate+full_global OR timer,mean,0,slow,335.3333333333333,0.02147293352211682,0.0016797203722118711,3
+all40,0.05,(P6) gate + full OR timer,gate+full_global OR timer,mean,0,other,1031.6666666666667,0.06612450256276599,0.005427788299317025,3
+libero_10,0.1,(1) task gate,task_gate,det,0,grasp_fail,2850.0,0.7307692307692307,0.0,1
+libero_10,0.1,(1) task gate,task_gate,det,0,misplace,300.0,0.07692307692307693,0.0,1
+libero_10,0.1,(1) task gate,task_gate,det,0,lost_object,250.0,0.0641025641025641,0.0,1
+libero_10,0.1,(1) task gate,task_gate,det,0,wrong_object,450.0,0.11538461538461539,0.0,1
+libero_10,0.1,(1) task gate,task_gate,det,0,articulation_fail,0.0,0.0,0.0,1
+libero_10,0.1,(1) task gate,task_gate,det,0,carry_no_place,0.0,0.0,0.0,1
+libero_10,0.1,(1) task gate,task_gate,det,0,slow,50.0,0.01282051282051282,0.0,1
+libero_10,0.1,(1) task gate,task_gate,det,0,other,0.0,0.0,0.0,1
+libero_10,0.1,(2) timer,timer,det,0,grasp_fail,1613.0,0.5156649616368286,0.0,1
+libero_10,0.1,(2) timer,timer,det,0,misplace,543.0,0.17359335038363172,0.0,1
+libero_10,0.1,(2) timer,timer,det,0,lost_object,301.0,0.09622762148337596,0.0,1
+libero_10,0.1,(2) timer,timer,det,0,wrong_object,75.0,0.0239769820971867,0.0,1
+libero_10,0.1,(2) timer,timer,det,0,articulation_fail,91.0,0.029092071611253198,0.0,1
+libero_10,0.1,(2) timer,timer,det,0,carry_no_place,158.0,0.05051150895140665,0.0,1
+libero_10,0.1,(2) timer,timer,det,0,slow,36.0,0.011508951406649617,0.0,1
+libero_10,0.1,(2) timer,timer,det,0,other,311.0,0.09942455242966752,0.0,1
+libero_10,0.1,(3) gate + timer,gate+timer,det,0,grasp_fail,3124.0,0.6556138509968521,0.0,1
+libero_10,0.1,(3) gate + timer,gate+timer,det,0,misplace,316.0,0.06631689401888773,0.0,1
+libero_10,0.1,(3) gate + timer,gate+timer,det,0,lost_object,438.0,0.09192025183630641,0.0,1
+libero_10,0.1,(3) gate + timer,gate+timer,det,0,wrong_object,471.0,0.09884575026232949,0.0,1
+libero_10,0.1,(3) gate + timer,gate+timer,det,0,articulation_fail,73.0,0.015320041972717734,0.0,1
+libero_10,0.1,(3) gate + timer,gate+timer,det,0,carry_no_place,65.0,0.013641133263378805,0.0,1
+libero_10,0.1,(3) gate + timer,gate+timer,det,0,slow,64.0,0.013431269674711437,0.0,1
+libero_10,0.1,(3) gate + timer,gate+timer,det,0,other,214.0,0.04491080797481637,0.0,1
+libero_10,0.1,(5) STAC-Single alone,stac_cumsum_global,det,0,grasp_fail,4936.0,0.6316867161504991,0.0,1
+libero_10,0.1,(5) STAC-Single alone,stac_cumsum_global,det,0,misplace,755.0,0.09662144868185309,0.0,1
+libero_10,0.1,(5) STAC-Single alone,stac_cumsum_global,det,0,lost_object,597.0,0.07640133094445867,0.0,1
+libero_10,0.1,(5) STAC-Single alone,stac_cumsum_global,det,0,wrong_object,413.0,0.052853852060404403,0.0,1
+libero_10,0.1,(5) STAC-Single alone,stac_cumsum_global,det,0,articulation_fail,141.0,0.018044535449193756,0.0,1
+libero_10,0.1,(5) STAC-Single alone,stac_cumsum_global,det,0,carry_no_place,243.0,0.031098029178397747,0.0,1
+libero_10,0.1,(5) STAC-Single alone,stac_cumsum_global,det,0,slow,201.0,0.025723061172254928,0.0,1
+libero_10,0.1,(5) STAC-Single alone,stac_cumsum_global,det,0,other,528.0,0.06757102636293831,0.0,1
+libero_10,0.1,(6) gate + STAC-Single OR timer,gate+stac_cumsum_global OR timer,det,0,grasp_fail,4936.0,0.6316867161504991,0.0,1
+libero_10,0.1,(6) gate + STAC-Single OR timer,gate+stac_cumsum_global OR timer,det,0,misplace,755.0,0.09662144868185309,0.0,1
+libero_10,0.1,(6) gate + STAC-Single OR timer,gate+stac_cumsum_global OR timer,det,0,lost_object,597.0,0.07640133094445867,0.0,1
+libero_10,0.1,(6) gate + STAC-Single OR timer,gate+stac_cumsum_global OR timer,det,0,wrong_object,413.0,0.052853852060404403,0.0,1
+libero_10,0.1,(6) gate + STAC-Single OR timer,gate+stac_cumsum_global OR timer,det,0,articulation_fail,141.0,0.018044535449193756,0.0,1
+libero_10,0.1,(6) gate + STAC-Single OR timer,gate+stac_cumsum_global OR timer,det,0,carry_no_place,243.0,0.031098029178397747,0.0,1
+libero_10,0.1,(6) gate + STAC-Single OR timer,gate+stac_cumsum_global OR timer,det,0,slow,201.0,0.025723061172254928,0.0,1
+libero_10,0.1,(6) gate + STAC-Single OR timer,gate+stac_cumsum_global OR timer,det,0,other,528.0,0.06757102636293831,0.0,1
+libero_10,0.1,(P) full alone,full_global,mean,0,grasp_fail,5363.0,0.6170347395339745,0.012271345684052462,3
+libero_10,0.1,(P) full alone,full_global,mean,0,misplace,1025.3333333333333,0.11788705236225078,0.007548734735843054,3
+libero_10,0.1,(P) full alone,full_global,mean,0,lost_object,669.0,0.07692450270605704,0.0044665129231623284,3
+libero_10,0.1,(P) full alone,full_global,mean,0,wrong_object,456.3333333333333,0.052498192035455776,0.0008762734367077261,3
+libero_10,0.1,(P) full alone,full_global,mean,0,articulation_fail,87.0,0.01000161472171938,0.00101894986576781,3
+libero_10,0.1,(P) full alone,full_global,mean,0,carry_no_place,284.0,0.03268483076730163,0.0027909112559336927,3
+libero_10,0.1,(P) full alone,full_global,mean,0,slow,241.0,0.027727611951630454,0.0005856713374109669,3
+libero_10,0.1,(P) full alone,full_global,mean,0,other,567.3333333333334,0.06524145592161047,0.0029653847639524874,3
+libero_10,0.1,(P6) gate + full OR timer,gate+full_global OR timer,mean,0,grasp_fail,5363.0,0.6170347395339745,0.012271345684052462,3
+libero_10,0.1,(P6) gate + full OR timer,gate+full_global OR timer,mean,0,misplace,1025.3333333333333,0.11788705236225078,0.007548734735843054,3
+libero_10,0.1,(P6) gate + full OR timer,gate+full_global OR timer,mean,0,lost_object,669.0,0.07692450270605704,0.0044665129231623284,3
+libero_10,0.1,(P6) gate + full OR timer,gate+full_global OR timer,mean,0,wrong_object,456.3333333333333,0.052498192035455776,0.0008762734367077261,3
+libero_10,0.1,(P6) gate + full OR timer,gate+full_global OR timer,mean,0,articulation_fail,87.0,0.01000161472171938,0.00101894986576781,3
+libero_10,0.1,(P6) gate + full OR timer,gate+full_global OR timer,mean,0,carry_no_place,284.0,0.03268483076730163,0.0027909112559336927,3
+libero_10,0.1,(P6) gate + full OR timer,gate+full_global OR timer,mean,0,slow,241.0,0.027727611951630454,0.0005856713374109669,3
+libero_10,0.1,(P6) gate + full OR timer,gate+full_global OR timer,mean,0,other,567.3333333333334,0.06524145592161047,0.0029653847639524874,3
+libero_10,0.05,(1) task gate,task_gate,det,0,grasp_fail,300.0,0.6,0.0,1
+libero_10,0.05,(1) task gate,task_gate,det,0,misplace,0.0,0.0,0.0,1
+libero_10,0.05,(1) task gate,task_gate,det,0,lost_object,50.0,0.1,0.0,1
+libero_10,0.05,(1) task gate,task_gate,det,0,wrong_object,150.0,0.3,0.0,1
+libero_10,0.05,(1) task gate,task_gate,det,0,articulation_fail,0.0,0.0,0.0,1
+libero_10,0.05,(1) task gate,task_gate,det,0,carry_no_place,0.0,0.0,0.0,1
+libero_10,0.05,(1) task gate,task_gate,det,0,slow,0.0,0.0,0.0,1
+libero_10,0.05,(1) task gate,task_gate,det,0,other,0.0,0.0,0.0,1
+libero_10,0.05,(2) timer,timer,det,0,grasp_fail,981.0,0.5226425146510388,0.0,1
+libero_10,0.05,(2) timer,timer,det,0,misplace,316.0,0.16835375599360683,0.0,1
+libero_10,0.05,(2) timer,timer,det,0,lost_object,190.0,0.10122535961640916,0.0,1
+libero_10,0.05,(2) timer,timer,det,0,wrong_object,23.0,0.012253596164091636,0.0,1
+libero_10,0.05,(2) timer,timer,det,0,articulation_fail,73.0,0.038891848694725624,0.0,1
+libero_10,0.05,(2) timer,timer,det,0,carry_no_place,65.0,0.03462972828982419,0.0,1
+libero_10,0.05,(2) timer,timer,det,0,slow,15.0,0.007991475759190196,0.0,1
+libero_10,0.05,(2) timer,timer,det,0,other,214.0,0.11401172083111348,0.0,1
+libero_10,0.05,(3) gate + timer,gate+timer,det,0,grasp_fail,1281.0,0.5389145982330669,0.0,1
+libero_10,0.05,(3) gate + timer,gate+timer,det,0,misplace,316.0,0.13294068153134203,0.0,1
+libero_10,0.05,(3) gate + timer,gate+timer,det,0,lost_object,240.0,0.10096760622633572,0.0,1
+libero_10,0.05,(3) gate + timer,gate+timer,det,0,wrong_object,173.0,0.07278081615481699,0.0,1
+libero_10,0.05,(3) gate + timer,gate+timer,det,0,articulation_fail,73.0,0.030710980227177113,0.0,1
+libero_10,0.05,(3) gate + timer,gate+timer,det,0,carry_no_place,65.0,0.027345393352965923,0.0,1
+libero_10,0.05,(3) gate + timer,gate+timer,det,0,slow,15.0,0.006310475389145982,0.0,1
+libero_10,0.05,(3) gate + timer,gate+timer,det,0,other,214.0,0.09002944888514935,0.0,1
+libero_10,0.05,(5) STAC-Single alone,stac_cumsum_global,det,0,grasp_fail,3650.0,0.6500445235975066,0.0,1
+libero_10,0.05,(5) STAC-Single alone,stac_cumsum_global,det,0,misplace,481.0,0.0856634016028495,0.0,1
+libero_10,0.05,(5) STAC-Single alone,stac_cumsum_global,det,0,lost_object,376.0,0.06696349065004452,0.0,1
+libero_10,0.05,(5) STAC-Single alone,stac_cumsum_global,det,0,wrong_object,347.0,0.06179875333926981,0.0,1
+libero_10,0.05,(5) STAC-Single alone,stac_cumsum_global,det,0,articulation_fail,67.0,0.01193232413178985,0.0,1
+libero_10,0.05,(5) STAC-Single alone,stac_cumsum_global,det,0,carry_no_place,161.0,0.02867319679430098,0.0,1
+libero_10,0.05,(5) STAC-Single alone,stac_cumsum_global,det,0,slow,127.0,0.022617987533392697,0.0,1
+libero_10,0.05,(5) STAC-Single alone,stac_cumsum_global,det,0,other,406.0,0.07230632235084594,0.0,1
+libero_10,0.05,(6) gate + STAC-Single OR timer,gate+stac_cumsum_global OR timer,det,0,grasp_fail,3650.0,0.6500445235975066,0.0,1
+libero_10,0.05,(6) gate + STAC-Single OR timer,gate+stac_cumsum_global OR timer,det,0,misplace,481.0,0.0856634016028495,0.0,1
+libero_10,0.05,(6) gate + STAC-Single OR timer,gate+stac_cumsum_global OR timer,det,0,lost_object,376.0,0.06696349065004452,0.0,1
+libero_10,0.05,(6) gate + STAC-Single OR timer,gate+stac_cumsum_global OR timer,det,0,wrong_object,347.0,0.06179875333926981,0.0,1
+libero_10,0.05,(6) gate + STAC-Single OR timer,gate+stac_cumsum_global OR timer,det,0,articulation_fail,67.0,0.01193232413178985,0.0,1
+libero_10,0.05,(6) gate + STAC-Single OR timer,gate+stac_cumsum_global OR timer,det,0,carry_no_place,161.0,0.02867319679430098,0.0,1
+libero_10,0.05,(6) gate + STAC-Single OR timer,gate+stac_cumsum_global OR timer,det,0,slow,127.0,0.022617987533392697,0.0,1
+libero_10,0.05,(6) gate + STAC-Single OR timer,gate+stac_cumsum_global OR timer,det,0,other,406.0,0.07230632235084594,0.0,1
+libero_10,0.05,(P) full alone,full_global,mean,0,grasp_fail,3969.3333333333335,0.6294649670034205,0.01198533824860002,3
+libero_10,0.05,(P) full alone,full_global,mean,0,misplace,689.3333333333334,0.10940964591704444,0.004312938764534218,3
+libero_10,0.05,(P) full alone,full_global,mean,0,lost_object,484.6666666666667,0.07681168664836334,0.006346173947115724,3
+libero_10,0.05,(P) full alone,full_global,mean,0,wrong_object,384.3333333333333,0.061100392302503664,0.002199990214765044,3
+libero_10,0.05,(P) full alone,full_global,mean,0,articulation_fail,53.333333333333336,0.008471417512407186,0.001216183220127684,3
+libero_10,0.05,(P) full alone,full_global,mean,0,carry_no_place,194.33333333333334,0.030718388484903797,0.0013404240586183027,3
+libero_10,0.05,(P) full alone,full_global,mean,0,slow,134.66666666666666,0.021114906628793405,0.003048193947847169,3
+libero_10,0.05,(P) full alone,full_global,mean,0,other,397.0,0.06290859550256374,0.0012164614262684397,3
+libero_10,0.05,(P6) gate + full OR timer,gate+full_global OR timer,mean,0,grasp_fail,3969.3333333333335,0.6294649670034205,0.01198533824860002,3
+libero_10,0.05,(P6) gate + full OR timer,gate+full_global OR timer,mean,0,misplace,689.3333333333334,0.10940964591704444,0.004312938764534218,3
+libero_10,0.05,(P6) gate + full OR timer,gate+full_global OR timer,mean,0,lost_object,484.6666666666667,0.07681168664836334,0.006346173947115724,3
+libero_10,0.05,(P6) gate + full OR timer,gate+full_global OR timer,mean,0,wrong_object,384.3333333333333,0.061100392302503664,0.002199990214765044,3
+libero_10,0.05,(P6) gate + full OR timer,gate+full_global OR timer,mean,0,articulation_fail,53.333333333333336,0.008471417512407186,0.001216183220127684,3
+libero_10,0.05,(P6) gate + full OR timer,gate+full_global OR timer,mean,0,carry_no_place,194.33333333333334,0.030718388484903797,0.0013404240586183027,3
+libero_10,0.05,(P6) gate + full OR timer,gate+full_global OR timer,mean,0,slow,134.66666666666666,0.021114906628793405,0.003048193947847169,3
+libero_10,0.05,(P6) gate + full OR timer,gate+full_global OR timer,mean,0,other,397.0,0.06290859550256374,0.0012164614262684397,3

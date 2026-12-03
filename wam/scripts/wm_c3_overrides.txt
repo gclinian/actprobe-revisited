@@ -1,0 +1,5 @@
+# Deviations from the 2026-11-17 pinned env, needed by lerobot[cosmos3]:
+# every diffusers in lerobot's cosmos3 range (>=0.38,<0.40) requires huggingface-hub<2.0, the pinned env has 2.4.0.
+# Use the versions of the Cosmos3-Edge-Policy-LIBERO_10 model card's evaluation setup.
+huggingface_hub==1.32.0
+diffusers==0.39.0

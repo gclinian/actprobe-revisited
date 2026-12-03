@@ -1,0 +1,320 @@
+{
+ "preamble": [
+  "Paths relative to third_party/actprobe. Established by reading the collection scripts and loaders (and, where marked 'empirical', by checking relations in the released arrays); spot-checked by me for pi0 TCE/ACM, GR00T TCE/ACM/jerk/gripper and OpenVLA TCE. 'executed portion' = first replan_steps rows (pi0/pi0.5) or n_action_steps rows (GR00T) of the predicted chunk; RMS = sqrt(mean of squares over all elements). Loaders fill a missing key with 0 (`s.get(k, 0) or 0`).",
+  "The paper's two inputs (PAPER_FEAT_IDX, resolved by key name): action_norm = ACM and chunk_mse = TCE. Indices: LIBERO loaders [0, 1] (pi0_libero/code/lib/data.py L38-41, openvla_libero/code/lib/data.py L35-38); RoboCasa loaders [0, 4] (groot_robocasa/code/lib/data.py L28, pi05_robocasa/code/lib/data.py L28, pi05_robocasa_multistage/code/lib/data.py L24) -- i.e. col 0 = ACM, col 4 = TCE on RoboCasa. In this experiment the 2-feature models use exactly these columns in this order ([ACM, TCE]); the 10-feature models use all loader columns."
+ ],
+ "tables": [
+  {
+   "title": "pi0_libero (loader pi0_libero/code/lib/data.py METRIC_KEYS L23-34, read L68-71; computed in benchmarks/pi0_libero/scripts/collect/extract_features.py step dict L215-227; one row per policy call)",
+   "rows": [
+    {
+     "col": 0,
+     "name": "action_norm (ACM)",
+     "definition": "RMS of the executed portion actions[:replan_steps], all dims",
+     "computed": "benchmarks/pi0_libero/scripts/collect/extract_features.py L60-63, L205",
+     "loader": "L68-71",
+     "notes": ""
+    },
+    {
+     "col": 1,
+     "name": "chunk_mse (TCE)",
+     "definition": "mean((prev[r:] - curr[:-r])^2) over the overlap (trimmed to the shorter), all dims",
+     "computed": "benchmarks/pi0_libero/scripts/collect/extract_features.py L48-57, L206",
+     "loader": "L68-71",
+     "notes": "0 at the first call"
+    },
+    {
+     "col": 2,
+     "name": "action_jerk",
+     "definition": "RMS of a[-1] - 2a[-2] + a[-3] over individual executed env-step actions",
+     "computed": "benchmarks/pi0_libero/scripts/collect/extract_features.py L66-71, L207",
+     "loader": "",
+     "notes": ""
+    },
+    {
+     "col": 3,
+     "name": "gripper_oscillation",
+     "definition": "number of np.sign flips of the last action dim over the last 10 executed actions",
+     "computed": "benchmarks/pi0_libero/scripts/collect/extract_features.py L74-80, L208",
+     "loader": "",
+     "notes": ""
+    },
+    {
+     "col": 4,
+     "name": "denoising_curvature",
+     "definition": "RMS of np.diff of pre_velocity (n_diff, H, D) along the denoising-step axis",
+     "computed": "benchmarks/pi0_libero/scripts/collect/extract_features.py L83-87, L209",
+     "loader": "",
+     "notes": "semantics of pre_velocity not documented"
+    },
+    {
+     "col": 5,
+     "name": "eef_z",
+     "definition": "observation/state[2]",
+     "computed": "benchmarks/pi0_libero/scripts/collect/extract_features.py L195",
+     "loader": "",
+     "notes": ""
+    },
+    {
+     "col": 6,
+     "name": "eef_z_vel",
+     "definition": "|eef_z - previous eef_z|",
+     "computed": "benchmarks/pi0_libero/scripts/collect/extract_features.py L210",
+     "loader": "",
+     "notes": "0 at t=0"
+    },
+    {
+     "col": 7,
+     "name": "eef_speed_3d",
+     "definition": "||state[:3] - previous state[:3]||_2",
+     "computed": "benchmarks/pi0_libero/scripts/collect/extract_features.py L90-95, L211",
+     "loader": "",
+     "notes": "0 at t=0"
+    },
+    {
+     "col": 8,
+     "name": "gripper_qpos_mean",
+     "definition": "mean(state[6:8])",
+     "computed": "benchmarks/pi0_libero/scripts/collect/extract_features.py L196-197",
+     "loader": "",
+     "notes": ""
+    },
+    {
+     "col": 9,
+     "name": "gripper_qpos_vel",
+     "definition": "|gripper_qpos_mean - previous|",
+     "computed": "benchmarks/pi0_libero/scripts/collect/extract_features.py L212-213",
+     "loader": "",
+     "notes": "0 at t=0"
+    }
+   ]
+  },
+  {
+   "title": "openvla_libero, 6 columns (loader openvla_libero/code/lib/data.py METRIC_KEYS L24-31, read L67-70; computed in benchmarks/openvla_libero/scripts/collect/extract_features.py L159-167; execution horizon 1 -> one row per env step)",
+   "rows": [
+    {
+     "col": 0,
+     "name": "action_norm (ACM)",
+     "definition": "RMS of the single 7-D action",
+     "computed": "benchmarks/openvla_libero/scripts/collect/extract_features.py L48-50, L147",
+     "loader": "L67-70",
+     "notes": ""
+    },
+    {
+     "col": 1,
+     "name": "chunk_mse (TCE)",
+     "definition": "mean((a_t - a_{t-1})^2) over 7 dims (consecutive-action MSE, no chunks)",
+     "computed": "benchmarks/openvla_libero/scripts/collect/extract_features.py L146",
+     "loader": "",
+     "notes": "0 at t=0"
+    },
+    {
+     "col": 2,
+     "name": "action_jerk",
+     "definition": "RMS of a_t - 2a_{t-1} + a_{t-2}",
+     "computed": "benchmarks/openvla_libero/scripts/collect/extract_features.py L53-58, L149-150",
+     "loader": "",
+     "notes": "0 for t<2"
+    },
+    {
+     "col": 3,
+     "name": "gripper_oscillation",
+     "definition": "np.sign flips of action[-1] over the last 10 steps",
+     "computed": "benchmarks/openvla_libero/scripts/collect/extract_features.py L61-66, L152-153",
+     "loader": "",
+     "notes": ""
+    },
+    {
+     "col": 4,
+     "name": "denoising_curvature",
+     "definition": "token entropy (CSV column action/mean_token_entropy or action/avg_token_entropy)",
+     "computed": "benchmarks/openvla_libero/scripts/collect/extract_features.py L127-129, L155-156",
+     "loader": "",
+     "notes": "NOT a curvature; upstream CSV computation not in repo"
+    },
+    {
+     "col": 5,
+     "name": "eef_z",
+     "definition": "CSV obs/eef_z or obs/robot0_eef_pos_z",
+     "computed": "benchmarks/openvla_libero/scripts/collect/extract_features.py L130-131, L157",
+     "loader": "",
+     "notes": ""
+    }
+   ]
+  },
+  {
+   "title": "groot_robocasa (loader groot_robocasa/code/lib/data.py METRIC_KEYS L15-26, read L53-70, cols 7-9 derived L76-87; computed in benchmarks/groot_robocasa/scripts/collect/rollout_log_metrics.py (header: reference only); one row per policy call)",
+   "rows": [
+    {
+     "col": 0,
+     "name": "action_norm (ACM)",
+     "definition": "RMS of full_chunk[:n_action_steps] (all action keys concatenated)",
+     "computed": "benchmarks/groot_robocasa/scripts/collect/rollout_log_metrics.py L209-211",
+     "loader": "L58",
+     "notes": ""
+    },
+    {
+     "col": 1,
+     "name": "gripper_oscillation",
+     "definition": "crossings of 0.5 by the 'gripper' action over a deque of the last 10 executed values",
+     "computed": "benchmarks/groot_robocasa/scripts/collect/rollout_log_metrics.py L221-230",
+     "loader": "L59",
+     "notes": "0 for many episodes (27 % all-zero)"
+    },
+    {
+     "col": 2,
+     "name": "denoising_curvature",
+     "definition": "copied from policy_info['denoising_curvature']; formula NOT in the repo (policy server)",
+     "computed": "benchmarks/groot_robocasa/scripts/collect/rollout_log_metrics.py L243-245",
+     "loader": "L60",
+     "notes": ""
+    },
+    {
+     "col": 3,
+     "name": "eef_z",
+     "definition": "physics_info['state.end_effector_position_absolute'][2] (pre-step observation)",
+     "computed": "benchmarks/groot_robocasa/scripts/collect/rollout_log_metrics.py L232-241",
+     "loader": "L61-63",
+     "notes": ""
+    },
+    {
+     "col": 4,
+     "name": "chunk_mse (TCE)",
+     "definition": "mean((prev[n:n+o] - curr[:o])^2), o = min(H-n, H_prev-n), n = n_action_steps",
+     "computed": "benchmarks/groot_robocasa/scripts/collect/rollout_log_metrics.py L197-207",
+     "loader": "L64",
+     "notes": "key absent at the first call -> 0"
+    },
+    {
+     "col": 5,
+     "name": "action_jerk",
+     "definition": "RMS of the 2nd difference of the per-call MEAN executed action over the last 3 calls",
+     "computed": "benchmarks/groot_robocasa/scripts/collect/rollout_log_metrics.py L213-219",
+     "loader": "L65",
+     "notes": "absent for the first 2 calls -> 0"
+    },
+    {
+     "col": 6,
+     "name": "gripper_qpos_mean",
+     "definition": "mean of state.gripper_qpos (2 fingers)",
+     "computed": "benchmarks/groot_robocasa/scripts/collect/rollout_log_metrics.py L232-241",
+     "loader": "L66-67",
+     "notes": ""
+    },
+    {
+     "col": 7,
+     "name": "eef_z_vel",
+     "definition": "|diff(eef_z)| (loader-derived)",
+     "computed": "-",
+     "loader": "L83",
+     "notes": "0 at t=0"
+    },
+    {
+     "col": 8,
+     "name": "eef_speed_3d",
+     "definition": "||diff(eef xyz)||_2 (loader-derived)",
+     "computed": "-",
+     "loader": "L84-85",
+     "notes": "0 at t=0"
+    },
+    {
+     "col": 9,
+     "name": "gripper_qpos_vel",
+     "definition": "|diff(gripper_qpos_mean)| (loader-derived)",
+     "computed": "-",
+     "loader": "L86",
+     "notes": "0 at t=0"
+    }
+   ]
+  },
+  {
+   "title": "pi05_robocasa and pi05_robocasa_multistage (loaders data.py METRIC_KEYS L15-26 / L18-22; raw = r['probe_features_10'] from data/probe_data/<task>.pkl, L47 / L41). NOTHING in the repo builds probe_features_10: column semantics are names only; the closest per-step code is benchmarks/pi05_robocasa/scripts/collect/eval_log_metrics.py (writes GR00T-style jsonl per env step, not the pkl)",
+   "rows": [
+    {
+     "col": 0,
+     "name": "action_norm (ACM)",
+     "definition": "name only; EL: RMS of chunk[:replan_steps] on replan steps",
+     "computed": "benchmarks/pi05_robocasa/scripts/collect/eval_log_metrics.py L157-160, L251-255 (closest)",
+     "loader": "L47 / L41",
+     "notes": "array computation not established"
+    },
+    {
+     "col": 1,
+     "name": "gripper_oscillation",
+     "definition": "name only; EL: 0.5-crossings of action[0] over last 10 env steps",
+     "computed": "benchmarks/pi05_robocasa/scripts/collect/eval_log_metrics.py L183-188, L269-271 (closest)",
+     "loader": "",
+     "notes": "all-zero in 48 % (single) / 5 % (multi) of episodes (empirical)"
+    },
+    {
+     "col": 2,
+     "name": "denoising_curvature",
+     "definition": "name only; EL copies result['denoising_curvature'] from the server",
+     "computed": "benchmarks/pi05_robocasa/scripts/collect/eval_log_metrics.py L238, L273-274 (closest)",
+     "loader": "",
+     "notes": "formula not in repo"
+    },
+    {
+     "col": 3,
+     "name": "eef_z",
+     "definition": "name only",
+     "computed": "-",
+     "loader": "",
+     "notes": ""
+    },
+    {
+     "col": 4,
+     "name": "chunk_mse (TCE)",
+     "definition": "name only; EL: overlap MSE on replan steps",
+     "computed": "benchmarks/pi05_robocasa/scripts/collect/eval_log_metrics.py L171-180, L262-267 (closest)",
+     "loader": "",
+     "notes": "row 0 = 0 (empirical)"
+    },
+    {
+     "col": 5,
+     "name": "action_jerk",
+     "definition": "name only; EL: RMS of 2nd difference of env-step actions",
+     "computed": "benchmarks/pi05_robocasa/scripts/collect/eval_log_metrics.py L163-168, L257-260 (closest)",
+     "loader": "",
+     "notes": "rows 0-1 = 0 (empirical)"
+    },
+    {
+     "col": 6,
+     "name": "gripper_qpos_mean",
+     "definition": "name only",
+     "computed": "-",
+     "loader": "",
+     "notes": ""
+    },
+    {
+     "col": 7,
+     "name": "eef_z_vel",
+     "definition": "name only; empirically = |diff(col 3)| (1e-7)",
+     "computed": "-",
+     "loader": "",
+     "notes": "row 0 = 0"
+    },
+    {
+     "col": 8,
+     "name": "eef_speed_3d",
+     "definition": "name only; empirically >= col 7",
+     "computed": "-",
+     "loader": "",
+     "notes": "row 0 = 0"
+    },
+    {
+     "col": 9,
+     "name": "gripper_qpos_vel",
+     "definition": "name only; empirically = |diff(col 6)| (1e-7)",
+     "computed": "-",
+     "loader": "",
+     "notes": "row 0 = 0"
+    }
+   ]
+  }
+ ],
+ "not_established": [
+  "Not established from the repository: (1) the code that builds probe_features_10 for both pi0.5 settings and its row granularity (lengths 1-70 / 23-143 suggest one row per policy call); (2) the stored definitions of pi0.5 cols 1-3, 5, 6, 8; (3) the denoising_curvature formula for GR00T and pi0.5 (policy-server side) and the OpenVLA token-entropy computation (upstream CSV); (4) GR00T/pi0 action horizon H (GR00T n_action_steps only as CLI default 8, RL L367); (5) origin of the extra jsonl key chunk_mse_mmd in pi0 (not read by the loader).",
+  "Differences behind identical names: ACM in code is the RMS of the EXECUTED slice (docs/index.html L268 says L2 norm of the flat chunk; RMS = L2/sqrt(N)); TCE is chunk-overlap MSE on pi0/GR00T/pi0.5 but consecutive-action MSE on OpenVLA; denoising_curvature is 4 different quantities (pi0 RMS diff of pre_velocity, OpenVLA token entropy, GR00T/pi0.5 opaque server value); gripper_oscillation counts sign flips on LIBERO but 0.5-crossings on RoboCasa, of different action dims; action_jerk is per env-step action on pi0/OpenVLA but per-call mean action on GR00T."
+ ]
+}

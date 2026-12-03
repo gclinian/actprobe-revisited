@@ -1,0 +1,26 @@
+{
+  "mode": "train",
+  "training_epochs_limit": null,
+  "metric": {
+    "name": "AUROC",
+    "mode": "taskmax",
+    "q": 0.25,
+    "positive_label": "failure",
+    "timestamp": "absolute step index / 100",
+    "std_ddof": 0
+  },
+  "rows": [
+    {
+      "benchmark": "pi0_libero",
+      "split": "unseen",
+      "runs": [
+        "run_1",
+        "run_2",
+        "run_3"
+      ],
+      "mean": 70.97216872110941,
+      "std_population": 9.240135650507513,
+      "paper_target": 71.4
+    }
+  ]
+}

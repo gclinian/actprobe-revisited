@@ -1,0 +1,63 @@
+section,id_or_name,before,after,changed,claim,file
+1,"A10 STAC same-task AUROC, all same-task pairs, q=.25",71.1,70.9,yes,,rep_decomp/decomp_smolvla.csv
+1,"A10 STAC, inside one scene (matched pairs), q=.25",60.5,60.7,yes,,rep_decomp/decomp_smolvla.csv
+1,"A10 STAC, all pairs, q=.50",84.6,84.3,yes,,rep_decomp/decomp_smolvla.csv
+1,"A10 STAC, inside one scene, q=.50",74.7,75.5,yes,,rep_decomp/decomp_smolvla.csv
+1,"A10 share of above-chance same-task AUROC lost inside a scene, five detectors, q=0.25: min",38,46,yes,,rep_decomp/decomp_smolvla.csv
+1,"A10 share of above-chance same-task AUROC lost inside a scene, five detectors, q=0.25: max",65,59,yes,,rep_decomp/decomp_smolvla.csv
+1,"A10 share of above-chance same-task AUROC lost inside a scene, five detectors, q=0.5: min",17,19,yes,,rep_decomp/decomp_smolvla.csv
+1,"A10 share of above-chance same-task AUROC lost inside a scene, five detectors, q=0.5: max",29,26,yes,,rep_decomp/decomp_smolvla.csv
+1,"B1 STAC (e) failures of always-fail scenes vs successes of other scenes, q=.25",80,80,no,,rep_decomp/decomp_smolvla.csv
+1,"B1 STAC (d) failures of mixed scenes vs successes of other scenes, q=.25",65,65,no,,rep_decomp/decomp_smolvla.csv
+1,"B1 STAC (g) successes of risky vs safe scenes, q=.25 (lower end)",58,58,no,,rep_decomp/decomp_smolvla.csv
+1,"B1 STAC (g) same, q=.50 (upper end)",68,68,no,,rep_decomp/decomp_smolvla.csv
+1,"B1 (as A10) STAC same-task AUROC, all same-task pairs, q=.25",71.1,70.9,yes,,rep_decomp/decomp_smolvla.csv
+1,"B1 (as A10) STAC, inside one scene (matched pairs), q=.25",60.5,60.7,yes,,rep_decomp/decomp_smolvla.csv
+1,"B1 (as A10) STAC, all pairs, q=.50",84.6,84.3,yes,,rep_decomp/decomp_smolvla.csv
+1,"B1 (as A10) STAC, inside one scene, q=.50",74.7,75.5,yes,,rep_decomp/decomp_smolvla.csv
+1,"B1 (as A10) share of above-chance same-task AUROC lost inside a scene, five detectors, q=0.25: min",38,46,yes,,rep_decomp/decomp_smolvla.csv
+1,"B1 (as A10) share of above-chance same-task AUROC lost inside a scene, five detectors, q=0.25: max",65,59,yes,,rep_decomp/decomp_smolvla.csv
+1,"B1 (as A10) share of above-chance same-task AUROC lost inside a scene, five detectors, q=0.5: min",17,19,yes,,rep_decomp/decomp_smolvla.csv
+1,"B1 (as A10) share of above-chance same-task AUROC lost inside a scene, five detectors, q=0.5: max",29,26,yes,,rep_decomp/decomp_smolvla.csv
+1,B5 same-noise outcome flips with image noise,17,17,no,,sensor/N2_same_noise.csv
+1,B5 new noise seed flips (sensor experiment's scenes/seeds),18.4,18.5,yes,,sensor/N2_same_noise.csv
+1,"B6 image noise: failure-rate difference (noisy - clean, matched cells/seeds), points",-0.2,-0.1,yes,,sensor/N1_failure_rate.csv
+1,B6 image noise: within-scene correlation among noisy rollouts,0.45,0.45,no,,sensor/N3_icc.csv
+1,"B7 within-scene correlation, pi0.5",0.21,0.24,yes,,rep_pi05/campaign_A1_icc.csv
+1,"B7 within-scene correlation, pi0 checkpoint",0.12,0.11,yes,,rep_pi0/campaign_A1_icc.csv
+1,B7 SmolVLA x pi0.5 scene difficulty (Spearman of scene failure fractions within task),0.04,0.04,no,,rep_pi05/campaign_P2_correlation.csv
+1,"B8 re-plan every 5 steps: failure-rate difference vs 10-step (matched), points",1.6,1.7,yes,,replan/S1_failure_rate.csv
+1,B8 re-plan every 5 steps: within-scene correlation,0.47,0.47,no,,replan/S2_icc.csv
+1,"B9 pi0.5 success rate, campaign 6",91.3,90.6,yes,,rep_pi05/episodes.csv
+1,"B9 pi0 checkpoint success rate, campaign 3b",42,42,no,,rep_pi0/episodes.csv
+1,"B9 LeRobot's own evaluation, 50 executed actions per chunk: successes of 100",36,36,no,,pi0_diag/part2_official.csv
+1,"B9 same, 10 executed actions",45,44,yes,,pi0_diag/part2_official.csv
+1,B12 displaced-scene replicates (Q27): campaign-8 episodes used,0,1000,yes,,perturb_rep/D0_status.csv
+2,π0: within-scene correlation (pooled pairwise ICC),"0.124 [init 0.064, 0.176] [task 0.080, 0.172]","0.110 [init 0.047, 0.162] [task 0.080, 0.152]",yes,,rep_pi0/campaign_A1_icc.csv
+2,π0: within-scene correlation (ANOVA ICC),"0.132 [init 0.071, 0.183] [task 0.084, 0.176]","0.118 [init 0.054, 0.169] [task 0.084, 0.156]",yes,,rep_pi0/campaign_A1_icc.csv
+2,"π0: replicate reference m = 1, AUROC %","56.2 [init 53.2, 58.8] [task 53.0, 59.9] (n_pairs 44538)","55.5 [init 52.3, 58.1] [task 53.8, 58.9] (n_pairs 44182)",yes,,rep_pi0/campaign_A2_reference_auroc.csv
+2,"π0: replicate reference m = 2, AUROC %","59.4 [init 54.7, 62.9] [task 55.1, 64.4] (n_pairs 44538)","58.4 [init 53.5, 61.9] [task 55.4, 62.9] (n_pairs 44182)",yes,,rep_pi0/campaign_A2_reference_auroc.csv
+2,"π0: matched pairs STAC-Single q = 0.25, share %","60.0 [init 55.0, 64.7] [task 53.4, 67.0] (n_pairs 520)","59.5 [init 54.4, 64.2] [task 51.7, 67.2] (n_pairs 524)",yes,,rep_pi0/campaign_A4_matched_pairs.csv
+2,"π0: matched pairs STAC-Single q = 0.50, share %","68.2 [init 62.8, 73.6] [task 57.1, 76.5] (n_pairs 346)","70.7 [init 65.0, 76.2] [task 61.4, 77.9] (n_pairs 351)",yes,,rep_pi0/campaign_A4_matched_pairs.csv
+2,"SmolVLA x π0 scene failure fractions, task-centred Pearson",0.172,0.141,yes,,rep_pi0/campaign_P2_correlation.csv
+2,"SmolVLA x π0 scene failure fractions, Spearman (Fisher, within task)","0.208 [ci 0.127, 0.287]","0.187 [ci 0.110, 0.266]",yes,,rep_pi0/campaign_P2_correlation.csv
+2,"SmolVLA x π0 scene failure fractions, Mantel-Haenszel odds ratio of 'hard' cells",2.14,1.73,yes,,rep_pi0/campaign_P2_correlation.csv
+2,"rep_pi05_s012: π0 x π0.5 scene failure fractions, task-centred Pearson","0.064 [ci -0.021, 0.141]","0.112 [ci 0.023, 0.192]",yes,,rep_pi05_s012/campaign_P4_correlation.csv
+2,"rep_pi05_s012: π0 x π0.5 scene failure fractions, Spearman (Fisher, within task)","0.078 [ci -0.009, 0.150]","0.122 [ci 0.047, 0.211]",yes,,rep_pi05_s012/campaign_P4_correlation.csv
+2,"rep_pi05: π0 x π0.5 scene failure fractions, task-centred Pearson","0.064 [ci -0.021, 0.141]","0.112 [ci 0.023, 0.192]",yes,,rep_pi05/campaign_P4_correlation.csv
+2,"rep_pi05: π0 x π0.5 scene failure fractions, Spearman (Fisher, within task)","0.078 [ci -0.009, 0.150]","0.122 [ci 0.047, 0.211]",yes,,rep_pi05/campaign_P4_correlation.csv
+2,"rep_decomp π0: STAC-Single all same-task pairs, q = 0.25, AUROC","64.1 [init 61.1, 67.4] [task 55.2, 72.1] (n_pairs 44538)","64.5 [init 61.2, 67.8] [task 55.9, 72.8] (n_pairs 44182)",yes,,rep_decomp/decomp_pi0.csv
+2,"rep_decomp π0: STAC-Single all same-task pairs, q = 0.5, AUROC","74.0 [init 70.9, 77.1] [task 63.8, 81.1] (n_pairs 28733)","74.1 [init 70.9, 77.4] [task 64.4, 81.2] (n_pairs 28505)",yes,,rep_decomp/decomp_pi0.csv
+2,"rep_decomp π0: STAC-Single inside one scene (matched pairs), q = 0.25, AUROC","60.0 [init 55.0, 64.7] [task 53.4, 67.0] (n_pairs 520)","59.5 [init 54.4, 64.2] [task 51.7, 67.2] (n_pairs 524)",yes,,rep_decomp/decomp_pi0.csv
+2,"rep_decomp π0: STAC-Single inside one scene (matched pairs), q = 0.5, AUROC","68.2 [init 62.8, 73.6] [task 57.1, 76.5] (n_pairs 346)","70.7 [init 65.0, 76.2] [task 61.4, 77.9] (n_pairs 351)",yes,,rep_decomp/decomp_pi0.csv
+2,"rep_decomp π0: STAC-Single (b)-(c) inside minus between scenes, q = 0.25, points","-4.2 [init -8.2, -0.5] [task -8.0, -0.1]","-5.0 [init -8.7, -1.2] [task -7.7, -2.3]",yes,,rep_decomp/decomp_pi0.csv
+2,"rep_decomp π0: STAC-Single (g) successes of mixed vs never-fail scenes, q = 0.25, AUROC","52.0 [init 46.7, 57.1] [task 49.4, 55.6] (n_pairs 11241)","49.3 [init 43.7, 54.9] [task 45.2, 53.0] (n_pairs 10866)",yes,,rep_decomp/decomp_pi0.csv
+2,"rep_decomp π0: STAC-Single (b)-(c) inside minus between scenes, q = 0.5, points","-5.9 [init -10.6, -1.4] [task -9.6, -2.6]","-3.5 [init -7.9, +0.8] [task -6.8, -0.8]",yes,init excl0- -> incl0,rep_decomp/decomp_pi0.csv
+2,"rep_decomp π0: STAC-Single (g) successes of mixed vs never-fail scenes, q = 0.5, AUROC","59.9 [init 52.4, 67.1] [task 58.9, 62.8] (n_pairs 4334)","51.6 [init 44.5, 58.6] [task 48.2, 56.3] (n_pairs 4072)",yes,,rep_decomp/decomp_pi0.csv
+2,"pi0_diag: baseline (campaign3b, seeds 0-2), success rate %",40.0,40.0,no,,pi0_diag/part3_variants.csv
+2,"pi0_diag: replan10, success rate %",51.0,51.0,no,,pi0_diag/part3_variants.csv
+2,"pi0_diag: replan50, success rate %",41.0,38.0,yes,,pi0_diag/part3_variants.csv
+2,"pi0_diag: fp32, success rate %",37.3,37.3,no,,pi0_diag/part3_variants.csv
+2,"pi0_diag: replan10 minus baseline, points",+11.0,+11.0,no,,pi0_diag/part3_variants.csv
+2,"pi0_diag: replan50 minus baseline, points",+1.0,-2.0,yes,SIGN reverses,pi0_diag/part3_variants.csv
+2,"pi0_diag: fp32 minus baseline, points",-11.8,-11.8,no,,pi0_diag/part3_variants.csv

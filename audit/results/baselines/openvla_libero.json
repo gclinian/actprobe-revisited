@@ -1,0 +1,50 @@
+[
+ {
+  "split": "allseen",
+  "run": "run_1",
+  "n_test": 93,
+  "n_fail": 41,
+  "stac_cumsum": 50.609756097560975,
+  "stac_perstep": 49.85928705440901
+ },
+ {
+  "split": "allseen",
+  "run": "run_2",
+  "n_test": 93,
+  "n_fail": 41,
+  "stac_cumsum": 43.48030018761726,
+  "stac_perstep": 45.1219512195122
+ },
+ {
+  "split": "allseen",
+  "run": "run_3",
+  "n_test": 93,
+  "n_fail": 41,
+  "stac_cumsum": 53.986866791744845,
+  "stac_perstep": 45.59099437148218
+ },
+ {
+  "split": "unseen",
+  "run": "run_1",
+  "n_test": 150,
+  "n_fail": 59,
+  "stac_cumsum": 68.20636990128516,
+  "stac_perstep": 66.15757124231699
+ },
+ {
+  "split": "unseen",
+  "run": "run_2",
+  "n_test": 150,
+  "n_fail": 59,
+  "stac_cumsum": 68.20636990128516,
+  "stac_perstep": 66.15757124231699
+ },
+ {
+  "split": "unseen",
+  "run": "run_3",
+  "n_test": 150,
+  "n_fail": 50,
+  "stac_cumsum": 49.32,
+  "stac_perstep": 46.12
+ }
+]

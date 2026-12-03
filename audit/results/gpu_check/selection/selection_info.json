@@ -1,0 +1,67 @@
+{
+ "built": "2026-11-19 15:09:04",
+ "pool_episodes": 1499,
+ "selected": 262,
+ "seed": 20261119,
+ "by": [
+  {
+   "gpu": "0",
+   "role": "failure",
+   "after": false,
+   "n": 31
+  },
+  {
+   "gpu": "0",
+   "role": "failure",
+   "after": true,
+   "n": 52
+  },
+  {
+   "gpu": "0",
+   "role": "success_sample",
+   "after": false,
+   "n": 44
+  },
+  {
+   "gpu": "0",
+   "role": "success_sample",
+   "after": true,
+   "n": 39
+  },
+  {
+   "gpu": "1",
+   "role": "failure",
+   "after": false,
+   "n": 18
+  },
+  {
+   "gpu": "1",
+   "role": "failure",
+   "after": true,
+   "n": 30
+  },
+  {
+   "gpu": "1",
+   "role": "success_sample",
+   "after": false,
+   "n": 27
+  },
+  {
+   "gpu": "1",
+   "role": "success_sample",
+   "after": true,
+   "n": 21
+  }
+ ],
+ "shortfalls": [],
+ "pool_by_gpu": {
+  "0": {
+   "n": 1069,
+   "failures": 83
+  },
+  "1": {
+   "n": 430,
+   "failures": 48
+  }
+ }
+}

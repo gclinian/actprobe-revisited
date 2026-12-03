@@ -1,0 +1,10 @@
+{
+ "name": "action_only",
+ "kind": "saved_ref",
+ "description": "ActProbe action-only (feat_only), saved val scores",
+ "saved": [
+  "feat_only",
+  "feat_only",
+  "ActProbe action-only (feat_only), saved val scores"
+ ]
+}

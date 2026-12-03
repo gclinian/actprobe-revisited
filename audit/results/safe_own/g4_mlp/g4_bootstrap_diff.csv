@@ -1,0 +1,17 @@
+config,split,bootstrap_over,metric,ci_lo,ci_hi,p_le_0,n_valid
+indep_pre_logits_mean,val_seen,rollout,pooled,-0.3120369334492792,-0.19676269689080209,1.0,2000
+indep_pre_logits_mean,val_seen,rollout,within,-0.08088560497827227,0.10597065501790742,0.4235,2000
+indep_pre_logits_mean,val_seen,task,pooled,-0.36865083182727376,-0.09127606654547891,1.0,2000
+indep_pre_logits_mean,val_seen,task,within,-0.10090369811945167,0.12721846106843435,0.385,2000
+indep_pre_logits_mean,val_unseen,rollout,pooled,-0.13413574923031793,-0.05276719212519415,1.0,2000
+indep_pre_logits_mean,val_unseen,rollout,within,-0.16089664142789326,0.02470721693297786,0.9245,2000
+indep_pre_logits_mean,val_unseen,task,pooled,-0.17213661114841597,0.06040120347069875,0.9205,2000
+indep_pre_logits_mean,val_unseen,task,within,-0.14745534486753362,0.028610260406152076,0.8995,2000
+indep_encoded_mean,val_seen,rollout,pooled,-0.34162753881538194,-0.22576883395830757,1.0,2000
+indep_encoded_mean,val_seen,rollout,within,-0.38446527414600723,-0.24127995123163232,1.0,2000
+indep_encoded_mean,val_seen,task,pooled,-0.43327226414469006,-0.14895229818552397,1.0,2000
+indep_encoded_mean,val_seen,task,within,-0.3807611351705224,-0.23055618131859043,1.0,2000
+indep_encoded_mean,val_unseen,rollout,pooled,-0.17121879253100827,-0.09448563787446151,1.0,2000
+indep_encoded_mean,val_unseen,rollout,within,-0.3090329248346034,-0.17237394262874034,1.0,2000
+indep_encoded_mean,val_unseen,task,pooled,-0.29089943066495355,-0.06892014925779819,1.0,2000
+indep_encoded_mean,val_unseen,task,within,-0.33892359459507077,-0.20414394451919615,1.0,2000

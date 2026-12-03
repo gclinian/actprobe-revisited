@@ -1,0 +1,41 @@
+{
+ "name": "m1_hs_pca_gbt",
+ "cls": "HSPCAGBT",
+ "module": "method.variants.m1_levels",
+ "direction": "M1",
+ "description": "hidden-state member (pi0.5 only): boosted trees on integrated PCA(16) of the per-call hidden state + its step-to-step change (+ change norm), task-balanced",
+ "config": {
+  "which": "hs",
+  "ops": [
+   "cum",
+   "mean",
+   "max",
+   "last",
+   "slope"
+  ],
+  "std": "none",
+  "k": 5.0,
+  "time_feats": true,
+  "learner": "gbt",
+  "loss": "balanced",
+  "l2": 1.0,
+  "max_rows": 40000,
+  "n_pairs": 60000,
+  "compose": "platt",
+  "K": 2,
+  "mono": false,
+  "gbt": {
+   "max_iter": 150,
+   "learning_rate": 0.05,
+   "max_leaf_nodes": 15,
+   "min_samples_leaf": 200,
+   "l2_regularization": 1.0
+  },
+  "k_pca": 16,
+  "hs_ops": [
+   "mean",
+   "max",
+   "last"
+  ]
+ }
+}

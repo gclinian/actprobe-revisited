@@ -1,0 +1,70 @@
+{
+ "built": "2026-11-21 14:00:39",
+ "episodes": 1522,
+ "per_group": {
+  "campaign": {
+   "success": 632,
+   "other": 45,
+   "grasp_fail": 547,
+   "lost_object": 55,
+   "undone": 15,
+   "articulation_fail": 29,
+   "misplace": 133,
+   "slow": 17,
+   "carry_no_place": 12,
+   "stall": 5,
+   "wrong_object": 7,
+   "no_engage": 3
+  },
+  "validation": {
+   "success": 8,
+   "articulation_fail": 2,
+   "misplace": 2,
+   "lost_object": 1,
+   "grasp_fail": 8,
+   "carry_no_place": 1
+  }
+ },
+ "successes_per_task_for_deadlines": {
+  "campaign": {
+   "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_mok": 118,
+   "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_": 109,
+   "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_t": 81,
+   "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove": 43,
+   "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_an": 37,
+   "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_an": 34,
+   "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box": 65,
+   "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left": 32,
+   "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plat": 23,
+   "STUDY_SCENE1_pick_up_the_book_and_place_it_in_th": 90
+  },
+  "validation": {
+   "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_mok": 2,
+   "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_": 1,
+   "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_t": 0,
+   "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove": 1,
+   "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_an": 0,
+   "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_an": 0,
+   "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box": 0,
+   "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left": 1,
+   "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plat": 1,
+   "STUDY_SCENE1_pick_up_the_book_and_place_it_in_th": 2
+  }
+ },
+ "type_disagreements_own_vs_smolvla_stats": 0,
+ "type_disagreement_pairs": {},
+ "replay_cond_mismatch_steps": 23,
+ "replay_episodes_with_cond_mismatch": 22,
+ "replay_pred_errors": 0,
+ "replay_min_touch_agree": 0.971,
+ "label_success_vs_record": 0,
+ "call_rate_check": {
+  "episodes": 1522,
+  "fields_changed_when_n_calls_doubled": {
+   "n_calls": 1522,
+   "timeline.n_calls": 1522
+  }
+ },
+ "timeline_version": "3-9f9fd64f15",
+ "rules_module": "src/apdata/events.py"
+}

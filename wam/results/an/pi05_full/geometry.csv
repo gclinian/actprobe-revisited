@@ -1,0 +1,2 @@
+tag,policy,H,s,overlap,tce_defined,overlap_fraction,action_dim,n_episodes,n_fail,success_rate,calls_mean,calls_mean_fail,calls_mean_succ,env_steps_mean,env_steps_source,max_env_steps
+pi05_full,"pi0.5 (lerobot/pi05_libero_finetuned_v044, LeRobot 0.7.0, bf16), earlier run 2026-11-17-actprobe, all 1,500 campaign-6 keys, one good-GPU rollout per key",50,5,45,True,0.9,7,1500,141,0.906,56.08,100,51.5232,278.564,recorded,500

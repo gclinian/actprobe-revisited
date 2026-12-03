@@ -1,0 +1,80 @@
+{
+  "_comment": "Paraphrase set v2, hand-written by the research lead on 2026-11-18 00:15 before any rollout or judge score on them exists. Disjoint from the round-1 evaluation templates ('put the {o} into the basket', 'grab the {o} and drop it in the basket', 'put the black bowl {loc} onto the plate', 'move the black bowl {loc} to the plate'). Some templates share a rewrite form with the judge-calibration rules in semgate_calib.py (e.g. 'place the X ...', 'take the X and ...'); the round-3 judge uses a fixed threshold of 0.5 with no calibration, so nothing is tuned on them. {o} = object name, {loc} = location phrase of the training instruction, {loc_is} = the same phrase made grammatical after 'that is' (see loc_is_overrides).",
+  "object": {
+    "pattern": "pick up the (.+) and place it in the basket",
+    "templates": [
+      "place the {o} in the basket",
+      "take the {o} and put it in the basket",
+      "I need the {o} in the basket",
+      "bring the {o} over to the basket and put it inside",
+      "could you put the {o} inside the basket",
+      "the {o} goes in the basket"
+    ]
+  },
+  "spatial": {
+    "pattern": "pick up the black bowl (.+) and place it on the plate",
+    "templates": [
+      "take the black bowl {loc} and set it on the plate",
+      "place the black bowl that is {loc_is} on the plate",
+      "the black bowl {loc} should go on the plate",
+      "lift the black bowl {loc} and put it down on the plate",
+      "find the black bowl {loc} and place it on the plate",
+      "there is a black bowl {loc_is}; put that bowl on the plate"
+    ],
+    "loc_is_overrides": {
+      "from table center": "at the table center"
+    }
+  },
+  "goal": {
+    "open the middle drawer of the cabinet": [
+      "pull the middle drawer of the cabinet open",
+      "slide open the cabinet's middle drawer",
+      "the middle drawer of the cabinet should be open"
+    ],
+    "put the bowl on the stove": [
+      "place the bowl on the stove",
+      "set the bowl down on the stove",
+      "the bowl should go on the stove"
+    ],
+    "put the wine bottle on top of the cabinet": [
+      "place the wine bottle on top of the cabinet",
+      "set the wine bottle on the cabinet top",
+      "the wine bottle should go on top of the cabinet"
+    ],
+    "open the top drawer and put the bowl inside": [
+      "pull open the top drawer and place the bowl in it",
+      "open the top drawer, then put the bowl in that drawer",
+      "the bowl should end up inside the top drawer, which you need to open first"
+    ],
+    "put the bowl on top of the cabinet": [
+      "place the bowl on top of the cabinet",
+      "set the bowl on the cabinet top",
+      "the bowl should go on top of the cabinet"
+    ],
+    "push the plate to the front of the stove": [
+      "slide the plate to the front of the stove",
+      "move the plate in front of the stove by pushing it",
+      "push the plate so that it ends up in front of the stove"
+    ],
+    "put the cream cheese in the bowl": [
+      "place the cream cheese in the bowl",
+      "drop the cream cheese into the bowl",
+      "the cream cheese goes in the bowl"
+    ],
+    "turn on the stove": [
+      "switch on the stove",
+      "switch the stove on",
+      "the stove should be turned on"
+    ],
+    "put the bowl on the plate": [
+      "place the bowl on the plate",
+      "set the bowl on the plate",
+      "the bowl should go on the plate"
+    ],
+    "put the wine bottle on the rack": [
+      "place the wine bottle on the rack",
+      "set the wine bottle on the wine rack",
+      "the wine bottle goes on the rack"
+    ]
+  }
+}

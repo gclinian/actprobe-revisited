@@ -1,0 +1,16 @@
+{
+ "name": "d2_ph_task",
+ "cls": "PageHinkley",
+ "module": "method.variants.stats",
+ "direction": "D2",
+ "description": "Page-Hinkley (delta 0.25) of the per-task standardised chunk error",
+ "config": {
+  "compose": "platt",
+  "ref": "task",
+  "k": 5.0,
+  "cols": [
+   "tce"
+  ],
+  "delta": 0.25
+ }
+}

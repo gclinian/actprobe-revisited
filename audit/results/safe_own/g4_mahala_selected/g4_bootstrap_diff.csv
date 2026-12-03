@@ -1,0 +1,9 @@
+config,split,bootstrap_over,metric,ci_lo,ci_hi,p_le_0,n_valid
+embed-mahala_pre_logits_mean_cumsumfalse,val_seen,rollout,pooled,0.056616342801593514,0.14223333797377008,0.0,2000
+embed-mahala_pre_logits_mean_cumsumfalse,val_seen,rollout,within,-0.04775537458314757,0.1122538664041573,0.206,2000
+embed-mahala_pre_logits_mean_cumsumfalse,val_seen,task,pooled,0.04203270119596803,0.16800520794906357,0.0005,2000
+embed-mahala_pre_logits_mean_cumsumfalse,val_seen,task,within,-0.03841983562303115,0.11944855478511329,0.1755,2000
+embed-mahala_pre_logits_mean_cumsumfalse,val_unseen,rollout,pooled,0.022003124773069795,0.10548537265968455,0.002,2000
+embed-mahala_pre_logits_mean_cumsumfalse,val_unseen,rollout,within,-0.1772510664666724,0.014344553350265146,0.947,2000
+embed-mahala_pre_logits_mean_cumsumfalse,val_unseen,task,pooled,-0.11111688545412535,0.13002476845828395,0.199,2000
+embed-mahala_pre_logits_mean_cumsumfalse,val_unseen,task,within,-0.18508113010977023,0.07605796265590081,0.8465,2000

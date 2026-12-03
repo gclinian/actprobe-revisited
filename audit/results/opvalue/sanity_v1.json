@@ -1,0 +1,1104 @@
+{
+ "sanity": {
+  "pi0_libero": {
+   "timer_violations": {
+    "seen_0|0.01": {
+     "n_aborted": 21,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_1|0.01": {
+     "n_aborted": 22,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_2|0.01": {
+     "n_aborted": 19,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_3|0.01": {
+     "n_aborted": 22,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_4|0.01": {
+     "n_aborted": 24,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_0|0.02": {
+     "n_aborted": 21,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_1|0.02": {
+     "n_aborted": 23,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_2|0.02": {
+     "n_aborted": 19,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_3|0.02": {
+     "n_aborted": 23,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_4|0.02": {
+     "n_aborted": 25,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_0|0.05": {
+     "n_aborted": 23,
+     "n_violations": 10,
+     "n_violations_nonfallback": 0
+    },
+    "seen_1|0.05": {
+     "n_aborted": 23,
+     "n_violations": 10,
+     "n_violations_nonfallback": 0
+    },
+    "seen_2|0.05": {
+     "n_aborted": 25,
+     "n_violations": 10,
+     "n_violations_nonfallback": 0
+    },
+    "seen_3|0.05": {
+     "n_aborted": 30,
+     "n_violations": 10,
+     "n_violations_nonfallback": 0
+    },
+    "seen_4|0.05": {
+     "n_aborted": 27,
+     "n_violations": 10,
+     "n_violations_nonfallback": 0
+    },
+    "seen_0|0.1": {
+     "n_aborted": 25,
+     "n_violations": 10,
+     "n_violations_nonfallback": 0
+    },
+    "seen_1|0.1": {
+     "n_aborted": 31,
+     "n_violations": 10,
+     "n_violations_nonfallback": 0
+    },
+    "seen_2|0.1": {
+     "n_aborted": 27,
+     "n_violations": 10,
+     "n_violations_nonfallback": 0
+    },
+    "seen_3|0.1": {
+     "n_aborted": 36,
+     "n_violations": 10,
+     "n_violations_nonfallback": 0
+    },
+    "seen_4|0.1": {
+     "n_aborted": 31,
+     "n_violations": 10,
+     "n_violations_nonfallback": 0
+    },
+    "seen_0|0.15": {
+     "n_aborted": 28,
+     "n_violations": 10,
+     "n_violations_nonfallback": 0
+    },
+    "seen_1|0.15": {
+     "n_aborted": 36,
+     "n_violations": 10,
+     "n_violations_nonfallback": 0
+    },
+    "seen_2|0.15": {
+     "n_aborted": 30,
+     "n_violations": 10,
+     "n_violations_nonfallback": 0
+    },
+    "seen_3|0.15": {
+     "n_aborted": 39,
+     "n_violations": 10,
+     "n_violations_nonfallback": 0
+    },
+    "seen_4|0.15": {
+     "n_aborted": 32,
+     "n_violations": 10,
+     "n_violations_nonfallback": 0
+    },
+    "seen_0|0.2": {
+     "n_aborted": 36,
+     "n_violations": 10,
+     "n_violations_nonfallback": 0
+    },
+    "seen_1|0.2": {
+     "n_aborted": 39,
+     "n_violations": 10,
+     "n_violations_nonfallback": 0
+    },
+    "seen_2|0.2": {
+     "n_aborted": 33,
+     "n_violations": 10,
+     "n_violations_nonfallback": 0
+    },
+    "seen_3|0.2": {
+     "n_aborted": 40,
+     "n_violations": 10,
+     "n_violations_nonfallback": 0
+    },
+    "seen_4|0.2": {
+     "n_aborted": 32,
+     "n_violations": 10,
+     "n_violations_nonfallback": 0
+    },
+    "seen_0|0.3": {
+     "n_aborted": 47,
+     "n_violations": 10,
+     "n_violations_nonfallback": 0
+    },
+    "seen_1|0.3": {
+     "n_aborted": 45,
+     "n_violations": 10,
+     "n_violations_nonfallback": 0
+    },
+    "seen_2|0.3": {
+     "n_aborted": 39,
+     "n_violations": 10,
+     "n_violations_nonfallback": 0
+    },
+    "seen_3|0.3": {
+     "n_aborted": 44,
+     "n_violations": 10,
+     "n_violations_nonfallback": 0
+    },
+    "seen_4|0.3": {
+     "n_aborted": 43,
+     "n_violations": 10,
+     "n_violations_nonfallback": 0
+    }
+   }
+  },
+  "openvla_libero": {
+   "timer_violations": {
+    "seen_0|0.01": {
+     "n_aborted": 42,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_1|0.01": {
+     "n_aborted": 43,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_2|0.01": {
+     "n_aborted": 43,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_3|0.01": {
+     "n_aborted": 47,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_4|0.01": {
+     "n_aborted": 45,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_0|0.02": {
+     "n_aborted": 42,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_1|0.02": {
+     "n_aborted": 43,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_2|0.02": {
+     "n_aborted": 43,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_3|0.02": {
+     "n_aborted": 47,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_4|0.02": {
+     "n_aborted": 45,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_0|0.05": {
+     "n_aborted": 44,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_1|0.05": {
+     "n_aborted": 43,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_2|0.05": {
+     "n_aborted": 46,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_3|0.05": {
+     "n_aborted": 50,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_4|0.05": {
+     "n_aborted": 46,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_0|0.1": {
+     "n_aborted": 44,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_1|0.1": {
+     "n_aborted": 48,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_2|0.1": {
+     "n_aborted": 47,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_3|0.1": {
+     "n_aborted": 57,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_4|0.1": {
+     "n_aborted": 47,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_0|0.15": {
+     "n_aborted": 45,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_1|0.15": {
+     "n_aborted": 50,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_2|0.15": {
+     "n_aborted": 51,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_3|0.15": {
+     "n_aborted": 59,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_4|0.15": {
+     "n_aborted": 49,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_0|0.2": {
+     "n_aborted": 47,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_1|0.2": {
+     "n_aborted": 55,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_2|0.2": {
+     "n_aborted": 53,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_3|0.2": {
+     "n_aborted": 62,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_4|0.2": {
+     "n_aborted": 54,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_0|0.3": {
+     "n_aborted": 53,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_1|0.3": {
+     "n_aborted": 59,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_2|0.3": {
+     "n_aborted": 59,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_3|0.3": {
+     "n_aborted": 66,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_4|0.3": {
+     "n_aborted": 64,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    }
+   }
+  },
+  "groot_robocasa": {
+   "timer_violations": {
+    "seen_0|0.01": {
+     "n_aborted": 293,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_1|0.01": {
+     "n_aborted": 296,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_2|0.01": {
+     "n_aborted": 281,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_3|0.01": {
+     "n_aborted": 280,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_4|0.01": {
+     "n_aborted": 308,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_0|0.02": {
+     "n_aborted": 316,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_1|0.02": {
+     "n_aborted": 319,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_2|0.02": {
+     "n_aborted": 298,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_3|0.02": {
+     "n_aborted": 299,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_4|0.02": {
+     "n_aborted": 319,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_0|0.05": {
+     "n_aborted": 330,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_1|0.05": {
+     "n_aborted": 331,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_2|0.05": {
+     "n_aborted": 313,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_3|0.05": {
+     "n_aborted": 314,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_4|0.05": {
+     "n_aborted": 332,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_0|0.1": {
+     "n_aborted": 359,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_1|0.1": {
+     "n_aborted": 381,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_2|0.1": {
+     "n_aborted": 354,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_3|0.1": {
+     "n_aborted": 335,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_4|0.1": {
+     "n_aborted": 364,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_0|0.15": {
+     "n_aborted": 409,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_1|0.15": {
+     "n_aborted": 406,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_2|0.15": {
+     "n_aborted": 381,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_3|0.15": {
+     "n_aborted": 378,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_4|0.15": {
+     "n_aborted": 381,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_0|0.2": {
+     "n_aborted": 445,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_1|0.2": {
+     "n_aborted": 432,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_2|0.2": {
+     "n_aborted": 406,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_3|0.2": {
+     "n_aborted": 403,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_4|0.2": {
+     "n_aborted": 431,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_0|0.3": {
+     "n_aborted": 474,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_1|0.3": {
+     "n_aborted": 500,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_2|0.3": {
+     "n_aborted": 446,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_3|0.3": {
+     "n_aborted": 445,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_4|0.3": {
+     "n_aborted": 486,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    }
+   }
+  },
+  "pi05_robocasa": {
+   "timer_violations": {
+    "seen_0|0.01": {
+     "n_aborted": 36,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_1|0.01": {
+     "n_aborted": 41,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_2|0.01": {
+     "n_aborted": 40,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_3|0.01": {
+     "n_aborted": 38,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_4|0.01": {
+     "n_aborted": 30,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_0|0.02": {
+     "n_aborted": 36,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_1|0.02": {
+     "n_aborted": 41,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_2|0.02": {
+     "n_aborted": 40,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_3|0.02": {
+     "n_aborted": 38,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_4|0.02": {
+     "n_aborted": 30,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_0|0.05": {
+     "n_aborted": 47,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_1|0.05": {
+     "n_aborted": 50,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_2|0.05": {
+     "n_aborted": 50,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_3|0.05": {
+     "n_aborted": 48,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_4|0.05": {
+     "n_aborted": 42,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_0|0.1": {
+     "n_aborted": 56,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_1|0.1": {
+     "n_aborted": 63,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_2|0.1": {
+     "n_aborted": 55,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_3|0.1": {
+     "n_aborted": 55,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_4|0.1": {
+     "n_aborted": 54,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_0|0.15": {
+     "n_aborted": 64,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_1|0.15": {
+     "n_aborted": 69,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_2|0.15": {
+     "n_aborted": 63,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_3|0.15": {
+     "n_aborted": 60,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_4|0.15": {
+     "n_aborted": 58,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_0|0.2": {
+     "n_aborted": 68,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_1|0.2": {
+     "n_aborted": 77,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_2|0.2": {
+     "n_aborted": 67,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_3|0.2": {
+     "n_aborted": 69,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_4|0.2": {
+     "n_aborted": 62,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_0|0.3": {
+     "n_aborted": 85,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_1|0.3": {
+     "n_aborted": 86,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_2|0.3": {
+     "n_aborted": 83,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_3|0.3": {
+     "n_aborted": 90,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_4|0.3": {
+     "n_aborted": 81,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    }
+   }
+  },
+  "pi05_robocasa_multistage": {
+   "timer_violations": {
+    "seen_0|0.01": {
+     "n_aborted": 28,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_1|0.01": {
+     "n_aborted": 18,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_2|0.01": {
+     "n_aborted": 23,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_3|0.01": {
+     "n_aborted": 20,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_4|0.01": {
+     "n_aborted": 20,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_0|0.02": {
+     "n_aborted": 28,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_1|0.02": {
+     "n_aborted": 18,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_2|0.02": {
+     "n_aborted": 23,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_3|0.02": {
+     "n_aborted": 20,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_4|0.02": {
+     "n_aborted": 20,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_0|0.05": {
+     "n_aborted": 28,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_1|0.05": {
+     "n_aborted": 22,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_2|0.05": {
+     "n_aborted": 26,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_3|0.05": {
+     "n_aborted": 23,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_4|0.05": {
+     "n_aborted": 23,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_0|0.1": {
+     "n_aborted": 29,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_1|0.1": {
+     "n_aborted": 26,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_2|0.1": {
+     "n_aborted": 27,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_3|0.1": {
+     "n_aborted": 28,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_4|0.1": {
+     "n_aborted": 25,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_0|0.15": {
+     "n_aborted": 34,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_1|0.15": {
+     "n_aborted": 30,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_2|0.15": {
+     "n_aborted": 27,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_3|0.15": {
+     "n_aborted": 28,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_4|0.15": {
+     "n_aborted": 25,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_0|0.2": {
+     "n_aborted": 34,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_1|0.2": {
+     "n_aborted": 32,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_2|0.2": {
+     "n_aborted": 30,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_3|0.2": {
+     "n_aborted": 31,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_4|0.2": {
+     "n_aborted": 25,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_0|0.3": {
+     "n_aborted": 34,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_1|0.3": {
+     "n_aborted": 36,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_2|0.3": {
+     "n_aborted": 31,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_3|0.3": {
+     "n_aborted": 32,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    },
+    "seen_4|0.3": {
+     "n_aborted": 25,
+     "n_violations": 0,
+     "n_violations_nonfallback": 0
+    }
+   }
+  }
+ },
+ "counts": {
+  "pi0_libero": {
+   "setting": "pi0_libero",
+   "n_episodes": 500,
+   "n_fail": 134,
+   "n_tasks": 10,
+   "mean_len_succ": 51.23497267759563,
+   "mean_len_fail": 91.82835820895522,
+   "n_test_total": 500,
+   "n_test_fail": 134,
+   "test_ids_unique": 500,
+   "fail_time_share": 0.39620697427311075,
+   "n_gate_cuts": 17,
+   "kinds": {
+    "full": [
+     "probe",
+     [
+      "seed0",
+      "seed1",
+      "seed2"
+     ]
+    ],
+    "feat_only": [
+     "probe",
+     [
+      "seed0",
+      "seed1",
+      "seed2"
+     ]
+    ],
+    "stac_cumsum": [
+     "det",
+     [
+      "det"
+     ]
+    ]
+   }
+  },
+  "openvla_libero": {
+   "setting": "openvla_libero",
+   "n_episodes": 500,
+   "n_fail": 212,
+   "n_tasks": 10,
+   "mean_len_succ": 286.62847222222223,
+   "mean_len_fail": 520.0,
+   "n_test_total": 500,
+   "n_test_fail": 212,
+   "test_ids_unique": 500,
+   "fail_time_share": 0.5718168567708739,
+   "n_gate_cuts": 12,
+   "kinds": {
+    "full": [
+     "probe",
+     [
+      "seed0",
+      "seed1",
+      "seed2"
+     ]
+    ],
+    "feat_only": [
+     "probe",
+     [
+      "seed0",
+      "seed1",
+      "seed2"
+     ]
+    ],
+    "stac_cumsum": [
+     "det",
+     [
+      "det"
+     ]
+    ]
+   }
+  },
+  "groot_robocasa": {
+   "setting": "groot_robocasa",
+   "n_episodes": 4390,
+   "n_fail": 1592,
+   "n_tasks": 22,
+   "mean_len_succ": 36.367047891350964,
+   "mean_len_fail": 90.0,
+   "n_test_total": 4390,
+   "n_test_fail": 1592,
+   "test_ids_unique": 4390,
+   "fail_time_share": 0.5847327932744302,
+   "n_gate_cuts": 33,
+   "kinds": {
+    "full": [
+     "probe",
+     [
+      "seed0",
+      "seed1",
+      "seed2"
+     ]
+    ],
+    "feat_only": [
+     "probe",
+     [
+      "seed0",
+      "seed1",
+      "seed2"
+     ]
+    ],
+    "stac_cumsum": [
+     "det",
+     [
+      "det"
+     ]
+    ]
+   }
+  },
+  "pi05_robocasa": {
+   "setting": "pi05_robocasa",
+   "n_episodes": 1197,
+   "n_fail": 214,
+   "n_tasks": 24,
+   "mean_len_succ": 14.019328585961343,
+   "mean_len_fail": 26.22429906542056,
+   "n_test_total": 1197,
+   "n_test_fail": 214,
+   "test_ids_unique": 1197,
+   "fail_time_share": 0.2893827669777755,
+   "n_gate_cuts": 17,
+   "kinds": {
+    "full": [
+     "probe",
+     [
+      "seed0",
+      "seed1",
+      "seed2"
+     ]
+    ],
+    "feat_only": [
+     "probe",
+     [
+      "seed0",
+      "seed1",
+      "seed2"
+     ]
+    ],
+    "stac_cumsum": [
+     "det",
+     [
+      "det"
+     ]
+    ]
+   }
+  },
+  "pi05_robocasa_multistage": {
+   "setting": "pi05_robocasa_multistage",
+   "n_episodes": 250,
+   "n_fail": 128,
+   "n_tasks": 5,
+   "mean_len_succ": 39.71311475409836,
+   "mean_len_fail": 76.0546875,
+   "n_test_total": 250,
+   "n_test_fail": 128,
+   "test_ids_unique": 250,
+   "fail_time_share": 0.6676954732510288,
+   "n_gate_cuts": 9,
+   "kinds": {
+    "full": [
+     "probe",
+     [
+      "seed0",
+      "seed1",
+      "seed2"
+     ]
+    ],
+    "feat_only": [
+     "probe",
+     [
+      "seed0",
+      "seed1",
+      "seed2"
+     ]
+    ],
+    "stac_cumsum": [
+     "det",
+     [
+      "det"
+     ]
+    ]
+   }
+  }
+ },
+ "check_iii": {
+  "cell": "pi0_libero:stac_cumsum:0.15",
+  "independent": {
+   "succ_lost": 0.1448087431693989,
+   "fail_saved": 0.38748476229175133,
+   "n_succ_lost": 53,
+   "n_succ": 366,
+   "fail_time_saved": 4768.0,
+   "fail_time_total": 12305.0
+  },
+  "analysis": {
+   "succ_lost": 0.1448087431693989,
+   "fail_saved": 0.38748476229175133,
+   "n_succ_lost": 53,
+   "fail_time_saved": 4768.0
+  },
+  "match": true
+ }
+}

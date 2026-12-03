@@ -1,0 +1,205 @@
+file,row,col,before,after,zero_before,zero_after,flips,difference
+D2_cross.csv,scope=KITCHEN/STUDY (5 tasks),disagree_diff_seed_init,"[0.143, 0.218]","[0.1596666666666667, 0.22400000000000003]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=KITCHEN/STUDY (5 tasks),disagree_diff_seed_minus_among_init,"[0.0178, 0.08859999999999998]","[0.03319666666666666, 0.09580999999999995]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=KITCHEN/STUDY (5 tasks),disagree_diff_seed_minus_among_task,"[0.013999999999999997, 0.0875]","[0.020165277777777775, 0.09733333333333333]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=KITCHEN/STUDY (5 tasks),disagree_diff_seed_task,"[0.0825, 0.2779642857142856]","[0.07833333333333335, 0.3043333333333333]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=KITCHEN/STUDY (5 tasks),disagree_original_among_init,"[0.1024, 0.15279999999999996]","[0.10237999999999998, 0.15200000000000002]",excludes 0,excludes 0,False,False
+D2_cross.csv,scope=KITCHEN/STUDY (5 tasks),disagree_same_seed_init,"[0.12, 0.208]","[0.15866666666666668, 0.2280333333333332]",excludes 0,excludes 0,False,False
+D2_cross.csv,scope=KITCHEN/STUDY (5 tasks),disagree_same_seed_task,"[0.068, 0.26666666666666666]","[0.0883333333333333, 0.3]",excludes 0,excludes 0,False,False
+D2_cross.csv,scope=KITCHEN/STUDY (5 tasks),icc_cross_diff_seed_init,"[0.16229164333297683, 0.4179024330784034]","[0.13569445070316946, 0.37370237297758024]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=KITCHEN/STUDY (5 tasks),icc_cross_diff_seed_task,"[0.1799157921196506, 0.36303440333957093]","[0.21195768555398523, 0.33739036414040235]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=KITCHEN/STUDY (5 tasks),icc_cross_same_seed_init,"[0.15856857407018687, 0.4961055241704834]","[0.12494290602947647, 0.37656965521857]",excludes 0,excludes 0,False,False
+D2_cross.csv,scope=KITCHEN/STUDY (5 tasks),icc_diff_seed_minus_among_init,"[-0.34994820838957763, -0.10028174161089703]","[-0.372310476082818, -0.14863552634912156]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=KITCHEN/STUDY (5 tasks),icc_diff_seed_minus_among_task,"[-0.39162936533480597, -0.09328688691335202]","[-0.36581749778055106, -0.1454670553450081]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=KITCHEN/STUDY (5 tasks),icc_original_among_init,"[0.41461080015567514, 0.6027541580687507]","[0.4164792258975893, 0.6041503513586884]",excludes 0,excludes 0,False,False
+D2_cross.csv,scope=KITCHEN_SCENE3_turn_on_the_stove_and_put_the_mok,disagree_diff_seed_init,"[0.07, 0.255]","[0.07833333333333332, 0.215]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=KITCHEN_SCENE3_turn_on_the_stove_and_put_the_mok,disagree_diff_seed_minus_among_init,"[0.012, 0.19502499999999987]","[0.019999999999999997, 0.1573333333333333]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=KITCHEN_SCENE3_turn_on_the_stove_and_put_the_mok,disagree_diff_seed_minus_among_task,"[0.1, 0.1]","[0.085, 0.085]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=KITCHEN_SCENE3_turn_on_the_stove_and_put_the_mok,disagree_diff_seed_task,"[0.16, 0.16]","[0.145, 0.14500000000000002]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=KITCHEN_SCENE3_turn_on_the_stove_and_put_the_mok,disagree_same_seed_init,"[0.06, 0.26]","[0.08666666666666666, 0.22666666666666668]",excludes 0,excludes 0,False,False
+D2_cross.csv,scope=KITCHEN_SCENE3_turn_on_the_stove_and_put_the_mok,disagree_same_seed_task,"[0.16, 0.16]","[0.1533333333333333, 0.15333333333333332]",excludes 0,excludes 0,False,False
+D2_cross.csv,scope=KITCHEN_SCENE3_turn_on_the_stove_and_put_the_mok,icc_cross_diff_seed_init,"[-0.12475548793740492, 0.4746358760523944]","[-0.1129618601821528, 0.467449495731706]",includes 0,includes 0,False,True
+D2_cross.csv,scope=KITCHEN_SCENE3_turn_on_the_stove_and_put_the_mok,icc_cross_diff_seed_task,"[0.11286347954657465, 0.11286347954657468]","[0.13639070875521145, 0.13639070875521145]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=KITCHEN_SCENE3_turn_on_the_stove_and_put_the_mok,icc_cross_same_seed_init,"[-0.13636363636363635, 0.48927477017364646]","[-0.11940298507462685, 0.45015591142117223]",includes 0,includes 0,False,False
+D2_cross.csv,scope=KITCHEN_SCENE3_turn_on_the_stove_and_put_the_mok,icc_diff_seed_minus_among_init,"[-0.8172417949311387, -0.1305728569539925]","[-0.8101053836508327, -0.12482014520427728]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=KITCHEN_SCENE3_turn_on_the_stove_and_put_the_mok,icc_diff_seed_minus_among_task,"[-0.4795278248012515, -0.4795278248012513]","[-0.45600059559261474, -0.4560005955926145]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_,disagree_diff_seed_init,"[0.005, 0.07]","[0.005, 0.04333333333333333]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_,disagree_diff_seed_minus_among_init,"[-0.03300000000000001, 0.013999999999999999]","[-0.03566666666666667, -0.004333333333333335]",includes 0,excludes 0,True,True
+D2_cross.csv,scope=KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_,disagree_diff_seed_minus_among_task,"[-0.010000000000000005, -0.010000000000000002]","[-0.01833333333333334, -0.018333333333333337]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_,disagree_diff_seed_task,"[0.03, 0.03]","[0.021666666666666664, 0.021666666666666667]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_,disagree_same_seed_init,"[0.0, 0.1]","[0.006666666666666666, 0.07333333333333333]",includes 0,excludes 0,True,False
+D2_cross.csv,scope=KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_,disagree_same_seed_task,"[0.04, 0.04]","[0.03333333333333333, 0.03333333333333333]",excludes 0,excludes 0,False,False
+D2_cross.csv,scope=KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_,icc_cross_diff_seed_init,"[-0.01951899616591146, 0.0206361146798294]","[-0.012177763719753286, 0.7155517432339233]",includes 0,includes 0,False,True
+D2_cross.csv,scope=KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_,icc_cross_diff_seed_task,"[-0.0059612518628912045, -0.005961251862891197]","[0.5075757575757576, 0.5075757575757577]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_,icc_cross_same_seed_init,"[-0.05263157894736843, -0.0101010101010101]","[-0.01694915254237289, 0.48630136986301364]",excludes 0,includes 0,True,False
+D2_cross.csv,scope=KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_,icc_diff_seed_minus_among_init,"[-0.662864067027794, 0.03774805867126835]","[0.002764499801458653, 0.18000725487230634]",includes 0,excludes 0,True,True
+D2_cross.csv,scope=KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_,icc_diff_seed_minus_among_task,"[-0.3603000948380977, -0.3603000948380977]","[0.15323691460055106, 0.15323691460055117]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_t,disagree_diff_seed_init,"[0.185, 0.38512499999999933]","[0.21833333333333332, 0.3883749999999998]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_t,disagree_diff_seed_minus_among_init,"[-0.003024999999999999, 0.198]","[0.02130833333333334, 0.2080166666666666]",includes 0,excludes 0,True,True
+D2_cross.csv,scope=KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_t,disagree_diff_seed_minus_among_task,"[0.093, 0.09300000000000004]","[0.10966666666666666, 0.10966666666666666]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_t,disagree_diff_seed_task,"[0.285, 0.285]","[0.3016666666666667, 0.3016666666666667]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_t,disagree_same_seed_init,"[0.12, 0.36]","[0.20666666666666667, 0.39333333333333337]",excludes 0,excludes 0,False,False
+D2_cross.csv,scope=KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_t,disagree_same_seed_task,"[0.24, 0.24]","[0.3, 0.3]",excludes 0,excludes 0,False,False
+D2_cross.csv,scope=KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_t,icc_cross_diff_seed_init,"[0.049445955557019, 0.5234106114446637]","[0.00152476812059003, 0.459731250542087]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_t,icc_cross_diff_seed_task,"[0.2946514505706036, 0.2946514505706036]","[0.24299456294437477, 0.2429945629443748]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_t,icc_cross_same_seed_init,"[0.025341130604288494, 0.6326314616755779]","[-0.0069366748713358736, 0.4630369310095956]",excludes 0,includes 0,True,False
+D2_cross.csv,scope=KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_t,icc_diff_seed_minus_among_init,"[-0.5480855879520984, -0.03632270210645946]","[-0.5830306650928655, -0.10055777314071454]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_t,icc_diff_seed_minus_among_task,"[-0.2775410627983804, -0.2775410627983803]","[-0.3291979504246092, -0.32919795042460914]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,disagree_diff_seed_init,"[0.22, 0.405]","[0.2832916666666666, 0.43666666666666665]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,disagree_diff_seed_minus_among_init,"[-0.05502500000000002, 0.11802499999999985]","[0.00464166666666666, 0.15767499999999995]",includes 0,excludes 0,True,True
+D2_cross.csv,scope=KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,disagree_diff_seed_minus_among_task,"[0.025999999999999995, 0.026000000000000002]","[0.07433333333333335, 0.07433333333333335]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,disagree_diff_seed_task,"[0.31, 0.31]","[0.3583333333333332, 0.35833333333333334]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,disagree_original_among_init,"[0.21599999999999997, 0.35600000000000004]","[0.21589999999999998, 0.3559999999999999]",excludes 0,excludes 0,False,False
+D2_cross.csv,scope=KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,disagree_same_seed_init,"[0.2, 0.46]","[0.2533333333333333, 0.43999999999999995]",excludes 0,excludes 0,False,False
+D2_cross.csv,scope=KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,disagree_same_seed_task,"[0.32, 0.32]","[0.3466666666666667, 0.34666666666666673]",excludes 0,excludes 0,False,False
+D2_cross.csv,scope=KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,icc_cross_diff_seed_init,"[0.1619829297613322, 0.540577847793947]","[0.10451537849916924, 0.41311515922049613]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,icc_cross_diff_seed_task,"[0.36417502278942565, 0.36417502278942565]","[0.26824079982982346, 0.26824079982982346]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,icc_cross_same_seed_init,"[0.07652680964603888, 0.5993589743589743]","[0.11111111111111138, 0.4797976661929138]",excludes 0,excludes 0,False,False
+D2_cross.csv,scope=KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,icc_diff_seed_minus_among_init,"[-0.2580407677904957, 0.10009323960532387]","[-0.330232898919981, -0.010990540067913572]",includes 0,excludes 0,True,True
+D2_cross.csv,scope=KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,icc_diff_seed_minus_among_task,"[-0.06339205667393866, -0.0633920566739386]","[-0.1601005850333005, -0.16010058503330044]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,icc_original_among_init,"[0.2743538537852152, 0.563997825632859]","[0.274290225340915, 0.5646432056804414]",excludes 0,excludes 0,False,False
+D2_cross.csv,scope=LIVING_ROOM (5 tasks),disagree_diff_seed_init,"[0.3136, 0.3984200000000001]","[0.2973266666666668, 0.36747333333333354]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=LIVING_ROOM (5 tasks),disagree_diff_seed_minus_among_init,"[0.07733333333333337, 0.1685333333333334]","[0.06560000000000002, 0.13813333333333336]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=LIVING_ROOM (5 tasks),disagree_diff_seed_minus_among_task,"[0.06622222222222225, 0.18533333333333335]","[0.06388888888888891, 0.14333333333333337]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=LIVING_ROOM (5 tasks),disagree_diff_seed_task,"[0.25096666666666667, 0.4159999999999997]","[0.24755555555555545, 0.396]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=LIVING_ROOM (5 tasks),disagree_same_seed_init,"[0.284, 0.396]","[0.288, 0.36533333333333307]",excludes 0,excludes 0,False,False
+D2_cross.csv,scope=LIVING_ROOM (5 tasks),disagree_same_seed_task,"[0.23333333333333334, 0.41]","[0.23666666666666664, 0.40666666666666634]",excludes 0,excludes 0,False,False
+D2_cross.csv,scope=LIVING_ROOM (5 tasks),icc_cross_diff_seed_init,"[0.06832366490891312, 0.2597029774769382]","[0.15313577446327745, 0.3091084660096942]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=LIVING_ROOM (5 tasks),icc_cross_diff_seed_task,"[0.13107372305331297, 0.2105038175971169]","[0.19689051700391308, 0.2819698916678723]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=LIVING_ROOM (5 tasks),icc_cross_same_seed_init,"[0.05888107215201816, 0.3222129724154138]","[0.15865794472578967, 0.33274319314523354]",excludes 0,excludes 0,False,False
+D2_cross.csv,scope=LIVING_ROOM (5 tasks),icc_diff_seed_minus_among_init,"[-0.394860613590215, -0.18559737032322557]","[-0.3076491169079839, -0.14614964966793112]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=LIVING_ROOM (5 tasks),icc_diff_seed_minus_among_task,"[-0.38588380639222963, -0.2022876882414542]","[-0.2948299545731671, -0.16756166043623172]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_an,disagree_diff_seed_init,"[0.29200000000000004, 0.508]","[0.2639666666666667, 0.4173333333333333]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_an,disagree_diff_seed_minus_among_init,"[0.06400000000000002, 0.2986666666666667]","[0.037333333333333336, 0.20666666666666667]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_an,disagree_diff_seed_minus_among_task,"[0.17733333333333334, 0.17733333333333334]","[0.11866666666666667, 0.11866666666666667]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_an,disagree_diff_seed_task,"[0.4, 0.4]","[0.34133333333333327, 0.3413333333333334]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_an,disagree_same_seed_init,"[0.22, 0.48]","[0.2266666666666667, 0.4]",excludes 0,excludes 0,False,False
+D2_cross.csv,scope=LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_an,disagree_same_seed_task,"[0.34, 0.34]","[0.3133333333333333, 0.31333333333333335]",excludes 0,excludes 0,False,False
+D2_cross.csv,scope=LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_an,icc_cross_diff_seed_init,"[-0.10556436798230488, 0.3352940568949463]","[0.08270301941635225, 0.4199344102250074]",includes 0,excludes 0,True,True
+D2_cross.csv,scope=LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_an,icc_cross_diff_seed_task,"[0.11380866948318769, 0.11380866948318773]","[0.25683812145191803, 0.2568381214519181]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_an,icc_cross_same_seed_init,"[-0.03951984548999477, 0.5164835164835165]","[0.13896014377209076, 0.4925714285714285]",includes 0,excludes 0,True,False
+D2_cross.csv,scope=LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_an,icc_diff_seed_minus_among_init,"[-0.6522517831013774, -0.14637167208006513]","[-0.44385705801702285, -0.07677605157418789]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_an,icc_diff_seed_minus_among_task,"[-0.39681404113952284, -0.3968140411395227]","[-0.2537845891707925, -0.25378458917079233]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_an,disagree_diff_seed_init,"[0.276, 0.49200000000000005]","[0.2666666666666667, 0.4439999999999999]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_an,disagree_diff_seed_minus_among_init,"[0.08666666666666668, 0.31869999999999993]","[0.07999999999999999, 0.264]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_an,disagree_diff_seed_minus_among_task,"[0.20133333333333334, 0.2013333333333334]","[0.16799999999999993, 0.16799999999999998]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_an,disagree_diff_seed_task,"[0.38799999999999996, 0.388]","[0.3546666666666667, 0.35466666666666674]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_an,disagree_same_seed_init,"[0.28, 0.56]","[0.25999999999999995, 0.43333333333333335]",excludes 0,excludes 0,False,False
+D2_cross.csv,scope=LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_an,disagree_same_seed_task,"[0.42, 0.42]","[0.3466666666666667, 0.34666666666666673]",excludes 0,excludes 0,False,False
+D2_cross.csv,scope=LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_an,icc_cross_diff_seed_init,"[0.008385366960817217, 0.43553701197929556]","[0.09741208610727753, 0.452599999740203]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_an,icc_cross_diff_seed_task,"[0.21978108564187085, 0.21978108564187085]","[0.2833508288064626, 0.2833508288064626]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_an,icc_cross_same_seed_init,"[-0.1363636363636364, 0.4057724957555179]","[0.10064896240106704, 0.47718843558693413]",includes 0,excludes 0,True,False
+D2_cross.csv,scope=LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_an,icc_diff_seed_minus_among_init,"[-0.6119606711352721, -0.15242498633888868]","[-0.5075999416972515, -0.14523900218053828]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_an,icc_diff_seed_minus_among_task,"[-0.38406724486180743, -0.38406724486180743]","[-0.32049750169721564, -0.32049750169721564]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box,disagree_diff_seed_init,"[0.084, 0.24799999999999997]","[0.09733333333333334, 0.24536666666666654]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box,disagree_diff_seed_minus_among_init,"[-0.02133333333333332, 0.12266666666666666]","[-0.011999999999999997, 0.1293666666666665]",includes 0,includes 0,False,True
+D2_cross.csv,scope=LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box,disagree_diff_seed_minus_among_task,"[0.044, 0.044000000000000004]","[0.05066666666666666, 0.050666666666666665]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box,disagree_diff_seed_task,"[0.16, 0.16000000000000003]","[0.16666666666666663, 0.16666666666666663]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box,disagree_same_seed_init,"[0.04, 0.24]","[0.08666666666666666, 0.24666666666666665]",excludes 0,excludes 0,False,False
+D2_cross.csv,scope=LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box,disagree_same_seed_task,"[0.14, 0.14]","[0.15999999999999998, 0.16]",excludes 0,excludes 0,False,False
+D2_cross.csv,scope=LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box,icc_cross_diff_seed_init,"[-0.09912145600813758, 0.5024875621890545]","[-0.018806800026973707, 0.5260828721150755]",includes 0,includes 0,False,True
+D2_cross.csv,scope=LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box,icc_cross_diff_seed_task,"[0.19962104506623538, 0.1996210450662354]","[0.2819698916678722, 0.2819698916678723]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box,icc_cross_same_seed_init,"[-0.11111111111111106, 0.6677740863787375]","[0.004865103936311346, 0.6090614994609823]",includes 0,excludes 0,True,False
+D2_cross.csv,scope=LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box,icc_diff_seed_minus_among_init,"[-0.6645249259494416, -0.050287953567006737]","[-0.5445580508842427, -0.02742977166068342]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box,icc_diff_seed_minus_among_task,"[-0.32802351198742485, -0.3280235119874247]","[-0.24567466538578792, -0.24567466538578792]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left,disagree_diff_seed_init,"[0.31200000000000006, 0.49200000000000005]","[0.3226666666666667, 0.46536666666666654]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left,disagree_diff_seed_minus_among_init,"[-0.013333333333333303, 0.17733333333333334]","[0.00666666666666667, 0.14269999999999985]",includes 0,excludes 0,True,True
+D2_cross.csv,scope=LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left,disagree_diff_seed_minus_among_task,"[0.07733333333333334, 0.07733333333333334]","[0.06933333333333333, 0.06933333333333334]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left,disagree_diff_seed_task,"[0.40399999999999986, 0.4040000000000001]","[0.396, 0.396]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left,disagree_same_seed_init,"[0.26, 0.54]","[0.27999999999999997, 0.46666666666666656]",excludes 0,excludes 0,False,False
+D2_cross.csv,scope=LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left,disagree_same_seed_task,"[0.4, 0.4]","[0.37333333333333313, 0.37333333333333335]",excludes 0,excludes 0,False,False
+D2_cross.csv,scope=LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left,icc_cross_diff_seed_init,"[-0.0017025805414155753, 0.3642302477631077]","[0.05997149137930674, 0.3441111440685499]",includes 0,excludes 0,True,True
+D2_cross.csv,scope=LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left,icc_cross_diff_seed_task,"[0.18249694406818853, 0.18249694406818862]","[0.20363948375102786, 0.20363948375102786]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left,icc_cross_same_seed_init,"[-0.1284722222222222, 0.4486549742847952]","[0.04990953859232609, 0.4318253959093217]",includes 0,excludes 0,True,False
+D2_cross.csv,scope=LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left,icc_diff_seed_minus_among_init,"[-0.34876778312681117, 0.022120130565845858]","[-0.2833938137700965, -0.009365508693854675]",includes 0,excludes 0,True,True
+D2_cross.csv,scope=LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left,icc_diff_seed_minus_among_task,"[-0.15566882964753787, -0.15566882964753784]","[-0.13452628996469862, -0.1345262899646985]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plat,disagree_diff_seed_init,"[0.332, 0.5280000000000001]","[0.3413333333333334, 0.4759999999999999]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plat,disagree_diff_seed_minus_among_init,"[0.014666666666666694, 0.23199999999999998]","[0.01866666666666667, 0.1880333333333332]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plat,disagree_diff_seed_minus_among_task,"[0.11733333333333335, 0.11733333333333335]","[0.09866666666666667, 0.09866666666666667]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plat,disagree_diff_seed_task,"[0.428, 0.428]","[0.4093333333333332, 0.4093333333333333]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plat,disagree_same_seed_init,"[0.26, 0.54]","[0.35999999999999993, 0.5266666666666666]",excludes 0,excludes 0,False,False
+D2_cross.csv,scope=LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plat,disagree_same_seed_task,"[0.4, 0.4]","[0.44, 0.44]",excludes 0,excludes 0,False,False
+D2_cross.csv,scope=LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plat,icc_cross_diff_seed_init,"[-0.06573594332244422, 0.3274383423696446]","[0.042374009433196066, 0.30953572212006125]",includes 0,excludes 0,True,True
+D2_cross.csv,scope=LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plat,icc_cross_diff_seed_task,"[0.14379870532827307, 0.14379870532827307]","[0.1816243113559623, 0.18162431135596233]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plat,icc_cross_same_seed_init,"[-0.1015911872705019, 0.4696042431660547]","[-0.06134387394452699, 0.27884615384615385]",includes 0,includes 0,False,False
+D2_cross.csv,scope=LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plat,icc_diff_seed_minus_among_init,"[-0.4593754124928703, -0.023873475059879037]","[-0.3694645710088263, -0.02882039661411924]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plat,icc_diff_seed_minus_among_task,"[-0.23016573871811966, -0.23016573871811966]","[-0.19234013269043043, -0.1923401326904304]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=STUDY_SCENE1_pick_up_the_book_and_place_it_in_th,disagree_diff_seed_init,"[0.04, 0.19]","[0.05666666666666667, 0.20337499999999983]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=STUDY_SCENE1_pick_up_the_book_and_place_it_in_th,disagree_diff_seed_minus_among_init,"[-0.0009999999999999987, 0.11802499999999987]","[0.006999999999999998, 0.13767499999999996]",includes 0,excludes 0,True,True
+D2_cross.csv,scope=STUDY_SCENE1_pick_up_the_book_and_place_it_in_th,disagree_diff_seed_minus_among_task,"[0.04999999999999999, 0.05]","[0.065, 0.065]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=STUDY_SCENE1_pick_up_the_book_and_place_it_in_th,disagree_diff_seed_task,"[0.11, 0.11]","[0.125, 0.12500000000000003]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=STUDY_SCENE1_pick_up_the_book_and_place_it_in_th,disagree_same_seed_init,"[0.0, 0.14]","[0.06666666666666667, 0.21333333333333332]",includes 0,excludes 0,True,False
+D2_cross.csv,scope=STUDY_SCENE1_pick_up_the_book_and_place_it_in_th,disagree_same_seed_task,"[0.06, 0.06]","[0.13333333333333333, 0.13333333333333333]",excludes 0,excludes 0,False,False
+D2_cross.csv,scope=STUDY_SCENE1_pick_up_the_book_and_place_it_in_th,icc_cross_diff_seed_init,"[-0.05140801196017063, 0.7341827361820763]","[-0.06494620275714744, 0.6728451740555247]",includes 0,includes 0,False,True
+D2_cross.csv,scope=STUDY_SCENE1_pick_up_the_book_and_place_it_in_th,icc_cross_diff_seed_task,"[0.3889643253919269, 0.38896432539192694]","[0.3658711873005136, 0.36587118730051377]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=STUDY_SCENE1_pick_up_the_book_and_place_it_in_th,icc_cross_same_seed_init,"[-0.03092783505154639, 1.0]","[-0.07142857142857144, 0.6442769994836484]",includes 0,includes 0,False,False
+D2_cross.csv,scope=STUDY_SCENE1_pick_up_the_book_and_place_it_in_th,icc_diff_seed_minus_among_init,"[-0.555707931677419, -0.021970329712519495]","[-0.5817495267030547, -0.03803815031581333]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=STUDY_SCENE1_pick_up_the_book_and_place_it_in_th,icc_diff_seed_minus_among_task,"[-0.26534983390010874, -0.26534983390010847]","[-0.28844297199152186, -0.2884429719915218]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=pooled,disagree_diff_seed_init,"[0.23818999999999999, 0.2973075]","[0.2382966666666666, 0.28520249999999997]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=pooled,disagree_diff_seed_minus_among_init,"[0.05869333333333334, 0.1170016666666667]","[0.05706500000000004, 0.1064408333333333]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=pooled,disagree_diff_seed_minus_among_task,"[0.05060000000000002, 0.1277675000000001]","[0.05363166666666669, 0.11017416666666667]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=pooled,disagree_diff_seed_task,"[0.18098500000000003, 0.34701000000000004]","[0.18149166666666666, 0.3346400000000001]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=pooled,disagree_original_among_init,"[0.15959999999999996, 0.19893333333333316]","[0.15973333333333334, 0.19893333333333318]",excludes 0,excludes 0,False,False
+D2_cross.csv,scope=pooled,disagree_original_among_task,"[0.11852333333333338, 0.2414733333333332]","[0.11852333333333337, 0.2414733333333332]",excludes 0,excludes 0,False,False
+D2_cross.csv,scope=pooled,disagree_same_seed_init,"[0.216, 0.288]","[0.23331666666666662, 0.28599999999999975]",excludes 0,excludes 0,False,False
+D2_cross.csv,scope=pooled,disagree_same_seed_task,"[0.164, 0.332]","[0.18131666666666674, 0.33266666666666656]",excludes 0,excludes 0,False,False
+D2_cross.csv,scope=pooled,icc_cross_diff_seed_init,"[0.1281364174781622, 0.28728305887877525]","[0.17506546619774235, 0.3046240331707275]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=pooled,icc_cross_diff_seed_task,"[0.16110824798193119, 0.2754788920057756]","[0.21647436649840807, 0.2790601533960569]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=pooled,icc_cross_same_seed_init,"[0.13949962586742562, 0.34934954739011875]","[0.17587871791970833, 0.3222080417237622]",excludes 0,excludes 0,False,False
+D2_cross.csv,scope=pooled,icc_diff_seed_minus_among_init,"[-0.34799064494220644, -0.18255473641089393]","[-0.30177771692238964, -0.16906027739029636]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=pooled,icc_diff_seed_minus_among_task,"[-0.3495263678790086, -0.18860522602676005]","[-0.29127347761560535, -0.18419696840263342]",excludes 0,excludes 0,False,True
+D2_cross.csv,scope=pooled,icc_original_among_init,"[0.4146426990872993, 0.5291779150351155]","[0.41425248969560236, 0.5292543208289748]",excludes 0,excludes 0,False,False
+D4_replicate_reference.csv,"scored=displaced episodes | pool=original exact replicates, other seeds #2",init,"[0.5936944840573363, 0.6926979886304896]","[0.6202996060670548, 0.6961467460612749]",excludes 0,excludes 0,False,False
+D4_replicate_reference.csv,"scored=displaced episodes | pool=original exact replicates, other seeds #2",task,"[0.5889479174226213, 0.7079954042369574]","[0.624944752356841, 0.6872139414880506]",excludes 0,excludes 0,False,False
+D4_replicate_reference.csv,"scored=displaced episodes | pool=original exact replicates, other seeds #3",init,"[0.6041864932480083, 0.7175821933765507]","[0.6336991717542418, 0.7188909117549358]",excludes 0,excludes 0,False,False
+D4_replicate_reference.csv,"scored=displaced episodes | pool=original exact replicates, other seeds #3",task,"[0.5943278208396736, 0.7357270948937712]","[0.6333086993662682, 0.7047266156862594]",excludes 0,excludes 0,False,False
+D4_replicate_reference.csv,"scored=displaced episodes | pool=original exact replicates, other seeds",init,"[0.5765239539800258, 0.6578619867189893]","[0.5977445857474953, 0.6607503664742603]",excludes 0,excludes 0,False,False
+D4_replicate_reference.csv,"scored=displaced episodes | pool=original exact replicates, other seeds",task,"[0.575092677292929, 0.6700626274146335]","[0.6042073604281065, 0.6574812038688626]",excludes 0,excludes 0,False,False
+D4_replicate_reference.csv,"scored=original episodes (exact replicates) | pool=displaced rollouts, other seeds",init,"[0.56463667283149, 0.6426482178667305]","[0.5942669275497491, 0.6571909317926086]",excludes 0,excludes 0,False,False
+D4_replicate_reference.csv,"scored=original episodes (exact replicates) | pool=displaced rollouts, other seeds",task,"[0.5719766955366886, 0.6453128271189625]","[0.6054618464987669, 0.6508445868310663]",excludes 0,excludes 0,False,False
+D4_replicate_reference.csv,"scored=original episodes (exact replicates) | pool=original exact replicates, other seeds #2",init,"[0.7668256651086597, 0.8254404603613265]","[0.7670166661449105, 0.8253276666778347]",excludes 0,excludes 0,False,False
+D4_replicate_reference.csv,"scored=original episodes (exact replicates) | pool=original exact replicates, other seeds #2",task,"[0.7526273931114916, 0.851391270892154]","[0.7526664553683046, 0.851391270892154]",excludes 0,excludes 0,False,False
+D4_replicate_reference.csv,"scored=original episodes (exact replicates) | pool=original exact replicates, other seeds #3",init,"[0.8109094999126784, 0.866879295361471]","[0.8110344382664947, 0.8670003458599419]",excludes 0,excludes 0,False,False
+D4_replicate_reference.csv,"scored=original episodes (exact replicates) | pool=original exact replicates, other seeds #3",task,"[0.7975438847630589, 0.8941142889840858]","[0.7975441362644636, 0.8941142889840858]",excludes 0,excludes 0,False,False
+D4_replicate_reference.csv,"scored=original episodes (exact replicates) | pool=original exact replicates, other seeds",init,"[0.7076928463662716, 0.7648699271332958]","[0.7075597348941095, 0.7648108911936969]",excludes 0,excludes 0,False,False
+D4_replicate_reference.csv,"scored=original episodes (exact replicates) | pool=original exact replicates, other seeds",task,"[0.6935815559849677, 0.7871018168426293]","[0.6936028456850974, 0.7871189236950266]",excludes 0,excludes 0,False,False
+summary.md,D2. Displaced rollout against original rollouts of the same cell / table 1 / - | - #10,[init],"[-0.556, -0.022]","[-0.582, -0.038]",excludes 0,excludes 0,False,True
+summary.md,D2. Displaced rollout against original rollouts of the same cell / table 1 / - | - #2,[init],"[-0.663, 0.038]","[0.003, 0.180]",includes 0,excludes 0,True,True
+summary.md,D2. Displaced rollout against original rollouts of the same cell / table 1 / - | - #3,[init],"[-0.548, -0.036]","[-0.583, -0.101]",excludes 0,excludes 0,False,True
+summary.md,D2. Displaced rollout against original rollouts of the same cell / table 1 / - | - #4,[init],"[-0.258, 0.100]","[-0.330, -0.011]",includes 0,excludes 0,True,True
+summary.md,D2. Displaced rollout against original rollouts of the same cell / table 1 / - | - #5,[init],"[-0.652, -0.146]","[-0.444, -0.077]",excludes 0,excludes 0,False,True
+summary.md,D2. Displaced rollout against original rollouts of the same cell / table 1 / - | - #6,[init],"[-0.612, -0.152]","[-0.508, -0.145]",excludes 0,excludes 0,False,True
+summary.md,D2. Displaced rollout against original rollouts of the same cell / table 1 / - | - #7,[init],"[-0.665, -0.050]","[-0.545, -0.027]",excludes 0,excludes 0,False,True
+summary.md,D2. Displaced rollout against original rollouts of the same cell / table 1 / - | - #8,[init],"[-0.349, 0.022]","[-0.283, -0.009]",includes 0,excludes 0,True,True
+summary.md,D2. Displaced rollout against original rollouts of the same cell / table 1 / - | - #9,[init],"[-0.459, -0.024]","[-0.369, -0.029]",excludes 0,excludes 0,False,True
+summary.md,D2. Displaced rollout against original rollouts of the same cell / table 1 / - | -,[init],"[-0.817, -0.131]","[-0.810, -0.125]",excludes 0,excludes 0,False,True
+summary.md,D2. Displaced rollout against original rollouts of the same cell / table 1 / KITCHEN/STUDY (5 tasks),[init],"[-0.350, -0.100]","[-0.372, -0.149]",excludes 0,excludes 0,False,True
+summary.md,D2. Displaced rollout against original rollouts of the same cell / table 1 / KITCHEN/STUDY (5 tasks),[task],"[-0.392, -0.093]","[-0.366, -0.145]",excludes 0,excludes 0,False,True
+summary.md,D2. Displaced rollout against original rollouts of the same cell / table 1 / LIVING_ROOM (5 tasks),[init],"[-0.395, -0.186]","[-0.308, -0.146]",excludes 0,excludes 0,False,True
+summary.md,D2. Displaced rollout against original rollouts of the same cell / table 1 / LIVING_ROOM (5 tasks),[task],"[-0.386, -0.202]","[-0.295, -0.168]",excludes 0,excludes 0,False,True
+summary.md,D2. Displaced rollout against original rollouts of the same cell / table 1 / pooled,[init],"[-0.348, -0.183]","[-0.302, -0.169]",excludes 0,excludes 0,False,True
+summary.md,D2. Displaced rollout against original rollouts of the same cell / table 1 / pooled,[task],"[-0.350, -0.189]","[-0.291, -0.184]",excludes 0,excludes 0,False,True
+summary.md,D2. Displaced rollout against original rollouts of the same cell / table 2 / - #10,[init],"[-0.1, 11.8]","[0.7, 13.8]",includes 0,excludes 0,True,True
+summary.md,D2. Displaced rollout against original rollouts of the same cell / table 2 / - #2,[init],"[-3.3, 1.4]","[-3.6, -0.4]",includes 0,excludes 0,True,True
+summary.md,D2. Displaced rollout against original rollouts of the same cell / table 2 / - #3,[init],"[-0.3, 19.8]","[2.1, 20.8]",includes 0,excludes 0,True,True
+summary.md,D2. Displaced rollout against original rollouts of the same cell / table 2 / - #4,[init],"[-5.5, 11.8]","[0.5, 15.8]",includes 0,excludes 0,True,True
+summary.md,D2. Displaced rollout against original rollouts of the same cell / table 2 / - #5,[init],"[6.4, 29.9]","[3.7, 20.7]",excludes 0,excludes 0,False,True
+summary.md,D2. Displaced rollout against original rollouts of the same cell / table 2 / - #6,[init],"[8.7, 31.9]","[8.0, 26.4]",excludes 0,excludes 0,False,True
+summary.md,D2. Displaced rollout against original rollouts of the same cell / table 2 / - #7,[init],"[-2.1, 12.3]","[-1.2, 12.9]",includes 0,includes 0,False,True
+summary.md,D2. Displaced rollout against original rollouts of the same cell / table 2 / - #8,[init],"[-1.3, 17.7]","[0.7, 14.3]",includes 0,excludes 0,True,True
+summary.md,D2. Displaced rollout against original rollouts of the same cell / table 2 / - #9,[init],"[1.5, 23.2]","[1.9, 18.8]",excludes 0,excludes 0,False,True
+summary.md,D2. Displaced rollout against original rollouts of the same cell / table 2 / -,[init],"[1.2, 19.5]","[2.0, 15.7]",excludes 0,excludes 0,False,True
+summary.md,D2. Displaced rollout against original rollouts of the same cell / table 2 / KITCHEN/STUDY (5 tasks),[init],"[1.8, 8.9]","[3.3, 9.6]",excludes 0,excludes 0,False,True
+summary.md,D2. Displaced rollout against original rollouts of the same cell / table 2 / KITCHEN/STUDY (5 tasks),[task],"[1.4, 8.8]","[2.0, 9.7]",excludes 0,excludes 0,False,True
+summary.md,D2. Displaced rollout against original rollouts of the same cell / table 2 / LIVING_ROOM (5 tasks),[init],"[7.7, 16.9]","[6.6, 13.8]",excludes 0,excludes 0,False,True
+summary.md,D2. Displaced rollout against original rollouts of the same cell / table 2 / LIVING_ROOM (5 tasks),[task],"[6.6, 18.5]","[6.4, 14.3]",excludes 0,excludes 0,False,True
+summary.md,D2. Displaced rollout against original rollouts of the same cell / table 2 / pooled,[init],"[5.9, 11.7]","[5.7, 10.6]",excludes 0,excludes 0,False,True
+summary.md,D2. Displaced rollout against original rollouts of the same cell / table 2 / pooled,[task],"[5.1, 12.8]","[5.4, 11.0]",excludes 0,excludes 0,False,True
+summary.md,"D4. Replicate reference both ways / table 1 / displaced episodes | original exact replicates, other seeds #2",[init],"[59.4, 69.3]","[62.0, 69.6]",excludes 0,excludes 0,False,False
+summary.md,"D4. Replicate reference both ways / table 1 / displaced episodes | original exact replicates, other seeds #2",[task],"[58.9, 70.8]","[62.5, 68.7]",excludes 0,excludes 0,False,False
+summary.md,"D4. Replicate reference both ways / table 1 / displaced episodes | original exact replicates, other seeds #3",[init],"[60.4, 71.8]","[63.4, 71.9]",excludes 0,excludes 0,False,False
+summary.md,"D4. Replicate reference both ways / table 1 / displaced episodes | original exact replicates, other seeds #3",[task],"[59.4, 73.6]","[63.3, 70.5]",excludes 0,excludes 0,False,False
+summary.md,"D4. Replicate reference both ways / table 1 / displaced episodes | original exact replicates, other seeds",[init],"[57.7, 65.8]","[59.8, 66.1]",excludes 0,excludes 0,False,False
+summary.md,"D4. Replicate reference both ways / table 1 / displaced episodes | original exact replicates, other seeds",[task],"[57.5, 67.0]","[60.4, 65.7]",excludes 0,excludes 0,False,False
+summary.md,"D4. Replicate reference both ways / table 1 / original episodes (exact replicates) | displaced rollouts, other seeds",[init],"[56.5, 64.3]","[59.4, 65.7]",excludes 0,excludes 0,False,False
+summary.md,"D4. Replicate reference both ways / table 1 / original episodes (exact replicates) | displaced rollouts, other seeds",[task],"[57.2, 64.5]","[60.5, 65.1]",excludes 0,excludes 0,False,False

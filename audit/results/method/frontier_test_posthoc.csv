@@ -1,0 +1,73 @@
+analysis,protocol,setting,rule,reference,d_mean3_12,lo,hi,d_at5,at5_lo,at5_hi,d_at10,at10_lo,at10_hi
+test_posthoc,seen,pi0_libero,gate+timer+ActProbe,gate+timer+STAC,-1.6466861578718026,-5.303573556585634,3.0211933968775773,,,,,,
+test_posthoc,seen,openvla_libero,gate+timer+ActProbe,gate+timer+STAC,6.587178378421254,-1.8951053395376827,15.120506503168889,,,,,,
+test_posthoc,seen,groot_robocasa,gate+timer+ActProbe,gate+timer+STAC,4.801781491504154,2.3868036002635495,9.857095238833331,,,,,,
+test_posthoc,seen,pi05_robocasa,gate+timer+ActProbe,gate+timer+STAC,-0.05366221171572474,-4.800220270603132,4.5956617127747235,,,,,,
+test_posthoc,seen,pi05_robocasa_multistage,gate+timer+ActProbe,gate+timer+STAC,-1.4476700051415108,-11.473973525884565,6.6955566984052135,,,,,,
+test_posthoc,seen,MEAN,gate+timer+ActProbe,gate+timer+STAC,1.6481882990392744,-1.3931607359550113,4.539670488591054,1.78782436021279,-2.289970826408992,4.3489246596447675,1.41940333193659,-1.5520808389986311,5.660057464454518
+test_posthoc,seen,pi0_libero,gate+timer+stack evidence,gate+timer+STAC,0.011931953515447244,-1.1628778615088313,1.5482985752112182,,,,,,
+test_posthoc,seen,openvla_libero,gate+timer+stack evidence,gate+timer+STAC,15.154326409772024,1.7712486379509376,23.044739016185275,,,,,,
+test_posthoc,seen,groot_robocasa,gate+timer+stack evidence,gate+timer+STAC,2.173540047236724,0.5390010806454182,5.844913746716854,,,,,,
+test_posthoc,seen,pi05_robocasa,gate+timer+stack evidence,gate+timer+STAC,-0.016309030961070482,-0.2099925870925512,0.27296307452131113,,,,,,
+test_posthoc,seen,pi05_robocasa_multistage,gate+timer+stack evidence,gate+timer+STAC,-1.7692191470892498,-6.7472289223139645,11.484329434939676,,,,,,
+test_posthoc,seen,MEAN,gate+timer+stack evidence,gate+timer+STAC,3.1108540464947754,0.4807343139864512,6.124137005808966,3.205077453671854,-0.4270797417981908,6.428597215322463,2.939435784616728,0.28910971950944697,6.318580814928354
+test_posthoc,seen,pi0_libero,rule_rc+d1_gbt_all_tstd,gate+timer+STAC,-2.462328265564801,-8.10009014199044,1.19291951097045,,,,,,
+test_posthoc,seen,openvla_libero,rule_rc+d1_gbt_all_tstd,gate+timer+STAC,21.576339665852974,5.7765350709150205,29.35475893123654,,,,,,
+test_posthoc,seen,groot_robocasa,rule_rc+d1_gbt_all_tstd,gate+timer+STAC,6.665573244891834,3.769338558355701,9.88855945367557,,,,,,
+test_posthoc,seen,pi05_robocasa,rule_rc+d1_gbt_all_tstd,gate+timer+STAC,0.8530241889898434,-2.1911649603351493,6.027620808530223,,,,,,
+test_posthoc,seen,pi05_robocasa_multistage,rule_rc+d1_gbt_all_tstd,gate+timer+STAC,-1.7949159065205023,-12.678792877848762,12.026263672817944,,,,,,
+test_posthoc,seen,MEAN,rule_rc+d1_gbt_all_tstd,gate+timer+STAC,4.96753858552987,0.7706998125879917,8.217201853906388,4.951642600855179,-0.17276890453167648,9.335478438449629,4.28230269212459,0.442015003377586,8.245274604663086
+test_posthoc,seen,pi0_libero,gate+timer+STAC,gate+timer+ActProbe,1.6466861578718026,-3.021193396877583,5.303573556585629,,,,,,
+test_posthoc,seen,openvla_libero,gate+timer+STAC,gate+timer+ActProbe,-6.587178378421254,-15.120506503168889,1.8951053395376565,,,,,,
+test_posthoc,seen,groot_robocasa,gate+timer+STAC,gate+timer+ActProbe,-4.801781491504154,-9.857095238833333,-2.3868036002635495,,,,,,
+test_posthoc,seen,pi05_robocasa,gate+timer+STAC,gate+timer+ActProbe,0.05366221171572474,-4.595661712774726,4.800220270603132,,,,,,
+test_posthoc,seen,pi05_robocasa_multistage,gate+timer+STAC,gate+timer+ActProbe,1.4476700051415108,-6.6955566984052135,11.473973525884382,,,,,,
+test_posthoc,seen,MEAN,gate+timer+STAC,gate+timer+ActProbe,-1.6481882990392744,-4.539670488591061,1.3931607359550087,-1.78782436021279,-4.348924659644768,2.289970826408992,-1.41940333193659,-5.660057464454519,1.552080838998631
+test_posthoc,seen,pi0_libero,gate+timer+stack evidence,gate+timer+ActProbe,1.6586181113872496,-2.5650152702515188,4.749193806001254,,,,,,
+test_posthoc,seen,openvla_libero,gate+timer+stack evidence,gate+timer+ActProbe,8.56714803135077,0.19831592595920824,12.32033560081905,,,,,,
+test_posthoc,seen,groot_robocasa,gate+timer+stack evidence,gate+timer+ActProbe,-2.62824144426743,-5.956477942204276,0.23615521571859147,,,,,,
+test_posthoc,seen,pi05_robocasa,gate+timer+stack evidence,gate+timer+ActProbe,0.037353180754654255,-4.661060299345984,4.844122695533336,,,,,,
+test_posthoc,seen,pi05_robocasa_multistage,gate+timer+stack evidence,gate+timer+ActProbe,-0.321549141947739,-3.9893922484502116,14.050523526353764,,,,,,
+test_posthoc,seen,MEAN,gate+timer+stack evidence,gate+timer+ActProbe,1.4626657474555014,-0.7948088339091987,4.382401198200894,1.4172530934590646,-1.3462149623341408,5.019645057394685,1.520032452680138,-1.6128381861059014,4.46738250044589
+test_posthoc,seen,pi0_libero,rule_rc+d1_gbt_all_tstd,gate+timer+ActProbe,-0.8156421076929984,-7.309079557992925,1.445962988924965,,,,,,
+test_posthoc,seen,openvla_libero,rule_rc+d1_gbt_all_tstd,gate+timer+ActProbe,14.989161287431719,5.312344357089321,17.98842053193949,,,,,,
+test_posthoc,seen,groot_robocasa,rule_rc+d1_gbt_all_tstd,gate+timer+ActProbe,1.863791753387682,-1.5445710215180817,3.4031983162920225,,,,,,
+test_posthoc,seen,pi05_robocasa,rule_rc+d1_gbt_all_tstd,gate+timer+ActProbe,0.9066864007055682,-2.5152935869788506,7.608175459629147,,,,,,
+test_posthoc,seen,pi05_robocasa_multistage,rule_rc+d1_gbt_all_tstd,gate+timer+ActProbe,-0.3472459013789919,-9.166211661184361,10.526746249301729,,,,,,
+test_posthoc,seen,MEAN,rule_rc+d1_gbt_all_tstd,gate+timer+ActProbe,3.3193502864905953,0.21565499239718908,5.24838177787236,3.1638182406423887,0.12193665607705105,6.730602242487123,2.862899360188,-0.9284689721306185,5.1666482409334105
+test_posthoc,unseen,pi0_libero,gate+timer+ActProbe,gate+timer+STAC,-0.24392232796556834,-6.340836664064209,16.404192710308696,,,,,,
+test_posthoc,unseen,openvla_libero,gate+timer+ActProbe,gate+timer+STAC,4.917839455240086,-3.2392420134626674,11.103951712610641,,,,,,
+test_posthoc,unseen,groot_robocasa,gate+timer+ActProbe,gate+timer+STAC,1.6722534728025473,-5.395871473935043,7.262340877309051,,,,,,
+test_posthoc,unseen,pi05_robocasa,gate+timer+ActProbe,gate+timer+STAC,-6.143809256803338,-13.396693709876537,0.33128435922713195,,,,,,
+test_posthoc,unseen,pi05_robocasa_multistage,gate+timer+ActProbe,gate+timer+STAC,-6.1652360213458515,-32.037814731027495,0.1563052979509552,,,,,,
+test_posthoc,unseen,MEAN,gate+timer+ActProbe,gate+timer+STAC,-1.1925749356144242,-6.996513617961875,2.209368837963436,-1.0251740632654118,-7.695513053433002,2.81253584291647,-1.3439797228195793,-7.86571435848323,3.239009188794812
+test_posthoc,unseen,pi0_libero,gate+timer+stack evidence,gate+timer+STAC,0.9467831418506919,-0.45616167615298014,3.030156355613772,,,,,,
+test_posthoc,unseen,openvla_libero,gate+timer+stack evidence,gate+timer+STAC,5.733093277332721,0.9729533638244756,10.036223368744,,,,,,
+test_posthoc,unseen,groot_robocasa,gate+timer+stack evidence,gate+timer+STAC,1.6187253042977723,-0.7847438420264469,2.9987095754162465,,,,,,
+test_posthoc,unseen,pi05_robocasa,gate+timer+stack evidence,gate+timer+STAC,-0.3871781685432527,-2.383992490873091,0.38140773245769577,,,,,,
+test_posthoc,unseen,pi05_robocasa_multistage,gate+timer+stack evidence,gate+timer+STAC,1.2834784680654412,-9.587297359669828,3.555143147465688,,,,,,
+test_posthoc,unseen,MEAN,gate+timer+stack evidence,gate+timer+STAC,1.8389804046006746,-0.6748387152451677,2.7588950937259726,1.7730325329270742,-1.0582623585036697,3.1506944023984556,1.9739172800549525,-1.4780023484941611,3.537553413704277
+test_posthoc,unseen,pi0_libero,rule_rc+d1_gbt_all_tstd,gate+timer+STAC,-1.7077302335198925,-7.758504064653064,3.2070660465296785,,,,,,
+test_posthoc,unseen,openvla_libero,rule_rc+d1_gbt_all_tstd,gate+timer+STAC,10.107472259724096,0.2951099645475173,17.593438844465034,,,,,,
+test_posthoc,unseen,groot_robocasa,rule_rc+d1_gbt_all_tstd,gate+timer+STAC,1.0815581295243224,-5.60249895439655,6.056578383997767,,,,,,
+test_posthoc,unseen,pi05_robocasa,rule_rc+d1_gbt_all_tstd,gate+timer+STAC,-1.5954359578992503,-10.793576759175542,5.069452069191277,,,,,,
+test_posthoc,unseen,pi05_robocasa_multistage,rule_rc+d1_gbt_all_tstd,gate+timer+STAC,-1.933642741345958,-10.575302533186894,12.448685745309469,,,,,,
+test_posthoc,unseen,MEAN,rule_rc+d1_gbt_all_tstd,gate+timer+STAC,1.1904442912966635,-2.2670826435814835,4.966506745977419,-0.326145650404554,-3.890912413328889,7.49864806597674,3.612532521053004,-4.123332250377138,6.236679813235313
+test_posthoc,unseen,pi0_libero,gate+timer+STAC,gate+timer+ActProbe,0.24392232796556834,-16.404192710308703,6.3408366640642075,,,,,,
+test_posthoc,unseen,openvla_libero,gate+timer+STAC,gate+timer+ActProbe,-4.917839455240086,-11.103951712610645,3.2392420134626656,,,,,,
+test_posthoc,unseen,groot_robocasa,gate+timer+STAC,gate+timer+ActProbe,-1.6722534728025473,-7.262340877309056,5.395871473935043,,,,,,
+test_posthoc,unseen,pi05_robocasa,gate+timer+STAC,gate+timer+ActProbe,6.143809256803338,-0.33128435922713256,13.396693709876534,,,,,,
+test_posthoc,unseen,pi05_robocasa_multistage,gate+timer+STAC,gate+timer+ActProbe,6.1652360213458515,-0.1563052979509552,32.037814731027495,,,,,,
+test_posthoc,unseen,MEAN,gate+timer+STAC,gate+timer+ActProbe,1.1925749356144242,-2.209368837963437,6.996513617961875,1.0251740632654118,-2.8125358429164704,7.695513053432996,1.3439797228195793,-3.239009188794819,7.865714358483225
+test_posthoc,unseen,pi0_libero,gate+timer+stack evidence,gate+timer+ActProbe,1.19070546981626,-14.378831315829018,6.896373803540941,,,,,,
+test_posthoc,unseen,openvla_libero,gate+timer+stack evidence,gate+timer+ActProbe,0.8152538220926332,-5.988212996001623,9.439164277223968,,,,,,
+test_posthoc,unseen,groot_robocasa,gate+timer+stack evidence,gate+timer+ActProbe,-0.05352816850477505,-5.777337269851681,6.23701125010926,,,,,,
+test_posthoc,unseen,pi05_robocasa,gate+timer+stack evidence,gate+timer+ActProbe,5.756631088260085,-0.8685537625585271,12.567873497404044,,,,,,
+test_posthoc,unseen,pi05_robocasa_multistage,gate+timer+stack evidence,gate+timer+ActProbe,7.4487144894112935,1.0836941517096532,23.125256279706214,,,,,,
+test_posthoc,unseen,MEAN,gate+timer+stack evidence,gate+timer+ActProbe,3.0315553402151,-0.6386290245556284,7.462772046583224,2.798206596192486,-1.3573437043337624,7.661471289439397,3.317897002874532,-1.6021427630220622,8.356375709876183
+test_posthoc,unseen,pi0_libero,rule_rc+d1_gbt_all_tstd,gate+timer+ActProbe,-1.463807905554324,-18.660346665517984,4.097244595486082,,,,,,
+test_posthoc,unseen,openvla_libero,rule_rc+d1_gbt_all_tstd,gate+timer+ActProbe,5.189632804484008,-2.864314881446896,13.35406177048827,,,,,,
+test_posthoc,unseen,groot_robocasa,rule_rc+d1_gbt_all_tstd,gate+timer+ActProbe,-0.5906953432782251,-5.663556539691074,7.486376230354299,,,,,,
+test_posthoc,unseen,pi05_robocasa,rule_rc+d1_gbt_all_tstd,gate+timer+ActProbe,4.548373298904086,-3.4399616506588933,12.720789684871692,,,,,,
+test_posthoc,unseen,pi05_robocasa_multistage,rule_rc+d1_gbt_all_tstd,gate+timer+ActProbe,4.231593279999894,-3.5599776833955987,30.074814906705377,,,,,,
+test_posthoc,unseen,MEAN,rule_rc+d1_gbt_all_tstd,gate+timer+ActProbe,2.383019226911088,-1.5791351902031585,8.45247844586215,0.6990284128608579,-2.17950359250898,9.758923934657918,4.9565122438725835,-3.048193941500306,9.896258369082219

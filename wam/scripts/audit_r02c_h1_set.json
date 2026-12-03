@@ -1,0 +1,120 @@
+{
+ "plan_n": 1500,
+ "plan_unique": 1500,
+ "list_n": 1500,
+ "list_unique": 1500,
+ "list_eq_plan": true,
+ "list_gpu": {
+  "1": 1500
+ },
+ "list_error_fields": {
+  "None": 1500
+ },
+ "list_fail": 141,
+ "list_by_task": {
+  "0": 150,
+  "1": 150,
+  "2": 150,
+  "3": 150,
+  "4": 150,
+  "5": 150,
+  "6": 150,
+  "7": 150,
+  "8": 150,
+  "9": 150
+ },
+ "list_by_seed": {
+  "0": 500,
+  "1": 500,
+  "2": 500
+ },
+ "fail_by_task": {
+  "0": 6,
+  "1": 6,
+  "2": 11,
+  "3": 2,
+  "4": 1,
+  "5": 8,
+  "6": 19,
+  "7": 13,
+  "8": 68,
+  "9": 7
+ },
+ "fail_by_seed": {
+  "0": 46,
+  "1": 43,
+  "2": 52
+ },
+ "camp_gpu": {
+  "1": 430,
+  "0": 1070
+ },
+ "list_source": {
+  "campaign6": 430,
+  "campaign6_gpu1": 903,
+  "campaign6_gpucheck": 166,
+  "campaign6_rerun_b1": 1
+ },
+ "label_mismatch_vs_source": 0,
+ "n_original_gpu1": 430,
+ "n_gpu0_keys": 1070,
+ "original_keys_take_campaign6": 430,
+ "gpu0_key_candidate_counts": {
+  "1": 1070
+ },
+ "gpu0_keys_multi": 0,
+ "gpu0_keys_multi_outcome_disagree": 0,
+ "multi_sources": {},
+ "multi_chosen_source": {},
+ "disagree_chosen_success_vs_alt": {},
+ "gpucheck_n": 262,
+ "gpucheck_campaign_outcome": {
+  "('0', True)": 83,
+  "('1', True)": 48,
+  "('0', False)": 83,
+  "('1', False)": 48
+ },
+ "gpucheck_gpu": {
+  "1": 262
+ },
+ "gpu0_in_gpucheck": 166,
+ "gpu0_in_gpu1": 903,
+ "gpu1_dir_n": 903,
+ "gpu1_dir_gpu": {
+  "1": 903
+ },
+ "gpu1_dir_keys_overlap_gpucheck": 0,
+ "list_records_that_are_gpu0_records": 0,
+ "valid_n": 1500,
+ "valid_same_record": 1500,
+ "valid_same_label": 1500,
+ "valid_fail": 141,
+ "features": {
+  "pi05_full": {
+   "n": 1500,
+   "unique": 1500,
+   "keys_eq": true,
+   "label_mismatch": 0,
+   "gpu": {
+    "1": 1500
+   }
+  },
+  "pi05_full_env6": {
+   "n": 1500,
+   "unique": 1500,
+   "keys_eq": true,
+   "label_mismatch": 0,
+   "gpu": {
+    "1": 1500
+   }
+  }
+ },
+ "seed0_n": 500,
+ "seed0_fail": 46,
+ "subset_n": 597,
+ "subset_fail": 108,
+ "subset_fail_task8": 63,
+ "subset_success_pct": 81.91,
+ "full_success_pct": 90.6,
+ "gpu1_last_t": 1795201669.8931956
+}

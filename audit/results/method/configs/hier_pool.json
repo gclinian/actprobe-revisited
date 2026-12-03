@@ -1,0 +1,11 @@
+{
+ "name": "hier_pool",
+ "cls": "HierPool",
+ "module": "method.variants.v2",
+ "direction": "D6",
+ "description": "per-setting logistic on integrated 2 features with empirical-Bayes shrinkage of the coefficients towards the cross-setting mean",
+ "config": {
+  "l2": 1.0,
+  "max_rows": 30000
+ }
+}

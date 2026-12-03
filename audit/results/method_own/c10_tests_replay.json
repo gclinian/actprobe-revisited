@@ -1,0 +1,371 @@
+{
+ "created": "2026-11-21 05:17:07 +0800",
+ "tests": [
+  {
+   "test": "replay subprocesses exit 0",
+   "ok": true,
+   "rcs": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "wall_s": 74.2
+  },
+  {
+   "test": "every replay episode finished without error",
+   "ok": true,
+   "n": 21,
+   "errors": []
+  },
+  {
+   "test": "cream_cheese_box_in_the_basket|seed2|init44|c10q25|control (ri 5 plan): scene identical to base record (renderer-free env, same reset seed / index)",
+   "ok": true
+  },
+  {
+   "test": "cream_cheese_box_in_the_basket|seed2|init44|c10q25|control (ri 5 plan): replayed prefix identical (actions, chunks, proprio state, sim state)",
+   "ok": true,
+   "first": null,
+   "sim": 0.0,
+   "cs": 0.0
+  },
+  {
+   "test": "cream_cheese_box_in_the_basket|seed2|init44|c10q25|control (ri 5 plan): control: whole episode == base record and same outcome",
+   "ok": true,
+   "T": 367,
+   "base_T": 367,
+   "first": null
+  },
+  {
+   "test": "e_cream_cheese_box_in_the_basket|seed2|init44|c10q25|cont0 (ri 5 plan): scene identical to base record (renderer-free env, same reset seed / index)",
+   "ok": true
+  },
+  {
+   "test": "e_cream_cheese_box_in_the_basket|seed2|init44|c10q25|cont0 (ri 5 plan): replayed prefix identical (actions, chunks, proprio state, sim state)",
+   "ok": true,
+   "first": null,
+   "sim": 0.0,
+   "cs": 0.0
+  },
+  {
+   "test": "e_cream_cheese_box_in_the_basket|seed2|init44|c10q25|cont0 (ri 5 plan): continuation differs from the base after the branch",
+   "ok": true,
+   "first": 13
+  },
+  {
+   "test": "e_cream_cheese_box_in_the_basket|seed2|init44|c10q25|cont1 (ri 5 plan): scene identical to base record (renderer-free env, same reset seed / index)",
+   "ok": true
+  },
+  {
+   "test": "e_cream_cheese_box_in_the_basket|seed2|init44|c10q25|cont1 (ri 5 plan): replayed prefix identical (actions, chunks, proprio state, sim state)",
+   "ok": true,
+   "first": null,
+   "sim": 0.0,
+   "cs": 0.0
+  },
+  {
+   "test": "e_cream_cheese_box_in_the_basket|seed2|init44|c10q25|cont1 (ri 5 plan): continuation differs from the base after the branch",
+   "ok": true,
+   "first": 13
+  },
+  {
+   "test": "ox_and_the_butter_in_the_basket|seed1|init4|c10q25|control (ri 5 reconstructed): scene identical to base record (renderer-free env, same reset seed / index)",
+   "ok": true
+  },
+  {
+   "test": "ox_and_the_butter_in_the_basket|seed1|init4|c10q25|control (ri 5 reconstructed): replayed prefix identical (actions, chunks, proprio state, sim state)",
+   "ok": true,
+   "first": null,
+   "sim": 0.0,
+   "cs": 0.0
+  },
+  {
+   "test": "ox_and_the_butter_in_the_basket|seed1|init4|c10q25|control (ri 5 reconstructed): control: whole episode == base record and same outcome",
+   "ok": true,
+   "T": 500,
+   "base_T": 500,
+   "first": null
+  },
+  {
+   "test": "_box_and_the_butter_in_the_basket|seed1|init4|c10q25|cont0 (ri 5 reconstructed): scene identical to base record (renderer-free env, same reset seed / index)",
+   "ok": true
+  },
+  {
+   "test": "_box_and_the_butter_in_the_basket|seed1|init4|c10q25|cont0 (ri 5 reconstructed): replayed prefix identical (actions, chunks, proprio state, sim state)",
+   "ok": true,
+   "first": null,
+   "sim": 0.0,
+   "cs": 0.0
+  },
+  {
+   "test": "_box_and_the_butter_in_the_basket|seed1|init4|c10q25|cont0 (ri 5 reconstructed): continuation differs from the base after the branch",
+   "ok": true,
+   "first": 13
+  },
+  {
+   "test": "_box_and_the_butter_in_the_basket|seed1|init4|c10q25|cont1 (ri 5 reconstructed): scene identical to base record (renderer-free env, same reset seed / index)",
+   "ok": true
+  },
+  {
+   "test": "_box_and_the_butter_in_the_basket|seed1|init4|c10q25|cont1 (ri 5 reconstructed): replayed prefix identical (actions, chunks, proprio state, sim state)",
+   "ok": true,
+   "first": null,
+   "sim": 0.0,
+   "cs": 0.0
+  },
+  {
+   "test": "_box_and_the_butter_in_the_basket|seed1|init4|c10q25|cont1 (ri 5 reconstructed): continuation differs from the base after the branch",
+   "ok": true,
+   "first": 13
+  },
+  {
+   "test": "rawer_of_the_cabinet_and_close_it|seed0|init2|c10q25|cont0 (ri 3 reconstructed): scene identical to base record (renderer-free env, same reset seed / index)",
+   "ok": true
+  },
+  {
+   "test": "rawer_of_the_cabinet_and_close_it|seed0|init2|c10q25|cont0 (ri 3 reconstructed): replayed prefix identical (actions, chunks, proprio state, sim state)",
+   "ok": true,
+   "first": null,
+   "sim": 0.0,
+   "cs": 0.0
+  },
+  {
+   "test": "rawer_of_the_cabinet_and_close_it|seed0|init2|c10q25|cont0 (ri 3 reconstructed): continuation differs from the base after the branch",
+   "ok": true,
+   "first": 13
+  },
+  {
+   "test": "rawer_of_the_cabinet_and_close_it|seed0|init2|c10q25|cont1 (ri 3 reconstructed): scene identical to base record (renderer-free env, same reset seed / index)",
+   "ok": true
+  },
+  {
+   "test": "rawer_of_the_cabinet_and_close_it|seed0|init2|c10q25|cont1 (ri 3 reconstructed): replayed prefix identical (actions, chunks, proprio state, sim state)",
+   "ok": true,
+   "first": null,
+   "sim": 0.0,
+   "cs": 0.0
+  },
+  {
+   "test": "rawer_of_the_cabinet_and_close_it|seed0|init2|c10q25|cont1 (ri 3 reconstructed): continuation differs from the base after the branch",
+   "ok": true,
+   "first": 13
+  },
+  {
+   "test": "g_in_the_microwave_and_close_it|seed0|init9|c10q25|control (ri 10 rerun_extra): scene identical to base record (renderer-free env, same reset seed / index)",
+   "ok": true
+  },
+  {
+   "test": "g_in_the_microwave_and_close_it|seed0|init9|c10q25|control (ri 10 rerun_extra): replayed prefix identical (actions, chunks, proprio state, sim state)",
+   "ok": true,
+   "first": null,
+   "sim": 0.0,
+   "cs": 0.0
+  },
+  {
+   "test": "g_in_the_microwave_and_close_it|seed0|init9|c10q25|control (ri 10 rerun_extra): control: whole episode == base record and same outcome",
+   "ok": true,
+   "T": 262,
+   "base_T": 262,
+   "first": null
+  },
+  {
+   "test": "mug_in_the_microwave_and_close_it|seed0|init9|c10q25|cont0 (ri 10 rerun_extra): scene identical to base record (renderer-free env, same reset seed / index)",
+   "ok": true
+  },
+  {
+   "test": "mug_in_the_microwave_and_close_it|seed0|init9|c10q25|cont0 (ri 10 rerun_extra): replayed prefix identical (actions, chunks, proprio state, sim state)",
+   "ok": true,
+   "first": null,
+   "sim": 0.0,
+   "cs": 0.0
+  },
+  {
+   "test": "mug_in_the_microwave_and_close_it|seed0|init9|c10q25|cont0 (ri 10 rerun_extra): continuation differs from the base after the branch",
+   "ok": true,
+   "first": 13
+  },
+  {
+   "test": "mug_in_the_microwave_and_close_it|seed0|init9|c10q25|cont1 (ri 10 rerun_extra): scene identical to base record (renderer-free env, same reset seed / index)",
+   "ok": true
+  },
+  {
+   "test": "mug_in_the_microwave_and_close_it|seed0|init9|c10q25|cont1 (ri 10 rerun_extra): replayed prefix identical (actions, chunks, proprio state, sim state)",
+   "ok": true,
+   "first": null,
+   "sim": 0.0,
+   "cs": 0.0
+  },
+  {
+   "test": "mug_in_the_microwave_and_close_it|seed0|init9|c10q25|cont1 (ri 10 rerun_extra): continuation differs from the base after the branch",
+   "ok": true,
+   "first": 13
+  },
+  {
+   "test": "ut_both_moka_pots_on_the_stove|seed5|init37|c10q25|control (ri 8 plan): scene identical to base record (renderer-free env, same reset seed / index)",
+   "ok": true
+  },
+  {
+   "test": "ut_both_moka_pots_on_the_stove|seed5|init37|c10q25|control (ri 8 plan): replayed prefix identical (actions, chunks, proprio state, sim state)",
+   "ok": true,
+   "first": null,
+   "sim": 0.0,
+   "cs": 0.0
+  },
+  {
+   "test": "ut_both_moka_pots_on_the_stove|seed5|init37|c10q25|control (ri 8 plan): control: whole episode == base record and same outcome",
+   "ok": true,
+   "T": 436,
+   "base_T": 436,
+   "first": null
+  },
+  {
+   "test": "_put_both_moka_pots_on_the_stove|seed5|init37|c10q25|cont0 (ri 8 plan): scene identical to base record (renderer-free env, same reset seed / index)",
+   "ok": true
+  },
+  {
+   "test": "_put_both_moka_pots_on_the_stove|seed5|init37|c10q25|cont0 (ri 8 plan): replayed prefix identical (actions, chunks, proprio state, sim state)",
+   "ok": true,
+   "first": null,
+   "sim": 0.0,
+   "cs": 0.0
+  },
+  {
+   "test": "_put_both_moka_pots_on_the_stove|seed5|init37|c10q25|cont0 (ri 8 plan): continuation differs from the base after the branch",
+   "ok": true,
+   "first": 13
+  },
+  {
+   "test": "_put_both_moka_pots_on_the_stove|seed5|init37|c10q25|cont1 (ri 8 plan): scene identical to base record (renderer-free env, same reset seed / index)",
+   "ok": true
+  },
+  {
+   "test": "_put_both_moka_pots_on_the_stove|seed5|init37|c10q25|cont1 (ri 8 plan): replayed prefix identical (actions, chunks, proprio state, sim state)",
+   "ok": true,
+   "first": null,
+   "sim": 0.0,
+   "cs": 0.0
+  },
+  {
+   "test": "_put_both_moka_pots_on_the_stove|seed5|init37|c10q25|cont1 (ri 8 plan): continuation differs from the base after the branch",
+   "ok": true,
+   "first": 13
+  },
+  {
+   "test": "_in_the_microwave_and_close_it|seed3|init30|c10q25|control (ri 1 plan): scene identical to base record (renderer-free env, same reset seed / index)",
+   "ok": true
+  },
+  {
+   "test": "_in_the_microwave_and_close_it|seed3|init30|c10q25|control (ri 1 plan): replayed prefix identical (actions, chunks, proprio state, sim state)",
+   "ok": true,
+   "first": null,
+   "sim": 0.0,
+   "cs": 0.0
+  },
+  {
+   "test": "_in_the_microwave_and_close_it|seed3|init30|c10q25|control (ri 1 plan): control: whole episode == base record and same outcome",
+   "ok": true,
+   "T": 268,
+   "base_T": 268,
+   "first": null
+  },
+  {
+   "test": "ug_in_the_microwave_and_close_it|seed3|init30|c10q25|cont0 (ri 1 plan): scene identical to base record (renderer-free env, same reset seed / index)",
+   "ok": true
+  },
+  {
+   "test": "ug_in_the_microwave_and_close_it|seed3|init30|c10q25|cont0 (ri 1 plan): replayed prefix identical (actions, chunks, proprio state, sim state)",
+   "ok": true,
+   "first": null,
+   "sim": 0.0,
+   "cs": 0.0
+  },
+  {
+   "test": "ug_in_the_microwave_and_close_it|seed3|init30|c10q25|cont0 (ri 1 plan): continuation differs from the base after the branch",
+   "ok": true,
+   "first": 13
+  },
+  {
+   "test": "ug_in_the_microwave_and_close_it|seed3|init30|c10q25|cont1 (ri 1 plan): scene identical to base record (renderer-free env, same reset seed / index)",
+   "ok": true
+  },
+  {
+   "test": "ug_in_the_microwave_and_close_it|seed3|init30|c10q25|cont1 (ri 1 plan): replayed prefix identical (actions, chunks, proprio state, sim state)",
+   "ok": true,
+   "first": null,
+   "sim": 0.0,
+   "cs": 0.0
+  },
+  {
+   "test": "ug_in_the_microwave_and_close_it|seed3|init30|c10q25|cont1 (ri 1 plan): continuation differs from the base after the branch",
+   "ok": true,
+   "first": 13
+  },
+  {
+   "test": "d_white_mug_on_the_right_plate|seed1|init35|c10q25|control (ri 6 reconstructed): scene identical to base record (renderer-free env, same reset seed / index)",
+   "ok": true
+  },
+  {
+   "test": "d_white_mug_on_the_right_plate|seed1|init35|c10q25|control (ri 6 reconstructed): replayed prefix identical (actions, chunks, proprio state, sim state)",
+   "ok": true,
+   "first": null,
+   "sim": 0.0,
+   "cs": 0.0
+  },
+  {
+   "test": "d_white_mug_on_the_right_plate|seed1|init35|c10q25|control (ri 6 reconstructed): control: whole episode == base record and same outcome",
+   "ok": true,
+   "T": 481,
+   "base_T": 481,
+   "first": null
+  },
+  {
+   "test": "and_white_mug_on_the_right_plate|seed1|init35|c10q25|cont0 (ri 6 reconstructed): scene identical to base record (renderer-free env, same reset seed / index)",
+   "ok": true
+  },
+  {
+   "test": "and_white_mug_on_the_right_plate|seed1|init35|c10q25|cont0 (ri 6 reconstructed): replayed prefix identical (actions, chunks, proprio state, sim state)",
+   "ok": true,
+   "first": null,
+   "sim": 0.0,
+   "cs": 0.0
+  },
+  {
+   "test": "and_white_mug_on_the_right_plate|seed1|init35|c10q25|cont0 (ri 6 reconstructed): continuation differs from the base after the branch",
+   "ok": true,
+   "first": 13
+  },
+  {
+   "test": "and_white_mug_on_the_right_plate|seed1|init35|c10q25|cont1 (ri 6 reconstructed): scene identical to base record (renderer-free env, same reset seed / index)",
+   "ok": true
+  },
+  {
+   "test": "and_white_mug_on_the_right_plate|seed1|init35|c10q25|cont1 (ri 6 reconstructed): replayed prefix identical (actions, chunks, proprio state, sim state)",
+   "ok": true,
+   "first": null,
+   "sim": 0.0,
+   "cs": 0.0
+  },
+  {
+   "test": "and_white_mug_on_the_right_plate|seed1|init35|c10q25|cont1 (ri 6 reconstructed): continuation differs from the base after the branch",
+   "ok": true,
+   "first": 13
+  },
+  {
+   "test": "and_white_mug_on_the_right_plate|seed1|init35|c10q50|cont0 (ri 6 reconstructed): scene identical to base record (renderer-free env, same reset seed / index)",
+   "ok": true
+  },
+  {
+   "test": "and_white_mug_on_the_right_plate|seed1|init35|c10q50|cont0 (ri 6 reconstructed): replayed prefix identical (actions, chunks, proprio state, sim state)",
+   "ok": true,
+   "first": null,
+   "sim": 0.0,
+   "cs": 0.0
+  },
+  {
+   "test": "and_white_mug_on_the_right_plate|seed1|init35|c10q50|cont0 (ri 6 reconstructed): continuation differs from the base after the branch",
+   "ok": true,
+   "first": 25
+  }
+ ],
+ "all_ok": true
+}

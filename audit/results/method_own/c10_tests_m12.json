@@ -1,0 +1,89 @@
+{
+ "created": "2026-11-21 15:13:59 +0800",
+ "tests": [
+  {
+   "test": "q=0.25: extension written (3008 = bases x 8), STOP first",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "test": "q=0.25: same base rollouts, indices 4-11 each, keys unique",
+   "ok": true
+  },
+  {
+   "test": "q=0.25: branch seeds by the same derivation, distinct, disjoint from campaign 10's",
+   "ok": true
+  },
+  {
+   "test": "q=0.25: verify_lock_m12 passes on the written extension",
+   "ok": true
+  },
+  {
+   "test": "q=0.25: --check regenerates the identical plan",
+   "ok": true
+  },
+  {
+   "test": "q=0.25: m12 worker with STOP -> exit 0 before loading anything",
+   "ok": true
+  },
+  {
+   "test": "q=0.25: m12 worker without STOP, CUDA_VISIBLE_DEVICES='' -> LOCK passes, gpuguard exit 97",
+   "ok": true,
+   "rc": 97,
+   "err": "[gpuguard] REFUSED: CUDA_VISIBLE_DEVICES='', must be '1' (GPU 0 is broken and must not be used; see DECISIONS.md)\n"
+  },
+  {
+   "test": "q=0.25: edited extension plan -> LOCK refusal exit 4 before the guard",
+   "ok": true
+  },
+  {
+   "test": "q=0.25: temporary extension directory deleted; data/smolvla_nominal/campaign10b_q25 not created",
+   "ok": true
+  },
+  {
+   "test": "q=0.5: extension written (2224 = bases x 8), STOP first",
+   "ok": true,
+   "err": ""
+  },
+  {
+   "test": "q=0.5: same base rollouts, indices 4-11 each, keys unique",
+   "ok": true
+  },
+  {
+   "test": "q=0.5: branch seeds by the same derivation, distinct, disjoint from campaign 10's",
+   "ok": true
+  },
+  {
+   "test": "q=0.5: verify_lock_m12 passes on the written extension",
+   "ok": true
+  },
+  {
+   "test": "q=0.5: --check regenerates the identical plan",
+   "ok": true
+  },
+  {
+   "test": "q=0.5: m12 worker with STOP -> exit 0 before loading anything",
+   "ok": true
+  },
+  {
+   "test": "q=0.5: m12 worker without STOP, CUDA_VISIBLE_DEVICES='' -> LOCK passes, gpuguard exit 97",
+   "ok": true,
+   "rc": 97,
+   "err": "[gpuguard] REFUSED: CUDA_VISIBLE_DEVICES='', must be '1' (GPU 0 is broken and must not be used; see DECISIONS.md)\n"
+  },
+  {
+   "test": "q=0.5: edited extension plan -> LOCK refusal exit 4 before the guard",
+   "ok": true
+  },
+  {
+   "test": "q=0.5: temporary extension directory deleted; data/smolvla_nominal/campaign10b_q50 not created",
+   "ok": true
+  },
+  {
+   "test": "campaign 10 unchanged (verify_lock)",
+   "ok": true,
+   "campaign10_STOP_present": false
+  }
+ ],
+ "all_ok": true
+}

@@ -1,0 +1,370 @@
+[
+  {
+    "audit_id": "ArrangeVegetables/loader_row_26",
+    "task_id": "ArrangeVegetables",
+    "label": 0,
+    "length": 30,
+    "cutoff": 29,
+    "score": 0.49948567152023315
+  },
+  {
+    "audit_id": "ArrangeVegetables/loader_row_8",
+    "task_id": "ArrangeVegetables",
+    "label": 0,
+    "length": 53,
+    "cutoff": 29,
+    "score": 0.5963839888572693
+  },
+  {
+    "audit_id": "ArrangeVegetables/loader_row_16",
+    "task_id": "ArrangeVegetables",
+    "label": 0,
+    "length": 29,
+    "cutoff": 29,
+    "score": 0.5069003105163574
+  },
+  {
+    "audit_id": "ArrangeVegetables/loader_row_33",
+    "task_id": "ArrangeVegetables",
+    "label": 0,
+    "length": 40,
+    "cutoff": 29,
+    "score": 0.4861109256744385
+  },
+  {
+    "audit_id": "ArrangeVegetables/loader_row_13",
+    "task_id": "ArrangeVegetables",
+    "label": 0,
+    "length": 34,
+    "cutoff": 29,
+    "score": 0.4822731018066406
+  },
+  {
+    "audit_id": "ArrangeVegetables/loader_row_34",
+    "task_id": "ArrangeVegetables",
+    "label": 0,
+    "length": 50,
+    "cutoff": 29,
+    "score": 0.5601924061775208
+  },
+  {
+    "audit_id": "ArrangeVegetables/loader_row_41",
+    "task_id": "ArrangeVegetables",
+    "label": 1,
+    "length": 75,
+    "cutoff": 29,
+    "score": 0.5369788408279419
+  },
+  {
+    "audit_id": "ArrangeVegetables/loader_row_44",
+    "task_id": "ArrangeVegetables",
+    "label": 1,
+    "length": 113,
+    "cutoff": 29,
+    "score": 0.6511807441711426
+  },
+  {
+    "audit_id": "ArrangeVegetables/loader_row_3",
+    "task_id": "ArrangeVegetables",
+    "label": 1,
+    "length": 86,
+    "cutoff": 29,
+    "score": 0.8222858905792236
+  },
+  {
+    "audit_id": "MicrowaveThawing/loader_row_49",
+    "task_id": "MicrowaveThawing",
+    "label": 0,
+    "length": 34,
+    "cutoff": 23,
+    "score": 0.8111414313316345
+  },
+  {
+    "audit_id": "MicrowaveThawing/loader_row_22",
+    "task_id": "MicrowaveThawing",
+    "label": 0,
+    "length": 34,
+    "cutoff": 23,
+    "score": 0.8040789365768433
+  },
+  {
+    "audit_id": "MicrowaveThawing/loader_row_40",
+    "task_id": "MicrowaveThawing",
+    "label": 1,
+    "length": 90,
+    "cutoff": 23,
+    "score": 0.8508731126785278
+  },
+  {
+    "audit_id": "MicrowaveThawing/loader_row_28",
+    "task_id": "MicrowaveThawing",
+    "label": 1,
+    "length": 75,
+    "cutoff": 23,
+    "score": 0.8337367177009583
+  },
+  {
+    "audit_id": "MicrowaveThawing/loader_row_17",
+    "task_id": "MicrowaveThawing",
+    "label": 1,
+    "length": 73,
+    "cutoff": 23,
+    "score": 0.8482336401939392
+  },
+  {
+    "audit_id": "MicrowaveThawing/loader_row_48",
+    "task_id": "MicrowaveThawing",
+    "label": 1,
+    "length": 64,
+    "cutoff": 23,
+    "score": 0.8322612047195435
+  },
+  {
+    "audit_id": "MicrowaveThawing/loader_row_45",
+    "task_id": "MicrowaveThawing",
+    "label": 1,
+    "length": 73,
+    "cutoff": 23,
+    "score": 0.856594979763031
+  },
+  {
+    "audit_id": "MicrowaveThawing/loader_row_25",
+    "task_id": "MicrowaveThawing",
+    "label": 1,
+    "length": 65,
+    "cutoff": 23,
+    "score": 0.8411028385162354
+  },
+  {
+    "audit_id": "MicrowaveThawing/loader_row_24",
+    "task_id": "MicrowaveThawing",
+    "label": 1,
+    "length": 83,
+    "cutoff": 23,
+    "score": 0.8199620842933655
+  },
+  {
+    "audit_id": "PreSoakPan/loader_row_35",
+    "task_id": "PreSoakPan",
+    "label": 0,
+    "length": 54,
+    "cutoff": 34,
+    "score": 0.4979322552680969
+  },
+  {
+    "audit_id": "PreSoakPan/loader_row_15",
+    "task_id": "PreSoakPan",
+    "label": 0,
+    "length": 53,
+    "cutoff": 34,
+    "score": 0.4853554666042328
+  },
+  {
+    "audit_id": "PreSoakPan/loader_row_33",
+    "task_id": "PreSoakPan",
+    "label": 0,
+    "length": 60,
+    "cutoff": 34,
+    "score": 0.5696696043014526
+  },
+  {
+    "audit_id": "PreSoakPan/loader_row_6",
+    "task_id": "PreSoakPan",
+    "label": 0,
+    "length": 60,
+    "cutoff": 34,
+    "score": 0.48275378346443176
+  },
+  {
+    "audit_id": "PreSoakPan/loader_row_2",
+    "task_id": "PreSoakPan",
+    "label": 0,
+    "length": 53,
+    "cutoff": 34,
+    "score": 0.4975915253162384
+  },
+  {
+    "audit_id": "PreSoakPan/loader_row_28",
+    "task_id": "PreSoakPan",
+    "label": 1,
+    "length": 125,
+    "cutoff": 34,
+    "score": 0.5794914364814758
+  },
+  {
+    "audit_id": "PreSoakPan/loader_row_8",
+    "task_id": "PreSoakPan",
+    "label": 1,
+    "length": 118,
+    "cutoff": 34,
+    "score": 0.7361088395118713
+  },
+  {
+    "audit_id": "PreSoakPan/loader_row_7",
+    "task_id": "PreSoakPan",
+    "label": 1,
+    "length": 134,
+    "cutoff": 34,
+    "score": 0.5072279572486877
+  },
+  {
+    "audit_id": "PreSoakPan/loader_row_18",
+    "task_id": "PreSoakPan",
+    "label": 1,
+    "length": 136,
+    "cutoff": 34,
+    "score": 0.6528172492980957
+  },
+  {
+    "audit_id": "PreSoakPan/loader_row_24",
+    "task_id": "PreSoakPan",
+    "label": 1,
+    "length": 111,
+    "cutoff": 34,
+    "score": 0.5226685404777527
+  },
+  {
+    "audit_id": "PrepareCoffee/loader_row_21",
+    "task_id": "PrepareCoffee",
+    "label": 0,
+    "length": 26,
+    "cutoff": 21,
+    "score": 0.7866966724395752
+  },
+  {
+    "audit_id": "PrepareCoffee/loader_row_26",
+    "task_id": "PrepareCoffee",
+    "label": 0,
+    "length": 28,
+    "cutoff": 21,
+    "score": 0.7900309562683105
+  },
+  {
+    "audit_id": "PrepareCoffee/loader_row_47",
+    "task_id": "PrepareCoffee",
+    "label": 0,
+    "length": 23,
+    "cutoff": 21,
+    "score": 0.7862746119499207
+  },
+  {
+    "audit_id": "PrepareCoffee/loader_row_29",
+    "task_id": "PrepareCoffee",
+    "label": 1,
+    "length": 84,
+    "cutoff": 21,
+    "score": 0.7839295864105225
+  },
+  {
+    "audit_id": "PrepareCoffee/loader_row_17",
+    "task_id": "PrepareCoffee",
+    "label": 1,
+    "length": 83,
+    "cutoff": 21,
+    "score": 0.788933515548706
+  },
+  {
+    "audit_id": "PrepareCoffee/loader_row_5",
+    "task_id": "PrepareCoffee",
+    "label": 1,
+    "length": 57,
+    "cutoff": 21,
+    "score": 0.8263082504272461
+  },
+  {
+    "audit_id": "PrepareCoffee/loader_row_13",
+    "task_id": "PrepareCoffee",
+    "label": 1,
+    "length": 66,
+    "cutoff": 21,
+    "score": 0.7891246676445007
+  },
+  {
+    "audit_id": "PrepareCoffee/loader_row_33",
+    "task_id": "PrepareCoffee",
+    "label": 1,
+    "length": 54,
+    "cutoff": 21,
+    "score": 0.8106322288513184
+  },
+  {
+    "audit_id": "PrepareCoffee/loader_row_25",
+    "task_id": "PrepareCoffee",
+    "label": 1,
+    "length": 48,
+    "cutoff": 21,
+    "score": 0.8498040437698364
+  },
+  {
+    "audit_id": "RestockPantry/loader_row_33",
+    "task_id": "RestockPantry",
+    "label": 0,
+    "length": 28,
+    "cutoff": 16,
+    "score": 0.4886217415332794
+  },
+  {
+    "audit_id": "RestockPantry/loader_row_25",
+    "task_id": "RestockPantry",
+    "label": 0,
+    "length": 30,
+    "cutoff": 16,
+    "score": 0.46998345851898193
+  },
+  {
+    "audit_id": "RestockPantry/loader_row_6",
+    "task_id": "RestockPantry",
+    "label": 0,
+    "length": 34,
+    "cutoff": 16,
+    "score": 0.4723735451698303
+  },
+  {
+    "audit_id": "RestockPantry/loader_row_39",
+    "task_id": "RestockPantry",
+    "label": 0,
+    "length": 36,
+    "cutoff": 16,
+    "score": 0.47325265407562256
+  },
+  {
+    "audit_id": "RestockPantry/loader_row_24",
+    "task_id": "RestockPantry",
+    "label": 0,
+    "length": 33,
+    "cutoff": 16,
+    "score": 0.4723643958568573
+  },
+  {
+    "audit_id": "RestockPantry/loader_row_31",
+    "task_id": "RestockPantry",
+    "label": 0,
+    "length": 35,
+    "cutoff": 16,
+    "score": 0.46608877182006836
+  },
+  {
+    "audit_id": "RestockPantry/loader_row_11",
+    "task_id": "RestockPantry",
+    "label": 1,
+    "length": 63,
+    "cutoff": 16,
+    "score": 0.474873811006546
+  },
+  {
+    "audit_id": "RestockPantry/loader_row_7",
+    "task_id": "RestockPantry",
+    "label": 1,
+    "length": 60,
+    "cutoff": 16,
+    "score": 0.819692850112915
+  },
+  {
+    "audit_id": "RestockPantry/loader_row_26",
+    "task_id": "RestockPantry",
+    "label": 1,
+    "length": 61,
+    "cutoff": 16,
+    "score": 0.5008671879768372
+  }
+]

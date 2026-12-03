@@ -1,0 +1,321 @@
+setting,budget,rule,seed,subset,n_eps,n_pairs,n_succ,n_fail,n_tasks,feasible,test_succ_lost,test_fail_saved,params
+all40,0.05,gate+timer,det,exact,1500,750,1217,283,15,True,0.08463434675431389,0.5163362410785092,gate c=0.515152 (k=3.4) + timer a=0.01
+all40,0.05,gate+timer,det,shifted,2500,1250,2061,439,25,True,0.023774866569626393,0.3374758148534008,gate c=0.515152 (k=3.4) + timer a=0.01
+all40,0.05,gate+stac_energy_global OR timer,det,exact,1500,750,1217,283,15,True,0.09038619556285948,0.6897700237906423,gate c=0.546875 (k=3.0) + det a=0.02
+all40,0.05,gate+stac_energy_global OR timer,det,shifted,2500,1250,2061,439,25,True,0.016496846191169336,0.3855484447090341,gate c=0.546875 (k=3.0) + det a=0.02
+all40,0.05,gate+stac_cumsum_global OR timer,det,exact,1500,750,1217,283,15,True,0.09120788824979457,0.7048374306106265,gate c=0.546875 (k=3.0) + det a=0.02
+all40,0.05,gate+stac_cumsum_global OR timer,det,shifted,2500,1250,2061,439,25,True,0.014070839398350316,0.40898943295133205,gate c=0.546875 (k=3.0) + det a=0.02
+all40,0.05,rep_gate,det,exact,1500,750,1217,283,15,False,0.0,0.0,none feasible
+all40,0.05,rep_gate,det,shifted,2500,1250,2061,439,25,False,0.0,0.0,none feasible
+all40,0.05,rep+gate+timer,det,exact,1500,750,1217,283,15,False,0.0,0.0,none feasible
+all40,0.05,rep+gate+timer,det,shifted,2500,1250,2061,439,25,False,0.0,0.0,none feasible
+all40,0.05,rep+gate+stac_cumsum_global OR timer,det,exact,1500,750,1217,283,15,False,0.0,0.0,none feasible
+all40,0.05,rep+gate+stac_cumsum_global OR timer,det,shifted,2500,1250,2061,439,25,False,0.0,0.0,none feasible
+all40,0.05,rep+gate+stac_energy_global OR timer,det,exact,1500,750,1217,283,15,False,0.0,0.0,none feasible
+all40,0.05,rep+gate+stac_energy_global OR timer,det,shifted,2500,1250,2061,439,25,False,0.0,0.0,none feasible
+all40,0.05,rep+gate+full_global OR timer,seed0,exact,1500,750,1217,283,15,False,0.0,0.0,none feasible
+all40,0.05,rep+gate+full_global OR timer,seed0,shifted,2500,1250,2061,439,25,False,0.0,0.0,none feasible
+all40,0.05,rep+gate+full_global OR timer,seed1,exact,1500,750,1217,283,15,False,0.0,0.0,none feasible
+all40,0.05,rep+gate+full_global OR timer,seed1,shifted,2500,1250,2061,439,25,False,0.0,0.0,none feasible
+all40,0.05,rep+gate+full_global OR timer,seed2,exact,1500,750,1217,283,15,False,0.0,0.0,none feasible
+all40,0.05,rep+gate+full_global OR timer,seed2,shifted,2500,1250,2061,439,25,False,0.0,0.0,none feasible
+all40,0.05,rep+gate+feat_only_global OR timer,seed0,exact,1500,750,1217,283,15,False,0.0,0.0,none feasible
+all40,0.05,rep+gate+feat_only_global OR timer,seed0,shifted,2500,1250,2061,439,25,False,0.0,0.0,none feasible
+all40,0.05,rep+gate+feat_only_global OR timer,seed1,exact,1500,750,1217,283,15,False,0.0,0.0,none feasible
+all40,0.05,rep+gate+feat_only_global OR timer,seed1,shifted,2500,1250,2061,439,25,False,0.0,0.0,none feasible
+all40,0.05,rep+gate+feat_only_global OR timer,seed2,exact,1500,750,1217,283,15,False,0.0,0.0,none feasible
+all40,0.05,rep+gate+feat_only_global OR timer,seed2,shifted,2500,1250,2061,439,25,False,0.0,0.0,none feasible
+all40,0.05,rep+gate+lang_only_global OR timer,seed0,exact,1500,750,1217,283,15,False,0.0,0.0,none feasible
+all40,0.05,rep+gate+lang_only_global OR timer,seed0,shifted,2500,1250,2061,439,25,False,0.0,0.0,none feasible
+all40,0.05,rep+gate+lang_only_global OR timer,seed1,exact,1500,750,1217,283,15,False,0.0,0.0,none feasible
+all40,0.05,rep+gate+lang_only_global OR timer,seed1,shifted,2500,1250,2061,439,25,False,0.0,0.0,none feasible
+all40,0.05,rep+gate+lang_only_global OR timer,seed2,exact,1500,750,1217,283,15,False,0.0,0.0,none feasible
+all40,0.05,rep+gate+lang_only_global OR timer,seed2,shifted,2500,1250,2061,439,25,False,0.0,0.0,none feasible
+all40,0.05,rep+gate+safe_mlp_global OR timer,seed0,exact,1500,750,1217,283,15,False,0.0,0.0,none feasible
+all40,0.05,rep+gate+safe_mlp_global OR timer,seed0,shifted,2500,1250,2061,439,25,False,0.0,0.0,none feasible
+all40,0.05,rep+gate+safe_mlp_global OR timer,seed1,exact,1500,750,1217,283,15,False,0.0,0.0,none feasible
+all40,0.05,rep+gate+safe_mlp_global OR timer,seed1,shifted,2500,1250,2061,439,25,False,0.0,0.0,none feasible
+all40,0.05,rep+gate+safe_mlp_global OR timer,seed2,exact,1500,750,1217,283,15,False,0.0,0.0,none feasible
+all40,0.05,rep+gate+safe_mlp_global OR timer,seed2,shifted,2500,1250,2061,439,25,False,0.0,0.0,none feasible
+all40,0.05,rep+gate+safe_lstm_global OR timer,seed0,exact,1500,750,1217,283,15,False,0.0,0.0,none feasible
+all40,0.05,rep+gate+safe_lstm_global OR timer,seed0,shifted,2500,1250,2061,439,25,False,0.0,0.0,none feasible
+all40,0.05,rep+gate+safe_lstm_global OR timer,seed1,exact,1500,750,1217,283,15,False,0.0,0.0,none feasible
+all40,0.05,rep+gate+safe_lstm_global OR timer,seed1,shifted,2500,1250,2061,439,25,False,0.0,0.0,none feasible
+all40,0.05,rep+gate+safe_lstm_global OR timer,seed2,exact,1500,750,1217,283,15,False,0.0,0.0,none feasible
+all40,0.05,rep+gate+safe_lstm_global OR timer,seed2,shifted,2500,1250,2061,439,25,False,0.0,0.0,none feasible
+all40,0.1,gate+timer,det,exact,1500,750,1217,283,15,True,0.1684470008216927,0.7951625693893735,gate c=0.390625 (k=6.4) + timer a=0.01
+all40,0.1,gate+timer,det,shifted,2500,1250,2061,439,25,True,0.05725376031052887,0.47722875427891054,gate c=0.390625 (k=6.4) + timer a=0.01
+all40,0.1,gate+stac_energy_global OR timer,det,exact,1500,750,1217,283,15,True,0.14626129827444537,0.8191118160190325,gate c=0.453125 (k=5.0) + det a=0.025 + timer a=0.025
+all40,0.1,gate+stac_energy_global OR timer,det,shifted,2500,1250,2061,439,25,True,0.056283357593401265,0.605819318350945,gate c=0.453125 (k=5.0) + det a=0.025 + timer a=0.025
+all40,0.1,gate+stac_cumsum_global OR timer,det,exact,1500,750,1217,283,15,True,0.1372226787181594,0.7862014274385408,gate c=0.5 (k=4.0) + det a=0.05
+all40,0.1,gate+stac_cumsum_global OR timer,det,shifted,2500,1250,2061,439,25,True,0.06404657933042213,0.6777050156273255,gate c=0.5 (k=4.0) + det a=0.05
+all40,0.1,rep_gate,det,exact,1500,750,1217,283,15,True,0.06491372226787182,0.7286280729579698,replicate gate
+all40,0.1,rep_gate,det,shifted,2500,1250,2061,439,25,True,0.08393983503153808,0.5884804286352135,replicate gate
+all40,0.1,rep+gate+timer,det,exact,1500,750,1217,283,15,True,0.09860312243221035,0.8035685963521015,replicate gate + gate c=0.575758 (k=2.0) + timer a=0.01
+all40,0.1,rep+gate+timer,det,shifted,2500,1250,2061,439,25,True,0.09558466763706938,0.659919630897455,replicate gate + gate c=0.575758 (k=2.0) + timer a=0.01
+all40,0.1,rep+gate+stac_cumsum_global OR timer,det,exact,1500,750,1217,283,15,True,0.0838126540673788,0.852498017446471,replicate gate + gate c=0.59375 (k=1.2) + det a=0.02
+all40,0.1,rep+gate+stac_cumsum_global OR timer,det,shifted,2500,1250,2061,439,25,True,0.09364386220281416,0.7127548742372377,replicate gate + gate c=0.59375 (k=1.2) + det a=0.02
+all40,0.1,rep+gate+stac_energy_global OR timer,det,exact,1500,750,1217,283,15,True,0.08545603944124898,0.847898493259318,replicate gate + gate c=0.59375 (k=1.2) + det a=0.02
+all40,0.1,rep+gate+stac_energy_global OR timer,det,shifted,2500,1250,2061,439,25,True,0.09704027171276079,0.7050156273254948,replicate gate + gate c=0.59375 (k=1.2) + det a=0.02
+all40,0.1,rep+gate+full_global OR timer,seed0,exact,1500,750,1217,283,15,True,0.08052588331963846,0.8489294210943695,replicate gate + gate c=0.59375 (k=1.2) + det a=0.02
+all40,0.1,rep+gate+full_global OR timer,seed0,shifted,2500,1250,2061,439,25,True,0.09898107714701601,0.7538324155380265,replicate gate + gate c=0.59375 (k=1.2) + det a=0.02
+all40,0.1,rep+gate+full_global OR timer,seed1,exact,1500,750,1217,283,15,True,0.08463434675431389,0.8506740681998414,replicate gate + gate c=0.59375 (k=1.2) + det a=0.02
+all40,0.1,rep+gate+full_global OR timer,seed1,shifted,2500,1250,2061,439,25,True,0.10043668122270742,0.752716178002679,replicate gate + gate c=0.59375 (k=1.2) + det a=0.02
+all40,0.1,rep+gate+full_global OR timer,seed2,exact,1500,750,1217,283,15,True,0.0838126540673788,0.8405233941316416,replicate gate + gate c=0.59375 (k=1.2) + det a=0.02
+all40,0.1,rep+gate+full_global OR timer,seed2,shifted,2500,1250,2061,439,25,True,0.09946627850557982,0.750483702931984,replicate gate + gate c=0.59375 (k=1.2) + det a=0.02
+all40,0.1,rep+gate+feat_only_global OR timer,seed0,exact,1500,750,1217,283,15,True,0.08216926869350863,0.8389373513084853,replicate gate + gate c=0.59375 (k=1.2) + det a=0.02
+all40,0.1,rep+gate+feat_only_global OR timer,seed0,shifted,2500,1250,2061,439,25,True,0.09606986899563319,0.7164756660217294,replicate gate + gate c=0.59375 (k=1.2) + det a=0.02
+all40,0.1,rep+gate+feat_only_global OR timer,seed1,exact,1500,750,1217,283,15,True,0.08299096138044372,0.84203013481364,replicate gate + gate c=0.59375 (k=1.2) + det a=0.02
+all40,0.1,rep+gate+feat_only_global OR timer,seed1,shifted,2500,1250,2061,439,25,True,0.09558466763706938,0.7317309123381456,replicate gate + gate c=0.59375 (k=1.2) + det a=0.02
+all40,0.1,rep+gate+feat_only_global OR timer,seed2,exact,1500,750,1217,283,15,True,0.08216926869350863,0.8499603489294211,replicate gate + gate c=0.59375 (k=1.2) + det a=0.02
+all40,0.1,rep+gate+feat_only_global OR timer,seed2,shifted,2500,1250,2061,439,25,True,0.09898107714701601,0.7296472689388301,replicate gate + gate c=0.59375 (k=1.2) + det a=0.02
+all40,0.1,rep+gate+lang_only_global OR timer,seed0,exact,1500,750,1217,283,15,True,0.07970419063270337,0.8108643933386201,replicate gate + gate c=0.59375 (k=1.2) + det a=0.02
+all40,0.1,rep+gate+lang_only_global OR timer,seed0,shifted,2500,1250,2061,439,25,True,0.096555070354197,0.6849977675249294,replicate gate + gate c=0.59375 (k=1.2) + det a=0.02
+all40,0.1,rep+gate+lang_only_global OR timer,seed1,exact,1500,750,1217,283,15,True,0.08134757600657354,0.8088818398096749,replicate gate + gate c=0.59375 (k=1.2) + det a=0.02
+all40,0.1,rep+gate+lang_only_global OR timer,seed1,shifted,2500,1250,2061,439,25,True,0.0975254730713246,0.6813513915761275,replicate gate + gate c=0.59375 (k=1.2) + det a=0.02
+all40,0.1,rep+gate+lang_only_global OR timer,seed2,exact,1500,750,1217,283,15,True,0.08052588331963846,0.8090404440919905,replicate gate + gate c=0.59375 (k=1.2) + det a=0.02
+all40,0.1,rep+gate+lang_only_global OR timer,seed2,shifted,2500,1250,2061,439,25,True,0.09704027171276079,0.6826908766185444,replicate gate + gate c=0.59375 (k=1.2) + det a=0.02
+all40,0.1,rep+gate+safe_mlp_global OR timer,seed0,exact,1500,750,1217,283,15,True,0.08709942481511915,0.8200634417129262,replicate gate + gate c=0.59375 (k=1.2) + det a=0.02
+all40,0.1,rep+gate+safe_mlp_global OR timer,seed0,shifted,2500,1250,2061,439,25,True,0.09704027171276079,0.677928263134395,replicate gate + gate c=0.59375 (k=1.2) + det a=0.02
+all40,0.1,rep+gate+safe_mlp_global OR timer,seed1,exact,1500,750,1217,283,15,True,0.09778142974527526,0.8425059476605868,replicate gate + gate c=0.59375 (k=1.2) + det a=0.02
+all40,0.1,rep+gate+safe_mlp_global OR timer,seed1,shifted,2500,1250,2061,439,25,True,0.09170305676855896,0.6646822443816044,replicate gate + gate c=0.59375 (k=1.2) + det a=0.02
+all40,0.1,rep+gate+safe_mlp_global OR timer,seed2,exact,1500,750,1217,283,15,True,0.08627773212818406,0.8229183187946074,replicate gate + gate c=0.59375 (k=1.2) + det a=0.02
+all40,0.1,rep+gate+safe_mlp_global OR timer,seed2,shifted,2500,1250,2061,439,25,True,0.0984958757884522,0.6762166989135288,replicate gate + gate c=0.59375 (k=1.2) + det a=0.02
+all40,0.1,rep+gate+safe_lstm_global OR timer,seed0,exact,1500,750,1217,283,15,True,0.09449465899753492,0.8505947660586836,replicate gate + gate c=0.59375 (k=1.2) + det a=0.02
+all40,0.1,rep+gate+safe_lstm_global OR timer,seed0,shifted,2500,1250,2061,439,25,True,0.09461426491994178,0.7485488912040482,replicate gate + gate c=0.59375 (k=1.2) + det a=0.02
+all40,0.1,rep+gate+safe_lstm_global OR timer,seed1,exact,1500,750,1217,283,15,True,0.09038619556285948,0.8436161776367962,replicate gate + gate c=0.59375 (k=1.2) + det a=0.02
+all40,0.1,rep+gate+safe_lstm_global OR timer,seed1,shifted,2500,1250,2061,439,25,True,0.10043668122270742,0.7414793868135139,replicate gate + gate c=0.59375 (k=1.2) + det a=0.02
+all40,0.1,rep+gate+safe_lstm_global OR timer,seed2,exact,1500,750,1217,283,15,True,0.09367296631059983,0.8551149881046788,replicate gate + gate c=0.59375 (k=1.2) + det a=0.02
+all40,0.1,rep+gate+safe_lstm_global OR timer,seed2,shifted,2500,1250,2061,439,25,True,0.09509946627850557,0.7496651287393957,replicate gate + gate c=0.59375 (k=1.2) + det a=0.02
+all40,,rep_gate (no parameter),det,exact,1500,750,1217,283,15,True,0.06491372226787182,0.7286280729579698,none
+all40,,rep_gate (no parameter),det,shifted,2500,1250,2061,439,25,True,0.08393983503153808,0.5884804286352135,none
+all40,,rep_gate (no parameter),det,pooled,4000,2000,3278,722,40,True,0.07687614399023796,0.6563267813267813,none
+libero_10,0.05,gate+timer,det,exact,500,250,287,213,5,True,0.059233449477351915,0.15971830985915492,gate c=0.59375 (k=0.2) + timer a=0.02
+libero_10,0.05,gate+timer,det,shifted,500,250,401,99,5,True,0.029925187032418952,0.13656565656565656,gate c=0.59375 (k=0.2) + timer a=0.02
+libero_10,0.05,gate+stac_energy_global OR timer,det,exact,500,250,287,213,5,True,0.07317073170731707,0.40779342723004697,det a=0.05
+libero_10,0.05,gate+stac_energy_global OR timer,det,shifted,500,250,401,99,5,True,0.0199501246882793,0.2084848484848485,det a=0.05
+libero_10,0.05,gate+stac_cumsum_global OR timer,det,exact,500,250,287,213,5,True,0.059233449477351915,0.43183098591549296,det a=0.05
+libero_10,0.05,gate+stac_cumsum_global OR timer,det,shifted,500,250,401,99,5,True,0.0199501246882793,0.20525252525252524,det a=0.05
+libero_10,0.05,rep_gate,det,exact,500,250,287,213,5,False,0.0,0.0,none feasible
+libero_10,0.05,rep_gate,det,shifted,500,250,401,99,5,False,0.0,0.0,none feasible
+libero_10,0.05,rep+gate+timer,det,exact,500,250,287,213,5,False,0.0,0.0,none feasible
+libero_10,0.05,rep+gate+timer,det,shifted,500,250,401,99,5,False,0.0,0.0,none feasible
+libero_10,0.05,rep+gate+stac_cumsum_global OR timer,det,exact,500,250,287,213,5,False,0.0,0.0,none feasible
+libero_10,0.05,rep+gate+stac_cumsum_global OR timer,det,shifted,500,250,401,99,5,False,0.0,0.0,none feasible
+libero_10,0.05,rep+gate+stac_energy_global OR timer,det,exact,500,250,287,213,5,False,0.0,0.0,none feasible
+libero_10,0.05,rep+gate+stac_energy_global OR timer,det,shifted,500,250,401,99,5,False,0.0,0.0,none feasible
+libero_10,0.05,rep+gate+full_global OR timer,seed0,exact,500,250,287,213,5,False,0.0,0.0,none feasible
+libero_10,0.05,rep+gate+full_global OR timer,seed0,shifted,500,250,401,99,5,False,0.0,0.0,none feasible
+libero_10,0.05,rep+gate+full_global OR timer,seed1,exact,500,250,287,213,5,False,0.0,0.0,none feasible
+libero_10,0.05,rep+gate+full_global OR timer,seed1,shifted,500,250,401,99,5,False,0.0,0.0,none feasible
+libero_10,0.05,rep+gate+full_global OR timer,seed2,exact,500,250,287,213,5,False,0.0,0.0,none feasible
+libero_10,0.05,rep+gate+full_global OR timer,seed2,shifted,500,250,401,99,5,False,0.0,0.0,none feasible
+libero_10,0.05,rep+gate+feat_only_global OR timer,seed0,exact,500,250,287,213,5,False,0.0,0.0,none feasible
+libero_10,0.05,rep+gate+feat_only_global OR timer,seed0,shifted,500,250,401,99,5,False,0.0,0.0,none feasible
+libero_10,0.05,rep+gate+feat_only_global OR timer,seed1,exact,500,250,287,213,5,False,0.0,0.0,none feasible
+libero_10,0.05,rep+gate+feat_only_global OR timer,seed1,shifted,500,250,401,99,5,False,0.0,0.0,none feasible
+libero_10,0.05,rep+gate+feat_only_global OR timer,seed2,exact,500,250,287,213,5,False,0.0,0.0,none feasible
+libero_10,0.05,rep+gate+feat_only_global OR timer,seed2,shifted,500,250,401,99,5,False,0.0,0.0,none feasible
+libero_10,0.05,rep+gate+lang_only_global OR timer,seed0,exact,500,250,287,213,5,False,0.0,0.0,none feasible
+libero_10,0.05,rep+gate+lang_only_global OR timer,seed0,shifted,500,250,401,99,5,False,0.0,0.0,none feasible
+libero_10,0.05,rep+gate+lang_only_global OR timer,seed1,exact,500,250,287,213,5,False,0.0,0.0,none feasible
+libero_10,0.05,rep+gate+lang_only_global OR timer,seed1,shifted,500,250,401,99,5,False,0.0,0.0,none feasible
+libero_10,0.05,rep+gate+lang_only_global OR timer,seed2,exact,500,250,287,213,5,False,0.0,0.0,none feasible
+libero_10,0.05,rep+gate+lang_only_global OR timer,seed2,shifted,500,250,401,99,5,False,0.0,0.0,none feasible
+libero_10,0.05,rep+gate+safe_mlp_global OR timer,seed0,exact,500,250,287,213,5,False,0.0,0.0,none feasible
+libero_10,0.05,rep+gate+safe_mlp_global OR timer,seed0,shifted,500,250,401,99,5,False,0.0,0.0,none feasible
+libero_10,0.05,rep+gate+safe_mlp_global OR timer,seed1,exact,500,250,287,213,5,False,0.0,0.0,none feasible
+libero_10,0.05,rep+gate+safe_mlp_global OR timer,seed1,shifted,500,250,401,99,5,False,0.0,0.0,none feasible
+libero_10,0.05,rep+gate+safe_mlp_global OR timer,seed2,exact,500,250,287,213,5,False,0.0,0.0,none feasible
+libero_10,0.05,rep+gate+safe_mlp_global OR timer,seed2,shifted,500,250,401,99,5,False,0.0,0.0,none feasible
+libero_10,0.05,rep+gate+safe_lstm_global OR timer,seed0,exact,500,250,287,213,5,False,0.0,0.0,none feasible
+libero_10,0.05,rep+gate+safe_lstm_global OR timer,seed0,shifted,500,250,401,99,5,False,0.0,0.0,none feasible
+libero_10,0.05,rep+gate+safe_lstm_global OR timer,seed1,exact,500,250,287,213,5,False,0.0,0.0,none feasible
+libero_10,0.05,rep+gate+safe_lstm_global OR timer,seed1,shifted,500,250,401,99,5,False,0.0,0.0,none feasible
+libero_10,0.05,rep+gate+safe_lstm_global OR timer,seed2,exact,500,250,287,213,5,False,0.0,0.0,none feasible
+libero_10,0.05,rep+gate+safe_lstm_global OR timer,seed2,shifted,500,250,401,99,5,False,0.0,0.0,none feasible
+libero_10,0.1,gate+timer,det,exact,500,250,287,213,5,True,0.1672473867595819,0.383943661971831,gate c=0.575758 (k=1.0) + timer a=0.02
+libero_10,0.1,gate+timer,det,shifted,500,250,401,99,5,True,0.029925187032418952,0.13656565656565656,gate c=0.575758 (k=1.0) + timer a=0.02
+libero_10,0.1,gate+stac_energy_global OR timer,det,exact,500,250,287,213,5,True,0.11498257839721254,0.5223474178403756,det a=0.1
+libero_10,0.1,gate+stac_energy_global OR timer,det,shifted,500,250,401,99,5,True,0.05236907730673317,0.37535353535353533,det a=0.1
+libero_10,0.1,gate+stac_cumsum_global OR timer,det,exact,500,250,287,213,5,True,0.12195121951219512,0.5548356807511737,det a=0.1
+libero_10,0.1,gate+stac_cumsum_global OR timer,det,shifted,500,250,401,99,5,True,0.05236907730673317,0.38484848484848483,det a=0.1
+libero_10,0.1,rep_gate,det,exact,500,250,287,213,5,False,0.0,0.0,none feasible
+libero_10,0.1,rep_gate,det,shifted,500,250,401,99,5,False,0.0,0.0,none feasible
+libero_10,0.1,rep+gate+timer,det,exact,500,250,287,213,5,False,0.0,0.0,none feasible
+libero_10,0.1,rep+gate+timer,det,shifted,500,250,401,99,5,False,0.0,0.0,none feasible
+libero_10,0.1,rep+gate+stac_cumsum_global OR timer,det,exact,500,250,287,213,5,False,0.0,0.0,none feasible
+libero_10,0.1,rep+gate+stac_cumsum_global OR timer,det,shifted,500,250,401,99,5,False,0.0,0.0,none feasible
+libero_10,0.1,rep+gate+stac_energy_global OR timer,det,exact,500,250,287,213,5,False,0.0,0.0,none feasible
+libero_10,0.1,rep+gate+stac_energy_global OR timer,det,shifted,500,250,401,99,5,False,0.0,0.0,none feasible
+libero_10,0.1,rep+gate+full_global OR timer,seed0,exact,500,250,287,213,5,False,0.0,0.0,none feasible
+libero_10,0.1,rep+gate+full_global OR timer,seed0,shifted,500,250,401,99,5,False,0.0,0.0,none feasible
+libero_10,0.1,rep+gate+full_global OR timer,seed1,exact,500,250,287,213,5,False,0.0,0.0,none feasible
+libero_10,0.1,rep+gate+full_global OR timer,seed1,shifted,500,250,401,99,5,False,0.0,0.0,none feasible
+libero_10,0.1,rep+gate+full_global OR timer,seed2,exact,500,250,287,213,5,False,0.0,0.0,none feasible
+libero_10,0.1,rep+gate+full_global OR timer,seed2,shifted,500,250,401,99,5,False,0.0,0.0,none feasible
+libero_10,0.1,rep+gate+feat_only_global OR timer,seed0,exact,500,250,287,213,5,False,0.0,0.0,none feasible
+libero_10,0.1,rep+gate+feat_only_global OR timer,seed0,shifted,500,250,401,99,5,False,0.0,0.0,none feasible
+libero_10,0.1,rep+gate+feat_only_global OR timer,seed1,exact,500,250,287,213,5,False,0.0,0.0,none feasible
+libero_10,0.1,rep+gate+feat_only_global OR timer,seed1,shifted,500,250,401,99,5,False,0.0,0.0,none feasible
+libero_10,0.1,rep+gate+feat_only_global OR timer,seed2,exact,500,250,287,213,5,False,0.0,0.0,none feasible
+libero_10,0.1,rep+gate+feat_only_global OR timer,seed2,shifted,500,250,401,99,5,False,0.0,0.0,none feasible
+libero_10,0.1,rep+gate+lang_only_global OR timer,seed0,exact,500,250,287,213,5,False,0.0,0.0,none feasible
+libero_10,0.1,rep+gate+lang_only_global OR timer,seed0,shifted,500,250,401,99,5,False,0.0,0.0,none feasible
+libero_10,0.1,rep+gate+lang_only_global OR timer,seed1,exact,500,250,287,213,5,False,0.0,0.0,none feasible
+libero_10,0.1,rep+gate+lang_only_global OR timer,seed1,shifted,500,250,401,99,5,False,0.0,0.0,none feasible
+libero_10,0.1,rep+gate+lang_only_global OR timer,seed2,exact,500,250,287,213,5,False,0.0,0.0,none feasible
+libero_10,0.1,rep+gate+lang_only_global OR timer,seed2,shifted,500,250,401,99,5,False,0.0,0.0,none feasible
+libero_10,0.1,rep+gate+safe_mlp_global OR timer,seed0,exact,500,250,287,213,5,False,0.0,0.0,none feasible
+libero_10,0.1,rep+gate+safe_mlp_global OR timer,seed0,shifted,500,250,401,99,5,False,0.0,0.0,none feasible
+libero_10,0.1,rep+gate+safe_mlp_global OR timer,seed1,exact,500,250,287,213,5,False,0.0,0.0,none feasible
+libero_10,0.1,rep+gate+safe_mlp_global OR timer,seed1,shifted,500,250,401,99,5,False,0.0,0.0,none feasible
+libero_10,0.1,rep+gate+safe_mlp_global OR timer,seed2,exact,500,250,287,213,5,False,0.0,0.0,none feasible
+libero_10,0.1,rep+gate+safe_mlp_global OR timer,seed2,shifted,500,250,401,99,5,False,0.0,0.0,none feasible
+libero_10,0.1,rep+gate+safe_lstm_global OR timer,seed0,exact,500,250,287,213,5,False,0.0,0.0,none feasible
+libero_10,0.1,rep+gate+safe_lstm_global OR timer,seed0,shifted,500,250,401,99,5,False,0.0,0.0,none feasible
+libero_10,0.1,rep+gate+safe_lstm_global OR timer,seed1,exact,500,250,287,213,5,False,0.0,0.0,none feasible
+libero_10,0.1,rep+gate+safe_lstm_global OR timer,seed1,shifted,500,250,401,99,5,False,0.0,0.0,none feasible
+libero_10,0.1,rep+gate+safe_lstm_global OR timer,seed2,exact,500,250,287,213,5,False,0.0,0.0,none feasible
+libero_10,0.1,rep+gate+safe_lstm_global OR timer,seed2,shifted,500,250,401,99,5,False,0.0,0.0,none feasible
+libero_10,,rep_gate (no parameter),det,exact,500,250,287,213,5,True,0.1916376306620209,0.7417840375586855,none
+libero_10,,rep_gate (no parameter),det,shifted,500,250,401,99,5,True,0.11221945137157108,0.5454545454545454,none
+libero_10,,rep_gate (no parameter),det,pooled,1000,500,688,312,10,True,0.14534883720930233,0.6794871794871795,none
+libero_spatial,0.05,gate+timer,det,shifted,1000,500,786,214,10,True,0.062340966921119595,0.6556924384027187,gate c=0.953125 (k=1.0) + timer a=0.1
+libero_spatial,0.05,gate+stac_energy_global OR timer,det,shifted,1000,500,786,214,10,True,0.047073791348600506,0.7058198810535259,gate c=0.953125 (k=1.0) + det a=0.025 + timer a=0.025
+libero_spatial,0.05,gate+stac_cumsum_global OR timer,det,shifted,1000,500,786,214,10,True,0.04834605597964377,0.7242990654205608,gate c=0.953125 (k=1.0) + det a=0.025 + timer a=0.025
+libero_spatial,0.05,rep_gate,det,shifted,1000,500,786,214,10,False,0.0,0.0,none feasible
+libero_spatial,0.05,rep+gate+timer,det,shifted,1000,500,786,214,10,False,0.0,0.0,none feasible
+libero_spatial,0.05,rep+gate+stac_cumsum_global OR timer,det,shifted,1000,500,786,214,10,False,0.0,0.0,none feasible
+libero_spatial,0.05,rep+gate+stac_energy_global OR timer,det,shifted,1000,500,786,214,10,False,0.0,0.0,none feasible
+libero_spatial,0.05,rep+gate+full_global OR timer,seed0,shifted,1000,500,786,214,10,False,0.0,0.0,none feasible
+libero_spatial,0.05,rep+gate+full_global OR timer,seed1,shifted,1000,500,786,214,10,False,0.0,0.0,none feasible
+libero_spatial,0.05,rep+gate+full_global OR timer,seed2,shifted,1000,500,786,214,10,False,0.0,0.0,none feasible
+libero_spatial,0.05,rep+gate+feat_only_global OR timer,seed0,shifted,1000,500,786,214,10,False,0.0,0.0,none feasible
+libero_spatial,0.05,rep+gate+feat_only_global OR timer,seed1,shifted,1000,500,786,214,10,False,0.0,0.0,none feasible
+libero_spatial,0.05,rep+gate+feat_only_global OR timer,seed2,shifted,1000,500,786,214,10,False,0.0,0.0,none feasible
+libero_spatial,0.05,rep+gate+lang_only_global OR timer,seed0,shifted,1000,500,786,214,10,False,0.0,0.0,none feasible
+libero_spatial,0.05,rep+gate+lang_only_global OR timer,seed1,shifted,1000,500,786,214,10,False,0.0,0.0,none feasible
+libero_spatial,0.05,rep+gate+lang_only_global OR timer,seed2,shifted,1000,500,786,214,10,False,0.0,0.0,none feasible
+libero_spatial,0.05,rep+gate+safe_mlp_global OR timer,seed0,shifted,1000,500,786,214,10,False,0.0,0.0,none feasible
+libero_spatial,0.05,rep+gate+safe_mlp_global OR timer,seed1,shifted,1000,500,786,214,10,False,0.0,0.0,none feasible
+libero_spatial,0.05,rep+gate+safe_mlp_global OR timer,seed2,shifted,1000,500,786,214,10,False,0.0,0.0,none feasible
+libero_spatial,0.05,rep+gate+safe_lstm_global OR timer,seed0,shifted,1000,500,786,214,10,False,0.0,0.0,none feasible
+libero_spatial,0.05,rep+gate+safe_lstm_global OR timer,seed1,shifted,1000,500,786,214,10,False,0.0,0.0,none feasible
+libero_spatial,0.05,rep+gate+safe_lstm_global OR timer,seed2,shifted,1000,500,786,214,10,False,0.0,0.0,none feasible
+libero_spatial,0.1,gate+timer,det,shifted,1000,500,786,214,10,True,0.10687022900763359,0.7240866610025488,gate c=0.390625 (k=1.6) + timer a=0.1
+libero_spatial,0.1,gate+stac_energy_global OR timer,det,shifted,1000,500,786,214,10,True,0.11195928753180662,0.7703908241291418,gate c=0.390625 (k=1.6) + det a=0.05
+libero_spatial,0.1,gate+stac_cumsum_global OR timer,det,shifted,1000,500,786,214,10,True,0.10814249363867684,0.7790994052676296,gate c=0.390625 (k=1.6) + det a=0.05
+libero_spatial,0.1,rep_gate,det,shifted,1000,500,786,214,10,True,0.089058524173028,0.6728971962616822,replicate gate
+libero_spatial,0.1,rep+gate+timer,det,shifted,1000,500,786,214,10,True,0.089058524173028,0.6962616822429907,replicate gate + gate c=0.953125 (k=1.0)
+libero_spatial,0.1,rep+gate+stac_cumsum_global OR timer,det,shifted,1000,500,786,214,10,True,0.089058524173028,0.6962616822429907,replicate gate + gate c=0.953125 (k=1.0)
+libero_spatial,0.1,rep+gate+stac_energy_global OR timer,det,shifted,1000,500,786,214,10,True,0.089058524173028,0.6962616822429907,replicate gate + gate c=0.953125 (k=1.0)
+libero_spatial,0.1,rep+gate+full_global OR timer,seed0,shifted,1000,500,786,214,10,True,0.089058524173028,0.6962616822429907,replicate gate + gate c=0.953125 (k=1.0)
+libero_spatial,0.1,rep+gate+full_global OR timer,seed1,shifted,1000,500,786,214,10,True,0.089058524173028,0.6962616822429907,replicate gate + gate c=0.953125 (k=1.0)
+libero_spatial,0.1,rep+gate+full_global OR timer,seed2,shifted,1000,500,786,214,10,True,0.089058524173028,0.6962616822429907,replicate gate + gate c=0.953125 (k=1.0)
+libero_spatial,0.1,rep+gate+feat_only_global OR timer,seed0,shifted,1000,500,786,214,10,True,0.089058524173028,0.6962616822429907,replicate gate + gate c=0.953125 (k=1.0)
+libero_spatial,0.1,rep+gate+feat_only_global OR timer,seed1,shifted,1000,500,786,214,10,True,0.089058524173028,0.6962616822429907,replicate gate + gate c=0.953125 (k=1.0)
+libero_spatial,0.1,rep+gate+feat_only_global OR timer,seed2,shifted,1000,500,786,214,10,True,0.089058524173028,0.6962616822429907,replicate gate + gate c=0.953125 (k=1.0)
+libero_spatial,0.1,rep+gate+lang_only_global OR timer,seed0,shifted,1000,500,786,214,10,True,0.089058524173028,0.6962616822429907,replicate gate + gate c=0.953125 (k=1.0)
+libero_spatial,0.1,rep+gate+lang_only_global OR timer,seed1,shifted,1000,500,786,214,10,True,0.089058524173028,0.6962616822429907,replicate gate + gate c=0.953125 (k=1.0)
+libero_spatial,0.1,rep+gate+lang_only_global OR timer,seed2,shifted,1000,500,786,214,10,True,0.089058524173028,0.6962616822429907,replicate gate + gate c=0.953125 (k=1.0)
+libero_spatial,0.1,rep+gate+safe_mlp_global OR timer,seed0,shifted,1000,500,786,214,10,True,0.089058524173028,0.6962616822429907,replicate gate + gate c=0.953125 (k=1.0)
+libero_spatial,0.1,rep+gate+safe_mlp_global OR timer,seed1,shifted,1000,500,786,214,10,True,0.089058524173028,0.6962616822429907,replicate gate + gate c=0.953125 (k=1.0)
+libero_spatial,0.1,rep+gate+safe_mlp_global OR timer,seed2,shifted,1000,500,786,214,10,True,0.089058524173028,0.6962616822429907,replicate gate + gate c=0.953125 (k=1.0)
+libero_spatial,0.1,rep+gate+safe_lstm_global OR timer,seed0,shifted,1000,500,786,214,10,True,0.089058524173028,0.6962616822429907,replicate gate + gate c=0.953125 (k=1.0)
+libero_spatial,0.1,rep+gate+safe_lstm_global OR timer,seed1,shifted,1000,500,786,214,10,True,0.089058524173028,0.6962616822429907,replicate gate + gate c=0.953125 (k=1.0)
+libero_spatial,0.1,rep+gate+safe_lstm_global OR timer,seed2,shifted,1000,500,786,214,10,True,0.089058524173028,0.6962616822429907,replicate gate + gate c=0.953125 (k=1.0)
+libero_spatial,,rep_gate (no parameter),det,shifted,1000,500,786,214,10,True,0.089058524173028,0.6728971962616822,none
+libero_spatial,,rep_gate (no parameter),det,pooled,1000,500,786,214,10,True,0.089058524173028,0.6728971962616822,none
+libero_goal,0.05,gate+timer,det,shifted,1000,500,874,126,10,True,0.038901601830663615,0.3531746031746032,timer a=0.05
+libero_goal,0.05,gate+stac_energy_global OR timer,det,shifted,1000,500,874,126,10,True,0.032036613272311214,0.5187830687830688,det a=0.05
+libero_goal,0.05,gate+stac_cumsum_global OR timer,det,shifted,1000,500,874,126,10,True,0.03775743707093822,0.5685185185185185,det a=0.05
+libero_goal,0.05,rep_gate,det,shifted,1000,500,874,126,10,False,0.0,0.0,none feasible
+libero_goal,0.05,rep+gate+timer,det,shifted,1000,500,874,126,10,False,0.0,0.0,none feasible
+libero_goal,0.05,rep+gate+stac_cumsum_global OR timer,det,shifted,1000,500,874,126,10,False,0.0,0.0,none feasible
+libero_goal,0.05,rep+gate+stac_energy_global OR timer,det,shifted,1000,500,874,126,10,False,0.0,0.0,none feasible
+libero_goal,0.05,rep+gate+full_global OR timer,seed0,shifted,1000,500,874,126,10,False,0.0,0.0,none feasible
+libero_goal,0.05,rep+gate+full_global OR timer,seed1,shifted,1000,500,874,126,10,False,0.0,0.0,none feasible
+libero_goal,0.05,rep+gate+full_global OR timer,seed2,shifted,1000,500,874,126,10,False,0.0,0.0,none feasible
+libero_goal,0.05,rep+gate+feat_only_global OR timer,seed0,shifted,1000,500,874,126,10,False,0.0,0.0,none feasible
+libero_goal,0.05,rep+gate+feat_only_global OR timer,seed1,shifted,1000,500,874,126,10,False,0.0,0.0,none feasible
+libero_goal,0.05,rep+gate+feat_only_global OR timer,seed2,shifted,1000,500,874,126,10,False,0.0,0.0,none feasible
+libero_goal,0.05,rep+gate+lang_only_global OR timer,seed0,shifted,1000,500,874,126,10,False,0.0,0.0,none feasible
+libero_goal,0.05,rep+gate+lang_only_global OR timer,seed1,shifted,1000,500,874,126,10,False,0.0,0.0,none feasible
+libero_goal,0.05,rep+gate+lang_only_global OR timer,seed2,shifted,1000,500,874,126,10,False,0.0,0.0,none feasible
+libero_goal,0.05,rep+gate+safe_mlp_global OR timer,seed0,shifted,1000,500,874,126,10,False,0.0,0.0,none feasible
+libero_goal,0.05,rep+gate+safe_mlp_global OR timer,seed1,shifted,1000,500,874,126,10,False,0.0,0.0,none feasible
+libero_goal,0.05,rep+gate+safe_mlp_global OR timer,seed2,shifted,1000,500,874,126,10,False,0.0,0.0,none feasible
+libero_goal,0.05,rep+gate+safe_lstm_global OR timer,seed0,shifted,1000,500,874,126,10,False,0.0,0.0,none feasible
+libero_goal,0.05,rep+gate+safe_lstm_global OR timer,seed1,shifted,1000,500,874,126,10,False,0.0,0.0,none feasible
+libero_goal,0.05,rep+gate+safe_lstm_global OR timer,seed2,shifted,1000,500,874,126,10,False,0.0,0.0,none feasible
+libero_goal,0.1,gate+timer,det,shifted,1000,500,874,126,10,True,0.09610983981693363,0.5280423280423281,gate c=0.359375 (k=0.4) + timer a=0.1
+libero_goal,0.1,gate+stac_energy_global OR timer,det,shifted,1000,500,874,126,10,True,0.08237986270022883,0.6507936507936508,det a=0.1
+libero_goal,0.1,gate+stac_cumsum_global OR timer,det,shifted,1000,500,874,126,10,True,0.07437070938215103,0.6751322751322751,det a=0.075 + timer a=0.075
+libero_goal,0.1,rep_gate,det,shifted,1000,500,874,126,10,True,0.06636155606407322,0.5396825396825397,replicate gate
+libero_goal,0.1,rep+gate+timer,det,shifted,1000,500,874,126,10,True,0.10526315789473684,0.6894179894179894,replicate gate + gate c=0.359375 (k=0.4) + timer a=0.01
+libero_goal,0.1,rep+gate+stac_cumsum_global OR timer,det,shifted,1000,500,874,126,10,True,0.07665903890160183,0.7119047619047619,replicate gate + det a=0.02
+libero_goal,0.1,rep+gate+stac_energy_global OR timer,det,shifted,1000,500,874,126,10,True,0.10526315789473684,0.6894179894179894,replicate gate + gate c=0.359375 (k=0.4) + timer a=0.01
+libero_goal,0.1,rep+gate+full_global OR timer,seed0,shifted,1000,500,874,126,10,True,0.09153318077803203,0.7939153439153439,replicate gate + det a=0.025 + timer a=0.025
+libero_goal,0.1,rep+gate+full_global OR timer,seed1,shifted,1000,500,874,126,10,True,0.09153318077803203,0.7941798941798942,replicate gate + det a=0.025 + timer a=0.025
+libero_goal,0.1,rep+gate+full_global OR timer,seed2,shifted,1000,500,874,126,10,True,0.08810068649885583,0.8060846560846561,replicate gate + det a=0.025 + timer a=0.025
+libero_goal,0.1,rep+gate+feat_only_global OR timer,seed0,shifted,1000,500,874,126,10,True,0.10526315789473684,0.6894179894179894,replicate gate + gate c=0.359375 (k=0.4) + timer a=0.01
+libero_goal,0.1,rep+gate+feat_only_global OR timer,seed1,shifted,1000,500,874,126,10,True,0.09038901601830664,0.7751322751322751,replicate gate + det a=0.025 + timer a=0.025
+libero_goal,0.1,rep+gate+feat_only_global OR timer,seed2,shifted,1000,500,874,126,10,True,0.07780320366132723,0.6862433862433862,replicate gate + det a=0.02
+libero_goal,0.1,rep+gate+lang_only_global OR timer,seed0,shifted,1000,500,874,126,10,True,0.08695652173913043,0.7267195767195768,replicate gate + det a=0.025 + timer a=0.025
+libero_goal,0.1,rep+gate+lang_only_global OR timer,seed1,shifted,1000,500,874,126,10,True,0.08581235697940504,0.7232804232804233,replicate gate + det a=0.025 + timer a=0.025
+libero_goal,0.1,rep+gate+lang_only_global OR timer,seed2,shifted,1000,500,874,126,10,True,0.10526315789473684,0.6894179894179894,replicate gate + gate c=0.359375 (k=0.4) + timer a=0.01
+libero_goal,0.1,rep+gate+safe_mlp_global OR timer,seed0,shifted,1000,500,874,126,10,True,0.07665903890160183,0.6814814814814815,replicate gate + det a=0.02
+libero_goal,0.1,rep+gate+safe_mlp_global OR timer,seed1,shifted,1000,500,874,126,10,True,0.08009153318077804,0.6772486772486772,replicate gate + det a=0.02
+libero_goal,0.1,rep+gate+safe_mlp_global OR timer,seed2,shifted,1000,500,874,126,10,True,0.08123569794050343,0.694973544973545,replicate gate + det a=0.02
+libero_goal,0.1,rep+gate+safe_lstm_global OR timer,seed0,shifted,1000,500,874,126,10,True,0.07780320366132723,0.7219576719576719,replicate gate + det a=0.02
+libero_goal,0.1,rep+gate+safe_lstm_global OR timer,seed1,shifted,1000,500,874,126,10,True,0.07894736842105263,0.719047619047619,replicate gate + det a=0.02
+libero_goal,0.1,rep+gate+safe_lstm_global OR timer,seed2,shifted,1000,500,874,126,10,True,0.08009153318077804,0.7484126984126984,replicate gate + det a=0.02
+libero_goal,,rep_gate (no parameter),det,shifted,1000,500,874,126,10,True,0.06636155606407322,0.5396825396825397,none
+libero_goal,,rep_gate (no parameter),det,pooled,1000,500,874,126,10,True,0.06636155606407322,0.5396825396825397,none
+libero_object,0.05,gate+timer,det,exact,1000,500,930,70,10,True,0.03870967741935484,0.3489795918367347,timer a=0.05
+libero_object,0.05,gate+stac_energy_global OR timer,det,exact,1000,500,930,70,10,True,0.05053763440860215,0.564795918367347,det a=0.05
+libero_object,0.05,gate+stac_cumsum_global OR timer,det,exact,1000,500,930,70,10,True,0.05053763440860215,0.5903061224489796,det a=0.05
+libero_object,0.05,rep_gate,det,exact,1000,500,930,70,10,True,0.025806451612903226,0.6571428571428571,replicate gate
+libero_object,0.05,rep+gate+timer,det,exact,1000,500,930,70,10,True,0.03870967741935484,0.7464285714285714,replicate gate + timer a=0.02
+libero_object,0.05,rep+gate+stac_cumsum_global OR timer,det,exact,1000,500,930,70,10,True,0.04086021505376344,0.7846938775510204,replicate gate + det a=0.005 + timer a=0.005
+libero_object,0.05,rep+gate+stac_energy_global OR timer,det,exact,1000,500,930,70,10,True,0.04086021505376344,0.7739795918367347,replicate gate + det a=0.005 + timer a=0.005
+libero_object,0.05,rep+gate+full_global OR timer,seed0,exact,1000,500,930,70,10,True,0.03333333333333333,0.7994897959183673,replicate gate + det a=0.02
+libero_object,0.05,rep+gate+full_global OR timer,seed1,exact,1000,500,930,70,10,True,0.03763440860215054,0.7770408163265307,replicate gate + det a=0.005 + timer a=0.005
+libero_object,0.05,rep+gate+full_global OR timer,seed2,exact,1000,500,930,70,10,True,0.03333333333333333,0.7974489795918367,replicate gate + det a=0.02
+libero_object,0.05,rep+gate+feat_only_global OR timer,seed0,exact,1000,500,930,70,10,True,0.04408602150537634,0.775,replicate gate + det a=0.005 + timer a=0.005
+libero_object,0.05,rep+gate+feat_only_global OR timer,seed1,exact,1000,500,930,70,10,True,0.03978494623655914,0.773469387755102,replicate gate + det a=0.02
+libero_object,0.05,rep+gate+feat_only_global OR timer,seed2,exact,1000,500,930,70,10,True,0.04086021505376344,0.7846938775510204,replicate gate + det a=0.005 + timer a=0.005
+libero_object,0.05,rep+gate+lang_only_global OR timer,seed0,exact,1000,500,930,70,10,True,0.043010752688172046,0.7637755102040816,replicate gate + det a=0.025 + timer a=0.025
+libero_object,0.05,rep+gate+lang_only_global OR timer,seed1,exact,1000,500,930,70,10,True,0.03870967741935484,0.7433673469387755,replicate gate + det a=0.005 + timer a=0.005
+libero_object,0.05,rep+gate+lang_only_global OR timer,seed2,exact,1000,500,930,70,10,True,0.04408602150537634,0.7653061224489796,replicate gate + det a=0.025 + timer a=0.025
+libero_object,0.05,rep+gate+safe_mlp_global OR timer,seed0,exact,1000,500,930,70,10,True,0.03655913978494624,0.7535714285714286,replicate gate + det a=0.005 + timer a=0.005
+libero_object,0.05,rep+gate+safe_mlp_global OR timer,seed1,exact,1000,500,930,70,10,True,0.035483870967741936,0.7591836734693878,replicate gate + det a=0.005 + timer a=0.005
+libero_object,0.05,rep+gate+safe_mlp_global OR timer,seed2,exact,1000,500,930,70,10,True,0.041935483870967745,0.75,replicate gate + det a=0.005 + timer a=0.005
+libero_object,0.05,rep+gate+safe_lstm_global OR timer,seed0,exact,1000,500,930,70,10,True,0.043010752688172046,0.7841836734693878,replicate gate + det a=0.005 + timer a=0.005
+libero_object,0.05,rep+gate+safe_lstm_global OR timer,seed1,exact,1000,500,930,70,10,True,0.047311827956989246,0.7913265306122449,replicate gate + det a=0.005 + timer a=0.005
+libero_object,0.05,rep+gate+safe_lstm_global OR timer,seed2,exact,1000,500,930,70,10,True,0.04086021505376344,0.7933673469387755,replicate gate + det a=0.02
+libero_object,0.1,gate+timer,det,exact,1000,500,930,70,10,True,0.1086021505376344,0.42244897959183675,timer a=0.15
+libero_object,0.1,gate+stac_energy_global OR timer,det,exact,1000,500,930,70,10,True,0.11720430107526882,0.638265306122449,det a=0.1
+libero_object,0.1,gate+stac_cumsum_global OR timer,det,exact,1000,500,930,70,10,True,0.1053763440860215,0.6545918367346939,det a=0.1
+libero_object,0.1,rep_gate,det,exact,1000,500,930,70,10,True,0.025806451612903226,0.6571428571428571,replicate gate
+libero_object,0.1,rep+gate+timer,det,exact,1000,500,930,70,10,True,0.12043010752688173,0.8040816326530612,replicate gate + timer a=0.15
+libero_object,0.1,rep+gate+stac_cumsum_global OR timer,det,exact,1000,500,930,70,10,True,0.11827956989247312,0.8591836734693877,replicate gate + det a=0.075 + timer a=0.075
+libero_object,0.1,rep+gate+stac_energy_global OR timer,det,exact,1000,500,930,70,10,True,0.11612903225806452,0.8576530612244898,replicate gate + det a=0.075 + timer a=0.075
+libero_object,0.1,rep+gate+full_global OR timer,seed0,exact,1000,500,930,70,10,True,0.1064516129032258,0.8683673469387755,replicate gate + det a=0.075 + timer a=0.075
+libero_object,0.1,rep+gate+full_global OR timer,seed1,exact,1000,500,930,70,10,True,0.1010752688172043,0.8683673469387755,replicate gate + det a=0.075 + timer a=0.075
+libero_object,0.1,rep+gate+full_global OR timer,seed2,exact,1000,500,930,70,10,True,0.10215053763440861,0.8658163265306122,replicate gate + det a=0.075 + timer a=0.075
+libero_object,0.1,rep+gate+feat_only_global OR timer,seed0,exact,1000,500,930,70,10,True,0.1010752688172043,0.8663265306122448,replicate gate + det a=0.075 + timer a=0.075
+libero_object,0.1,rep+gate+feat_only_global OR timer,seed1,exact,1000,500,930,70,10,True,0.08602150537634409,0.851530612244898,replicate gate + det a=0.05 + timer a=0.05
+libero_object,0.1,rep+gate+feat_only_global OR timer,seed2,exact,1000,500,930,70,10,True,0.11612903225806452,0.8688775510204082,replicate gate + det a=0.075 + timer a=0.075
+libero_object,0.1,rep+gate+lang_only_global OR timer,seed0,exact,1000,500,930,70,10,True,0.12043010752688173,0.8040816326530612,replicate gate + timer a=0.15
+libero_object,0.1,rep+gate+lang_only_global OR timer,seed1,exact,1000,500,930,70,10,True,0.12043010752688173,0.8040816326530612,replicate gate + timer a=0.15
+libero_object,0.1,rep+gate+lang_only_global OR timer,seed2,exact,1000,500,930,70,10,True,0.12043010752688173,0.8040816326530612,replicate gate + timer a=0.15
+libero_object,0.1,rep+gate+safe_mlp_global OR timer,seed0,exact,1000,500,930,70,10,True,0.0913978494623656,0.8285714285714286,replicate gate + det a=0.05 + timer a=0.05
+libero_object,0.1,rep+gate+safe_mlp_global OR timer,seed1,exact,1000,500,930,70,10,True,0.0978494623655914,0.8280612244897959,replicate gate + det a=0.05 + timer a=0.05
+libero_object,0.1,rep+gate+safe_mlp_global OR timer,seed2,exact,1000,500,930,70,10,True,0.09032258064516129,0.8051020408163265,replicate gate + det a=0.05 + timer a=0.05
+libero_object,0.1,rep+gate+safe_lstm_global OR timer,seed0,exact,1000,500,930,70,10,True,0.09462365591397849,0.8336734693877551,replicate gate + det a=0.05 + timer a=0.05
+libero_object,0.1,rep+gate+safe_lstm_global OR timer,seed1,exact,1000,500,930,70,10,True,0.0978494623655914,0.8362244897959183,replicate gate + det a=0.05 + timer a=0.05
+libero_object,0.1,rep+gate+safe_lstm_global OR timer,seed2,exact,1000,500,930,70,10,True,0.08064516129032258,0.838265306122449,replicate gate + det a=0.05 + timer a=0.05
+libero_object,,rep_gate (no parameter),det,exact,1000,500,930,70,10,True,0.025806451612903226,0.6571428571428571,none
+libero_object,,rep_gate (no parameter),det,pooled,1000,500,930,70,10,True,0.025806451612903226,0.6571428571428571,none

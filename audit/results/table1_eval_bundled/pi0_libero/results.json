@@ -1,0 +1,87 @@
+{
+  "rows": [
+    {
+      "benchmark": "pi0_libero",
+      "split": "allseen",
+      "run": "run_1",
+      "auc": 77.47695852534562,
+      "checkpoint_sha256": "613445c435a9863b15e5e9b430dbafb41fe6d236eeca2832ed3c77b1447bbc64",
+      "counts": {
+        "train": 342,
+        "val": 68,
+        "test": 90
+      },
+      "reference_auc": 77.47695852534562
+    },
+    {
+      "benchmark": "pi0_libero",
+      "split": "allseen",
+      "run": "run_2",
+      "auc": 80.47235023041475,
+      "checkpoint_sha256": "4456ae5ddaf696c542a79ca855a37c8f5bd9389c97c211a91f9f674c52915967",
+      "counts": {
+        "train": 342,
+        "val": 68,
+        "test": 90
+      },
+      "reference_auc": 80.47235023041475
+    },
+    {
+      "benchmark": "pi0_libero",
+      "split": "allseen",
+      "run": "run_3",
+      "auc": 79.78110599078342,
+      "checkpoint_sha256": "6ce555e0e5a7d18e70c130fbe41838a55b72815fced99a6da6baaa2e92f63948",
+      "counts": {
+        "train": 342,
+        "val": 68,
+        "test": 90
+      },
+      "reference_auc": 79.78110599078342
+    },
+    {
+      "benchmark": "pi0_libero",
+      "split": "unseen",
+      "run": "run_1",
+      "auc": 77.8409090909091,
+      "checkpoint_sha256": "4393dcd007c112e2c87b4ffbe9dce1bc5043c8b87850a79f4e4fcc495d1be8a2",
+      "counts": {
+        "train": 239,
+        "val": 111,
+        "test": 150
+      },
+      "reference_auc": 77.8409090909091
+    },
+    {
+      "benchmark": "pi0_libero",
+      "split": "unseen",
+      "run": "run_2",
+      "auc": 58.31567796610169,
+      "checkpoint_sha256": "c76e8f1d4ec1b3a655dc04d1ea96df37736aad371a72b1af6e394c1dbffee321",
+      "counts": {
+        "train": 239,
+        "val": 111,
+        "test": 150
+      },
+      "reference_auc": 58.31567796610169
+    },
+    {
+      "benchmark": "pi0_libero",
+      "split": "unseen",
+      "run": "run_3",
+      "auc": 78.0184659090909,
+      "checkpoint_sha256": "b9cc3365791a6c8922517fb39da9e94473f67cc0b20d2b6d0ba8f3227b40f773",
+      "counts": {
+        "train": 239,
+        "val": 111,
+        "test": 150
+      },
+      "reference_auc": 78.0184659090909
+    }
+  ],
+  "versions": {
+    "python": "3.11.16",
+    "torch": "2.11.0+cu128",
+    "numpy": "2.1.3"
+  }
+}

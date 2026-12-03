@@ -1,0 +1,29 @@
+tag,signal,window,auroc_same_task,note,ratio,n_fail
+pi0_released,tce,early,65.1308,,1.30544,134
+pi0_released,acm,early,37.7335,,0.959756,134
+pi0_released,tce,before_med_succ,74.7198,,1.71064,134
+pi0_released,acm,before_med_succ,27.0237,,0.966362,134
+smolvla_lw,tce,early,69.9193,,2.04226,956
+smolvla_lw,acm,early,31.9419,,0.965086,956
+smolvla_lw,tce,before_med_succ,87.412,,5.18812,956
+smolvla_lw,acm,before_med_succ,15.2988,,0.961363,956
+pi05_full,tce,early,59.9171,,1.10967,141
+pi05_full,acm,early,44.023,,0.945797,141
+pi05_full,tce,before_med_succ,84.5075,,2.66012,141
+pi05_full,acm,before_med_succ,18.2276,,0.954404,141
+c3A_env7,tce,early,,n/a (14 failures),1.28424,14
+c3A_env7,acm,early,,n/a (14 failures),0.994955,14
+c3A_env7,tce,before_med_succ,,n/a (14 failures),2.45896,14
+c3A_env7,acm,before_med_succ,,n/a (14 failures),0.996217,14
+c3B_env7,tce,early,67.2611,,1.55801,32
+c3B_env7,acm,early,48.3595,,0.962424,32
+c3B_env7,tce,before_med_succ,86.1626,,3.41949,32
+c3B_env7,acm,before_med_succ,18.4736,,0.965952,32
+smS_env7,tce,early,72.6342,,2.39917,152
+smS_env7,acm,early,33.667,,0.969536,152
+smS_env7,tce,before_med_succ,83.7352,,4.85463,152
+smS_env7,acm,before_med_succ,18.7443,,0.962676,152
+lwL_env7,tce,early,34.7181,,0.785017,50
+lwL_env7,acm,early,29.8714,,0.967455,50
+lwL_env7,tce,before_med_succ,48.3185,,0.928388,50
+lwL_env7,acm,before_med_succ,12.2651,,0.961968,50

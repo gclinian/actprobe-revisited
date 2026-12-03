@@ -1,0 +1,24 @@
+{
+ "tag": "c3B",
+ "status": "complete, 500 of 500",
+ "n_present": 500,
+ "n_planned": 500,
+ "complete": true,
+ "n_missing": 0,
+ "n_error_records_skipped": 0,
+ "n_unparsable_lines": 0,
+ "by_task_id": {
+  "0": 50,
+  "1": 50,
+  "2": 50,
+  "3": 50,
+  "4": 50,
+  "5": 50,
+  "6": 50,
+  "7": 50,
+  "8": 50,
+  "9": 50
+ },
+ "origin": "<WAM_ROOT>/data/c3_campB_nas8",
+ "checked": "2026-11-21 05:57 CST"
+}

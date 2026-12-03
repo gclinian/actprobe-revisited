@@ -1,0 +1,10 @@
+{
+ "trained": true,
+ "protocols": [
+  "B",
+  "A"
+ ],
+ "n_fail": 32,
+ "message": "in-domain training: protocols B A (32 failures, complete, 500 of 500)",
+ "checked": "2026-11-21 06:00 CST"
+}

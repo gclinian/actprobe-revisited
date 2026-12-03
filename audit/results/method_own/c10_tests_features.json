@@ -1,0 +1,74 @@
+{
+ "created": "2026-11-21 07:10:20 +0800",
+ "tests": [
+  {
+   "test": "q=0.25: (b) features of the truncated episode == row c-1 of the full episode (all bases)",
+   "ok": true,
+   "q": 0.25,
+   "c": 13,
+   "b_causal": true,
+   "c_ignores_later_steps": true,
+   "n": 376,
+   "full_goal_true_at_branch": 0,
+   "full_goal_true_at_success_end": 188,
+   "n_success": 188
+  },
+  {
+   "test": "q=0.25: (c) features unchanged when every step after the branch step is overwritten",
+   "ok": true
+  },
+  {
+   "test": "q=0.25: sub-goal predicates from stored states: full goal false at the branch step for every base, true at the last step of every successful base",
+   "ok": true
+  },
+  {
+   "test": "q=0.25: reconstruction of the stored state (lag-corrected object positions) <= 2e-7",
+   "ok": true,
+   "max": 9.743869311407138e-08,
+   "n_a": 1,
+   "n_b": 46,
+   "n_c": 93,
+   "hs": [
+    376,
+    13,
+    2880
+   ],
+   "n": 376
+  },
+  {
+   "test": "q=0.5: (b) features of the truncated episode == row c-1 of the full episode (all bases)",
+   "ok": true,
+   "q": 0.5,
+   "c": 25,
+   "b_causal": true,
+   "c_ignores_later_steps": true,
+   "n": 278,
+   "full_goal_true_at_branch": 0,
+   "full_goal_true_at_success_end": 139,
+   "n_success": 139
+  },
+  {
+   "test": "q=0.5: (c) features unchanged when every step after the branch step is overwritten",
+   "ok": true
+  },
+  {
+   "test": "q=0.5: sub-goal predicates from stored states: full goal false at the branch step for every base, true at the last step of every successful base",
+   "ok": true
+  },
+  {
+   "test": "q=0.5: reconstruction of the stored state (lag-corrected object positions) <= 2e-7",
+   "ok": true,
+   "max": 1.0419543827744349e-07,
+   "n_a": 1,
+   "n_b": 46,
+   "n_c": 93,
+   "hs": [
+    278,
+    25,
+    2880
+   ],
+   "n": 278
+  }
+ ],
+ "all_ok": true
+}
