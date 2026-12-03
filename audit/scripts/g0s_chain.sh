@@ -169,9 +169,9 @@ cmd_status() {
   done
   echo "last chain log lines:"; tail -4 $LOGD/g0s_chain.log 2>/dev/null
   nvidia-smi --query-gpu=index,memory.used,memory.total,utilization.gpu --format=csv,noheader
-  echo "compute processes per GPU (GPU 0 = GPU-64434c04-..., GPU 1 = GPU-88f40f8b-...):"
+  echo "compute processes per GPU (GPU 0 = GPU-0000..., GPU 1 = GPU-1111...):"
   nvidia-smi --query-compute-apps=gpu_uuid,pid,used_memory --format=csv,noheader | awk -F, '{print $1}' | sort | uniq -c
-  nvidia-smi --query-compute-apps=gpu_uuid --format=csv,noheader | grep -q GPU-64434c04 && echo "WARNING: a process is on GPU 0" || echo "GPU 0: no compute process"
+  nvidia-smi --query-compute-apps=gpu_uuid --format=csv,noheader | grep -q GPU-00000000 && echo "WARNING: a process is on GPU 0" || echo "GPU 0: no compute process"
 }
 case ${1:-status} in
   start)

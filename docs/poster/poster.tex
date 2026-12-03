@@ -1,0 +1,219 @@
+% Conference-style poster, A0 portrait. Build: tectonic poster.tex
+\documentclass{article}
+\usepackage[paperwidth=841mm,paperheight=1189mm,margin=22mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,Scale=0.95]
+\usepackage{xcolor,graphicx,booktabs,array,enumitem}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{poster}
+\pagestyle{empty}
+
+\definecolor{ink}{HTML}{16202A}
+\definecolor{accent}{HTML}{1F5FA8}
+\definecolor{accentsoft}{HTML}{E8F0FA}
+\definecolor{warm}{HTML}{C8541B}
+\definecolor{good}{HTML}{0F7A53}
+\definecolor{muted}{HTML}{5A6672}
+\definecolor{rule}{HTML}{C9D3DE}
+
+\newcommand{\body}{\fontsize{27}{35}\selectfont\color{ink}}
+\renewcommand{\small}{\fontsize{22}{28}\selectfont}
+\newcommand{\pio}{$\pi_0$}
+\newcommand{\pioh}{$\pi_{0.5}$}
+\newcommand{\hl}[1]{\textbf{\color{accent}#1}}
+\newcommand{\stat}[2]{%
+  \begin{minipage}[t]{\linewidth}\centering
+  {\fontsize{74}{80}\selectfont\bfseries\color{accent}#1}\par\vspace{5mm}
+  {\fontsize{26}{32}\selectfont\color{ink}#2}
+  \end{minipage}}
+\setlist[itemize]{leftmargin=1.1em,itemsep=4mm,topsep=3mm,label={\color{accent}\rule[0.18em]{0.5em}{0.5em}}}
+\renewcommand{\arraystretch}{1.25}
+
+\tcbset{
+  sec/.style={enhanced,colback=white,colframe=rule,boxrule=0.8mm,arc=4mm,
+    left=9mm,right=9mm,top=7mm,bottom=7mm,
+    fonttitle=\fontsize{38}{44}\selectfont\bfseries,coltitle=white,colbacktitle=accent,
+    toptitle=4mm,bottomtitle=4mm,titlerule=0mm},
+  plain/.style={enhanced,colback=accentsoft,colframe=accentsoft,arc=4mm,boxrule=0mm,
+    left=9mm,right=9mm,top=7mm,bottom=7mm}
+}
+
+\begin{document}
+\begin{tcbposter}[
+  poster={columns=6,rows=48,spacing=9mm},
+  boxes={sec}
+]
+
+%---------------------------------------------------------------- title
+\posterbox[enhanced,colback=accent,colframe=accent,arc=4mm,boxrule=0mm,left=14mm,right=14mm,top=8mm,bottom=8mm,valign=center]
+  {name=title,column=1,span=6,row=1,rowspan=4}{%
+  {\fontsize{80}{92}\selectfont\bfseries\color{white}Revisiting ActProbe: What Do Early Failure\\[2mm] Detectors for Robot Policies Actually Measure?\par}
+  \vspace{9mm}
+  {\fontsize{34}{40}\selectfont\color{white}Author Name(s) \quad·\quad Affiliation \quad·\quad Course Final Project, 2026\par}
+}
+
+%---------------------------------------------------------------- stat tiles
+\posterbox[plain,valign=center]{name=tiles,column=1,span=6,row=5,rowspan=3}{%
+  \begin{minipage}[t]{0.235\linewidth}\stat{84–97\,\%}{of the failure--success pairs in the pooled metric compare \textbf{different tasks}}\end{minipage}\hfill
+  \begin{minipage}[t]{0.235\linewidth}\stat{≤\,3.6 pts}{gap between a \textbf{per-task lookup table} and ActProbe in 4 of 5 settings}\end{minipage}\hfill
+  \begin{minipage}[t]{0.235\linewidth}\stat{+9.2 → −0.0}{ActProbe's lead over a training-free score: pooled → \textbf{same task}}\end{minipage}\hfill
+  \begin{minipage}[t]{0.235\linewidth}\stat{≈ half}{of the early same-task signal is the \textbf{difficulty of the scene} (46--59\,\%)}\end{minipage}
+}
+
+%---------------------------------------------------------------- 1 background
+\posterbox[title={1\quad Problem: one pooled number mixes three things}]
+  {name=bg,column=1,span=3,row=8,rowspan=14}{\body
+  \textbf{ActProbe} (arXiv:2606.08508) detects failures of a robot policy from its action chunks: the consistency error between consecutive chunks and the chunk magnitude, fed to a task-conditioned LSTM-MLP. Like SAFE and later work, it reports \textbf{one ROC-AUC pooled over all tasks}.
+  \vspace{6mm}
+
+  \centering\includegraphics[width=\linewidth]{fig/fig15_levels_schematic.pdf}\par
+  \raggedright\vspace{5mm}
+  \begin{itemize}
+    \item Tasks differ widely in failure rate (0--94\,\%). A score that only knows ``this task is hard'' ranks most pairs correctly.
+    \item Only \hl{level 2} needs a runtime monitor. We measure it with a \hl{same-task metric}: same-task pairs, rollouts still running.
+    \item \textbf{Reproduction:} released checkpoints match the published table within 0.9 points.
+  \end{itemize}
+}
+
+%---------------------------------------------------------------- 2 audit
+\posterbox[title={2\quad Audit: the pooled metric is mostly the task prior}]
+  {name=audit,column=4,span=3,row=8,rowspan=13}{\body
+  \centering\includegraphics[width=0.72\linewidth]{fig/fig2_pooled_vs_runlevel.pdf}\par
+  {\small\color{muted}Filled: paper metric (pooled). Open: same-task metric. ActProbe's released data.\par}
+  \raggedright\vspace{5mm}
+  \begin{itemize}
+    \item A \hl{lookup table} of per-task failure rates never sees a rollout, yet scores 69--83.
+    \item At its \textbf{first policy call}, before any action is executed, ActProbe already has 65--98\,\% of its above-chance pooled score.
+    \item Same task: ActProbe scores 58--70 and is ahead of training-free \textbf{STAC-Single} in only 3 of 9 cells.
+  \end{itemize}
+}
+
+%---------------------------------------------------------------- 3 SAFE + alarms
+\posterbox[title={3\quad The same holds for SAFE, and alarms flag hard tasks}]
+  {name=safe,column=1,span=3,row=22,rowspan=10}{\body
+  SAFE's own rollouts, splits and metric code (seen tasks, AUROC $\times$ 100):
+  \vspace{4mm}
+
+  \centering
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    Detector & SAFE's metric & Same-task \\
+    \midrule
+    Lookup table & 84.6 & 50 \\
+    STAC-Single (no training) & 83.7 & 81.6 \\
+    \textbf{Lookup table + STAC-Single} & \textbf{91.3} & 81.6 \\
+    SAFE-LSTM & 92.7 & 82.6 \\
+    SAFE-MLP & 90.1 & 72.2 \\
+    \bottomrule
+  \end{tabular}\par
+  \raggedright\vspace{5mm}
+  \begin{itemize}
+    \item SAFE-LSTM leads STAC-Single by 9.0 pooled, \hl{1.0 same-task}.
+    \item One conformal threshold stops \hl{40--61\,\% of the successes} in the hardest third of tasks (92--100\,\% for the hardest task).
+    \item No detector at all (refuse hard tasks + timer) saves 26--61\,\% of failing-attempt time; a detector adds 0--10 points.
+  \end{itemize}
+}
+
+%---------------------------------------------------------------- 4 scenes
+\posterbox[title={4\quad Replicated scenes: the scene decides a lot}]
+  {name=scene,column=4,span=3,row=21,rowspan=12}{\body
+  15{,}500 own rollouts (SmolVLA, \pioh, \pio{} on LIBERO), several noise seeds from the \textbf{same simulator state}.
+  \vspace{3mm}
+
+  \centering\includegraphics[width=0.86\linewidth]{fig/fig18_scene_sensitivity.pdf}\par
+  \raggedright\vspace{3mm}
+  \begin{itemize}
+    \item Inside one scene, STAC-Single drops \hl{70.9 → 60.7} (first quarter); no learned probe beats it there.
+    \item Outcomes of one scene correlate at 0.48; 1--4 earlier rollouts predict at 74--85, above every detector.
+    \item Moving objects by 0.1\,mm flips 16\,\% of single outcomes.
+  \end{itemize}
+}
+
+%---------------------------------------------------------------- 5 LEVELS
+\posterbox[title={5\quad LEVELS: keep prior, evidence and alarm apart}]
+  {name=levels,column=1,span=3,row=32,rowspan=13}{\body
+  \begin{itemize}
+    \item \textbf{Prior:} shrunk per-task failure rate; for unseen tasks, neighbours in instruction space.
+    \item \textbf{Evidence:} training-free chunk error + boosted trees on integrated statistics, shrunk to the training-free score.
+    \item \textbf{Alarm:} per-task thresholds; gate + timer + alarm chosen jointly.
+  \end{itemize}
+  \vspace{2mm}
+  \centering
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    ActProbe's data & LEVELS & ActProbe & Diff.\ {\small[tasks]} \\
+    \midrule
+    Pooled, paper's partitions & 76.6 & 74.7 & $+$1.9 {\small[$-$1.0, $+$5.0]} \\
+    Pooled, 5-fold CV (seen) & 82.4 & 79.0 & $+$3.3 {\small[$+$2.3, $+$5.1]} \\
+    Same-task, CV (seen) & 70.7 & 64.4 & $+$6.3 {\small[$+$3.2, $+$9.9]} \\
+    False-alarm spread & 12.9 & 30.3 & ratio 0.42 \\
+    \bottomrule
+  \end{tabular}\par
+  \raggedright\vspace{4mm}
+  \begin{itemize}
+    \item \textcolor{good}{\textbf{More even, slightly better}} than ActProbe.
+    \item \textcolor{warm}{\textbf{Not established above the training-free score}} ($+$0.5 on own rollouts); 15 directions tried.
+    \item On SAFE's benchmark: tie on seen tasks; $+$5.3 {\small[$-$2.7, $+$18.0]} on unseen tasks.
+    \item ``Rehearsal'' in a simulator twin: $+$9.2 in an exact twin, $-$1.5 at 3\,mm. Fails its registered test.
+  \end{itemize}
+}
+
+%---------------------------------------------------------------- 6 WAM
+\posterbox[title={6\quad ActProbe on world-action models}]
+  {name=wam,column=4,span=3,row=33,rowspan=12}{\body
+  LIBERO-10, 500 scenes per arm, same pipeline; AUROC $\times$ 100.
+  \vspace{2mm}
+
+  \begin{minipage}[t]{0.63\linewidth}\vspace{0pt}
+  {\fontsize{22}{29}\selectfont
+  \begin{tabular}{@{}l@{\hspace{5mm}}c@{\hspace{5mm}}c@{\hspace{5mm}}c@{\hspace{5mm}}c@{}}
+    \toprule
+    & \pio & SmolVLA & \textbf{Cosmos3-} & Light- \\
+    & (VLA) & (VLA) & \textbf{Edge (WAM)} & WAM \\
+    \midrule
+    Failures / 500 & 134 & 152 & \textbf{32} & 50 \\
+    ActProbe, pooled & 84.1 & 81.9 & \textbf{79.0} & 82.8 \\
+    Lookup table & 80.4 & 73.8 & \textbf{65.7} & 70.5 \\
+    ActProbe, same-task & 65.1 & 72.9 & \textbf{70.2} & 68.1 \\
+    STAC, same-task & 66.1 & 72.0 & \textbf{69.9} & 36.4 \\
+    Shipped \pio{} probe & -- & 62.1 & \textbf{50.9} & 48.4 \\
+    \bottomrule
+  \end{tabular}}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.35\linewidth}\vspace{0pt}
+  \includegraphics[width=\linewidth]{fig/F8_transfer_left.png}\par
+  {\fontsize{19}{24}\selectfont\color{muted}Transfer between policies (same-task AUROC).\par}
+  \end{minipage}
+  \vspace{3mm}
+  \begin{itemize}
+    \item \textbf{Released setting:} no chunk overlap, 14 failures in 500. Nothing to measure.
+    \item \textbf{Re-planned every 8 steps:} Cosmos3-Edge looks like a VLA (70.2 vs STAC 69.9).
+    \item The \hl{detector shipped with the paper does not transfer}: chance on other policies; its pooled score is \pio's task prior.
+    \item Light-WAM: consistency signal \textbf{reversed} (failures stall).
+  \end{itemize}
+}
+
+%---------------------------------------------------------------- takeaways
+\posterbox[plain,valign=center]{name=take,column=1,span=4,row=45,rowspan=4}{\body
+  {\fontsize{38}{44}\selectfont\bfseries\color{accent}Recommendations for failure-detection evaluations\par}
+  \vspace{4mm}
+  \begin{enumerate}[leftmargin=1.3em,itemsep=3mm,topsep=0mm,label={\bfseries\color{accent}\arabic*.}]
+    \item Report a \textbf{per-task lookup table} next to every pooled number.
+    \item Report a \textbf{same-task metric} on rollouts still running, with task-level intervals.
+    \item Where rollouts can be generated, add \textbf{a few replicates per scene} and the within-scene part of the score.
+  \end{enumerate}
+}
+
+\posterbox[plain,valign=center]{name=code,column=5,span=2,row=45,rowspan=4}{\body
+  {\fontsize{38}{44}\selectfont\bfseries\color{accent}Code and limits\par}
+  \vspace{4mm}
+  {\fontsize{24}{31}\selectfont
+  \textbf{Code:} \texttt{github.com/gclinian/actprobe-revisited}\par\vspace{3mm}
+  Simulation only (LIBERO); one audited preprint + one SAFE setting; one world-action model with 32 failures. Experiments were run with AI research agents under the authors' direction; predictions were registered before results.\par}
+}
+
+\end{tcbposter}
+\end{document}

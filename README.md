@@ -19,7 +19,31 @@ ActProbe ([arXiv:2606.08508](https://arxiv.org/abs/2606.08508)) and SAFE
 
 ## Headline findings
 
-<!-- HEADLINE_FINDINGS -->
+All numbers are AUROC × 100 (50 = chance). Details, intervals and caveats are in the [report](docs/report.pdf).
+
+- **Reproduction.** ActProbe's released checkpoints reproduce its published Table 1 within 0.9 points; retraining
+  reproduces seven of nine cells within about 2 points (GR00T unseen does not: 63.7 against 76.3 published).
+- **The pooled metric is mostly the task prior.** On seen tasks, 84–97 % of the failure–success pairs behind the
+  pooled early-detection AUROC compare different tasks. A lookup table of per-task failure rates, which never
+  observes a rollout, is within 3.6 points of ActProbe in four of five settings.
+- **Same task, no consistent advantage.** Among rollouts of the same task that are still running, ActProbe scores
+  58–70. Its lead over the training-free STAC-Single score is +9.2 on the pooled metric and −0.0 on the same-task
+  metric (mean of nine cells). The same pattern holds for SAFE on its own data (SAFE-LSTM: +9.0 pooled, +1.0 same-task).
+- **The scene decides a lot.** With rollouts replicated from the same simulator state, about half (46–59 %) of the
+  above-chance same-task AUROC in the first quarter of an episode is the difficulty of the scene. Outcomes of one
+  scene correlate at 0.48; a 0.1 mm displacement of the objects flips 16 % of single outcomes.
+- **LEVELS** (explicit task prior + shrunk evidence stack + per-task alarm thresholds) is slightly but consistently
+  ahead of ActProbe in cross-validation (+3.8 pooled, +6.3 same-task on seen tasks) and spreads false alarms more
+  evenly over tasks. It is **not** established above the training-free score, and on the paper's own partitions its
+  pooled lead (+1.9) has a task-level interval that includes zero. We do not claim a new state of the art.
+- **World-action models.** In its released setting Cosmos3-Edge has no chunk overlap and almost no failures (14 in
+  500), so ActProbe has nothing to measure. Re-planned every 8 steps it behaves like a VLA (same-task 70.2 against
+  69.9 for STAC-Single). The π0 detector shipped with ActProbe does not transfer to other policies (same-task 48–62).
+
+Documents: [report (CVPR template, PDF)](docs/report.pdf) · [poster (A0, PDF)](docs/poster.pdf) · LaTeX sources in
+`docs/report/` and `docs/poster/`.
+
+![Poster preview](docs/poster_preview.png)
 
 ## Repository layout
 
@@ -39,7 +63,8 @@ wam/                   part 4: files to overlay on the ActProbe repository (see 
   scripts/             launchers, environment builders, analysis and number-audit scripts
   results/ figures/    summary tables and figures; results.tsv, predictions.tsv
   README_WAM.md        the authors' original usage notes for this part
-docs/                  report and poster (added separately)
+docs/                  report (CVPR template) and poster (A0), PDFs and LaTeX sources
+LICENSES/              full text of third-party licenses
 NOTICE.md              third-party code and licenses
 ```
 
@@ -180,7 +205,7 @@ steps of these pipelines, number audits (`audit*`, `lead_check*`) or one-off che
   title  = {Revisiting ActProbe: What Do Early Failure Detectors for Robot Policies Actually Measure?},
   author = {TODO},
   year   = {2026},
-  note   = {TODO: report / URL}
+  note   = {Course project report. \url{https://github.com/gclinian/actprobe-revisited}}
 }
 ```
 

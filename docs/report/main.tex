@@ -1,0 +1,395 @@
+% CVPR-template report. Built with: tectonic main.tex  (or pdflatex + bibtex)
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+\usepackage[pagenumbers]{cvpr} % non-anonymous version with page numbers
+
+% Under XeTeX (tectonic) the legacy Times fonts are not available in Unicode encoding: use the Times clone
+% TeX Gyre Termes there. Under pdfLaTeX (e.g. Overleaf) cvpr.sty's own Times setup is used unchanged.
+\usepackage{iftex}
+\ifxetex
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.95]
+\fi
+
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{caption}
+\usepackage{microtype}
+\newcommand{\pio}{$\pi_0$}
+\newcommand{\pioh}{$\pi_{0.5}$}
+\newcommand{\ci}[2]{{\scriptsize[#1,\,#2]}}
+\renewcommand{\paragraph}[1]{\smallskip\noindent\textbf{#1}\hspace{0.4em}}
+
+\definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
+\usepackage[pagebackref,breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
+
+\def\confName{Course Final Project}
+\def\confYear{2026}
+
+\title{Revisiting ActProbe: What Do Early Failure Detectors\\for Robot Policies Actually Measure?}
+
+% TODO(author): fill in names, affiliation and contact.
+\author{Author Name(s)\\
+Affiliation\\
+{\tt\small email@example.com}
+}
+
+\begin{document}
+\maketitle
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{abstract}
+Early failure detectors for generative robot policies are compared by one pooled ROC-AUC over rollouts of many tasks.
+We study what this number measures, using ActProbe, a recent action-space detector, as the case.
+(1) We reproduce ActProbe with its released code: its checkpoints match the published table within 0.9 points.
+(2) We audit the evaluation. On seen tasks, 84--97\,\% of the failure--success pairs behind the pooled metric compare \emph{different} tasks, and a lookup table of per-task failure rates is within 3.6 points of ActProbe in four of five settings.
+Among rollouts of the \emph{same} task, ActProbe has no consistent advantage over a training-free consistency score (mean difference $-0.0$ points, against $+9.2$ pooled). The same pattern holds for SAFE on its own data.
+(3) With 15{,}500 own rollouts in replicated scenes, we show that about half of the remaining same-task signal early in an episode is the difficulty of the scene, which is fixed before the robot moves.
+(4) We build LEVELS, a detector that keeps the task prior, the run-level evidence and the alarm threshold apart. It is slightly but consistently ahead of ActProbe in cross-validation ($+3.8$ pooled, $+6.3$ same-task) and spreads false alarms more evenly over tasks, but it is not established above the training-free score.
+(5) We apply ActProbe to world-action models. On Cosmos3-Edge it behaves as on a VLA once the policy is re-planned; the detector shipped with the paper does not transfer to any other policy.
+We recommend that failure-detection papers report a task-prior baseline, a same-task metric and, where rollouts can be generated, replicated scenes.
+\end{abstract}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Introduction}
+\label{sec:intro}
+
+Vision-language-action (VLA) policies fail in ways that are hard to foresee. A runtime failure detector watches a rollout and raises an alarm before the failure, so that a supervisor can stop, retry or ask for help.
+ActProbe~\cite{actprobe} is a recent detector of this kind. It reads only the action chunks that the policy outputs: the temporal consistency error between two consecutive chunks, and the magnitude of the current chunk. A small LSTM-MLP, conditioned on an embedding of the task instruction, maps these two signals to a failure probability at each policy call. The paper reports state-of-the-art early-detection ROC-AUC on four policies.
+
+ActProbe follows the multi-task protocol that SAFE~\cite{safe} introduced: one detector is trained on rollouts of several tasks, and one ROC-AUC is computed over all test rollouts. Earlier detectors such as STAC~\cite{stac}, FAIL-Detect~\cite{faildetect} and FIPER~\cite{fiper} are fitted and evaluated per task.
+
+A pooled ROC-AUC compares every failed rollout with every successful one. Most of these pairs come from different tasks, and tasks differ widely in failure rate (Fig.~\ref{fig:levels}). A score that only encodes ``this task is hard'' ranks most pairs correctly without looking at the rollout. This report asks how much of the reported performance is of this kind, what remains when it is removed, and whether a detector built on that analysis does better. We also test ActProbe on world-action models, which the original paper does not cover.
+
+\paragraph{Contributions.}
+(i) A reproduction of ActProbe from its released code and data (Sec.~\ref{sec:repro}).
+(ii) An audit of the pooled metric on ActProbe's and SAFE's own data (Sec.~\ref{sec:audit}).
+(iii) A replicated-scene study that separates scene difficulty from run-level evidence (Sec.~\ref{sec:scenes}).
+(iv) LEVELS, a factorised detector, with positive and negative results (Sec.~\ref{sec:method}).
+(v) ActProbe on world-action models against VLAs under one protocol (Sec.~\ref{sec:wam}).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.92\linewidth]{fig/fig15_levels_schematic.pdf}
+  \caption{Three levels of failure predictability. The pooled early AUROC rewards all three (and the clock); only level~2 needs a runtime monitor. The bottom row gives values measured on our own SmolVLA rollouts on LIBERO.}
+  \label{fig:levels}
+\end{figure*}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Setup and Metrics}
+\label{sec:setup}
+
+\paragraph{Data.}
+We use the official ActProbe repository (commit \texttt{bcdd52d}) with its released per-call features, partitions and 27 checkpoints. They cover five settings: \pio~\cite{pi0} and OpenVLA~\cite{openvla} on LIBERO~\cite{libero}, and GR00T~\cite{groot} and \pioh~\cite{pi05} (single- and multi-stage tasks) on RoboCasa~\cite{robocasa}. For SAFE we use its released \pio-FAST~\cite{fast} rollouts on LIBERO-10 with SAFE's splits, training script and metric function.
+For Secs.~\ref{sec:scenes}--\ref{sec:wam} we generate our own rollouts on LIBERO in simulation.
+
+\paragraph{Three levels.}
+We separate three sources of predictability (Fig.~\ref{fig:levels}). \emph{Level~0} is the task prior $P(Y\,|\,G)$: how often task $G$ fails. \emph{Level~1} is what the initial scene adds before execution. \emph{Level~2} is evidence from the rollout itself. A \emph{clock} confound is added when successes end early.
+
+\paragraph{Pair decomposition.}
+With $n_g^+$ failures and $n_g^-$ successes of task $g$,
+\begin{equation}
+\mathrm{AUROC}_{\mathrm{pooled}} = w\,\mathrm{AUROC}_{\mathrm{within}} + (1-w)\,\mathrm{AUROC}_{\mathrm{cross}},
+\label{eq:decomp}
+\end{equation}
+where $w=\sum_g n_g^+ n_g^- / (n^+ n^-)$ is the share of same-task pairs. A score that depends only on the task has $\mathrm{AUROC}_{\mathrm{within}}=0.5$ exactly. This decomposition is also used for agent failure prediction in~\cite{disentangle}.
+
+\paragraph{Metrics.}
+The \emph{paper metric} is the pooled AUROC of the running-maximum score in the first 25\,\% of the episode. The \emph{same-task metric} uses same-task pairs only, among rollouts that are still running at the cutoff. It removes level~0 by construction and the clock by conditioning. All AUROCs are $\times 100$; 50 is chance.
+
+\paragraph{Baselines.}
+The \emph{lookup table} assigns to every rollout the failure rate of its task in the training split. It never observes a rollout. \emph{STAC-Single} is the training-free temporal consistency error of consecutive chunks~\cite{stac}.
+
+\paragraph{Statistics.}
+Test sets are small (22--59 failures in three settings), and training noise alone is 2--5 points. We therefore replace the three released partitions by five-fold cross-validation with three training seeds, so every episode is tested once. Each difference has two bootstrap intervals: over episodes and over tasks. We call a difference \emph{established} only if both exclude zero.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Reproduction of ActProbe}
+\label{sec:repro}
+
+Table~\ref{tab:repro} gives the result. The released checkpoints reproduce the published table within 0.9 points. Retraining with the released recipe reproduces seven of nine cells within about 2 points.
+GR00T does not reproduce by retraining (unseen 63.7 against 76.3 published): its six released checkpoints carry normalisation statistics that match no training set we could build from the released partitions, whereas the other 21 match exactly.
+
+Two facts about the released code matter later. First, the three ``seeds'' of the published table are three fixed data partitions with one model seed. Second, the early window is 25\,\% of the longest \emph{test} episode of the task, so it depends on test outcomes; the effect on ActProbe's own numbers is small (at most 0.4 points on the seen mean).
+
+\begin{table}[t]
+  \centering
+  \small
+  \setlength{\tabcolsep}{3pt}
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    Setting (seen / unseen) & Published & Released ckpt. & Retrained \\
+    \midrule
+    \pio{} + LIBERO & 80.1 / 71.4 & 79.2 / 71.4 & 79.1 / 71.4 \\
+    OpenVLA + LIBERO & 76.3 / 73.8 & 76.3 / 73.8 & 74.8 / 74.2 \\
+    GR00T + RoboCasa & 77.4 / 76.3 & 77.3 / 76.3 & 82.0 / \textbf{63.7} \\
+    \pioh{} + RoboCasa-S & 70.0 / 73.8 & 70.0 / 73.8 & 69.5 / 75.4 \\
+    \pioh{} + RoboCasa-L (seen) & 82.7 & 83.0 & 80.9 \\
+    \bottomrule
+  \end{tabular}}
+  \caption{Reproduction of ActProbe's Table~1 (early-detection AUROC). Retrained: mean over seeds, partitions and devices. S: single-stage, L: multi-stage.}
+  \label{tab:repro}
+\end{table}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Audit of the Evaluation}
+\label{sec:audit}
+
+\begin{table*}[t]
+  \centering
+  \small
+  \setlength{\tabcolsep}{5pt}
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{@{}l ccccc c ccccc@{}}
+    \toprule
+    & \multicolumn{5}{c}{Paper metric (pooled)} & & \multicolumn{5}{c}{Same-task metric} \\
+    \cmidrule{2-6}\cmidrule{8-12}
+    Detector & \pio & OpenVLA & GR00T & \pioh-S & \pioh-L & & \pio & OpenVLA & GR00T & \pioh-S & \pioh-L \\
+    \midrule
+    ActProbe (full)                 & 83.3 & 75.1 & 83.4 & 76.6 & 76.8 & & 58.5 & 66.7 & 64.8 & 66.0 & 66.1 \\
+    ActProbe, action features only  & 76.6 & 72.3 & 77.0 & 69.7 & 74.1 & & 60.6 & 68.7 & 64.2 & 64.7 & 69.8 \\
+    ActProbe at the first policy call & 82.5 & 66.4 & 80.3 & 71.3 & 71.2 & & 47.1 & 50.1 & 55.0 & 51.6 & 49.4 \\
+    Lookup table (task prior)       & 83.4 & 69.4 & 80.2 & 75.0 & 73.2 & & 50 & 50 & 50 & 50 & 50 \\
+    STAC-Single (no training)       & 65.9 & 50.2 & 73.1 & 68.6 & 77.3 & & 65.6 & 54.0 & 64.4 & 71.5 & 70.1 \\
+    \midrule
+    Share of cross-task pairs       & 94\,\% & 91\,\% & 97\,\% & 96\,\% & 84\,\% & & \multicolumn{5}{c}{0\,\% by construction} \\
+    \bottomrule
+  \end{tabular}}
+  \caption{Seen tasks, five-fold cross-validation, seed means (AUROC $\times$ 100). Left: the paper's pooled metric. Right: same-task pairs among rollouts still running at the cutoff. The lookup table never observes a rollout. At its first call, before any action is executed, ActProbe already has most of its pooled score and none of its same-task score.}
+  \label{tab:audit}
+\end{table*}
+
+\subsection{The pooled metric is mostly the task prior}
+
+Table~\ref{tab:audit} (left) shows the paper metric on seen tasks. Between 84 and 97\,\% of the pairs are cross-task. The lookup table scores within 0.1 points of the full probe on \pio, 1.6--3.6 points below it on GR00T and both \pioh{} settings, and 5.7 points below it on OpenVLA. The probe is established above the lookup table only on GR00T ($+3.4$) and OpenVLA ($+7.2$).
+
+At its first policy call, when the temporal chunk error is zero by definition, ActProbe already scores 66--83. This is 65--98\,\% of the above-chance score it reaches in the 25\,\% window. The prior is also cheap: estimated from only 10 past rollouts per task, it scores 80.5 / 65.6 / 77.3 / 70.1 / 70.7 on the five settings.
+
+On unseen tasks the instruction embedding is the detector's only access to level~0, and it does not transfer reliably: the full probe is below its own action-only variant in four of five settings on the seed mean.
+
+\subsection{Same-task rollouts: no consistent advantage}
+
+Among rollouts of the same task that are still running (Table~\ref{tab:audit}, right; Fig.~\ref{fig:pooled}), ActProbe scores 58--70. Its mean over the nine cells of the original table drops from 73.4 (pooled) to 63.8.
+
+Against STAC-Single, ActProbe is ahead in seven of nine cells on the paper metric (mean $+9.2$) and in three of nine on the same-task metric (mean $-0.0$; $-3.6$ without the two OpenVLA cells, where the consistency error carries no signal). Only two same-task differences are established: a lead on OpenVLA seen tasks ($+14.6$) and a deficit on \pioh{} single-stage unseen tasks ($-5.8$). We summarise this as ``no consistent advantage'', not as ``equal''.
+The instruction embedding adds nothing at this level: full minus action-only is between $-2.2$ and $+1.8$ in all ten cells.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.86\linewidth]{fig/fig2_pooled_vs_runlevel.pdf}
+  \caption{Paper metric (filled, left) against same-task metric (open, right) for each detector and setting. The task prior falls to 50 by construction; ActProbe loses most of its lead over the training-free STAC-Single.}
+  \label{fig:pooled}
+\end{figure*}
+
+\subsection{The same pattern on SAFE's own data}
+
+We repeat the measurement on the rollouts that SAFE released, with SAFE's splits and metric function. The best seen-task method of SAFE's Table~1 comes out at 93.59 / 83.85 against 93.56 / 83.79 published, so data, splits and metric match. Table~\ref{tab:safe} gives the result: 92\,\% of the pairs are cross-task; the lookup table scores 84.6; SAFE-LSTM leads STAC-Single by 9.0 points on SAFE's metric and by 1.0 among same-task rollouts (\ci{$-8.1$}{$+10.5$}). Adding the lookup table's prior logit to the calibrated STAC-Single score gives 91.3, above the published SAFE-MLP, with no hidden states and no training.
+One caveat: our STAC-Single is 83.7 / 77.5 where SAFE publishes 85.46 / 81.16; we could not find the cause.
+
+\begin{table}[t]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    Detector (seen / unseen) & SAFE's metric & Same-task \\
+    \midrule
+    Lookup table & 84.6 / -- & 50 / -- \\
+    STAC-Single (no training) & 83.7 / 77.5 & 81.6 / 74.5 \\
+    Lookup table + STAC-Single & 91.3 / 77.5 & 81.6 / 74.5 \\
+    Mahalanobis (hidden states) & 93.6 / 83.9 & 84.9 / 66.6 \\
+    SAFE-LSTM & 92.7 / 83.7 & 82.6 / 60.4 \\
+    SAFE-MLP & 90.1 / 80.2 & 72.2 / 55.5 \\
+    \bottomrule
+  \end{tabular}}
+  \caption{SAFE's \pio-FAST LIBERO-10 rollouts, mean over SAFE's three splits (AUROC $\times$ 100).}
+  \label{tab:safe}
+\end{table}
+
+\subsection{What the alarms do}
+
+ActProbe raises an alarm when its score exceeds one split-conformal threshold calibrated on successes of all tasks. The pooled operating point looks good (false alarms 13--16\,\%, detections 45--63\,\%). It is reached by flagging hard tasks and passing easy ones: 40--61\,\% of the \emph{successful} rollouts in the hardest third of the tasks are flagged in four settings, and 92--100\,\% for the single hardest task in every setting.
+
+A rule with no detector is a strong decision baseline. Refusing the hardest tasks and timing out long attempts saves 26--61\,\% of the time spent in failing attempts at 7--11\,\% lost successes. At equal loss, adding a detector to this rule gives 0--10 points more.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Replicated Scenes}
+\label{sec:scenes}
+
+Published rollouts contain every initial scene once. Then run-level evidence and scene difficulty cannot be told apart. We separate them by rolling out policies several times from the same simulator state with different noise seeds.
+
+\paragraph{Data.}
+12{,}500 rollouts of SmolVLA~\cite{smolvla} on LIBERO: two noise seeds per initial state on 40 tasks; five to six on the 500 scenes of the ten long-horizon tasks; 2{,}500 with every object displaced by a set distance and 1{,}000 replicates of scenes displaced by 3\,mm; 1{,}500 with image noise; 1{,}500 with a shorter re-planning interval. In addition, 1{,}500 rollouts each of \pioh{} and of a weak \pio{} checkpoint on the same 500 scenes.
+
+\paragraph{The scene inflates the same-task metric.}
+Table~\ref{tab:scene} compares all same-task pairs with pairs from one scene. For STAC-Single the AUROC falls from 70.9 to 60.7 in the first quarter of the episode and from 84.3 to 75.5 at its middle. Over five detectors, 46--59\,\% of the above-chance part disappears in the first quarter and 19--26\,\% at mid-episode. Failures of scenes that always fail are separated at 80, failures of scenes with both outcomes at 65: the scores partly read how hard the scene is. Inside a scene, no learned probe is above the training-free score (ActProbe $-1.5$ / $-1.5$; SAFE-LSTM $-2.9$ / $-6.1$, the latter with an interval that excludes zero).
+
+\begin{table}[t]
+  \centering
+  \small
+  \setlength{\tabcolsep}{3pt}
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    Failures vs.\ successes & First quarter & Middle \\
+    \midrule
+    All same-task pairs & 70.9 \ci{66.9}{74.5} & 84.3 \ci{81.2}{87.1} \\
+    Inside one scene & 60.7 \ci{56.1}{65.0} & 75.5 \ci{70.8}{80.0} \\
+    Always-fail scenes vs.\ other scenes & 79.9 \ci{74.0}{86.2} & 88.9 \ci{84.7}{93.0} \\
+    Mixed scenes vs.\ other scenes & 64.7 \ci{59.8}{69.2} & 80.5 \ci{76.5}{84.0} \\
+    \bottomrule
+  \end{tabular}}
+  \caption{STAC-Single on six-seed exact replicates of SmolVLA (AUROC $\times$ 100, interval over scenes within task).}
+  \label{tab:scene}
+\end{table}
+
+\paragraph{What a scene fixes.}
+With the simulator state restored exactly, outcomes from one scene correlate at 0.48 \ci{0.41}{0.53} within task, and one to four other rollouts of the scene predict an outcome at 74--85 same-task AUROC, above every detector. With every object displaced by 0.1 / 1 / 3 / 10\,mm, the correlation with the original scene is 0.44 / 0.35 / 0.21 / 0.17 (Fig.~\ref{fig:scene}a). Single outcomes are more sensitive: with the noise seed fixed, a 0.1\,mm displacement flips 16\,\% of them (Fig.~\ref{fig:scene}c). The failure probability of a scene is stable; a single outcome is not.
+
+\paragraph{It depends on the policy.}
+\pioh, at 90.6\,\% success, has a within-scene correlation of 0.24, and the weak \pio{} checkpoint 0.11. The scene difficulties of SmolVLA and \pioh{} are unrelated (0.04).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.9\linewidth]{fig/fig18_scene_sensitivity.pdf}
+  \caption{Sensitivity to object displacement (SmolVLA, LIBERO-10). (a) Correlation of outcomes with replicates of the original scene. (b) Same-task AUROC when one or four replicates of the original scene are used as the predictor. (c) Share of scenes whose single outcome changes with the noise seed held fixed.}
+  \label{fig:scene}
+\end{figure*}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{LEVELS: a Factorised Detector}
+\label{sec:method}
+
+The audit suggests a design rule: do not make one network learn the task prior, the clock and the evidence together. LEVELS keeps them apart.
+
+\paragraph{Prior.} $\pi(g)$ is the Beta-binomial shrunk failure rate of task $g$ in the training split. For an unseen task it is a kernel-weighted mean of the training tasks' rates in instruction-embedding space.
+
+\paragraph{Evidence.} $e_t$ is a non-negative combination of (i) the training-free cumulative chunk error and (ii) gradient-boosted trees on integrated statistics of the per-call features (cumulative sum, running mean and maximum, last value, slope; standardised per task). The weights are fitted on cross-fitted scores and shrunk towards the training-free member, so the model falls back to it when data are scarce.
+
+\paragraph{Score, alarm, rule.} The pooled score is $\mathrm{logit}\,\pi(g)$ plus the calibrated $e_t$. The alarm acts on $e_t$ with a per-task threshold from cross-fitted training successes. The decision rule combines a task gate on $\pi(g)$, a per-task timer and the alarm; its parameters are chosen jointly under a budget of lost successes.
+
+\paragraph{Results.}
+Table~\ref{tab:levels} gives one evaluation run per protocol; 39 variants were screened on development data first. On the paper's own partitions the lead over the retrained ActProbe is $+1.9$ on the pooled metric, with a task-level interval that includes zero, and $+0.8$ over the published mean. In cross-validation the lead is established: $+3.8$ pooled and $+6.3$ same-task on seen tasks. False alarms are spread more evenly over tasks (spread 12.9 against 30.3). The decision value is level with ActProbe inside the same gate-and-timer rule.
+On SAFE's benchmark LEVELS scores 93.2 / 89.0 (seen / unseen) against SAFE-LSTM 92.7 / 83.7; the unseen lead of $+5.3$ \ci{$-2.7$}{$+18.0$} is not established, and Mahalanobis (93.6) is still best on seen tasks.
+On our own SmolVLA rollouts, same-task AUROCs are 73.0 (boosted model), 72.5 (training-free), 71.1 (ActProbe), 68.3 (SAFE-MLP) and 64.5 (SAFE-LSTM). The lead over the training-free score is $+0.5$ \ci{$-1.2$}{$+2.4$}.
+
+\begin{table}[t]
+  \centering
+  \small
+  \setlength{\tabcolsep}{2.5pt}
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    & LEVELS & ActProbe & Difference {\scriptsize[tasks]} \\
+    \midrule
+    \multicolumn{4}{@{}l}{\emph{Paper's partitions (nine cells)}} \\
+    Pooled metric & 76.6 & 74.7 & $+1.9$ \ci{$-1.0$}{$+5.0$} \\
+    Same-task, first quarter & 68.9 & 66.4 & $+2.5$ \ci{$-0.9$}{$+6.7$} \\
+    Same-task, mid-episode & 75.8 & 70.8 & $+5.1$ \ci{$+1.2$}{$+8.5$} \\
+    False-alarm spread over tasks & 12.9 & 30.3 & ratio 0.42 \\
+    \midrule
+    \multicolumn{4}{@{}l}{\emph{Five-fold cross-validation}} \\
+    Pooled metric, seen mean & 82.4 & 79.0 & $+3.3$ \ci{$+2.3$}{$+5.1$} \\
+    Same-task, seen mean & 70.7 & 64.4 & $+6.3$ \ci{$+3.2$}{$+9.9$} \\
+    Same-task, unseen mean & 68.1 & 64.3 & $+3.8$ \ci{$+0.1$}{$+8.6$} \\
+    \bottomrule
+  \end{tabular}}
+  \caption{LEVELS against ActProbe retrained with the released code, on ActProbe's released data. Intervals are over tasks. ActProbe's published nine-cell mean is 75.8.}
+  \label{tab:levels}
+\end{table}
+
+\paragraph{What did not work.}
+Fifteen directions were tried. Sequential statistics, a hazard formulation, one-class bands, cross-setting training, self-referenced scores, hidden-state members, anomaly events and dispersion dynamics gave no gain; reasons are in the experiment ledger of the code release.
+
+\paragraph{Rehearsal (privileged).}
+Sec.~\ref{sec:scenes} suggests using the scene itself. We roll the policy out in a simulator twin of the scene and add the outcome to the training-free monitor. On development scenes this gives $+10.6$ to $+15.5$ points of same-task AUROC. On 180 locked scenes, evaluated once, it fails the rule we had registered: $+9.2$ in an exact twin and $+7.8$ at 1\,mm, but $-1.5$ \ci{$-5.8$}{$+5.6$} at 3\,mm, and no established gain in decision value even when rehearsals are free.
+
+\paragraph{Reading.}
+LEVELS is a more even and slightly better detector than ActProbe, but its evidence model does not see more than the training-free score. This agrees with Secs.~\ref{sec:audit}--\ref{sec:scenes}: once task and scene are removed, little run-level signal is left in the action stream early in an episode. We do not claim a new state of the art.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{ActProbe on World-Action Models}
+\label{sec:wam}
+
+ActProbe was published on VLAs. A world-action model (WAM) is one model that jointly predicts future observations and actions and outputs action chunks. We ask whether the same detector works there.
+
+\paragraph{Policies.}
+A survey of about 35 models left one qualifying WAM that we could run on a benchmark ActProbe supports: Cosmos3-Edge~\cite{cosmos3edge} on LIBERO-10 (4.6\,B parameters; video latents and the action chunk are sampled jointly at every query). Light-WAM~\cite{lightwam} is trained with a joint video-action objective but acts without generating video; we report it separately. VLA references are \pio{} (the paper's released features), SmolVLA and \pioh. All arms use LIBERO-10 with 10 tasks $\times$ 50 initial states and one analysis pipeline.
+
+Cosmos3-Edge executes all 16 predicted steps before the next query, so consecutive chunks do not overlap and the consistency error is undefined. We run two arms: \emph{A}, the official setting plus one monitoring-only query every 8 steps; and \emph{B}, the policy re-planned every 8 steps (not a released setting).
+
+\begin{table*}[t]
+  \centering
+  \small
+  \setlength{\tabcolsep}{5pt}
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{@{}lccccc@{}}
+    \toprule
+    & \pio & SmolVLA & \pioh & \textbf{Cosmos3-Edge} & Light-WAM \\
+    & (paper's data) & (same harness) & & \textbf{re-planned (WAM)} & (joint training) \\
+    \midrule
+    Policy success; failures / episodes & 73.2\,\%; 134/500 & 69.6\,\%; 152/500 & 90.6\,\%; 141/1{,}500 & \textbf{93.6\,\%; 32/500} & 90.0\,\%; 50/500 \\
+    Consistency error, failures / successes & 1.31 & 2.40 & 1.11 & \textbf{1.56} & 0.79 (reversed) \\
+    \midrule
+    ActProbe trained on the policy, pooled & 84.1 & 81.9 & 76.2 & \textbf{79.0} & 82.8 \\
+    Lookup table (task prior) & 80.4 & 73.8 & 77.0 & \textbf{65.7} & 70.5 \\
+    ActProbe trained on the policy, same-task & 65.1 & 72.9 & 57.7 & \textbf{70.2} & 68.1 \\
+    STAC-Single (no training), same-task & 66.1 & 72.0 & 58.6 & \textbf{69.9} & 36.4 \\
+    \midrule
+    Shipped \pio{} detector, unchanged, same-task & (trained here) & 62.1 & 52.8 & \textbf{50.9} & 48.4 \\
+    Same, inputs re-normalised without labels & -- & 71.7 & 55.5 & \textbf{64.9} & 45.6 \\
+    \bottomrule
+  \end{tabular}}
+  \caption{ActProbe on a world-action model against VLAs (LIBERO-10, seen tasks, cross-validated, AUROC $\times$ 100 in the paper's early window). With 32 failures, the intervals on Cosmos3-Edge are wide (same-task \ci{56.0}{82.7}).}
+  \label{tab:wam}
+\end{table*}
+
+\paragraph{Findings (Table~\ref{tab:wam}, Fig.~\ref{fig:transfer}).}
+\emph{(1) In its released setting the WAM gives ActProbe nothing to measure.} Arm A has no chunk overlap without extra queries, and it rarely fails: 14 failures in 500 episodes (97.2\,\% success), one short of the 15 we required before printing a detection metric.
+\emph{(2) Re-planned, the WAM looks like a VLA to this detector.} The consistency error is 1.56 times higher in failures. ActProbe trained on these rollouts reaches 79.0 pooled and 70.2 same-task, level with STAC-Single (69.9). Probes trained on a VLA carry over to it (60--64) and back (58--70).
+\emph{(3) The detector shipped with the paper does not transfer.} Used unchanged, it is at chance among same-task rollouts on Cosmos3-Edge (50.9), \pioh{} (52.8) and Light-WAM (48.4). Its pooled AUROCs of 68--73 there are not detection: with its action inputs zeroed it still scores 66--73, because the instruction input carries \pio's task prior.
+\emph{(4) Light-WAM is the outlier.} Its consistency error is reversed: failing rollouts stall and produce small, self-consistent chunks, so STAC-Single scores 36.4. Trained on its own rollouts, ActProbe works (68.1). Cosmos3-Edge, which generates video at every query, does not show this, so joint video-action training is not the cause.
+\emph{(5) A property of the metric.} Because the early window uses the longest test episode, a pure timer scores 76--78 pooled AUROC on two policies, and 57 with a window fixed from the training split.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig/F8_transfer_left.png}
+  \caption{Cross-policy transfer of ActProbe (same-task AUROC; rows: trained on, columns: applied to). Transfer to Light-WAM is below chance.}
+  \label{fig:transfer}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Limitations}
+\label{sec:limits}
+
+All own experiments are in simulation, on LIBERO, with scenes that can be reset exactly; no real robot was used.
+The audit covers one preprint and one setting of SAFE.
+Failure anomalies are labelled by rules from simulator state, without human validation.
+The weak \pio{} checkpoint runs at 42\,\% success where 85\,\% is published, so it is not a policy at published level.
+The WAM study has one qualifying model, 32 failures, and an arm that is not the released setting; a second seed of the official setting and Cosmos Policy on RoboCasa were prepared but not finished.
+One GPU of our server was found faulty during the project; every rollout and training that had run on it was re-run on a healthy GPU before the numbers in this report were computed.
+LEVELS is not established above the training-free baseline.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Conclusion}
+\label{sec:conclusion}
+
+The pooled early-detection AUROC of multi-task failure detectors mostly measures which tasks are hard. For ActProbe and for SAFE, a per-task lookup table explains most of the published score, and among rollouts of the same task neither is consistently above a training-free consistency score. A large part of what remains is the difficulty of the scene. A detector that keeps these levels apart is more even across tasks and slightly better, but not a new state of the art; and the same picture holds on a world-action model.
+
+We recommend three items for future failure-detection evaluations: (1) a lookup-table baseline next to every pooled number; (2) a same-task metric on rollouts that are still running, with task-level intervals; (3) where rollouts can be generated, a few replicates per scene and the within-scene part of any same-task score.
+
+\paragraph{Code.} Code, result tables and the experiment ledger: \url{https://github.com/gclinian/actprobe-revisited}.
+
+\paragraph{Statement on AI assistance.} The experiments, analyses and a first draft of this text were produced with AI research agents under the authors' direction. Predictions were registered before results, and the numbers in the underlying reports were audited against the result files.
+
+{
+    \small
+    \bibliographystyle{ieeenat_fullname}
+    \bibliography{main}
+}
+
+\end{document}

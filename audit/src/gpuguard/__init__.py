@@ -16,8 +16,8 @@ import os
 import subprocess
 import sys
 
-GPU0_UUID = "GPU-64434c04-0a72-43eb-655a-e72a0e924526"   # broken
-GPU1_UUID = "GPU-88f40f8b-6dfd-c84b-b9c4-2339a84f5d29"
+GPU0_UUID = "GPU-00000000-0000-0000-0000-000000000000"   # broken
+GPU1_UUID = "GPU-11111111-1111-1111-1111-111111111111"
 
 
 def _die(msg):

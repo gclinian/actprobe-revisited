@@ -28,7 +28,7 @@ from pathlib import Path
 import numpy as np
 
 RUN = Path(_AUDIT_ROOT)
-GPU1_UUID = "GPU-88f40f8b-6dfd-c84b-b9c4-2339a84f5d29"
+GPU1_UUID = "GPU-11111111-1111-1111-1111-111111111111"
 REF = RUN / "data/smolvla_nominal/campaign1_gpu1/episodes/libero_10/nom_long__KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it__seed0__init0.npz"
 EXTRA = ["first_img_agentview", "first_img_wrist", "c9_sim_state_t0", "c9_scene_state", "c9_obj_xpos_t0",
          "c9_obj_xquat_t0", "c9_fixture_pos", "c9_fixture_quat", "c9_fixture_pos_reset_drawn", "c9_fixture_quat_reset_drawn"]

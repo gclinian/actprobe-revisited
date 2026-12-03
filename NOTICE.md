@@ -7,6 +7,8 @@ listed; install or download them from their own sources.
 
 ## ActProbe — Apache License 2.0
 
+Full license text: `LICENSES/Apache-2.0.txt`.
+
 Source: https://github.com/air-embodied-brain/actprobe, commit `bcdd52d201527100e0c337addfbc7d8be4a38e38`.
 Paper: "ActProbe: Action-Space Probe for Early Failure Detection of Generative Robot Policies", arXiv:2606.08508.
 
