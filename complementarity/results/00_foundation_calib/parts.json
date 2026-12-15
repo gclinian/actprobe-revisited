@@ -1,0 +1,11 @@
+{
+ "listed_explicitly": 1000,
+ "inherited": 2000,
+ "scenes": 500,
+ "listed_by_campaign": {
+  "1": 1000,
+  "2": 0
+ },
+ "all_seeds_of_a_scene_in_one_part": true,
+ "each_episode_in_exactly_one_test_fold": true
+}

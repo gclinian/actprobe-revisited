@@ -1,0 +1,87 @@
+{
+ "detectors": [
+  "actprobe_full",
+  "actprobe_feat_only",
+  "safe_mlp",
+  "safe_lstm"
+ ],
+ "parts": {
+  "listed_explicitly": 1000,
+  "inherited": 2000,
+  "scenes": 500,
+  "listed_by_campaign": {
+   "1": 1000,
+   "2": 0
+  },
+  "all_seeds_of_a_scene_in_one_part": true,
+  "each_episode_in_exactly_one_test_fold": true
+ },
+ "test_vs_cache": {
+  "actprobe_full": {
+   "max_abs_diff": 1.9073486328125e-06,
+   "tol": 1e-05,
+   "pass_": true
+  },
+  "actprobe_feat_only": {
+   "max_abs_diff": 9.655952453613281e-06,
+   "tol": 1e-05,
+   "pass_": true
+  },
+  "safe_mlp": {
+   "max_abs_diff": 0.0,
+   "tol": 5e-05,
+   "pass_": true
+  },
+  "safe_lstm": {
+   "max_abs_diff": 0.0,
+   "tol": 5e-05,
+   "pass_": true
+  }
+ },
+ "val_vs_stored": {
+  "actprobe_full": 1.6093254089355469e-06,
+  "actprobe_feat_only": 1.1622905731201172e-06,
+  "safe_mlp": 1.1444091796875e-05,
+  "safe_lstm": 2.4586915969848633e-05
+ },
+ "min_val_running_c25": 309,
+ "min_val_running_c13": 480,
+ "info_actprobe.json": {
+  "parts": {
+   "listed_explicitly": 1000,
+   "inherited": 2000,
+   "scenes": 500,
+   "listed_by_campaign": {
+    "1": 1000,
+    "2": 0
+   },
+   "all_seeds_of_a_scene_in_one_part": true,
+   "each_episode_in_exactly_one_test_fold": true
+  },
+  "raw_c1_vs_audit": {
+   "episodes": 1000,
+   "max_abs_diff": 0.0
+  },
+  "norm_checks": 30,
+  "norm_all_equal": true
+ },
+ "info_safe.json": {
+  "parts": {
+   "listed_explicitly": 1000,
+   "inherited": 2000,
+   "scenes": 500,
+   "listed_by_campaign": {
+    "1": 1000,
+    "2": 0
+   },
+   "all_seeds_of_a_scene_in_one_part": true,
+   "each_episode_in_exactly_one_test_fold": true
+  },
+  "hidden": {
+   "c1_rawfile_vs_shard_episodes": 100,
+   "c1_rawfile_vs_shard_max_abs_diff": 0.0
+  },
+  "norm_checks": 30,
+  "norm_all_equal": true
+ }
+}
