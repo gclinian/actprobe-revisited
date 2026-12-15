@@ -458,13 +458,14 @@ def cmd_recompute(a):
         res.append(d)
         log(json.dumps(d))
     df = pd.DataFrame(res)
-    df.to_csv(PC.out_dir() / "recompute_20_episodes.csv", index=False)
+    sfx = f"_{a.label}" if a.label else ""
+    df.to_csv(PC.out_dir() / f"recompute_episodes{sfx}.csv", index=False)
     mx = {c: float(df[c].max()) for c in df.columns if c.endswith("maxabs") or c.endswith("maxabs_f16")}
     mn = {c: float(df[c].min()) for c in df.columns if c.endswith("cos_min") or c.endswith("f16_equal")}
     s = dict(gpu=gpu_name(), n_episodes=len(df), n_calls=int(df.n.sum()), max=mx, min=mn,
              max_abs_overall=float(max(df[[c for c in df.columns if c.endswith("_maxabs")]].max())),
              note="stored features: float16, computed on another GPU model; recomputed here in float32")
-    (PC.out_dir() / "recompute_summary.json").write_text(json.dumps(s, indent=1) + "\n")
+    (PC.out_dir() / f"recompute_summary{sfx}.json").write_text(json.dumps(s, indent=1) + "\n")
     log(json.dumps(s, indent=1))
 
 
@@ -475,6 +476,7 @@ def main():
     ap.add_argument("--threads", type=int, default=2)
     ap.add_argument("--names", default="image")
     ap.add_argument("--n", type=int, default=20)
+    ap.add_argument("--label", default="", help="suffix of the recompute output files (e.g. the server label)")
     a = ap.parse_args()
     set_threads(a.threads)
     {"labels": cmd_labels, "features": cmd_features, "probe": cmd_probe, "evaluate": cmd_evaluate,
