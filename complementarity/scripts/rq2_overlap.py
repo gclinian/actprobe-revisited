@@ -58,20 +58,8 @@ def out_dir() -> Path:
 
 
 def load_types() -> dict:
-    """{episode key: failure type} from the labels of part 2 (results/own/labels_v3.jsonl for campaign 1,
-    results/rep/labels_c2.jsonl for campaign 2), as audit/scripts/rep_analysis.py load_smolvla."""
-    R = CD.audit_root()
-    lab = {}
-    with open(R / "results/own/labels_v3.jsonl") as f:
-        for line in f:
-            x = json.loads(line)
-            if x.get("bench") == "libero_10":
-                lab[x["key"]] = x["type"]
-    with open(R / "results/rep/labels_c2.jsonl") as f:
-        for line in f:
-            x = json.loads(line)
-            lab[x["key"]] = x["type"]
-    return lab
+    """{episode key: failure type} (labels of part 2, comp.fusion.failure_labels)."""
+    return {k: v["type"] for k, v in FU.failure_labels().items()}
 
 
 def combos(a: str, b: str, all9: bool = False) -> list:
@@ -160,6 +148,20 @@ def main():
             meta["checks"][f"c{c}_{d}_pair_values_npz_vs_cache_changed"] = int((Vc != V[d]).sum())
         Vs = CP.pair_value_matrix(CD.score_at("stac_single", c), P, 0.0)
         meta["checks"][f"c{c}_stac_pair_values_vs_comp_data_changed"] = int((Vs != V["stac_single"]).sum())
+        # where do the ties come from? (both episodes' score at c equal to their first-call score, i.e. the running
+        # max never rose after call 0, and the first calls of exact replicates see the same observation)
+        pos = {k: i for i, k in enumerate(FU.meta()["keys"])}
+        fi = np.array([pos[k] for k in P.f_key])
+        si = np.array([pos[k] for k in P.s_key])
+        for d in FU.DETS:
+            T, T0 = FU.test_scores(d, c), FU.test_scores(d, 1)
+            tol = FU.TOL_RAW[d]
+            for s in range(T.shape[0]):
+                tie = V[d][s] == 0.5
+                at0 = (np.abs(T[s, fi] - T0[s, fi]) <= tol) & (np.abs(T[s, si] - T0[s, si]) <= tol)
+                meta["checks"][f"c{c}_{d}_seed{s}_ties"] = dict(
+                    n_ties=int(tie.sum()), n_ties_both_scores_equal_first_call=int((tie & at0).sum()),
+                    n_pairs_first_call_scores_equal=int((np.abs(T0[s, fi] - T0[s, si]) <= tol).sum()))
         # per-pair table
         tab = P.table()
         tab["fail_type"] = [types.get(k, "") for k in P.f_key]
@@ -227,6 +229,30 @@ def main():
                                          **ci_cols(CP.bootstrap(dcv, P), "cross_"), **ci_cols(st_f, "floor_"),
                                          **ci_cols(st_d, "diff_"), verdict_4_2=verdict,
                                          n_pairs=P.n_pairs, n_cells=P.n_cells, n_tasks=P.n_tasks, **ph))
+                    if variant == "cross9":
+                        continue
+                    # sensitivity: only pairs on which no seed of either detector (nor of the floor) ties
+                    notie = np.ones(P.n_pairs, bool)
+                    for d in {a, b, fdet}:
+                        notie &= (V[d] != 0.5).all(0)
+                    Q = P.subset(notie)
+                    subV = {d: V[d][:, notie] for d in FU.DETS}
+                    dcq, dfq = cross_values(subV, a, b), floor_values(subV, fdet)
+                    st_dq = CP.bootstrap(dcq - dfq, Q)
+                    rows_dis.append(dict(c=c, pair=name, combos="no_tie_pairs (sensitivity)", floor_of=FU.LABEL[fdet],
+                                         acc_a=float(subV[a].mean()), acc_b=float(subV[b].mean()),
+                                         bound_abs_diff=float(np.mean([abs(subV[a][sa].mean() - subV[b][sb].mean())
+                                                                       for sa, sb in main])),
+                                         indep_disagreement=float(np.mean([
+                                             subV[a][sa].mean() * (1 - subV[b][sb].mean()) +
+                                             subV[b][sb].mean() * (1 - subV[a][sa].mean()) for sa, sb in main])),
+                                         **ci_cols(CP.bootstrap(dcq, Q), "cross_"),
+                                         **ci_cols(CP.bootstrap(dfq, Q), "floor_"), **ci_cols(st_dq, "diff_"),
+                                         verdict_4_2=("exceeds cross-seed disagreement (lower end > 0)"
+                                                      if st_dq.lo("init") > 0 else
+                                                      "not shown to exceed cross-seed disagreement (lower end <= 0)"),
+                                         n_pairs=Q.n_pairs, n_cells=Q.n_cells, n_tasks=Q.n_tasks,
+                                         **phi_stat([(subV[a][sa], subV[b][sb]) for sa, sb in main], Q)))
 
             # B1/B2/B3 oracle and permutation references (permute the judgements of detector b)
             bw, orc = mean_parts(V, a, b, main)

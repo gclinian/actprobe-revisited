@@ -25,6 +25,7 @@ that counts exactly the lattice ties and absorbs float rounding (about 1e-16) an
 """
 from __future__ import annotations
 
+import json
 import os
 from functools import lru_cache
 from pathlib import Path
@@ -187,6 +188,23 @@ def as_dicts(arr: np.ndarray) -> list:
     """(n_seeds, 3000) -> list of {episode key: value} (one per seed)."""
     keys = meta()["keys"]
     return [dict(zip(keys, row.tolist())) for row in np.atleast_2d(arr)]
+
+
+@lru_cache(maxsize=1)
+def failure_labels() -> dict:
+    """{episode key: label record} from the failure taxonomy of part 2 (labels v3): campaign 1 from
+    results/own/labels_v3.jsonl (bench libero_10), campaign 2 from results/rep/labels_c2.jsonl, as
+    audit/scripts/rep_analysis.py load_smolvla. Record fields used here: type, t_event (env step or None)."""
+    R = CD.audit_root()
+    lab = {}
+    for path, keep in [(R / "results/own/labels_v3.jsonl", lambda x: x.get("bench") == "libero_10"),
+                       (R / "results/rep/labels_c2.jsonl", lambda x: True)]:
+        with open(path) as f:
+            for line in f:
+                x = json.loads(line)
+                if keep(x):
+                    lab[x["key"]] = dict(type=x["type"], t_event=x.get("t_event"))
+    return lab
 
 
 # ----------------------------------------------------------------------------------------------------------------
