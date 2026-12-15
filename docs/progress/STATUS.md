@@ -2,7 +2,7 @@
 
 計畫見 [`../plan/PLAN.md`](../plan/PLAN.md)，判讀規則見 [`../plan/PREREGISTRATION.md`](../plan/PREREGISTRATION.md)。
 
-最後更新：2026-12-16 01:15
+最後更新：2026-12-16 01:25
 
 | 編號 | 工作 | 狀態 | 結果文件 |
 |---|---|---|---|
@@ -10,12 +10,12 @@
 | W0 | 配對與 bootstrap 程式、重現 RQ1 | 完成，已獨立驗證 | `docs/experiments/00_foundation/` |
 | W1 | 校準分數（驗證部分） | 完成，已獨立驗證 | `docs/experiments/00_foundation/` |
 | W2a | 影像還原試跑與對齊檢查（50 個場景） | 完成，已獨立驗證（修正一次） | `docs/experiments/01_rendering/` |
-| W2b | 全量影像還原 | 進行中 | `docs/experiments/01_rendering/` |
-| W4 | 影像特徵 | 進行中（隨影像產生同步抽取） | `docs/experiments/01_rendering/` |
+| W2b | 全量影像還原 | 完成，已檢查 | `docs/experiments/01_rendering/` |
+| W4 | 影像特徵 | 完成，已檢查 | `docs/experiments/01_rendering/` |
 | W3 | RQ2 錯誤重疊、Oracle、Score Fusion | 完成，已獨立驗證 | `docs/experiments/02_rq2/` |
 | W5a | RQ3 訓練流程與 M1、M2、M4 | 完成，已獨立驗證；Negative Control 標準已修訂 | `docs/experiments/03_rq3/` |
-| W5b | RQ3 影像組別、Visual Swap、延遲 | 未開始 | `docs/experiments/03_rq3/` |
-| W6 | Positive Control | 未開始 | `docs/experiments/04_controls/` |
+| W5b | RQ3 影像組別、Visual Swap、延遲 | 進行中 | `docs/experiments/03_rq3/` |
+| W6 | Positive Control | 進行中 | `docs/experiments/04_controls/` |
 | W7 | 獨立稽核 | 未開始 | `docs/experiments/05_audit/` |
 | W8 | 報告、海報、README | LaTeX 工具已備妥，內容未開始 | `docs/report/`、`docs/poster/` |
 
@@ -39,3 +39,7 @@
   - **Negative Control 修訂**：M4 打亂標籤後得到 0.471 [0.442, 0.498]，略低於 0.5。原因與修訂內容寫在預先約定的更動紀錄 1，修訂時間早於任何含影像組別的訓練。
   - **W2a 影像還原**：Policy 看到的畫面不是任何一個記錄的 state，而是 env step 內部第 24 個 physics sub-step 的畫面，所以直接還原記錄的 state 會差到 1 mm。改用「重播動作」的方式還原，末端位置誤差不超過 6e-8 m，畫面與獨立重播逐像素相同。
   - **驗證抓到的問題**：四台 server 中有一台的 CPU 物理模擬結果不同（差異從 1e-16 被接觸放大），在那台重播會悄悄產生錯的畫面（最多差 53 個灰階）。已修正：還原程式啟動前先自我檢查，任何不是完全重現的 episode 都拒絕輸出。全量還原只在通過檢查的主機上跑。
+- 2026-12-16 01:25：全量影像還原與特徵抽取完成。
+  - 3,000 筆 episode、71,570 次 Policy Call、143,140 張影像，0 錯誤，每一筆都是完全重現（不需修正重播）。還原耗時 24.5 分鐘，影像佔 10.5 GB，特徵佔 0.45 GB（都不進 git）。
+  - 特徵檔與影像檔一一對應，沒有 NaN 或 float16 溢位。文件：`docs/experiments/01_rendering/full_render.md`。
+  - 開始 W5b（M3、M5、M6、M7，主要比較 ΔVision）與 W6（Positive Control），兩者由不同 agent 平行進行，各自有獨立驗證。
