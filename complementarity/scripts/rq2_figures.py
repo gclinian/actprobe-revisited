@@ -96,7 +96,7 @@ def fig_fusion(src: Path, d: Path):
     ax.plot([], [], "o", color=OK["blue"], ms=3.5, label="c = 13, validation part")
     ax.plot([], [], "o", color=OK["green"], ms=3.5, label="c = 25, validation part")
     ax.plot([], [], "o", mfc="white", mec="grey", ms=3, lw=0, label="campaign-2 validation only (C6)")
-    ax.legend(loc="lower right", frameon=False, fontsize=6)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.35, -0.2), ncol=2, frameon=False, fontsize=6)
     ax.axvline(0, color="black", lw=0.6)
     ax.axvline(0.03, color=OK["dark"], lw=0.6, ls="--")
     ax.text(0.032, 0.6, "delta = 0.03", fontsize=6.5, va="bottom")
