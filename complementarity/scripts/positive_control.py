@@ -44,7 +44,7 @@ PROBES = {
                           "scenes only), HistGradientBoosting",
 }
 EXPLORATORY = {"proprio_hgb", "proprio_tc_hgb", "proprio_tc_img_hgb"}
-HGB_GRID = (15, 63)            # max_leaf_nodes, chosen like C (leave-one-fold-out over the 4 training folds)
+HGB_GRID = (15, 63, 255)       # max_leaf_nodes, chosen like C (leave-one-fold-out over the 4 training folds)
 HGB_PCA = 64
 STORED_FEATURE_GPU = "RTX 4090"   # the GPU model that computed feats/dinov3_vitb16 (docs/experiments/01_rendering/full_render.md)
 
