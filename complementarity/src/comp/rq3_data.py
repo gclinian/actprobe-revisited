@@ -191,7 +191,10 @@ def make_split(d: Data, fold: int, seed: int = SPLIT_SEED, val_frac: float = VAL
 def fit_labels(d: Data, sp: Split, shuffle: bool = False, seed: int = 0) -> np.ndarray:
     """Labels handed to the fitting code: float, NaN on every TEST episode (the fitting code cannot see them).
     shuffle=True (negative control, pre-registration section 6): the labels of the training and validation episodes
-    are permuted within each task (task base rate kept), with default_rng([NEG_SEED, fold, seed])."""
+    are permuted within each task (task base rate kept), with default_rng([NEG_SEED, fold, seed]).
+    The permutation depends only on (fold, seed) and the dataset, never on the group or probe: shuffled runs of
+    different groups (e.g. M6 and M7) with the same (fold, training seed) get the SAME shuffled labels, so their
+    difference is paired (checked by rq3_selftest 'shuffle' and by y_fit_sha in every model's meta)."""
     y = d.fail.astype(np.float64).copy()
     y[sp.test] = np.nan
     if shuffle:
@@ -216,8 +219,12 @@ def _slot_source(d: Data, src: str, idx: np.ndarray, donor: np.ndarray | None):
         v0 = np.asarray(d.V[idx, 0])
         return np.repeat(v0[:, None, :], d.A.shape[1], axis=1)
     if src == "Vt":
-        j = idx if donor is None else donor[idx]
-        return np.asarray(d.V[j])
+        if donor is None:
+            return np.asarray(d.V[idx])
+        # visual swap replaces V_1:t only: call 0 stays the receiver's own frame
+        v = np.array(d.V[donor[idx]])
+        v[:, 0] = np.asarray(d.V[idx, 0])
+        return v
     raise KeyError(src)
 
 
@@ -255,6 +262,8 @@ def summary_features(d: Data, group: str, c: int, idx: np.ndarray, donor: np.nda
 # visual swap
 def swap_donors(d: Data, c: int, repeat: int, receivers: np.ndarray | None = None, seed: int = SWAP_SEED) -> tuple:
     """Donor episode for the Vt sequence of every receiver (default: every episode), for one repeat.
+    The donor supplies calls 1..c-1 of the Vt slot only (V_1:t); call 0 of the Vt slot and the V0 slot stay the
+    receiver's own (see DevData.inputs and _slot_source).
 
     Rule: the donor is drawn uniformly among the OTHER replicates of the same cell that are in set E and have at least
     as many calls within the cutoff as the receiver (min(n_calls, c) >= receiver's); outcomes are never looked at.

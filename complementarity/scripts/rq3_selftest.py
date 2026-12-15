@@ -11,8 +11,11 @@ Tests
               the labels handed to the fit are NaN on every test episode.
   m6_m7       M6 and M7: identical slots, input dimensions, state-dict shapes and parameter count.
   one_call    the logistic-regression summary of an episode with a single call is finite (range = 0).
-  shuffle     negative-control permutation keeps every task's base rate on train+val and leaves test hidden.
+  shuffle     negative-control permutation keeps every task's base rate on train+val and leaves test hidden; it
+              depends only on (fold, training seed), not on the group, so shuffled M6 and M7 share their labels.
   swap        donors: same cell, set E, not self, at least as many calls within the cutoff; deterministic per repeat.
+              The swapped Vt slot keeps the receiver's call 0 and takes calls 1..c-1 from the donor (LSTM inputs and
+              LR summaries); A, P, V0 unchanged; a model of M6 (no Vt source) gives identical scores under a swap.
 """
 from __future__ import annotations
 
@@ -160,13 +163,24 @@ def t_shuffle():
     same_rate = all(np.nansum(y0[fit][d.task_id[fit] == t]) == np.nansum(y1[fit][d.task_id[fit] == t])
                     for t in range(d.n_tasks))
     changed = float(np.mean(y0[fit] != y1[fit]))
+    import inspect
+    params = list(inspect.signature(RD.fit_labels).parameters)
+    # paired negative control: the runner calls fit_labels(d, split, shuffle, seed) for every group; the labels can
+    # therefore not depend on the group. Same (fold, seed) -> same labels; another seed or fold -> other labels.
+    y_other_seed = RD.fit_labels(d, sp, shuffle=True, seed=2)
+    y_other_fold = RD.fit_labels(d, RD.make_split(d, 3), shuffle=True, seed=1)
     res = dict(task_base_rate_kept=bool(same_rate), test_hidden=bool(np.isnan(y1[sp.test]).all()),
                fraction_changed=changed, deterministic=bool(np.array_equal(
-                   y1, RD.fit_labels(d, sp, shuffle=True, seed=1), equal_nan=True)))
-    return bool(same_rate and res["test_hidden"] and changed > 0.2 and res["deterministic"]), res
+                   y1, RD.fit_labels(d, sp, shuffle=True, seed=1), equal_nan=True)),
+               fit_labels_parameters=params, group_independent=bool("group" not in params),
+               other_seed_differs=bool(not np.array_equal(y1, y_other_seed, equal_nan=True)),
+               other_fold_differs=bool(not np.array_equal(y1, y_other_fold, equal_nan=True)))
+    ok = same_rate and res["test_hidden"] and changed > 0.2 and res["deterministic"] and res["group_independent"] \
+        and res["other_seed_differs"] and res["other_fold_differs"]
+    return bool(ok), res
 
 
-def t_swap():
+def t_swap(device="cpu"):
     d = synthetic(seed=5)
     c = 13
     ok = True
@@ -183,7 +197,38 @@ def t_swap():
             ok &= bool(d.cell_id[j] == d.cell_id[i] and d.in_E[j] == 1 and Lc[j] >= Lc[i])
     res = dict(rule_holds=bool(ok), deterministic=bool(np.array_equal(don, don2)),
                repeats_differ=bool(not np.array_equal(don, don3)), n_without_donor=int(n_none))
-    return bool(ok and res["deterministic"] and res["repeats_differ"]), res
+    # inputs under a swap: Vt call 0 = own, calls 1..c-1 = donor's; every other slot unchanged
+    dd = RT.DevData(d, device, True)
+    idx = np.flatnonzero(don != np.arange(d.N))[:200]
+    ti = torch.as_tensor(idx, device=device)
+    tdon = torch.as_tensor(don, device=device)
+    x0, sh0, m0 = dd.inputs(RD.GROUPS["M7"], ti, c)
+    x1, sh1, m1 = dd.inputs(RD.GROUPS["M7"], ti, c, tdon)
+    V = torch.as_tensor(np.asarray(d.V), device=device)
+    res["lstm_vt_call0_own"] = bool(torch.equal(x1["Vt"][:, 0], V[ti, 0]))
+    res["lstm_vt_calls_1_on_donor"] = bool(torch.equal(x1["Vt"][:, 1:], V[tdon[ti], 1:c]))
+    res["lstm_other_slots_unchanged"] = bool(all(torch.equal(x0[k], x1[k]) for k in ("A", "P", "V0"))
+                                             and torch.equal(sh0, sh1) and torch.equal(m0, m1))
+    res["lstm_vt_changed"] = bool(not torch.equal(x0["Vt"], x1["Vt"]))
+    f0 = RD.summary_features(d, "M7", c, idx)
+    f1 = RD.summary_features(d, "M7", c, idx, don)
+    Vd = np.asarray(d.V[don[idx], :c], np.float32).copy()
+    Vd[:, 0] = np.asarray(d.V[idx, 0], np.float32)
+    ref = RD.summarize(Vd, np.minimum(d.L[idx], c))
+    res["lr_vt_summary_call0_own"] = bool(np.allclose(f1["Vt"], ref))
+    res["lr_other_slots_unchanged"] = bool(all(np.array_equal(f0[k], f1[k]) for k in ("A", "P", "V0")))
+    # M6 never reads Vt: a swap must change nothing (LSTM scores and LR summaries bit-identical)
+    sp = RD.make_split(d, 0)
+    y = RD.fit_labels(d, sp)
+    m6, _ = RT.fit_lstm(dd, d, sp, y, "M6", c, 1e-3, 1e-4, 0, max_epochs=2, patience=2)
+    s0 = RT.score_lstm(m6, dd, "M6", sp.test, c)
+    s1 = RT.score_lstm(m6, dd, "M6", sp.test, c, don)
+    res["m6_scores_unchanged_by_swap"] = bool(np.array_equal(s0, s1, equal_nan=True))
+    g0 = RD.summary_features(d, "M6", c, idx)
+    g1 = RD.summary_features(d, "M6", c, idx, don)
+    res["m6_lr_summary_unchanged_by_swap"] = bool(all(np.array_equal(g0[k], g1[k]) for k in g0))
+    keys = [k for k in res if k not in ("n_without_donor",)]
+    return bool(all(res[k] for k in keys)), res
 
 
 def main():
@@ -197,7 +242,7 @@ def main():
     RT.setup_torch(a.threads)
     t0 = time.time()
     results = {}
-    tests = [("m6_m7", t_m6_m7), ("one_call", t_one_call), ("shuffle", t_shuffle), ("swap", t_swap),
+    tests = [("m6_m7", t_m6_m7), ("one_call", t_one_call), ("shuffle", t_shuffle), ("swap", lambda: t_swap(a.device)),
              ("no_test", lambda: t_no_test(a.device))]
     if not a.skip_planted:
         tests.append(("planted", lambda: t_planted(a.device, a.epochs)))

@@ -38,6 +38,7 @@ def _limit_threads() -> None:
 _limit_threads()
 
 import argparse  # noqa: E402
+import hashlib  # noqa: E402
 import json  # noqa: E402
 import pickle  # noqa: E402
 import subprocess  # noqa: E402
@@ -180,7 +181,9 @@ def do_train_worker(a, jobs: list) -> None:
                     RD.needs_vision(j["group"])) else None, slots=[list(x) for x in RD.GROUPS[j["group"]]],
                     n_train=len(sp.train), n_val=len(sp.val), n_test=len(sp.test), device=device,
                     host_gpu=torch.cuda.get_device_name(0) if device == "cuda" else None,
-                    y_fit_sum=float(np.nansum(y_fit)))
+                    y_fit_sum=float(np.nansum(y_fit)),
+                    y_fit_sha=hashlib.sha1(np.nan_to_num(y_fit, nan=-1.0).astype(np.int8).tobytes())
+                    .hexdigest())
         part = sp.part(d.N)
         if j["probe"] == "lstm":
             g = grid[j["cfg"]]
@@ -266,8 +269,9 @@ def load_lstm(path: Path, device: str):
 
 
 def cmd_swap(a):
-    """Visual swap (pre-registration 5.4): Vt of every test episode replaced by that of another E replicate of the
-    same cell (rq3_data.swap_donors rule), A, P and V0 unchanged; the selected model of every (fold, seed)."""
+    """Visual swap (pre-registration 5.4): calls 1..c-1 of the Vt slot of every test episode replaced by those of
+    another E replicate of the same cell (rq3_data.swap_donors rule); A, P, V0 and call 0 of Vt unchanged; the
+    selected model of every (fold, seed)."""
     import torch
     RT.setup_torch(a.threads)
     vis = resolve_vis(a)
@@ -280,7 +284,9 @@ def cmd_swap(a):
     md, sd = rd / "models", rd / "swap"
     sd.mkdir(parents=True, exist_ok=True)
     g = a.group
-    assert any(src == "Vt" for _, src in RD.GROUPS[g]), f"{g} has no Vt slot"
+    # any group with a slot NAMED Vt: M3, M5, M7 (source Vt) and M6 (slot Vt filled with V0, so a swap must change
+    # nothing at all: the reference run that tests the swap code)
+    assert any(name == "Vt" for name, _ in RD.GROUPS[g]), f"{g} has no Vt slot"
     seeds = RT.probe_seeds(a.probe, ints(a.seeds))
     for c in ints(a.cutoffs):
         models = {}

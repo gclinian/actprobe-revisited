@@ -73,8 +73,12 @@ class DevData:
             elif src == "V0":
                 x[name] = self.V[idx, 0:1].expand(-1, c, -1)
             elif src == "Vt":
-                j = idx if donor is None else donor[idx]
-                x[name] = self.V[j, :c]
+                if donor is None:
+                    x[name] = self.V[idx, :c]
+                else:
+                    # visual swap (pre-registration 5.4) replaces V_1:t only: calls 1..c-1 come from the donor,
+                    # call 0 always stays the receiver's own frame
+                    x[name] = torch.cat([self.V[idx, 0:1], self.V[donor[idx], 1:c]], dim=1)
             else:
                 raise KeyError(src)
         B = len(idx)
