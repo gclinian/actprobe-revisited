@@ -1,0 +1,21 @@
+{
+ "encoder": "dinov3_vitb16",
+ "gpu": "RTX 4090",
+ "weights_file": "c6a5fb7d12bbd3cf3b0079253141c3332aaed7da",
+ "weights_match_file": true,
+ "source": "frames file nom_long__KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it__seed0__init0 in frames/ of work/",
+ "n_images": 16,
+ "same_input_max_abs_diff_cls": 0.0,
+ "same_input_max_abs_diff_pm": 0.0,
+ "identical_across_runs": true,
+ "batch1_vs_batched_max_abs_diff_cls": 4.828907549381256e-06,
+ "min_pairwise_l2_cls_different_images": 2.749781847000122,
+ "min_pairwise_l2_pm_different_images": 0.6304817199707031,
+ "cls_norm_mean": 14.458735466003418,
+ "different_images_differ": true,
+ "no_nan": true,
+ "max_abs_feature": 5.678715705871582,
+ "float16_overflow": false,
+ "dim": 768,
+ "pass": true
+}

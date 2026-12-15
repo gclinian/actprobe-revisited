@@ -1,0 +1,19 @@
+row,auroc,lo95,hi95,n_boot_valid,kind,inputs,C_per_fold,fold_auroc
+image,0.9946011239793076,0.9933143878125372,0.9957340313484442,2000,pooled,"4 image features (agent CLS, agent patch mean, wrist CLS, wrist patch mean), 3,072 values",0.01 0.01 0.01 0.01 0.01,0.9946 0.9949 0.9959 0.9932 0.9944
+image,0.9638988641480786,0.9562499385731785,0.9704945664538372,2000,"within (task, call) strata","4 image features (agent CLS, agent patch mean, wrist CLS, wrist patch mean), 3,072 values",,
+image,0.9636059061966883,0.9527989089208747,0.9700295586706358,2000,"within (task, call, test fold) strata","4 image features (agent CLS, agent patch mean, wrist CLS, wrist patch mean), 3,072 values",,
+agent,0.9879369418044539,0.9858782273420076,0.9897952238800215,2000,pooled,"agent-view CLS + patch mean, 1,536 values",0.1 0.1 0.1 0.1 0.1,0.9878 0.9892 0.9901 0.9863 0.9864
+agent,0.941828298378833,0.9321219538129335,0.9502252884128934,2000,"within (task, call) strata","agent-view CLS + patch mean, 1,536 values",,
+agent,0.9406495023544671,0.9270616701922579,0.9496946562857841,2000,"within (task, call, test fold) strata","agent-view CLS + patch mean, 1,536 values",,
+wrist,0.9912408337091337,0.9894264374197812,0.9929361828145795,2000,pooled,"wrist CLS + patch mean, 1,536 values",0.1 0.1 0.01 0.1 0.1,0.9925 0.9889 0.9942 0.9897 0.9927
+wrist,0.9521946202420182,0.9434737440291046,0.9592099691008176,2000,"within (task, call) strata","wrist CLS + patch mean, 1,536 values",,
+wrist,0.952165521414305,0.9400660345409396,0.9596595242299433,2000,"within (task, call, test fold) strata","wrist CLS + patch mean, 1,536 values",,
+tc,0.9442631888940373,0.9368720128197654,0.9515148604995094,2000,pooled,"task one-hot + call-index one-hot + (task x call index) one-hot, 285 values",1 0.1 1 1 1,0.9434 0.9538 0.9472 0.9421 0.9371
+tc,0.3809739790690252,0.3532751590878539,0.4098354386129626,2000,"within (task, call) strata","task one-hot + call-index one-hot + (task x call index) one-hot, 285 values",,
+tc,0.49982492065404044,0.49943462501382985,0.5000164703783722,2000,"within (task, call, test fold) strata","task one-hot + call-index one-hot + (task x call index) one-hot, 285 values",,
+proprio,0.8719456498095052,0.8643157098715419,0.8792589097702567,2000,pooled,"call_state (8 values: end-effector position, axis-angle, gripper)",1 1 1 1 1,0.8788 0.8653 0.8794 0.8707 0.8666
+proprio,0.7178956962694788,0.6989304980609368,0.7352523308526244,2000,"within (task, call) strata","call_state (8 values: end-effector position, axis-angle, gripper)",,
+proprio,0.718360360915567,0.6958728144470365,0.7377758972941071,2000,"within (task, call, test fold) strata","call_state (8 values: end-effector position, axis-angle, gripper)",,
+image_tc,0.9952331006550443,0.9940857698566965,0.9962981124919627,2000,pooled,"image (3,072) + tc (285)",0.01 0.01 0.01 0.01 0.01,0.9952 0.9955 0.9964 0.9940 0.9951
+image_tc,0.9630719427072411,0.9554284907253289,0.9697852439112572,2000,"within (task, call) strata","image (3,072) + tc (285)",,
+image_tc,0.9636703353960014,0.9529381597231996,0.9703410335411781,2000,"within (task, call, test fold) strata","image (3,072) + tc (285)",,

@@ -1,0 +1,35 @@
+{
+ "definition": {
+  "lift_m": 0.02,
+  "rest_window_steps": [
+   10,
+   30
+  ],
+  "settle_tol_m": 0.005,
+  "obs_step": "call_t - 1 (call 0: step 0)",
+  "include_rule": "positives >= 50 and scenes with a positive >= 10"
+ },
+ "n_calls_all": 100744,
+ "n_calls_rendered": 71570,
+ "tasks_included": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "n_rows_probe": 71570,
+ "positives": 25086,
+ "negatives": 46484,
+ "base_rate": 0.35050999021936563,
+ "objects_early_touch": 0,
+ "objects_never_settled": 0,
+ "t_set_max_settled": 5,
+ "objects_t_set_after_step10": 0,
+ "pos_calls_all_calls": 37096
+}

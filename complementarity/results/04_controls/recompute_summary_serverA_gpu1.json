@@ -1,0 +1,27 @@
+{
+ "gpu": "RTX 3090",
+ "n_episodes": 20,
+ "n_calls": 470,
+ "max": {
+  "agent_cls_maxabs": 0.0009744167327880859,
+  "agent_cls_maxabs_f16": 0.0009765625,
+  "agent_pm_maxabs": 0.0019469261169433594,
+  "agent_pm_maxabs_f16": 0.00048828125,
+  "wrist_cls_maxabs": 0.0009734630584716797,
+  "wrist_cls_maxabs_f16": 0.0009765625,
+  "wrist_pm_maxabs": 0.0019483566284179688,
+  "wrist_pm_maxabs_f16": 0.00048828125
+ },
+ "min": {
+  "agent_cls_frac_f16_equal": 0.9848547149122807,
+  "agent_cls_cos_min": 0.9999998807907104,
+  "agent_pm_frac_f16_equal": 0.98703125,
+  "agent_pm_cos_min": 0.9999997615814209,
+  "wrist_cls_frac_f16_equal": 0.9796006944444444,
+  "wrist_cls_cos_min": 0.9999998211860657,
+  "wrist_pm_frac_f16_equal": 0.9843229166666667,
+  "wrist_pm_cos_min": 0.9999997615814209
+ },
+ "max_abs_overall": 0.0019483566284179688,
+ "note": "stored features: float16, computed on another GPU model; recomputed here in float32"
+}

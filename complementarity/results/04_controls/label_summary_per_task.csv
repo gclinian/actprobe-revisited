@@ -1,0 +1,11 @@
+task_id,task,episodes,calls,positives,negatives,base_rate,scenes_with_pos,episodes_with_pos,pos_goal,pos_inhand,pos_nongoal_only,pos_at_call0,first_pos_call_median,included
+0,LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,300,7500,1492,6008,0.19893333333333332,40,171,1434,1394,58,0,8.0,1
+1,LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,300,7387,3439,3948,0.4655475835927982,49,290,3428,2856,11,0,7.0,1
+2,KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,300,7303,1084,6219,0.14843215117075176,50,277,1084,1084,0,0,20.0,1
+3,KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,300,6866,3970,2896,0.5782114768424119,50,300,3970,2343,0,0,10.0,1
+4,LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,300,7241,1979,5262,0.2733047921557796,50,293,1979,1881,0,0,6.0,1
+5,STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,300,5679,3065,2614,0.5397076950167283,48,284,3065,3041,0,0,8.0,1
+6,LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,300,7194,1908,5286,0.2652210175145955,50,294,1879,1860,29,0,7.0,1
+7,LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,300,7411,2014,5397,0.27175819727432193,44,229,2014,1884,0,0,7.0,1
+8,KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,300,7500,2847,4653,0.3796,47,265,2847,1633,0,0,13.0,1
+9,KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,300,7489,3288,4201,0.43904393109894513,50,268,3288,1767,0,0,11.0,1
