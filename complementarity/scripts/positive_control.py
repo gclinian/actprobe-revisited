@@ -292,11 +292,13 @@ def cmd_evaluate(a):
         S[n], Cs = oof(n, r)
         p, bt = PC.boot_auc(S[n], y, wfn, B)
         ps, bts = PC.boot_auc(S[n], y, wfn, B, strata=strata)
-        dist[n], dist[n + "|strat"] = bt, bts
+        ps2, bts2 = PC.boot_auc(S[n], y, wfn, B, strata=strata * 10 + r.fold.values)
+        dist[n], dist[n + "|strat"], dist[n + "|strat_fold"] = bt, bts, bts2
         folds_auc = [PC.auc_point(S[n][r.fold == k], y[r.fold == k]) for k in range(5)]
         rows.append(stat_row(n, p, bt, kind="pooled", inputs=PROBES[n], C_per_fold=" ".join(f"{c:g}" for c in Cs),
                              fold_auroc=" ".join(f"{x:.4f}" for x in folds_auc)))
         rows.append(stat_row(n, ps, bts, kind="within (task, call) strata", inputs=PROBES[n]))
+        rows.append(stat_row(n, ps2, bts2, kind="within (task, call, test fold) strata", inputs=PROBES[n]))
         log(f"{n}: pooled {p:.4f}, stratified {ps:.4f}")
     pd.DataFrame(rows).to_csv(out / "probe_auroc.csv", index=False)
     # paired differences (same bootstrap draws)
@@ -305,8 +307,9 @@ def cmd_evaluate(a):
                    ("image", "agent"), ("image", "wrist"), ("wrist", "agent"),
                    ("wrist|strat", "agent|strat"), ("image_tc", "image")]:
         if a_ in dist and b_ in dist:
-            pa = [x for x in rows if (x["row"] == a_.split("|")[0] and (("|" in a_) == (x["kind"] != "pooled")))][0]
-            pb = [x for x in rows if (x["row"] == b_.split("|")[0] and (("|" in b_) == (x["kind"] != "pooled")))][0]
+            kind = {"": "pooled", "strat": "within (task, call) strata"}[a_.split("|")[1] if "|" in a_ else ""]
+            pa = [x for x in rows if x["row"] == a_.split("|")[0] and x["kind"] == kind][0]
+            pb = [x for x in rows if x["row"] == b_.split("|")[0] and x["kind"] == kind][0]
             diffs.append(stat_row(f"{a_} - {b_}", pa["auroc"] - pb["auroc"], dist[a_] - dist[b_]))
     pd.DataFrame(diffs).to_csv(out / "probe_differences.csv", index=False)
     # strata used by the stratified AUROC
