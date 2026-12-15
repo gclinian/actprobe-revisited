@@ -1,5 +1,93 @@
 # 獨立查核：W6 Positive Control（影像特徵的線性 Probe 判斷物體是否被拿起）
 
+## 第二輪查核（修正之後，commit ee310d3）
+
+**結論：通過（pass = true）。** 第一輪的 major 問題已經在原因上修正，4 個 minor 問題也都處理了。修正沒有帶進新的實質問題，只剩 1 個 minor（見本節最後）。Gate 不變：pooled AUROC 0.995 [0.993, 0.996] ≥ 0.80，影像也抽查過，**通過**。
+
+AUROC 一律用 0–1 尺度。第二輪的查核程式是 server B 上的 `$COMP_WORK/audit_tmp/positive_control/r2.py`，不進版控。輸出是同目錄的 `r2_results.json`，log 在 `$COMP_WORK/logs/audit_w6_r2.log`。全程只用 CPU（4 個執行緒，nice 10，tmux `comp-audit-w6r2`，已結束），沒有用 GPU。查核目錄共 888 KB。
+
+### 我重算了什麼
+
+標籤用我第一輪自己算的 `my_labels.csv.gz`。它與 worker 的 out-of-fold 檔（`oof_scores.csv.gz`）在 71,570 次呼叫上不一致 0 次；`fold` 欄與 `comp.data.folds()` 也不一致 0 次。
+
+**1. 分層 AUROC，以及支持新解讀的區間。** 計算方式如下：
+
+- 點估計：在每個（任務，呼叫序號）格子內用 sklearn 計算，再以正負對數加權。
+- 區間：我另寫了一個處理同分的加權 Mann–Whitney（同分算 0.5），重抽次數直接取 `comp.pairs.boot_weights()["init"]`。
+- 用單位權重時，這個實作與 sklearn 的結果相同。
+
+| Probe | pooled | 我的分層 | 我的分層 95% CI | `probe_auroc.csv` |
+|---|---|---|---|---|
+| image | 0.9946 | 0.9639 | [0.9562, 0.9705] | 相同 |
+| proprio（線性） | 0.8719 | 0.7179 | [0.6989, 0.7353] | 相同 |
+| proprio_hgb（探索性） | 0.9917 | 0.9502 | [0.9390, 0.9595] | 相同 |
+| proprio_tc_hgb（探索性） | 0.9956 | 0.9573 | [0.9479, 0.9652] | 相同 |
+| proprio_tc_img_hgb（探索性） | 0.9957 | 0.9673 | [0.9595, 0.9742] | 相同 |
+
+同一組重抽樣本下的差：
+
+| 差 | pooled | 分層 | `probe_differences.csv` |
+|---|---|---|---|
+| image − proprio_hgb | +0.0029 [0.0013, 0.0047] | +0.0137 [0.0075, 0.0216] | 相同 |
+| image − proprio_tc_hgb | −0.0010 [−0.0019, −0.0003] | +0.0066 [0.0018, 0.0117] | 相同 |
+| proprio_tc_img_hgb − proprio_tc_hgb | +0.0001 [−0.0008, 0.0008] | +0.0100 [0.0054, 0.0151] | 相同 |
+| proprio_hgb − proprio | +0.120 | +0.232 [0.213, 0.251] | 相同 |
+
+上表所有數字到小數點後第 16 位都與 worker 相同。worker 說它的 HGB 區間有處理同分，這一點屬實：HGB 分數裡不重複值的比例只有 0.92–0.97，但我處理同分的版本與它完全一致。
+
+**2. 自己重新擬合 proprio_tc_hgb。** 我用自己組的輸入（`call_state` 8 維、任務作為 categorical、呼叫序號），搭配同樣的 HGB 設定與 worker 選出的 max_leaf_nodes = 63：
+
+| 測試折 | 我的 AUROC | worker 的 AUROC | 分數相關 |
+|---|---|---|---|
+| 0 | 0.99592 | 0.99592 | 1.0000 |
+| 3 | 0.99536 | 0.99536 | 1.0000 |
+
+我也在折 0 自己做了內層選擇：對 4 個訓練折做 leave-one-fold-out。三個值的驗證平均是 15 → 0.99452、63 → 0.99518、255 → 0.99471。選到 63，與 worker 存檔中 `inner` 的值逐位相同。
+
+**3. 測試折隔離（新程式碼）。**
+
+- `fit_predict` 中，HGB 只在訓練列上擬合。
+- `proprio_tc_img_hgb` 的 StandardScaler 與 PCA 64 只在 `Xtr` 上擬合，之後才 transform `Xte`。
+- max_leaf_nodes 的選擇與 C 一樣，只在 4 個訓練折內做。
+- 15 個 HGB npz 的檢查結果：`idx` 正好是該折的列；`score` 與 out-of-fold 檔相同；`inner` 中每個網格值都正好有 4 個驗證 AUROC。
+
+模型輸入沒有 simulator state，這點與第一輪相同。
+
+**4. 平移曲線（自己的標籤，五折合併，62,817 次呼叫）。**
+
+| 平移 k（呼叫） | −2 | −1 | 0 | +1 | +2 |
+|---|---|---|---|---|---|
+| image | 0.920 | 0.971 | 0.993 | 0.956 | 0.876 |
+| proprio_tc_hgb | 0.930 | 0.972 | 0.995 | 0.952 | 0.874 |
+
+兩條曲線都與 `shift_calls.csv` 相同，峰值都在 0。
+
+### 第一輪的問題是否解決
+
+| 第一輪問題 | 狀態 | 依據 |
+|---|---|---|
+| major：解讀成「判別主要來自影像」 | **已解決** | 結論段、第 2 節「判讀」與第 9 節都已改寫，並明確撤回舊說法。新解讀是：0.964 排除了時間捷徑，但資訊大多也能從非線性 Proprioception 讀出，影像只多約 0.01。我重算後，這個說法與數字相符，沒有過度。三個 HGB 對照都標成查核之後加的探索性分析，gate 與主要表格沒有被改動。網格從 {15, 63} 擴大成 {15, 63, 255} 的經過也寫在偏離第 8 點 |
+| minor：隨機正例的圖寫有任務 8 的 moka pot | 已解決 | 我重看了 `sheet_random_positives.png`。唯一的 moka pot 是第 6 格（任務 2），文件現在只寫任務 2 |
+| minor：平移曲線不能由程式重現 | 已解決 | `positive_control.py plot`，`evaluate` 結束時也會呼叫。重看圖：左邊是以呼叫為單位、含 CI 的曲線（新加的 proprio_tc_hgb 用虛線），右邊是以 env step 為單位的曲線 |
+| minor：前兩次 GPU 啟動沒有用 nvidia-smi 確認 | 已揭露 | 第 6 節「GPU 確認的缺口」 |
+| minor：`note` 欄內容錯誤 | 已解決 | 現在依 GPU 型號產生。server D 的 JSON 寫「the same GPU model」，並有 `same_gpu_model: true` |
+
+其他檢查：
+
+- 文件中所有 HGB 相關數字都與結果檔相符，包括各任務的 proprio_tc_hgb 欄（任務 8：線性 0.728 對 0.999，是線性與 HGB 差最大的任務）、`label_variants_exploratory.csv` 新加的列，以及平移曲線。
+- 在 worker 的追蹤檔案中，沒有找到主機名、絕對路徑或使用者名。
+- 這一輪沒有 GPU 工作。
+
+### 剩下的問題
+
+| 嚴重度 | 問題 | 證據 | 建議 |
+|---|---|---|---|
+| minor | 擴大後的網格又有一部分選到上界 255：proprio_hgb 有 2/5 折，proprio_tc_img_hgb 有 2/5 折。文件說擴大網格是為了「不受網格邊界限制」，這個目的只部分達到 | npz 的 `C`：proprio_hgb 是 63 63 63 255 255，proprio_tc_img_hgb 是 255 63 63 255 63；proprio_tc_hgb 五折都是 63 | 影響很小：折 0 內層 AUROC 在三個值之間只差 0.0007。這三個對照都是探索性的，不影響 gate。proprio_hgb 若容量不足，只會讓「影像大致冗餘」的結論偏保守；proprio_tc_hgb 沒有選到邊界。在文件中補一句即可 |
+
+---
+
+# 第一輪查核（保留原文）
+
 ## 結論
 
 **Gate 的結論成立，但文件對分層結果的解讀有一個 major 問題，所以這次查核判定為未通過（pass = false）。**
