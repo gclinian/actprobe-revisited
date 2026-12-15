@@ -2,7 +2,7 @@
 
 計畫見 [`../plan/PLAN.md`](../plan/PLAN.md)，判讀規則見 [`../plan/PREREGISTRATION.md`](../plan/PREREGISTRATION.md)。
 
-最後更新：2026-12-16 01:25
+最後更新：2026-12-16 03:10
 
 | 編號 | 工作 | 狀態 | 結果文件 |
 |---|---|---|---|
@@ -14,10 +14,10 @@
 | W4 | 影像特徵 | 完成，已檢查 | `docs/experiments/01_rendering/` |
 | W3 | RQ2 錯誤重疊、Oracle、Score Fusion | 完成，已獨立驗證 | `docs/experiments/02_rq2/` |
 | W5a | RQ3 訓練流程與 M1、M2、M4 | 完成，已獨立驗證；Negative Control 標準已修訂 | `docs/experiments/03_rq3/` |
-| W5b | RQ3 影像組別、Visual Swap、延遲 | 進行中 | `docs/experiments/03_rq3/` |
-| W6 | Positive Control | 進行中 | `docs/experiments/04_controls/` |
-| W7 | 獨立稽核 | 未開始 | `docs/experiments/05_audit/` |
-| W8 | 報告、海報、README | LaTeX 工具已備妥，內容未開始 | `docs/report/`、`docs/poster/` |
+| W5b | RQ3 影像組別、Visual Swap、延遲 | 完成，已獨立驗證 | `docs/experiments/03_rq3/` |
+| W6 | Positive Control | 完成，已獨立驗證（修正一次） | `docs/experiments/04_controls/` |
+| W7 | 獨立稽核 | 各項已個別驗證；最終稽核進行中 | `docs/experiments/05_audit/` |
+| W8 | 報告、海報、README | 進行中 | `docs/report/`、`docs/poster/` |
 
 ## 紀錄
 
@@ -43,3 +43,16 @@
   - 3,000 筆 episode、71,570 次 Policy Call、143,140 張影像，0 錯誤，每一筆都是完全重現（不需修正重播）。還原耗時 24.5 分鐘，影像佔 10.5 GB，特徵佔 0.45 GB（都不進 git）。
   - 特徵檔與影像檔一一對應，沒有 NaN 或 float16 溢位。文件：`docs/experiments/01_rendering/full_render.md`。
   - 開始 W5b（M3、M5、M6、M7，主要比較 ΔVision）與 W6（Positive Control），兩者由不同 agent 平行進行，各自有獨立驗證。
+- 2026-12-16 03:10：第三階段完成，兩個主要比較都有結果。
+  - **W5b（RQ3）主要結果**：ΔVision（M7 − M6，LSTM，主時點）= −0.019，95% CI [−0.058, +0.019]，97.5% CI [−0.064, +0.025]。上界低於 δ = 0.03，依預先約定是「增益有限（小於 δ）」，只適用於 LSTM 與主時點。
+    - 方向不一致：次要時點 LSTM +0.033 [−0.011, +0.075]（證據不足）；Logistic Regression +0.008 與 −0.004；10 個任務中 4 正 6 負。判讀方式記在預先約定的更動紀錄 2。
+    - Negative Control 通過：打亂標籤後 M7 0.482 [0.453, 0.512]、M6 0.500 [0.469, 0.530]，M7 − M6 = −0.018 [−0.053, +0.017]。這個差與 ΔVision 幾乎相同，引用結論時要一起寫。
+    - Visual Swap：把 M7 的當下影像換成同場景另一次試驗的影像，次要時點 AUROC 掉 0.118 [−0.163, −0.073]，主時點 −0.021 [−0.053, +0.012]。M7 在次要時點確實用到當下影像，但沒有因此勝過 M6。
+    - 成本：每 25 次呼叫，M4 4.0 ms、M6 14.1 ms、M7 233.7 ms（RTX 3090），幾乎都是影像編碼。
+    - 沒有任何 M 組別在同場景內高於不需訓練的 STAC-Single（0.607）。
+    - 文件：`docs/experiments/03_rq3/results.md`。
+  - **W6（Positive Control）通過**：影像特徵的線性 Probe 判斷「物體被抬高 2 cm」，AUROC 0.995 [0.993, 0.996]（門檻 0.80）。在同任務、同呼叫序的分層內是 0.964 [0.956, 0.970]，所以不是靠時間捷徑；標籤前後平移時，不平移的吻合度最高，影像與狀態在時間上對齊。
+    - 驗證抓到的問題：原本寫「辨識力主要來自影像」不成立。非線性的 Proprioception Probe 在分層內就有 0.957，影像只多 +0.007 [0.002, 0.012]（探索性）。就「物體是否被拿起」而言，影像與 Proprioception 的資訊大幅重疊。文件已更正。
+    - 文件：`docs/experiments/04_controls/positive_control.md`。
+  - **RQ2 文件修正**：13 個重複四捨五入的數字、兩處標示、一句措辭；新增各任務與各 seed 的 ΔFusion 表（三個 seed 都是負的；任務 6 負 3 正 1 零）。主要數字不變。
+  - 接著：代表案例圖、報告與海報更新、最終稽核。
