@@ -5,7 +5,7 @@
 
   fig_overlap      overlap of STAC-Single and SAFE-LSTM at c = 13 and 25 (stacked shares of the four cells, seed
                    mean) next to the same cells for two training seeds of SAFE-LSTM (cross-seed noise floor)
-  fig_fusion       forest plot of every fusion difference (points of AUROC) with 95 % init-level intervals; primary
+  fig_fusion       forest plot of every fusion difference (AUROC, 0-1 scale) with 95 % init-level intervals; primary
                    comparison marked; open markers = calibration on the campaign-2 validation episodes (C6)
   fig_oracle       observed oracle (share of pairs where at least one detector is right) against the permutation
                    references (within task, descriptive; within scene, exploratory) and the independence value
@@ -83,10 +83,10 @@ def fig_fusion(src: Path, d: Path):
         for _, r in sub.iterrows():
             yy = -k
             col = OK["verm"] if r.primary else (OK["blue"] if c == 13 else OK["green"])
-            ax.plot([100 * r.init_lo, 100 * r.init_hi], [yy, yy], color=col, lw=1.6 if r.primary else 1.0)
-            ax.plot(100 * r.point, yy, marker="D" if r.primary else "o", color=col, ms=5 if r.primary else 3.5)
+            ax.plot([r.init_lo, r.init_hi], [yy, yy], color=col, lw=1.6 if r.primary else 1.0)
+            ax.plot(r.point, yy, marker="D" if r.primary else "o", color=col, ms=5 if r.primary else 3.5)
             rc = c2.loc[(c, r.fusion, r.minus)]
-            ax.plot(100 * rc.point, yy - 0.3, marker="o", mfc="white", mec=col, ms=3, lw=0)
+            ax.plot(rc.point, yy - 0.3, marker="o", mfc="white", mec=col, ms=3, lw=0)
             short = r.fusion.replace("STAC-Single", "STAC").replace("SAFE-LSTM", "SAFE").replace("ActProbe", "AP")
             ylab.append(f"c={c}  {short}  - {r.minus.replace('STAC-Single', 'STAC').replace('SAFE-LSTM', 'SAFE').replace('ActProbe', 'AP')}"
                         + ("  (primary)" if r.primary else ""))
@@ -98,11 +98,11 @@ def fig_fusion(src: Path, d: Path):
     ax.plot([], [], "o", mfc="white", mec="grey", ms=3, lw=0, label="campaign-2 validation only (C6)")
     ax.legend(loc="lower right", frameon=False, fontsize=6)
     ax.axvline(0, color="black", lw=0.6)
-    ax.axvline(3, color=OK["dark"], lw=0.6, ls="--")
-    ax.text(3.2, 0.6, "delta = 3", fontsize=6.5, va="bottom")
+    ax.axvline(0.03, color=OK["dark"], lw=0.6, ls="--")
+    ax.text(0.032, 0.6, "delta = 0.03", fontsize=6.5, va="bottom")
     ax.set_yticks(y)
     ax.set_yticklabels(ylab, fontsize=6.5)
-    ax.set_xlabel("fused minus member, same-scene AUROC\n(points; 95% init CI; AP = ActProbe)")
+    ax.set_xlabel("fused minus member, same-scene AUROC\n(0-1 scale; 95% init CI; AP = ActProbe)")
     ax.set_ylim(min(y) - 0.8, 1.2)
     save(fig, d, "fig_fusion")
 
