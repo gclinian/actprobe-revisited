@@ -196,12 +196,12 @@ def sanity(enc, frames_dir: Path, batch: int) -> dict:
         ref = f.get_tensor(k).float()
     got = dict(enc.model.named_parameters())[k].detach().float().cpu()
     res["weights_match_file"] = bool(torch.equal(ref, got))
-    imgs, source = None, "synthetic"
+    imgs, source = None, "synthetic (6 noise images, 1 gradient, 1 black)"
     for p in frame_files(frames_dir)[:3]:
         fr = load_frames(p)
         if fr is not None and len(fr["call_idx"]) >= 4:
             imgs = np.concatenate([fr["agent"][:8], fr["wrist"][:8]])
-            source = f"real frames ({p.stem})"
+            source = f"frames file {p.stem} in {frames_dir.name}/ of {frames_dir.parent.name}/"
             break
     if imgs is None:
         rng = np.random.default_rng(1)
