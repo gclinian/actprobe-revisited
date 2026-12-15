@@ -1,0 +1,289 @@
+{
+ "m6_m7": {
+  "ok": true,
+  "detail": {
+   "dims": {
+    "A": 350,
+    "P": 8,
+    "V0": 3072,
+    "Vt": 3072
+   },
+   "n_params": 954241,
+   "slots_M6": [
+    [
+     "A",
+     "A"
+    ],
+    [
+     "P",
+     "P"
+    ],
+    [
+     "V0",
+     "V0"
+    ],
+    [
+     "Vt",
+     "V0"
+    ]
+   ],
+   "slots_M7": [
+    [
+     "A",
+     "A"
+    ],
+    [
+     "P",
+     "P"
+    ],
+    [
+     "V0",
+     "V0"
+    ],
+    [
+     "Vt",
+     "Vt"
+    ]
+   ]
+  }
+ },
+ "one_call": {
+  "ok": true,
+  "detail": {
+   "M1": {
+    "finite": true,
+    "range_zero": true
+   },
+   "M2": {
+    "finite": true,
+    "range_zero": true
+   },
+   "M3": {
+    "finite": true,
+    "range_zero": true
+   },
+   "M4": {
+    "finite": true,
+    "range_zero": true
+   },
+   "M5": {
+    "finite": true,
+    "range_zero": true
+   },
+   "M6": {
+    "finite": true,
+    "range_zero": true
+   },
+   "M7": {
+    "finite": true,
+    "range_zero": true
+   }
+  }
+ },
+ "shuffle": {
+  "ok": true,
+  "detail": {
+   "task_base_rate_kept": true,
+   "test_hidden": true,
+   "fraction_changed": 0.42916666666666664,
+   "deterministic": true
+  }
+ },
+ "swap": {
+  "ok": true,
+  "detail": {
+   "rule_holds": true,
+   "deterministic": true,
+   "repeats_differ": true,
+   "n_without_donor": 0
+  }
+ },
+ "no_test": {
+  "ok": true,
+  "detail": {
+   "test_labels_hidden": true,
+   "lstm_params_and_stats_finite": true,
+   "lstm_val_losses_finite": true,
+   "lr_fit_finite": true,
+   "bad_split_refused": true,
+   "bad_split_refused_lr": true,
+   "visible_test_labels_refused": true
+  }
+ },
+ "planted": {
+  "ok": true,
+  "detail": [
+   {
+    "signal": "A",
+    "group": "M1",
+    "should_find": true,
+    "auc_lstm": 0.992,
+    "auc_lr": 1.0,
+    "ok": true
+   },
+   {
+    "signal": "A",
+    "group": "M2",
+    "should_find": false,
+    "auc_lstm": 0.508,
+    "auc_lr": 0.566,
+    "ok": true
+   },
+   {
+    "signal": "A",
+    "group": "M3",
+    "should_find": false,
+    "auc_lstm": 0.509,
+    "auc_lr": 0.52,
+    "ok": true
+   },
+   {
+    "signal": "A",
+    "group": "M4",
+    "should_find": true,
+    "auc_lstm": 1.0,
+    "auc_lr": 1.0,
+    "ok": true
+   },
+   {
+    "signal": "A",
+    "group": "M5",
+    "should_find": true,
+    "auc_lstm": 0.884,
+    "auc_lr": 1.0,
+    "ok": true
+   },
+   {
+    "signal": "A",
+    "group": "M6",
+    "should_find": true,
+    "auc_lstm": 0.845,
+    "auc_lr": 1.0,
+    "ok": true
+   },
+   {
+    "signal": "A",
+    "group": "M7",
+    "should_find": true,
+    "auc_lstm": 0.858,
+    "auc_lr": 1.0,
+    "ok": true
+   },
+   {
+    "signal": "P",
+    "group": "M1",
+    "should_find": false,
+    "auc_lstm": 0.541,
+    "auc_lr": 0.526,
+    "ok": true
+   },
+   {
+    "signal": "P",
+    "group": "M2",
+    "should_find": true,
+    "auc_lstm": 0.999,
+    "auc_lr": 1.0,
+    "ok": true
+   },
+   {
+    "signal": "P",
+    "group": "M3",
+    "should_find": false,
+    "auc_lstm": 0.509,
+    "auc_lr": 0.52,
+    "ok": true
+   },
+   {
+    "signal": "P",
+    "group": "M4",
+    "should_find": true,
+    "auc_lstm": 0.999,
+    "auc_lr": 1.0,
+    "ok": true
+   },
+   {
+    "signal": "P",
+    "group": "M5",
+    "should_find": false,
+    "auc_lstm": 0.518,
+    "auc_lr": 0.54,
+    "ok": true
+   },
+   {
+    "signal": "P",
+    "group": "M6",
+    "should_find": true,
+    "auc_lstm": 0.999,
+    "auc_lr": 1.0,
+    "ok": true
+   },
+   {
+    "signal": "P",
+    "group": "M7",
+    "should_find": true,
+    "auc_lstm": 0.999,
+    "auc_lr": 1.0,
+    "ok": true
+   },
+   {
+    "signal": "Vt",
+    "group": "M1",
+    "should_find": false,
+    "auc_lstm": 0.541,
+    "auc_lr": 0.526,
+    "ok": true
+   },
+   {
+    "signal": "Vt",
+    "group": "M2",
+    "should_find": false,
+    "auc_lstm": 0.508,
+    "auc_lr": 0.566,
+    "ok": true
+   },
+   {
+    "signal": "Vt",
+    "group": "M3",
+    "should_find": true,
+    "auc_lstm": 0.941,
+    "auc_lr": 0.997,
+    "ok": true
+   },
+   {
+    "signal": "Vt",
+    "group": "M4",
+    "should_find": false,
+    "auc_lstm": 0.537,
+    "auc_lr": 0.56,
+    "ok": true
+   },
+   {
+    "signal": "Vt",
+    "group": "M5",
+    "should_find": true,
+    "auc_lstm": 0.927,
+    "auc_lr": 0.996,
+    "ok": true
+   },
+   {
+    "signal": "Vt",
+    "group": "M6",
+    "should_find": false,
+    "auc_lstm": 0.55,
+    "auc_lr": 0.583,
+    "ok": true
+   },
+   {
+    "signal": "Vt",
+    "group": "M7",
+    "should_find": true,
+    "auc_lstm": 0.873,
+    "auc_lr": 0.992,
+    "ok": true
+   }
+  ]
+ },
+ "all_pass": true,
+ "seconds": 90.5,
+ "device": "cpu"
+}

@@ -1,0 +1,65 @@
+{
+ "n_episodes": 3000,
+ "campaigns": [
+  "campaign1_valid",
+  "campaign2_valid"
+ ],
+ "episodes_per_campaign": {
+  "campaign1_valid": 1000,
+  "campaign2_valid": 2000
+ },
+ "shapes": {
+  "A": [
+   3000,
+   25,
+   350
+  ],
+  "P": [
+   3000,
+   25,
+   8
+  ]
+ },
+ "no_nan_A": true,
+ "no_nan_P": true,
+ "n_calls_equal_table": true,
+ "n_calls_equal_jsonl": true,
+ "L_min": 15,
+ "L_max": 25,
+ "n_calls_min": 15,
+ "label_equals_table": true,
+ "T_equals_table": true,
+ "call_t_every_10": true,
+ "executed_row": 0,
+ "row_layout": [
+  "requested instruction, noise eps0 (EXECUTED)",
+  "empty instruction '', noise eps0",
+  "requested instruction, noise eps1",
+  "requested instruction, noise eps2",
+  "requested instruction, noise eps3",
+  "requested instruction, noise eps4"
+ ],
+ "row0_vs_action_maxdiff": 0.00048828125,
+ "other_rows_vs_action_min_of_episode_maxdiff": [
+  0.15502768009901047,
+  0.0660284087061882,
+  0.06339940428733826,
+  0.06529655307531357,
+  0.06718948483467102
+ ],
+ "episodes_where_row0_is_not_the_closest": 0,
+ "action_tol": 0.001,
+ "padding_zero": true,
+ "n_fail": 956,
+ "n_in_E": 2750,
+ "folds": {
+  "seen_0": 600,
+  "seen_1": 600,
+  "seen_2": 600,
+  "seen_3": 600,
+  "seen_4": 600
+ },
+ "row0_ok": true,
+ "pass": true,
+ "file_bytes": 58231986
+}

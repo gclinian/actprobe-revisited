@@ -1,0 +1,2 @@
+run,probe,group,c,n_models_trained,train_time_s_median,train_time_s_max,train_time_s_total,epochs_run_median,best_epoch_median_chosen,n_params
+negctl_M4_extra,lstm,M4,13,200,3.007633924484253,9.40622091293335,654.9990890026093,26.0,8.5,429825
