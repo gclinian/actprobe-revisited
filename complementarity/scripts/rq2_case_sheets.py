@@ -277,7 +277,7 @@ def compact(rows: pd.DataFrame, curves: pd.DataFrame, fr: dict, d: Path):
           plt.Line2D([], [], color="k", lw=1.0), plt.Line2D([], [], color="k", lw=1.0, ls="--")]
     fig.legend(hs, ["STAC-Single", "SAFE-LSTM", "failing", "successful"], loc="lower left", ncol=4,
                frameon=False, bbox_to_anchor=(0.36, -0.02), handlelength=2.0, columnspacing=1.0, fontsize=7)
-    fig.savefig(d / "fig_cases.pdf")
+    fig.savefig(d / "fig_cases.pdf", dpi=300)                     # dpi = resolution of the embedded frames
     save_png(fig, d / "fig_cases.png", dpi=300)
     plt.close(fig)
 
