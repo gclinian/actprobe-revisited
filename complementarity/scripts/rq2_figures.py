@@ -42,13 +42,13 @@ def fig_overlap(src: Path, d: Path):
     rows = []
     for c in (13, 25):
         r = cells[(cells.c == c) & (cells.pair == "STAC-Single x SAFE-LSTM") & (cells.kind == "seed_mean")].iloc[0]
-        rows.append((f"c = {c}: STAC-Single vs SAFE-LSTM", r.share_both_right, r.share_only_a, r.share_only_b,
+        rows.append((f"c = {c}: STAC-Single (1st) vs SAFE-LSTM (2nd)", r.share_both_right, r.share_only_a, r.share_only_b,
                      r.share_both_wrong))
         f = fl[(fl.c == c) & (fl.detector == "SAFE-LSTM") & (fl.seed_a != "mean")]
-        rows.append((f"c = {c}: SAFE-LSTM seed vs seed", f.share_both_right.mean(), f.share_only_a.mean(),
+        rows.append((f"c = {c}: SAFE-LSTM seed i (1st) vs seed j (2nd)", f.share_both_right.mean(), f.share_only_a.mean(),
                      f.share_only_b.mean(), f.share_both_wrong.mean()))
     fig, ax = plt.subplots(figsize=(7.0, 1.9))
-    labels = ["both right", "only first right", "only second right", "both wrong"]
+    labels = ["both right", "only 1st right", "only 2nd right", "both wrong"]
     cols = [OK["grey"], OK["orange"], OK["blue"], OK["dark"]]
     y = np.arange(len(rows))[::-1].astype(float)
     y[[0, 1]] += 0.4
@@ -93,12 +93,16 @@ def fig_fusion(src: Path, d: Path):
             y.append(yy)
             k += 1
         k += 0.6
+    ax.plot([], [], "o", color=OK["blue"], ms=3.5, label="c = 13, validation part")
+    ax.plot([], [], "o", color=OK["green"], ms=3.5, label="c = 25, validation part")
+    ax.plot([], [], "o", mfc="white", mec="grey", ms=3, lw=0, label="campaign-2 validation only (C6)")
+    ax.legend(loc="lower right", frameon=False, fontsize=6)
     ax.axvline(0, color="black", lw=0.6)
     ax.axvline(3, color=OK["dark"], lw=0.6, ls="--")
     ax.text(3.2, 0.6, "delta = 3", fontsize=6.5, va="bottom")
     ax.set_yticks(y)
     ax.set_yticklabels(ylab, fontsize=6.5)
-    ax.set_xlabel("fused minus member, same-scene AUROC (points; 95% init CI)")
+    ax.set_xlabel("fused minus member, same-scene AUROC\n(points; 95% init CI; AP = ActProbe)")
     ax.set_ylim(min(y) - 0.8, 1.2)
     save(fig, d, "fig_fusion")
 
