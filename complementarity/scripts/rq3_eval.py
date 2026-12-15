@@ -396,6 +396,22 @@ def cmd_negsummary(a):
     df = pd.DataFrame(rows)
     df.to_csv(out / "negctl_summary.csv", index=False)
     print(df.to_string())
+    # pairing: shuffled M6 and M7 of one (fold, seed) must have been fitted on the SAME shuffled labels
+    prow = []
+    for run in strs(a.runs):
+        md = models_dir(a, run)
+        metas = {}
+        for p in md.glob("lstm-M[67]-*.npz"):
+            m = RT.read_meta(p)
+            metas.setdefault((m["fold"], m["seed"]), {}).setdefault(m["group"], set()).add(m.get("y_fit_sha"))
+        n_same = sum(1 for v in metas.values() if len(v.get("M6", set()) | v.get("M7", set())) == 1
+                     and None not in v.get("M6", {None}) and v.get("M6") == v.get("M7"))
+        shas = {k: next(iter(v.get("M6", {None}))) for k, v in metas.items()}
+        prow.append(dict(run=run, n_fold_seed=len(metas), n_fold_seed_same_labels_M6_M7=n_same,
+                         n_distinct_label_sets=len(set(shas.values())),
+                         all_shuffled=all(RT.read_meta(p)["shuffle_labels"] for p in md.glob("lstm-*.npz"))))
+    pd.DataFrame(prow).to_csv(out / "negctl_pairing.csv", index=False)
+    print(pd.DataFrame(prow).to_string())
 
 
 def chunk_variability(d: RD.Data, c: int, standardise: bool) -> np.ndarray:
