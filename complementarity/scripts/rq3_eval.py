@@ -6,6 +6,10 @@
   $COMP_PY -B complementarity/scripts/rq3_eval.py swap --run main --group M7 --cutoffs 13,25 --out <dir>
   $COMP_PY -B complementarity/scripts/rq3_eval.py prune --run main     # delete weights of non-selected configurations
   $COMP_PY -B complementarity/scripts/rq3_eval.py aggdiag --run negctl_M4 --groups M4 --cutoffs 13 --out <dir>   # exploratory
+  $COMP_PY -B complementarity/scripts/rq3_eval.py vision --run main --probes lstm,lr --cutoffs 13,25 --contrasts M7-M6,M5-M1,M4-M1 --out <dir>
+  $COMP_PY -B complementarity/scripts/rq3_eval.py negsummary --runs negctl_M6M7,negctl_M6M7_extra --out <dir>
+  $COMP_PY -B complementarity/scripts/rq3_eval.py explore --run main --cutoffs 13,25 --out <dir>       # exploratory
+  $COMP_PY -B complementarity/scripts/rq3_eval.py cost --run main --encoder-json <enc.json> --monitor-json <mon.json> --out <dir>
 
 Selection: for every (probe, group, cutoff, fold, training seed) the grid configuration with the lowest validation
 loss (validation scenes only). The test score of an episode comes from the model whose test fold holds its scene.
@@ -225,16 +229,22 @@ def cmd_swap(a):
         ref = load_scores(a, a.probe, a.group, c)
         mx = max(abs(orig[s][k] - ref[s][k]) for s in range(len(ref)) for k in set(P.f_key) | set(P.s_key))
         Mo = CP.pair_value_matrix(orig, P, TOL).mean(0)
-        deltas, n_none = [], []
+        deltas, n_none, n_none_pairs = [], [], []
+        kix = {k: i for i, k in enumerate(keys)}
+        pair_idx = np.array(sorted({kix[k] for k in set(P.f_key) | set(P.s_key)}))
         r = 0
         while (sd / f"{a.probe}-{a.group}-c{c}-r{r:02d}.npz").exists():
             with np.load(sd / f"{a.probe}-{a.group}-c{c}-r{r:02d}.npz", allow_pickle=False) as z:
                 sw = [dict(zip(keys, s.tolist())) for s in z["score"]]
                 n_none.append(int(z["n_without_donor"]))
+                n_none_pairs.append(int((z["donor"][pair_idx] == pair_idx).sum()))
             Ms = CP.pair_value_matrix(sw, P, TOL).mean(0)
             deltas.append(Ms - Mo)
             rep_rows.append(dict(c=c, repeat=r, delta_point=float((Ms - Mo).mean()),
-                                 auroc_swapped=float(Ms.mean()), n_without_donor=n_none[-1]))
+                                 auroc_swapped=float(Ms.mean()), n_without_donor=n_none[-1],
+                                 n_paired_receivers=len(pair_idx), n_paired_without_donor=n_none_pairs[-1],
+                                 max_abs_score_change=float(max(abs(sw[si][k] - orig[si][k]) for si in range(len(sw))
+                                                               for k in keys[pair_idx]))))
             r += 1
         if not deltas:
             sys.exit("no swap repeats found")
@@ -243,7 +253,11 @@ def cmd_swap(a):
         rows.append(dict(run=a.run, probe=a.probe, group=a.group, c=c, n_repeats=len(deltas),
                          auroc_original=float(Mo.mean()), orig_vs_stored_maxdiff=mx,
                          delta_sd_over_repeats=float(np.std([x.mean() for x in deltas], ddof=1)) if len(deltas) > 1
-                         else None, max_receivers_without_donor=max(n_none), **st.row("delta_")))
+                         else None, max_receivers_without_donor=max(n_none), n_paired_receivers=len(pair_idx),
+                         max_paired_receivers_without_donor=max(n_none_pairs),
+                         mean_paired_receivers_without_donor=float(np.mean(n_none_pairs)),
+                         n_repeats_delta_below_0=int(sum(x.mean() < 0 for x in deltas)),
+                         **st.row("delta_")))
     pd.DataFrame(rows).to_csv(out / f"swap_{a.run}_{a.probe}_{a.group}.csv", index=False)
     pd.DataFrame(rep_rows).to_csv(out / f"swap_{a.run}_{a.probe}_{a.group}_repeats.csv", index=False)
     print(pd.DataFrame(rows).to_string())
@@ -274,6 +288,204 @@ def cmd_aggdiag(a):
     print(pd.DataFrame(rows)[["group", "c", "aggregation", "point", "init_lo", "init_hi", "seed0", "seed1",
                               "seed2"]].to_string())
 
+# ----------------------------------------------------------------------------------------------------------------
+DELTA = 0.03          # practical threshold delta of pre-registration section 7 (AUROC, 0-1 scale)
+
+
+def verdict_rule7(lo: float, hi: float, checks_pass: bool | None, delta: float = DELTA) -> str:
+    """Pre-registration section 7, applied mechanically to a 95 % [init] interval.
+    checks_pass None = not all checks are known yet (the 'limited gain' row then becomes conditional)."""
+    if checks_pass is False:
+        return "not judged (a check failed)"
+    if lo > 0:
+        return "supports an improvement (lower end > 0)"
+    if lo <= 0 <= hi and hi >= delta:
+        return "insufficient evidence (interval contains 0, upper end >= delta)"
+    if hi < delta:
+        if checks_pass:
+            return "limited gain (< delta)"
+        return "limited gain (< delta) IF all checks pass (pending)"
+    return "no rule matches"
+
+
+def _seed_list(a, probe, g, c, run=None):
+    return load_scores(a, probe, g, c, run)
+
+
+def cmd_vision(a):
+    """Delta-Vision = AUROC(M7) - AUROC(M6) for every probe and cutoff (primary: lstm, c = 13), with the section 7
+    reading, seed-paired differences, per-task differences and the direction summary for the robustness check.
+    Also M5 - M1, M4 - M1 per task (secondary). Score files must exist (run 'report' first)."""
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    rows, trows = [], []
+    for c in ints(a.cutoffs):
+        P = CP.build_pairs(c)
+        for probe in strs(a.probes):
+            for con in strs(a.contrasts):
+                ga, gb = con.split("-", 1)
+                A_ = _seed_list(a, probe, ga, c)
+                B_ = _seed_list(a, probe, gb, c)
+                d = CP.difference(A_, B_, P, tol_a=TOL, tol_b=TOL)
+                MA, MB = CP.pair_value_matrix(A_, P, TOL), CP.pair_value_matrix(B_, P, TOL)
+                primary = (con == "M7-M6" and probe == "lstm" and c == 13)
+                r = dict(run=a.run, contrast=f"{ga} - {gb}", probe=probe, c=c,
+                         role="PRIMARY" if primary else "secondary", **d.row())
+                # seed-paired: seed s of A minus seed s of B (same init seed for every group, see rq3_train.seed_int)
+                if MA.shape[0] == MB.shape[0] and MA.shape[0] > 1:
+                    for i in range(MA.shape[0]):
+                        r[f"paired_seed{i}"] = float((MA[i] - MB[i]).mean())
+                r["auroc_a"] = float(MA.mean())
+                r["auroc_b"] = float(MB.mean())
+                r["rule7_reading"] = verdict_rule7(d.lo("init"), d.hi("init"), None)
+                r["rule7_applies"] = "yes (primary)" if primary else "no (secondary; reading shown for orientation)"
+                rows.append(r)
+                diff = MA.mean(0) - MB.mean(0)
+                pt = CP.per_task(diff, P)
+                for t in pt.itertuples():
+                    m = P.task == t.task
+                    tr = dict(contrast=f"{ga} - {gb}", probe=probe, c=c, task=t.task, n_pairs=t.n_pairs,
+                              n_cells=t.n_cells, delta=t.share, auroc_a=float(MA.mean(0)[m].mean()),
+                              auroc_b=float(MB.mean(0)[m].mean()))
+                    if MA.shape[0] == MB.shape[0] and MA.shape[0] > 1:
+                        for i in range(MA.shape[0]):
+                            tr[f"paired_seed{i}"] = float((MA[i] - MB[i])[m].mean())
+                    trows.append(tr)
+    df, dt = pd.DataFrame(rows), pd.DataFrame(trows)
+    df.to_csv(out / f"delta_vision_{a.run}.csv", index=False)
+    dt.to_csv(out / f"delta_vision_per_task_{a.run}.csv", index=False)
+    # direction summary (robustness, pre-registration section 6)
+    drows = []
+    for (con, probe, c), g in dt.groupby(["contrast", "probe", "c"]):
+        r0 = df[(df.contrast == con) & (df.probe == probe) & (df.c == c)].iloc[0]
+        seeds = [r0[k] for k in r0.index if k.startswith("paired_seed") and pd.notna(r0[k])]
+        drows.append(dict(contrast=con, probe=probe, c=c, point=r0["point"], sign_point=int(np.sign(r0["point"])),
+                          n_seeds_pos=int(sum(x > 0 for x in seeds)), n_seeds_neg=int(sum(x < 0 for x in seeds)),
+                          n_seeds_zero=int(sum(x == 0 for x in seeds)),
+                          n_tasks_pos=int((g.delta > 0).sum()), n_tasks_neg=int((g.delta < 0).sum()),
+                          n_tasks_zero=int((g.delta == 0).sum()),
+                          pairs_in_pos_tasks=int(g.n_pairs[g.delta > 0].sum()),
+                          pairs_in_neg_tasks=int(g.n_pairs[g.delta < 0].sum())))
+    pd.DataFrame(drows).to_csv(out / f"delta_vision_directions_{a.run}.csv", index=False)
+    print(df[["contrast", "probe", "c", "role", "point", "init_lo", "init_hi", "init_lo_975", "init_hi_975", "task_lo",
+              "task_hi", "rule7_reading"]].to_string())
+    print(pd.DataFrame(drows).to_string())
+
+
+def cmd_negsummary(a):
+    """Negative control (pre-registration section 6 and change log 1) from the report files of the shuffled runs:
+    (i) original criterion: 95 % [init] interval contains 0.5; (ii) amended: lower end not above 0.5;
+    (iii) shuffled M7 - M6 interval contains 0."""
+    out = Path(a.out)
+    rows = []
+    for run in strs(a.runs):
+        au = pd.read_csv(out / f"auroc_{run}.csv")
+        co = pd.read_csv(out / f"contrasts_{run}.csv") if (out / f"contrasts_{run}.csv").exists() else None
+        for r in au.itertuples():
+            rows.append(dict(run=run, item=f"{r.group} shuffled", c=r.c, point=r.point, init_lo=r.init_lo,
+                             init_hi=r.init_hi, task_lo=r.task_lo, task_hi=r.task_hi, n_seeds=r.n_seeds,
+                             crit_original_contains_05=bool(r.init_lo <= 0.5 <= r.init_hi),
+                             crit_amended_lo_not_above_05=bool(r.init_lo <= 0.5),
+                             clearly_above_05=bool(r.init_lo > 0.5)))
+        if co is not None:
+            for r in co.itertuples():
+                rows.append(dict(run=run, item=f"{r.contrast} (shuffled)", c=r.c, point=r.point, init_lo=r.init_lo,
+                                 init_hi=r.init_hi, task_lo=r.task_lo, task_hi=r.task_hi,
+                                 crit_diff_contains_0=bool(r.init_lo <= 0 <= r.init_hi),
+                                 clearly_above_0=bool(r.init_lo > 0)))
+    df = pd.DataFrame(rows)
+    df.to_csv(out / "negctl_summary.csv", index=False)
+    print(df.to_string())
+
+
+def chunk_variability(d: RD.Data, c: int, standardise: bool) -> np.ndarray:
+    """EXPLORATORY training-free score: sum over the 350 action-chunk dimensions of the standard deviation (ddof 0)
+    of the EXECUTED chunk A over calls 0..min(L, c)-1. standardise=True first divides every dimension by its sd
+    over all valid calls (t < min(L, c)) of all 3,000 episodes (label-free statistics, includes test episodes)."""
+    A = np.asarray(d.A, np.float64)[:, :c]
+    n = np.minimum(d.L, c)
+    m = (np.arange(A.shape[1])[None, :] < n[:, None])[..., None]
+    if standardise:
+        tot = m.sum()
+        mu = (A * m).sum((0, 1)) / tot
+        sd = np.sqrt(np.maximum(((A - mu) ** 2 * m).sum((0, 1)) / tot, 0))
+        A = (A - mu) / np.maximum(sd, 1e-6)
+    mean = (A * m).sum(1) / n[:, None]
+    var = (((A - mean[:, None, :]) ** 2) * m).sum(1) / n[:, None]
+    return np.sqrt(var).sum(1)
+
+
+def cmd_explore(a):
+    """EXPLORATORY (decided after seeing data; never used for a verdict):
+    (a) mean-over-calls instead of running max for M6 and M7 (LSTM), and M7 - M6 under it;
+    (b) training-free action-chunk variability over the first c calls (and its negative) as a failure score,
+        against STAC-Single."""
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    rows = []
+    for c in ints(a.cutoffs):
+        P = CP.build_pairs(c)
+        mean_sc = {}
+        for g in ("M6", "M7"):
+            with np.load(scores_path(a, "lstm", g, c), allow_pickle=False) as z:
+                keys = z["keys"].astype(str)
+                tf = z["test_fold"]
+                pc = z["percall_allfolds"][tf, :, np.arange(len(keys))].transpose(1, 0, 2)
+            mean_sc[g] = [dict(zip(keys, s.tolist())) for s in np.nanmean(pc, -1)]
+            st = CP.evaluate(mean_sc[g], P, TOL)
+            rows.append(dict(analysis="a_mean_over_calls", item=f"{g} lstm mean over calls", c=c, **st.row()))
+        st = CP.difference(mean_sc["M7"], mean_sc["M6"], P, tol_a=TOL, tol_b=TOL)
+        rows.append(dict(analysis="a_mean_over_calls", item="M7 - M6 lstm mean over calls", c=c, **st.row()))
+        d = RD.load_dataset(Path(a.root) / "dataset.npz")
+        for std in (False, True):
+            v = chunk_variability(d, c, std)
+            nm = "chunk variability" + (" (standardised)" if std else " (raw env space)")
+            sc = dict(zip(d.keys, v.tolist()))
+            neg = dict(zip(d.keys, (-v).tolist()))
+            rows.append(dict(analysis="b_chunk_variability", item=nm, c=c, **CP.evaluate(sc, P, 0.0).row()))
+            rows.append(dict(analysis="b_chunk_variability", item="minus " + nm, c=c, **CP.evaluate(neg, P, 0.0).row()))
+            rows.append(dict(analysis="b_chunk_variability", item=f"(minus {nm}) - STAC-Single", c=c,
+                             **CP.difference(neg, "stac_single", P, tol_a=0.0).row()))
+        rows.append(dict(analysis="reference", item="STAC-Single", c=c, **CP.evaluate("stac_single", P).row()))
+    df = pd.DataFrame(rows)
+    df.insert(0, "label", "EXPLORATORY (after seeing data)")
+    df.to_csv(out / "exploratory.csv", index=False)
+    print(df[["analysis", "item", "c", "point", "init_lo", "init_hi", "task_lo", "task_hi"]].to_string())
+
+
+def cmd_cost(a):
+    """Per-call latency of continued vision (encoder + monitor) next to the measured benefit.
+    Encoder: one call = two images (agent + wrist), median ms; monitor: one call, batch 1, median ms (GPU)."""
+    out = Path(a.out)
+    enc = json.loads(Path(a.encoder_json).read_text())
+    mon = json.loads(Path(a.monitor_json).read_text())
+    mg = {(r["group"], r["device"]): r for r in mon["results"]}
+    e_ms = float(enc["latency_ms_median"])
+    dv = pd.read_csv(out / f"delta_vision_{a.run}.csv")
+    au = pd.read_csv(out / f"auroc_{a.run}.csv")
+    rows = []
+    for g, enc_calls in (("M4", 0), ("M6", 1), ("M7", 25)):
+        m_ms = float(mg[(g, "cuda")]["median_ms"])
+        r = dict(group=g, encoder_gpu=enc["gpu"], monitor_gpu=mg[(g, "cuda")]["gpu"], encoder_ms_per_call=e_ms,
+                 monitor_ms_per_call=m_ms, encoder_calls_per_25=enc_calls,
+                 ms_call0=m_ms + (e_ms if enc_calls >= 1 else 0.0),
+                 ms_later_call=m_ms + (e_ms if enc_calls == 25 else 0.0),
+                 ms_per_25_calls=25 * m_ms + enc_calls * e_ms,
+                 n_params=mg[(g, "cuda")]["n_params"])
+        for c in (13, 25):
+            x = au[(au.group == g) & (au.probe == "lstm") & (au.c == c)]
+            if len(x):
+                r[f"auroc_lstm_c{c}"] = float(x.point.iloc[0])
+        rows.append(r)
+    for c in (13, 25):
+        x = dv[(dv.contrast == "M7 - M6") & (dv.probe == "lstm") & (dv.c == c)].iloc[0]
+        rows[2][f"delta_vision_c{c}"] = float(x.point)
+        rows[2][f"delta_vision_c{c}_init_lo"] = float(x.init_lo)
+        rows[2][f"delta_vision_c{c}_init_hi"] = float(x.init_hi)
+    df = pd.DataFrame(rows)
+    df.to_csv(out / "cost.csv", index=False)
+    print(df.T.to_string())
+
 
 def cmd_prune(a):
     """Delete the weight files (.pt / .pkl) of grid configurations that were not selected."""
@@ -299,7 +511,8 @@ def cmd_prune(a):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["scores", "report", "swap", "prune", "aggdiag"])
+    ap.add_argument("cmd", choices=["scores", "report", "swap", "prune", "aggdiag", "vision", "negsummary", "explore",
+                                    "cost"])
     ap.add_argument("--root", default=None)
     ap.add_argument("--dataset", default=None, help="default <root>/dataset.npz")
     ap.add_argument("--run", default="main")
@@ -313,10 +526,14 @@ def main():
     ap.add_argument("--reference", default="stac_single,actprobe_full,safe_lstm")
     ap.add_argument("--label", default="secondary")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--runs", default="", help="negsummary: runs whose auroc_/contrasts_ files to read")
+    ap.add_argument("--encoder-json", default=None)
+    ap.add_argument("--monitor-json", default=None)
     a = ap.parse_args()
     a.root = a.root or str(RD.default_root())
     {"scores": cmd_scores, "report": cmd_report, "swap": cmd_swap, "prune": cmd_prune,
-     "aggdiag": cmd_aggdiag}[a.cmd](a)
+     "aggdiag": cmd_aggdiag, "vision": cmd_vision, "negsummary": cmd_negsummary, "explore": cmd_explore,
+     "cost": cmd_cost}[a.cmd](a)
 
 
 if __name__ == "__main__":
