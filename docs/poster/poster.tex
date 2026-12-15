@@ -4,10 +4,12 @@
 \usepackage{fontspec}
 \setmainfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
 \setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,Scale=0.95]
-\usepackage{xcolor,graphicx,booktabs,array,enumitem}
+\usepackage{xcolor,graphicx,booktabs,array,enumitem,pifont}
 \usepackage{unicode-math}
 \setmathfont{latinmodern-math.otf}
 \usepackage[most]{tcolorbox}
+% authors' names: subset of Noto Sans CJK TC (SIL OFL 1.1), see fonts/README.md
+\newfontfamily\cjk{NotoSansCJKtc-Regular-subset.otf}[Path=fonts/]
 \tcbuselibrary{poster}
 \pagestyle{empty}
 
@@ -19,24 +21,30 @@
 \definecolor{muted}{HTML}{5A6672}
 \definecolor{rule}{HTML}{C9D3DE}
 
-\newcommand{\body}{\fontsize{27}{35}\selectfont\color{ink}}
+\newcommand{\body}{\fontsize{23}{28.5}\selectfont\color{ink}}
 \renewcommand{\small}{\fontsize{22}{28}\selectfont}
 \newcommand{\pio}{$\pi_0$}
 \newcommand{\pioh}{$\pi_{0.5}$}
 \newcommand{\hl}[1]{\textbf{\color{accent}#1}}
 \newcommand{\stat}[2]{%
   \begin{minipage}[t]{\linewidth}\centering
-  {\fontsize{74}{80}\selectfont\bfseries\color{accent}#1}\par\vspace{5mm}
-  {\fontsize{26}{32}\selectfont\color{ink}#2}
+  {\fontsize{62}{68}\selectfont\bfseries\color{accent}#1}\par\vspace{4mm}
+  {\fontsize{23}{28}\selectfont\color{ink}#2}
   \end{minipage}}
-\setlist[itemize]{leftmargin=1.1em,itemsep=4mm,topsep=3mm,label={\color{accent}\rule[0.18em]{0.5em}{0.5em}}}
-\renewcommand{\arraystretch}{1.25}
+\setlist[itemize]{leftmargin=1.1em,itemsep=2mm,topsep=2mm,label={\color{accent}\rule[0.18em]{0.5em}{0.5em}}}
+\renewcommand{\arraystretch}{1.15}
+\newcommand{\subhead}[1]{{\fontsize{30}{36}\selectfont\bfseries\color{accent}#1\par}\vspace{2mm}}
+\newcommand{\verdict}[1]{\tcbox[on line,colback=warm,colframe=warm,coltext=white,boxrule=0mm,arc=2mm,left=2mm,right=2mm,top=0.5mm,bottom=0.5mm]{\bfseries #1}}
+\newcommand{\ci}[2]{{\small[#1, #2]}}
 
 \tcbset{
   sec/.style={enhanced,colback=white,colframe=rule,boxrule=0.8mm,arc=4mm,
     left=9mm,right=9mm,top=7mm,bottom=7mm,
     fonttitle=\fontsize{38}{44}\selectfont\bfseries,coltitle=white,colbacktitle=accent,
     toptitle=4mm,bottomtitle=4mm,titlerule=0mm},
+  newsec/.style={sec,colframe=accent,boxrule=1.6mm},
+  sub/.style={enhanced,colback=accentsoft,colframe=accentsoft,arc=3mm,boxrule=0mm,
+    left=6mm,right=6mm,top=4mm,bottom=4mm,before skip=2mm,after skip=2mm},
   plain/.style={enhanced,colback=accentsoft,colframe=accentsoft,arc=4mm,boxrule=0mm,
     left=9mm,right=9mm,top=7mm,bottom=7mm}
 }
@@ -52,25 +60,26 @@
   {name=title,column=1,span=6,row=1,rowspan=4}{%
   {\fontsize{80}{92}\selectfont\bfseries\color{white}Revisiting ActProbe: What Do Early Failure\\[2mm] Detectors for Robot Policies Actually Measure?\par}
   \vspace{9mm}
-  {\fontsize{34}{40}\selectfont\color{white}Author Name(s) \quad·\quad Affiliation \quad·\quad Course Final Project, 2026\par}
+  {\fontsize{34}{40}\selectfont\color{white}{\cjk 林冠辰}\quad·\quad{\cjk 邱品諺}\quad·\quad{\cjk 蔡承恩}\quad·\quad Course Final Project, 2026\par}
 }
 
 %---------------------------------------------------------------- stat tiles
 \posterbox[plain,valign=center]{name=tiles,column=1,span=6,row=5,rowspan=3}{%
-  \begin{minipage}[t]{0.235\linewidth}\stat{84–97\,\%}{of the failure--success pairs in the pooled metric compare \textbf{different tasks}}\end{minipage}\hfill
-  \begin{minipage}[t]{0.235\linewidth}\stat{≤\,3.6 pts}{gap between a \textbf{per-task lookup table} and ActProbe in 4 of 5 settings}\end{minipage}\hfill
-  \begin{minipage}[t]{0.235\linewidth}\stat{+9.2 → −0.0}{ActProbe's lead over a training-free score: pooled → \textbf{same task}}\end{minipage}\hfill
-  \begin{minipage}[t]{0.235\linewidth}\stat{≈ half}{of the early same-task signal is the \textbf{difficulty of the scene} (46--59\,\%)}\end{minipage}
+  \begin{minipage}[t]{0.185\linewidth}\stat{84–97\,\%}{of the failure--success pairs in the pooled metric compare \textbf{different tasks}}\end{minipage}\hfill
+  \begin{minipage}[t]{0.185\linewidth}\stat{≤\,3.6 pts}{gap between a \textbf{per-task lookup table} and ActProbe in 4 of 5 settings}\end{minipage}\hfill
+  \begin{minipage}[t]{0.20\linewidth}\stat{+9.2 → −0.0}{ActProbe's lead over a training-free score: pooled → \textbf{same task}}\end{minipage}\hfill
+  \begin{minipage}[t]{0.185\linewidth}\stat{≈ half}{of the early same-task signal is the \textbf{difficulty of the scene} (46--59\,\%)}\end{minipage}\hfill
+  \begin{minipage}[t]{0.20\linewidth}\stat{+1.2 / +1.9}{upper 95\,\% bounds of the first-quarter gain from \textbf{fusion} / \textbf{continued vision} (LSTM)}\end{minipage}
 }
 
 %---------------------------------------------------------------- 1 background
 \posterbox[title={1\quad Problem: one pooled number mixes three things}]
-  {name=bg,column=1,span=3,row=8,rowspan=14}{\body
+  {name=bg,column=1,span=3,row=8,rowspan=11}{\body
   \textbf{ActProbe} (arXiv:2606.08508) detects failures of a robot policy from its action chunks: the consistency error between consecutive chunks and the chunk magnitude, fed to a task-conditioned LSTM-MLP. Like SAFE and later work, it reports \textbf{one ROC-AUC pooled over all tasks}.
-  \vspace{6mm}
+  \vspace{2mm}
 
-  \centering\includegraphics[width=\linewidth]{fig/fig15_levels_schematic.pdf}\par
-  \raggedright\vspace{5mm}
+  \centering\includegraphics[width=0.80\linewidth]{fig/fig15_levels_schematic.pdf}\par
+  \raggedright\vspace{1mm}
   \begin{itemize}
     \item Tasks differ widely in failure rate (0--94\,\%). A score that only knows ``this task is hard'' ranks most pairs correctly.
     \item Only \hl{level 2} needs a runtime monitor. We measure it with a \hl{same-task metric}: same-task pairs, rollouts still running.
@@ -80,52 +89,57 @@
 
 %---------------------------------------------------------------- 2 audit
 \posterbox[title={2\quad Audit: the pooled metric is mostly the task prior}]
-  {name=audit,column=4,span=3,row=8,rowspan=13}{\body
-  \centering\includegraphics[width=0.72\linewidth]{fig/fig2_pooled_vs_runlevel.pdf}\par
-  {\small\color{muted}Filled: paper metric (pooled). Open: same-task metric. ActProbe's released data.\par}
-  \raggedright\vspace{5mm}
-  \begin{itemize}
+  {name=audit,column=4,span=3,row=8,rowspan=7}{\body
+  \begin{minipage}[t]{0.50\linewidth}\vspace{0pt}\centering
+  \includegraphics[width=\linewidth]{fig/fig2_pooled_vs_runlevel.pdf}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.483\linewidth}\vspace{0pt}\raggedright
+  \begin{itemize}[topsep=0mm]
     \item A \hl{lookup table} of per-task failure rates never sees a rollout, yet scores 69--83.
     \item At its \textbf{first policy call}, before any action is executed, ActProbe already has 65--98\,\% of its above-chance pooled score.
     \item Same task: ActProbe scores 58--70 and is ahead of training-free \textbf{STAC-Single} in only 3 of 9 cells.
   \end{itemize}
+  \vspace{2mm}
+  {\small\color{muted}Left, filled: paper metric (pooled). Open: same-task metric. ActProbe's released data.\par}
+  \end{minipage}
 }
 
 %---------------------------------------------------------------- 3 SAFE + alarms
 \posterbox[title={3\quad The same holds for SAFE, and alarms flag hard tasks}]
-  {name=safe,column=1,span=3,row=22,rowspan=10}{\body
-  SAFE's own rollouts, splits and metric code (seen tasks, AUROC $\times$ 100):
-  \vspace{4mm}
-
-  \centering
-  \begin{tabular}{@{}lcc@{}}
+  {name=safe,column=1,span=3,row=19,rowspan=6}{\body
+  \begin{minipage}[t]{0.483\linewidth}\vspace{0pt}
+  {\fontsize{22}{27}\selectfont
+  \begin{tabular}{@{}l@{\hspace{3mm}}c@{\hspace{3mm}}c@{}}
     \toprule
     Detector & SAFE's metric & Same-task \\
     \midrule
     Lookup table & 84.6 & 50 \\
     STAC-Single (no training) & 83.7 & 81.6 \\
-    \textbf{Lookup table + STAC-Single} & \textbf{91.3} & 81.6 \\
+    \textbf{Lookup + STAC-Single} & \textbf{91.3} & 81.6 \\
     SAFE-LSTM & 92.7 & 82.6 \\
     SAFE-MLP & 90.1 & 72.2 \\
     \bottomrule
-  \end{tabular}\par
-  \raggedright\vspace{5mm}
-  \begin{itemize}
+  \end{tabular}\par\vspace{2mm}
+  \raggedright\color{muted}SAFE's own rollouts, splits and metric code (seen tasks, AUROC $\times$ 100).\par}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.505\linewidth}\vspace{0pt}\raggedright
+  \begin{itemize}[topsep=0mm,itemsep=1mm]
     \item SAFE-LSTM leads STAC-Single by 9.0 pooled, \hl{1.0 same-task}.
     \item One conformal threshold stops \hl{40--61\,\% of the successes} in the hardest third of tasks (92--100\,\% for the hardest task).
     \item No detector at all (refuse hard tasks + timer) saves 26--61\,\% of failing-attempt time; a detector adds 0--10 points.
   \end{itemize}
+  \end{minipage}
 }
 
 %---------------------------------------------------------------- 4 scenes
 \posterbox[title={4\quad Replicated scenes: the scene decides a lot}]
-  {name=scene,column=4,span=3,row=21,rowspan=12}{\body
+  {name=scene,column=4,span=3,row=15,rowspan=8}{\body
   15{,}500 own rollouts (SmolVLA, \pioh, \pio{} on LIBERO), several noise seeds from the \textbf{same simulator state}.
-  \vspace{3mm}
+  \vspace{1mm}
 
-  \centering\includegraphics[width=0.86\linewidth]{fig/fig18_scene_sensitivity.pdf}\par
-  \raggedright\vspace{3mm}
-  \begin{itemize}
+  \centering\includegraphics[width=0.575\linewidth]{fig/fig18_scene_sensitivity.pdf}\par
+  \raggedright
+  \begin{itemize}[topsep=1mm,itemsep=1mm]
     \item Inside one scene, STAC-Single drops \hl{70.9 → 60.7} (first quarter); no learned probe beats it there.
     \item Outcomes of one scene correlate at 0.48; 1--4 earlier rollouts predict at 74--85, above every detector.
     \item Moving objects by 0.1\,mm flips 16\,\% of single outcomes.
@@ -134,42 +148,43 @@
 
 %---------------------------------------------------------------- 5 LEVELS
 \posterbox[title={5\quad LEVELS: keep prior, evidence and alarm apart}]
-  {name=levels,column=1,span=3,row=32,rowspan=13}{\body
-  \begin{itemize}
-    \item \textbf{Prior:} shrunk per-task failure rate; for unseen tasks, neighbours in instruction space.
+  {name=levels,column=1,span=3,row=25,rowspan=7}{\body
+  \begin{minipage}[t]{0.405\linewidth}\vspace{0pt}\raggedright
+  \begin{itemize}[topsep=0mm,itemsep=1mm]
+    \item \textbf{Prior:} shrunk per-task failure rate; unseen tasks: neighbours in instruction space.
     \item \textbf{Evidence:} training-free chunk error + boosted trees on integrated statistics, shrunk to the training-free score.
     \item \textbf{Alarm:} per-task thresholds; gate + timer + alarm chosen jointly.
   \end{itemize}
-  \vspace{2mm}
-  \centering
-  \begin{tabular}{@{}lccc@{}}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.575\linewidth}\vspace{0pt}
+  {\fontsize{22}{27}\selectfont
+  \begin{tabular}{@{}l@{\hspace{3mm}}c@{\hspace{3mm}}c@{\hspace{3mm}}l@{}}
     \toprule
-    ActProbe's data & LEVELS & ActProbe & Diff.\ {\small[tasks]} \\
+    ActProbe's data & LEVELS & ActProbe & Diff.\ [tasks] \\
     \midrule
-    Pooled, paper's partitions & 76.6 & 74.7 & $+$1.9 {\small[$-$1.0, $+$5.0]} \\
-    Pooled, 5-fold CV (seen) & 82.4 & 79.0 & $+$3.3 {\small[$+$2.3, $+$5.1]} \\
-    Same-task, CV (seen) & 70.7 & 64.4 & $+$6.3 {\small[$+$3.2, $+$9.9]} \\
+    Pooled, paper's partitions & 76.6 & 74.7 & +1.9 [−1.0, +5.0] \\
+    Pooled, 5-fold CV (seen) & 82.4 & 79.0 & +3.3 [+2.3, +5.1] \\
+    Same-task, CV (seen) & 70.7 & 64.4 & +6.3 [+3.2, +9.9] \\
     False-alarm spread & 12.9 & 30.3 & ratio 0.42 \\
     \bottomrule
-  \end{tabular}\par
-  \raggedright\vspace{4mm}
-  \begin{itemize}
+  \end{tabular}}
+  \begin{itemize}[topsep=2mm]
     \item \textcolor{good}{\textbf{More even, slightly better}} than ActProbe.
-    \item \textcolor{warm}{\textbf{Not established above the training-free score}} ($+$0.5 on own rollouts); 15 directions tried.
-    \item On SAFE's benchmark: tie on seen tasks; $+$5.3 {\small[$-$2.7, $+$18.0]} on unseen tasks.
-    \item ``Rehearsal'' in a simulator twin: $+$9.2 in an exact twin, $-$1.5 at 3\,mm. Fails its registered test.
+  \end{itemize}
+  \end{minipage}
+  \begin{itemize}[itemsep=1mm]
+    \item \textcolor{warm}{\textbf{Not established above the training-free score}} (+0.5 on own rollouts); 15 directions tried.
+    \item On SAFE's benchmark: tie on seen tasks; +5.3 {\small[−2.7, +18.0]} on unseen tasks.
+    \item ``Rehearsal'' in a simulator twin: +9.2 in an exact twin, −1.5 at 3\,mm. Fails its registered test.
   \end{itemize}
 }
 
 %---------------------------------------------------------------- 6 WAM
 \posterbox[title={6\quad ActProbe on world-action models}]
-  {name=wam,column=4,span=3,row=33,rowspan=12}{\body
-  LIBERO-10, 500 scenes per arm, same pipeline; AUROC $\times$ 100.
-  \vspace{2mm}
-
-  \begin{minipage}[t]{0.63\linewidth}\vspace{0pt}
-  {\fontsize{22}{29}\selectfont
-  \begin{tabular}{@{}l@{\hspace{5mm}}c@{\hspace{5mm}}c@{\hspace{5mm}}c@{\hspace{5mm}}c@{}}
+  {name=wam,column=4,span=3,row=23,rowspan=9}{\body
+  \begin{minipage}[t]{0.70\linewidth}\vspace{0pt}
+  {\fontsize{22}{26}\selectfont
+  \begin{tabular}{@{}l@{\hspace{4mm}}c@{\hspace{4mm}}c@{\hspace{4mm}}c@{\hspace{4mm}}c@{}}
     \toprule
     & \pio & SmolVLA & \textbf{Cosmos3-} & Light- \\
     & (VLA) & (VLA) & \textbf{Edge (WAM)} & WAM \\
@@ -181,13 +196,13 @@
     STAC, same-task & 66.1 & 72.0 & \textbf{69.9} & 36.4 \\
     Shipped \pio{} probe & -- & 62.1 & \textbf{50.9} & 48.4 \\
     \bottomrule
-  \end{tabular}}
+  \end{tabular}\par\vspace{2mm}
+  {\raggedright\color{muted}LIBERO-10, 500 scenes per arm, same pipeline; AUROC $\times$ 100. Right: transfer between policies (same-task AUROC).\par}}
   \end{minipage}\hfill
-  \begin{minipage}[t]{0.35\linewidth}\vspace{0pt}
-  \includegraphics[width=\linewidth]{fig/F8_transfer_left.png}\par
-  {\fontsize{19}{24}\selectfont\color{muted}Transfer between policies (same-task AUROC).\par}
+  \begin{minipage}[t]{0.28\linewidth}\vspace{0pt}
+  \includegraphics[width=\linewidth]{fig/F8_transfer_left.png}
   \end{minipage}
-  \vspace{3mm}
+  \vspace{1mm}
   \begin{itemize}
     \item \textbf{Released setting:} no chunk overlap, 14 failures in 500. Nothing to measure.
     \item \textbf{Re-planned every 8 steps:} Cosmos3-Edge looks like a VLA (70.2 vs STAC 69.9).
@@ -196,23 +211,62 @@
   \end{itemize}
 }
 
+%---------------------------------------------------------------- 7 complementarity (new)
+\posterbox[newsec,title={7\quad Do other signals complement the action stream?}]
+  {name=comp,column=1,span=6,row=32,rowspan=13}{\body
+  \textbf{Question:} does a second detector, or a monitor that keeps looking at the images, add \hl{δ = 3 points} or more of same-scene AUROC? \quad SmolVLA on LIBERO-10, 500 scenes $\times$ 6 noise seeds; pairs are the failing and a successful replicate of one scene; \textbf{first quarter} ($c = 13$ calls; 1{,}190 pairs, 188 scenes) and mid-episode ($c = 25$; 815 pairs).
+  \vspace{3mm}
+
+  \begin{minipage}[t]{0.325\linewidth}\vspace{0pt}\raggedright
+  \subhead{Fusion: STAC-Single + SAFE-LSTM}
+  \begin{itemize}[topsep=0mm]
+    \item Alone, first quarter: STAC-Single (training-free) 60.7, SAFE-LSTM (hidden states) 57.8, ActProbe 59.2.
+    \item They \hl{disagree on 38.6\,\%} of pairs, against 29.4\,\% between two SAFE-LSTM training seeds (difference 9.1 \ci{6.3}{12.3}): they are right on different pairs.
+    \item But their errors are positively correlated (φ = 0.20 \ci{0.14}{0.26}): an oracle right when either is right reaches 78.5, below 83.4 expected under independence.
+    \item \textbf{ΔFusion} (percentile mean − STAC-Single) = −0.6 \ci{−2.6}{+1.2}: \verdict{gain is limited (below δ)}. Fusion fixes 31.7 pairs and breaks 38.0.
+    \item Mid-episode: +1.6 \ci{−0.2}{+3.3}, not enough evidence. With ActProbe instead: +0.4 \ci{−0.9}{+1.7}.
+  \end{itemize}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.235\linewidth}\vspace{0pt}\centering
+  \includegraphics[width=\linewidth]{fig/fig_deltas.pdf}\par\vspace{1mm}
+  {\small\color{muted}\raggedright Differences in points, 95\,\% bootstrap intervals over scenes within task; band: ±δ; {\color{accent}\ding{72}} primary.\par}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.40\linewidth}\vspace{0pt}\raggedright
+  \subhead{Continued vision: M6 vs M7}
+  \begin{itemize}[topsep=0mm]
+    \item LSTM monitor on action chunk + proprioception + frozen DINOv3 image features (agent + wrist). \textbf{M6} sees only the first frame, \textbf{M7} also the current one; same architecture, 954{,}241 parameters.
+    \item \textbf{ΔVision} (M7 − M6) = −1.9 \ci{−5.8}{+1.9}: \verdict{gain is limited (below δ)}, for the pre-registered LSTM in the first quarter only. Directions differ (mid-episode +3.3 \ci{−1.1}{+7.5}, logistic regression +0.8 / −0.4, 4 tasks up, 6 down); a stricter reading gives ``not judged''. Neither reading supports an improvement.
+    \item With \textbf{shuffled labels}, M7 − M6 = −1.8 \ci{−5.3}{+1.7}, as large as ΔVision: the estimate may be a label-free offset of the running max (seen after the results).
+    \item Controls pass (shuffled: M7 48.2, M6 50.0). Image features detect ``object lifted 2\,cm'' at 99.5 (96.4 within task and call), but non-linear proprioception alone reaches 95.7: the image adds only +0.7 \ci{+0.2}{+1.2} (exploratory).
+    \item Swapping M7's images for another replicate's: −11.8 \ci{−16.3}{−7.3} at mid-episode, −2.1 \ci{−5.3}{+1.2} in the first quarter.
+    \item Per 25 calls (RTX 3090): M6 \hl{14.1\,ms}, M7 \hl{233.7\,ms}. In the first quarter no M1--M7 beats STAC-Single.
+  \end{itemize}
+  \end{minipage}
+  \vspace{3mm}
+
+  \begin{tcolorbox}[sub,halign=center]
+  {\fontsize{26}{31}\selectfont\bfseries\color{accent}Detectors do err on different rollouts, but neither fusing a hidden-state detector with the training-free action score nor feeding the monitor continued vision gave a gain of 3 points or more within a scene in the first quarter of an episode; at mid-episode both questions stay open.\par}
+  \end{tcolorbox}
+}
+
 %---------------------------------------------------------------- takeaways
 \posterbox[plain,valign=center]{name=take,column=1,span=4,row=45,rowspan=4}{\body
-  {\fontsize{38}{44}\selectfont\bfseries\color{accent}Recommendations for failure-detection evaluations\par}
-  \vspace{4mm}
-  \begin{enumerate}[leftmargin=1.3em,itemsep=3mm,topsep=0mm,label={\bfseries\color{accent}\arabic*.}]
+  {\fontsize{36}{42}\selectfont\bfseries\color{accent}Recommendations for failure-detection evaluations\par}
+  \vspace{3mm}
+  \begin{enumerate}[leftmargin=1.3em,itemsep=1mm,topsep=0mm,label={\bfseries\color{accent}\arabic*.}]
     \item Report a \textbf{per-task lookup table} next to every pooled number.
     \item Report a \textbf{same-task metric} on rollouts still running, with task-level intervals.
     \item Where rollouts can be generated, add \textbf{a few replicates per scene} and the within-scene part of the score.
+    \item When adding a modality, compare with \textbf{the same monitor that sees it only at the first step}, and run a \textbf{shuffled-label control}.
   \end{enumerate}
 }
 
 \posterbox[plain,valign=center]{name=code,column=5,span=2,row=45,rowspan=4}{\body
-  {\fontsize{38}{44}\selectfont\bfseries\color{accent}Code and limits\par}
-  \vspace{4mm}
-  {\fontsize{24}{31}\selectfont
-  \textbf{Code:} \texttt{github.com/gclinian/actprobe-revisited}\par\vspace{3mm}
-  Simulation only (LIBERO); one audited preprint + one SAFE setting; one world-action model with 32 failures. Experiments were run with AI research agents under the authors' direction; predictions were registered before results.\par}
+  {\fontsize{36}{42}\selectfont\bfseries\color{accent}Code and limits\par}
+  \vspace{3mm}
+  {\fontsize{22}{27}\selectfont
+  \textbf{Code:} \texttt{github.com/gclinian/actprobe-revisited}\par\vspace{2mm}
+  Simulation only (LIBERO); one audited preprint + one SAFE setting; one world-action model with 32 failures. Experiments were run with AI research agents under the authors' direction; predictions were registered before results. The analysis plan of section 7 was fixed before its results.\par}
 }
 
 \end{tcbposter}
