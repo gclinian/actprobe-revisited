@@ -1,6 +1,90 @@
 # 獨立查核：W2a 影像還原試跑（render_pilot）
 
-## 結論
+## 第二輪查核（修正之後）：通過
+
+**結論：第一輪的 major 問題已在原因上修好，三個 minor 問題也都改了。沒有剩下 blocker 或 major。** 剩下兩個 minor，不影響 W2b 啟動。
+
+主機標記沿用 pilot.md：server A 是 rollout 所在主機（GPU 1 = RTX 3090），server B 是 RTX 5090 那台，server C 是 RTX 4090／Ryzen 那台，server D 是 RTX 4090／Threadripper 那台（第一輪的 server D 是同一台）。
+
+### 我重算了什麼
+
+我寫了一支只用 CPU 的程式 `indep_cpu.py`（放在 server 上的 `$COMP_WORK/audit_tmp/render_pilot/`，不納入版控），在四台主機上各跑一次。不用 GPU，所以 rule 2 不適用；執行時 `CUDA_VISIBLE_DEVICES` 設為空、`MUJOCO_EGL_DEVICE_ID` 未設定。
+
+- **樣本**：20 筆**不在試跑內**的 episode。10 個任務各 2 筆，init 6–49，campaign 1 與 campaign 2 各 10 筆，用亂數種子 20261216 選。
+- **自己的重播**：不寫入記錄的 body 位置，而是照 rollout 做 seeded reset。步驟是 `env.seed`、reset index 次 reset、`np.random.seed(reset_seed)`、reset，再用 init 檔做 `set_init_state`，走 10 個 settle step，最後 open loop 執行記錄的動作。
+- **同時記錄**：`comp.render` 的守護式重播結果、`render_frames.py` 的接受規則判定，以及 `render_frames.host_selftest()` 的結果。
+
+結果在 `cpu_server{A,B,C,D}.json`：
+
+| 量（20 筆不在試跑內的 episode） | server A | server B | server C | server D |
+|---|---|---|---|---|
+| seeded reset 後 body 位置 vs 記錄，最大差 | 0.0 | 0.0 | 0.0 | 0.0 |
+| 自己的重播：settle 後狀態與 float64 記錄逐位元相同 | 20 / 20 | 20 / 20 | 20 / 20 | **0 / 20**（最大差 2.8e-15） |
+| 自己的 open loop 重播 qpos 偏離 > 1e-6 的 episode | 0 | 0 | 0 | **5**（最大 4.5e-3） |
+| 自己的重播：末端位置 vs `call_state`，最大差 | 5.93e-8 m | 5.93e-8 m | 5.93e-8 m | 4.03e-5 m |
+| `comp.render` 需要錨定的 episode | 0 | 0 | 0 | 5 |
+| `render_frames.py` 規則接受的 episode | 20 / 20 | 20 / 20 | 20 / 20 | **0 / 20** |
+| `host_selftest()` 的 `exact` | true | true | true | **false**（settle 差 7.6e-17，錨定 7 次） |
+
+這表示：
+
+1. worker 說 server A、B、C 的物理模擬能精確重現、server D 不能，在試跑以外的 episode 上也成立。
+2. 新的接受規則在 server D 上確實會擋下（20 筆全擋，主機自我檢查回傳 false，`main()` 因此會以 exit code 3 停止）。這條規則不是「不可能失敗」的檢查。
+3. Index 對齊（gate a）在這 20 筆上用我自己的程式再次通過：server A、B、C 上的最大差是 5.93e-8 m，遠低於 1e-4。這是在第一輪 18 筆之外的新樣本。`comp/render.py` 自第一輪以來只改了 docstring，重播邏輯沒有變（`git diff 0e3b929 HEAD`）。
+
+### worker 的結果檔（我自己重算）
+
+我直接讀 `drift_server{A,B,C,D}.csv` 與 `hostcheck_serverA_gpu1.csv`，自己重算以下數字：
+
+| 量 | 我重算 | worker 報告 |
+|---|---|---|
+| server A/B/C：settle 精確、錨定 episode、qpos 最大 | 100/100、0、1.19e-7 | 相同 |
+| server D：settle 精確、錨定 episode、錨定次數、qpos 最大 | 0/100、26、80、1.54e-2 | 相同 |
+| server D：錨定 episode 依任務分布 | 0:5、1:5、2:3、3:2、4:2、6:1、7:4、8:1、9:3 | 相同 |
+| server D：以目前的規則重算接受筆數 | 0 | 0（報告） |
+| hostcheck（server A, GPU 1）：接受筆數、最大差、超過 2 灰階的呼叫數 | 100、1、0 | 100、1、— |
+
+### 第一輪問題的處理
+
+| 第一輪問題 | 狀態 | 依據 |
+|---|---|---|
+| major：換主機後重播不精確，影像錯但不報錯；原因被誤指為 GPU 型號 | **已解決** | `render_frames.py` 對每筆 episode 檢查：settle 狀態不完全相同、錨定次數 > 0、或 qpos 偏離 > 1e-6，三者任一成立就記為錯誤 `replay_not_exact`，且不寫影像檔（第 112 行）。另外加上主機自我檢查（exit 3）。我在 server D 上確認會擋（見上表）。pilot.md 與 render.py 的 docstring 已改成「CPU 物理計算」。W2b 程序：server D 不用；server B、C 先跑 hostcheck |
+| minor：(b) 被稱為獨立 | 已解決 | pilot.md (b) 寫明它與還原程式共用 `make_env`、`load_scene`，並指向本查核的 seeded reset 結果 |
+| minor：`rerender_same_gpu.json` 沒有指令產生 | 已解決 | 門檻改由 `hostcheck_serverA_gpu1.json` 支撐，這個檔由 `hostcheck` 指令產生；舊檔的來歷也寫明了 |
+| minor：sheet 6 描述含糊 | 已解決 | 我重看 sheet 6：爐子從呼叫 0 起就是紅的；兩個壺在呼叫 0–24 都留在桌上；手臂在呼叫 6、12、24 停在右邊那個壺旁；呼叫 18 移到爐子上方，但手上沒有壺。新描述正確 |
+
+### 剩下的問題（都是 minor）
+
+| 等級 | 問題 | 依據 | 建議 |
+|---|---|---|---|
+| minor | `drift_server*.json` 是用舊的接受規則產生的，那時還不檢查 settle。所以 `drift_serverD.json` 寫 `n_accepted = 74`、`track_qpos_err_max_accepted = 5.2e-7`，CSV 的 `accepted` 欄也是 74 筆 True。這和目前的程式（0 筆）以及 worker 報告中的「new guard 下接受 0 筆」不一致 | 這些檔案在 commit 2529481 才加入，但沒有 `n_not_anchored` 欄位，這是 fe015dc 才新增的欄位；fe015dc 也在 `_accept` 加上了 `settle_err == 0` | 在 server D 用目前的程式重跑 `drift --tag serverD`，或在 pilot.md 註明這些檔案的 `accepted` 是舊規則。pilot.md 本身沒有引用 74 這個數字，結論不受影響 |
+| minor | `hostcheck` 的 `guard_ok` 只看「被接受的 episode 中有沒有超過 2 灰階」，不看 `n_errors` 和 `n_refused`。如果 server B、C 上有幾筆因 EGL 或其他例外失敗，它們會被直接略過，`guard_ok` 仍然是 true | `render_pilot_checks.py` 第 659–677 行。全部被拒時 `accepted_maxdiff` 是 null，W2b 的「≤ 2」條件會失敗，所以只有「部分失敗」這種情況漏得掉 | W2b 啟動前另外確認 `n_errors == 0` 且 `n_accepted == 100` |
+
+### 沒有驗證到的部分
+
+- **server B、C 的 GPU 算出來的影像，還沒有人直接和影像檔比較過。** 這次 `gpu_status.sh` 也選 server A, GPU 1（表格見下），所以照 rule 2 我不能去 B、C 跑 GPU。
+- 第一輪的資料顯示，server D 的 RTX 4090 在沒有錨定的 episode 上，與 3090 的影像檔最大差 0–1 灰階。所以 GPU 型號造成差異的可能性低。
+- W2b 的程序要求在 B、C 上先跑 hostcheck，已涵蓋這個風險。
+
+```
+=== GPU status 2026-12-16 00:37:03 (need 4000 MiB) ===
+PICK: server A, GPU 1 (server A GPU 0 EXCLUDED). No GPU job launched in round 2.
+```
+
+### 其他確認
+
+| 項目 | 結果 |
+|---|---|
+| frames 目錄 | 100 個 npz 加上 `manifest.jsonl`（100 行）；沒有 `errors.jsonl`、`COMPLETE`；共 334 MB |
+| 寫入 run 目錄 | 新增的 `drift`／`hostcheck`／`host_selftest` 只寫 `$COMP_WORK/out/01_rendering` 或不寫檔 |
+| 公開 repo | worker 的追蹤檔案中沒有主機名、絕對路徑、使用者名稱或 e-mail（grep）；PNG 都小於 300 KB |
+| 我的用量 | `$COMP_WORK/audit_tmp/render_pilot` 共 1.2 MB；我在四台主機開的 tmux session（`comp-audit-cpu-A` 到 `-D`）都已結束 |
+
+---
+
+以下是第一輪查核的原文（保留供追溯）。
+
+## 第一輪結論
 
 **有條件通過：試跑本身的結果成立，但有一個 major 問題，W2b 啟動前必須處理。**
 
