@@ -465,13 +465,17 @@ def cmd_cost(a):
     au = pd.read_csv(out / f"auroc_{a.run}.csv")
     rows = []
     for g, enc_calls in (("M4", 0), ("M6", 1), ("M7", 25)):
-        m_ms = float(mg[(g, "cuda")]["median_ms"])
-        r = dict(group=g, encoder_gpu=enc["gpu"], monitor_gpu=mg[(g, "cuda")]["gpu"], encoder_ms_per_call=e_ms,
+        # M6 and M7 are the same network (identical slots, dimensions and parameter count; rq3_models
+        # .assert_m6_m7_identical): if M6 was not timed separately, its monitor latency is that of M7
+        src = g if (g, "cuda") in mg else ("M7" if g == "M6" else g)
+        m_ms = float(mg[(src, "cuda")]["median_ms"])
+        r = dict(group=g, monitor_latency_measured_on=src, encoder_gpu=enc["gpu"], monitor_gpu=mg[(src, "cuda")]["gpu"],
+                 encoder_ms_per_call=e_ms,
                  monitor_ms_per_call=m_ms, encoder_calls_per_25=enc_calls,
                  ms_call0=m_ms + (e_ms if enc_calls >= 1 else 0.0),
                  ms_later_call=m_ms + (e_ms if enc_calls == 25 else 0.0),
                  ms_per_25_calls=25 * m_ms + enc_calls * e_ms,
-                 n_params=mg[(g, "cuda")]["n_params"])
+                 n_params=mg[(src, "cuda")]["n_params"])
         for c in (13, 25):
             x = au[(au.group == g) & (au.probe == "lstm") & (au.c == c)]
             if len(x):
