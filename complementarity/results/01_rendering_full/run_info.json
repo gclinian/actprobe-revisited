@@ -1,0 +1,13 @@
+{
+ "render": {"host_label": "server A (rollout host)", "gpu": "RTX 3090, GPU 1", "workers": 8,
+            "tmux_session": "comp-render", "launched": "2026-12-16 00:41:53", "selftest_exact": true,
+            "selftest_settle_err": 0.0, "selftest_n_anchored": 0, "selftest_track_qpos_err_max": 1.1847487346727803e-07,
+            "episodes_already_done_from_pilot": 100, "episodes_this_run": 2900, "calls_this_run": 69182,
+            "images_this_run": 138364, "errors_this_run": 0, "run_seconds": 1467, "calls_per_s": 47.17,
+            "complete_written": "2026-12-16 01:06:25", "frames_bytes": 10483568348,
+            "source": "logs/render_frames.log, frames/COMPLETE, du -sb frames"},
+ "features": {"host_label": "server D", "gpu": "RTX 4090, GPU 0", "tag": "dinov3_vitb16", "mode": "--watch",
+              "tmux_session": "comp-feats", "first_file": "2026-12-16 00:43:19",
+              "complete_written": "2026-12-16 01:06:32", "files": 3000, "feats_bytes": 448867447,
+              "source": "logs/extract_features_dinov3_vitb16_full.log, feats/dinov3_vitb16/COMPLETE, du -sb"}
+}
