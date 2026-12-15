@@ -16,6 +16,11 @@ Tests
 """
 from __future__ import annotations
 
+import os
+
+for _v in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS"):     # shared servers: cap BLAS threads
+    os.environ.setdefault(_v, "4")
+
 import argparse
 import json
 import time
