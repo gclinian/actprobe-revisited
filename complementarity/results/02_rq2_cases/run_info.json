@@ -1,0 +1,27 @@
+{
+ "n_pairs": 1190,
+ "n_chosen": 12,
+ "notes": [],
+ "max_dev_curve_vs_cases_csv": 3.229573890539683e-06,
+ "identical_first_agent_image": {
+  "grasp_fail__both_right": true,
+  "grasp_fail__only_stac_right": true,
+  "grasp_fail__only_safe_right": true,
+  "grasp_fail__both_wrong": true,
+  "lost_object__both_right": true,
+  "lost_object__only_stac_right": true,
+  "lost_object__only_safe_right": true,
+  "lost_object__both_wrong": true,
+  "stall__both_right": true,
+  "stall__only_stac_right": true,
+  "stall__only_safe_right": true,
+  "stall__both_wrong": true
+ },
+ "fig_sizes_bytes": {
+  "fig_cases.pdf": 455245,
+  "fig_cases.png": 639938,
+  "sheet_grasp_fail.png": 608728,
+  "sheet_lost_object.png": 551081,
+  "sheet_stall.png": 539456
+ }
+}

@@ -1,0 +1,6 @@
+fail_type,shown_as,n_pairs,n_scenes,n_with_event,n_no_event,n_after_c13,n_after_c25,share_after_c13_of_all,share_after_c25_of_all,share_after_c13_of_with_event,share_after_c25_of_with_event,share_after_c13_of_with_event_part2_convention,share_after_c25_of_with_event_part2_convention,median_t_event
+grasp_fail,missed grasp,617,127,554,63,429,132,0.6953,0.213938,0.774368,0.238267,0.756318,0.234657,199
+lost_object,dropped object,124,36,124,0,74,38,0.596774,0.306452,0.596774,0.306452,0.596774,0.306452,161.5
+stall,stalled motion,62,20,62,0,62,36,1,0.580645,1,0.580645,1,0.580645,311
+other types,other types,387,89,233,154,189,73,0.488372,0.18863,0.811159,0.313305,0.742489,0.23176,188
+all,all,1190,188,973,217,754,279,0.633613,0.234454,0.774923,0.286742,0.748201,0.265159,198
