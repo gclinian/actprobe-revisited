@@ -1,0 +1,15 @@
+{
+ "encoder": "dinov3_vitb16",
+ "gpu": "RTX 3090",
+ "dtype": "float32",
+ "tf32": false,
+ "throughput_batch": 256,
+ "throughput_images_per_s": 291.2,
+ "latency_call_images": 2,
+ "latency_reps": 200,
+ "latency_warmup": 30,
+ "latency_ms_median": 9.154,
+ "latency_ms_p10": 9.112,
+ "latency_ms_p90": 9.289,
+ "note": "latency = host uint8 (2,256,256,3) -> preprocessing -> forward -> CLS and patch mean back on host"
+}

@@ -1,0 +1,21 @@
+{
+ "encoder": "dinov3_vitb16",
+ "gpu": "RTX 3090",
+ "weights_file": "c6a5fb7d12bbd3cf3b0079253141c3332aaed7da",
+ "weights_match_file": true,
+ "source": "frames file ep0 in frames/ of tmp_encoder_test/",
+ "n_images": 16,
+ "same_input_max_abs_diff_cls": 0.0,
+ "same_input_max_abs_diff_pm": 0.0,
+ "identical_across_runs": true,
+ "batch1_vs_batched_max_abs_diff_cls": 3.4570693969726562e-06,
+ "min_pairwise_l2_cls_different_images": 1.3108562231063843,
+ "min_pairwise_l2_pm_different_images": 0.7962878942489624,
+ "cls_norm_mean": 16.92224884033203,
+ "different_images_differ": true,
+ "no_nan": true,
+ "max_abs_feature": 5.409692764282227,
+ "float16_overflow": false,
+ "dim": 768,
+ "pass": true
+}
