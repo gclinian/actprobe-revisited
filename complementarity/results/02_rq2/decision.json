@@ -1,0 +1,38 @@
+{
+ "comparison": "Delta-Fusion = AUROC(STAC-Single + SAFE-LSTM) - AUROC(STAC-Single), c = 13, seed mean",
+ "delta": 0.03,
+ "point": -0.006302521008403363,
+ "per_seed": [
+  -0.0016806722689075631,
+  -0.013865546218487394,
+  -0.0033613445378151263
+ ],
+ "sd_seeds": 0.006603459514916685,
+ "init_95": [
+  -0.025876892273154747,
+  0.011744581066690825
+ ],
+ "init_975": [
+  -0.029348136680538917,
+  0.013803826811252562
+ ],
+ "task_95": [
+  -0.018031512212297318,
+  0.01214016999060622
+ ],
+ "task_975": [
+  -0.018915895294588418,
+  0.015621138772398756
+ ],
+ "n_pairs": 1190,
+ "n_cells": 188,
+ "n_tasks": 10,
+ "checks": {
+  "reproduction_gate": true,
+  "calibration_check": "passed (docs/experiments/00_foundation/calibration_scores.md)",
+  "rq2_sanity_C7": true
+ },
+ "rule": "section 7: lower end > 0 -> supported; interval contains 0 and upper end >= delta -> not enough evidence; all checks passed and upper end < delta -> gain is limited (< delta); a check failed -> not judged. Interval = 95 % init-level bootstrap.",
+ "conclusion": "gain is limited (< delta): checks passed and upper end < delta",
+ "conclusion_975": "gain is limited (< delta): checks passed and upper end < delta"
+}

@@ -1,0 +1,230 @@
+{
+ "leak": {
+  "c13_val": {
+   "seen_0": {
+    "n_calib": 480,
+    "n_calib_campaign1": 160,
+    "n_calib_campaign2": 320,
+    "n_calib_cells": 80,
+    "n_test_episodes": 600,
+    "n_test_cells": 100,
+    "calib_test_episode_overlap": 0,
+    "calib_test_cell_overlap": 0
+   },
+   "seen_1": {
+    "n_calib": 480,
+    "n_calib_campaign1": 160,
+    "n_calib_campaign2": 320,
+    "n_calib_cells": 80,
+    "n_test_episodes": 600,
+    "n_test_cells": 100,
+    "calib_test_episode_overlap": 0,
+    "calib_test_cell_overlap": 0
+   },
+   "seen_2": {
+    "n_calib": 480,
+    "n_calib_campaign1": 160,
+    "n_calib_campaign2": 320,
+    "n_calib_cells": 80,
+    "n_test_episodes": 600,
+    "n_test_cells": 100,
+    "calib_test_episode_overlap": 0,
+    "calib_test_cell_overlap": 0
+   },
+   "seen_3": {
+    "n_calib": 480,
+    "n_calib_campaign1": 160,
+    "n_calib_campaign2": 320,
+    "n_calib_cells": 80,
+    "n_test_episodes": 600,
+    "n_test_cells": 100,
+    "calib_test_episode_overlap": 0,
+    "calib_test_cell_overlap": 0
+   },
+   "seen_4": {
+    "n_calib": 480,
+    "n_calib_campaign1": 160,
+    "n_calib_campaign2": 320,
+    "n_calib_cells": 80,
+    "n_test_episodes": 600,
+    "n_test_cells": 100,
+    "calib_test_episode_overlap": 0,
+    "calib_test_cell_overlap": 0
+   }
+  },
+  "c13_val_c2": {
+   "seen_0": {
+    "n_calib": 320,
+    "n_calib_campaign1": 0,
+    "n_calib_campaign2": 320,
+    "n_calib_cells": 80,
+    "n_test_episodes": 600,
+    "n_test_cells": 100,
+    "calib_test_episode_overlap": 0,
+    "calib_test_cell_overlap": 0
+   },
+   "seen_1": {
+    "n_calib": 320,
+    "n_calib_campaign1": 0,
+    "n_calib_campaign2": 320,
+    "n_calib_cells": 80,
+    "n_test_episodes": 600,
+    "n_test_cells": 100,
+    "calib_test_episode_overlap": 0,
+    "calib_test_cell_overlap": 0
+   },
+   "seen_2": {
+    "n_calib": 320,
+    "n_calib_campaign1": 0,
+    "n_calib_campaign2": 320,
+    "n_calib_cells": 80,
+    "n_test_episodes": 600,
+    "n_test_cells": 100,
+    "calib_test_episode_overlap": 0,
+    "calib_test_cell_overlap": 0
+   },
+   "seen_3": {
+    "n_calib": 320,
+    "n_calib_campaign1": 0,
+    "n_calib_campaign2": 320,
+    "n_calib_cells": 80,
+    "n_test_episodes": 600,
+    "n_test_cells": 100,
+    "calib_test_episode_overlap": 0,
+    "calib_test_cell_overlap": 0
+   },
+   "seen_4": {
+    "n_calib": 320,
+    "n_calib_campaign1": 0,
+    "n_calib_campaign2": 320,
+    "n_calib_cells": 80,
+    "n_test_episodes": 600,
+    "n_test_cells": 100,
+    "calib_test_episode_overlap": 0,
+    "calib_test_cell_overlap": 0
+   }
+  },
+  "c25_val": {
+   "seen_0": {
+    "n_calib": 331,
+    "n_calib_campaign1": 114,
+    "n_calib_campaign2": 217,
+    "n_calib_cells": 69,
+    "n_test_episodes": 600,
+    "n_test_cells": 100,
+    "calib_test_episode_overlap": 0,
+    "calib_test_cell_overlap": 0
+   },
+   "seen_1": {
+    "n_calib": 315,
+    "n_calib_campaign1": 109,
+    "n_calib_campaign2": 206,
+    "n_calib_cells": 68,
+    "n_test_episodes": 600,
+    "n_test_cells": 100,
+    "calib_test_episode_overlap": 0,
+    "calib_test_cell_overlap": 0
+   },
+   "seen_2": {
+    "n_calib": 331,
+    "n_calib_campaign1": 113,
+    "n_calib_campaign2": 218,
+    "n_calib_cells": 66,
+    "n_test_episodes": 600,
+    "n_test_cells": 100,
+    "calib_test_episode_overlap": 0,
+    "calib_test_cell_overlap": 0
+   },
+   "seen_3": {
+    "n_calib": 318,
+    "n_calib_campaign1": 108,
+    "n_calib_campaign2": 210,
+    "n_calib_cells": 65,
+    "n_test_episodes": 600,
+    "n_test_cells": 100,
+    "calib_test_episode_overlap": 0,
+    "calib_test_cell_overlap": 0
+   },
+   "seen_4": {
+    "n_calib": 309,
+    "n_calib_campaign1": 105,
+    "n_calib_campaign2": 204,
+    "n_calib_cells": 66,
+    "n_test_episodes": 600,
+    "n_test_cells": 100,
+    "calib_test_episode_overlap": 0,
+    "calib_test_cell_overlap": 0
+   }
+  },
+  "c25_val_c2": {
+   "seen_0": {
+    "n_calib": 217,
+    "n_calib_campaign1": 0,
+    "n_calib_campaign2": 217,
+    "n_calib_cells": 64,
+    "n_test_episodes": 600,
+    "n_test_cells": 100,
+    "calib_test_episode_overlap": 0,
+    "calib_test_cell_overlap": 0
+   },
+   "seen_1": {
+    "n_calib": 206,
+    "n_calib_campaign1": 0,
+    "n_calib_campaign2": 206,
+    "n_calib_cells": 63,
+    "n_test_episodes": 600,
+    "n_test_cells": 100,
+    "calib_test_episode_overlap": 0,
+    "calib_test_cell_overlap": 0
+   },
+   "seen_2": {
+    "n_calib": 218,
+    "n_calib_campaign1": 0,
+    "n_calib_campaign2": 218,
+    "n_calib_cells": 63,
+    "n_test_episodes": 600,
+    "n_test_cells": 100,
+    "calib_test_episode_overlap": 0,
+    "calib_test_cell_overlap": 0
+   },
+   "seen_3": {
+    "n_calib": 210,
+    "n_calib_campaign1": 0,
+    "n_calib_campaign2": 210,
+    "n_calib_cells": 63,
+    "n_test_episodes": 600,
+    "n_test_cells": 100,
+    "calib_test_episode_overlap": 0,
+    "calib_test_cell_overlap": 0
+   },
+   "seen_4": {
+    "n_calib": 204,
+    "n_calib_campaign1": 0,
+    "n_calib_campaign2": 204,
+    "n_calib_cells": 63,
+    "n_test_episodes": 600,
+    "n_test_cells": 100,
+    "calib_test_episode_overlap": 0,
+    "calib_test_cell_overlap": 0
+   }
+  }
+ },
+ "checks": {
+  "c13_val_STAC-Single + SAFE-LSTM_lattice_pairs_changed": 0,
+  "c13_val_STAC-Single + ActProbe_lattice_pairs_changed": 0,
+  "c13_val_STAC-Single + SAFE-LSTM + ActProbe_lattice_pairs_changed": 0,
+  "c13_val_c2_STAC-Single + SAFE-LSTM_lattice_pairs_changed": 0,
+  "c13_val_c2_STAC-Single + ActProbe_lattice_pairs_changed": 0,
+  "c13_val_c2_STAC-Single + SAFE-LSTM + ActProbe_lattice_pairs_changed": 0,
+  "c25_val_STAC-Single + SAFE-LSTM_lattice_pairs_changed": 0,
+  "c25_val_STAC-Single + ActProbe_lattice_pairs_changed": 0,
+  "c25_val_STAC-Single + SAFE-LSTM + ActProbe_lattice_pairs_changed": 0,
+  "c25_val_c2_STAC-Single + SAFE-LSTM_lattice_pairs_changed": 0,
+  "c25_val_c2_STAC-Single + ActProbe_lattice_pairs_changed": 0,
+  "c25_val_c2_STAC-Single + SAFE-LSTM + ActProbe_lattice_pairs_changed": 0,
+  "percentile_flips_total": 0,
+  "self_fusion_pairs_changed_total": 0,
+  "max_abs_auroc_change_percentile_only": 0.003921568627450985
+ },
+ "passed": true
+}

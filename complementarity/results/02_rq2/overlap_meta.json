@@ -1,0 +1,95 @@
+{
+ "tie_rules": {
+  "stac_single": "exact (tol 0)",
+  "safe_lstm": "|diff| <= 1e-6",
+  "actprobe_full": "|diff| <= 1e-6"
+ },
+ "tie_split": "value 0.5 counted as right with probability 1/2 in shares, disagreement, oracle, phi",
+ "perm_seed": 20261215,
+ "n_perm": 2000,
+ "boot_seed": 20261118,
+ "n_boot": 2000,
+ "score_source": {
+  "stac_single": "results/rep/calls.npz via comp.data (cumsum tce)",
+  "learned": "$COMP_WORK/calib/scores_<det>_allfolds.npz, model of the test fold"
+ },
+ "checks": {
+  "c13_safe_lstm_pair_values_npz_vs_cache_changed": 0,
+  "c13_actprobe_full_pair_values_npz_vs_cache_changed": 0,
+  "c13_stac_pair_values_vs_comp_data_changed": 0,
+  "c13_stac_single_seed0_ties": {
+   "n_ties": 0,
+   "n_ties_both_scores_equal_first_call": 0,
+   "n_pairs_first_call_scores_equal": 1190
+  },
+  "c13_safe_lstm_seed0_ties": {
+   "n_ties": 321,
+   "n_ties_both_scores_equal_first_call": 320,
+   "n_pairs_first_call_scores_equal": 1190
+  },
+  "c13_safe_lstm_seed1_ties": {
+   "n_ties": 302,
+   "n_ties_both_scores_equal_first_call": 297,
+   "n_pairs_first_call_scores_equal": 1190
+  },
+  "c13_safe_lstm_seed2_ties": {
+   "n_ties": 200,
+   "n_ties_both_scores_equal_first_call": 200,
+   "n_pairs_first_call_scores_equal": 1190
+  },
+  "c13_actprobe_full_seed0_ties": {
+   "n_ties": 0,
+   "n_ties_both_scores_equal_first_call": 0,
+   "n_pairs_first_call_scores_equal": 0
+  },
+  "c13_actprobe_full_seed1_ties": {
+   "n_ties": 0,
+   "n_ties_both_scores_equal_first_call": 0,
+   "n_pairs_first_call_scores_equal": 0
+  },
+  "c13_actprobe_full_seed2_ties": {
+   "n_ties": 0,
+   "n_ties_both_scores_equal_first_call": 0,
+   "n_pairs_first_call_scores_equal": 6
+  },
+  "c25_safe_lstm_pair_values_npz_vs_cache_changed": 0,
+  "c25_actprobe_full_pair_values_npz_vs_cache_changed": 0,
+  "c25_stac_pair_values_vs_comp_data_changed": 0,
+  "c25_stac_single_seed0_ties": {
+   "n_ties": 0,
+   "n_ties_both_scores_equal_first_call": 0,
+   "n_pairs_first_call_scores_equal": 815
+  },
+  "c25_safe_lstm_seed0_ties": {
+   "n_ties": 126,
+   "n_ties_both_scores_equal_first_call": 125,
+   "n_pairs_first_call_scores_equal": 815
+  },
+  "c25_safe_lstm_seed1_ties": {
+   "n_ties": 132,
+   "n_ties_both_scores_equal_first_call": 125,
+   "n_pairs_first_call_scores_equal": 815
+  },
+  "c25_safe_lstm_seed2_ties": {
+   "n_ties": 94,
+   "n_ties_both_scores_equal_first_call": 94,
+   "n_pairs_first_call_scores_equal": 815
+  },
+  "c25_actprobe_full_seed0_ties": {
+   "n_ties": 0,
+   "n_ties_both_scores_equal_first_call": 0,
+   "n_pairs_first_call_scores_equal": 0
+  },
+  "c25_actprobe_full_seed1_ties": {
+   "n_ties": 0,
+   "n_ties_both_scores_equal_first_call": 0,
+   "n_pairs_first_call_scores_equal": 0
+  },
+  "c25_actprobe_full_seed2_ties": {
+   "n_ties": 2,
+   "n_ties_both_scores_equal_first_call": 0,
+   "n_pairs_first_call_scores_equal": 4
+  }
+ },
+ "runtime_s": 19.7
+}

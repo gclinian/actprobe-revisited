@@ -1,0 +1,62 @@
+{
+ "c13": {
+  "n_failing_episodes_in_pairs": 517,
+  "n_with_label": 517,
+  "n_pairs": 1190,
+  "n_pairs_with_label": 1190,
+  "type_counts_failing_episodes": {
+   "grasp_fail": 286,
+   "misplace": 69,
+   "lost_object": 45,
+   "carry_no_place": 33,
+   "stall": 27,
+   "undone": 16,
+   "articulation_fail": 15,
+   "slow": 13,
+   "wrong_object": 8,
+   "other": 5
+  },
+  "type_counts_pairs": {
+   "grasp_fail": 617,
+   "misplace": 171,
+   "lost_object": 124,
+   "carry_no_place": 78,
+   "stall": 62,
+   "undone": 45,
+   "slow": 35,
+   "articulation_fail": 32,
+   "wrong_object": 17,
+   "other": 9
+  }
+ },
+ "c25": {
+  "n_failing_episodes_in_pairs": 408,
+  "n_with_label": 408,
+  "n_pairs": 815,
+  "n_pairs_with_label": 815,
+  "type_counts_failing_episodes": {
+   "grasp_fail": 227,
+   "misplace": 41,
+   "lost_object": 38,
+   "carry_no_place": 30,
+   "stall": 19,
+   "undone": 15,
+   "articulation_fail": 15,
+   "slow": 13,
+   "wrong_object": 7,
+   "other": 3
+  },
+  "type_counts_pairs": {
+   "grasp_fail": 444,
+   "lost_object": 90,
+   "misplace": 76,
+   "carry_no_place": 57,
+   "stall": 44,
+   "slow": 31,
+   "articulation_fail": 29,
+   "undone": 26,
+   "wrong_object": 15,
+   "other": 3
+  }
+ }
+}
