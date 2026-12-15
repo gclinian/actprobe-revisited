@@ -4,7 +4,7 @@
 
 Code and result tables for a study of early failure detectors for generative robot policies. The study starts from
 ActProbe ([arXiv:2606.08508](https://arxiv.org/abs/2606.08508)) and SAFE
-([arXiv:2506.09937](https://arxiv.org/abs/2506.09937)). It has four parts:
+([arXiv:2506.09937](https://arxiv.org/abs/2506.09937)). It has five parts:
 
 1. **Reproduction and evaluation audit.** Reproduction of ActProbe's Table 1 with its released code and data, and an
    audit of the evaluation protocol of ActProbe and SAFE: how much of the pooled early-detection AUROC a per-task
@@ -16,6 +16,11 @@ ActProbe ([arXiv:2606.08508](https://arxiv.org/abs/2606.08508)) and SAFE
    rollouts.
 4. **ActProbe on world-action models.** ActProbe's features and detector applied to world-action models
    (Cosmos3-Edge, Light-WAM) and compared with vision-language-action policies in the same rollout harness.
+5. **Complementarity: fusion and continued vision.** A pre-registered follow-up on the six-seed SmolVLA replicates of
+   part 2: do two detectors err on different rollouts, does fusing a hidden-state detector with the training-free
+   action score help, and does a monitor gain from seeing the current camera frames instead of only the first one
+   ([`complementarity/`](complementarity/README.md); results index [`docs/experiments/README.md`](docs/experiments/README.md),
+   plan and decision rules [`docs/plan/`](docs/plan/), progress log [`docs/progress/STATUS.md`](docs/progress/STATUS.md)).
 
 ## Headline findings
 
@@ -39,6 +44,17 @@ All numbers are AUROC × 100 (50 = chance). Details, intervals and caveats are i
 - **World-action models.** In its released setting Cosmos3-Edge has no chunk overlap and almost no failures (14 in
   500), so ActProbe has nothing to measure. Re-planned every 8 steps it behaves like a VLA (same-task 70.2 against
   69.9 for STAC-Single). The π0 detector shipped with ActProbe does not transfer to other policies (same-task 48–62).
+- **Fusing two detectors** (part 5; same-scene pairs, first quarter of an episode = first 13 policy calls). STAC-Single
+  and SAFE-LSTM disagree on 38.6 % of the pairs, against 29.4 % between two training seeds of SAFE-LSTM, but their
+  errors are positively correlated. Fusing them changes the same-scene AUROC by −0.6 [−2.6, +1.2] against STAC-Single:
+  the gain is limited (below the pre-registered threshold of 3 points). At mid-episode: +1.6 [−0.2, +3.3], not enough
+  evidence.
+- **Continued vision** (part 5). A monitor that sees the current camera frames against the same model that sees only
+  the first frame: −1.9 [−5.8, +1.9], the gain is limited (below 3 points), a verdict that holds only for the
+  pre-registered LSTM in the first quarter; under a stricter reading of the plan (inconsistent directions count as a
+  failed check) it would be "not judged", and neither reading supports an improvement. With shuffled training labels
+  the same difference is −1.8 [−5.3, +1.7], so the estimate may be a label-free offset of the score. At mid-episode:
+  +3.3 [−1.1, +7.5], not enough evidence. Continued vision costs 233.7 ms per 25 policy calls on an RTX 3090.
 
 Documents: [report (CVPR template, PDF)](docs/report.pdf) · [poster (A0, PDF)](docs/poster.pdf) · LaTeX sources in
 `docs/report/` and `docs/poster/`.
@@ -63,7 +79,12 @@ wam/                   part 4: files to overlay on the ActProbe repository (see 
   scripts/             launchers, environment builders, analysis and number-audit scripts
   results/ figures/    summary tables and figures; results.tsv, predictions.tsv
   README_WAM.md        the authors' original usage notes for this part
+complementarity/       part 5: library, scripts, small result tables and figures (see complementarity/README.md)
 docs/                  report (CVPR template) and poster (A0), PDFs and LaTeX sources
+  plan/                part 5: plan and pre-registration (sample, primary comparisons, decision rules, change log)
+  experiments/         part 5: one result document per work item, audit notes, results index (Traditional Chinese)
+  progress/            part 5: progress log (STATUS.md)
+  proposal/            part 5: the project proposal
 LICENSES/              full text of third-party licenses
 NOTICE.md              third-party code and licenses
 ```
@@ -203,7 +224,7 @@ steps of these pipelines, number audits (`audit*`, `lead_check*`) or one-off che
 ```bibtex
 @misc{actprobe_revisited_2026,
   title  = {Revisiting ActProbe: What Do Early Failure Detectors for Robot Policies Actually Measure?},
-  author = {TODO},
+  author = {林冠辰 and 邱品諺 and 蔡承恩},
   year   = {2026},
   note   = {Course project report. \url{https://github.com/gclinian/actprobe-revisited}}
 }

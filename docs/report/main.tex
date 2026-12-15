@@ -1,4 +1,5 @@
-% CVPR-template report. Built with: tectonic main.tex  (or pdflatex + bibtex)
+% CVPR-template report. Built with: tectonic main.tex (XeLaTeX; the Chinese author names need the system font Noto Serif CJK TC).
+% Under pdfLaTeX the document stops with an error, because the author names cannot be typeset there.
 \documentclass[10pt,twocolumn,letterpaper]{article}
 
 \usepackage[pagenumbers]{cvpr} % non-anonymous version with page numbers
@@ -11,6 +12,13 @@
   \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
   \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
   \setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.95]
+  % CJK font for the author names (system font, loaded by name).
+  \newfontfamily\cjkfont{Noto Serif CJK TC}
+  % Author names, typeset in Chinese. Replace by romanised names if preferred.
+  \newcommand{\authornames}{{\cjkfont 林冠辰\qquad 邱品諺\qquad 蔡承恩}}
+\else
+  \PackageError{main}{The author names are typeset in Chinese: build this report with XeLaTeX (e.g. tectonic main.tex)}{Romanised names are not known; see the macro authornames in the XeTeX branch.}
+  \newcommand{\authornames}{}
 \fi
 
 \usepackage{booktabs}
@@ -30,11 +38,7 @@
 
 \title{Revisiting ActProbe: What Do Early Failure Detectors\\for Robot Policies Actually Measure?}
 
-% TODO(author): fill in names, affiliation and contact.
-\author{Author Name(s)\\
-Affiliation\\
-{\tt\small email@example.com}
-}
+\author{\authornames}
 
 \begin{document}
 \maketitle
@@ -49,7 +53,8 @@ Among rollouts of the \emph{same} task, ActProbe has no consistent advantage ove
 (3) With 15{,}500 own rollouts in replicated scenes, we show that about half of the remaining same-task signal early in an episode is the difficulty of the scene, which is fixed before the robot moves.
 (4) We build LEVELS, a detector that keeps the task prior, the run-level evidence and the alarm threshold apart. It is slightly but consistently ahead of ActProbe in cross-validation ($+3.8$ pooled, $+6.3$ same-task) and spreads false alarms more evenly over tasks, but it is not established above the training-free score.
 (5) We apply ActProbe to world-action models. On Cosmos3-Edge it behaves as on a VLA once the policy is re-planned; the detector shipped with the paper does not transfer to any other policy.
-We recommend that failure-detection papers report a task-prior baseline, a same-task metric and, where rollouts can be generated, replicated scenes.
+(6) In a pre-registered test on the replicated scenes, a hidden-state detector and the training-free score are right on different rollouts, yet neither fusing them ($-0.6$ points) nor giving a monitor continued vision ($-1.9$, as large as with shuffled labels; a stricter reading of the plan leaves this one not judged) gave a gain of 3 points or more within a scene in the first quarter of an episode. At mid-episode both questions stay open.
+We recommend that failure-detection papers report a task-prior baseline, a same-task metric and, where rollouts can be generated, replicated scenes, and that a monitor given a new modality be compared with the same model that sees it only at the first step.
 \end{abstract}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -69,6 +74,7 @@ A pooled ROC-AUC compares every failed rollout with every successful one. Most o
 (iii) A replicated-scene study that separates scene difficulty from run-level evidence (Sec.~\ref{sec:scenes}).
 (iv) LEVELS, a factorised detector, with positive and negative results (Sec.~\ref{sec:method}).
 (v) ActProbe on world-action models against VLAs under one protocol (Sec.~\ref{sec:wam}).
+(vi) A pre-registered test of whether a hidden-state detector (through score fusion) or continued vision complements the action stream within a scene (Sec.~\ref{sec:comp}).
 
 \begin{figure*}[t]
   \centering
@@ -312,6 +318,62 @@ Sec.~\ref{sec:scenes} suggests using the scene itself. We roll the policy out in
 LEVELS is a more even and slightly better detector than ActProbe, but its evidence model does not see more than the training-free score. This agrees with Secs.~\ref{sec:audit}--\ref{sec:scenes}: once task and scene are removed, little run-level signal is left in the action stream early in an episode. We do not claim a new state of the art.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Do Other Signals Complement the Action Stream?}
+\label{sec:comp}
+
+If little run-level signal is left in the action stream early in an episode, other sources may carry it. We test two: the policy's hidden states, through a detector fused with the action score, and continued vision.
+
+\paragraph{Protocol.}
+We use the six-seed SmolVLA replicates of the ten long-horizon tasks (Sec.~\ref{sec:scenes}; 3{,}000 rollouts, 500 scenes) and only same-scene pairs: a failing and a successful replicate of one scene, each scored by the running maximum over the first $c$ policy calls. The first quarter of an episode is $c=13$ (primary; 1{,}190 pairs, 188 scenes, 10 tasks), mid-episode is $c=25$ (815 pairs, 151 scenes). Intervals are 95\,\% bootstraps over scenes within task; learned monitors are means of three training seeds. Before any result we fixed the samples, two primary comparisons ($\Delta$Fusion, $\Delta$Vision), a practical threshold $\delta=3$ points and a decision rule: an interval above zero supports a gain; one that contains zero and reaches $\delta$ is ``not enough evidence''; one whose upper end is below $\delta$, with all checks passed, means ``the gain is limited (below $\delta$)''; failed checks leave the question not judged. The plan and its change log are in the repository.
+
+\begin{table}[t]
+  \centering
+  \small
+  \setlength{\tabcolsep}{3pt}
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    Same-scene AUROC & First quarter & Mid-episode \\
+    \midrule
+    STAC-Single & 60.7 \ci{56.1}{65.0} & 75.5 \ci{70.8}{80.0} \\
+    SAFE-LSTM & 57.8 \ci{54.0}{61.5} & 69.4 \ci{64.9}{73.5} \\
+    STAC + SAFE-LSTM fusion & 60.0 \ci{55.4}{64.4} & 77.0 \ci{72.4}{81.5} \\
+    $\Delta$Fusion$^\star$ & $-0.6$ \ci{$-2.6$}{$+1.2$} & $+1.6$ \ci{$-0.2$}{$+3.3$} \\
+    Oracle (either right) & 78.5 \ci{75.4}{81.4} & 87.9 \ci{85.0}{90.8} \\
+    \midrule
+    M4 (A+P) & 58.8 \ci{54.9}{62.6} & 69.6 \ci{64.9}{74.0} \\
+    M6 (A+P+V$_0$) & 58.9 \ci{54.9}{62.7} & 63.1 \ci{58.8}{67.6} \\
+    M7 (A+P+V$_0$+V$_t$) & 57.1 \ci{53.2}{61.0} & 66.4 \ci{61.6}{71.0} \\
+    $\Delta$Vision$^\star$ (M7 $-$ M6) & $-1.9$ \ci{$-5.8$}{$+1.9$} & $+3.3$ \ci{$-1.1$}{$+7.5$} \\
+    $\Delta$Vision, shuffled labels & $-1.8$ \ci{$-5.3$}{$+1.7$} & -- \\
+    Visual swap on M7 & $-2.1$ \ci{$-5.3$}{$+1.2$} & $-11.8$ \ci{$-16.3$}{$-7.3$} \\
+    \midrule
+    \multicolumn{3}{@{}l}{Monitor cost per 25 calls (RTX 3090): M4 4.0\,ms, M6 14.1\,ms, M7 233.7\,ms} \\
+    \bottomrule
+  \end{tabular}}
+  \caption{Complementarity on same-scene pairs of the six-seed SmolVLA replicates (AUROC $\times$ 100; first quarter: $c=13$ calls, mid-episode: $c=25$). Intervals: 95\,\% bootstrap over scenes within task; learned monitors: mean of three training seeds. $^\star$Primary comparisons (first quarter), read by the pre-registered rule with $\delta=3$. Oracle: share of pairs on which STAC-Single or SAFE-LSTM is right. Swap: M7 with its images of calls $1..c{-}1$ taken from another replicate of the same scene, minus M7. The shuffled-label control was run in the first quarter only.}
+  \label{tab:comp}
+\end{table}
+
+\paragraph{Fusing two detectors.}
+STAC-Single and SAFE-LSTM~\cite{safe}, which reads the policy's hidden states, disagree on 38.6\,\% of the pairs in the first quarter, against 29.4\,\% between two training seeds of SAFE-LSTM (difference 9.1 \ci{6.3}{12.3} points): they are right on different pairs. Their errors are, however, positively correlated ($\phi=0.203$ \ci{0.145}{0.260}), and an oracle that is right when either is right reaches 78.5, below the 83.4 expected under independence. We turn both scores into percentiles of held-out validation rollouts and average them with equal weights. Fusion minus STAC-Single is $\Delta$Fusion $=-0.6$ \ci{$-2.6$}{$+1.2$} (97.5\,\%: \ci{$-2.9$}{$+1.4$}; Table~\ref{tab:comp}, Fig.~\ref{fig:comp}): \emph{the gain is limited (below $\delta$)}. Fusion fixes 31.7 pairs and breaks 38.0 (seed means); all three seeds are negative, and 6 tasks are negative, 3 positive and 1 zero. At mid-episode the difference is $+1.6$ \ci{$-0.2$}{$+3.3$}: not enough evidence. Fusing with ActProbe instead gives $+0.4$ \ci{$-0.9$}{$+1.7$}; max-fusion and learned weights (exploratory) are no better. Representative pairs, one per failure type, are in the repository (\texttt{docs/experiments/02\_rq2/cases.md}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig/fig_deltas.pdf}
+  \caption{Within-scene differences in same-scene AUROC (points) with 95\,\% intervals; the band is $\pm\delta$. Stars: the two primary comparisons (first quarter). Top: equal-weight percentile fusion minus STAC-Single. Middle: M7 (current frames) minus M6 (first frame repeated), same architecture and parameter count, for the LSTM, logistic regression and the LSTM trained on shuffled labels. Bottom: visual swap on M7 (swapped minus original).}
+  \label{fig:comp}
+\end{figure}
+
+\paragraph{Continued vision.}
+Seven SAFE-style LSTM monitors M1--M7 read, at each policy call, combinations of the executed action chunk (A), the proprioception (P) and frozen DINOv3 ViT-B/16~\cite{dinov3} features of the agent and wrist images of call 0 (V$_0$) or of the current call (V$_t$); the images were re-rendered by exact replay of the recorded rollouts (71{,}570 calls, all bit-exact). The primary pair is M6 (A+P+V$_0$, the first frame repeated) and M7 (A+P+V$_0$+V$_t$), with identical architecture and parameter count (954{,}241). $\Delta$Vision $=$ M7 $-$ M6 $=-1.9$ \ci{$-5.8$}{$+1.9$} (97.5\,\%: \ci{$-6.4$}{$+2.5$}): \emph{the gain is limited (below $\delta$)}, a verdict that holds only for the pre-registered LSTM in the first quarter. With shuffled training labels M7 $-$ M6 is $-1.8$ \ci{$-5.3$}{$+1.7$}, as large as $\Delta$Vision, so the point estimate may be a label-free offset of the running-maximum score (an observation made after the results; it does not change the verdict). Directions are not consistent: $+3.3$ \ci{$-1.1$}{$+7.5$} at mid-episode (not enough evidence on its own), $+0.8$ and $-0.4$ with logistic regression, 4 tasks positive and 6 negative. Under the stricter reading, in which inconsistent directions fail a check, the verdict would be ``not judged''; neither reading supports an improvement.
+The controls pass. Trained on shuffled labels, M7 and M6 score 48.2 \ci{45.3}{51.2} and 50.0 \ci{46.9}{53.0}. A linear probe on the image features detects that a tracked object is lifted by 2\,cm at 99.5 \ci{99.3}{99.6} (gate: 80) and at 96.4 \ci{95.6}{97.0} within strata of equal task and call index, best at zero label shift. A non-linear probe on proprioception alone, however, reaches 95.7 within strata (exploratory), so for this property image and proprioception are largely redundant (image $+0.7$ \ci{$+0.2$}{$+1.2$}).
+Replacing M7's images of calls $1..c{-}1$ by those of another replicate of the same scene changes its AUROC by $-11.8$ \ci{$-16.3$}{$-7.3$} at mid-episode and by $-2.1$ \ci{$-5.3$}{$+1.2$} in the first quarter: M7 demonstrably uses the current images at mid-episode only. Continued vision costs 233.7\,ms per 25 calls on an RTX 3090 against 14.1 for M6 and 4.0 for M4 without images, almost all of it image encoding. In the first quarter no setting of M1--M7 reaches the training-free STAC-Single (60.7).
+
+\paragraph{Reading.}
+Detectors do err on different rollouts, but neither fusing a hidden-state detector with the training-free action score nor feeding the monitor continued vision gave a gain of 3 points or more within a scene in the first quarter of an episode; at mid-episode both questions stay open. The vision test has a narrow scope: frozen pooled image features sampled at policy calls only, at most 25 calls, 1{,}920 training episodes per fold with image LSTMs that stop improving after 1--2 epochs, one policy in simulation, and the final outcome rather than the failure time as label.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{ActProbe on World-Action Models}
 \label{sec:wam}
 
@@ -373,18 +435,20 @@ The weak \pio{} checkpoint runs at 42\,\% success where 85\,\% is published, so 
 The WAM study has one qualifying model, 32 failures, and an arm that is not the released setting; a second seed of the official setting and Cosmos Policy on RoboCasa were prepared but not finished.
 One GPU of our server was found faulty during the project; every rollout and training that had run on it was re-run on a healthy GPU before the numbers in this report were computed.
 LEVELS is not established above the training-free baseline.
+The complementarity study (Sec.~\ref{sec:comp}) has one policy and one fusion partner, and its monitors see frozen pooled image features at policy calls only, for at most 25 calls, with 1{,}920 training episodes per fold. It predicts the final outcome, not the time of failure, and its vision verdict holds only for the pre-registered LSTM in the first quarter of an episode.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Conclusion}
 \label{sec:conclusion}
 
 The pooled early-detection AUROC of multi-task failure detectors mostly measures which tasks are hard. For ActProbe and for SAFE, a per-task lookup table explains most of the published score, and among rollouts of the same task neither is consistently above a training-free consistency score. A large part of what remains is the difficulty of the scene. A detector that keeps these levels apart is more even across tasks and slightly better, but not a new state of the art; and the same picture holds on a world-action model.
+Two further sources did not change this early in an episode. A hidden-state detector is right on other rollouts than the training-free score, yet neither fusing the two nor feeding the monitor continued vision gave a gain of 3 points or more within a scene in the first quarter; for vision this holds only for the pre-registered monitor (a stricter reading leaves it not judged), and the difference is as large as with shuffled labels. At mid-episode both questions stay open.
 
-We recommend three items for future failure-detection evaluations: (1) a lookup-table baseline next to every pooled number; (2) a same-task metric on rollouts that are still running, with task-level intervals; (3) where rollouts can be generated, a few replicates per scene and the within-scene part of any same-task score.
+We recommend four items for future failure-detection evaluations: (1) a lookup-table baseline next to every pooled number; (2) a same-task metric on rollouts that are still running, with task-level intervals; (3) where rollouts can be generated, a few replicates per scene and the within-scene part of any same-task score; (4) when a modality is added to a monitor, a comparison with the same model that sees the modality only at the first step, and a shuffled-label control.
 
 \paragraph{Code.} Code, result tables and the experiment ledger: \url{https://github.com/gclinian/actprobe-revisited}.
 
-\paragraph{Statement on AI assistance.} The experiments, analyses and a first draft of this text were produced with AI research agents under the authors' direction. Predictions were registered before results, and the numbers in the underlying reports were audited against the result files.
+\paragraph{Statement on AI assistance.} The experiments, analyses and a first draft of this text were produced with AI research agents under the authors' direction. Predictions were registered before results, and the numbers in the underlying reports were audited against the result files; the analysis plan of Sec.~\ref{sec:comp} was fixed before its results, and each of its results was recomputed by an independent agent.
 
 {
     \small
