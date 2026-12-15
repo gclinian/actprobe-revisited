@@ -285,7 +285,7 @@ float32 對存檔的 0.0019，等於 float16 在 [4, 8) 之間的捨入誤差上
 5. **沒有用 PCA**，正則化以 4 個訓練折的 leave-one-fold-out 選擇。
 6. **分層 AUROC 另外報了「任務 × 呼叫序號 × 測試折」版本**：這是看到 tc 的 0.381 之後才加的，用來說明那個數字的成因。主要的分層數字（任務 × 呼叫序號）沒有改動。
 7. **探索性**（看到結果之後才加，或不屬於 gate）：以 env step 平移的曲線、標籤變體、各任務 AUROC。
-8. **探索性，查核之後才加**：三個 HistGradientBoosting 對照（proprio_hgb、proprio_tc_hgb、proprio_tc_img_hgb，第 2 節）。它們不改動 gate 或主要表格，但推翻了前一版「判別主要來自影像」的解讀，該解讀已撤回。超參數網格的經過也要說明：第一次跑時 max_leaf_nodes 的網格是 {15, 63}，10 個（Probe，折）全部選到邊界值 63，所以在看到任何彙總結果之前（只看過各折選到的值與測試 AUROC），把網格擴大成 {15, 63, 255} 後全部重跑；目的是讓對照不受網格邊界限制。第一次的結果沒有保留。PCA 64 維是照查核的設定事先固定的，沒有調。
+8. **探索性，查核之後才加**：三個 HistGradientBoosting 對照（proprio_hgb、proprio_tc_hgb、proprio_tc_img_hgb，第 2 節）。它們不改動 gate 或主要表格，但推翻了前一版「判別主要來自影像」的解讀，該解讀已撤回。超參數網格的經過也要說明：第一次跑時 max_leaf_nodes 的網格是 {15, 63}，10 個（Probe，折）全部選到邊界值 63，所以在看到任何彙總結果之前（只看過各折選到的值與測試 AUROC），把網格擴大成 {15, 63, 255} 後全部重跑；目的是讓對照不受網格邊界限制。第一次的結果沒有保留。PCA 64 維是照查核的設定事先固定的，沒有調。擴大後的網格在 15 個（Probe，折）中仍有 4 個選到最大值 255（proprio_hgb 兩折、proprio_tc_img_hgb 兩折；proprio_tc_hgb 五折都是 63；見 `probe_auroc.csv` 的 `C_per_fold`），若 Proprioception 對照因此容量不足，它的 AUROC 只會被低估，所以「影像與 Proprioception 大致冗餘」的說法是保守的（反過來，proprio_tc_img_hgb 若容量不足，「在非線性 Proprioception 上加影像」的 +0.010 也可能被低估）。
 
 ## 9. 限制
 

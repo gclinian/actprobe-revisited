@@ -1,14 +1,19 @@
 # W5b：RQ3 影像組別、ΔVision、對照、Visual Swap 與成本
 
-## 結論（可直接引用）
+## 結論（引用第 2 點時必須整點引用，不可只取判讀而略去打亂標籤的偏移）
 
 1. **主要比較 ΔVision（M7 − M6，LSTM，主時點 c = 13，三個 seed 平均）= −0.019，95% CI [−0.058, +0.019]，97.5% CI [−0.064, +0.025]**（Same-scene AUROC，0–1 尺度，1,190 對、188 個場景）。區間包含 0，上界 0.019 低於實務門檻 δ = 0.03。
-2. 依預先約定第 7 節，這個區間對應「**增益有限（小於 δ）**」，但這一格要求「檢查全部通過」。Negative Control（修訂後標準）通過；Positive Control 由另一個 agent 平行執行，結果未知；Robustness 的方向**不一致**（三個 seed、兩種 Probe、十個任務、兩個時點的正負號都不同）。所以結論是**有條件的**：若 Positive Control 通過，結論是「持續影像在主時點的增益小於 δ」，而且只限於預先約定的 LSTM、c = 13 設定；若 Positive Control 未通過，則「暫不判定」。若把 Robustness 的方向不一致也算成「檢查未通過」（較嚴格的讀法），結論同樣是「暫不判定」。
-3. 打亂標籤後，M7 − M6 = −0.018 [−0.053, +0.017]，與真實標籤的 ΔVision（−0.019）幾乎相同。也就是說，主要比較的點估計和「完全沒有標籤資訊」時的差值一樣大。
-4. 訓練好的 M7 確實會用到當下的影像：把 V₁:ₜ 換成同場景另一次重複試驗的影像後，c = 25 的 AUROC 下降 0.118 [0.073, 0.163]（20 次全部下降）；c = 13 下降 0.021 [−0.012, +0.053]，區間包含 0。但用到影像並沒有讓 M7 在 c = 13 勝過只看第一張畫面的 M6。
-5. 成本：持續影像（M7）每次 Policy Call 多一次影像編碼，約 9.35 ms（RTX 3090），25 次呼叫共約 234 ms；M6 只在第 0 次呼叫編碼，25 次共約 14 ms；不用影像的 M4 約 4 ms。
+2. **判讀與必須一起引用的偏移（這一點不可拆開引用）。**
+   - 依預先約定第 7 節，結論是「**增益有限（小於 δ）**」。第 6 節的檢查：Reproduction、影像對齊、Negative Control（修訂後標準）、Positive Control 都通過；Robustness 的方向**不一致**（seed、Probe、任務、時點的正負號不同）。依更動紀錄 2，方向不一致時「分開呈現並限制推論」，所以這個結論**只適用於預先約定的 LSTM、主時點 c = 13**。
+   - 若採較嚴格的讀法（方向不一致算檢查未通過），結論會是「暫不判定」。兩種讀法都不支持「持續影像有改善」。
+   - **打亂標籤後 M7 − M6 = −0.018 [−0.053, +0.017]，和 ΔVision 的 −0.019 一樣大**。所以主要比較的點估計，可能只是 running max 分數一個與標籤無關的偏移。這是看到結果後的觀察，不改變判讀，但引用「增益小於 δ」時必須同時引用這一點。
+   - 方向分開呈現：c = 25 的 LSTM 是 +0.033 [−0.011, +0.075]，單獨看屬於「證據不足」；Logistic Regression 是 +0.008（c = 13）與 −0.004（c = 25）；c = 13 的十個任務 4 正 6 負。
+3. **Visual Swap 只在 c = 25 顯示 M7 用到當下影像。** 把 V₁:ₜ 換成同場景另一次重複試驗的影像後，c = 25 的 AUROC 變化 −0.118 [−0.163, −0.073]；c = 13 是 −0.021 [−0.053, +0.012]，區間包含 0，與 0 無法區分。「20 次 repeat 全部下降」用的是同一批模型與配對，不是獨立證據。在 c = 25 用到影像，也沒有讓 M7 勝過 M6 到可以下結論的程度（+0.033，區間包含 0）。
+4. 成本：持續影像（M7）每次 Policy Call 多一次影像編碼，約 9.35 ms（RTX 3090），25 次呼叫共約 234 ms；M6 只在第 0 次呼叫編碼，25 次共約 14 ms；不用影像的 M4 約 4 ms。
+5. 沒有任何 M1–M7 設定在同場景內高於免訓練的 STAC-Single（c = 13 為 0.607）。
+6. Positive Control 通過：影像特徵的線性 Probe 判斷「被追蹤物體被抬高 2 cm」，AUROC 0.995 [0.993, 0.996]，同任務、同呼叫序的分層內 0.964 [0.956, 0.970]。但非線性的 Proprioception Probe 在分層內也有 0.957，影像只多 +0.007 [0.002, 0.012]（探索性，見 [`../04_controls/positive_control.md`](../04_controls/positive_control.md)）。所以影像特徵確實讀得出物體狀態，但就這個性質而言，影像與 Proprioception 大致冗餘。
 
-單位：AUROC 與所有差值一律以 **0–1 尺度**表示（0.03 = 3 個百分點）。區間若未特別註明，是 95% percentile bootstrap，在各任務內以場景為單位重抽（[init]，主要區間）；[task] 是以任務為單位重抽。學習式模型的數字是三個 training seed 的平均（`comp.pairs`，同分容許 1e-6）。所有數字的來源檔都在 `complementarity/results/03_rq3_vision/`，下文以檔名標示。
+單位：AUROC 與所有差值一律以 **0–1 尺度**表示（0.03 = 3 個百分點）。區間若未特別註明，是 95% percentile bootstrap，在各任務內以場景為單位重抽（[init]，主要區間）；[task] 是以任務為單位重抽。學習式模型的數字是三個 training seed 的平均（`comp.pairs`，同分容許 1e-6）。除另有註明外，數字的來源檔都在 `complementarity/results/03_rq3_vision/`，下文以檔名標示；Positive Control 的數字（第 1 節第 6 點、第 9 節）來自 `complementarity/results/04_controls/probe_auroc.csv`、`probe_differences.csv`，每折訓練場景數來自 `complementarity/results/00_foundation_calib/counts.csv`。
 
 ## 1. 主要比較：ΔVision
 
@@ -41,8 +46,8 @@
 |---|---|---|---|
 | 支持改善 | 下界 > 0 | 下界 −0.058 | 否 |
 | 證據不足 | 包含 0 且上界 ≥ 0.03 | 上界 0.019 | 否 |
-| 增益有限 | 檢查全部通過且上界 < 0.03 | 上界 0.019 < 0.03；檢查見下表 | 取決於檢查 |
-| 暫不判定 | 檢查未通過 | 見下表 | 取決於檢查 |
+| 增益有限 | 檢查全部通過且上界 < 0.03 | 上界 0.019 < 0.03；檢查見下表 | **是**（Robustness 依更動紀錄 2 處理） |
+| 暫不判定 | 檢查未通過 | 見下表 | 否（較嚴格的讀法下為是，見下文） |
 
 各項檢查（預先約定第 6 節）：
 
@@ -50,11 +55,11 @@
 |---|---|---|
 | Reproduction | 通過 | W0，`docs/experiments/00_foundation/reproduction.md` |
 | 影像對齊 | 通過 | W2a，`docs/experiments/01_rendering/pilot.md`、`full_render.md` |
-| Positive Control | **未知**（另一個 agent 平行執行中） | — |
+| Positive Control | 通過：pooled 0.995 [0.993, 0.996] ≥ 0.80；分層 0.964 [0.956, 0.970]；影像已抽查。解讀已修正：非線性 Proprioception 分層 0.957，影像只多 +0.007 [0.002, 0.012]（探索性） | W6，`docs/experiments/04_controls/positive_control.md` |
 | Negative Control（更動紀錄 1 修訂後） | 通過 | 第 3 節 |
-| Robustness | **方向不一致** | 第 4 節 |
+| Robustness | **方向不一致**；依更動紀錄 2 分開呈現，推論只限 LSTM、c = 13 | 第 4 節 |
 
-結論：上界低於 δ，所以若檢查全部通過，結論是「增益有限（小於 δ）」。目前 Positive Control 未知，所以這個結論**以 Positive Control 通過為前提**。Robustness 一列的通過標準是「方向一致」，不一致時的處理是「分開呈現並限制推論」。我依這個處理把各方向分開列在第 4 節，並把結論限制在主時點的 LSTM 設定。較嚴格的讀法是把方向不一致視為「檢查未通過」，那麼結論是「暫不判定」。兩種讀法都不會得到「影像有幫助」的結論。我沒有在兩者之間選擇較有利的一種，請團隊在報告中擇一並註明。
+結論：上界低於 δ，檢查全部通過，所以結論是「**增益有限（小於 δ）**」。Robustness 一列的做法是「方向一致；不一致時分開呈現並限制推論」。依預先約定的更動紀錄 2（結果已知後記錄的讀法，不是新規則），各方向分開列在第 4 節，結論只適用於預先約定的 LSTM、主時點 c = 13。較嚴格的讀法把方向不一致視為「檢查未通過」，結論會是「暫不判定」。兩種讀法都不支持「持續影像有改善」。引用這個結論時，必須同時引用第 3 節的觀察：打亂標籤後 M7 − M6 = −0.018 [−0.053, +0.017]，與 ΔVision 一樣大。
 
 97.5% 區間 [−0.064, +0.025] 的上界也低於 δ。沒有任何正面結果，所以不需要 Holm 校正的整體顯著性主張。
 
@@ -81,16 +86,20 @@
 
 做法：每個 fold 的訓練與驗證場景，其標籤在任務內打亂（亂數 `default_rng([20261217, fold, seed])`），M6 與 M7 用同一組打亂標籤；c = 13、五折、三個 seed，其餘設定與正式訓練完全相同；測試用真實標籤。另加 10 個打亂 seed（3–12）。
 
-來源：`negctl_summary.csv`（由 `auroc_negctl_M6M7*.csv`、`contrasts_negctl_M6M7*.csv` 整理）、`aggdiag_negctl_M6M7*.csv`。
+來源：`negctl_summary.csv`（由 `auroc_negctl_M6M7*.csv`、`contrasts_negctl_M6M7*.csv` 整理）、`aggdiag_negctl_M6M7*.csv`；同初始化 seed 相減的列來自 `delta_vision_negctl_M6M7.csv`、`delta_vision_negctl_M6M7_extra.csv`（`paired_seed*` 欄）。
+
+「各 seed」欄的定義：AUROC 列是各 training seed 自己的 AUROC。差值列有兩種定義，分開列出：(a) **M7 第 s 個 seed − M6 三個（或十個）seed 的平均**（`contrasts_negctl_*.csv` 的 `seed*` 欄）；(b) **同初始化 seed 相減**，M7 第 s 個 seed − M6 第 s 個 seed，兩者用同一組打亂標籤（第 2 節）。兩種定義的 seed 平均相同，95% 區間也相同（都是同一組重抽樣本上的 seed 平均差）。
 
 | 項目 | Same-scene AUROC 或差值 | 95% [init] | 97.5% [init] | 95% [task] | 各 seed |
 |---|---|---|---|---|---|
 | M7 打亂，seed 0–2 | 0.482 | [0.453, 0.512] | [0.449, 0.515] | [0.451, 0.508] | 0.490 / 0.463 / 0.493 |
 | M6 打亂，seed 0–2 | 0.500 | [0.469, 0.530] | [0.465, 0.536] | [0.452, 0.559] | 0.506 / 0.482 / 0.513 |
-| **M7 − M6 打亂，seed 0–2** | **−0.018** | **[−0.053, +0.017]** | [−0.057, +0.022] | [−0.084, +0.031] | −0.010 / −0.038 / −0.007 |
+| **M7 − M6 打亂，seed 0–2** | **−0.018** | **[−0.053, +0.017]** | [−0.057, +0.022] | [−0.084, +0.031] | (a) −0.010 / −0.038 / −0.007 |
+| 同上，同初始化 seed 相減 | −0.018 | [−0.053, +0.017] | [−0.057, +0.022] | [−0.084, +0.031] | (b) −0.016 / −0.019 / −0.020（3 個都 < 0） |
 | M7 打亂，seed 3–12（探索性加做） | 0.488 | [0.469, 0.507] | [0.467, 0.510] | [0.470, 0.503] | 0.455–0.527 |
 | M6 打亂，seed 3–12 | 0.502 | [0.480, 0.524] | [0.477, 0.527] | [0.484, 0.520] | 0.472–0.532 |
-| M7 − M6 打亂，seed 3–12 | −0.014 | [−0.035, +0.008] | [−0.038, +0.010] | [−0.031, +0.000] | 10 個中 6 個 < 0 |
+| M7 − M6 打亂，seed 3–12 | −0.014 | [−0.035, +0.008] | [−0.038, +0.010] | [−0.031, +0.000] | (a) 10 個中 6 個 < 0 |
+| 同上，同初始化 seed 相減 | −0.014 | [−0.035, +0.008] | [−0.038, +0.010] | [−0.031, +0.000] | (b) 10 個中 7 個 < 0（−0.066 到 +0.028） |
 
 判定（seed 0–2 是預先指定的版本）：
 
@@ -112,7 +121,7 @@
 
 一個要註明的觀察：M6 打亂標籤、改用逐次平均時，3 個 seed 的區間 [0.514, 0.585] 整個高於 0.5。這不是預先約定的計分方式，也不在通過標準內。10 個額外 seed 的同一個數字是 0.520 [0.495, 0.544]，區間包含 0.5，沒有重現。M6 不讀 Vt，所以這也不是影像路徑的洩漏。一個可能的來源（未驗證）：部分任務在第 0 次呼叫時物體仍在移動，同一場景的重複試驗 V₀ 不完全相同（`vis_v0_spread_by_task.csv`；見第 9 節），隨機函數對 V₀ 的差異會產生每個 episode 固定的偏移。
 
-**與主要比較的關係（描述性）**：打亂後的 M7 − M6（−0.018）與真實標籤的 ΔVision（−0.019）幾乎相同。所以在這個架構與 running max 計分下，即使標籤沒有任何資訊，M7 也傾向略低於 M6。這不改變第 1 節的判讀，但讀者不應把 −0.019 解讀成「影像有害」。
+**與主要比較的關係（描述性，看到結果後的觀察）**：打亂後的 M7 − M6（−0.018）與真實標籤的 ΔVision（−0.019）幾乎相同；同初始化 seed 相減時三個 seed 都是負的（−0.016 / −0.019 / −0.020）。所以在這個架構與 running max 計分下，即使標籤沒有任何資訊，M7 也傾向略低於 M6。這不改變第 1 節的判讀，但引用「增益小於 δ」時必須同時引用這一點，讀者也不應把 −0.019 解讀成「影像有害」。
 
 ## 4. Robustness：方向（預先約定第 6 節）
 
@@ -126,7 +135,7 @@
 | 十個任務（LSTM，c = 13） | 4 正 6 負（配對數 447 對 743） | 否 |
 | 兩個時點（LSTM，次要） | c = 13 −0.019；c = 25 +0.033 | 否 |
 
-方向不一致，因此依規則分開呈現（下表與第 5 節），並把結論限制在「主時點、預先約定的 LSTM」。不能推論為「影像在任何時點、任何 Probe 都沒有幫助」。
+方向不一致，因此依規則與更動紀錄 2 分開呈現（下表與第 5 節），並把結論限制在「主時點、預先約定的 LSTM」。不能推論為「影像在任何時點、任何 Probe 都沒有幫助」。較嚴格的讀法（方向不一致算檢查未通過，結論「暫不判定」）只在第 1 節提一次；兩種讀法都不支持改善。
 
 各任務的 ΔVision（三個 seed 平均的配對比例差；各任務配對很少，只看方向，不附區間）：
 
@@ -198,7 +207,7 @@
 | 13 | LR | M3 − M1 | +0.024 | [−0.024, +0.077] | | [−0.007, +0.058] |
 | 25 | LR | M3 − M1 | 0.000 | [−0.047, +0.043] | | [−0.045, +0.040] |
 
-M5 − M1、M4 − M1 在兩種 Probe 之間方向相反（LSTM 負、LR 正），依第 6 節分開呈現，不做結論。M4 − M1 的數字與 W5a 相同。
+兩種 Probe 之間方向相反（LSTM 負、LR 正）的情形：M5 − M1 在 c = 13 與 c = 25 都是；M4 − M1 只在 c = 25（LSTM −0.032、LR +0.021），c = 13 時兩種 Probe 都是正的（LSTM +0.003、LR +0.013）。依第 6 節分開呈現，不做結論。M4 − M1 的數字與 W5a 相同。
 
 ### 5.3 M7、M6 對 RQ1 的監控器
 
@@ -267,7 +276,13 @@ M5 − M1、M4 − M1 在兩種 Probe 之間方向相反（LSTM 負、LR 正）�
 
 全部 3,000 筆 episode 中沒有合格 donor 的：c = 13 為 0 筆，c = 25 為 72 筆（都不在配對中，保留自己的序列）。重新計分的原始分數與存檔分數最大差 1.8e-7（M7），小於同分容許值 1e-6。
 
-讀法：M6 對照完全沒有變化，表示 swap 程式只動到 Vt。M7 在 c = 25 時明顯依賴自己的當次畫面：換成同場景另一次試驗的畫面後，AUROC 從 0.664 掉到 0.546，低於 M6 的 0.631。c = 13 的下降較小，區間包含 0。swap 會製造不自然的動作與影像組合，所以這只是輔助解釋，不能當成「影像的增益」。它說明 M7 確實在用 V₁:ₜ，但在 c = 13 沒有因此勝過 M6。
+讀法：
+
+- **M6 對照只檢查接線。** M6 的 Vt 欄位來源是 V₀，程式只在來源為 Vt 的欄位使用 donor，所以 M6 的變化依程式結構必定為 0。它只能抓到「欄位來源接錯」這類錯誤，不是對 swap 結果的獨立驗證；獨立重算見查核文件 `docs/experiments/05_audit/w3_rq3_vision.md` 第 6 節。
+- **c = 25**：M7 明顯依賴自己的當次畫面。換成同場景另一次試驗的畫面後，AUROC 從 0.664 掉到 0.546，變化 −0.118 [−0.163, −0.073]，低於 M6 的 0.631。
+- **c = 13**：變化 −0.021 [−0.053, +0.012]，區間包含 0，與 0 無法區分。所以在主時點，不能說 M7 的 AUROC 依賴當次畫面。
+- 「20 次 repeat 全部下降」：20 次用的是同一批模型、同一批配對，只有 donor 不同，彼此不是獨立證據，不能當成額外的顯著性。
+- swap 會製造不自然的動作與影像組合，所以這只是輔助解釋，不能當成「影像的增益」。
 
 ## 7. 成本：持續影像的每次呼叫延遲
 
@@ -322,17 +337,21 @@ c = 13 的標準化版本 0.382 [0.336, 0.431] 與查核者的數字相同。描
 - **第 0 次呼叫時物體仍在移動**：`docs/experiments/01_rendering/full_render.md` 記錄任務 0、1、7 在第 0 次呼叫時物體仍在掉落（這是 Policy 實際看到的畫面）。另外，同一場景的重複試驗，第 0 次呼叫的影像特徵在 KITCHEN_SCENE3、4、6、8 與 STUDY_SCENE1 不完全相同（場景內最大 cosine 距離 0.006–0.048，場景間中位數 0.031–0.075；`vis_v0_spread_by_task.csv`），其他任務只有浮點誤差等級的差異（≤ 2e-7）。所以在這些任務中，V₀ 本身可能已帶有一點和結果有關的資訊，M6 與 M7 都看得到。
 - **架構**：有影像輸入的 LSTM 在 1、2 個 epoch 後就停止改善（第 2 節），c = 25 時低於只看動作的 M1；同樣的輸入用 LR 則沒有這個落差。主要比較的結論只適用於預先約定的這個 LSTM 架構與訓練預算，不能推廣成「影像特徵沒有資訊」。
 - **打亂標籤時 M7 − M6 的偏移**：打亂標籤後 M7 − M6 約 −0.014 到 −0.018（區間包含 0），和主要比較的點估計同一個量級（第 3 節）。
-- **Positive Control 未知**：影像特徵能否判斷物體被拿起，由另一個 agent 平行檢查；第 1 節的結論以它通過為前提。
+- **訓練資料量**：每折 320 個訓練場景 × 6 個 seed = 1,920 筆 episode（每折 100 個測試場景，其餘 400 個場景的 20% 留作驗證；預先約定 5.3），而有影像輸入的 LSTM 在 1、2 個 epoch 後就停止改善。
+- **Positive Control 通過，但影像與 Proprioception 大致冗餘**：影像特徵讀得出「物體被抬高」（分層 0.964 [0.956, 0.970]），但非線性 Proprioception 在分層內也有 0.957，影像只多 +0.007 [0.002, 0.012]（探索性；`docs/experiments/04_controls/positive_control.md`）。這說明影像組別沒有增益不能歸因於「特徵沒抓到東西」或「特徵與狀態錯位」，但也不證明特徵含有預測最終成敗所需的資訊。
+- **一個 Policy、一個模擬環境**：只有 SmolVLA 在 LIBERO-10。
 
 ## 10. 偏離、事後加做與注意事項
 
 1. Visual Swap 改成不換第 0 次呼叫（照預先約定的 V₁:ₜ；W5a 程式原本也換第 0 次）。修改在任何影像結果產生之前完成。
 2. Negative Control 依更動紀錄 1：M6 與 M7 都做，同一組打亂標籤。另加 10 個打亂 seed（任務要求「若成本低就做」）。
-3. 加做的 M6 Visual Swap 是程式檢查（應為 0），不是預先約定的分析。
+3. 加做的 M6 Visual Swap 是程式檢查（依程式結構必定為 0，只檢查欄位接線），不是預先約定的分析。
 4. 探索性分析（第 8 節）與逐次平均的診斷（第 3 節 (iv)）都不影響任何判讀。
 5. 成本表中 M6 的監控器延遲取 M7 的量測值（同一個網路）；沒有重新量測。
 6. 沒有刪除任何模型或分數檔（沒有執行 `prune`），稽核者可以直接讀取。
 7. GPU：主要訓練、兩次打亂標籤訓練都在 server B 的 GPU 1（RTX 3090）；兩次 Visual Swap 在 server D 的 GPU 0（RTX 4090）。每次啟動前都跑了 `gpu_status.sh` 並用它挑的 GPU。Swap 的分數在 4090 上重新計算原始分數，與 3090 上存的分數最大差 1.8e-7（M7）、2.4e-7（c = 13 的 M6）、3.6e-7（c = 25 的 M6），都小於同分容許值。
+8. 打亂標籤表中「同初始化 seed 相減」的兩列，是獨立查核（`docs/experiments/05_audit/w3_rq3_vision.md` 第 8 節第 6 點）之後補的（W8b）：用 `rq3_eval.py vision` 對打亂標籤的 run 從存檔的分數檔重算（`comp.pairs`），只寫新檔 `delta_vision*_negctl_M6M7*.csv`，沒有改動任何既有結果檔；為此 `vision` 只在 `--run main` 時把 c = 13 LSTM 的 M7 − M6 標成 PRIMARY，打亂標籤的 run 標成 negative control。數字與查核者的 −0.016 / −0.019 / −0.020 相同。
+9. 定稿（W8b，2026-12-16）：依查核的 7 個 minor 點修改第 1、3、4、5.2、6、9 節的文字，並把 Positive Control 的結果與更動紀錄 2 的讀法寫入。主要比較的數字沒有任何改變。
 
 磁碟：`$COMP_WORK/rq3` 從 495 MB 增加到 5.1 GB（預算 6 GB）：影像特徵快取 440 MB，`runs/` 4.4 GB（包含所有格點的權重，未刪除），`scores/` 174 MB。
 
@@ -362,6 +381,9 @@ S=3,4,5,6,7,8,9,10,11,12
 $P complementarity/scripts/rq3_eval.py report --run negctl_M6M7_extra --groups M6,M7 --probes lstm --cutoffs 13 --seeds $S --contrasts M7-M6 --label exploratory_negative_control_extra_seeds --reference "" --out $O
 $P complementarity/scripts/rq3_eval.py aggdiag --run negctl_M6M7_extra --groups M6,M7 --cutoffs 13 --seeds $S --out $O
 $P complementarity/scripts/rq3_eval.py negsummary --runs negctl_M6M7,negctl_M6M7_extra --out $O
+# 同初始化 seed 相減的打亂標籤 M7 − M6（W8b 補上，只寫新檔）
+$P complementarity/scripts/rq3_eval.py vision --run negctl_M6M7 --probes lstm --cutoffs 13 --contrasts M7-M6 --out $O
+$P complementarity/scripts/rq3_eval.py vision --run negctl_M6M7_extra --probes lstm --cutoffs 13 --contrasts M7-M6 --out $O
 $P complementarity/scripts/rq3_eval.py swap --run main --group M7 --probe lstm --cutoffs 13,25 --out $O
 $P complementarity/scripts/rq3_eval.py swap --run main --group M6 --probe lstm --cutoffs 13,25 --out $O
 $P complementarity/scripts/rq3_eval.py cost --run main --encoder-json $COMP_WORK/out/01_encoder/latency_dinov3_vitb16_rtx3090.json \
@@ -379,5 +401,7 @@ $P complementarity/scripts/rq3_figures.py --res $O --out $O/figures
 
 - `complementarity/figures/03_rq3/fig_rq3_auroc.{pdf,png}`：M1–M7 在兩個時點的 Same-scene AUROC（LSTM 實心圓、LR 空心方塊，95% [init] 區間），灰色虛線與灰帶是 STAC-Single 的點估計與 95% [init] 區間，淡藍底色標出 M6、M7。
 - `complementarity/figures/03_rq3/fig_rq3_delta.{pdf,png}`：差值的 forest plot（主要比較、次要的 M7 − M6、M5 − M1、打亂標籤的 M7 − M6、M7 與 M6 的 Visual Swap 效果），灰帶是 ±δ = ±0.03。
+
+- `complementarity/figures/05_summary/fig_deltas.{pdf,png}`：報告與海報用的總結 forest plot（單位是 AUROC 點數，×100），含 ΔFusion、ΔVision 與 Visual Swap；數字與來源列在 `complementarity/results/05_summary/fig_deltas_values.csv`，程式 `complementarity/scripts/summary_figures.py`。
 
 配色為 Okabe-Ito（色盲友善），每個檔案小於 500 KB。
