@@ -16,6 +16,14 @@ Writes to $COMP_WORK/out/02_rq2/:
   sanity.csv, sanity.json C7: percentile transform alone, self-fusion, integer-lattice check, leak counts
   decision.json           D1: section 7 applied to Delta-Fusion
 
+  --robustness            only the robustness check of pre-registration section 6 (added after the audit; the files
+                          above are not rewritten):
+  fusion_per_task.csv     every fusion minus STAC-Single per task, c = 13 and 25, calibration val: pairs, cells,
+                          point, per-seed values, init 95 % interval (within-task cell resampling, comp.pairs);
+                          interval_reported = False when the task has fewer than MIN_CELLS_CI cells
+  fusion_per_seed.csv     every fusion minus STAC-Single, all pairs, per training seed and seed mean, with the
+                          sign of each value and the number of tasks with a positive / negative / zero point
+
 Scores: STAC-Single from results/rep/calls.npz (comp.data); learned detectors from $COMP_WORK/calib/scores_<det>_allfolds.npz,
 every episode scored by the model of its test fold; calibration = validation part of that fold, episodes running at c
 (comp.fusion). Tie tolerance: raw STAC-Single exact; raw learned 1e-6; percentile and fused scores 1e-9 (lattice
@@ -46,6 +54,7 @@ FUSIONS = {  # name -> members
 }
 PRIMARY = ("STAC-Single + SAFE-LSTM", "stac_single", 13, "val")
 W_GRID = np.round(np.arange(0, 1.0001, 0.05), 2)
+MIN_CELLS_CI = 10  # robustness table: init interval reported only for tasks with at least this many cells
 
 
 def out_dir() -> Path:
@@ -286,5 +295,40 @@ def main():
     print(f"wrote {od} in {time.time() - t0:.0f} s")
 
 
+def robustness():
+    """Pre-registration section 6 (Robustness): direction of fusion - STAC-Single across seeds and tasks."""
+    od = out_dir()
+    rows_task, rows_seed = [], []
+    for c in CUTS:
+        P = CP.build_pairs(c)
+        stac = raw_scores("stac_single", c)
+        pct = {d: FU.percentiles(d, c, "val") for d in FU.DETS}
+        for name, members in FUSIONS.items():
+            fd = FU.as_dicts(fuse(pct, members))
+            full = CP.difference(fd, stac, P, tol_a=FU.TOL_PCT, tol_b=FU.TOL_RAW["stac_single"])
+            signs = []
+            for t in sorted(set(P.task)):
+                Q = P.subset(P.task == t)
+                d = CP.difference(fd, stac, Q, tol_a=FU.TOL_PCT, tol_b=FU.TOL_RAW["stac_single"])
+                ok = Q.n_cells >= MIN_CELLS_CI
+                signs.append(np.sign(round(d.point, 12)))
+                rows_task.append(dict(c=c, fusion=name, minus="STAC-Single", task=t, n_pairs=Q.n_pairs,
+                                      n_cells=Q.n_cells, point=d.point, seed0=d.per_seed[0], seed1=d.per_seed[1],
+                                      seed2=d.per_seed[2], init_lo=d.lo("init"), init_hi=d.hi("init"),
+                                      interval_reported=ok, n_seeds_negative=int(sum(x < 0 for x in d.per_seed)),
+                                      n_seeds_positive=int(sum(x > 0 for x in d.per_seed))))
+            for s_, x in [*enumerate(full.per_seed), ("mean", full.point)]:
+                rows_seed.append(dict(c=c, fusion=name, minus="STAC-Single", seed=s_, value=x,
+                                      sign=int(np.sign(round(x, 12))), init_lo=full.lo("init") if s_ == "mean" else None,
+                                      init_hi=full.hi("init") if s_ == "mean" else None,
+                                      n_tasks_positive=int(sum(v > 0 for v in signs)),
+                                      n_tasks_negative=int(sum(v < 0 for v in signs)),
+                                      n_tasks_zero=int(sum(v == 0 for v in signs))))
+    pd.DataFrame(rows_task).to_csv(od / "fusion_per_task.csv", index=False)
+    pd.DataFrame(rows_seed).to_csv(od / "fusion_per_seed.csv", index=False)
+    print(pd.DataFrame(rows_seed).to_string())
+    print(pd.DataFrame(rows_task).to_string())
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(robustness() if "--robustness" in sys.argv[1:] else main())
