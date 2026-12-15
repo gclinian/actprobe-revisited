@@ -66,7 +66,9 @@ def paths():
     aud = R / "results/own/audit"
     return dict(root=R, aud=aud, ds=aud / "dataset", folds=aud / "folds" / SETTING, runs=aud / "runs" / SETTING,
                 rep=R / "results/rep", cache=R / "results/rep_probes/cache",
-                camp={1: R / "data/smolvla_nominal/campaign1", 2: R / "data/smolvla_nominal/campaign2"},
+                # VALID sets only (episodes re-run on a healthy GPU); the plain campaign1 / campaign2 directories hold
+                # the original episodes, partly produced on the faulty GPU, and must not be read
+                camp={1: R / "data/smolvla_nominal/campaign1_valid", 2: R / "data/smolvla_nominal/campaign2_valid"},
                 actprobe=R / "third_party/actprobe")
 
 
@@ -299,6 +301,7 @@ def campaign_files():
             if r.get("error") or r.get("success") is None or not r.get("file"):
                 continue
             if r["bench"] == "libero_10":
+                assert str(r.get("gpu")) == "1", (r["key"], r.get("gpu"))   # valid-set episodes only
                 f[r["key"]] = P["camp"][camp] / r["file"]
     return f
 
@@ -330,7 +333,7 @@ def load_hidden(eps, log=print):
             with np.load(files[e["key"]], allow_pickle=False) as z:
                 em = np.asarray(z["emb"])
                 mj = json.loads(str(z["meta_json"]))
-            assert em.shape[0] == L, (e["key"], em.shape)
+            assert em.shape[0] == L, (e["key"], em.shape, "n_calls differs from results/rep")
             assert mj.get("instruction") == e["instruction"], e["key"]
             x = em[:, 0, :3].astype(np.float16).reshape(L, -1)
         H[pos:pos + L] = x
