@@ -8,6 +8,8 @@
   $COMP_PY -B complementarity/scripts/rq3_eval.py aggdiag --run negctl_M4 --groups M4 --cutoffs 13 --out <dir>   # exploratory
   $COMP_PY -B complementarity/scripts/rq3_eval.py vision --run main --probes lstm,lr --cutoffs 13,25 --contrasts M7-M6,M5-M1,M4-M1 --out <dir>
   $COMP_PY -B complementarity/scripts/rq3_eval.py negsummary --runs negctl_M6M7,negctl_M6M7_extra --out <dir>
+  $COMP_PY -B complementarity/scripts/rq3_eval.py vision --run negctl_M6M7 --probes lstm --cutoffs 13 --contrasts M7-M6 \
+      --out <dir>     # seed-paired shuffled M7 - M6 (new files delta_vision*_negctl_M6M7.csv)
   $COMP_PY -B complementarity/scripts/rq3_eval.py explore --run main --cutoffs 13,25 --out <dir>       # exploratory
   $COMP_PY -B complementarity/scripts/rq3_eval.py cost --run main --encoder-json <enc.json> --monitor-json <mon.json> --out <dir>
 
@@ -328,17 +330,22 @@ def cmd_vision(a):
                 B_ = _seed_list(a, probe, gb, c)
                 d = CP.difference(A_, B_, P, tol_a=TOL, tol_b=TOL)
                 MA, MB = CP.pair_value_matrix(A_, P, TOL), CP.pair_value_matrix(B_, P, TOL)
-                primary = (con == "M7-M6" and probe == "lstm" and c == 13)
+                # the primary comparison exists only for the real-label run; on a shuffled-label run the same
+                # contrast is a negative-control check (seed-paired row of the negative-control table)
+                primary = (con == "M7-M6" and probe == "lstm" and c == 13 and a.run == "main")
+                negctl = a.run.startswith("negctl")
                 r = dict(run=a.run, contrast=f"{ga} - {gb}", probe=probe, c=c,
-                         role="PRIMARY" if primary else "secondary", **d.row())
+                         role="PRIMARY" if primary else ("negative control" if negctl else "secondary"), **d.row())
                 # seed-paired: seed s of A minus seed s of B (same init seed for every group, see rq3_train.seed_int)
                 if MA.shape[0] == MB.shape[0] and MA.shape[0] > 1:
                     for i in range(MA.shape[0]):
                         r[f"paired_seed{i}"] = float((MA[i] - MB[i]).mean())
                 r["auroc_a"] = float(MA.mean())
                 r["auroc_b"] = float(MB.mean())
-                r["rule7_reading"] = verdict_rule7(d.lo("init"), d.hi("init"), None)
-                r["rule7_applies"] = "yes (primary)" if primary else "no (secondary; reading shown for orientation)"
+                r["rule7_reading"] = "-" if negctl else verdict_rule7(d.lo("init"), d.hi("init"), None)
+                r["rule7_applies"] = ("yes (primary)" if primary else
+                                      "no (shuffled labels: negative control, not a comparison)" if negctl else
+                                      "no (secondary; reading shown for orientation)")
                 rows.append(r)
                 diff = MA.mean(0) - MB.mean(0)
                 pt = CP.per_task(diff, P)
