@@ -153,7 +153,8 @@ def cmd_report(a):
                     trow.append(dict(run=a.run, probe=probe, group=g, c=c, task=r.task, n_pairs=r.n_pairs,
                                      n_cells=r.n_cells, auroc_seed_mean=r.share,
                                      **{f"seed{i}": float(M[i, m].mean()) for i in range(M.shape[0])}))
-                cfgs, cnt = np.unique(o["config"].astype(str), return_counts=True)
+                chosen = o["config"].astype(str) if probe == "lstm" else np.array([f"C={m['C']:g}" for m in o["meta"]])
+                cfgs, cnt = np.unique(chosen, return_counts=True)
                 for k, n in zip(cfgs, cnt):
                     grow.append(dict(run=a.run, probe=probe, group=g, c=c, config=k, n_chosen=int(n),
                                      n_models=int(o["config"].size)))
