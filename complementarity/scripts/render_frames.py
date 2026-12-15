@@ -16,9 +16,17 @@ Output contract (read by the feature extraction step; do not change):
   $COMP_WORK/frames/errors.jsonl              one line per failed attempt (the episode is retried on restart)
 Restart-safe: an episode whose npz exists is skipped (a missing manifest line is re-created from the file).
 
-Each episode also re-checks itself: the proprioception reproduced together with the images must match the recorded
-call_state (max |position diff| is stored in the manifest; an episode above --tol is recorded as an error and no
-frame file is written).
+Each episode also re-checks itself, and an episode that fails a check is recorded in errors.jsonl and gets NO frame
+file:
+  * exact replay: the open-loop replay must reproduce every recorded simulator state (max |qpos diff| over the
+    replayed steps <= --exact_tol, default 1e-6) and must never need re-anchoring (n_anchored == 0). The replay is
+    bit-exact only on a host whose CPU physics matches the rollout host's; on another host small floating-point
+    differences can grow through contacts, the renderer re-anchors, and the images then differ from what the policy
+    saw by up to tens of grey levels although the proprioception still matches to ~1e-6 (independent audit, see
+    docs/experiments/01_rendering/pilot.md). Such episodes are refused here (error reason "replay_not_exact") and
+    must be rendered on a host where the replay is exact (run render_pilot_checks.py drift there first).
+  * proprioception: the proprioception reproduced together with the images must match the recorded call_state
+    (max |position diff| <= --tol, default 1e-4; stored in the manifest).
 """
 from __future__ import annotations
 
@@ -98,8 +106,15 @@ def _work(ep: dict) -> dict:
         t1 = time.time()
         out = _RENDERER.render_episode(z)
         d = out["diag"]
+        if d["n_anchored"] > 0 or not d["track_qpos_err_max"] <= ep["exact_tol"]:
+            return dict(key=ep["key"], status="error", reason="replay_not_exact", diag=d,
+                        error=f"replay_not_exact: n_anchored={d['n_anchored']} "
+                              f"track_qpos_err_max={d['track_qpos_err_max']:.3g} (exact_tol {ep['exact_tol']:g})",
+                        pid=os.getpid(), t_end=time.time())
         if not (d["pos_err_max"] <= ep["tol"] and d["grip_err_max"] <= ep["tol"]):
-            raise RuntimeError(f"reproduced proprioception differs from call_state: {d}")
+            return dict(key=ep["key"], status="error", reason="proprio_mismatch", diag=d,
+                        error=f"reproduced proprioception differs from call_state: {d}", pid=os.getpid(),
+                        t_end=time.time())
         t2 = time.time()
         dst = frame_path(ep["stem"])
         tmp = dst.with_name(f"{ep['stem']}.tmp{os.getpid()}.npz")
@@ -114,7 +129,8 @@ def _work(ep: dict) -> dict:
                     sample_substeps=d["sample_substeps"], load_s=t1 - t0, render_s=t2 - t1, write_s=time.time() - t2,
                     bytes=dst.stat().st_size, pid=os.getpid(), t_end=time.time())
     except Exception:
-        return dict(key=ep["key"], status="error", error=traceback.format_exc(), pid=os.getpid(), t_end=time.time())
+        return dict(key=ep["key"], status="error", reason="exception", error=traceback.format_exc(), pid=os.getpid(),
+                    t_end=time.time())
 
 
 def _init_worker():
@@ -131,6 +147,17 @@ def status(args):
     print(f"frames dir: $COMP_WORK/frames")
     print(f"L10 episodes with frames: {done} / {len(eps)}   manifest lines: {len(man)}   error records: {len(errs)}")
     print(f"npz on disk: {nbytes / 1e9:.2f} GB   COMPLETE: {(FRAMES / 'COMPLETE').exists()}   STOP: {(FRAMES / 'STOP').exists()}")
+    missing = {e["key"] for e in eps if not frame_path(e["stem"]).exists()}
+    last = {}
+    for r in errs:
+        last[r["key"]] = r.get("reason", "exception")
+    by = {}
+    for k, why in last.items():
+        if k in missing:
+            by[why] = by.get(why, 0) + 1
+    if by:
+        print("missing episodes by reason of their last error: " + ", ".join(f"{k} {v}" for k, v in sorted(by.items()))
+              + "   (replay_not_exact: re-render on a host where render_pilot_checks.py drift reports 0 anchors)")
     if man:
         r = [m.get("render_s", 0) + m.get("load_s", 0) + m.get("write_s", 0) for m in man[-50:]]
         print(f"last {len(r)} episodes: mean {np.mean(r):.1f} s per episode per worker; "
@@ -143,6 +170,9 @@ def main():
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--limit", type=int, default=0, help="only the first N episodes of the set (testing)")
     ap.add_argument("--tol", type=float, default=1e-4, help="max |reproduced - recorded| proprioception (m / qpos)")
+    ap.add_argument("--exact_tol", type=float, default=1e-6,
+                    help="max |replayed - recorded| qpos over the replay; above it, or if the replay had to re-anchor, "
+                         "the episode is refused (replay_not_exact)")
     ap.add_argument("--status", action="store_true")
     args = ap.parse_args()
     FRAMES.mkdir(parents=True, exist_ok=True)
@@ -163,7 +193,7 @@ def main():
                 append_jsonl(FRAMES / "manifest.jsonl", dict(key=e["key"], status="done", stem=e["stem"], n=n,
                                                              recovered=True, t_end=time.time()))
             continue
-        todo.append(dict(e, tol=args.tol))
+        todo.append(dict(e, tol=args.tol, exact_tol=args.exact_tol))
     print(f"[{time.strftime('%H:%M:%S')}] set {args.set}: {len(eps)} episodes, {len(eps) - len(todo)} already done, "
           f"{len(todo)} to render with {args.workers} workers on GPU {os.environ['CUDA_VISIBLE_DEVICES']}", flush=True)
     t0 = time.time()
@@ -179,7 +209,7 @@ def main():
                 elif res["status"] == "error":
                     append_jsonl(FRAMES / "errors.jsonl", res)
                     n_err += 1
-                    print(f"ERROR {res['key']}: {res['error'].strip().splitlines()[-1]}", flush=True)
+                    print(f"ERROR {res['key']} [{res['reason']}]: {res['error'].strip().splitlines()[-1]}", flush=True)
                 if (n_done + n_err) % 20 == 0 or res["status"] == "error":
                     el = time.time() - t0
                     print(f"[{time.strftime('%H:%M:%S')}] {n_done} done, {n_err} errors, {n_calls} calls in {el:.0f} s "

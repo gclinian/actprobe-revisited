@@ -20,7 +20,11 @@ is not in the simulator state (observable sampling timers, the gripper's integra
 object-state trackers such as the stove flame) evolves as in the rollout because the same env.step calls are made.
 Before every step the simulator state is compared with the recorded state (sim_state_settled before step 0, else
 sim_state[t - 1]); if qpos differs by more than DRIFT_TOL the recorded state is written into the simulator
-("anchoring"), so the replay can never drift away from the recording. anchor="always" anchors before every step
+("anchoring"), so the replay can never drift away from the recording. NOTE: anchoring keeps the proprioception
+right but NOT the images: the recorded states are float32, and an anchored step starts from a rounded state, which
+shifts contact-rich scenes visibly (up to tens of grey levels). The replay is bit-exact (0 anchors, qpos within the
+float32 rounding of the record) on the rollout host; on hosts with different CPU floating-point behaviour it can
+drift in contact-rich episodes. render_frames.py therefore refuses every episode with n_anchored > 0. anchor="always" anchors before every step
 (then the float32 rounding of the recorded states enters every step). Cameras are rendered only at the steps whose
 observation a requested policy call used.
 

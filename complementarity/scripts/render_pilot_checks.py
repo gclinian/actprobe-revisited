@@ -8,6 +8,9 @@
   $COMP_PY -B complementarity/scripts/render_pilot_checks.py throughput   # (e) frames per second, 1 / 4 / 8 workers
   $COMP_PY -B complementarity/scripts/render_pilot_checks.py sheets       # (d) contact sheets (from the frame files)
   $COMP_PY -B complementarity/scripts/render_pilot_checks.py summary      # gates + estimate -> summary.json / .md
+  $COMP_PY -B complementarity/scripts/render_pilot_checks.py drift --tag <label>      # CPU: is the replay exact on this host?
+  $COMP_PY -B complementarity/scripts/render_pilot_checks.py hostcheck --tag <label>  # GPU: re-render the 100 pilot
+                                                     # episodes here and compare with the frame files
 
 Pilot set: comp.render.pilot_episodes() = initial states 0-4 of the 10 LIBERO-10 tasks (50 scenes), noise seeds 1 and 2.
 
@@ -16,13 +19,20 @@ Pilot set: comp.render.pilot_episodes() = initial states 0-4 of the 10 LIBERO-10
     end-effector position / gripper opening of the PLAIN restored recorded states sim_state[call_t-2], [call_t-1],
     [call_t] (written into the simulator + mj_forward). Also the data-level identity eef[call_t-1] == call_state.
 (b) Live equivalence. Environment built as the rollout did, the logged initial state, the recorded actions replayed
-    open loop with nothing re-anchored (independent, plain loop); the images handed to the policy at every call are
+    open loop with nothing re-anchored (a separate plain loop; it shares make_env / load_scene with the renderer,
+    so it is NOT independent of the scene loading, only of the anchoring logic); the images handed to the policy at every call are
     compared with the frame files, and the replayed states with the recorded ones. Images of anchor="always" and of
     plain restoration (sim_state[call_t-1] + mj_forward) are compared too, to show what those methods would give.
 (c) Scene identity. Fixture / body positions of the restored scene versus the logged ones; tracked object positions
     of restored states versus obj_pos_f32; displacement a fresh reset would have given without the logged poses.
 (d) Contact sheets: 6 episodes, both cameras at calls 0, 6, 12, 18, 24.
 (e) Throughput with 1, 4 and 8 worker processes; time and disk estimate for the 3,000 episodes.
+Host checks (added after the independent audit found that the replay is exact only on some hosts):
+  drift      CPU only (no renderer): replay the pilot episodes (or --set l10) on this host and record per episode
+             n_anchored and the max |replayed - recorded| qpos; tells whether render_frames.py would accept them.
+  hostcheck  GPU: re-render the pilot episodes on this host / GPU and compare with the frame files (rendered on the
+             rollout host); per episode the image differences next to n_anchored, so it shows whether the
+             render_frames.py guard (refuse n_anchored > 0) removes every episode whose images differ.
 """
 from __future__ import annotations
 
@@ -521,6 +531,150 @@ def cmd_crossgpu(args):
     print(json.dumps(res, indent=1, default=float))
 
 
+# ------------------------------------------------------------------ host checks (after the audit)
+def _drift_work(ep):
+    import comp.render as RR
+
+    try:
+        with np.load(ep["path"], allow_pickle=False) as zf:
+            z = {k: zf[k] for k in zf.files}
+        m = meta(z)
+        r = _drift_work.cache.get(m["bddl"])
+        if r is None:
+            for old in _drift_work.cache.values():
+                old.close()
+            _drift_work.cache.clear()
+            r = _drift_work.cache[m["bddl"]] = RR.EpisodeRenderer(m["bddl"], cameras=False)
+        d = r.render_episode(z, images=False)["diag"]
+        return dict(key=ep["key"], task_id=ep["task_id"], init=ep["init"], seed=ep["seed"], n=d["n"],
+                    settle_err=d["settle_err"], n_anchored=d["n_anchored"], first_anchored=d["first_anchored"],
+                    track_qpos_err_max=d["track_qpos_err_max"], pos_err_max=d["pos_err_max"],
+                    grip_err_max=d["grip_err_max"])
+    except Exception:
+        import traceback
+
+        return dict(key=ep["key"], error=traceback.format_exc())
+
+
+_drift_work.cache = {}
+
+
+def _accept(r, exact_tol):
+    return bool(r["n_anchored"] == 0 and r["track_qpos_err_max"] <= exact_tol)
+
+
+def cmd_drift(args):
+    """CPU only. No GPU variables needed (ControlEnv without renderer)."""
+    OUT.mkdir(parents=True, exist_ok=True)
+    R.write_libero_config()
+    eps = R.pilot_episodes() if args.set == "pilot" else R.l10_episodes()
+    if args.limit:
+        eps = eps[: args.limit]
+    t0 = time.time()
+    with mp.get_context("spawn").Pool(args.workers, initializer=R.write_libero_config) as pool:
+        rows = list(pool.imap(_drift_work, eps, chunksize=1))
+    errs = [r for r in rows if "error" in r]
+    rows = [r for r in rows if "error" not in r]
+    df = pd.DataFrame(rows)
+    df["accepted"] = [_accept(r, args.exact_tol) for r in rows]
+    df.to_csv(OUT / f"drift_{args.tag}.csv", index=False, float_format="%.4g")
+    res = dict(tag=args.tag, set=args.set, n_episodes=len(df), n_errors=len(errs), wall_s=time.time() - t0,
+               exact_tol=args.exact_tol, settle_err_max=float(df.settle_err.max()),
+               n_episodes_settle_exact=int((df.settle_err == 0).sum()),
+               n_episodes_anchored=int((df.n_anchored > 0).sum()), n_anchors_total=int(df.n_anchored.sum()),
+               track_qpos_err_max=float(df.track_qpos_err_max.max()),
+               track_qpos_err_max_accepted=float(df.track_qpos_err_max[df.accepted].max()) if df.accepted.any() else None,
+               n_accepted=int(df.accepted.sum()), pos_err_max=float(df.pos_err_max.max()),
+               cpu_model=_cpu_model())
+    dump_json(OUT / f"drift_{args.tag}.json", res)
+    print(json.dumps(res, indent=1, default=float))
+    for e in errs:
+        print("ERROR", e["key"], e["error"].strip().splitlines()[-1])
+
+
+def _cpu_model() -> str:
+    try:
+        for line in open("/proc/cpuinfo"):
+            if line.startswith("model name"):
+                return line.split(":", 1)[1].strip()
+    except Exception:
+        pass
+    return ""
+
+
+def _hostcheck_work(ep):
+    import comp.render as RR
+
+    try:
+        with np.load(ep["path"], allow_pickle=False) as zf:
+            z = {k: zf[k] for k in zf.files}
+        m = meta(z)
+        r = _hostcheck_work.cache.get(m["bddl"])
+        if r is None:
+            for old in _hostcheck_work.cache.values():
+                old.close()
+            _hostcheck_work.cache.clear()
+            r = _hostcheck_work.cache[m["bddl"]] = RR.EpisodeRenderer(m["bddl"], cameras=True)
+        out = r.render_episode(z)
+        d = out["diag"]
+        with np.load(FRAMES / f"{ep['stem']}.npz") as f:
+            fa, fw = f["agent"], f["wrist"]
+        row = dict(key=ep["key"], task_id=ep["task_id"], init=ep["init"], seed=ep["seed"], n=d["n"],
+                   settle_err=d["settle_err"], n_anchored=d["n_anchored"],
+                   track_qpos_err_max=d["track_qpos_err_max"], pos_err_max=d["pos_err_max"])
+        for cam, a, b in (("agent", out["agent"], fa), ("wrist", out["wrist"], fw)):
+            dd = np.abs(a.astype(np.int16) - b.astype(np.int16))
+            row[f"{cam}_maxdiff"] = int(dd.max())
+            row[f"{cam}_meandiff"] = float(dd.mean())
+            row[f"{cam}_frac_px_diff"] = float((dd > 0).any(-1).mean())
+            row[f"{cam}_calls_over2"] = int((dd.reshape(len(dd), -1).max(1) > 2).sum())
+        return row
+    except Exception:
+        import traceback
+
+        return dict(key=ep["key"], error=traceback.format_exc())
+
+
+_hostcheck_work.cache = {}
+
+
+def cmd_hostcheck(args):
+    """GPU. Re-render the pilot episodes on this host and GPU and compare with the stored frame files."""
+    import subprocess
+
+    OUT.mkdir(parents=True, exist_ok=True)
+    R.write_libero_config()
+    gpu = subprocess.run(["nvidia-smi", "-i", os.environ["CUDA_VISIBLE_DEVICES"], "--query-gpu=name",
+                          "--format=csv,noheader"], capture_output=True, text=True).stdout.strip()
+    eps = R.pilot_episodes()
+    if args.limit:
+        eps = eps[: args.limit]
+    t0 = time.time()
+    with mp.get_context("spawn").Pool(args.workers, initializer=R.write_libero_config) as pool:
+        rows = list(pool.imap(_hostcheck_work, eps, chunksize=1))
+    errs = [r for r in rows if "error" in r]
+    df = pd.DataFrame([r for r in rows if "error" not in r])
+    df["accepted"] = [bool(a == 0 and t <= args.exact_tol) for a, t in zip(df.n_anchored, df.track_qpos_err_max)]
+    df["maxdiff"] = df[["agent_maxdiff", "wrist_maxdiff"]].max(1)
+    df.to_csv(OUT / f"hostcheck_{args.tag}.csv", index=False, float_format="%.4g")
+    acc, rej = df[df.accepted], df[~df.accepted]
+    res = dict(tag=args.tag, gpu=gpu, cpu_model=_cpu_model(), n_episodes=len(df), n_errors=len(errs),
+               wall_s=time.time() - t0, exact_tol=args.exact_tol, noise_levels=args.noise,
+               n_accepted=len(acc), n_refused=len(rej),
+               accepted_maxdiff=int(acc.maxdiff.max()) if len(acc) else None,
+               accepted_meandiff_max=float(acc[["agent_meandiff", "wrist_meandiff"]].max().max()) if len(acc) else None,
+               accepted_frac_px_diff_max=float(acc[["agent_frac_px_diff", "wrist_frac_px_diff"]].max().max()) if len(acc) else None,
+               accepted_episodes_over_noise=int((acc.maxdiff > args.noise).sum()),
+               refused_maxdiff=int(rej.maxdiff.max()) if len(rej) else None,
+               refused_episodes_over_noise=int((rej.maxdiff > args.noise).sum()),
+               n_anchors_total=int(df.n_anchored.sum()), pos_err_max=float(df.pos_err_max.max()))
+    res["guard_ok"] = bool(res["accepted_episodes_over_noise"] == 0)
+    dump_json(OUT / f"hostcheck_{args.tag}.json", res)
+    print(json.dumps(res, indent=1, default=float))
+    for e in errs:
+        print("ERROR", e["key"], e["error"].strip().splitlines()[-1])
+
+
 # ------------------------------------------------------------------ summary + estimate
 def cmd_summary(args):
     eps = R.l10_episodes()
@@ -563,8 +717,14 @@ def cmd_summary(args):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["align", "live", "sheets", "throughput", "crossgpu", "summary"])
-    ap.add_argument("--tag", default="pilot_gpu", help="crossgpu: name of the output json")
+    ap.add_argument("cmd", choices=["align", "live", "sheets", "throughput", "crossgpu", "summary", "drift",
+                                    "hostcheck"])
+    ap.add_argument("--tag", default="pilot_gpu", help="crossgpu / drift / hostcheck: label in the output file name "
+                                                       "(use 'serverA_gpu1' style labels, never host names)")
+    ap.add_argument("--set", default="pilot", choices=["pilot", "l10"], help="drift: episodes to replay")
+    ap.add_argument("--limit", type=int, default=0, help="drift / hostcheck: only the first N episodes")
+    ap.add_argument("--exact_tol", type=float, default=1e-6, help="drift / hostcheck: render_frames.py guard")
+    ap.add_argument("--noise", type=int, default=2, help="hostcheck: max grey-level difference counted as noise")
     ap.add_argument("--n_cross", type=int, default=4, help="crossgpu: number of episodes")
     ap.add_argument("--workers", type=int, default=8, help="CPU processes for align")
     ap.add_argument("--moving", type=float, default=1e-3,
@@ -573,11 +733,11 @@ def main():
     ap.add_argument("--worker_counts", type=int, nargs="+", default=[1, 4, 8])
     ap.add_argument("--per_worker", type=int, default=3)
     args = ap.parse_args()
-    if args.cmd in ("live", "throughput", "crossgpu"):
+    if args.cmd in ("live", "throughput", "crossgpu", "hostcheck"):
         assert os.environ.get("CUDA_VISIBLE_DEVICES") not in (None, "") and \
             os.environ.get("MUJOCO_EGL_DEVICE_ID") == os.environ["CUDA_VISIBLE_DEVICES"], "set the GPU variables"
     dict(align=cmd_align, live=cmd_live, sheets=cmd_sheets, throughput=cmd_throughput, crossgpu=cmd_crossgpu,
-         summary=cmd_summary)[args.cmd](args)
+         summary=cmd_summary, drift=cmd_drift, hostcheck=cmd_hostcheck)[args.cmd](args)
 
 
 if __name__ == "__main__":
