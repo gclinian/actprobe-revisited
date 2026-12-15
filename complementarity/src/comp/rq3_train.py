@@ -222,3 +222,46 @@ def fit_lr(d: RD.Data, sp: RD.Split, y_fit: np.ndarray, group: str, c: int):
 def score_lr(pr: SummaryLR, d: RD.Data, group: str, idx: np.ndarray, c: int, donor=None) -> np.ndarray:
     f = RD.summary_features(d, group, c, idx, donor)
     return pr.predict(f, d.task_id[idx])
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# result files of one run directory (<root>/runs/<run>/models/)
+#   <id>.npz   meta (json string), percall (N, c) float32 NaN beyond L [lstm] or score (N,) [lr], part (N,) int8
+#              (0 train, 1 val, 2 test of this fold), keys (N,)
+#   <id>.pt    LSTM state dict (+ meta); <id>.pkl  fitted SummaryLR
+# id = <probe>-<group>-c<c>-f<fold>-s<seed>-<cfg>   (lr: cfg = "lrC", seed = 0; C chosen inside the job)
+PROBES = ("lstm", "lr")
+
+
+def model_id(probe: str, group: str, c: int, fold: int, seed: int, cfg: str) -> str:
+    return f"{probe}-{group}-c{c}-f{fold}-s{seed}-{cfg}"
+
+
+def probe_seeds(probe: str, seeds) -> list:
+    """The logistic regression is deterministic (lbfgs, full-SVD PCA): one run, recorded as seed 0."""
+    return list(seeds) if probe == "lstm" else [0]
+
+
+def probe_configs(probe: str) -> list:
+    return [g["cfg"] for g in grid_configs()] if probe == "lstm" else ["lrC"]
+
+
+def read_meta(path) -> dict:
+    import json
+    with np.load(path, allow_pickle=False) as z:
+        return json.loads(str(z["meta"]))
+
+
+def select_config(models_dir, probe: str, group: str, c: int, fold: int, seed: int) -> tuple:
+    """(chosen cfg, its meta, {cfg: val_loss}): the grid configuration with the lowest validation loss.
+    Raises FileNotFoundError if a configuration is missing."""
+    from pathlib import Path
+    losses, metas = {}, {}
+    for cfg in probe_configs(probe):
+        p = Path(models_dir) / f"{model_id(probe, group, c, fold, seed, cfg)}.npz"
+        if not p.exists():
+            raise FileNotFoundError(p)
+        m = read_meta(p)
+        losses[cfg], metas[cfg] = m["val_loss"], m
+    best = min(losses, key=lambda k: (losses[k], k))
+    return best, metas[best], losses
