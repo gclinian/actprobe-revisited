@@ -33,6 +33,7 @@ for _v in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS"):     # 
 import argparse
 import json
 import sys
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -59,6 +60,12 @@ def scores_path(a, probe, group, c, run=None) -> Path:
     return Path(a.root) / "scores" / (run or a.run) / f"{probe}-{group}-c{c}.npz"
 
 
+@lru_cache(maxsize=2)
+def dataset_keys(path: str) -> np.ndarray:
+    with np.load(path, allow_pickle=False) as z:
+        return z["keys"].astype(str)
+
+
 # ----------------------------------------------------------------------------------------------------------------
 def collect(a, probe, group, c, run=None) -> dict:
     md = models_dir(a, run)
@@ -66,19 +73,23 @@ def collect(a, probe, group, c, run=None) -> dict:
     S, F_ = len(seeds), RD.N_FOLDS
     out = dict(config=np.empty((F_, S), dtype=object), val_loss=np.zeros((F_, S)), meta=[])
     keys = None
+    ds_keys = dataset_keys(a.dataset or str(Path(a.root) / "dataset.npz"))
     for f in range(F_):
         for si, s in enumerate(seeds):
             cfg, meta, losses = RT.select_config(md, probe, group, c, f, s)
             mid = RT.model_id(probe, group, c, f, s, cfg)
             with np.load(md / f"{mid}.npz", allow_pickle=False) as z:
+                zk = z["keys"].astype(str) if "keys" in z.files else ds_keys
+                if "keys_sha" in z.files:
+                    assert str(z["keys_sha"]) == RD.keys_sha(ds_keys), "model file and dataset differ in episode order"
                 if keys is None:
-                    keys = z["keys"].astype(str)
+                    keys = zk
                     N = len(keys)
                     out["part"] = np.zeros((F_, N), np.int8)
                     out["score_allfolds"] = np.zeros((F_, S, N))
                     if probe == "lstm":
                         out["percall_allfolds"] = np.zeros((F_, S, N, c), np.float32)
-                assert np.array_equal(z["keys"].astype(str), keys)
+                assert np.array_equal(zk, keys)
                 out["part"][f] = z["part"]
                 if probe == "lstm":
                     pc = z["percall"]
@@ -290,6 +301,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("cmd", choices=["scores", "report", "swap", "prune", "aggdiag"])
     ap.add_argument("--root", default=None)
+    ap.add_argument("--dataset", default=None, help="default <root>/dataset.npz")
     ap.add_argument("--run", default="main")
     ap.add_argument("--groups", default="M1,M2,M4")
     ap.add_argument("--group", default="M7")

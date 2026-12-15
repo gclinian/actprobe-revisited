@@ -192,7 +192,8 @@ def do_train_worker(a, jobs: list) -> None:
             meta["score_time_s"] = time.time() - t1
             torch.save(dict(state_dict={k: v.cpu() for k, v in model.state_dict().items()},
                             dims=model.dims, n_tasks=model.n_tasks, meta=meta), md / f"{j['id']}.pt")
-            save_npz(out, meta=np.array(json.dumps(meta)), percall=pc.astype(np.float32), part=part, keys=d.keys)
+            save_npz(out, meta=np.array(json.dumps(meta)), percall=pc.astype(np.float32), part=part,
+                     keys_sha=np.array(RD.keys_sha(d.keys)))
             log(f"{j['id']}: val {info['val_loss']:.4f} best ep {info['best_epoch']} / {info['epochs_run']} "
                 f"{info['train_time_s']:.1f} s")
         else:
@@ -202,7 +203,8 @@ def do_train_worker(a, jobs: list) -> None:
             with open(md / f".{j['id']}.pkl.tmp", "wb") as f:
                 pickle.dump(pr, f)
             os.replace(md / f".{j['id']}.pkl.tmp", md / f"{j['id']}.pkl")
-            save_npz(out, meta=np.array(json.dumps(meta)), score=sc.astype(np.float64), part=part, keys=d.keys)
+            save_npz(out, meta=np.array(json.dumps(meta)), score=sc.astype(np.float64), part=part,
+                     keys_sha=np.array(RD.keys_sha(d.keys)))
             log(f"{j['id']}: C {info['C']} val {info['val_loss']:.4f} {info['train_time_s']:.1f} s")
 
 

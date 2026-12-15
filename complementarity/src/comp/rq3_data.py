@@ -79,6 +79,12 @@ def default_root() -> Path:
     return work_dir() / "rq3"
 
 
+def keys_sha(keys) -> str:
+    """Fingerprint of the episode order (stored in every per-model result file instead of the 3,000 keys)."""
+    import hashlib
+    return hashlib.sha1("\n".join(str(k) for k in keys).encode()).hexdigest()
+
+
 def episode_stem(key: str) -> str:
     """File stem of an episode file (aprollout.rollout_nominal.ep_filename without .npz)."""
     return key.replace("/", "__").replace("|", "__")

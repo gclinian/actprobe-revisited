@@ -227,7 +227,7 @@ def score_lr(pr: SummaryLR, d: RD.Data, group: str, idx: np.ndarray, c: int, don
 # ----------------------------------------------------------------------------------------------------------------
 # result files of one run directory (<root>/runs/<run>/models/)
 #   <id>.npz   meta (json string), percall (N, c) float32 NaN beyond L [lstm] or score (N,) [lr], part (N,) int8
-#              (0 train, 1 val, 2 test of this fold), keys (N,)
+#              (0 train, 1 val, 2 test of this fold), keys_sha = rq3_data.keys_sha of the dataset keys (row order)
 #   <id>.pt    LSTM state dict (+ meta); <id>.pkl  fitted SummaryLR
 # id = <probe>-<group>-c<c>-f<fold>-s<seed>-<cfg>   (lr: cfg = "lrC", seed = 0; C chosen inside the job)
 PROBES = ("lstm", "lr")
