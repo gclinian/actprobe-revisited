@@ -2,7 +2,7 @@
 
 計畫見 [`../plan/PLAN.md`](../plan/PLAN.md)，判讀規則見 [`../plan/PREREGISTRATION.md`](../plan/PREREGISTRATION.md)。
 
-最後更新：2026-12-16 03:10
+最後更新：2026-12-16 04:00
 
 | 編號 | 工作 | 狀態 | 結果文件 |
 |---|---|---|---|
@@ -16,8 +16,8 @@
 | W5a | RQ3 訓練流程與 M1、M2、M4 | 完成，已獨立驗證；Negative Control 標準已修訂 | `docs/experiments/03_rq3/` |
 | W5b | RQ3 影像組別、Visual Swap、延遲 | 完成，已獨立驗證 | `docs/experiments/03_rq3/` |
 | W6 | Positive Control | 完成，已獨立驗證（修正一次） | `docs/experiments/04_controls/` |
-| W7 | 獨立稽核 | 各項已個別驗證；最終稽核進行中 | `docs/experiments/05_audit/` |
-| W8 | 報告、海報、README | 進行中 | `docs/report/`、`docs/poster/` |
+| W7 | 獨立稽核 | 完成：最終稽核通過（無重大問題） | `docs/experiments/05_audit/` |
+| W8 | 報告、海報、README | 完成，已稽核 | `docs/report/`、`docs/poster/` |
 
 ## 紀錄
 
@@ -56,3 +56,11 @@
     - 文件：`docs/experiments/04_controls/positive_control.md`。
   - **RQ2 文件修正**：13 個重複四捨五入的數字、兩處標示、一句措辭；新增各任務與各 seed 的 ΔFusion 表（三個 seed 都是負的；任務 6 負 3 正 1 零）。主要數字不變。
   - 接著：代表案例圖、報告與海報更新、最終稽核。
+- 2026-12-16 04:00：全部工作完成。
+  - **結果總覽**：`docs/experiments/README.md`（每個 RQ 的結論、各項檢查的狀態、提案各項交付內容的位置、與提案的差異）。
+  - **報告**（`docs/report.pdf`，9 頁，正文到第 8 頁）：新增第 7 節「Do Other Signals Complement the Action Stream?」，含一張表與一張摘要圖；摘要、貢獻、限制、結論與建議事項同步更新。數字換算成報告慣用的 AUROC × 100。
+  - **海報**（`docs/poster.pdf`）：新增第 7 區塊、第五個數字方塊、第四條建議。為了放得下，內文由 27 pt 縮為 23 pt，原有圖表縮小，原有數字都保留。
+  - **代表案例**（`docs/experiments/02_rq2/cases.md`）：missed grasp、dropped object、stalled motion 各取四種重疊情形，共 12 對。依規則標籤，有事件步數的配對中 77.5% 的失敗事件發生在前 13 次呼叫之後；到第 25 次呼叫之後仍未發生的是 28.7%。這些比例是結果已知後加的描述，事件時間沒有人工驗證。因頁數與版面，案例圖沒有放進報告與海報，報告改為引用該文件。
+  - **最終稽核**（`docs/experiments/05_audit/w4_final.md`）：兩個主要差值與打亂標籤的對照由 server 上的原始分數重算，與結果檔差距小於 1e-6；報告、海報、README 與各文件中所有新增或更動的數字都對過結果檔；原有內容的數字沒有變動或消失。列出的小問題已修正（AI 協助聲明補上「Robustness 的一種讀法是結果之後才記錄」、兩處「沒有 M 組別高於 STAC-Single」限定在主時點、案例文件補上「依規則標籤」）。
+  - **作者**：報告與海報以中文原名列出三位組員（字型子集放在各自的 `fonts/`，不依賴系統字型）。英文拼法確定後改一個 macro 即可。
+  - **待決定**：(1) 作者英文拼法；(2) 課程的頁數限制（目前照 CVPR 慣例：正文 8 頁，參考文獻另計）；(3) 原始 run 目錄內有 18 個 numba 快取檔，是先前影像還原時匯入 robosuite 產生的，可重新產生、未刪除；`env.sh` 已改為把這類快取寫到 `work/`。

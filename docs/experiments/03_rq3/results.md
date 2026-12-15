@@ -10,7 +10,7 @@
    - 方向分開呈現：c = 25 的 LSTM 是 +0.033 [−0.011, +0.075]，單獨看屬於「證據不足」；Logistic Regression 是 +0.008（c = 13）與 −0.004（c = 25）；c = 13 的十個任務 4 正 6 負。
 3. **Visual Swap 只在 c = 25 顯示 M7 用到當下影像。** 把 V₁:ₜ 換成同場景另一次重複試驗的影像後，c = 25 的 AUROC 變化 −0.118 [−0.163, −0.073]；c = 13 是 −0.021 [−0.053, +0.012]，區間包含 0，與 0 無法區分。「20 次 repeat 全部下降」用的是同一批模型與配對，不是獨立證據。在 c = 25 用到影像，也沒有讓 M7 勝過 M6 到可以下結論的程度（+0.033，區間包含 0）。
 4. 成本：持續影像（M7）每次 Policy Call 多一次影像編碼，約 9.35 ms（RTX 3090），25 次呼叫共約 234 ms；M6 只在第 0 次呼叫編碼，25 次共約 14 ms；不用影像的 M4 約 4 ms。
-5. 沒有任何 M1–M7 設定在同場景內高於免訓練的 STAC-Single（c = 13 為 0.607）。
+5. 在 c = 13，沒有任何 M1–M7 設定在同場景內高於免訓練的 STAC-Single（0.607）。c = 25 時，Logistic Regression 的 M4–M7（0.757–0.764）點估計略高於 STAC-Single（0.755），差值的區間都包含 0（第 5.3 節）。
 6. Positive Control 通過：影像特徵的線性 Probe 判斷「被追蹤物體被抬高 2 cm」，AUROC 0.995 [0.993, 0.996]，同任務、同呼叫序的分層內 0.964 [0.956, 0.970]。但非線性的 Proprioception Probe 在分層內也有 0.957，影像只多 +0.007 [0.002, 0.012]（探索性，見 [`../04_controls/positive_control.md`](../04_controls/positive_control.md)）。所以影像特徵確實讀得出物體狀態，但就這個性質而言，影像與 Proprioception 大致冗餘。
 
 單位：AUROC 與所有差值一律以 **0–1 尺度**表示（0.03 = 3 個百分點）。區間若未特別註明，是 95% percentile bootstrap，在各任務內以場景為單位重抽（[init]，主要區間）；[task] 是以任務為單位重抽。學習式模型的數字是三個 training seed 的平均（`comp.pairs`，同分容許 1e-6）。除另有註明外，數字的來源檔都在 `complementarity/results/03_rq3_vision/`，下文以檔名標示；Positive Control 的數字（第 1 節第 6 點、第 9 節）來自 `complementarity/results/04_controls/probe_auroc.csv`、`probe_differences.csv`，每折訓練場景數來自 `complementarity/results/00_foundation_calib/counts.csv`。
@@ -338,7 +338,7 @@ c = 13 的標準化版本 0.382 [0.336, 0.431] 與查核者的數字相同。描
 - **架構**：有影像輸入的 LSTM 在 1、2 個 epoch 後就停止改善（第 2 節），c = 25 時低於只看動作的 M1；同樣的輸入用 LR 則沒有這個落差。主要比較的結論只適用於預先約定的這個 LSTM 架構與訓練預算，不能推廣成「影像特徵沒有資訊」。
 - **打亂標籤時 M7 − M6 的偏移**：打亂標籤後 M7 − M6 約 −0.014 到 −0.018（區間包含 0），和主要比較的點估計同一個量級（第 3 節）。
 - **訓練資料量**：每折 320 個訓練場景 × 6 個 seed = 1,920 筆 episode（每折 100 個測試場景，其餘 400 個場景的 20% 留作驗證；預先約定 5.3），而有影像輸入的 LSTM 在 1、2 個 epoch 後就停止改善。
-- **Positive Control 通過，但影像與 Proprioception 大致冗餘**：影像特徵讀得出「物體被抬高」（分層 0.964 [0.956, 0.970]），但非線性 Proprioception 在分層內也有 0.957，影像只多 +0.007 [0.002, 0.012]（探索性；`docs/experiments/04_controls/positive_control.md`）。這說明影像組別沒有增益不能歸因於「特徵沒抓到東西」或「特徵與狀態錯位」，但也不證明特徵含有預測最終成敗所需的資訊。
+- **Positive Control 通過，但影像與 Proprioception 大致冗餘**：影像特徵讀得出「物體被抬高」（分層 0.964 [0.956, 0.970]），但非線性 Proprioception 在分層內也有 0.957，影像只多 +0.007 [0.002, 0.012]（探索性；`docs/experiments/04_controls/positive_control.md`）。這說明影像組別在 c = 13 沒有超過 δ 的增益，不能歸因於「特徵沒抓到東西」或「特徵與狀態錯位」，但也不證明特徵含有預測最終成敗所需的資訊。
 - **一個 Policy、一個模擬環境**：只有 SmolVLA 在 LIBERO-10。
 
 ## 10. 偏離、事後加做與注意事項

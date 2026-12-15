@@ -27,8 +27,9 @@ export PIP_CACHE_DIR=$COMP_WORK/cache/pip
 export TORCHINDUCTOR_CACHE_DIR=$COMP_WORK/cache/inductor
 export TRITON_CACHE_DIR=$COMP_WORK/cache/triton
 export LIBERO_CONFIG_PATH=$COMP_WORK/cache/libero_cfg
+export NUMBA_CACHE_DIR=$COMP_WORK/cache/numba   # robosuite's numba caches must not land in the run directory
 mkdir -p "$HF_HOME" "$TORCH_HOME" "$XDG_CACHE_HOME" "$MPLCONFIGDIR" "$TMPDIR" "$PIP_CACHE_DIR" \
-         "$TORCHINDUCTOR_CACHE_DIR" "$TRITON_CACHE_DIR" "$LIBERO_CONFIG_PATH" \
+         "$TORCHINDUCTOR_CACHE_DIR" "$TRITON_CACHE_DIR" "$LIBERO_CONFIG_PATH" "$NUMBA_CACHE_DIR" \
          "$COMP_WORK/logs" "$COMP_WORK/out" "$COMP_WORK/pydeps"
 
 export MUJOCO_GL=egl

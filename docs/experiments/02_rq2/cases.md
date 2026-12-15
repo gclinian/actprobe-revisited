@@ -6,14 +6,14 @@ Proposal 承諾要給「代表案例」。這裡把 RQ2 的配對拿出來看：
 
 **案例只用來說明，不是證據。** 每格只挑一對，挑法是規則決定的（下一節）；RQ2 的結論仍以 [`results.md`](results.md) 的配對統計為準。
 
-另外回答一個讀者一定會問的問題：c = 13 時的「預測」，到底有多少是在看一個已經發生、看得到的事件？答案是大部分不是。1,190 對裡，有 77.5% 的失敗事件（在有事件步數的配對中）發生在 c = 13 的視窗之後（「事件時間」一節）。
+另外回答一個讀者一定會問的問題：c = 13 時的「預測」，到底有多少是在看一個已經發生、看得到的事件？依規則標籤的事件時間（沒有人工驗證），答案是大部分不是。1,190 對裡，有 77.5% 的失敗事件（在有事件步數的配對中）發生在 c = 13 的視窗之後（「事件時間」一節）。
 
 ## 產出
 
 | 檔案 | 內容 |
 |---|---|
 | [`sheet_grasp_fail.png`](../../../complementarity/figures/02_rq2_cases/sheet_grasp_fail.png)、[`sheet_lost_object.png`](../../../complementarity/figures/02_rq2_cases/sheet_lost_object.png)、[`sheet_stall.png`](../../../complementarity/figures/02_rq2_cases/sheet_stall.png) | 每種失敗類型一張 contact sheet，每格一對：失敗與成功 replicate 在 call 0、4、8、12、16、20、24 的 agent-view 影像，下面是兩個監控器在 call 0–24 的分數曲線 |
-| [`fig_cases.pdf`](../../../complementarity/figures/02_rq2_cases/fig_cases.pdf)、[`fig_cases.png`](../../../complementarity/figures/02_rq2_cases/fig_cases.png) | 給論文（雙欄全寬）與海報的精簡圖，17 × 6 cm，三種失敗類型各一條 |
+| [`fig_cases.pdf`](../../../complementarity/figures/02_rq2_cases/fig_cases.pdf)、[`fig_cases.png`](../../../complementarity/figures/02_rq2_cases/fig_cases.png) | 精簡圖，17 × 6 cm，三種失敗類型各一條。報告因頁數、海報因版面都沒有放這張圖，報告改為引用本文件 |
 | [`chosen_pairs.csv`](../../../complementarity/results/02_rq2_cases/chosen_pairs.csv) | 挑中的 12 對：分數、百分位、對錯、事件步數與相對於 cutoff 的位置 |
 | [`curves_chosen.csv`](../../../complementarity/results/02_rq2_cases/curves_chosen.csv) | 圖中每條曲線的逐次數值（原始分數與百分位） |
 | [`event_timing.csv`](../../../complementarity/results/02_rq2_cases/event_timing.csv) | 全部 1,190 對中，失敗事件落在 c = 13、c = 25 視窗之後的比例（依失敗類型） |
@@ -78,7 +78,7 @@ Proposal 承諾要給「代表案例」。這裡把 RQ2 的配對拿出來看：
 
 這張表的意思：
 
-- 在有事件步數的配對中，約四分之三的失敗事件發生在 c = 13 的視窗之後。對這些配對，c = 13 的監控器看不到事件本身，只能從事件之前的動作與狀態推測結果。stalled motion 的事件（最後一段停滯的開始）全部在 c = 13 之後，超過一半在 c = 25 之後。
+- 依規則標籤，在有事件步數的配對中，約四分之三的失敗事件發生在 c = 13 的視窗之後。對這些配對，c = 13 的監控器看不到事件本身，只能從事件之前的動作與狀態推測結果。stalled motion 的事件（最後一段停滯的開始）全部在 c = 13 之後，超過一半在 c = 25 之後。
 - 到 c = 25，有事件步數的配對中約 71% 的事件已經發生。這與監控器在 c = 25 的 AUROC 高於 c = 13（[`results.md`](results.md)）方向一致，但這裡沒有檢驗兩者的關係。
 - 標籤的事件步數是規則從模擬器狀態推出來的（見「限制」），所以這些比例只描述標籤，不保證與人眼看到的時間一致。
 

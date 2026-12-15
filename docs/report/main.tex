@@ -1,4 +1,4 @@
-% CVPR-template report. Built with: tectonic main.tex (XeLaTeX; the Chinese author names need the system font Noto Serif CJK TC).
+% CVPR-template report. Built with: tectonic main.tex (XeLaTeX; the Chinese author names use the subset font in fonts/).
 % Under pdfLaTeX the document stops with an error, because the author names cannot be typeset there.
 \documentclass[10pt,twocolumn,letterpaper]{article}
 
@@ -12,8 +12,8 @@
   \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
   \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
   \setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.95]
-  % CJK font for the author names (system font, loaded by name).
-  \newfontfamily\cjkfont{Noto Serif CJK TC}
+  % CJK font for the author names: subset of Noto Serif CJK TC (SIL OFL 1.1), see fonts/README.md.
+  \newfontfamily\cjkfont{NotoSerifCJKtc-Regular-subset.otf}[Path=fonts/]
   % Author names, typeset in Chinese. Replace by romanised names if preferred.
   \newcommand{\authornames}{{\cjkfont 林冠辰\qquad 邱品諺\qquad 蔡承恩}}
 \else
@@ -448,7 +448,7 @@ We recommend four items for future failure-detection evaluations: (1) a lookup-t
 
 \paragraph{Code.} Code, result tables and the experiment ledger: \url{https://github.com/gclinian/actprobe-revisited}.
 
-\paragraph{Statement on AI assistance.} The experiments, analyses and a first draft of this text were produced with AI research agents under the authors' direction. Predictions were registered before results, and the numbers in the underlying reports were audited against the result files; the analysis plan of Sec.~\ref{sec:comp} was fixed before its results, and each of its results was recomputed by an independent agent.
+\paragraph{Statement on AI assistance.} The experiments, analyses and a first draft of this text were produced with AI research agents under the authors' direction. Predictions were registered before results, and the numbers in the underlying reports were audited against the result files; the analysis plan of Sec.~\ref{sec:comp} was fixed before its results, and each of its results was recomputed by an independent agent. One reading of its robustness check was recorded after the results; both readings are reported.
 
 {
     \small
