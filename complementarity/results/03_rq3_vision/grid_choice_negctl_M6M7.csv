@@ -1,0 +1,5 @@
+run,probe,group,c,config,n_chosen,n_models
+negctl_M6M7,lstm,M6,13,lr0.0003_wd0.0001,4,15
+negctl_M6M7,lstm,M6,13,lr0.001_wd0.0001,11,15
+negctl_M6M7,lstm,M7,13,lr0.0003_wd0.0001,3,15
+negctl_M6M7,lstm,M7,13,lr0.001_wd0.0001,12,15

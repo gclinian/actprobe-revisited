@@ -1,0 +1,87 @@
+{
+ "rq3_main_log_first_last_timestamp": [
+  "2026-12-16 00:03:38",
+  "2026-12-16 00:12:12"
+ ],
+ "epochs_run_by_group_run_main": {
+  "M1": {
+   "n_models": 120,
+   "max_epochs_run": 46,
+   "median_epochs_run": 19.5
+  },
+  "M2": {
+   "n_models": 120,
+   "max_epochs_run": 67,
+   "median_epochs_run": 29.0
+  },
+  "M4": {
+   "n_models": 120,
+   "max_epochs_run": 53,
+   "median_epochs_run": 20.0
+  },
+  "M3": {
+   "n_models": 120,
+   "max_epochs_run": 19,
+   "median_epochs_run": 12.0
+  },
+  "M5": {
+   "n_models": 120,
+   "max_epochs_run": 19,
+   "median_epochs_run": 12.0
+  },
+  "M6": {
+   "n_models": 120,
+   "max_epochs_run": 19,
+   "median_epochs_run": 12.0
+  },
+  "M7": {
+   "n_models": 120,
+   "max_epochs_run": 19,
+   "median_epochs_run": 12.0
+  }
+ },
+ "server_B_cpu_model": "12th Gen Intel(R) Core(TM) i9-12900KF",
+ "server_B_cpu_count": 24,
+ "vision_groups_best_epoch_of_chosen_model": {
+  "M3": {
+   "best_epoch_of_chosen_counts": {
+    "0": 2,
+    "1": 10,
+    "2": 7,
+    "3": 5,
+    "4": 3,
+    "6": 2,
+    "8": 1
+   }
+  },
+  "M5": {
+   "best_epoch_of_chosen_counts": {
+    "0": 2,
+    "1": 14,
+    "2": 7,
+    "3": 5,
+    "4": 1,
+    "5": 1
+   }
+  },
+  "M6": {
+   "best_epoch_of_chosen_counts": {
+    "0": 8,
+    "1": 12,
+    "2": 8,
+    "3": 1,
+    "4": 1
+   }
+  },
+  "M7": {
+   "best_epoch_of_chosen_counts": {
+    "0": 3,
+    "1": 16,
+    "2": 5,
+    "3": 4,
+    "4": 1,
+    "5": 1
+   }
+  }
+ }
+}

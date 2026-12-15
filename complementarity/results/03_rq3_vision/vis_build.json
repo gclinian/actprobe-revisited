@@ -1,0 +1,12 @@
+{
+ "tag": "dinov3_vitb16",
+ "n_episodes": 3000,
+ "n_bad": 0,
+ "bad": [],
+ "shape": [
+  3000,
+  25,
+  3072
+ ],
+ "file_bytes": 460800128
+}

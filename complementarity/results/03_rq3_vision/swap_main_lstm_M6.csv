@@ -1,0 +1,3 @@
+run,probe,group,c,n_repeats,auroc_original,orig_vs_stored_maxdiff,delta_sd_over_repeats,max_receivers_without_donor,n_paired_receivers,max_paired_receivers_without_donor,mean_paired_receivers_without_donor,n_repeats_delta_below_0,delta_point,delta_n_pairs,delta_n_cells,delta_n_tasks,delta_init_lo,delta_init_hi,delta_init_lo_975,delta_init_hi_975,delta_task_lo,delta_task_hi,delta_task_lo_975,delta_task_hi_975
+main,lstm,M6,13,20,0.5893557422969187,2.384185791015625e-07,0.0,0,1063,0,0.0,0,0.0,1190,188,10,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+main,lstm,M6,25,20,0.6314928425357874,3.5762786865234375e-07,0.0,72,777,0,0.0,0,0.0,815,151,10,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0

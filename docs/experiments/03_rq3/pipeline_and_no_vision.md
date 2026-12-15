@@ -5,11 +5,13 @@
 - **流程已完成，可重複執行。** 從資料快取、切分、訓練、選格點、逐 episode 分數檔、配對評估，到 Visual Swap 與延遲量測，都已寫成指令。影像組別（M3、M5、M6、M7）只要等特徵檔出現，照「下一步」一節的指令執行即可，不必再寫程式。合成資料的 dry run 已把影像路徑完整跑過一次（見「影像路徑 dry run」）。
 - **資料檢查通過**（預先約定 5.1）：3,000 筆 episode、A 取 `chunks_env` 第 0 列（被執行的那一列），與記錄的動作逐步比對，最大差 4.9e-4（float16 捨入）；其他 5 列的最大差至少 0.063。沒有 NaN；標籤與 episode 表一致。
 - **自我測試全部通過**：植入訊號只被看得到該模態的組別找到；擬合程式碰不到測試場景；M6、M7 參數量相同（954,241）；只有一次呼叫的 episode，其摘要特徵為有限值。
-- **M1、M2、M4（次要比較，不套用主要判讀規則）**：主時點 c = 13 的 Same-scene AUROC 都在 0.57–0.59 之間，和 RQ1 的 ActProbe full（0.592）、SAFE-LSTM（0.578）相近，低於 STAC-Single（0.607）。所有差值的區間都包含 0。唯一例外：c = 25 的 LSTM，M4 − M1 = −3.2 點 [−5.8, −0.6]。但 Logistic Regression 在同一時點的方向相反（+2.1 點 [−1.1, +5.3]），兩種 Probe 方向不一致，依預先約定第 6 節分開呈現，不下結論。
-- **Negative Control 機制測試（M4，c = 13，訓練與驗證場景的標籤在任務內打亂）**：0.471 [0.442, 0.498]。區間沒有包含 0.5，但落在 0.5 **以下**。洩漏只會讓分數高於 0.5，所以這不是洩漏的跡象；不過照字面看，這次測試沒有達到「區間包含 0.5」的標準。探索性分析：再加 10 個打亂 seed，得 0.474 [0.455, 0.494]。偏低是系統性的，而且來自預先約定的 running max 匯總；同一批模型改用逐次平均匯總時，得 0.502 [0.477, 0.527]。預先約定的 Negative Control 是針對 M7，由 W5b 執行；這裡的發現會影響它的判讀，見「Negative Control」一節。
-- **延遲**（只算監控器，一次呼叫，batch 1，200 次的中位數）：RTX 3090 上 M4 0.16 ms、M7 0.20 ms；CPU（i9-12900KF，1 執行緒）上 M4 0.18 ms、M7 0.50 ms。
+- **M1、M2、M4（次要比較，不套用主要判讀規則）**：主時點 c = 13 的 Same-scene AUROC 都在 0.57–0.59 之間，和 RQ1 的 ActProbe full（0.592）、SAFE-LSTM（0.578）相近，低於 STAC-Single（0.607）。所有差值的 95% [init] 區間都包含 0，唯一例外是 c = 25 的 LSTM，M4 − M1 = −3.2 點 [−5.8, −0.6]。（以 [task] 區間看，另有一個例外：c = 13 的 LR，M1 − STAC-Single 為 [−7.4, −1.5]，見第 2 節。）但 Logistic Regression 在同一時點的方向相反（+2.1 點 [−1.1, +5.3]），兩種 Probe 方向不一致，依預先約定第 6 節分開呈現，不下結論。
+- **Negative Control 機制測試（M4，c = 13，訓練與驗證場景的標籤在任務內打亂）**：0.471 [0.442, 0.498]。區間沒有包含 0.5，但落在 0.5 **以下**。洩漏只會讓分數高於 0.5，所以這不是洩漏的跡象；不過照字面看，這次測試沒有達到「區間包含 0.5」的標準。探索性分析：再加 10 個打亂 seed，得 0.474 [0.455, 0.494]。偏低與「同一場景中成功的試驗，前段動作變化較大」有關（獨立查核 `docs/experiments/05_audit/w2_rq3_pipeline.md` 第 4 節）；running max 讓它更明顯（3 個 seed：running max 0.471，逐次平均 0.488），但改用其他匯總方式時點估計多半也低於 0.5，所以不能說偏低只來自 running max。這個發現促成預先約定的更動紀錄 1（修訂 Negative Control 的通過標準）；M6、M7 的 Negative Control 結果見 [`results.md`](results.md) 第 3 節。
+- **延遲**（只算監控器，一次呼叫，batch 1，200 次的中位數）：RTX 3090 上 M4 0.16 ms、M7 0.20 ms；CPU（server B 的 CPU，1 執行緒）上 M4 0.18 ms、M7 0.50 ms。
 
-單位：AUROC 一律以 0–1 表示；差值以「點」表示（AUROC × 100）。區間若未特別註明，都是 95% percentile bootstrap，在各任務內以場景為單位重抽（[init]，主要區間）；[task] 是以任務為單位重抽。學習式模型的數字是三個 training seed 的平均。所有數字的來源檔都在 `complementarity/results/03_rq3_novision/`。
+單位：AUROC 一律以 0–1 表示；差值以「點」表示（AUROC × 100）。區間若未特別註明，都是 95% percentile bootstrap，在各任務內以場景為單位重抽（[init]，主要區間）；[task] 是以任務為單位重抽。學習式模型的數字是三個 training seed 的平均。所有數字的來源檔都在 `complementarity/results/03_rq3_novision/`；查核後補上的少數事實（CPU 型號、log 時間範圍、epoch 數）在 `complementarity/results/03_rq3_vision/run_facts.json`。
+
+**查核後的修訂（2026-12-16，W5b）**：依 `docs/experiments/05_audit/w2_rq3_pipeline.md` 第 9 節的 6 點修改：Negative Control 偏低的歸因（「結果」與第 5 節）、沒有結果檔的數字（第 4、13 節）、可重現性的說法（第 12 節）、「區間包含 0」加上 [init]（「結果」）、Visual Swap 第 0 次呼叫的偏離（第 8、9 節，程式已改正）、第 5 節補上「逐次標準差」一列。
 
 ## 1. 主要表：Same-scene AUROC（次要比較）
 
@@ -121,7 +123,7 @@ Seed 間標準差（三個 seed 的 AUROC，LSTM）：0.007–0.017，見第 1 �
 | 25 | M2 | 341,825 | 5.1 / 10.0 | 30 | 20 | 0.03 / 1.6 |
 | 25 | M4 | 429,825 | 3.4 / 10.1 | 20 | 7 | 2.4 / 15.5 |
 
-全部 360 個 LSTM 與 30 個 LR 在 7.5 分鐘牆鐘時間內完成（`$COMP_WORK/logs/rq3_main.log`）。啟動前用一個 fold、一個 seed 的試跑估計時間，每個 LSTM 約 1–2.5 秒。`--plan` 內建的預設值（每個 30 秒）高估很多。被選中的模型，最佳 epoch 的中位數在 5–20 之間；所有模型實際跑的 epoch 最多 73 個，沒有任何一個用滿 100 個（各 `*.meta.json`）。
+全部 360 個 LSTM 與 30 個 LR 的訓練 log（`$COMP_WORK/logs/rq3_main.log`）第一個與最後一個時間戳是 00:03:38 與 00:12:12，相差約 8.6 分鐘（`complementarity/results/03_rq3_vision/run_facts.json`）。啟動前用一個 fold、一個 seed 的試跑估計時間（只在 log 中，沒有結果檔）；`--plan` 內建的預設值（每個 30 秒）高估很多（上表的中位數是 2–5 秒）。被選中的模型，最佳 epoch 的中位數在 5–20 之間（上表）；main run 中實際跑的 epoch 最多為 M1 46 個、M2 67 個、M4 53 個，沒有任何一個用滿 100 個（`run_facts.json`，由各模型檔的 meta 讀出）。
 
 ## 5. Negative Control
 
@@ -145,13 +147,17 @@ Seed 間標準差（三個 seed 的 AUROC，LSTM）：0.007–0.017，見第 1 �
 | 匯總方式 | 3 個 seed | 另外 10 個 seed |
 |---|---|---|
 | running max（預先約定） | 0.471 [0.442, 0.498] | 0.474 [0.455, 0.494] |
-| 逐次平均 | 0.488 [0.458, 0.518] | 0.502 [0.477, 0.527] |
-| 第 0 次呼叫 | 0.481 [0.448, 0.514] | 0.490 [0.459, 0.519] |
+| 逐次平均 | 0.488 [0.458, 0.518] | 0.502 [0.477, 0.526] |
+| 第 0 次呼叫 | 0.481 [0.448, 0.514] | 0.489 [0.459, 0.518] |
 | 第 c−1 次呼叫 | 0.493 [0.462, 0.526] | 0.518 [0.496, 0.543] |
+| 第 1 到 c−1 次呼叫的最大值 | 0.478 [0.449, 0.508] | 0.484 [0.463, 0.506] |
+| 逐次標準差（sd over calls） | 0.496 [0.469, 0.525] | 0.474 [0.457, 0.492] |
 
-只有 running max 兩次都排除 0.5。可能的解釋（未驗證）：打亂標籤的模型，輸出仍是輸入的某種隨機函數；running max 會偏好逐次輸出起伏較大的 episode。在 c = 13 之前，同場景中成功的試驗，其動作與狀態的變化可能和失敗的試驗系統性地不同，所以即使標籤沒有資訊，取最大值也會產生一點方向。這是匯總方式本身的性質，與標籤無關。
+（本表在查核後補上最後兩列，並修正兩個重複捨入的數字：10 個 seed 的逐次平均上界 0.526、第 0 次呼叫 0.489 [0.459, 0.518]，直接由 `aggdiag_*.csv` 的原始值捨入一次。）
 
-對 W5b 的影響：M7 的 Negative Control 可能出現同樣的小幅偏低。預先約定第 7 節規定「檢查未通過 → 該問題暫不判定」。這份文件**不改寫**判定標準；M7 的結果出來後，應照原文判定，並附上這裡的匯總分析作為脈絡，由團隊決定是否在「更動紀錄」中處理。
+running max 在兩組 seed 都排除 0.5；逐次標準差在 10 個 seed 也排除 0.5；其他匯總方式的點估計也多半低於 0.5。所以偏低不只來自 running max。獨立查核（`docs/experiments/05_audit/w2_rq3_pipeline.md` 第 4 節）把輸入本身的變化當分數，發現同一場景中成功的試驗，前 13 次呼叫的 Action Chunk 變化較大（標準化 A 的逐次標準差加總：Same-scene AUROC 0.382 [0.336, 0.431]）。較合理的說法是：偏低與成功試驗前段動作變化較大有關；沒有標籤資訊的模型，輸出仍隨輸入起伏；running max 讓這個偏移更明顯（3 個 seed：running max 0.471，逐次平均 0.488）。
+
+後續：這個發現促成預先約定的更動紀錄 1（2026-12-16，在任何影像組別訓練之前）：通過標準改為「區間下界不高於 0.5」，並新增「打亂標籤後 M7 − M6 的區間包含 0」。M6、M7 的 Negative Control 結果見 [`results.md`](results.md) 第 3 節。
 
 ## 6. 自我測試與資料檢查
 
@@ -190,7 +196,8 @@ Seed 間標準差（三個 seed 的 AUROC，LSTM）：0.007–0.017，見第 1 �
 - **Donor 的選法**：在同一場景、屬於 E、不是自己的重複試驗中，只考慮 cutoff 內呼叫數 `min(n_calls, c)` 不少於 receiver 的那些，從中均勻抽一個。不看成敗。亂數 `default_rng([20261216, repeat])`，repeat = 0–19，receiver 依 episode 順序處理。
 - 因為 donor 至少一樣長，不需要截斷或補值。配對中的 episode 都有至少 c 次呼叫（失敗的一律跑滿 50 次，成功的要 `n_calls ≥ c` 才進配對），所以配對中的 receiver 一定換到完整的序列。
 - 沒有合格 donor 的 receiver 保留自己的序列，並計數（`n_without_donor`）。dry run 在 c = 13 時為 0。
-- 每個 fold、seed 都用依驗證損失選出的那個格點模型。V₁:ₜ 的第 0 次呼叫也一起換掉（donor 的第 0 張畫面是同一場景的起始畫面）。
+- 每個 fold、seed 都用依驗證損失選出的那個格點模型。
+- 第 0 次呼叫：W5a 的程式原本把 Vt 欄位第 0 次呼叫的畫面也換掉。預先約定換的是 V₁:ₜ，所以 W5b 在任何影像結果產生之前把它改成**第 0 次呼叫保留自己的畫面**，只換第 1 到 c−1 次（`rq3_train.DevData.inputs`、`rq3_data._slot_source`，自我測試 `swap` 檢查）。
 - 輸出：每次 repeat 的 AUROC 變化（swap 後 − 原始，同一模型、同一配對），以及 20 次平均後的逐對差值的 bootstrap 區間（`swap_<run>_lstm_M7.csv`），另有各 repeat 的數值（`..._repeats.csv`）。
 
 ## 9. 方法細節與補充決定
@@ -222,6 +229,7 @@ Seed 間標準差（三個 seed 的 AUROC，LSTM）：0.007–0.017，見第 1 �
 1. Negative Control 這裡用 M4 跑（任務要求的機制測試）。預先約定指定的是 M7，由 W5b 執行。
 2. 事後加做（探索性）：10 個額外的打亂 seed（`negctl_M4_extra`），以及其他匯總方式的分析（`aggdiag_*.csv`）。這兩項都是看到 Negative Control 偏低之後才決定的，不改變任何預先約定的數字。
 3. LR 只有一次執行（見上表）。
+4. Visual Swap 原本也換掉 Vt 第 0 次呼叫的畫面，與預先約定的 V₁:ₜ 不符（查核第 9 節第 6 點）。W5b 已在任何影像結果產生之前改正（第 8 節）；W5b 的 swap 結果都是改正後的版本。
 
 ## 10. 分數檔格式（給後續分析：Visual Swap、稽核、Score Fusion）
 
@@ -251,6 +259,8 @@ CP.evaluate_new(seeds, 13, tol=1e-6)
 訓練好的模型：`$COMP_WORK/rq3/runs/<run>/models/<probe>-<group>-c<c>-f<fold>-s<seed>-<cfg>.npz`，內含 meta、逐次分數、part，以及資料順序的指紋 `keys_sha`。被選中的模型另有 `.pt`（LSTM 權重與標準化統計）或 `.pkl`（LR）；未選中的權重已用 `prune` 刪除。
 
 ## 11. 下一步：W5b 如何執行影像組別
+
+**已執行（W5b）**：實際使用的指令、結果與判讀見 [`results.md`](results.md)。與下面的草稿不同之處：Negative Control 依更動紀錄 1 同時訓練 M6 與 M7（run `negctl_M6M7`），另做 M6 的 Visual Swap 對照；**沒有執行 `prune`**（模型檔全部保留給稽核）。
 
 在 server 上 `source <mirror>/complementarity/env.sh`。每次 GPU 工作前，先在本機跑 `bash complementarity/tools/gpu_status.sh 6000`，並 export 它 PICK 的 `CUDA_VISIBLE_DEVICES`。超過五分鐘的工作放進 tmux（名稱以 `comp-` 開頭），輸出導向 `$COMP_WORK/logs/`。
 
@@ -308,18 +318,18 @@ $P complementarity/scripts/rq3_run.py latency --groups M4,M7 --out-json $O/laten
 # 本機：bash complementarity/tools/fetch_results.sh 03_rq3_novision
 ```
 
-GPU 上的 LSTM 訓練有些微不確定性（cuDNN），重跑後 AUROC 可能在第三位小數上有差異；分數檔與結果表以這次的執行為準。
+在同一張 GPU 上重訓，分數與存檔逐位元相同（獨立查核在 worker 用的同一張 GPU 上重訓兩次確認，`docs/experiments/05_audit/w2_rq3_pipeline.md` 第 6 節）。換成不同裝置（例如 CPU）會有浮點差異（查核：測試分數平均差 0.004–0.025），AUROC 可能在第三位小數上不同；分數檔與結果表以這次的執行為準。
 
 ## 13. 延遲
 
 只算監控器本身，不含影像編碼器（影像編碼器的延遲見 `docs/experiments/01_rendering/encoder.md`）。一次 Policy Call，batch 1，LSTM 狀態沿用前一次；先暖機 50 次，再量 200 次，取中位數；權重為隨機值（延遲與權重數值無關）。單位為毫秒。
 
-| 組別 | 參數量 | GPU：RTX 3090（server B，GPU 1） | CPU：i9-12900KF，1 執行緒（單獨量測） | CPU：同一台，與 GPU 量測同一次執行 |
+| 組別 | 參數量 | GPU：RTX 3090（server B，GPU 1） | CPU：server B，1 執行緒（單獨量測） | CPU：同一台，與 GPU 量測同一次執行 |
 |---|---|---|---|---|
 | M4 | 429,825 | 0.160 | 0.183 | 0.445 |
 | M7 | 954,241 | 0.196 | 0.501 | 0.325 |
 
-來源：GPU 與第三欄來自 `latency_gpu_and_cpu_serverB.json`；第二欄來自 `latency_cpu_1thread.json`。CPU 的兩次量測相差到 2 倍左右，順序也不一致，反映共用機器當下的負載，所以只能說「CPU 上不到 1 ms」。
+來源：GPU 與第三欄來自 `latency_gpu_and_cpu_serverB.json`；第二欄來自 `latency_cpu_1thread.json`。server B 的 CPU 是 Intel Core i9-12900KF（JSON 中只記為 `x86_64`；型號記錄在 `complementarity/results/03_rq3_vision/run_facts.json`）。CPU 的兩次量測相差到 2 倍左右，順序也不一致，反映共用機器當下的負載，所以只能說「CPU 上不到 1 ms」。
 
 ## 問題紀錄
 

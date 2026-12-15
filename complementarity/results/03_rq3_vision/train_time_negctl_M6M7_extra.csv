@@ -1,0 +1,3 @@
+run,probe,group,c,n_models_trained,train_time_s_median,train_time_s_max,train_time_s_total,epochs_run_median,best_epoch_median_chosen,n_params
+negctl_M6M7_extra,lstm,M6,13,200,3.1300764083862305,6.8633246421813965,667.4663319587708,16.0,5.5,954241
+negctl_M6M7_extra,lstm,M7,13,200,3.011016845703125,7.3438591957092285,635.1500380039215,15.0,4.0,954241

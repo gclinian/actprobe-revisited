@@ -1,0 +1,38 @@
+{
+ "tag": "dinov3_vitb16",
+ "encoders": [
+  "dinov3_vitb16"
+ ],
+ "shape": [
+  3000,
+  25,
+  3072
+ ],
+ "dtype": "float16",
+ "n_values_mismatch": 0,
+ "n_padding_not_zero": 0,
+ "n_with_nan": 0,
+ "n_v0_not_call0": 0,
+ "n_calls_stored_not_min_ncalls_25": 0,
+ "calls_per_episode": {
+  "min": 15,
+  "max": 25,
+  "n_eq_25": 1976,
+  "n_ge_13": 3000,
+  "histogram": {
+   "15": 4,
+   "16": 45,
+   "17": 82,
+   "18": 63,
+   "19": 35,
+   "20": 18,
+   "21": 71,
+   "22": 197,
+   "23": 204,
+   "24": 305,
+   "25": 1976
+  }
+ },
+ "feature_dim_sd_min": 0.013347195461392403,
+ "pass": true
+}
