@@ -1,0 +1,17 @@
+{
+ "tag": "serverD",
+ "set": "pilot",
+ "n_episodes": 100,
+ "n_errors": 0,
+ "wall_s": 53.070801973342896,
+ "exact_tol": 1e-06,
+ "settle_err_max": 2.379606928171185e-15,
+ "n_episodes_settle_exact": 0,
+ "n_episodes_anchored": 26,
+ "n_anchors_total": 80,
+ "track_qpos_err_max": 0.015407274902349957,
+ "track_qpos_err_max_accepted": 5.219929322258787e-07,
+ "n_accepted": 74,
+ "pos_err_max": 3.063362840374784e-05,
+ "cpu_model": "AMD Ryzen Threadripper PRO 7965WX 24-Cores"
+}

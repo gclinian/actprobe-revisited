@@ -1,0 +1,17 @@
+{
+ "tag": "serverA",
+ "set": "pilot",
+ "n_episodes": 100,
+ "n_errors": 0,
+ "wall_s": 41.69088554382324,
+ "exact_tol": 1e-06,
+ "settle_err_max": 0.0,
+ "n_episodes_settle_exact": 100,
+ "n_episodes_anchored": 0,
+ "n_anchors_total": 0,
+ "track_qpos_err_max": 1.1920144915578135e-07,
+ "track_qpos_err_max_accepted": 1.1920144915578135e-07,
+ "n_accepted": 100,
+ "pos_err_max": 5.955800497225994e-08,
+ "cpu_model": "12th Gen Intel(R) Core(TM) i9-12900KF"
+}
