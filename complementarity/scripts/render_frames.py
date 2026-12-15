@@ -18,13 +18,16 @@ Restart-safe: an episode whose npz exists is skipped (a missing manifest line is
 
 Each episode also re-checks itself, and an episode that fails a check is recorded in errors.jsonl and gets NO frame
 file:
-  * exact replay: the open-loop replay must reproduce every recorded simulator state (max |qpos diff| over the
-    replayed steps <= --exact_tol, default 1e-6) and must never need re-anchoring (n_anchored == 0). The replay is
+  * exact replay: the state after the 10 settle steps must equal the float64 record bit for bit (settle_err == 0),
+    the open-loop replay must reproduce every recorded simulator state (max |qpos diff| over the replayed steps
+    <= --exact_tol, default 1e-6) and must never need re-anchoring (n_anchored == 0). The replay is
     bit-exact only on a host whose CPU physics matches the rollout host's; on another host small floating-point
     differences can grow through contacts, the renderer re-anchors, and the images then differ from what the policy
     saw by up to tens of grey levels although the proprioception still matches to ~1e-6 (independent audit, see
     docs/experiments/01_rendering/pilot.md). Such episodes are refused here (error reason "replay_not_exact") and
     must be rendered on a host where the replay is exact (run render_pilot_checks.py drift there first).
+    Before rendering, main() runs a host self-test (CPU only, one pilot episode): if the settle state is not
+    bit-exact on this host the run stops at once with exit code 3 (the host does not reproduce the rollout physics).
   * proprioception: the proprioception reproduced together with the images must match the recorded call_state
     (max |position diff| <= --tol, default 1e-4; stored in the manifest).
 """
@@ -106,9 +109,9 @@ def _work(ep: dict) -> dict:
         t1 = time.time()
         out = _RENDERER.render_episode(z)
         d = out["diag"]
-        if d["n_anchored"] > 0 or not d["track_qpos_err_max"] <= ep["exact_tol"]:
+        if d["settle_err"] != 0 or d["n_anchored"] > 0 or not d["track_qpos_err_max"] <= ep["exact_tol"]:
             return dict(key=ep["key"], status="error", reason="replay_not_exact", diag=d,
-                        error=f"replay_not_exact: n_anchored={d['n_anchored']} "
+                        error=f"replay_not_exact: settle_err={d['settle_err']:.3g} n_anchored={d['n_anchored']} "
                               f"track_qpos_err_max={d['track_qpos_err_max']:.3g} (exact_tol {ep['exact_tol']:g})",
                         pid=os.getpid(), t_end=time.time())
         if not (d["pos_err_max"] <= ep["tol"] and d["grip_err_max"] <= ep["tol"]):
@@ -135,6 +138,20 @@ def _work(ep: dict) -> dict:
 
 def _init_worker():
     R.write_libero_config()
+
+
+def host_selftest() -> dict:
+    """CPU-only replay of the first pilot episode on this host: does it reproduce the rollout physics bit for bit?
+    (On the hosts tested, either every episode's settle state is exact or none is; see pilot.md.)"""
+    ep = R.pilot_episodes()[0]
+    with np.load(ep["path"], allow_pickle=False) as zf:
+        z = {k: zf[k] for k in zf.files}
+    r = R.EpisodeRenderer(json.loads(str(z["meta_json"]))["bddl"], cameras=False)
+    d = r.render_episode(z, images=False)["diag"]
+    r.close()
+    return dict(key=ep["key"], settle_err=d["settle_err"], n_anchored=d["n_anchored"],
+                track_qpos_err_max=d["track_qpos_err_max"],
+                exact=bool(d["settle_err"] == 0 and d["n_anchored"] == 0 and d["track_qpos_err_max"] <= 1e-6))
 
 
 # ------------------------------------------------------------------ main
@@ -182,6 +199,12 @@ def main():
     assert os.environ.get("CUDA_VISIBLE_DEVICES") not in (None, ""), "set CUDA_VISIBLE_DEVICES (tools/gpu_status.sh)"
     assert os.environ.get("MUJOCO_EGL_DEVICE_ID") == os.environ["CUDA_VISIBLE_DEVICES"], "set MUJOCO_EGL_DEVICE_ID too"
     R.write_libero_config()
+    st = host_selftest()
+    print(f"host self-test: {st}", flush=True)
+    if not st["exact"]:
+        print("STOP: this host does not reproduce the rollout physics exactly (settle state differs from the float64 "
+              "record); its images would differ from what the policy saw. Render on another host.", flush=True)
+        sys.exit(3)
     eps = select(args)
     man_keys = {m["key"] for m in read_jsonl(FRAMES / "manifest.jsonl")}
     todo = []

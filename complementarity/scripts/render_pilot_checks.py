@@ -32,7 +32,8 @@ Host checks (added after the independent audit found that the replay is exact on
              n_anchored and the max |replayed - recorded| qpos; tells whether render_frames.py would accept them.
   hostcheck  GPU: re-render the pilot episodes on this host / GPU and compare with the frame files (rendered on the
              rollout host); per episode the image differences next to n_anchored, so it shows whether the
-             render_frames.py guard (refuse n_anchored > 0) removes every episode whose images differ.
+             render_frames.py guard (refuse settle_err != 0, n_anchored > 0 or qpos drift > 1e-6) removes every
+             episode whose images differ.
 """
 from __future__ import annotations
 
@@ -560,7 +561,7 @@ _drift_work.cache = {}
 
 
 def _accept(r, exact_tol):
-    return bool(r["n_anchored"] == 0 and r["track_qpos_err_max"] <= exact_tol)
+    return bool(r["settle_err"] == 0 and r["n_anchored"] == 0 and r["track_qpos_err_max"] <= exact_tol)
 
 
 def cmd_drift(args):
@@ -585,6 +586,9 @@ def cmd_drift(args):
                track_qpos_err_max=float(df.track_qpos_err_max.max()),
                track_qpos_err_max_accepted=float(df.track_qpos_err_max[df.accepted].max()) if df.accepted.any() else None,
                n_accepted=int(df.accepted.sum()), pos_err_max=float(df.pos_err_max.max()),
+             n_not_anchored=int((df.n_anchored == 0).sum()),
+             track_qpos_err_max_not_anchored=float(df.track_qpos_err_max[df.n_anchored == 0].max())
+             if (df.n_anchored == 0).any() else None,
                cpu_model=_cpu_model())
     dump_json(OUT / f"drift_{args.tag}.json", res)
     print(json.dumps(res, indent=1, default=float))
@@ -654,7 +658,7 @@ def cmd_hostcheck(args):
         rows = list(pool.imap(_hostcheck_work, eps, chunksize=1))
     errs = [r for r in rows if "error" in r]
     df = pd.DataFrame([r for r in rows if "error" not in r])
-    df["accepted"] = [bool(a == 0 and t <= args.exact_tol) for a, t in zip(df.n_anchored, df.track_qpos_err_max)]
+    df["accepted"] = [_accept(r, args.exact_tol) for r in df.to_dict("records")]
     df["maxdiff"] = df[["agent_maxdiff", "wrist_maxdiff"]].max(1)
     df.to_csv(OUT / f"hostcheck_{args.tag}.csv", index=False, float_format="%.4g")
     acc, rej = df[df.accepted], df[~df.accepted]
@@ -667,7 +671,9 @@ def cmd_hostcheck(args):
                accepted_episodes_over_noise=int((acc.maxdiff > args.noise).sum()),
                refused_maxdiff=int(rej.maxdiff.max()) if len(rej) else None,
                refused_episodes_over_noise=int((rej.maxdiff > args.noise).sum()),
-               n_anchors_total=int(df.n_anchored.sum()), pos_err_max=float(df.pos_err_max.max()))
+               n_anchors_total=int(df.n_anchored.sum()), pos_err_max=float(df.pos_err_max.max()),
+               settle_err_max=float(df.settle_err.max()), n_settle_exact=int((df.settle_err == 0).sum()),
+               not_anchored_maxdiff=int(df.maxdiff[df.n_anchored == 0].max()) if (df.n_anchored == 0).any() else None)
     res["guard_ok"] = bool(res["accepted_episodes_over_noise"] == 0)
     dump_json(OUT / f"hostcheck_{args.tag}.json", res)
     print(json.dumps(res, indent=1, default=float))
