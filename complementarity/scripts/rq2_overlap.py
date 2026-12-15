@@ -271,8 +271,7 @@ def main():
                     sub = {d: V[d][:, m] for d in FU.DETS}
                     rr = [summary_row(sub[a][sa], sub[b][sb]) for sa, sb in main]
                     mr = {k: float(np.mean([x[k] for x in rr])) for k in rr[0]}
-                    row = dict(c=c, pair=name, **{label: g}, n_pairs=Q.n_pairs, n_cells=Q.n_cells, n_tasks=Q.n_tasks,
-                               **mr)
+                    row = dict(c=c, pair=name, **{label: g}, n_cells=Q.n_cells, n_tasks=Q.n_tasks, **mr)
                     if label == "fail_type":
                         row["shown_as"] = TYPES_SHOWN.get(g, "")
                     for fdet in [f for f in (a, b) if f in FU.LEARNED]:
