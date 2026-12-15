@@ -13,17 +13,16 @@ What the policy observed (established in docs/experiments/01_rendering/pilot.md)
   * Writing the recorded state sim_state[call_t - 1] into the simulator and rendering would therefore show the robot
     up to about 1 mm away from where the policy saw it.
 
-Method ("anchored replay"): rebuild the environment as the rollout did (same LIBERO env class, camera size,
-env.reset(), the episode's logged fixture / body poses written into the model, env.set_init_state with the logged
-state after set_init_state, the 10 settle steps), then for every environment step t write the RECORDED state before
-step t (sim_state_settled for t = 0, else sim_state[t - 1]) into the simulator and call env.step(action[t]) with the
-recorded action. Every piece of hidden state that is not in the simulator state (observable sampling timers, the
-gripper's integrated command, the controller, the object-state trackers such as the stove flame) evolves exactly as
-in the rollout because the same env.step calls are made; the physical state is re-anchored to the recording at every
-step, so nothing can drift. Cameras are rendered only at the steps that precede a requested policy call.
-
-The only difference to the rollout is that the recorded per-step states are float32 copies (the settle state and the
-state after set_init_state are float64); the resulting differences are measured in the pilot.
+Method (guarded replay): rebuild the environment as the rollout did (same LIBERO env class, camera size, env.reset(),
+the episode's logged fixture / body poses written into the model, env.set_init_state with the logged state after
+set_init_state, the 10 settle steps), then call env.step with the recorded actions. Every piece of hidden state that
+is not in the simulator state (observable sampling timers, the gripper's integrated command, the controller, the
+object-state trackers such as the stove flame) evolves as in the rollout because the same env.step calls are made.
+Before every step the simulator state is compared with the recorded state (sim_state_settled before step 0, else
+sim_state[t - 1]); if qpos differs by more than DRIFT_TOL the recorded state is written into the simulator
+("anchoring"), so the replay can never drift away from the recording. anchor="always" anchors before every step
+(then the float32 rounding of the recorded states enters every step). Cameras are rendered only at the steps whose
+observation a requested policy call used.
 
 Use:
     from comp.render import EpisodeRenderer, write_libero_config
@@ -43,6 +42,7 @@ N_CALLS_MAX = 25      # calls 0..24 (cutoff c = 25 of the pre-registration)
 SIZE = 256            # camera resolution of the rollouts (meta: camera 256)
 SETTLE = 10           # settle steps with the dummy action before call 0 (vlafd.rollout.run_episode)
 DUMMY = [0.0] * 6 + [-1.0]
+DRIFT_TOL = 1e-5      # re-anchor the replay to the recorded state when qpos differs by more than this (rad or m)
 CAMERAS = ("agentview", "robot0_eye_in_hand")  # obs keys <cam>_image; agent view = image, wrist = image2
 
 
@@ -217,11 +217,14 @@ class EpisodeRenderer:
         self.bddl = bddl_rel
         self.cameras = cameras
         self.env = make_env(bddl_rel, cameras=cameras)
-        self.sim = self.env.env.sim
         import mujoco
 
         self._mj = mujoco
         self._fk_data = None
+
+    @property
+    def sim(self):  # a hard reset replaces the MjSim object: always go through the env
+        return self.env.env.sim
 
     def close(self):
         try:
@@ -252,7 +255,18 @@ class EpisodeRenderer:
     def state(self) -> np.ndarray:
         return np.asarray(self.sim.get_state().flatten(), np.float64)
 
-    def render_episode(self, z, n_max: int = N_CALLS_MAX, images: bool = True) -> dict:
+    def render_episode(self, z, n_max: int = N_CALLS_MAX, images: bool = True, anchor: str = "drift",
+                       drift_tol: float = DRIFT_TOL) -> dict:
+        """Policy inputs of calls 0..n-1 of episode z (a dict or NpzFile of the episode file).
+
+        anchor="drift" (default): replay the recorded actions from the logged state after set_init_state and the
+            settle steps; before every step compare the simulator state with the recorded one (qpos, max abs diff)
+            and write the recorded state into the simulator only if they differ by more than drift_tol. In the pilot
+            the replay never drifted (differences stay at the float32 rounding of the recording), so the images are
+            those of an exact re-run of the rollout.
+        anchor="always": write the recorded (float32) state before every step (re-simulates one step at a time).
+        """
+        assert anchor in ("drift", "always"), anchor
         call_t = np.asarray(z["call_t"], int)
         n = min(len(call_t), n_max)
         need = {int(call_t[i]): i for i in range(n)}  # obs after step t-1 is used at the call with call_t == t
@@ -264,7 +278,8 @@ class EpisodeRenderer:
         wrist = np.zeros((n, SIZE, SIZE, 3), np.uint8) if cams else None
         obs_state = np.zeros((n, 8), np.float64)
         sample_substep = np.full(n, -1, int)
-        onestep_err = []  # per anchored step: max |qpos(live step from recorded state) - recorded next state|
+        track = []  # per step t: max |qpos(simulator before step t) - recorded state before step t| (before anchoring)
+        anchored = []
 
         load_scene(self.env, z)
         sw = _SensorSwitch(self.env)
@@ -284,11 +299,15 @@ class EpisodeRenderer:
             sample_substep[i] = sw.substep(t_start, dt)
         last = int(call_t[n - 1])  # steps 0..last-1 are needed
         nq = self.sim.model.nq
-        for t in range(last):
+        for t in range(last + 1):
             prev = settled if t == 0 else np.asarray(S[t - 1], np.float64)
-            if t > 0:
-                onestep_err.append(float(np.abs(self.state()[1:1 + nq] - prev[1:1 + nq]).max()))
-            self.set_state(prev)
+            dev = float(np.abs(self.state()[1:1 + nq] - prev[1:1 + nq]).max())
+            track.append(dev)
+            if t == last:
+                break
+            if anchor == "always" or dev > drift_tol:
+                self.set_state(prev)
+                anchored.append(t)
             want = (t + 1) in need
             sw.on = cams and want
             sw.calls.clear()
@@ -302,12 +321,13 @@ class EpisodeRenderer:
                     agent[i], wrist[i] = policy_images(obs)
                 sample_substep[i] = sw.substep(t_start, dt)
         cs = np.asarray(z["call_state"], np.float64)[:n]
-        diag = dict(n=n, settle_err=settle_err,
-                    onestep_qpos_err_max=float(max(onestep_err)) if onestep_err else 0.0,
-                    onestep_qpos_err_median=float(np.median(onestep_err)) if onestep_err else 0.0,
+        track = np.array(track)
+        diag = dict(n=n, anchor=anchor, settle_err=settle_err, n_anchored=len(anchored),
+                    first_anchored=anchored[0] if anchored else None,
+                    track_qpos_err_max=float(track.max()), track_qpos_err_median=float(np.median(track)),
                     pos_err_max=float(np.abs(obs_state[:, :3] - cs[:, :3]).max()),
                     grip_err_max=float(np.abs(obs_state[:, 6:8] - cs[:, 6:8]).max()),
                     rot_err_max=float(np.abs(obs_state[:, 3:6] - cs[:, 3:6]).max()),
                     sample_substeps=sorted(set(int(s) for s in sample_substep if s >= 0)))
         return dict(agent=agent, wrist=wrist, call_idx=np.arange(n), call_t=call_t[:n], obs_state=obs_state,
-                    sample_substep=sample_substep, diag=diag)
+                    sample_substep=sample_substep, track=track, diag=diag)

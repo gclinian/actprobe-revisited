@@ -1,0 +1,19 @@
+{
+ "l10_episodes": 3000,
+ "total_calls": 71570,
+ "total_images": 143140,
+ "pilot_episodes_in_manifest": 100,
+ "pilot_calls": 2388,
+ "pilot_bytes": 349549771,
+ "bytes_per_call": 146377.62604690116,
+ "disk_estimate_gb": 10.476246696176718,
+ "disk_budget_gb": 40,
+ "hours_with_1_workers": 2.8527128075126353,
+ "hours_with_4_workers": 0.992538969323792,
+ "hours_with_8_workers": 0.830085826954303,
+ "pilot_manifest_pos_err_max": 5.955800497225994e-08,
+ "pilot_manifest_grip_err_max": 1.862333780244807e-09,
+ "pilot_sample_substeps": [
+  24
+ ]
+}

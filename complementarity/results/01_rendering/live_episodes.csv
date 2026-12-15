@@ -1,0 +1,9 @@
+key,task_id,init,seed,n_calls,steps,settle_err,state_err_max,first_step_err_gt_1e9,first_step_err_gt_1e6,first_step_err_gt_1e4,wall_s
+nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket|seed1|init0,0,0,1,25,240,0,1.185e-07,0,,,10.09
+nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket|seed2|init3,0,3,2,25,240,0,1.19e-07,0,,,7.201
+nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it|seed1|init1,2,1,1,25,240,0,1.181e-07,0,,,5.075
+nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it|seed2|init4,2,4,2,24,230,0,1.191e-07,0,,,4.684
+nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy|seed1|init2,5,2,1,17,160,0,1.19e-07,0,,,4.857
+nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy|seed2|init0,5,0,2,17,160,0,1.192e-07,0,,,6.002
+nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove|seed1|init3,8,3,1,25,240,0,1.192e-07,0,,,5.611
+nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove|seed2|init1,8,1,2,25,240,0,1.192e-07,0,,,5.095

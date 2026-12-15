@@ -1,0 +1,44 @@
+[
+ {
+  "png": "sheet_1_task2_init0_seed2.png",
+  "key": "nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it|seed2|init0",
+  "task": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+  "success": 1,
+  "kb": 228.885
+ },
+ {
+  "png": "sheet_2_task6_init0_seed1.png",
+  "key": "nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate|seed1|init0",
+  "task": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate",
+  "success": 0,
+  "kb": 285.275
+ },
+ {
+  "png": "sheet_3_task3_init2_seed2.png",
+  "key": "nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it|seed2|init2",
+  "task": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it",
+  "success": 1,
+  "kb": 264.349
+ },
+ {
+  "png": "sheet_4_task0_init2_seed1.png",
+  "key": "nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket|seed1|init2",
+  "task": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket",
+  "success": 0,
+  "kb": 264.515
+ },
+ {
+  "png": "sheet_5_task9_init3_seed1.png",
+  "key": "nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it|seed1|init3",
+  "task": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it",
+  "success": 1,
+  "kb": 192.075
+ },
+ {
+  "png": "sheet_6_task8_init1_seed2.png",
+  "key": "nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove|seed2|init1",
+  "task": "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove",
+  "success": 0,
+  "kb": 212.164
+ }
+]

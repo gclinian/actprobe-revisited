@@ -1,0 +1,8 @@
+{
+ "gpu": "NVIDIA GeForce RTX 3090",
+ "n_episodes": 4,
+ "maxdiff": 1,
+ "meandiff_max": 2.1192762586805554e-07,
+ "frac_diff_max": 6.357828776041666e-07,
+ "identical": false
+}

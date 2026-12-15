@@ -1,0 +1,4 @@
+workers,episodes,calls,images,wall_s,calls_per_s,images_per_s,calls_per_s_per_worker,images_per_s_per_worker,mean_episode_s,bytes_per_call
+1,8,196,392,28.12,6.969,13.94,6.969,13.94,3.434,1.553e+05
+4,32,774,1548,38.63,20.03,40.07,5.009,10.02,4.458,1.504e+05
+8,64,1529,3058,63.85,23.95,47.89,2.993,5.986,7.261,1.468e+05
