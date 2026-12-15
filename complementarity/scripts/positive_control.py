@@ -8,7 +8,9 @@ $COMP_WORK/out/04_controls; the run directory of parts 1-3 is only read):
     probe     --names image,tc,... [--workers W --threads T]   nested scene-grouped CV, out-of-fold scores
     evaluate  [--threads T]                 AUROC tables, stratified AUROC, shift curves, bootstrap intervals
     sheets                                  contact sheets (random examples, most confident errors)
-    recompute --n 20                        GPU: recompute features of random episodes from the frames and compare
+    recompute --n 20 --label L              GPU: recompute features of random episodes from the frames and compare
+    resummarize --label L                   rebuild recompute_summary_L.json from recompute_episodes_L.csv (no GPU)
+    plot                                    shift_curve.png from shift_calls.csv and shift_steps_exploratory.csv
 A STOP file in $COMP_WORK/poscontrol ends `probe` between (probe, fold) jobs; finished jobs are skipped on rerun.
 """
 from __future__ import annotations
@@ -34,7 +36,17 @@ PROBES = {
     "tc": "task one-hot + call-index one-hot + (task x call index) one-hot, 285 values",
     "proprio": "call_state (8 values: end-effector position, axis-angle, gripper)",
     "image_tc": "image (3,072) + tc (285)",
+    # exploratory, added after the independent audit (docs/experiments/05_audit/w3_positive_control.md): non-linear
+    # proprioception baselines (HistGradientBoosting), to ask how much of the lifted-state information is only visual
+    "proprio_hgb": "call_state (8 values), HistGradientBoosting",
+    "proprio_tc_hgb": "call_state (8) + task id (categorical) + call index, HistGradientBoosting",
+    "proprio_tc_img_hgb": "call_state (8) + task id + call index + image PCA 64 (scaler and PCA fitted on training "
+                          "scenes only), HistGradientBoosting",
 }
+EXPLORATORY = {"proprio_hgb", "proprio_tc_hgb", "proprio_tc_img_hgb"}
+HGB_GRID = (15, 63)            # max_leaf_nodes, chosen like C (leave-one-fold-out over the 4 training folds)
+HGB_PCA = 64
+STORED_FEATURE_GPU = "RTX 4090"   # the GPU model that computed feats/dinov3_vitb16 (docs/experiments/01_rendering/full_render.md)
 
 
 def log(msg):
@@ -181,18 +193,36 @@ def design(name, r, X):
         oh[np.arange(len(r)), 10 + c] = 1
         oh[np.arange(len(r)), 35 + t * 25 + c] = 1
         blocks.append(oh)
-    if name == "proprio":
+    if name in ("proprio", "proprio_hgb", "proprio_tc_hgb", "proprio_tc_img_hgb"):
         blocks.append(r[[f"p{j}" for j in range(8)]].values.astype(np.float32))
+    if name in ("proprio_tc_hgb", "proprio_tc_img_hgb"):          # columns 8 (task id, categorical) and 9 (call)
+        blocks.append(np.stack([r.task_id.values, r.call.values], 1).astype(np.float32))
+    if name == "proprio_tc_img_hgb":                                # columns 10.. : image, reduced inside fit_predict
+        blocks.append(X[r.row_all.values].astype(np.float32))
     return np.concatenate(blocks, 1)
 
 
-def fit_predict(Xtr, ytr, Xte, C):
-    from sklearn.linear_model import LogisticRegression
+def fit_predict(name, Xtr, ytr, Xte, hp):
+    """Fit on the training rows only and score the test rows. hp: C (logistic) or max_leaf_nodes (HGB)."""
     from sklearn.preprocessing import StandardScaler
-    sc = StandardScaler().fit(Xtr)
-    m = LogisticRegression(C=C, max_iter=3000, tol=1e-4)
-    m.fit(sc.transform(Xtr), ytr)
-    return m.decision_function(sc.transform(Xte)), int(m.n_iter_[0])
+    if not name.endswith("_hgb"):
+        from sklearn.linear_model import LogisticRegression
+        sc = StandardScaler().fit(Xtr)
+        m = LogisticRegression(C=hp, max_iter=3000, tol=1e-4)
+        m.fit(sc.transform(Xtr), ytr)
+        return m.decision_function(sc.transform(Xte)), int(m.n_iter_[0])
+    from sklearn.ensemble import HistGradientBoostingClassifier
+    if name == "proprio_tc_img_hgb":
+        from sklearn.decomposition import PCA
+        sc = StandardScaler().fit(Xtr[:, 10:])
+        pca = PCA(HGB_PCA, svd_solver="randomized", random_state=0).fit(sc.transform(Xtr[:, 10:]))
+        Xtr = np.concatenate([Xtr[:, :10], pca.transform(sc.transform(Xtr[:, 10:]))], 1)
+        Xte = np.concatenate([Xte[:, :10], pca.transform(sc.transform(Xte[:, 10:]))], 1)
+    cat = [8] if name != "proprio_hgb" else None
+    m = HistGradientBoostingClassifier(max_iter=300, learning_rate=0.1, max_leaf_nodes=int(hp), early_stopping=False,
+                                       categorical_features=cat, random_state=0)
+    m.fit(Xtr, ytr)
+    return m.decision_function(Xte), int(m.n_iter_)
 
 
 def probe_job(args):
@@ -213,16 +243,16 @@ def probe_job(args):
         tr = r.fold.values != k
         te = ~tr
         inner = []                                     # leave-one-fold-out over the 4 training folds
-        for C in C_GRID:
+        for C in (HGB_GRID if name.endswith("_hgb") else C_GRID):
             aucs = []
             for j in sorted(set(r.fold[tr])):
                 itr = tr & (r.fold.values != j)
                 iva = r.fold.values == j
-                s, _ = fit_predict(D[itr], y[itr], D[iva], C)
+                s, _ = fit_predict(name, D[itr], y[itr], D[iva], C)
                 aucs.append(roc_auc_score(y[iva], s))
             inner.append(dict(C=C, inner_auc_mean=float(np.mean(aucs)), inner_aucs=aucs))
         best = max(inner, key=lambda d: d["inner_auc_mean"])["C"]
-        s, nit = fit_predict(D[tr], y[tr], D[te], best)
+        s, nit = fit_predict(name, D[tr], y[tr], D[te], best)
     dst.parent.mkdir(exist_ok=True)
     np.savez(dst, idx=np.flatnonzero(te), score=s, C=best, n_iter=nit,
              inner=json.dumps(inner), seconds=time.time() - t0)
@@ -295,22 +325,30 @@ def cmd_evaluate(a):
         ps2, bts2 = PC.boot_auc(S[n], y, wfn, B, strata=strata * 10 + r.fold.values)
         dist[n], dist[n + "|strat"], dist[n + "|strat_fold"] = bt, bts, bts2
         folds_auc = [PC.auc_point(S[n][r.fold == k], y[r.fold == k]) for k in range(5)]
+        ex = int(n in EXPLORATORY)
         rows.append(stat_row(n, p, bt, kind="pooled", inputs=PROBES[n], C_per_fold=" ".join(f"{c:g}" for c in Cs),
-                             fold_auroc=" ".join(f"{x:.4f}" for x in folds_auc)))
-        rows.append(stat_row(n, ps, bts, kind="within (task, call) strata", inputs=PROBES[n]))
-        rows.append(stat_row(n, ps2, bts2, kind="within (task, call, test fold) strata", inputs=PROBES[n]))
+                             fold_auroc=" ".join(f"{x:.4f}" for x in folds_auc), exploratory=ex))
+        rows.append(stat_row(n, ps, bts, kind="within (task, call) strata", inputs=PROBES[n], exploratory=ex))
+        rows.append(stat_row(n, ps2, bts2, kind="within (task, call, test fold) strata", inputs=PROBES[n],
+                             exploratory=ex))
         log(f"{n}: pooled {p:.4f}, stratified {ps:.4f}")
     pd.DataFrame(rows).to_csv(out / "probe_auroc.csv", index=False)
     # paired differences (same bootstrap draws)
     diffs = []
     for a_, b_ in [("image", "tc"), ("image", "proprio"), ("image_tc", "tc"), ("image|strat", "proprio|strat"),
                    ("image", "agent"), ("image", "wrist"), ("wrist", "agent"),
-                   ("wrist|strat", "agent|strat"), ("image_tc", "image")]:
+                   ("wrist|strat", "agent|strat"), ("image_tc", "image"),
+                   # exploratory (after the audit): image vs non-linear proprioception
+                   ("image", "proprio_hgb"), ("image|strat", "proprio_hgb|strat"),
+                   ("image", "proprio_tc_hgb"), ("image|strat", "proprio_tc_hgb|strat"),
+                   ("proprio_tc_img_hgb", "proprio_tc_hgb"), ("proprio_tc_img_hgb|strat", "proprio_tc_hgb|strat"),
+                   ("proprio_hgb|strat", "proprio|strat")]:
         if a_ in dist and b_ in dist:
             kind = {"": "pooled", "strat": "within (task, call) strata"}[a_.split("|")[1] if "|" in a_ else ""]
             pa = [x for x in rows if x["row"] == a_.split("|")[0] and x["kind"] == kind][0]
             pb = [x for x in rows if x["row"] == b_.split("|")[0] and x["kind"] == kind][0]
-            diffs.append(stat_row(f"{a_} - {b_}", pa["auroc"] - pb["auroc"], dist[a_] - dist[b_]))
+            ex = int(any(x.split("|")[0] in EXPLORATORY for x in (a_, b_)))
+            diffs.append(stat_row(f"{a_} - {b_}", pa["auroc"] - pb["auroc"], dist[a_] - dist[b_], exploratory=ex))
     pd.DataFrame(diffs).to_csv(out / "probe_differences.csv", index=False)
     # strata used by the stratified AUROC
     g = pd.DataFrame(dict(t=r.task_id, c=r.call, y=y)).groupby(["t", "c"]).y.agg(["sum", "count"])
@@ -332,7 +370,7 @@ def cmd_evaluate(a):
     labk = {(k_, c): v for k_, c, v in zip(lab.key, lab.call, lab.lifted)}
     sh = []
     common = ((r.call >= 2) & (r.call + 2 <= r.n_calls - 1)).values
-    for n in [x for x in ("image", "tc", "proprio", "wrist", "agent") if x in S]:
+    for n in [x for x in ("image", "tc", "proprio", "wrist", "agent", "proprio_tc_hgb") if x in S]:
         base = None
         for k in (-2, -1, 0, 1, 2):
             yk = np.array([labk[(kk, c + k)] for kk, c in zip(r.key[common], r.call[common])]).astype(bool)
@@ -371,7 +409,7 @@ def cmd_evaluate(a):
     var = []
     for lab_name in ("lifted", "lifted_goal", "lifted_inhand"):
         yv = r[lab_name].values.astype(bool)
-        for n in [x for x in ("image", "tc", "proprio") if x in S]:
+        for n in [x for x in ("image", "tc", "proprio", "proprio_tc_hgb") if x in S]:
             var.append(dict(label=lab_name, probe=n, positives=int(yv.sum()), auroc=PC.auc_point(S[n], yv),
                             auroc_strat=PC.boot_auc(S[n], yv, wfn, 0, strata=strata)[0]))
     pd.DataFrame(var).to_csv(out / "label_variants_exploratory.csv", index=False)
@@ -381,7 +419,48 @@ def cmd_evaluate(a):
     for n in S:
         keep[f"s_{n}"] = S[n]
     keep.to_csv(PC.pc_dir() / "oof_scores.csv.gz", index=False)
+    cmd_plot(a)
     log("evaluate done")
+
+
+def cmd_plot(a):
+    """shift_curve.png: left, shift in policy calls with 95% scene-bootstrap CIs (shift_calls.csv); right, exploratory
+    shift in env steps (shift_steps_exploratory.csv)."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from comp import poscontrol as PC
+    out = PC.out_dir()
+    sc = pd.read_csv(out / "shift_calls.csv")
+    ss = pd.read_csv(out / "shift_steps_exploratory.csv")
+    col = {"image": "#1f5fa8", "wrist": "#2a9d8f", "agent": "#e9a23b", "tc": "#888888", "proprio": "#b5446e",
+           "proprio_tc_hgb": "#6a4c93"}
+    lab = {"proprio_tc_hgb": "proprio_tc_hgb (exploratory)"}
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 3.9))
+    for n in [x for x in col if x in set(sc.probe)]:
+        g = sc[sc.probe == n].sort_values("shift_calls")
+        a1.errorbar(g.shift_calls, g.auroc, yerr=[g.auroc - g.lo95, g.hi95 - g.auroc], marker="o", ms=4, capsize=3,
+                    color=col[n], label=lab.get(n, n), ls="--" if n in EXPLORATORY else "-")
+    a1.set_xticks(range(-2, 3))
+    a1.set_xlabel("label shift (policy calls; label of call i+k vs score of call i)")
+    a1.set_ylabel("pooled AUROC (0-1)")
+    a1.set_title("shift in calls (95% scene bootstrap CI)", fontsize=9)
+    a1.legend(fontsize=8)
+    for n in [x for x in ("image", "wrist", "agent") if x in set(ss.probe)]:
+        g = ss[ss.probe == n].sort_values("shift_steps")
+        a2.plot(g.shift_steps, g.auroc, marker="o", ms=3, color=col[n], label=n)
+    a2.axvline(0, color="k", lw=0.6)
+    a2.set_xlabel("label shift (env steps; 10 steps = 1 call)")
+    a2.set_title("exploratory: shift in env steps", fontsize=9)
+    a2.legend(fontsize=8)
+    for ax in (a1, a2):
+        ax.grid(alpha=0.3)
+    fig.tight_layout()
+    figdir = out / "figures"
+    figdir.mkdir(exist_ok=True)
+    fig.savefig(figdir / "shift_curve.png", dpi=100)
+    plt.close(fig)
+    log(f"shift_curve.png {os.path.getsize(figdir / 'shift_curve.png') / 1e6:.2f} MB")
 
 
 # ------------------------------------------------------------------------------------------------------------------
@@ -463,18 +542,36 @@ def cmd_recompute(a):
     df = pd.DataFrame(res)
     sfx = f"_{a.label}" if a.label else ""
     df.to_csv(PC.out_dir() / f"recompute_episodes{sfx}.csv", index=False)
+    write_recompute_summary(df, gpu_name(), sfx)
+
+
+def write_recompute_summary(df, gpu, sfx):
+    from comp import poscontrol as PC
     mx = {c: float(df[c].max()) for c in df.columns if c.endswith("maxabs") or c.endswith("maxabs_f16")}
     mn = {c: float(df[c].min()) for c in df.columns if c.endswith("cos_min") or c.endswith("f16_equal")}
-    s = dict(gpu=gpu_name(), n_episodes=len(df), n_calls=int(df.n.sum()), max=mx, min=mn,
+    same = STORED_FEATURE_GPU in gpu
+    s = dict(gpu=gpu, stored_feature_gpu=STORED_FEATURE_GPU, same_gpu_model=same, n_episodes=len(df),
+             n_calls=int(df.n.sum()), max=mx, min=mn,
              max_abs_overall=float(max(df[[c for c in df.columns if c.endswith("_maxabs")]].max())),
-             note="stored features: float16, computed on another GPU model; recomputed here in float32")
+             note=f"stored features: float16, computed on {STORED_FEATURE_GPU}; recomputed here in float32 on {gpu} "
+                  f"({'the same' if same else 'a different'} GPU model)")
     (PC.out_dir() / f"recompute_summary{sfx}.json").write_text(json.dumps(s, indent=1) + "\n")
     log(json.dumps(s, indent=1))
 
 
+def cmd_resummarize(a):
+    """Rebuild recompute_summary_<label>.json from recompute_episodes_<label>.csv; the GPU name is taken from the
+    existing summary (written by the GPU run). No GPU needed."""
+    from comp import poscontrol as PC
+    sfx = f"_{a.label}" if a.label else ""
+    old = json.loads((PC.out_dir() / f"recompute_summary{sfx}.json").read_text())
+    write_recompute_summary(pd.read_csv(PC.out_dir() / f"recompute_episodes{sfx}.csv"), old["gpu"], sfx)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["labels", "features", "probe", "evaluate", "sheets", "recompute"])
+    ap.add_argument("cmd", choices=["labels", "features", "probe", "evaluate", "sheets", "recompute", "resummarize",
+                                    "plot"])
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--threads", type=int, default=2)
     ap.add_argument("--names", default="image")
@@ -483,7 +580,7 @@ def main():
     a = ap.parse_args()
     set_threads(a.threads)
     {"labels": cmd_labels, "features": cmd_features, "probe": cmd_probe, "evaluate": cmd_evaluate,
-     "sheets": cmd_sheets, "recompute": cmd_recompute}[a.cmd](a)
+     "sheets": cmd_sheets, "recompute": cmd_recompute, "resummarize": cmd_resummarize, "plot": cmd_plot}[a.cmd](a)
 
 
 if __name__ == "__main__":
