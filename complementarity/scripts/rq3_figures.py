@@ -24,8 +24,8 @@ OI = dict(blue="#0072B2", orange="#E69F00", green="#009E73", red="#D55E00", purp
           grey="#7F7F7F", black="#000000")
 DELTA = 0.03
 GROUPS = ["M1", "M2", "M3", "M4", "M5", "M6", "M7"]
-GLABEL = {"M1": "M1\nA", "M2": "M2\nP", "M3": "M3\nV0+Vt", "M4": "M4\nA+P", "M5": "M5\nA+V0+Vt", "M6": "M6\nA+P+V0",
-          "M7": "M7\nA+P+V0+Vt"}
+GLABEL = {"M1": "M1\nA", "M2": "M2\nP", "M3": "M3\nV0, Vt", "M4": "M4\nA, P", "M5": "M5\nA,\nV0, Vt",
+          "M6": "M6\nA, P,\nV0", "M7": "M7\nA, P,\nV0, Vt"}
 
 
 def style():
@@ -81,7 +81,7 @@ def fig_delta(res: Path, out: Path):
     def dvrow(con, probe, c):
         return dv[(dv.contrast == con) & (dv.probe == probe) & (dv.c == c)].iloc[0]
 
-    add("Delta-Vision M7 - M6, LSTM, c=13 (PRIMARY)", dvrow("M7 - M6", "lstm", 13), OI["red"], "D")
+    add("PRIMARY: M7 - M6, LSTM, c=13", dvrow("M7 - M6", "lstm", 13), OI["red"], "D")
     add("M7 - M6, LSTM, c=25", dvrow("M7 - M6", "lstm", 25), OI["blue"])
     add("M7 - M6, LR, c=13", dvrow("M7 - M6", "lr", 13), OI["orange"], "s")
     add("M7 - M6, LR, c=25", dvrow("M7 - M6", "lr", 25), OI["orange"], "s")
@@ -98,7 +98,7 @@ def fig_delta(res: Path, out: Path):
             s = pd.read_csv(p)
             for c in (13, 25):
                 r = s[s.c == c].iloc[0]
-                rows.append(dict(label=f"Visual swap of {g} (swapped - original), c={c}", point=r.delta_point,
+                rows.append(dict(label=f"Swap effect on {g}, LSTM, c={c}", point=r.delta_point,
                                  lo=r.delta_init_lo, hi=r.delta_init_hi, col=col, kind="v"))
     fig, ax = plt.subplots(figsize=(3.4, 0.22 * len(rows) + 0.7))
     ax.axvspan(-DELTA, DELTA, color=OI["grey"], alpha=0.15, lw=0, label=f"+/- delta = {DELTA}")
@@ -110,7 +110,8 @@ def fig_delta(res: Path, out: Path):
     ax.set_yticks(range(len(rows)))
     ax.set_yticklabels([r["label"] for r in rows][::-1])
     ax.set_xlabel("Difference in same-scene AUROC (0-1), 95% [init] interval")
-    ax.legend(loc="lower right", frameon=False)
+    ax.set_xlim(min(-0.08, min(r["lo"] for r in rows) - 0.01), max(0.08, max(r["hi"] for r in rows) + 0.01))
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.16), frameon=False, ncol=1)
     fig.tight_layout()
     save(fig, out, "fig_rq3_delta")
 
