@@ -1,0 +1,55 @@
+{
+ "gate_pass": true,
+ "tolerance": 0.001,
+ "counts": {
+  "13": {
+   "pairs": 1190,
+   "cells": 188,
+   "tasks": 10,
+   "expected": [
+    1190,
+    188,
+    10
+   ],
+   "equal_expected": true
+  },
+  "25": {
+   "pairs": 815,
+   "cells": 151,
+   "tasks": 10,
+   "expected": [
+    815,
+    151,
+    10
+   ],
+   "equal_expected": true
+  }
+ },
+ "max_abs_diff_gate_detectors": 9.71445146547012e-17,
+ "max_abs_diff_all_rows": 9.71445146547012e-17,
+ "max_abs_count_diff": 0,
+ "n_compared_values": 318,
+ "n_compared_counts": 162,
+ "checks": {
+  "boot_weights_equal_rep_common": true,
+  "cells_equal_twin_table": true,
+  "failing_shorter_than_cutoff": {
+   "13": 0,
+   "25": 0
+  },
+  "episodes_with_fold": 3000,
+  "fold_counts_E": {
+   "seen_0": 550,
+   "seen_1": 550,
+   "seen_2": 550,
+   "seen_3": 550,
+   "seen_4": 550
+  },
+  "published_csv_repo_equals_run_dir": {
+   "matched_pairs.csv": true,
+   "paired_diff.csv": true
+  }
+ },
+ "common_pairs_c13_c25": 815,
+ "wall_seconds": 0.4
+}
