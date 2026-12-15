@@ -5,6 +5,7 @@
       --contrasts M4-M1,M1-stac_single,M1-actprobe_full --label secondary --out $COMP_WORK/out/03_rq3_novision
   $COMP_PY -B complementarity/scripts/rq3_eval.py swap --run main --group M7 --cutoffs 13,25 --out <dir>
   $COMP_PY -B complementarity/scripts/rq3_eval.py prune --run main     # delete weights of non-selected configurations
+  $COMP_PY -B complementarity/scripts/rq3_eval.py aggdiag --run negctl_M4 --groups M4 --cutoffs 13 --out <dir>   # exploratory
 
 Selection: for every (probe, group, cutoff, fold, training seed) the grid configuration with the lowest validation
 loss (validation scenes only). The test score of an episode comes from the model whose test fold holds its scene.
@@ -231,6 +232,32 @@ def cmd_swap(a):
     print(pd.DataFrame(rows).to_string())
 
 
+def cmd_aggdiag(a):
+    """EXPLORATORY: same-scene AUROC of other per-episode aggregations of the same per-call test scores (LSTM).
+    The pre-registered score is the running maximum; the others only help to explain a result."""
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    rows = []
+    for c in ints(a.cutoffs):
+        P = CP.build_pairs(c)
+        for g in strs(a.groups):
+            with np.load(scores_path(a, "lstm", g, c), allow_pickle=False) as z:
+                keys = z["keys"].astype(str)
+                tf = z["test_fold"]
+                pc = z["percall_allfolds"][tf, :, np.arange(len(keys))].transpose(1, 0, 2)    # (S, N, c)
+            aggs = {"max (pre-registered)": np.nanmax(pc, -1), "mean": np.nanmean(pc, -1), "first call": pc[..., 0],
+                    "call c-1": pc[..., c - 1], "max over calls 1..c-1": np.nanmax(pc[..., 1:], -1),
+                    "sd over calls": np.nanstd(pc, -1)}
+            for name, sc in aggs.items():
+                if not np.isfinite(sc[:, np.isin(keys, np.concatenate([P.f_key, P.s_key]))]).all():
+                    continue
+                st = CP.evaluate([dict(zip(keys, s.tolist())) for s in sc], P, TOL)
+                rows.append(dict(run=a.run, label="exploratory", group=g, c=c, aggregation=name, **st.row()))
+    pd.DataFrame(rows).to_csv(out / f"aggdiag_{a.run}.csv", index=False)
+    print(pd.DataFrame(rows)[["group", "c", "aggregation", "point", "init_lo", "init_hi", "seed0", "seed1",
+                              "seed2"]].to_string())
+
+
 def cmd_prune(a):
     """Delete the weight files (.pt / .pkl) of grid configurations that were not selected."""
     md = models_dir(a)
@@ -255,7 +282,7 @@ def cmd_prune(a):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["scores", "report", "swap", "prune"])
+    ap.add_argument("cmd", choices=["scores", "report", "swap", "prune", "aggdiag"])
     ap.add_argument("--root", default=None)
     ap.add_argument("--run", default="main")
     ap.add_argument("--groups", default="M1,M2,M4")
@@ -270,7 +297,8 @@ def main():
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
     a.root = a.root or str(RD.default_root())
-    {"scores": cmd_scores, "report": cmd_report, "swap": cmd_swap, "prune": cmd_prune}[a.cmd](a)
+    {"scores": cmd_scores, "report": cmd_report, "swap": cmd_swap, "prune": cmd_prune,
+     "aggdiag": cmd_aggdiag}[a.cmd](a)
 
 
 if __name__ == "__main__":
