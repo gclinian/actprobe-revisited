@@ -4,6 +4,8 @@
   $COMP_PY -B complementarity/scripts/rq3_build_dataset.py dataset --workers 8 --out-json $COMP_WORK/out/03_rq3_novision/dataset_check.json
   # image features of one encoder tag -> $COMP_WORK/rq3/vis_<tag>.npy (N, 25, 3072) float16, zero beyond L
   $COMP_PY -B complementarity/scripts/rq3_build_dataset.py feats --tag dinov3_vitb16 [--out-json <file>]
+  # independent re-read and checks of the built feature file (+ call-0 spread within cells, descriptive)
+  $COMP_PY -B complementarity/scripts/rq3_build_dataset.py feats-check --tag dinov3_vitb16 --out-json <dir>/vis_check.json
   # SYNTHETIC random image features for a dry run of the image path (never a result)
   $COMP_PY -B complementarity/scripts/rq3_build_dataset.py synthetic-feats --dst <scratch>/vis_SYNTHETIC.npy
 
@@ -195,6 +197,73 @@ def cmd_feats(a):
         Path(a.out_json).write_text(json.dumps(chk, indent=1))
 
 
+def cmd_feats_check(a):
+    """Independent re-read of vis_<tag>.npy against the per-episode feature files: shapes, exact values, zero padding,
+    no NaN, the V0 slot the models read (vis[:, 0]) equals the call-0 features, calls per episode = min(n_calls, 25).
+    Descriptive: spread of the call-0 features (V0) between the replicates of one cell, per task (the replicates of a
+    cell start from the same initial state; a spread means the scene still moves at call 0)."""
+    import pandas as pd
+    d = RD.load_dataset(Path(a.root) / "dataset.npz", RD.vis_path(a.tag, Path(a.root)), mmap_vis=True)
+    V = d.V
+    src = Path(a.feats_dir) if a.feats_dir else RD.work_dir() / "feats" / a.tag
+    n_mismatch, n_pad_bad, n_nan, n_v0_bad, n_len_bad, encs = 0, 0, 0, 0, 0, set()
+    for i, k in enumerate(d.keys):
+        with np.load(src / f"{RD.episode_stem(k)}.npz", allow_pickle=False) as z:
+            x = np.concatenate([z[p] for p in RD.FEAT_PARTS], axis=1)
+            assert str(z["key"]) == k
+            encs.add(str(z["encoder"]) if "encoder" in z.files else "?")
+        n = int(d.L[i])
+        v = np.asarray(V[i])
+        n_len_bad += int(x.shape[0] != min(int(d.n_calls[i]), RD.T_MAX))
+        n_mismatch += int(not np.array_equal(v[:n], x.astype(np.float16)))
+        n_pad_bad += int(np.any(v[n:] != 0))
+        n_nan += int(not np.isfinite(v.astype(np.float32)).all())
+        n_v0_bad += int(not np.array_equal(v[0], x[0].astype(np.float16)))
+    Lc = np.minimum(d.n_calls, RD.T_MAX)
+    # call-0 spread within a cell vs between cells of the same task (cosine distance of the 4 parts, mean)
+    v0 = np.asarray(V[:, 0], np.float32)
+    v0n = v0.reshape(d.N, 4, 768)
+    v0n = v0n / np.linalg.norm(v0n, axis=-1, keepdims=True)
+    rows = []
+    for t in range(d.n_tasks):
+        idx = np.flatnonzero(d.task_id == t)
+        within, between = [], []
+        cells = np.unique(d.cell_id[idx])
+        for cc in cells:
+            ii = idx[d.cell_id[idx] == cc]
+            for p in range(len(ii)):
+                for q in range(p + 1, len(ii)):
+                    within.append(1 - float((v0n[ii[p]] * v0n[ii[q]]).sum(-1).mean()))
+        rng = np.random.default_rng(t)
+        for _ in range(500):
+            p, q = rng.choice(idx, 2, replace=False)
+            if d.cell_id[p] != d.cell_id[q]:
+                between.append(1 - float((v0n[p] * v0n[q]).sum(-1).mean()))
+        same = [bool(np.array_equal(V[ii[0], 0], V[j, 0])) for cc in cells
+                for ii in [idx[d.cell_id[idx] == cc]] for j in ii[1:]]
+        rows.append(dict(task=str(d.tasks[t]), n_cells=len(cells), v0_within_cell_cosdist_median=float(np.median(within)),
+                         v0_within_cell_cosdist_max=float(np.max(within)),
+                         v0_between_cell_cosdist_median=float(np.median(between)),
+                         frac_replicates_v0_bitidentical_to_first=float(np.mean(same))))
+    chk = dict(tag=a.tag, encoders=sorted(encs), shape=list(V.shape), dtype=str(V.dtype),
+               n_values_mismatch=n_mismatch, n_padding_not_zero=n_pad_bad, n_with_nan=n_nan,
+               n_v0_not_call0=n_v0_bad, n_calls_stored_not_min_ncalls_25=n_len_bad,
+               calls_per_episode=dict(min=int(Lc.min()), max=int(Lc.max()), n_eq_25=int((Lc == 25).sum()),
+                                      n_ge_13=int((Lc >= 13).sum()), histogram={int(k): int(v) for k, v in
+                                                                                 zip(*np.unique(Lc, return_counts=True))}),
+               feature_dim_sd_min=float(np.asarray(V[:, 0], np.float32).std(0).min()))
+    chk["pass"] = bool(n_mismatch == 0 and n_pad_bad == 0 and n_nan == 0 and n_v0_bad == 0 and n_len_bad == 0
+                       and list(V.shape) == [d.N, RD.T_MAX, RD.V_SLOT_DIM])
+    log(json.dumps(chk, indent=1))
+    out = Path(a.out_json)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(chk, indent=1))
+    pd.DataFrame(rows).to_csv(out.with_name("vis_v0_spread_by_task.csv"), index=False)
+    print(pd.DataFrame(rows).to_string())
+    if not chk["pass"]:
+        sys.exit("feature checks FAILED")
+
+
 def cmd_synthetic(a):
     """Random N(0,1) features with the real shape and padding (SYNTHETIC; for the dry run only)."""
     d = RD.load_dataset(Path(a.root) / "dataset.npz")
@@ -213,7 +282,7 @@ def cmd_synthetic(a):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["dataset", "feats", "synthetic-feats"])
+    ap.add_argument("cmd", choices=["dataset", "feats", "feats-check", "synthetic-feats"])
     ap.add_argument("--root", default=str(RD.default_root()))
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--tag", default="dinov3_vitb16")
@@ -221,7 +290,7 @@ def main():
     ap.add_argument("--dst", default=None)
     ap.add_argument("--out-json", default=None)
     a = ap.parse_args()
-    {"dataset": cmd_dataset, "feats": cmd_feats, "synthetic-feats": cmd_synthetic}[a.cmd](a)
+    {"dataset": cmd_dataset, "feats": cmd_feats, "feats-check": cmd_feats_check, "synthetic-feats": cmd_synthetic}[a.cmd](a)
 
 
 if __name__ == "__main__":
