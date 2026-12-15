@@ -522,3 +522,43 @@ def counts(eps, part, cuts=(13, 25)):
                 r[f"running_c{c}_scenes"] = len(set(grp[mc]))
             rows.append(r)
     return rows
+
+
+def pair_effect_vs_cache(det, eps, test_fold, scores, cuts=(13, 25), tol=1e-6):
+    """Effect of the remaining test-fold differences on the same-scene matched pairs (pre-registration 1-2: every
+    (failed, successful) pair of E replicates of one scene, successful one running at c; running max over calls
+    0..c-1; tie if |diff| <= 1e-6). Returns per seed and cutoff: pairs, pairs whose value differs, share (cache, new)."""
+    P = paths()
+    z = np.load(P["cache"] / f"scores_{DETECTORS[det][2]}.npz", allow_pickle=False)
+    cpos = {str(k): i for i, k in enumerate(z["keys"])}
+    coff = z["off"]
+    off = offsets(eps)
+    byg = defaultdict(list)
+    for i, e in enumerate(eps):
+        if e["in_E"]:
+            byg[e["group"]].append(i)
+    rows = []
+    for si, s in enumerate(SEEDS):
+        cs = z[f"seed{s}"]
+        for c in cuts:
+            def mx_cache(i):
+                ci = cpos[eps[i]["key"]]
+                return float(cs[coff[ci]:coff[ci] + c].max())
+
+            def mx_new(i):
+                return float(scores[test_fold[i], si, off[i]:off[i] + c].max())
+
+            va, vb = [], []
+            for g, js in byg.items():
+                F = [i for i in js if eps[i]["label"] == 1]
+                S = [i for i in js if eps[i]["label"] == 0 and eps[i]["length"] >= c]
+                for f in F:
+                    for t in S:
+                        for fn, out in ((mx_cache, va), (mx_new, vb)):
+                            d = fn(f) - fn(t)
+                            out.append(1.0 if d > tol else (0.5 if d >= -tol else 0.0))
+            va, vb = np.array(va), np.array(vb)
+            rows.append(dict(detector=det, seed=s, cutoff_calls=c, pairs=len(va), pairs_value_changed=int((va != vb).sum()),
+                             share_cache=float(va.mean()), share_allfolds=float(vb.mean()),
+                             share_abs_diff=float(abs(va.mean() - vb.mean()))))
+    return rows

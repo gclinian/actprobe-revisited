@@ -9,7 +9,8 @@ part (train / val / test) of every (fold, episode). CPU only. Library: complemen
 Outputs:
   $COMP_WORK/calib/scores_<detector>_allfolds.npz   detector in actprobe_full, actprobe_feat_only, safe_mlp, safe_lstm
   $COMP_WORK/calib/info_<family>.json                input / normalisation checks of the scoring run
-  $COMP_WORK/out/00_foundation_calib/                check_test_vs_cache.csv, check_val_vs_stored.csv, counts.csv,
+  $COMP_WORK/out/00_foundation_calib/                check_test_vs_cache.csv, check_val_vs_stored.csv,
+                                                     check_pairs_vs_cache.csv, counts.csv,
                                                      parts.json, summary.json
 A finished detector file is skipped on restart (--force to redo). A file $COMP_WORK/calib/STOP stops the run between
 models.
@@ -129,7 +130,7 @@ def cmd_check(a):
     OUT.mkdir(parents=True, exist_ok=True)
     eps = R.load_l10()
     part, test_fold, prep = R.fold_parts(eps)
-    rows_t, rows_v = [], []
+    rows_t, rows_v, rows_p = [], [], []
     present = [d for d in R.DETECTORS if out_path(d).exists()]
     for d in present:
         z = R.load_allfolds(out_path(d))
@@ -137,9 +138,11 @@ def cmd_check(a):
         assert np.array_equal(z["part"], part) and np.array_equal(z["test_fold"], test_fold)
         rows_t += R.check_vs_cache(d, eps, test_fold, z["scores"])
         rows_v += R.check_vs_stored_val(d, eps, part, z["scores"])
+        rows_p += R.pair_effect_vs_cache(d, eps, test_fold, z["scores"])
         log(f"checked {d}")
     pd.DataFrame(rows_t).to_csv(OUT / "check_test_vs_cache.csv", index=False)
     pd.DataFrame(rows_v).to_csv(OUT / "check_val_vs_stored.csv", index=False)
+    pd.DataFrame(rows_p).to_csv(OUT / "check_pairs_vs_cache.csv", index=False)
     cnt = pd.DataFrame(R.counts(eps, part))
     cnt.to_csv(OUT / "counts.csv", index=False)
     tol = {"actprobe_full": 1e-5, "actprobe_feat_only": 1e-5, "safe_mlp": 5e-5, "safe_lstm": 5e-5}
@@ -159,6 +162,7 @@ def cmd_check(a):
     (OUT / "parts.json").write_text(json.dumps(prep, indent=1) + "\n")
     print(dt.to_string())
     print(pd.DataFrame(rows_v).groupby("detector").max_abs_diff.max().to_string())
+    print(pd.DataFrame(rows_p).to_string())
     print(cnt.to_string())
     print(json.dumps({k: v for k, v in summ.items() if k.startswith(("test", "min"))}, indent=1))
 
