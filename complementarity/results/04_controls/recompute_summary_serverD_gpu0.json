@@ -1,27 +1,29 @@
 {
  "gpu": "RTX 4090",
+ "stored_feature_gpu": "RTX 4090",
+ "same_gpu_model": true,
  "n_episodes": 20,
  "n_calls": 470,
  "max": {
-  "agent_cls_maxabs": 0.0009737014770507812,
+  "agent_cls_maxabs": 0.0009737014770507,
   "agent_cls_maxabs_f16": 0.0,
-  "agent_pm_maxabs": 0.0019469261169433594,
+  "agent_pm_maxabs": 0.0019469261169433,
   "agent_pm_maxabs_f16": 0.0,
-  "wrist_cls_maxabs": 0.0009756088256835938,
+  "wrist_cls_maxabs": 0.0009756088256835,
   "wrist_cls_maxabs_f16": 0.0,
-  "wrist_pm_maxabs": 0.0019483566284179688,
+  "wrist_pm_maxabs": 0.0019483566284179,
   "wrist_pm_maxabs_f16": 0.0
  },
  "min": {
   "agent_cls_frac_f16_equal": 1.0,
   "agent_cls_cos_min": 0.9999998807907104,
   "agent_pm_frac_f16_equal": 1.0,
-  "agent_pm_cos_min": 0.9999997615814209,
+  "agent_pm_cos_min": 0.9999997615814208,
   "wrist_cls_frac_f16_equal": 1.0,
-  "wrist_cls_cos_min": 0.9999998211860657,
+  "wrist_cls_cos_min": 0.9999998211860656,
   "wrist_pm_frac_f16_equal": 1.0,
-  "wrist_pm_cos_min": 0.9999996423721313
+  "wrist_pm_cos_min": 0.9999996423721312
  },
- "max_abs_overall": 0.0019483566284179688,
- "note": "stored features: float16, computed on another GPU model; recomputed here in float32"
+ "max_abs_overall": 0.0019483566284179,
+ "note": "stored features: float16, computed on RTX 4090; recomputed here in float32 on RTX 4090 (the same GPU model)"
 }
