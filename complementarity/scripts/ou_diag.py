@@ -18,6 +18,10 @@ seeds 3-12, label seed = training seed, same folds and grid).
   #    label-free motion statistics as scores next to STAC-Single and the same-scoring M4 (both refuse otherwise)
   $COMP_PY -B complementarity/scripts/ou_diag.py levelcheck --out $COMP_WORK/out/07_one_update
   $COMP_PY -B complementarity/scripts/ou_diag.py motion --out $COMP_WORK/out/07_one_update
+  #    (X2c-fix: P1 missed one sub-condition, no leak pattern; on the orchestrator's decision the motion scores were
+  #    computed with --override-p1-gate '<reason>', which is written into diag_motion_scores.csv)
+  # 3b) rough seed-level interval of the label-control AUROCs (reads diag_label_schemes.csv only)
+  $COMP_PY -B complementarity/scripts/ou_diag.py seedci --out $COMP_WORK/out/07_one_update
   # 4) figure (reads only the CSVs)
   $COMP_PY -B complementarity/scripts/ou_diag.py figure --out $COMP_WORK/out/07_one_update --fig-dir $COMP_WORK/out/07_one_update/figures
 
@@ -315,11 +319,25 @@ def cmd_compare(a):
     outcome(a, L, S)
 
 
-def require_p1(a):
-    """Items 5a and 5b of the task were to be added if and only if P1 held (no leak)."""
+def require_p1(a) -> dict:
+    """Items 5a and 5b of the task were to be added if and only if P1 held (no leak). The gate stays: without
+    --override-p1-gate the item refuses. With it (a reason is required) the item runs and the returned record, which
+    every output of the item carries, says that the gate was overridden, why, and what the gate had found."""
     o = json.loads((Path(a.out) / "diag_predictions_outcome.json").read_text())
-    if not (o["P1"]["held"] and not o["leak_suspected"]):
-        sys.exit("P1 did not hold under its fixed criteria (diag_predictions_outcome.json): item not run")
+    held = bool(o["P1"]["held"] and not o["leak_suspected"])
+    rec = dict(p1_held=bool(o["P1"]["held"]), leak_suspected=bool(o["leak_suspected"]), gate_passed=held,
+               override_used=False, override_reason="")
+    if held:
+        return rec
+    reason = (getattr(a, "override_p1_gate", None) or "").strip()
+    if not reason:
+        sys.exit("P1 did not hold under its fixed criteria (diag_predictions_outcome.json): item not run "
+                 "(use --override-p1-gate '<reason>' only on an explicit decision, recorded in the output)")
+    if o["leak_suspected"]:
+        sys.exit("a leak pattern was found: the gate cannot be overridden")
+    rec.update(override_used=True, override_reason=reason)
+    print("WARNING: P1 gate overridden:", reason)
+    return rec
 
 
 def cmd_levelcheck(a):
@@ -412,31 +430,85 @@ def outcome(a, L, S):
 
 # ----------------------------------------------------------------------------------------------------------------
 def cmd_motion(a):
-    """Item 5a (descriptive, only if P1 held): label-free motion statistics as failure scores on the within-scene
-    pairs at c = 13 and 25 (sign: less motion = higher failure score; tie tolerance 0), next to STAC-Single
-    (running max, tie tolerance 0) and the same-scoring phase-1 M4 (current score at call c-1, tolerance 1e-6)."""
+    """Item 5a (descriptive; gated on P1, see require_p1): label-free motion statistics as failure scores on the
+    phase-1 within-scene pairs at c = 13 and 25 (comp.pairs; sign: LESS motion = higher failure score; exact ties,
+    tolerance 0): (i) end-effector path length over calls 0..c-1, (ii) end-effector motion over the last five call
+    intervals before the cutoff (path_stats), (iii) the phase-1 exploratory action-chunk variability over the first
+    c calls (rq3_eval.chunk_variability, raw and standardised; reproduces exploratory.csv). For scale: STAC-Single
+    (comp.data, running max, tolerance 0), the phase-1 LSTM M4 with running max (stored score) and with the current
+    score at call c-1 (tolerance 1e-6, seed mean of seeds 0-2). Differences (i) - STAC-Single and (ii) - STAC-Single
+    on the same pairs and resamples. Nothing is fitted or tuned. Writes diag_motion_scores.csv."""
     from comp import data as CD
-    require_p1(a)
+    import rq3_eval as R3                         # phase-1 script, imported read-only for chunk_variability
+    gate = require_p1(a)
     out = Path(a.out)
     d = RD.load_dataset(a.dataset)
+    keys = d.keys.astype(str)
+    tag = STATUS + "; not pre-specified; found after looking at the data; descriptive"
+    if gate["override_used"]:
+        tag += "; P1 gate overridden: " + gate["override_reason"]
     rows = []
     for c in (13, 25):
-        pr = OE.WithinScene(c)
+        P = CP.build_pairs(c)
         ms = path_stats(d, c)
-        keys = d.keys.astype(str)
-        items = [("-path length of the end-effector, calls 0..c-1", dict(zip(keys, (-ms["path"]).tolist())), 0.0),
-                 ("-motion over the last five calls", dict(zip(keys, (-ms["last5"]).tolist())), 0.0),
-                 ("STAC-Single (running max)", CD.score_at("stac_single", c), 0.0)]
+        neg_path = dict(zip(keys, (-ms["path"]).tolist()))
+        neg_last5 = dict(zip(keys, (-ms["last5"]).tolist()))
         m4 = OE.m4_scores(Path(a.rq3_root), c)
-        items.append(("M4 (current score at call c-1)", OE.seed_dicts(m4["keys"], m4["uM4"]), OE.TOL))
-        for lab, sc, tol in items:
-            st = CP.evaluate(sc, pr.P, tol=tol)
-            rows.append(dict(c=c, item=lab, point=st.point, init_lo=st.lo("init"), init_hi=st.hi("init"),
-                             task_lo=st.lo("task"), task_hi=st.hi("task"), n_pairs=st.n_pairs, n_scenes=st.n_cells,
-                             n_ties=getattr(st, "n_ties", None), status=STATUS + "; descriptive"))
+        assert m4["runmax_vs_stored_maxdiff"] == 0.0
+        items = [("i", "minus end-effector path length, calls 0..c-1", neg_path, 0.0),
+                 ("ii", "minus end-effector motion, last five call intervals before the cutoff", neg_last5, 0.0)]
+        for std in (False, True):
+            v = R3.chunk_variability(d, c, std)
+            items.append(("iii", "minus action-chunk variability over the first c calls ("
+                          + ("standardised" if std else "raw env space") + ")", dict(zip(keys, (-v).tolist())), 0.0))
+        items += [("ref", "STAC-Single (running max)", "stac_single", None),
+                  ("ref", "M4 LSTM, running max (phase 1, seeds 0-2)", OE.seed_dicts(m4["keys"], m4["rM4"]), OE.TOL),
+                  ("ref", "M4 LSTM, current score at call c-1 (seeds 0-2)", OE.seed_dicts(m4["keys"], m4["uM4"]),
+                   OE.TOL)]
+        for kind, lab, sc, tol in items:
+            st = CP.evaluate(sc, P, tol=tol)
+            rows.append(dict(c=c, kind=kind, item=lab, **st.row()))
+        for kind, lab, sc in (("i - STAC", "(minus path length) - STAC-Single", neg_path),
+                              ("ii - STAC", "(minus last-five motion) - STAC-Single", neg_last5)):
+            st = CP.difference(sc, "stac_single", P, tol_a=0.0)
+            rows.append(dict(c=c, kind=kind, item=lab, **st.row()))
     df = pd.DataFrame(rows)
+    df["n_scenes"] = df["n_cells"]
+    for k, v in gate.items():
+        df["gate_" + k] = v
+    df["status"] = tag
     df.to_csv(out / "diag_motion_scores.csv", index=False)
-    print(df.round(3).to_string())
+    print(df[["c", "kind", "item", "point", "init_lo", "init_hi", "task_lo", "task_hi", "n_pairs", "n_scenes",
+              "n_ties"]].round(3).to_string())
+
+
+def cmd_seedci(a):
+    """Rough seed-level interval of the label-control AUROCs (reads only diag_label_schemes.csv): for every run and
+    item uR, uF and uF - uR, the mean over label seeds of the per-seed AUROC (per-seed = AUROC of one seed's models
+    on the 815 pairs) with mean +/- t_{0.975, n-1} * sd / sqrt(n). All seeds share the same test scenes and pairs, so
+    this interval covers only label and training randomness, not scene sampling: a rough indication. Writes
+    diag_label_schemes_seed_interval.csv."""
+    from scipy import stats
+    out = Path(a.out)
+    L = pd.read_csv(out / "diag_label_schemes.csv")
+    rows = []
+    for run, scheme, seeds in SCHEMES:
+        for item in ("uR", "uF", "uF - uR"):
+            r = L[(L.run == run) & (L.item == item)].iloc[0]
+            n = int(r.n_seeds)
+            t = float(stats.t.ppf(0.975, n - 1))
+            half = t * float(r.seed_sd) / np.sqrt(n)
+            ref = 0.0 if item == "uF - uR" else 0.5
+            lo, hi = float(r.seed_mean) - half, float(r.seed_mean) + half
+            rows.append(dict(run=run, scheme=scheme, seeds=seeds, item=item, n_seeds=n, seed_mean=float(r.seed_mean),
+                             seed_sd=float(r.seed_sd), t_975=t, seed_lo=lo, seed_hi=hi, reference=ref,
+                             seed_interval_contains_reference=bool(lo <= ref <= hi),
+                             scene_point=float(r.point), scene_lo=float(r.init_lo), scene_hi=float(r.init_hi),
+                             note="seeds share the same test scenes and pairs; rough indication of label and "
+                                  "training randomness only", status=STATUS + "; descriptive"))
+    df = pd.DataFrame(rows)
+    df.to_csv(out / "diag_label_schemes_seed_interval.csv", index=False)
+    print(df.drop(columns=["note", "status"]).round(4).to_string())
 
 
 # ----------------------------------------------------------------------------------------------------------------
@@ -487,7 +559,10 @@ def cmd_figure(a):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["observe", "fingerprints", "compare", "levelcheck", "motion", "figure"])
+    ap.add_argument("cmd", choices=["observe", "fingerprints", "compare", "levelcheck", "motion", "seedci", "figure"])
+    ap.add_argument("--override-p1-gate", default=None, metavar="REASON",
+                    help="run a P1-gated item although P1 did not hold (never if a leak pattern was found); the "
+                         "reason is written into the output")
     ap.add_argument("--root", default=None, help="default $COMP_WORK/ou")
     ap.add_argument("--rq3-root", default=None, help="default $COMP_WORK/rq3 (read-only)")
     ap.add_argument("--dataset", default=None)
@@ -504,7 +579,7 @@ def main():
     a.predictions = a.predictions or str(Path(__file__).resolve().parents[1] / "results" / "07_one_update" /
                                          "predictions.json")
     {"observe": cmd_observe, "fingerprints": cmd_fingerprints, "compare": cmd_compare, "levelcheck": cmd_levelcheck,
-     "motion": cmd_motion,
+     "motion": cmd_motion, "seedci": cmd_seedci,
      "figure": cmd_figure}[a.cmd](a)
 
 
