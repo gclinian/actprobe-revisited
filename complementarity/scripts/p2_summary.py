@@ -230,8 +230,14 @@ def block_a(S: Sources, T: Table):
                 assert reading.endswith(a8(r.init_lo, r.init_hi)) and not r.init_lo > 0
             else:
                 assert r.init_lo <= 0 <= r.init_hi
-            note = ("cross-scene restricted to pairs whose two scenes both have a within-scene pair at this cutoff"
-                    if key == "Dr" else "")
+            # n_pairs / n_scenes of a D row count the within-scene pairs plus the (restricted) cross-scene pairs
+            nw = S.pick(fc, pairing="within-scene", cutoff=c, probe="lstm", quantity="M6 - M4")[0]
+            ncr = S.pick(fc, pairing=crp, cutoff=c, probe="lstm", quantity="M6 - M4")[0]
+            assert int(r.n_pairs) == int(nw.n_pairs) + int(ncr.n_pairs), (key, c, r.n_pairs)
+            note = ("n_pairs = within-scene pairs (%d) plus %s cross-scene pairs (%d) entering D"
+                    % (int(nw.n_pairs), "restricted" if key == "Dr" else "all", int(ncr.n_pairs)))
+            if key == "Dr":
+                note += "; cross-scene restricted to pairs whose two scenes both have a within-scene pair at this cutoff"
             if key == "Dr" and c == 25:
                 note += ("; A4: the point roughly halves after restriction, part of the gap may be sample composition "
                          "and is not read as an effect of the image (06_pairing/results.md section 2)")
@@ -453,24 +459,31 @@ def block_d(S: Sources, T: Table):
             ("negctl_extra", "within-task permutation, seeds 3-12", "wt"),
             ("diag_bern", "truth-free Bernoulli(p_task), seeds 3-12", "bern"),
             ("diag_global", "permutation across all tasks, seeds 3-12", "glob"))
+    # diag_label_schemes.csv has no n_tasks column: n_tasks is read from the source row of D-main (same test pairs),
+    # after asserting that pairs and scenes agree
+    rm, km, _ = S.pick(fp, run="main", variant="every", c=25, pairing="within", item="Delta-Update = uF - uR")
     for run, lab, ab in runs:
         stt = S_EXP if run == "negctl" else S_NPS
         for item, mon in (("uR", U_R), ("uF", U_F), ("uF - uR", U_D)):
             r, k, sel = S.pick(fl, run=run, item=item)
+            assert int(r.n_pairs) == int(rm.n_pairs) and int(r.n_scenes) == int(rm.n_scenes), (run, item)
+            ntk = int(rm.n_tasks)
+            ntk_note = f"n_tasks from {fp} row {km} (the source row of D-main; same pairs and scenes)"
             iab = item.replace(" - ", "m").replace(" ", "")
             q = "difference in AUROC" if item == "uF - uR" else "AUROC"
             T.add(f"D-diag-{ab}-{iab}-scene", blk, "SmolVLA", f"{mon}; training labels: {lab}", "LSTM", 25, 250, CUR,
                   "within-scene", q + " (mean of the seeds)", "AUROC 0-1", r.point, r.init_lo, r.init_hi, r.n_pairs,
-                  r.n_scenes, 10, INIT, stt, "", fl, sel, k,
-                  note="diagnosis after the result (X2c)" if run != "negctl" else "pre-specified B7 check run")
+                  r.n_scenes, ntk, INIT, stt, "", fl, sel, k,
+                  note=("diagnosis after the result (X2c)" if run != "negctl" else "pre-specified B7 check run")
+                  + "; " + ntk_note)
             s, k2, sel2 = S.pick(fsi, run=run, item=item)
             close(s.scene_point, r.point, f"seed interval vs scheme point {run} {item}")
             close(s.seed_mean, r.point, f"seed mean vs scheme point {run} {item}", tol=1e-9)
             T.add(f"D-diag-{ab}-{iab}-seed", blk, "SmolVLA", f"{mon}; training labels: {lab}", "LSTM", 25, 250, CUR,
                   "within-scene", q + f" (mean of {int(s.n_seeds)} seeds)", "AUROC 0-1", s.seed_mean, s.seed_lo,
-                  s.seed_hi, r.n_pairs, r.n_scenes, 10, SEEDI, S_NPS,
+                  s.seed_hi, r.n_pairs, r.n_scenes, ntk, SEEDI, S_NPS,
                   f"seed interval contains {s.reference:g}: {'yes' if s.seed_interval_contains_reference else 'no'}", fsi, sel2, k2,
-                  note=f"n_pairs / n_scenes from {fl} row {k}; diagnosis after the result (X2c)")
+                  note=f"n_pairs / n_scenes from {fl} row {k}; {ntk_note}; diagnosis after the result (X2c)")
     po = S.js("07_one_update/diag_predictions_outcome.json")
     for key, txt in (("P1", "P1 (truth-free labels reproduce the excess, same top task)"),
                      ("P2", "P2 (permutation across tasks removes the excess)"),
