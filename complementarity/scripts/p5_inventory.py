@@ -79,7 +79,7 @@ def load_one(rec: dict) -> dict:
         p_eef = float(np.abs(eef[idx] - cs[1:, :3]).max()) if n > 1 else 0.0
         p_grip = float(np.abs(grip[idx] - cs[1:, 6:8]).max()) if n > 1 else 0.0
         row = dict(key=rec["key"], task=rec["task"], task_id=int(rec["task_id"]), init=int(rec["init"]),
-                   seed=int(rec["seed"]), success=int(bool(rec["success"])), T=T, n_calls=n,
+                   seed=int(rec["seed"]), success=int(bool(rec["success"])), T_steps=T, n_calls=n,
                    n_calls_jsonl=int(rec["n_calls"]), T_jsonl=int(rec["T"]),
                    call_t_every5=bool(np.array_equal(ct, np.arange(n) * REPLAN_PI05)),
                    n_calls_ceil=bool(n == -(-T // REPLAN_PI05)),
@@ -156,16 +156,16 @@ def main():
         failures_per_scene=dict(sorted(Counter(map(int, cells.n_fail)).items())),
         scenes_with_both_outcomes=int(cells.both_outcomes.sum()),
         scenes_all_success=int((cells.n_fail == 0).sum()), scenes_all_fail=int((cells.n_succ == 0).sum()),
-        T_success=dict(min=int(df[df.success == 1].T.min()), median=float(df[df.success == 1].T.median()),
-                       max=int(df[df.success == 1].T.max())),
-        T_fail=dict(min=int(df[df.fail == 1].T.min()), max=int(df[df.fail == 1].T.max())),
+        T_success=dict(min=int(df[df.success == 1].T_steps.min()), median=float(df[df.success == 1].T_steps.median()),
+                       max=int(df[df.success == 1].T_steps.max())),
+        T_fail=dict(min=int(df[df.fail == 1].T_steps.min()), max=int(df[df.fail == 1].T_steps.max())),
         n_calls_fail=dict(Counter(map(int, df[df.fail == 1].n_calls))),
         end_reasons=dict(Counter(df.end_reason.astype(str))), gpus=dict(Counter(df.gpu)))
     inv["per_episode_checks"] = dict(
         policy_all_pi05=bool((df.policy == "pi05").all()), replan=sorted(set(map(int, df.replan))),
         settle=sorted(set(map(int, df.settle))), camera=sorted(set(map(int, df.camera))),
         call_t_every5=bool(df.call_t_every5.all()), n_calls_eq_ceil_T_over_5=bool(df.n_calls_ceil.all()),
-        n_calls_eq_jsonl=bool((df.n_calls == df.n_calls_jsonl).all()), T_eq_jsonl=bool((df.T == df.T_jsonl).all()),
+        n_calls_eq_jsonl=bool((df.n_calls == df.n_calls_jsonl).all()), T_eq_jsonl=bool((df.T_steps == df.T_jsonl).all()),
         chunks_shapes=dict(Counter(s.split(",", 1)[1] for s in df.chunks_shape)),
         call_state_dim=sorted(set(s.split(",")[1].strip(" )") for s in df.call_state_shape)),
         sim_state_dims=dict(Counter(s.split(",")[1].strip(" )") for s in df.sim_state_shape)),
