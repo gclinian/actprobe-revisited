@@ -1,0 +1,7 @@
+c,pairing,n_pairs,n_scenes,n_tasks
+26,within-scene,158,79,10
+26,cross-scene,2899,340,10
+26,same-task,3057,340,10
+50,within-scene,127,69,9
+50,cross-scene,1914,255,10
+50,same-task,2041,255,10
