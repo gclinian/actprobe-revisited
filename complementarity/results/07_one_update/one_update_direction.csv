@@ -1,0 +1,20 @@
+setting,delta_update,direction,n_pairs,status
+"main: every, c = 25, within, seed mean",0.0032719836400817,+,815,main
+"every, c = 25, within, seed 0",0.0024539877300613,+,815,direction-check
+"every, c = 25, within, seed 1",0.0134969325153374,+,815,direction-check
+"every, c = 25, within, seed 2",-0.0061349693251533,-,815,direction-check
+"every, c = 25, within, task nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",0.1666666666666666,+,20,direction-check
+"every, c = 25, within, task nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it",-3.2653618371328133e-18,0,17,direction-check
+"every, c = 25, within, task nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it",-0.003584229390681,-,93,direction-check
+"every, c = 25, within, task nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove",-0.0023474178403755,-,142,direction-check
+"every, c = 25, within, task nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket",0.0209790209790209,+,143,direction-check
+"every, c = 25, within, task nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket",-0.0047619047619047,-,140,direction-check
+"every, c = 25, within, task nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket",-0.0093896713615023,-,71,direction-check
+"every, c = 25, within, task nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate",-0.0433333333333333,-,100,direction-check
+"every, c = 25, within, task nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate",0.0160642570281124,+,83,direction-check
+"every, c = 25, within, task nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",0.2222222222222222,+,6,direction-check
+"last, c = 25, within",0.0151329243353783,+,815,direction-check
+"every, c = 13, within",0.0100840336134453,+,1190,direction-check
+"last, c = 13, within",0.0091036414565826,+,1190,direction-check
+"logistic regression, c = 25, within",0.0196319018404908,+,815,direction-check
+"logistic regression, c = 13, within",0.0210084033613445,+,1190,direction-check

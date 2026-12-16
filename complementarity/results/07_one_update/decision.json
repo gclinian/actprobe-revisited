@@ -1,0 +1,46 @@
+{
+ "status": "EXPLORATORY (addendum B, proposed after the phase-1 results were seen)",
+ "comparison": "Delta-Update = same-scene AUROC(uF) - same-scene AUROC(uR); variant every, c = 25, within-scene pairs of comp.pairs.build_pairs(25), tie tolerance 1e-6, mean over training seeds 0-2; scene bootstrap within task (2,000 resamples, seed 20261118)",
+ "point": 0.0032719836400817,
+ "ci95_init": [
+  -0.0133505257551653,
+  0.019536330741773
+ ],
+ "ci975_init": [
+  -0.0160233085010182,
+  0.0231163076881237
+ ],
+ "ci95_task": [
+  -0.011779956928095,
+  0.0229558405280581
+ ],
+ "per_seed": [
+  0.0024539877300613,
+  0.0134969325153374,
+  -0.0061349693251533
+ ],
+ "n_pairs": 815,
+ "n_scenes": 151,
+ "n_tasks": 10,
+ "delta": 0.03,
+ "b7_all_pass": false,
+ "rule": "Addendum B9 (pre-registration section 7 table, delta = 0.03), exploratory: 95 % CI lower end > 0 -> supports 'one look at the current frame improves this monitor's prediction'; interval contains 0 and upper end >= delta -> insufficient evidence, a practically relevant gain is still possible; all B7 checks passed and upper end < delta -> limited gain (< delta), only a positive gain of this size is excluded, not equivalence; a B7 check failed -> not judged.",
+ "b9_reading": "not judged (a B7 check failed) [B7: failed]",
+ "second_table": {
+  "rule": "second table of B9; 'clear improvement' = 95 % lower end of Delta-Update > 0; 'beats the same-scoring M4' = 95 % lower end of uF - M4 current > 0 (variant every, c = 25, within); 'Visual Swap lowers the score' = 95 % upper end of the phase-1 M7 swap change at c = 25 < 0",
+  "uF_minus_M4": [
+   -0.0184049079754601,
+   -0.051345815970552,
+   0.014411571344225
+  ],
+  "phase1_swap_M7_c25": [
+   -0.1183537832310838,
+   -0.1626958812079323,
+   -0.0729787107314972
+  ],
+  "phase1_swap_source": "complementarity/results/03_rq3_vision/swap_main_lstm_M7.csv",
+  "row": null,
+  "reading": "not applied: a B7 check failed, so B9 gives 'not judged' for Delta-Update and no row of the second table is read"
+ },
+ "source": "one_update_paired_ci.csv (row variant every, c 25, pairing within, item Delta-Update)"
+}

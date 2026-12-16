@@ -1,0 +1,433 @@
+variant,c,pairing,item,kind,status,seed,value
+every,13,within,uR,AUROC,secondary,0,0.5836134453781513
+every,13,within,uR,AUROC,secondary,1,0.6
+every,13,within,uR,AUROC,secondary,2,0.5907563025210084
+every,13,within,uF,AUROC,secondary,0,0.5966386554621849
+every,13,within,uF,AUROC,secondary,1,0.6201680672268908
+every,13,within,uF,AUROC,secondary,2,0.5878151260504202
+every,13,within,rR,AUROC,auxiliary,0,0.5567226890756303
+every,13,within,rR,AUROC,auxiliary,1,0.5798319327731093
+every,13,within,rR,AUROC,auxiliary,2,0.5588235294117647
+every,13,within,rF,AUROC,auxiliary,0,0.5630252100840336
+every,13,within,rF,AUROC,auxiliary,1,0.5899159663865546
+every,13,within,rF,AUROC,auxiliary,2,0.5512605042016807
+every,13,within,M4 current,AUROC,secondary,0,0.6100840336134454
+every,13,within,M4 current,AUROC,secondary,1,0.6
+every,13,within,M4 current,AUROC,secondary,2,0.5676470588235294
+every,13,within,M4 running max,AUROC,check (published M4 reproduction),0,0.5957983193277311
+every,13,within,M4 running max,AUROC,check (published M4 reproduction),1,0.5974789915966386
+every,13,within,M4 running max,AUROC,check (published M4 reproduction),2,0.5705882352941176
+every,13,within,M6 current,AUROC,"not pre-specified, no difference computed",0,0.6113445378151261
+every,13,within,M6 current,AUROC,"not pre-specified, no difference computed",1,0.6016806722689075
+every,13,within,M6 current,AUROC,"not pre-specified, no difference computed",2,0.5957983193277311
+every,13,within,M7 current,AUROC,"not pre-specified, no difference computed",0,0.6008403361344538
+every,13,within,M7 current,AUROC,"not pre-specified, no difference computed",1,0.5789915966386555
+every,13,within,M7 current,AUROC,"not pre-specified, no difference computed",2,0.6
+every,13,cross,uR,AUROC,secondary,0,0.6731831785741693
+every,13,cross,uR,AUROC,secondary,1,0.669365359527281
+every,13,cross,uR,AUROC,secondary,2,0.635100913206968
+every,13,cross,uF,AUROC,secondary,0,0.6848284859181951
+every,13,cross,uF,AUROC,secondary,1,0.6800322308341646
+every,13,cross,uF,AUROC,secondary,2,0.6388611771928479
+every,13,cross,rR,AUROC,auxiliary,0,0.6002417312562351
+every,13,cross,rR,AUROC,auxiliary,1,0.6085680300821119
+every,13,cross,rR,AUROC,auxiliary,2,0.6007597268053104
+every,13,cross,rF,AUROC,auxiliary,0,0.6119829637019415
+every,13,cross,rF,AUROC,auxiliary,1,0.6158967078505103
+every,13,cross,rF,AUROC,auxiliary,2,0.6006446166832937
+every,13,cross,M4 current,AUROC,secondary,0,0.7229683063464047
+every,13,cross,M4 current,AUROC,secondary,1,0.7318317857416928
+every,13,cross,M4 current,AUROC,secondary,2,0.7180953111810299
+every,13,cross,M4 running max,AUROC,check (published M4 reproduction),0,0.6847709308571867
+every,13,cross,M4 running max,AUROC,check (published M4 reproduction),1,0.6658353157854348
+every,13,cross,M4 running max,AUROC,check (published M4 reproduction),2,0.6811065919729875
+every,13,cross,M6 current,AUROC,"not pre-specified, no difference computed",0,0.6708617911134985
+every,13,cross,M6 current,AUROC,"not pre-specified, no difference computed",1,0.6640894789348477
+every,13,cross,M6 current,AUROC,"not pre-specified, no difference computed",2,0.6397436881283094
+every,13,cross,M7 current,AUROC,"not pre-specified, no difference computed",0,0.6794183101834088
+every,13,cross,M7 current,AUROC,"not pre-specified, no difference computed",1,0.7056826030235592
+every,13,cross,M7 current,AUROC,"not pre-specified, no difference computed",2,0.7008671629191927
+every,13,same_task,uR,AUROC,secondary,0,0.6692719800381624
+every,13,same_task,uR,AUROC,secondary,1,0.6663364156759137
+every,13,same_task,uR,AUROC,secondary,2,0.6331645383825041
+every,13,same_task,uF,AUROC,secondary,0,0.6809775429326288
+every,13,same_task,uF,AUROC,secondary,1,0.6774181711434023
+every,13,same_task,uF,AUROC,secondary,2,0.6366321737854103
+every,13,same_task,rR,AUROC,auxiliary,0,0.5983414061353295
+every,13,same_task,rR,AUROC,auxiliary,1,0.607313224717452
+every,13,same_task,rR,AUROC,auxiliary,2,0.5989285190077792
+every,13,same_task,rF,AUROC,auxiliary,0,0.6098451489798914
+every,13,same_task,rF,AUROC,auxiliary,1,0.6147622192866579
+every,13,same_task,rF,AUROC,auxiliary,2,0.598488184353442
+every,13,same_task,M4 current,AUROC,secondary,0,0.718039043006018
+every,13,same_task,M4 current,AUROC,secondary,1,0.7260751504476736
+every,13,same_task,M4 current,AUROC,secondary,2,0.7115257595772787
+every,13,same_task,M4 running max,AUROC,check (published M4 reproduction),0,0.6808858065463085
+every,13,same_task,M4 running max,AUROC,check (published M4 reproduction),1,0.6628504329957434
+every,13,same_task,M4 running max,AUROC,check (published M4 reproduction),2,0.676280639953031
+every,13,same_task,M6 current,AUROC,"not pre-specified, no difference computed",0,0.6682628797886394
+every,13,same_task,M6 current,AUROC,"not pre-specified, no difference computed",1,0.6613643035373551
+every,13,same_task,M6 current,AUROC,"not pre-specified, no difference computed",2,0.6378247468075737
+every,13,same_task,M7 current,AUROC,"not pre-specified, no difference computed",0,0.6759870835168061
+every,13,same_task,M7 current,AUROC,"not pre-specified, no difference computed",1,0.7001504476735653
+every,13,same_task,M7 current,AUROC,"not pre-specified, no difference computed",2,0.6964626449434904
+last,13,within,uR,AUROC,secondary,0,0.5865546218487395
+last,13,within,uR,AUROC,secondary,1,0.6071428571428571
+last,13,within,uR,AUROC,secondary,2,0.5815126050420169
+last,13,within,uF,AUROC,secondary,0,0.6184873949579832
+last,13,within,uF,AUROC,secondary,1,0.6159663865546219
+last,13,within,uF,AUROC,secondary,2,0.5680672268907563
+last,13,within,rR,AUROC,auxiliary,0,0.5722689075630252
+last,13,within,rR,AUROC,auxiliary,1,0.5920168067226891
+last,13,within,rR,AUROC,auxiliary,2,0.5525210084033614
+last,13,within,rF,AUROC,auxiliary,0,0.573109243697479
+last,13,within,rF,AUROC,auxiliary,1,0.5827731092436975
+last,13,within,rF,AUROC,auxiliary,2,0.5550420168067227
+last,13,within,M4 current,AUROC,secondary,0,0.6100840336134454
+last,13,within,M4 current,AUROC,secondary,1,0.6
+last,13,within,M4 current,AUROC,secondary,2,0.5676470588235294
+last,13,within,M4 running max,AUROC,check (published M4 reproduction),0,0.5957983193277311
+last,13,within,M4 running max,AUROC,check (published M4 reproduction),1,0.5974789915966386
+last,13,within,M4 running max,AUROC,check (published M4 reproduction),2,0.5705882352941176
+last,13,within,M6 current,AUROC,"not pre-specified, no difference computed",0,0.6113445378151261
+last,13,within,M6 current,AUROC,"not pre-specified, no difference computed",1,0.6016806722689075
+last,13,within,M6 current,AUROC,"not pre-specified, no difference computed",2,0.5957983193277311
+last,13,within,M7 current,AUROC,"not pre-specified, no difference computed",0,0.6008403361344538
+last,13,within,M7 current,AUROC,"not pre-specified, no difference computed",1,0.5789915966386555
+last,13,within,M7 current,AUROC,"not pre-specified, no difference computed",2,0.6
+last,13,cross,uR,AUROC,secondary,0,0.6788811296139974
+last,13,cross,uR,AUROC,secondary,1,0.6506791497198987
+last,13,cross,uR,AUROC,secondary,2,0.6324533804005832
+last,13,cross,uF,AUROC,secondary,0,0.6941524058015501
+last,13,cross,uF,AUROC,secondary,1,0.6620558667792188
+last,13,cross,uF,AUROC,secondary,2,0.6437725423988949
+last,13,cross,rR,AUROC,auxiliary,0,0.6030043741846366
+last,13,cross,rR,AUROC,auxiliary,1,0.5977476786125393
+last,13,cross,rR,AUROC,auxiliary,2,0.5957524364975827
+last,13,cross,rF,AUROC,auxiliary,0,0.6165681835622746
+last,13,cross,rF,AUROC,auxiliary,1,0.6158775228301742
+last,13,cross,rF,AUROC,auxiliary,2,0.6048653211572405
+last,13,cross,M4 current,AUROC,secondary,0,0.7229683063464047
+last,13,cross,M4 current,AUROC,secondary,1,0.7318317857416928
+last,13,cross,M4 current,AUROC,secondary,2,0.7180953111810299
+last,13,cross,M4 running max,AUROC,check (published M4 reproduction),0,0.6847709308571867
+last,13,cross,M4 running max,AUROC,check (published M4 reproduction),1,0.6658353157854348
+last,13,cross,M4 running max,AUROC,check (published M4 reproduction),2,0.6811065919729875
+last,13,cross,M6 current,AUROC,"not pre-specified, no difference computed",0,0.6708617911134985
+last,13,cross,M6 current,AUROC,"not pre-specified, no difference computed",1,0.6640894789348477
+last,13,cross,M6 current,AUROC,"not pre-specified, no difference computed",2,0.6397436881283094
+last,13,cross,M7 current,AUROC,"not pre-specified, no difference computed",0,0.6794183101834088
+last,13,cross,M7 current,AUROC,"not pre-specified, no difference computed",1,0.7056826030235592
+last,13,cross,M7 current,AUROC,"not pre-specified, no difference computed",2,0.7008671629191927
+last,13,same_task,uR,AUROC,secondary,0,0.6748495523264347
+last,13,same_task,uR,AUROC,secondary,1,0.6487780713342141
+last,13,same_task,uR,AUROC,secondary,2,0.6302289740202554
+last,13,same_task,uF,AUROC,secondary,0,0.6908483781006899
+last,13,same_task,uF,AUROC,secondary,1,0.6600432995743432
+last,13,same_task,uF,AUROC,secondary,2,0.6404667547335975
+last,13,same_task,rR,AUROC,auxiliary,0,0.6016622633201233
+last,13,same_task,rR,AUROC,auxiliary,1,0.597497431381183
+last,13,same_task,rR,AUROC,auxiliary,2,0.5938646704829004
+last,13,same_task,rF,AUROC,auxiliary,0,0.6146704829003375
+last,13,same_task,rF,AUROC,auxiliary,1,0.6144319682959049
+last,13,same_task,rF,AUROC,auxiliary,2,0.6026897108469104
+last,13,same_task,M4 current,AUROC,secondary,0,0.718039043006018
+last,13,same_task,M4 current,AUROC,secondary,1,0.7260751504476736
+last,13,same_task,M4 current,AUROC,secondary,2,0.7115257595772787
+last,13,same_task,M4 running max,AUROC,check (published M4 reproduction),0,0.6808858065463085
+last,13,same_task,M4 running max,AUROC,check (published M4 reproduction),1,0.6628504329957434
+last,13,same_task,M4 running max,AUROC,check (published M4 reproduction),2,0.676280639953031
+last,13,same_task,M6 current,AUROC,"not pre-specified, no difference computed",0,0.6682628797886394
+last,13,same_task,M6 current,AUROC,"not pre-specified, no difference computed",1,0.6613643035373551
+last,13,same_task,M6 current,AUROC,"not pre-specified, no difference computed",2,0.6378247468075737
+last,13,same_task,M7 current,AUROC,"not pre-specified, no difference computed",0,0.6759870835168061
+last,13,same_task,M7 current,AUROC,"not pre-specified, no difference computed",1,0.7001504476735653
+last,13,same_task,M7 current,AUROC,"not pre-specified, no difference computed",2,0.6964626449434904
+every,25,within,uR,AUROC,main,0,0.7104294478527607
+every,25,within,uR,AUROC,main,1,0.7312883435582822
+every,25,within,uR,AUROC,main,2,0.7263803680981595
+every,25,within,uF,AUROC,main,0,0.7128834355828221
+every,25,within,uF,AUROC,main,1,0.7447852760736197
+every,25,within,uF,AUROC,main,2,0.7202453987730061
+every,25,within,rR,AUROC,auxiliary,0,0.6233128834355828
+every,25,within,rR,AUROC,auxiliary,1,0.6165644171779141
+every,25,within,rR,AUROC,auxiliary,2,0.6355828220858896
+every,25,within,rF,AUROC,auxiliary,0,0.6282208588957056
+every,25,within,rF,AUROC,auxiliary,1,0.6337423312883436
+every,25,within,rF,AUROC,auxiliary,2,0.6380368098159509
+every,25,within,M4 current,AUROC,secondary,0,0.7398773006134969
+every,25,within,M4 current,AUROC,secondary,1,0.750920245398773
+every,25,within,M4 current,AUROC,secondary,2,0.7423312883435583
+every,25,within,M4 running max,AUROC,check (published M4 reproduction),0,0.6773006134969325
+every,25,within,M4 running max,AUROC,check (published M4 reproduction),1,0.7006134969325153
+every,25,within,M4 running max,AUROC,check (published M4 reproduction),2,0.7092024539877301
+every,25,within,M6 current,AUROC,"not pre-specified, no difference computed",0,0.7190184049079754
+every,25,within,M6 current,AUROC,"not pre-specified, no difference computed",1,0.7226993865030675
+every,25,within,M6 current,AUROC,"not pre-specified, no difference computed",2,0.7214723926380369
+every,25,within,M7 current,AUROC,"not pre-specified, no difference computed",0,0.7570552147239263
+every,25,within,M7 current,AUROC,"not pre-specified, no difference computed",1,0.758282208588957
+every,25,within,M7 current,AUROC,"not pre-specified, no difference computed",2,0.7484662576687117
+every,25,cross,uR,AUROC,secondary,0,0.8199898173486921
+every,25,cross,uR,AUROC,secondary,1,0.8192579392859416
+every,25,cross,uR,AUROC,secondary,2,0.8140393304906766
+every,25,cross,uF,AUROC,secondary,0,0.837968561064087
+every,25,cross,uF,AUROC,secondary,1,0.8372685037866735
+every,25,cross,uF,AUROC,secondary,2,0.8317953287087125
+every,25,cross,rR,AUROC,auxiliary,0,0.7031757143766308
+every,25,cross,rR,AUROC,auxiliary,1,0.7136765735378349
+every,25,cross,rR,AUROC,auxiliary,2,0.7080761153185261
+every,25,cross,rF,AUROC,auxiliary,0,0.7090307388786355
+every,25,cross,rF,AUROC,auxiliary,1,0.7160949532234455
+every,25,cross,rF,AUROC,auxiliary,2,0.7148221218099663
+every,25,cross,M4 current,AUROC,secondary,0,0.8668618341500668
+every,25,cross,M4 current,AUROC,secondary,1,0.8757716540444218
+every,25,cross,M4 current,AUROC,secondary,2,0.8667981925793928
+every,25,cross,M4 running max,AUROC,check (published M4 reproduction),0,0.8200216381340292
+every,25,cross,M4 running max,AUROC,check (published M4 reproduction),1,0.8209126201234647
+every,25,cross,M4 running max,AUROC,check (published M4 reproduction),2,0.8168395596003309
+every,25,cross,M6 current,AUROC,"not pre-specified, no difference computed",0,0.8213899319035194
+every,25,cross,M6 current,AUROC,"not pre-specified, no difference computed",1,0.8282950423216445
+every,25,cross,M6 current,AUROC,"not pre-specified, no difference computed",2,0.8072933239992363
+every,25,cross,M7 current,AUROC,"not pre-specified, no difference computed",0,0.8607522433653663
+every,25,cross,M7 current,AUROC,"not pre-specified, no difference computed",1,0.8636797556163686
+every,25,cross,M7 current,AUROC,"not pre-specified, no difference computed",2,0.8488830904346719
+every,25,same_task,uR,AUROC,secondary,0,0.814587366892546
+every,25,same_task,uR,AUROC,secondary,1,0.8149201355275896
+every,25,same_task,uR,AUROC,secondary,2,0.809716844143272
+every,25,same_task,uF,AUROC,secondary,0,0.8318005808325266
+every,25,same_task,uF,AUROC,secondary,1,0.8327081316553727
+every,25,same_task,uF,AUROC,secondary,2,0.8262947725072604
+every,25,same_task,rR,AUROC,auxiliary,0,0.6992376573088093
+every,25,same_task,rR,AUROC,auxiliary,1,0.7088879477250726
+every,25,same_task,rR,AUROC,auxiliary,2,0.7045014520813165
+every,25,same_task,rF,AUROC,auxiliary,0,0.7050459825750242
+every,25,same_task,rF,AUROC,auxiliary,1,0.712034123910939
+every,25,same_task,rF,AUROC,auxiliary,2,0.7110358180058083
+every,25,same_task,M4 current,AUROC,secondary,0,0.8606001936108422
+every,25,same_task,M4 current,AUROC,secondary,1,0.8696151984511132
+every,25,same_task,M4 current,AUROC,secondary,2,0.8606606969990319
+every,25,same_task,M4 running max,AUROC,check (published M4 reproduction),0,0.8129840271055179
+every,25,same_task,M4 running max,AUROC,check (published M4 reproduction),1,0.8149806389157793
+every,25,same_task,M4 running max,AUROC,check (published M4 reproduction),2,0.8115319457889641
+every,25,same_task,M6 current,AUROC,"not pre-specified, no difference computed",0,0.8163419651500484
+every,25,same_task,M6 current,AUROC,"not pre-specified, no difference computed",1,0.8230880929332043
+every,25,same_task,M6 current,AUROC,"not pre-specified, no difference computed",2,0.8030614714424008
+every,25,same_task,M7 current,AUROC,"not pre-specified, no difference computed",0,0.8556389157792836
+every,25,same_task,M7 current,AUROC,"not pre-specified, no difference computed",1,0.8584825750242013
+every,25,same_task,M7 current,AUROC,"not pre-specified, no difference computed",2,0.8439315101645692
+last,25,within,uR,AUROC,secondary,0,0.7276073619631902
+last,25,within,uR,AUROC,secondary,1,0.7159509202453987
+last,25,within,uR,AUROC,secondary,2,0.7190184049079754
+last,25,within,uF,AUROC,secondary,0,0.7423312883435583
+last,25,within,uF,AUROC,secondary,1,0.7374233128834355
+last,25,within,uF,AUROC,secondary,2,0.7282208588957055
+last,25,within,rR,AUROC,auxiliary,0,0.6392638036809816
+last,25,within,rR,AUROC,auxiliary,1,0.6515337423312884
+last,25,within,rR,AUROC,auxiliary,2,0.6208588957055214
+last,25,within,rF,AUROC,auxiliary,0,0.6380368098159509
+last,25,within,rF,AUROC,auxiliary,1,0.656441717791411
+last,25,within,rF,AUROC,auxiliary,2,0.6294478527607362
+last,25,within,M4 current,AUROC,secondary,0,0.7398773006134969
+last,25,within,M4 current,AUROC,secondary,1,0.750920245398773
+last,25,within,M4 current,AUROC,secondary,2,0.7423312883435583
+last,25,within,M4 running max,AUROC,check (published M4 reproduction),0,0.6773006134969325
+last,25,within,M4 running max,AUROC,check (published M4 reproduction),1,0.7006134969325153
+last,25,within,M4 running max,AUROC,check (published M4 reproduction),2,0.7092024539877301
+last,25,within,M6 current,AUROC,"not pre-specified, no difference computed",0,0.7190184049079754
+last,25,within,M6 current,AUROC,"not pre-specified, no difference computed",1,0.7226993865030675
+last,25,within,M6 current,AUROC,"not pre-specified, no difference computed",2,0.7214723926380369
+last,25,within,M7 current,AUROC,"not pre-specified, no difference computed",0,0.7570552147239263
+last,25,within,M7 current,AUROC,"not pre-specified, no difference computed",1,0.758282208588957
+last,25,within,M7 current,AUROC,"not pre-specified, no difference computed",2,0.7484662576687117
+last,25,cross,uR,AUROC,secondary,0,0.8175396168777446
+last,25,cross,uR,AUROC,secondary,1,0.8069114745751925
+last,25,cross,uR,AUROC,secondary,2,0.8065296251511487
+last,25,cross,uF,AUROC,secondary,0,0.8359320308025202
+last,25,cross,uF,AUROC,secondary,1,0.8348183033157258
+last,25,cross,uF,AUROC,secondary,2,0.8252720677146312
+last,25,cross,rR,AUROC,auxiliary,0,0.706485076051677
+last,25,cross,rR,AUROC,auxiliary,1,0.7039075924393814
+last,25,cross,rR,AUROC,auxiliary,2,0.7080761153185261
+last,25,cross,rF,AUROC,auxiliary,0,0.7143766308152485
+last,25,cross,rF,AUROC,auxiliary,1,0.7126901291923885
+last,25,cross,rF,AUROC,auxiliary,2,0.7191497486157958
+last,25,cross,M4 current,AUROC,secondary,0,0.8668618341500668
+last,25,cross,M4 current,AUROC,secondary,1,0.8757716540444218
+last,25,cross,M4 current,AUROC,secondary,2,0.8667981925793928
+last,25,cross,M4 running max,AUROC,check (published M4 reproduction),0,0.8200216381340292
+last,25,cross,M4 running max,AUROC,check (published M4 reproduction),1,0.8209126201234647
+last,25,cross,M4 running max,AUROC,check (published M4 reproduction),2,0.8168395596003309
+last,25,cross,M6 current,AUROC,"not pre-specified, no difference computed",0,0.8213899319035194
+last,25,cross,M6 current,AUROC,"not pre-specified, no difference computed",1,0.8282950423216445
+last,25,cross,M6 current,AUROC,"not pre-specified, no difference computed",2,0.8072933239992363
+last,25,cross,M7 current,AUROC,"not pre-specified, no difference computed",0,0.8607522433653663
+last,25,cross,M7 current,AUROC,"not pre-specified, no difference computed",1,0.8636797556163686
+last,25,cross,M7 current,AUROC,"not pre-specified, no difference computed",2,0.8488830904346719
+last,25,same_task,uR,AUROC,secondary,0,0.8131050338818974
+last,25,same_task,uR,AUROC,secondary,1,0.8024261858664086
+last,25,same_task,uR,AUROC,secondary,2,0.8022144240077445
+last,25,same_task,uF,AUROC,secondary,0,0.8313165537270087
+last,25,same_task,uF,AUROC,secondary,1,0.8300157308809293
+last,25,same_task,uF,AUROC,secondary,2,0.8204864472410455
+last,25,same_task,rR,AUROC,auxiliary,0,0.7031703775411423
+last,25,same_task,rR,AUROC,auxiliary,1,0.7013250242013552
+last,25,same_task,rR,AUROC,auxiliary,2,0.7037754114230397
+last,25,same_task,rF,AUROC,auxiliary,0,0.7106122942884802
+last,25,same_task,rF,AUROC,auxiliary,1,0.7099165053242982
+last,25,same_task,rF,AUROC,auxiliary,2,0.7147265246853823
+last,25,same_task,M4 current,AUROC,secondary,0,0.8606001936108422
+last,25,same_task,M4 current,AUROC,secondary,1,0.8696151984511132
+last,25,same_task,M4 current,AUROC,secondary,2,0.8606606969990319
+last,25,same_task,M4 running max,AUROC,check (published M4 reproduction),0,0.8129840271055179
+last,25,same_task,M4 running max,AUROC,check (published M4 reproduction),1,0.8149806389157793
+last,25,same_task,M4 running max,AUROC,check (published M4 reproduction),2,0.8115319457889641
+last,25,same_task,M6 current,AUROC,"not pre-specified, no difference computed",0,0.8163419651500484
+last,25,same_task,M6 current,AUROC,"not pre-specified, no difference computed",1,0.8230880929332043
+last,25,same_task,M6 current,AUROC,"not pre-specified, no difference computed",2,0.8030614714424008
+last,25,same_task,M7 current,AUROC,"not pre-specified, no difference computed",0,0.8556389157792836
+last,25,same_task,M7 current,AUROC,"not pre-specified, no difference computed",1,0.8584825750242013
+last,25,same_task,M7 current,AUROC,"not pre-specified, no difference computed",2,0.8439315101645692
+every,13,within,Delta-Update = uF - uR,difference (same seed),secondary,0,0.0130252100840336
+every,13,within,Delta-Update = uF - uR,difference (same seed),secondary,1,0.0201680672268907
+every,13,within,Delta-Update = uF - uR,difference (same seed),secondary,2,-0.0029411764705882
+every,13,within,rF - rR (running max),difference (same seed),auxiliary,0,0.0063025210084033
+every,13,within,rF - rR (running max),difference (same seed),auxiliary,1,0.0100840336134453
+every,13,within,rF - rR (running max),difference (same seed),auxiliary,2,-0.007563025210084
+every,13,within,uF - M4 current,difference (same seed),secondary,0,-0.0134453781512605
+every,13,within,uF - M4 current,difference (same seed),secondary,1,0.0201680672268907
+every,13,within,uF - M4 current,difference (same seed),secondary,2,0.0201680672268907
+every,13,within,uR - M4 current,difference (same seed),secondary,0,-0.0264705882352941
+every,13,within,uR - M4 current,difference (same seed),secondary,1,0.0
+every,13,within,uR - M4 current,difference (same seed),secondary,2,0.0231092436974789
+every,13,cross,Delta-Update = uF - uR,difference (same seed),secondary,0,0.0116453073440257
+every,13,cross,Delta-Update = uF - uR,difference (same seed),secondary,1,0.0106668713068835
+every,13,cross,Delta-Update = uF - uR,difference (same seed),secondary,2,0.0037602639858798
+every,13,cross,rF - rR (running max),difference (same seed),auxiliary,0,0.0117412324457063
+every,13,cross,rF - rR (running max),difference (same seed),auxiliary,1,0.0073286777683984
+every,13,cross,rF - rR (running max),difference (same seed),auxiliary,2,-0.0001151101220167
+every,13,cross,uF - M4 current,difference (same seed),secondary,0,-0.0381398204282096
+every,13,cross,uF - M4 current,difference (same seed),secondary,1,-0.0517995549075282
+every,13,cross,uF - M4 current,difference (same seed),secondary,2,-0.079234133988182
+every,13,cross,uR - M4 current,difference (same seed),secondary,0,-0.0497851277722354
+every,13,cross,uR - M4 current,difference (same seed),secondary,1,-0.0624664262144117
+every,13,cross,uR - M4 current,difference (same seed),secondary,2,-0.0829943979740618
+every,13,same_task,Delta-Update = uF - uR,difference (same seed),secondary,0,0.0117055628944664
+every,13,same_task,Delta-Update = uF - uR,difference (same seed),secondary,1,0.0110817554674886
+every,13,same_task,Delta-Update = uF - uR,difference (same seed),secondary,2,0.0034676354029062
+every,13,same_task,rF - rR (running max),difference (same seed),auxiliary,0,0.0115037428445618
+every,13,same_task,rF - rR (running max),difference (same seed),auxiliary,1,0.0074489945692059
+every,13,same_task,rF - rR (running max),difference (same seed),auxiliary,2,-0.0004403346543372
+every,13,same_task,uF - M4 current,difference (same seed),secondary,0,-0.0370615000733891
+every,13,same_task,uF - M4 current,difference (same seed),secondary,1,-0.0486569793042712
+every,13,same_task,uF - M4 current,difference (same seed),secondary,2,-0.0748935857918684
+every,13,same_task,uR - M4 current,difference (same seed),secondary,0,-0.0487670629678555
+every,13,same_task,uR - M4 current,difference (same seed),secondary,1,-0.0597387347717598
+every,13,same_task,uR - M4 current,difference (same seed),secondary,2,-0.0783612211947746
+last,13,within,Delta-Update = uF - uR,difference (same seed),secondary,0,0.0319327731092436
+last,13,within,Delta-Update = uF - uR,difference (same seed),secondary,1,0.0088235294117647
+last,13,within,Delta-Update = uF - uR,difference (same seed),secondary,2,-0.0134453781512605
+last,13,within,rF - rR (running max),difference (same seed),auxiliary,0,0.0008403361344537
+last,13,within,rF - rR (running max),difference (same seed),auxiliary,1,-0.0092436974789915
+last,13,within,rF - rR (running max),difference (same seed),auxiliary,2,0.0025210084033613
+last,13,within,uF - M4 current,difference (same seed),secondary,0,0.0084033613445378
+last,13,within,uF - M4 current,difference (same seed),secondary,1,0.0159663865546218
+last,13,within,uF - M4 current,difference (same seed),secondary,2,0.0004201680672268
+last,13,within,uR - M4 current,difference (same seed),secondary,0,-0.0235294117647058
+last,13,within,uR - M4 current,difference (same seed),secondary,1,0.0071428571428571
+last,13,within,uR - M4 current,difference (same seed),secondary,2,0.0138655462184873
+last,13,cross,Delta-Update = uF - uR,difference (same seed),secondary,0,0.0152712761875527
+last,13,cross,Delta-Update = uF - uR,difference (same seed),secondary,1,0.01137671705932
+last,13,cross,Delta-Update = uF - uR,difference (same seed),secondary,2,0.0113191619983117
+last,13,cross,rF - rR (running max),difference (same seed),auxiliary,0,0.0135638093776379
+last,13,cross,rF - rR (running max),difference (same seed),auxiliary,1,0.0181298442176348
+last,13,cross,rF - rR (running max),difference (same seed),auxiliary,2,0.0091128846596577
+last,13,cross,uF - M4 current,difference (same seed),secondary,0,-0.0288159005448545
+last,13,cross,uF - M4 current,difference (same seed),secondary,1,-0.0697759189624741
+last,13,cross,uF - M4 current,difference (same seed),secondary,2,-0.0743227687821349
+last,13,cross,uR - M4 current,difference (same seed),secondary,0,-0.0440871767324073
+last,13,cross,uR - M4 current,difference (same seed),secondary,1,-0.0811526360217941
+last,13,cross,uR - M4 current,difference (same seed),secondary,2,-0.0856419307804466
+last,13,same_task,Delta-Update = uF - uR,difference (same seed),secondary,0,0.0159988257742551
+last,13,same_task,Delta-Update = uF - uR,difference (same seed),secondary,1,0.0112652282401291
+last,13,same_task,Delta-Update = uF - uR,difference (same seed),secondary,2,0.0102377807133421
+last,13,same_task,rF - rR (running max),difference (same seed),auxiliary,0,0.0130082195802142
+last,13,same_task,rF - rR (running max),difference (same seed),auxiliary,1,0.0169345369147218
+last,13,same_task,rF - rR (running max),difference (same seed),auxiliary,2,0.0088250403640099
+last,13,same_task,uF - M4 current,difference (same seed),secondary,0,-0.027190664905328
+last,13,same_task,uF - M4 current,difference (same seed),secondary,1,-0.0660318508733304
+last,13,same_task,uF - M4 current,difference (same seed),secondary,2,-0.0710590048436812
+last,13,same_task,uR - M4 current,difference (same seed),secondary,0,-0.0431894906795831
+last,13,same_task,uR - M4 current,difference (same seed),secondary,1,-0.0772970791134595
+last,13,same_task,uR - M4 current,difference (same seed),secondary,2,-0.0812967855570233
+every,25,within,Delta-Update = uF - uR,difference (same seed),main,0,0.0024539877300613
+every,25,within,Delta-Update = uF - uR,difference (same seed),main,1,0.0134969325153374
+every,25,within,Delta-Update = uF - uR,difference (same seed),main,2,-0.0061349693251533
+every,25,within,rF - rR (running max),difference (same seed),auxiliary,0,0.0049079754601227
+every,25,within,rF - rR (running max),difference (same seed),auxiliary,1,0.0171779141104294
+every,25,within,rF - rR (running max),difference (same seed),auxiliary,2,0.0024539877300613
+every,25,within,uF - M4 current,difference (same seed),secondary,0,-0.0269938650306748
+every,25,within,uF - M4 current,difference (same seed),secondary,1,-0.0061349693251533
+every,25,within,uF - M4 current,difference (same seed),secondary,2,-0.0220858895705521
+every,25,within,uR - M4 current,difference (same seed),secondary,0,-0.0294478527607361
+every,25,within,uR - M4 current,difference (same seed),secondary,1,-0.0196319018404908
+every,25,within,uR - M4 current,difference (same seed),secondary,2,-0.0159509202453987
+every,25,cross,Delta-Update = uF - uR,difference (same seed),secondary,0,0.0179787437153948
+every,25,cross,Delta-Update = uF - uR,difference (same seed),secondary,1,0.0180105645007318
+every,25,cross,Delta-Update = uF - uR,difference (same seed),secondary,2,0.017755998218036
+every,25,cross,rF - rR (running max),difference (same seed),auxiliary,0,0.0058550245020047
+every,25,cross,rF - rR (running max),difference (same seed),auxiliary,1,0.0024183796856106
+every,25,cross,rF - rR (running max),difference (same seed),auxiliary,2,0.0067460064914402
+every,25,cross,uF - M4 current,difference (same seed),secondary,0,-0.0288932730859797
+every,25,cross,uF - M4 current,difference (same seed),secondary,1,-0.0385031502577483
+every,25,cross,uF - M4 current,difference (same seed),secondary,2,-0.0350028638706803
+every,25,cross,uR - M4 current,difference (same seed),secondary,0,-0.0468720168013746
+every,25,cross,uR - M4 current,difference (same seed),secondary,1,-0.0565137147584802
+every,25,cross,uR - M4 current,difference (same seed),secondary,2,-0.0527588620887163
+every,25,same_task,Delta-Update = uF - uR,difference (same seed),secondary,0,0.0172132139399806
+every,25,same_task,Delta-Update = uF - uR,difference (same seed),secondary,1,0.0177879961277831
+every,25,same_task,Delta-Update = uF - uR,difference (same seed),secondary,2,0.0165779283639883
+every,25,same_task,rF - rR (running max),difference (same seed),auxiliary,0,0.0058083252662149
+every,25,same_task,rF - rR (running max),difference (same seed),auxiliary,1,0.0031461761858664
+every,25,same_task,rF - rR (running max),difference (same seed),auxiliary,2,0.0065343659244917
+every,25,same_task,uF - M4 current,difference (same seed),secondary,0,-0.0287996127783155
+every,25,same_task,uF - M4 current,difference (same seed),secondary,1,-0.0369070667957405
+every,25,same_task,uF - M4 current,difference (same seed),secondary,2,-0.0343659244917715
+every,25,same_task,uR - M4 current,difference (same seed),secondary,0,-0.0460128267182962
+every,25,same_task,uR - M4 current,difference (same seed),secondary,1,-0.0546950629235237
+every,25,same_task,uR - M4 current,difference (same seed),secondary,2,-0.0509438528557599
+last,25,within,Delta-Update = uF - uR,difference (same seed),secondary,0,0.014723926380368
+last,25,within,Delta-Update = uF - uR,difference (same seed),secondary,1,0.0214723926380368
+last,25,within,Delta-Update = uF - uR,difference (same seed),secondary,2,0.00920245398773
+last,25,within,rF - rR (running max),difference (same seed),auxiliary,0,-0.0012269938650306
+last,25,within,rF - rR (running max),difference (same seed),auxiliary,1,0.0049079754601227
+last,25,within,rF - rR (running max),difference (same seed),auxiliary,2,0.0085889570552147
+last,25,within,uF - M4 current,difference (same seed),secondary,0,0.0024539877300613
+last,25,within,uF - M4 current,difference (same seed),secondary,1,-0.0134969325153374
+last,25,within,uF - M4 current,difference (same seed),secondary,2,-0.0141104294478527
+last,25,within,uR - M4 current,difference (same seed),secondary,0,-0.0122699386503067
+last,25,within,uR - M4 current,difference (same seed),secondary,1,-0.0349693251533742
+last,25,within,uR - M4 current,difference (same seed),secondary,2,-0.0233128834355828
+last,25,cross,Delta-Update = uF - uR,difference (same seed),secondary,0,0.0183924139247756
+last,25,cross,Delta-Update = uF - uR,difference (same seed),secondary,1,0.0279068287405333
+last,25,cross,Delta-Update = uF - uR,difference (same seed),secondary,2,0.0187424425634824
+last,25,cross,rF - rR (running max),difference (same seed),auxiliary,0,0.0078915547635715
+last,25,cross,rF - rR (running max),difference (same seed),auxiliary,1,0.008782536753007
+last,25,cross,rF - rR (running max),difference (same seed),auxiliary,2,0.0110736332972697
+last,25,cross,uF - M4 current,difference (same seed),secondary,0,-0.0309298033475466
+last,25,cross,uF - M4 current,difference (same seed),secondary,1,-0.0409533507286959
+last,25,cross,uF - M4 current,difference (same seed),secondary,2,-0.0415261248647616
+last,25,cross,uR - M4 current,difference (same seed),secondary,0,-0.0493222172723222
+last,25,cross,uR - M4 current,difference (same seed),secondary,1,-0.0688601794692293
+last,25,cross,uR - M4 current,difference (same seed),secondary,2,-0.0602685674282441
+last,25,same_task,Delta-Update = uF - uR,difference (same seed),secondary,0,0.0182115198451113
+last,25,same_task,Delta-Update = uF - uR,difference (same seed),secondary,1,0.0275895450145208
+last,25,same_task,Delta-Update = uF - uR,difference (same seed),secondary,2,0.018272023233301
+last,25,same_task,rF - rR (running max),difference (same seed),auxiliary,0,0.0074419167473378
+last,25,same_task,rF - rR (running max),difference (same seed),auxiliary,1,0.0085914811229428
+last,25,same_task,rF - rR (running max),difference (same seed),auxiliary,2,0.0109511132623426
+last,25,same_task,uF - M4 current,difference (same seed),secondary,0,-0.0292836398838334
+last,25,same_task,uF - M4 current,difference (same seed),secondary,1,-0.0395994675701839
+last,25,same_task,uF - M4 current,difference (same seed),secondary,2,-0.0401742497579864
+last,25,same_task,uR - M4 current,difference (same seed),secondary,0,-0.0474951597289448
+last,25,same_task,uR - M4 current,difference (same seed),secondary,1,-0.0671890125847047
+last,25,same_task,uR - M4 current,difference (same seed),secondary,2,-0.0584462729912875

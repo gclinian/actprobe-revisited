@@ -1,0 +1,17 @@
+run,variant,c,status,item,point,n_cells,n_tasks,init_lo,init_hi,init_lo_975,init_hi_975,task_lo,task_hi,task_lo_975,task_hi_975,n_episodes
+negctl_extra,every,25,not pre-specified (shuffled-label diagnostic),log loss stale (uR),0.6775402827889166,398.0,10.0,0.6382008734242761,0.7187230229695983,0.6336030542464811,0.7286767507271182,0.6221541623653644,0.7458229347172461,0.6127135922971603,0.7583935939702953,1976
+negctl_extra,every,25,not pre-specified (shuffled-label diagnostic),log loss fresh (uF),0.6756808982087483,398.0,10.0,0.6351907044747436,0.7190911755054745,0.6304342171319792,0.7273491577047155,0.6183957758298763,0.7427526179022312,0.611518639257107,0.7537090700806465,1976
+negctl_extra,every,25,not pre-specified (shuffled-label diagnostic),log loss improvement uR - uF,0.001859384580168419,398.0,10.0,-0.005082393192505388,0.008542435062991465,-0.006055771360341781,0.009437171065493619,-0.008401824650630137,0.01296909713558767,-0.009481054127945126,0.014085093050286473,1976
+negctl_extra,every,25,not pre-specified (shuffled-label diagnostic),Brier stale (uR),0.23469096630347738,398.0,10.0,0.2208931846038758,0.24893185557030362,0.21898080184789645,0.25111323990079004,0.2073204050837735,0.2602851607776053,0.20432607543391554,0.2646750666109789,1976
+negctl_extra,every,25,not pre-specified (shuffled-label diagnostic),Brier fresh (uF),0.2339766020122658,398.0,10.0,0.2196728141954765,0.24904019589231763,0.21739418375277494,0.25095096777237136,0.2057781330308821,0.2595701748084107,0.2026048176955194,0.2635658938215097,1976
+negctl_extra,every,25,not pre-specified (shuffled-label diagnostic),Brier improvement uR - uF,0.0007143642912115258,398.0,10.0,-0.002225955931841271,0.0035176454340153283,-0.002675406203232553,0.003967123819829136,-0.004028329425476933,0.005759988649169166,-0.004760646965255998,0.006255238180712042,1976
+negctl_extra,every,25,not pre-specified (shuffled-label diagnostic),log loss improvement uR - uF seed0,0.003478457117186134,,,,,,,,,,,1976
+negctl_extra,every,25,not pre-specified (shuffled-label diagnostic),log loss improvement uR - uF seed1,0.005041028440066621,,,,,,,,,,,1976
+negctl_extra,every,25,not pre-specified (shuffled-label diagnostic),log loss improvement uR - uF seed2,0.0017470288980204573,,,,,,,,,,,1976
+negctl_extra,every,25,not pre-specified (shuffled-label diagnostic),log loss improvement uR - uF seed3,0.0006102351783679,,,,,,,,,,,1976
+negctl_extra,every,25,not pre-specified (shuffled-label diagnostic),log loss improvement uR - uF seed4,0.0025982337116508564,,,,,,,,,,,1976
+negctl_extra,every,25,not pre-specified (shuffled-label diagnostic),log loss improvement uR - uF seed5,0.003254376288679371,,,,,,,,,,,1976
+negctl_extra,every,25,not pre-specified (shuffled-label diagnostic),log loss improvement uR - uF seed6,0.0013239436219020964,,,,,,,,,,,1976
+negctl_extra,every,25,not pre-specified (shuffled-label diagnostic),log loss improvement uR - uF seed7,-0.0015546061357029814,,,,,,,,,,,1976
+negctl_extra,every,25,not pre-specified (shuffled-label diagnostic),log loss improvement uR - uF seed8,-0.003178983578373508,,,,,,,,,,,1976
+negctl_extra,every,25,not pre-specified (shuffled-label diagnostic),log loss improvement uR - uF seed9,0.005274132259887286,,,,,,,,,,,1976

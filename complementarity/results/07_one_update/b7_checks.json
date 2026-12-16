@@ -1,0 +1,79 @@
+{
+ "checks": {
+  "(i) time order": {
+   "rule": "all inputs known at the scoring time (B1)",
+   "source": "timeorder.json (X2a; independently re-checked in docs/experiments/05_audit/p2_x2a_one_update_prep.md section 2)",
+   "pass_": true
+  },
+  "(ii) equivalence": {
+   "rule": "dropout off, V0 in the fresh slot: |fresh - stale| <= 1e-6 on every trained model of run main",
+   "source": "v0_equivalence_main.csv",
+   "n_models": 240,
+   "n_models_expected": 240,
+   "max_abs_diff": 0.0,
+   "n_values_total": 13268400,
+   "pass_": true
+  },
+  "(iii) shuffled labels": {
+   "rule": "c = 25, variant every, train + val labels shuffled within task, configurations selected by validation loss: 95 % CI of shuffled uF - uR contains 0 AND the 95 % CI lower end of the same-scene AUROC of each branch is not above 0.5",
+   "source": "one_update_negctl_negctl.csv",
+   "diff": [
+    0.0034764826175869,
+    -0.0293522691855865,
+    0.0399868149628904
+   ],
+   "auroc_uF": [
+    0.5963190184049079,
+    0.5549867239349588,
+    0.6398878908265497
+   ],
+   "auroc_uR": [
+    0.592842535787321,
+    0.5542942441816753,
+    0.6338492526442167
+   ],
+   "n_pairs": 815,
+   "n_scenes": 151,
+   "two_sided_uF_ci_contains_05": false,
+   "two_sided_uR_ci_contains_05": false,
+   "pass_": false
+  },
+  "(iv) scenes disjoint": {
+   "rule": "train, validation and test scenes disjoint for every fold; test labels never reach the fitting code",
+   "source": "selftest_b7.json (ou_selftest.py model 'no_test', rerun) and the model files",
+   "selftest_no_test": true,
+   "selftest_all": true,
+   "selftest_tests": {
+    "params": true,
+    "equiv": true,
+    "stepped": true,
+    "perturb": true,
+    "grad_last": true,
+    "no_test": true,
+    "determinism": true,
+    "shuffle": true
+   },
+   "models": {
+    "main": {
+     "run": "main",
+     "n_models": 240,
+     "n_part_mismatch": 0,
+     "n_label_fingerprint_mismatch": 0,
+     "cells_disjoint_all_folds": true,
+     "pass_": true
+    },
+    "negctl": {
+     "run": "negctl",
+     "n_models": 60,
+     "n_part_mismatch": 0,
+     "n_label_fingerprint_mismatch": 0,
+     "cells_disjoint_all_folds": true,
+     "pass_": true
+    }
+   },
+   "pass_": true
+  }
+ },
+ "all_pass": false,
+ "note": "written before any Delta-Update number was computed (ou_eval.py b7 runs before report)"
+}

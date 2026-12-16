@@ -1,0 +1,217 @@
+{
+ "definition": "(random weights and random images: latency does not depend on their values):\n  encoder    one image encoding = the two camera images of one policy call (agent view and wrist, uint8 256 x 256),\n             frozen DINOv3 ViT-B/16 (comp.vision), preprocessing included, CLS and patch mean back on the host, then\n             the 3,072-dim feature put on the device (what a live monitor does with it).\n  monitor    one policy call, batch 1, LSTM state carried (as rq3_run.py latency): M4 network, M6 / M7 network (same\n             network), U stale step (= one M6 step) and U fresh step (one extra step from the previous stale state\n             with the current frame, state discarded).\n  episode    loops of c = 13 and 25 calls, timed end to end: 'cache' = features already in memory (monitor only);\n             'live' = the encoder runs inside the loop at the calls that need a new image:\n             M4 none; M6 call 0; U call 0 and the scoring call c-1; M7 every call.\n             U per episode = c stale steps + one fresh step at call c-1.\nNumber of image encodings per episode up to the cutoff: M4 0, M6 1, U 2, M7 c.",
+ "gpu": "NVIDIA GeForce RTX 3090",
+ "cpu": "x86_64",
+ "torch": "2.10.0+cu128",
+ "reps": 200,
+ "live_reps": 50,
+ "warmup": 30,
+ "results": {
+  "encoder_one_call_two_images": {
+   "median_ms": 9.230677504092455,
+   "p10_ms": 9.132200432941318,
+   "p90_ms": 9.456487745046616,
+   "n": 200
+  },
+  "monitor_call_M4": {
+   "median_ms": 0.2540559507906437,
+   "p10_ms": 0.2484133467078209,
+   "p90_ms": 0.2606011927127838,
+   "n": 200
+  },
+  "monitor_call_M6_M7_and_U_stale": {
+   "median_ms": 0.323782442137599,
+   "p10_ms": 0.32132468186318874,
+   "p90_ms": 0.33439830876886845,
+   "n": 200
+  },
+  "monitor_U_extra_fresh_step": {
+   "median_ms": 0.3263079561293125,
+   "p10_ms": 0.3205908462405205,
+   "p90_ms": 0.3433480393141508,
+   "n": 200
+  }
+ },
+ "n_params": {
+  "M4": 429825,
+  "M7": 954241
+ },
+ "episode": [
+  {
+   "monitor": "M4",
+   "c": 13,
+   "setting": "features from cache",
+   "n_image_encodings": 0,
+   "median_ms": 2.9230995569378138,
+   "p10_ms": 2.9009737074375153,
+   "p90_ms": 2.954972814768553,
+   "n": 200,
+   "sum_of_parts_ms": 2.9230995569378138
+  },
+  {
+   "monitor": "M4",
+   "c": 13,
+   "setting": "encoding live",
+   "n_image_encodings": 0,
+   "median_ms": 2.9202192090451717,
+   "p10_ms": 2.8965528588742018,
+   "p90_ms": 2.9687691014260054,
+   "n": 50,
+   "sum_of_parts_ms": 2.9230995569378138
+  },
+  {
+   "monitor": "M6",
+   "c": 13,
+   "setting": "features from cache",
+   "n_image_encodings": 1,
+   "median_ms": 4.082109313458204,
+   "p10_ms": 4.063085233792663,
+   "p90_ms": 4.129400942474604,
+   "n": 200,
+   "sum_of_parts_ms": 4.082109313458204
+  },
+  {
+   "monitor": "M6",
+   "c": 13,
+   "setting": "encoding live",
+   "n_image_encodings": 1,
+   "median_ms": 12.927824864163995,
+   "p10_ms": 12.851826660335064,
+   "p90_ms": 13.013841304928064,
+   "n": 50,
+   "sum_of_parts_ms": 13.31278681755066
+  },
+  {
+   "monitor": "U",
+   "c": 13,
+   "setting": "features from cache",
+   "n_image_encodings": 2,
+   "median_ms": 4.431713372468948,
+   "p10_ms": 4.403976537287235,
+   "p90_ms": 4.471962433308363,
+   "n": 200,
+   "sum_of_parts_ms": 4.431713372468948
+  },
+  {
+   "monitor": "U",
+   "c": 13,
+   "setting": "encoding live",
+   "n_image_encodings": 2,
+   "median_ms": 22.374564316123724,
+   "p10_ms": 22.243649885058403,
+   "p90_ms": 22.61854913085699,
+   "n": 50,
+   "sum_of_parts_ms": 22.893068380653858
+  },
+  {
+   "monitor": "M7",
+   "c": 13,
+   "setting": "features from cache",
+   "n_image_encodings": 13,
+   "median_ms": 4.113122588023543,
+   "p10_ms": 4.0841208305209875,
+   "p90_ms": 4.231721349060535,
+   "n": 200,
+   "sum_of_parts_ms": 4.113122588023543
+  },
+  {
+   "monitor": "M7",
+   "c": 13,
+   "setting": "encoding live",
+   "n_image_encodings": 13,
+   "median_ms": 125.2256273292005,
+   "p10_ms": 123.86260027997196,
+   "p90_ms": 126.20205003768206,
+   "n": 50,
+   "sum_of_parts_ms": 124.11193014122546
+  },
+  {
+   "monitor": "M4",
+   "c": 25,
+   "setting": "features from cache",
+   "n_image_encodings": 0,
+   "median_ms": 5.586088635027409,
+   "p10_ms": 5.54986372590065,
+   "p90_ms": 5.643336474895477,
+   "n": 200,
+   "sum_of_parts_ms": 5.586088635027409
+  },
+  {
+   "monitor": "M4",
+   "c": 25,
+   "setting": "encoding live",
+   "n_image_encodings": 0,
+   "median_ms": 5.632119020447135,
+   "p10_ms": 5.5794046726077795,
+   "p90_ms": 6.031012116000056,
+   "n": 50,
+   "sum_of_parts_ms": 5.586088635027409
+  },
+  {
+   "monitor": "M6",
+   "c": 25,
+   "setting": "features from cache",
+   "n_image_encodings": 1,
+   "median_ms": 7.83085310831666,
+   "p10_ms": 7.794861868023872,
+   "p90_ms": 7.892593974247575,
+   "n": 200,
+   "sum_of_parts_ms": 7.83085310831666
+  },
+  {
+   "monitor": "M6",
+   "c": 25,
+   "setting": "encoding live",
+   "n_image_encodings": 1,
+   "median_ms": 16.74029720015824,
+   "p10_ms": 16.656494792550802,
+   "p90_ms": 16.96336455643177,
+   "n": 50,
+   "sum_of_parts_ms": 17.061530612409115
+  },
+  {
+   "monitor": "U",
+   "c": 25,
+   "setting": "features from cache",
+   "n_image_encodings": 2,
+   "median_ms": 8.130883565172553,
+   "p10_ms": 8.09595282189548,
+   "p90_ms": 8.326118253171444,
+   "n": 200,
+   "sum_of_parts_ms": 8.130883565172553
+  },
+  {
+   "monitor": "U",
+   "c": 25,
+   "setting": "encoding live",
+   "n_image_encodings": 2,
+   "median_ms": 25.977771496400237,
+   "p10_ms": 25.761116109788418,
+   "p90_ms": 26.16809131577611,
+   "n": 50,
+   "sum_of_parts_ms": 26.592238573357463
+  },
+  {
+   "monitor": "M7",
+   "c": 25,
+   "setting": "features from cache",
+   "n_image_encodings": 25,
+   "median_ms": 7.841002428904176,
+   "p10_ms": 7.800417998805642,
+   "p90_ms": 7.961939694359899,
+   "n": 200,
+   "sum_of_parts_ms": 7.841002428904176
+  },
+  {
+   "monitor": "M7",
+   "c": 25,
+   "setting": "encoding live",
+   "n_image_encodings": 25,
+   "median_ms": 241.59180163405836,
+   "p10_ms": 240.0795157533139,
+   "p90_ms": 242.7754631265998,
+   "n": 50,
+   "sum_of_parts_ms": 238.60794003121555
+  }
+ ]
+}

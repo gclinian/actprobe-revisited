@@ -27,11 +27,12 @@
   ],
   "absdiff_median": 0.020000000000000018,
   "verdicts": [
-   "supports: one look at the current frame improves this monitor's prediction (lower end > 0)",
-   "insufficient evidence; a practically relevant gain is still possible (interval contains 0, upper >= delta)",
-   "limited gain (< delta); only a positive gain of this size is excluded, not equivalence",
-   "limited gain (< delta) IF every B7 check passes (pending)",
-   "not judged (a B7 check failed)"
+   "supports: one look at the current frame improves this monitor's prediction (lower end > 0) [B7: all four checks passed; exploratory]",
+   "insufficient evidence; a practically relevant gain is still possible (interval contains 0, upper >= delta) [B7: all four checks passed; exploratory]",
+   "limited gain (< delta); only a positive gain of this size is excluded, not equivalence [B7: all four checks passed; exploratory]",
+   "not judged (a B7 check failed) [B7: failed]",
+   "not judged (a B7 check failed) [B7: failed]",
+   "refused None"
   ],
   "pass_": true
  },
@@ -63,11 +64,12 @@
   ],
   "absdiff_median": 0.020000000000000018,
   "verdicts": [
-   "supports: one look at the current frame improves this monitor's prediction (lower end > 0)",
-   "insufficient evidence; a practically relevant gain is still possible (interval contains 0, upper >= delta)",
-   "limited gain (< delta); only a positive gain of this size is excluded, not equivalence",
-   "limited gain (< delta) IF every B7 check passes (pending)",
-   "not judged (a B7 check failed)"
+   "supports: one look at the current frame improves this monitor's prediction (lower end > 0) [B7: all four checks passed; exploratory]",
+   "insufficient evidence; a practically relevant gain is still possible (interval contains 0, upper >= delta) [B7: all four checks passed; exploratory]",
+   "limited gain (< delta); only a positive gain of this size is excluded, not equivalence [B7: all four checks passed; exploratory]",
+   "not judged (a B7 check failed) [B7: failed]",
+   "not judged (a B7 check failed) [B7: failed]",
+   "refused None"
   ],
   "pass_": true
  },
@@ -145,6 +147,44 @@
    ],
    "pass_": true
   },
+  "pass_": true
+ },
+ "end_to_end": {
+  "refuses_missing_b7": true,
+  "auroc_equals_comp_pairs": true,
+  "delta_equals_comp_pairs_bootstrap": true,
+  "delta_vs_comp_pairs": [
+   -0.0130879345603271,
+   -0.013087934560327195,
+   -0.0558424242973379,
+   -0.05584242429733795,
+   0.0204755221899543,
+   0.020475522189954385
+  ],
+  "identical_scores_zero_delta_all_pairings": true,
+  "n_main_rows": 1,
+  "main_reading_has_b7": true,
+  "other_rows_no_reading": true,
+  "lr_rows": 6,
+  "lr_items": [
+   "Delta-Update = uF - uR"
+  ],
+  "per_task_tasks": 10,
+  "calibration_rows": 50,
+  "absdiff_rows": 20,
+  "donor_delta": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "m4_reproduction_pass": true,
+  "m4_recomputed": [
+   0.5879551820728292,
+   0.6957055214723926
+  ],
+  "reference_rows_m6_m7": 24,
+  "negctl_has_check": true,
+  "negctl_two_sided_cols": true,
   "pass_": true
  },
  "pass": true

@@ -1,0 +1,592 @@
+{
+ "device": "cuda",
+ "gpu": "NVIDIA GeForce RTX 3090",
+ "tests": {
+  "params": {
+   "n_params_U": 954241,
+   "expected": 954241,
+   "same_state_dict_as_phase1_M7": true,
+   "slots": [
+    "A",
+    "P",
+    "V0",
+    "Vt"
+   ],
+   "pass_": true
+  },
+  "equiv": {
+   "rows": [
+    {
+     "model": "random init (stats from fold-0 training episodes)",
+     "c": 13,
+     "max_abs_diff_score": 0.0,
+     "max_abs_diff_logit": 0.0,
+     "n_values": 39000,
+     "pass_": true
+    },
+    {
+     "model": "random init (stats from fold-0 training episodes)",
+     "c": 25,
+     "max_abs_diff_score": 0.0,
+     "max_abs_diff_logit": 0.0,
+     "n_values": 71570,
+     "pass_": true
+    },
+    {
+     "model": "trained phase-1 M7 network (lstm-M7-c25-f0-s0-lr0.001_wd0.0001)",
+     "c": 13,
+     "max_abs_diff_score": 0.0,
+     "max_abs_diff_logit": 0.0,
+     "n_values": 39000,
+     "pass_": true
+    },
+    {
+     "model": "trained phase-1 M7 network (lstm-M7-c25-f0-s0-lr0.001_wd0.0001)",
+     "c": 25,
+     "max_abs_diff_score": 0.0,
+     "max_abs_diff_logit": 0.0,
+     "n_values": 71570,
+     "pass_": true
+    },
+    {
+     "model": "trained U (ou-every-c25-f1-s1-lr0.001_wd0.0001)",
+     "c": 13,
+     "max_abs_diff_score": 0.0,
+     "max_abs_diff_logit": 0.0,
+     "n_values": 39000,
+     "pass_": true
+    },
+    {
+     "model": "trained U (ou-every-c25-f1-s1-lr0.001_wd0.0001)",
+     "c": 25,
+     "max_abs_diff_score": 0.0,
+     "max_abs_diff_logit": 0.0,
+     "n_values": 71570,
+     "pass_": true
+    },
+    {
+     "model": "trained U (ou-last-c25-f4-s2-lr0.0003_wd0.01)",
+     "c": 13,
+     "max_abs_diff_score": 0.0,
+     "max_abs_diff_logit": 0.0,
+     "n_values": 39000,
+     "pass_": true
+    },
+    {
+     "model": "trained U (ou-last-c25-f4-s2-lr0.0003_wd0.01)",
+     "c": 25,
+     "max_abs_diff_score": 0.0,
+     "max_abs_diff_logit": 0.0,
+     "n_values": 71570,
+     "pass_": true
+    },
+    {
+     "model": "trained U (ou-every-c13-f2-s0-lr0.001_wd0.01)",
+     "c": 13,
+     "max_abs_diff_score": 0.0,
+     "max_abs_diff_logit": 0.0,
+     "n_values": 39000,
+     "pass_": true
+    },
+    {
+     "model": "trained U (ou-every-c13-f2-s0-lr0.001_wd0.01)",
+     "c": 25,
+     "max_abs_diff_score": 0.0,
+     "max_abs_diff_logit": 0.0,
+     "n_values": 71570,
+     "pass_": true
+    },
+    {
+     "model": "trained U (ou-last-c13-f3-s1-lr0.0003_wd0.0001)",
+     "c": 13,
+     "max_abs_diff_score": 0.0,
+     "max_abs_diff_logit": 0.0,
+     "n_values": 39000,
+     "pass_": true
+    },
+    {
+     "model": "trained U (ou-last-c13-f3-s1-lr0.0003_wd0.0001)",
+     "c": 25,
+     "max_abs_diff_score": 0.0,
+     "max_abs_diff_logit": 0.0,
+     "n_values": 71570,
+     "pass_": true
+    }
+   ],
+   "criterion": "eval mode, V0 in the fresh slot: max |fresh - stale| of the score <= 1e-6",
+   "pass_": true
+  },
+  "stepped": {
+   "rows": [
+    {
+     "model": "random init (stats from fold-0 training episodes)",
+     "c": 13,
+     "max_abs_diff_logit": 0.0,
+     "max_abs_diff_score": 0.0,
+     "pass_": true
+    },
+    {
+     "model": "random init (stats from fold-0 training episodes)",
+     "c": 25,
+     "max_abs_diff_logit": 0.0,
+     "max_abs_diff_score": 0.0,
+     "pass_": true
+    },
+    {
+     "model": "trained phase-1 M7 network (lstm-M7-c25-f0-s0-lr0.001_wd0.0001)",
+     "c": 13,
+     "max_abs_diff_logit": 0.0,
+     "max_abs_diff_score": 0.0,
+     "pass_": true
+    },
+    {
+     "model": "trained phase-1 M7 network (lstm-M7-c25-f0-s0-lr0.001_wd0.0001)",
+     "c": 25,
+     "max_abs_diff_logit": 0.0,
+     "max_abs_diff_score": 0.0,
+     "pass_": true
+    },
+    {
+     "model": "trained U (ou-every-c25-f1-s1-lr0.001_wd0.0001)",
+     "c": 13,
+     "max_abs_diff_logit": 0.0,
+     "max_abs_diff_score": 0.0,
+     "pass_": true
+    },
+    {
+     "model": "trained U (ou-every-c25-f1-s1-lr0.001_wd0.0001)",
+     "c": 25,
+     "max_abs_diff_logit": 0.0,
+     "max_abs_diff_score": 0.0,
+     "pass_": true
+    },
+    {
+     "model": "trained U (ou-last-c25-f4-s2-lr0.0003_wd0.01)",
+     "c": 13,
+     "max_abs_diff_logit": 0.0,
+     "max_abs_diff_score": 0.0,
+     "pass_": true
+    },
+    {
+     "model": "trained U (ou-last-c25-f4-s2-lr0.0003_wd0.01)",
+     "c": 25,
+     "max_abs_diff_logit": 0.0,
+     "max_abs_diff_score": 0.0,
+     "pass_": true
+    },
+    {
+     "model": "trained U (ou-every-c13-f2-s0-lr0.001_wd0.01)",
+     "c": 13,
+     "max_abs_diff_logit": 0.0,
+     "max_abs_diff_score": 0.0,
+     "pass_": true
+    },
+    {
+     "model": "trained U (ou-every-c13-f2-s0-lr0.001_wd0.01)",
+     "c": 25,
+     "max_abs_diff_logit": 0.0,
+     "max_abs_diff_score": 0.0,
+     "pass_": true
+    },
+    {
+     "model": "trained U (ou-last-c13-f3-s1-lr0.0003_wd0.0001)",
+     "c": 13,
+     "max_abs_diff_logit": 0.0,
+     "max_abs_diff_score": 0.0,
+     "pass_": true
+    },
+    {
+     "model": "trained U (ou-last-c13-f3-s1-lr0.0003_wd0.0001)",
+     "c": 25,
+     "max_abs_diff_logit": 0.0,
+     "max_abs_diff_score": 0.0,
+     "pass_": true
+    }
+   ],
+   "criterion": "stale stream (stepped) vs one-shot MonitorLSTM forward on the same M6-style inputs: max |diff| of the score <= 1e-6 (logit diff reported)",
+   "pass_": true
+  },
+  "perturb": {
+   "rows": [
+    {
+     "model": "random init (stats from fold-0 training episodes)",
+     "test": "fresh-slot frame of call 1 perturbed",
+     "stale_max_change": 0.0,
+     "fresh_other_calls_max_change": 0.0,
+     "fresh_same_call_max_change": 0.5189592242240906
+    },
+    {
+     "model": "random init (stats from fold-0 training episodes)",
+     "test": "fresh-slot frame of call 12 perturbed",
+     "stale_max_change": 0.0,
+     "fresh_other_calls_max_change": 0.0,
+     "fresh_same_call_max_change": 0.5404300689697266
+    },
+    {
+     "model": "random init (stats from fold-0 training episodes)",
+     "test": "fresh-slot frame of call 24 perturbed",
+     "stale_max_change": 0.0,
+     "fresh_other_calls_max_change": 0.0,
+     "fresh_same_call_max_change": 0.4082788825035095
+    },
+    {
+     "model": "random init (stats from fold-0 training episodes)",
+     "test": "frames of calls 1..24 perturbed in the data",
+     "stale_inputs_identical": true,
+     "stale_max_change": 0.0,
+     "fresh_call0_max_change": 0.0,
+     "fresh_calls_1_on_min_change": 0.36707648634910583
+    },
+    {
+     "model": "random init (stats from fold-0 training episodes)",
+     "test": "A, P and fresh frames of calls > 5 perturbed",
+     "stale_calls_upto_max_change": 0.0,
+     "fresh_calls_upto_max_change": 0.0,
+     "later_calls_min_change": 0.5184191465377808
+    },
+    {
+     "model": "random init (stats from fold-0 training episodes)",
+     "test": "A, P and fresh frames of calls > 15 perturbed",
+     "stale_calls_upto_max_change": 0.0,
+     "fresh_calls_upto_max_change": 0.0,
+     "later_calls_min_change": 0.5342550277709961
+    },
+    {
+     "model": "random init (stats from fold-0 training episodes)",
+     "test": "V0 perturbed (both slots of the stale stream)",
+     "stale_min_change": 0.17642444372177124,
+     "fresh_min_change": 0.16939423978328705
+    },
+    {
+     "model": "trained phase-1 M7 network (lstm-M7-c25-f0-s0-lr0.001_wd0.0001)",
+     "test": "fresh-slot frame of call 1 perturbed",
+     "stale_max_change": 0.0,
+     "fresh_other_calls_max_change": 0.0,
+     "fresh_same_call_max_change": 3.0920004844665527
+    },
+    {
+     "model": "trained phase-1 M7 network (lstm-M7-c25-f0-s0-lr0.001_wd0.0001)",
+     "test": "fresh-slot frame of call 12 perturbed",
+     "stale_max_change": 0.0,
+     "fresh_other_calls_max_change": 0.0,
+     "fresh_same_call_max_change": 2.2279157638549805
+    },
+    {
+     "model": "trained phase-1 M7 network (lstm-M7-c25-f0-s0-lr0.001_wd0.0001)",
+     "test": "fresh-slot frame of call 24 perturbed",
+     "stale_max_change": 0.0,
+     "fresh_other_calls_max_change": 0.0,
+     "fresh_same_call_max_change": 2.013397693634033
+    },
+    {
+     "model": "trained phase-1 M7 network (lstm-M7-c25-f0-s0-lr0.001_wd0.0001)",
+     "test": "frames of calls 1..24 perturbed in the data",
+     "stale_inputs_identical": true,
+     "stale_max_change": 0.0,
+     "fresh_call0_max_change": 0.0,
+     "fresh_calls_1_on_min_change": 1.7921284437179565
+    },
+    {
+     "model": "trained phase-1 M7 network (lstm-M7-c25-f0-s0-lr0.001_wd0.0001)",
+     "test": "A, P and fresh frames of calls > 5 perturbed",
+     "stale_calls_upto_max_change": 0.0,
+     "fresh_calls_upto_max_change": 0.0,
+     "later_calls_min_change": 2.6969971656799316
+    },
+    {
+     "model": "trained phase-1 M7 network (lstm-M7-c25-f0-s0-lr0.001_wd0.0001)",
+     "test": "A, P and fresh frames of calls > 15 perturbed",
+     "stale_calls_upto_max_change": 0.0,
+     "fresh_calls_upto_max_change": 0.0,
+     "later_calls_min_change": 2.405585765838623
+    },
+    {
+     "model": "trained phase-1 M7 network (lstm-M7-c25-f0-s0-lr0.001_wd0.0001)",
+     "test": "V0 perturbed (both slots of the stale stream)",
+     "stale_min_change": 0.657660961151123,
+     "fresh_min_change": 0.4476522207260132
+    }
+   ],
+   "pass_": true
+  },
+  "grad_last": {
+   "rows": [
+    {
+     "variant": "last",
+     "c": 13,
+     "n_episodes": 48,
+     "n_with_L_ge_c": 48,
+     "grad_abs_sum_calls_before_last": 0.0,
+     "grad_abs_sum_last_call": 0.02698601596057415,
+     "grad_last_call_episodes_L_lt_c": 0.0,
+     "n_calls_with_zero_grad": 12
+    },
+    {
+     "variant": "every",
+     "c": 13,
+     "n_episodes": 48,
+     "n_with_L_ge_c": 48,
+     "grad_abs_sum_calls_before_last": 0.4906308650970459,
+     "grad_abs_sum_last_call": 0.02698601596057415,
+     "grad_last_call_episodes_L_lt_c": 0.0,
+     "n_calls_with_zero_grad": 0
+    },
+    {
+     "variant": "last",
+     "c": 25,
+     "n_episodes": 64,
+     "n_with_L_ge_c": 48,
+     "grad_abs_sum_calls_before_last": 0.0,
+     "grad_abs_sum_last_call": 0.03465564176440239,
+     "grad_last_call_episodes_L_lt_c": 0.0,
+     "n_calls_with_zero_grad": 24
+    },
+    {
+     "variant": "every",
+     "c": 25,
+     "n_episodes": 64,
+     "n_with_L_ge_c": 48,
+     "grad_abs_sum_calls_before_last": 0.8731998205184937,
+     "grad_abs_sum_last_call": 0.03465564176440239,
+     "grad_last_call_episodes_L_lt_c": 0.0,
+     "n_calls_with_zero_grad": 0
+    }
+   ],
+   "note": "labels used only as BCE targets of a gradient test, no fitting, no score",
+   "pass_": true
+  },
+  "no_test": {
+   "folds": [
+    {
+     "fold": 0,
+     "n_train_cells": 320,
+     "n_val_cells": 80,
+     "n_test_cells": 100,
+     "disjoint": true,
+     "union_500": true,
+     "test_labels_nan": true,
+     "fit_labels_finite": true,
+     "fit_labels_true": true,
+     "test_cell_in_fit_refused": true
+    },
+    {
+     "fold": 1,
+     "n_train_cells": 320,
+     "n_val_cells": 80,
+     "n_test_cells": 100,
+     "disjoint": true,
+     "union_500": true,
+     "test_labels_nan": true,
+     "fit_labels_finite": true,
+     "fit_labels_true": true,
+     "test_cell_in_fit_refused": true
+    },
+    {
+     "fold": 2,
+     "n_train_cells": 320,
+     "n_val_cells": 80,
+     "n_test_cells": 100,
+     "disjoint": true,
+     "union_500": true,
+     "test_labels_nan": true,
+     "fit_labels_finite": true,
+     "fit_labels_true": true,
+     "test_cell_in_fit_refused": true
+    },
+    {
+     "fold": 3,
+     "n_train_cells": 320,
+     "n_val_cells": 80,
+     "n_test_cells": 100,
+     "disjoint": true,
+     "union_500": true,
+     "test_labels_nan": true,
+     "fit_labels_finite": true,
+     "fit_labels_true": true,
+     "test_cell_in_fit_refused": true
+    },
+    {
+     "fold": 4,
+     "n_train_cells": 320,
+     "n_val_cells": 80,
+     "n_test_cells": 100,
+     "disjoint": true,
+     "union_500": true,
+     "test_labels_nan": true,
+     "fit_labels_finite": true,
+     "fit_labels_true": true,
+     "test_cell_in_fit_refused": true
+    }
+   ],
+   "nan_test_inputs_fit": [
+    {
+     "variant": "every",
+     "params_and_stats_finite": true,
+     "val_loss": 0.5137400003919428,
+     "val_loss_finite": true
+    },
+    {
+     "variant": "last",
+     "params_and_stats_finite": true,
+     "val_loss": 0.5179159222007179,
+     "val_loss_finite": true
+    }
+   ],
+   "unhidden_test_labels_refused": true,
+   "pass_": true
+  },
+  "determinism": {
+   "epochs": 3,
+   "identical_weights": true,
+   "identical_scores": true,
+   "val_losses": [
+    0.5137400003919428,
+    0.5137400003919428
+   ],
+   "other_seed_differs": true,
+   "pass_": true
+  },
+  "shuffle": {
+   "rows": [
+    {
+     "fold": 0,
+     "seed": 0,
+     "n_phase1_models": 8,
+     "phase1_distinct_label_sets": 1,
+     "same_as_phase1": true,
+     "task_failure_counts_kept": true,
+     "changed_vs_true": true
+    },
+    {
+     "fold": 0,
+     "seed": 1,
+     "n_phase1_models": 8,
+     "phase1_distinct_label_sets": 1,
+     "same_as_phase1": true,
+     "task_failure_counts_kept": true,
+     "changed_vs_true": true
+    },
+    {
+     "fold": 0,
+     "seed": 2,
+     "n_phase1_models": 8,
+     "phase1_distinct_label_sets": 1,
+     "same_as_phase1": true,
+     "task_failure_counts_kept": true,
+     "changed_vs_true": true
+    },
+    {
+     "fold": 1,
+     "seed": 0,
+     "n_phase1_models": 8,
+     "phase1_distinct_label_sets": 1,
+     "same_as_phase1": true,
+     "task_failure_counts_kept": true,
+     "changed_vs_true": true
+    },
+    {
+     "fold": 1,
+     "seed": 1,
+     "n_phase1_models": 8,
+     "phase1_distinct_label_sets": 1,
+     "same_as_phase1": true,
+     "task_failure_counts_kept": true,
+     "changed_vs_true": true
+    },
+    {
+     "fold": 1,
+     "seed": 2,
+     "n_phase1_models": 8,
+     "phase1_distinct_label_sets": 1,
+     "same_as_phase1": true,
+     "task_failure_counts_kept": true,
+     "changed_vs_true": true
+    },
+    {
+     "fold": 2,
+     "seed": 0,
+     "n_phase1_models": 8,
+     "phase1_distinct_label_sets": 1,
+     "same_as_phase1": true,
+     "task_failure_counts_kept": true,
+     "changed_vs_true": true
+    },
+    {
+     "fold": 2,
+     "seed": 1,
+     "n_phase1_models": 8,
+     "phase1_distinct_label_sets": 1,
+     "same_as_phase1": true,
+     "task_failure_counts_kept": true,
+     "changed_vs_true": true
+    },
+    {
+     "fold": 2,
+     "seed": 2,
+     "n_phase1_models": 8,
+     "phase1_distinct_label_sets": 1,
+     "same_as_phase1": true,
+     "task_failure_counts_kept": true,
+     "changed_vs_true": true
+    },
+    {
+     "fold": 3,
+     "seed": 0,
+     "n_phase1_models": 8,
+     "phase1_distinct_label_sets": 1,
+     "same_as_phase1": true,
+     "task_failure_counts_kept": true,
+     "changed_vs_true": true
+    },
+    {
+     "fold": 3,
+     "seed": 1,
+     "n_phase1_models": 8,
+     "phase1_distinct_label_sets": 1,
+     "same_as_phase1": true,
+     "task_failure_counts_kept": true,
+     "changed_vs_true": true
+    },
+    {
+     "fold": 3,
+     "seed": 2,
+     "n_phase1_models": 8,
+     "phase1_distinct_label_sets": 1,
+     "same_as_phase1": true,
+     "task_failure_counts_kept": true,
+     "changed_vs_true": true
+    },
+    {
+     "fold": 4,
+     "seed": 0,
+     "n_phase1_models": 8,
+     "phase1_distinct_label_sets": 1,
+     "same_as_phase1": true,
+     "task_failure_counts_kept": true,
+     "changed_vs_true": true
+    },
+    {
+     "fold": 4,
+     "seed": 1,
+     "n_phase1_models": 8,
+     "phase1_distinct_label_sets": 1,
+     "same_as_phase1": true,
+     "task_failure_counts_kept": true,
+     "changed_vs_true": true
+    },
+    {
+     "fold": 4,
+     "seed": 2,
+     "n_phase1_models": 8,
+     "phase1_distinct_label_sets": 1,
+     "same_as_phase1": true,
+     "task_failure_counts_kept": true,
+     "changed_vs_true": true
+    }
+   ],
+   "pass_": true
+  }
+ },
+ "pass": true,
+ "seconds": 7.520745754241943
+}

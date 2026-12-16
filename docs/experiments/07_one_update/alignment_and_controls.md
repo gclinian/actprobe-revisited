@@ -2,16 +2,16 @@
 
 **地位：探索性分析。** 第二批（只更新一次畫面）是在看過第一階段結果之後才提出的（[`PREREGISTRATION_ADDENDUM.md`](../../plan/PREREGISTRATION_ADDENDUM.md) 開頭的「這些分析的地位」）。第一階段的兩個預先約定主要結果（ΔFusion、ΔVision）不受本文件影響。
 
-**本文件不含 U 在測試場景上的任何數字**：沒有 AUROC、配對值、Log Loss 或差值。這裡只報時間順序、程式正確性、驗證損失、時間與記憶體。結果由下一個工作項目（X2b）補在標示為「尚未填寫」的各節。
+**第 1–11 節（X2a）不含 U 在測試場景上的任何數字**：沒有 AUROC、配對值、Log Loss 或差值，只報時間順序、程式正確性、驗證損失、時間與記憶體。**第 12 節（X2b）** 補上 B7 四項檢查在完整訓練後的結果；其中打亂標籤一項必須用測試場景的 AUROC（打亂標籤的模型）。ΔUpdate 與 B6 的結果在 [`results.md`](results.md)。
 
 ## 結果
 
 | 項目 | 依據（追加約定） | 結果 | 來源 |
 |---|---|---|---|
 | 時間順序 | B1、B7 第一列 | **通過**。第 t 次呼叫的 Aₜ、Pₜ、Vₜ 都在該次呼叫當下已知；沒有任何輸入含有之後才知道的資訊（第 2 節） | `timeorder.json` |
-| 等價（關閉 dropout、兩支都給 V₀） | B7 第二列 | **通過**。分數最大差 0（標準 ≤ 1e−6），隨機初始化、一個已訓練的第一階段 M7 網路、4 個試跑的 U，c = 13 與 25，全部 3,000 筆 episode | `selftest.json` |
-| 場景不重疊、測試標籤不進入訓練程式 | B7 第四列 | **通過**。五折的訓練、驗證、測試場景互不重疊；擬合程式拿到的測試標籤全是 NaN | `selftest.json` |
-| 打亂標籤 | B7 第三列 | **尚未執行**（需要完整訓練，屬 X2b）。已確認打亂用的標籤與第一階段同一 (fold, seed) 完全相同（15 / 15） | `selftest.json` |
+| 等價（關閉 dropout、兩支都給 V₀） | B7 第二列 | **通過**。X2a：隨機初始化、一個已訓練的第一階段 M7 網路、4 個試跑的 U，分數最大差 0。X2b：完整訓練的 **240 個模型全部**（所有格點），最大差 0（標準 ≤ 1e−6），共 13,268,400 個值（第 12 節） | `selftest.json`、`v0_equivalence_main.csv`、`b7_checks.json` |
+| 場景不重疊、測試標籤不進入訓練程式 | B7 第四列 | **通過**。五折的訓練、驗證、測試場景互不重疊；擬合程式拿到的測試標籤全是 NaN；X2b 重跑自我測試並逐一檢查 300 個模型檔的切分與標籤指紋（第 12 節） | `selftest.json`、`selftest_b7.json`、`b7_checks.json` |
+| 打亂標籤 | B7 第三列 | **未通過**（X2b，第 12 節）。打亂後 uᶠ − uᴿ 的區間包含 0，但兩支的 Same-scene AUROC 區間下界都高於 0.5（uᶠ 0.596 [0.555, 0.640]，uᴿ 0.593 [0.554, 0.634]）。打亂用的標籤與第一階段同一 (fold, seed) 完全相同（15 / 15） | `one_update_negctl_negctl.csv`、`b7_checks.json` |
 | 試跑時間與擴大規則 | B8 | 每個模型的中位數 3.0 秒；完整計畫 300 個模型估計 **0.25 GPU 小時**，最壞情況（每個都跑滿 100 個 epoch）2.6 GPU 小時，都在 8 GPU 小時以內。**依 B8：全部執行，不縮減** | `pilot_models.csv`、`pilot_estimate.json` |
 
 所有來源檔都在 `complementarity/results/07_one_update/`。GPU 工作都在 server B 的 GPU 1（RTX 3090，與 RQ3 訓練相同；server 標記沿用 `03_rq3` 文件）上執行，啟動前都先跑過 `gpu_status.sh` 並依其 PICK 派工；只用 CPU 的步驟在 server A 上執行。
@@ -197,7 +197,7 @@ $P complementarity/scripts/ou_eval.py report --run main --variants every,last --
 # 本機：bash complementarity/tools/fetch_results.sh 07_one_update
 ```
 
-`report` 的輸出：`one_update_scores.csv`（uᶠ、uᴿ、rᶠ、rᴿ、同樣計分的 M4、M4 running max 的 AUROC）、`one_update_paired_ci.csv`（ΔUpdate = uᶠ − uᴿ、rᶠ − rᴿ、uᶠ − M4、uᴿ − M4，95% 與 97.5% 的場景區間及任務區間、各 seed；只有 `every`、c = 25、Within-scene 那一列標為主要並附 B9 判讀）、`one_update_per_task.csv`、`one_update_calibration.csv`（Log Loss 與 Brier Score 的改善量，對象是 cutoff 時仍在執行的測試 episode，以場景為單位的區間）、`one_update_absdiff.csv`（|uᶠ − uᴿ| 的分布）、`one_update_donor.csv`、`one_update_m4_reproduction.csv`（先確認 M4 的 running max 重現已發表的 0.588 / 0.696，差距 < 1e−4）。`--b7` 在打亂標籤與等價檢查都看過之後才填 `pass` 或 `fail`；`pending` 時 B9 的「增益有限」一列會標示為有條件。
+`report` 的輸出：`one_update_scores.csv`（uᶠ、uᴿ、rᶠ、rᴿ、同樣計分的 M4、M4 running max 的 AUROC）、`one_update_paired_ci.csv`（ΔUpdate = uᶠ − uᴿ、rᶠ − rᴿ、uᶠ − M4、uᴿ − M4，95% 與 97.5% 的場景區間及任務區間、各 seed；只有 `every`、c = 25、Within-scene 那一列標為主要並附 B9 判讀）、`one_update_per_task.csv`、`one_update_calibration.csv`（Log Loss 與 Brier Score 的改善量，對象是 cutoff 時仍在執行的測試 episode，以場景為單位的區間）、`one_update_absdiff.csv`（|uᶠ − uᴿ| 的分布）、`one_update_donor.csv`、`one_update_m4_reproduction.csv`（先確認 M4 的 running max 重現已發表的 0.588 / 0.696，差距 < 1e−4）。`--b7` 在打亂標籤與等價檢查都看過之後才填 `pass` 或 `fail`。（X2b 修改：`pending` 已移除，`report` 沒有明確的 `pass` 或 `fail` 就中止，且必須與 `b7_checks.json` 一致；每一個 B9 判讀字串都附上它所依據的 B7 狀態。X2b 實際執行的完整指令見 [`results.md`](results.md) 第 9 節。）
 
 注意：Cross-scene 與 Same-task 的配對與重抽來自 X1 的 `comp.pairing`（`eligible_pairs`、`estimate`），介面已用合成分數測過；Within-scene 一律用 `comp.pairs`。
 
@@ -212,13 +212,10 @@ $P complementarity/scripts/ou_eval.py report --run main --variants every,last --
 
 本文件不新增任何比較。追加約定 B6 中的 Logistic Regression 版本與成本量測沒有在這次寫成程式（不在 X2a 的範圍），由 X2b 決定如何執行。
 
-## 10. 尚未填寫（X2b）
+## 10. X2a 留下的項目（X2b 已完成）
 
-- **ΔUpdate（B5）**：尚未填寫。
-- **次要與輔助（B6）**：c = 13、Log Loss 與 Brier Score、同樣計分的 M4、running max、Cross-scene 與 Same-task、seed 與任務方向、U-last、Logistic Regression 版本、影像內容檢查、|uᶠ − uᴿ| 的分布、成本：尚未填寫。
-- **B7 打亂標籤**：尚未執行。
-- **B7 等價（全部模型）**：試跑的 4 個模型已通過（第 6 節）；完整訓練後要對每一個模型再跑一次（第 8 節步驟 3）。
-- **B9 判讀**：尚未填寫。
+- **ΔUpdate（B5）、B6 的次要與輔助結果、B9 判讀、成本**：見 [`results.md`](results.md)。
+- **B7 打亂標籤、B7 等價（全部模型）、B7 場景不重疊（重跑）**：見第 12 節。
 
 ## 11. 檔案
 
@@ -243,3 +240,40 @@ $P complementarity/scripts/ou_run.py train --run main --variants every --cutoffs
 $P complementarity/scripts/ou_run.py pilot --run main --variants every --cutoffs 25 --folds 0 --seeds 0 --out $O
 $P complementarity/scripts/ou_selftest.py model --threads 4 --trained $(ls $COMP_WORK/ou/runs/main/models/ou-every-c25-f0-s0-*.pt | paste -sd,) --out-json $O/selftest.json
 ```
+
+## 12. B7 四項檢查（X2b，完整訓練之後、計算 ΔUpdate 之前）
+
+**結論：四項中第三項（打亂標籤）未通過，所以 B7 未通過。依追加約定 B7（「未通過就不解讀 ΔUpdate」）與 B9（「B7 未通過 → 暫不判定」），ΔUpdate 的判讀是「暫不判定」。** 四項的判定由 `ou_eval.py b7` 寫進 `b7_checks.json`，時間在 `ou_eval.py report` 第一次計算 ΔUpdate 之前（`b7_checks.json` 22:36，`one_update_paired_ci.csv` 22:50，server 上的檔案時間）。`report` 必須明確給 `--b7 pass` 或 `--b7 fail`，且必須與 `b7_checks.json` 一致，否則中止。
+
+| 檢查 | 通過標準（追加約定 B7） | 實測 | 判定 | 來源 |
+|---|---|---|---|---|
+| (i) 時間順序（B1） | 所有輸入在評分當下已知 | X2a 已查核（第 2 節），並經獨立查核重算（`docs/experiments/05_audit/p2_x2a_one_update_prep.md` 第 2 節） | 通過 | `timeorder.json` |
+| (ii) 等價 | 關閉 dropout、兩支都給初始畫面時，分數差不超過 1e−6 | 主要 run 的 240 個模型（2 個版本 × 2 個 cutoff × 5 折 × 3 seed × 4 組格點，含未被選中的格點），全部 3,000 筆 episode 的每一次有效呼叫：最大差 0，共 13,268,400 個值 | 通過 | `v0_equivalence_main.csv` |
+| (iii) 打亂標籤 | c = 25、主要設計、訓練標籤在任務內打亂後重新訓練：打亂後 uᶠ − uᴿ 的 95% CI 包含 0，**且**兩支的 AUROC 區間下界都不高於 0.5 | 依驗證損失選格點後（815 對、151 個場景、3 個 seed）：uᶠ − uᴿ = +0.003 [−0.029, +0.040]，包含 0；AUROC(uᶠ) = 0.596 [0.555, 0.640]，AUROC(uᴿ) = 0.593 [0.554, 0.634]，**兩個下界都高於 0.5** | **未通過** | `one_update_negctl_negctl.csv` |
+| (iv) 場景不重疊 | 各折的訓練、驗證、測試場景互不重疊；測試標籤不進入訓練程式 | 自我測試重跑（`selftest_b7.json`，8 項全部通過，含 4 個完整訓練的模型）；主要 run 240 個與打亂標籤 run 60 個模型檔：每個檔的 train / val / test 劃分都等於該折的切分（不一致 0 個），標籤指紋都等於「測試 episode 為 NaN」的標籤（主要 run 未打亂、打亂 run 為第一階段的排列；不一致 0 個） | 通過 | `selftest_b7.json`、`b7_checks.json` |
+
+**雙側讀法**（任務要求一併報告，不是通過標準）：兩支的 AUROC 區間都不包含 0.5。
+
+**原因的排查**（不是預先指定的分析，只用來找原因，不用於任何結論；細節見 [`results.md`](results.md) 第 3 節）：
+
+- 打亂標籤的訓練與正式訓練用同一套程式、同一個切分；標籤排列與第一階段相同（15 / 15）。
+- 另外加訓 10 個打亂 seed（3–12，200 個模型）：AUROC(uᶠ) = 0.554 [0.523, 0.585]，AUROC(uᴿ) = 0.555 [0.526, 0.584]，下界仍高於 0.5；uᶠ − uᴿ = −0.001 [−0.030, +0.029]。
+- 同一批打亂標籤的模型，用 running max 計分時是 0.490 [0.456, 0.526]（3 個 seed），用第 0 次呼叫的分數是 0.496 [0.460, 0.532]；偏高只出現在晚的呼叫（第 12 次、第 24 次）與逐次平均。
+- 第一階段已存的打亂標籤 M6（c = 13）改用同樣的「當下分數」（第 12 次呼叫）時，也是 0.535 [0.503, 0.567]（另 10 個 seed 0.525 [0.503, 0.547]），下界同樣高於 0.5。第一階段的檢查用 running max，所以當時沒有看到。這表示偏移不是 U 或新畫面支特有的。
+- 「偏離訓練分布的輸入，分數會被推向 0.5」這個假設沒有得到支持：打亂標籤模型的分數與輸入的離群程度是**負**相關（Spearman −0.15 到 −0.26）。
+- 原因沒有找到。打亂後兩支一起偏高、差值的區間包含 0，所以它比較像是兩支共有、與標籤無關的偏移，而不是新畫面支的洩漏；但這是推測，不改變「未通過」。
+
+**對 ΔUpdate 的影響**：依規則，ΔUpdate 只報數字、不判讀；B9 第二張表也不套用。
+
+### 12.1 查核意見的處理（X2b，在任何真實分數的評估之前）
+
+獨立查核（`docs/experiments/05_audit/p2_x2a_one_update_prep.md` 第 8 節）的 minor 問題：
+
+| 問題 | 處理 |
+|---|---|
+| 1. 第 4 節的節號引用錯誤，且把試跑結果當成設計理由的佐證 | 已改：引用第 7 節，改成純描述（「只是紀錄，不作為設計理由的佐證」） |
+| 2. `per_task_rows`、`donor_rows`、`cmd_negctl`、`m4_published_check`、`cmd_report` 沒有在合成分數上執行過 | `ou_selftest.py evalsynth` 新增 `end_to_end`：在 scratch 目錄寫入合成分數檔（`default_rng(20261216)` 的隨機分數；c = 13 的 `every` 讓 uᶠ = uᴿ），跑完整的 `report`（三種配對、`every`、`last`、`lr`）與 `negctl`。已知答案全部相符：AUROC 與 `comp.pairs.evaluate` 相同；ΔUpdate 與 `comp.pairs.bootstrap` 的差 < 1e−12（CSV 存 15 位有效數字）；分數相同時三種配對的差值與區間都是 0；複製 uᶠ 的 donor 檔差值為 [0, 0, 0]；每個配對都有 10 個任務的列；主要列只有一列且帶 B7 狀態；沒有 `--b7` 時 `report` 拒絕執行；M4 重現通過。來源：`selftest_eval.json`（`end_to_end.pass_ = true`） |
+| 3. `verdict_b9` 在 B7 未定時前後不一致 | `verdict_b9` 現在只接受明確的 True / False（其他值丟出錯誤），每一個判讀字串都帶 `[B7: ...]`；合成測試確認 `None` 被拒絕 |
+| 4. 只在試跑時用 nvidia-smi 確認 GPU | X2b 的每一次 GPU 啟動（完整訓練、V₀ 重新計分 / 自我測試 / donor、加訓打亂 seed、成本量測）都用 nvidia-smi 確認程序只在 PICK 的 GPU（server B 的 GPU 1）上 |
+| 5、6 | 不需處理（文件已寫明；`gpu_log.csv` 不是本專案寫入的） |
+
