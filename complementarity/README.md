@@ -18,7 +18,8 @@ monitor continued vision gave a gain of 3 points or more within a scene in the f
 mid-episode both questions stay open.
 
 **Phase 2 (exploratory).** After the pre-registered results above, the authors fixed further analyses in a dated
-addendum before their numbers were computed ([`docs/plan/PREREGISTRATION_ADDENDUM.md`](../docs/plan/PREREGISTRATION_ADDENDUM.md),
+addendum before their numbers were computed; a diagnosis and descriptive statistics added afterwards are marked as
+not pre-specified ([`docs/plan/PREREGISTRATION_ADDENDUM.md`](../docs/plan/PREREGISTRATION_ADDENDUM.md),
 change-log entries 1-5; plan [`docs/plan/PLAN_1223.md`](../docs/plan/PLAN_1223.md)). They are exploratory and change
 none of the phase-1 numbers. Question: a monitor already reads the executed action chunks (A) and the proprioception
 (P); what does the first image add (V0), and what do later images add (Vt)? Three parts: vision by pairing (M4 / M6 / M7

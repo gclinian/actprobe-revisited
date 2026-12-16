@@ -1082,11 +1082,11 @@ def fig_update(T: Table, fout: Path, vout: Path):
         vals.append((lab.replace("\n", " "), r, ""))
     lim = max(abs(100 * by[id][k]) for _, id, _ in R for k in ("lo95", "hi95")) * 1.12
     ax.set_xlim(-lim, lim)
-    ax.set_ylim(ys[-1] + 0.55, -0.6)
+    ax.set_ylim(ys[-1] + 0.55, -0.85)
     ax.set_yticks(ys)
     ax.set_yticklabels([lab for lab, *_ in R])
     ax.get_yticklabels()[0].set_fontweight("bold")
-    ax.text(0.0, 0.5, "not judged: a control failed", ha="center",
+    ax.text(0.0, -0.45, "not judged: a control failed", ha="center",  # just above the ΔUpdate row it labels
             va="center", fontsize=6.3, style="italic", bbox=dict(boxstyle="square,pad=0.05", fc="white", ec="none"),
             zorder=4)
     import matplotlib.transforms as mtr

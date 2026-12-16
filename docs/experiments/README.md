@@ -196,6 +196,7 @@
 | [`p2_sheet.md`](05_audit/p2_sheet.md) | 正式結果表、三張總結圖與團隊摘要 |
 | [`p2_fixes.md`](05_audit/p2_fixes.md) | 查核筆記中剩下的 minor 點 |
 | [`p2_index.md`](05_audit/p2_index.md) | 結果索引、三份 README 與最後的 minor 修正 |
+| [`p2_final.md`](05_audit/p2_final.md) | 第二階段交件前的最後查核（數字、重跑、建置、措辭） |
 
 重跑方式見 [`../../complementarity/README.md`](../../complementarity/README.md) 與每份文件最後的「重跑」一節。
 

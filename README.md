@@ -57,11 +57,13 @@ All numbers are AUROC × 100 (50 = chance). Details, intervals and caveats are i
   +3.3 [−1.1, +7.5], not enough evidence. Continued vision costs 233.7 ms per 25 policy calls on an RTX 3090.
 - **What vision adds beyond actions** (part 5, phase 2; exploratory, rules fixed in a dated addendum before the
   numbers; [summary](docs/experiments/09_phase2_summary/summary.md)). For a monitor that already reads the action
-  chunks and the proprioception, adding the first image improved the AUROC under none of the three pairings (within a
-  scene: first quarter +0.1 [−3.2, +3.3], cannot be distinguished from zero; mid-episode −6.4 [−10.6, −2.1], lower).
-  Adding the later images to that monitor improves at mid-episode on cross-scene pairs (and on the same-task set that
-  contains them; +5.3 [+1.8, +9.4] cross-scene); within a scene it cannot be distinguished from zero (+3.3 [−1.1,
-  +7.5]). Showing the current frame once at the scoring call is not judged, because a pre-specified shuffled-label
+  chunks and the proprioception, adding the first image did not improve the AUROC under any of the three pairings
+  (within a scene: first quarter +0.1 [−3.2, +3.3], cannot be distinguished from zero; mid-episode −6.4 [−10.6, −2.1],
+  lower). Adding the later images to the first-image monitor (M7 − M6) improves at mid-episode on cross-scene pairs
+  (and on the same-task set that contains them; +5.3 [+1.8, +9.4] cross-scene); within a scene it cannot be
+  distinguished from zero (+3.3 [−1.1, +7.5]). Against the monitor without images (M7 − M4) the full vision input is
+  lower across scenes (−5.5 [−9.9, −1.4]) and cannot be distinguished from zero within a scene (−3.1 [−7.7, +1.3]).
+  Showing the current frame once at the scoring call is not judged, because a pre-specified shuffled-label
   control failed; its difference (+0.3 [−1.3, +2.0]) is kept on record and not used as evidence. On a second policy,
   π0.5, with monitors retrained on its own rollouts, five of six differences replicate SmolVLA (same direction,
   overlapping intervals; the first image is lower at 250 environment steps, −18.8 [−26.8, −10.5]), with low power: its
@@ -217,8 +219,9 @@ steps of these pipelines, number audits (`audit*`, `lead_check*`) or one-off che
 ## Status and limitations
 
 - Simulation only (LIBERO; the released ActProbe and SAFE data). No real-robot experiment.
-- Part 5, phase 2 is exploratory: the analyses were proposed after the pre-registered phase-1 results and fixed in an
-  addendum before their numbers; they make many comparisons without a multiplicity correction. Its first two parts
+- Part 5, phase 2 is exploratory: the planned analyses were proposed after the pre-registered phase-1 results and
+  fixed in an addendum before their numbers (a diagnosis and descriptive statistics added afterwards are marked as not
+  pre-specified); they make many comparisons without a multiplicity correction. Its first two parts
   re-split the phase-1 SmolVLA rollouts and are not an independent validation; the one-update comparison is not judged
   (a control failed); the π0.5 replication has 127 to 158 pairs. Labels are the final outcome only, so no result says
   when a failure happens. See section (f) of
