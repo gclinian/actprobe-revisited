@@ -783,6 +783,58 @@ def cmd_negdiag(a):
         print(F.pivot_table(index=["source", "item", "seed"], columns="fold", values="auroc").round(3).to_string())
 
 
+def cmd_atyp(a):
+    """NOT PRE-SPECIFIED diagnostic of the failed shuffled-label check: is the score of a shuffled-label model at the
+    scoring call higher for atypical inputs? Atypicality of an episode at call c-1 (c = 25) = mean squared z-score of
+    its A (or P) input at that call, with the mean and sd of the training episodes' valid calls of its test fold.
+    Reports (label-free) the Spearman correlation between atypicality and the seed-mean shuffled-label uR over the
+    test episodes still running at c, the mean shuffled-label score against the task failure rate, and (uses labels,
+    descriptive) the same-scene AUROC of atypicality used as a score (tie tolerance 0). Writes
+    one_update_negdiag_atyp.csv."""
+    from scipy.stats import spearmanr
+    out = Path(a.out)
+    d = RD.load_dataset(a.dataset)
+    c = 25
+    has = np.minimum(d.n_calls, RD.T_MAX) >= c
+    atyp = {k: np.full(d.N, np.nan) for k in ("A", "P")}
+    for f in range(RD.N_FOLDS):
+        sp = RD.make_split(d, f)
+        tr = sp.train
+        valid = np.arange(RD.T_MAX)[None, :] < np.minimum(d.L[tr], c)[:, None]
+        for k, X in (("A", d.A), ("P", d.P)):
+            xt = np.asarray(X[tr], np.float64)[valid]
+            mu, sd = xt.mean(0), xt.std(0)
+            sd = np.where(sd < 1e-6, 1.0, sd)
+            te = sp.test[has[sp.test]]
+            z = (np.asarray(X[te, c - 1], np.float64) - mu) / sd
+            atyp[k][te] = (z ** 2).mean(1)
+    rows = []
+    pr = WithinScene(c)
+    for k in ("A", "P"):
+        r, _ = auroc_row(pr, [dict(zip(d.keys, atyp[k]))], f"atypicality of {k} at call c-1 as a score")
+        r["n_scenes"] = r.pop("n_cells", None)
+        rows.append(dict(kind="same-scene AUROC (uses labels)", **r))
+    for run in strs(a.negruns) + ["main"]:
+        p = scores_path(a, "every", c, run)
+        if not p.exists():
+            continue
+        o = load_scores(a, "every", c, run)
+        u = np.nanmean(o["uR"], 0)
+        for k in ("A", "P"):
+            rho = spearmanr(u[has], atyp[k][has]).correlation
+            rows.append(dict(kind="Spearman (label-free)", item=f"{run}: seed-mean uR vs atypicality of {k}",
+                             point=float(rho), n_episodes=int(has.sum())))
+        rows.append(dict(kind="mean score (label-free)", item=f"{run}: mean uR over running test episodes",
+                         point=float(np.nanmean(u[has])), n_episodes=int(has.sum())))
+    rows.append(dict(kind="failure rate (labels)", item="all episodes", point=float(d.fail.mean()), n_episodes=d.N))
+    rows.append(dict(kind="failure rate (labels)", item="episodes still running at c = 25",
+                     point=float(d.fail[has].mean()), n_episodes=int(has.sum())))
+    df = pd.DataFrame(rows)
+    df["status"] = "not pre-specified (diagnostic of the failed B7 shuffled-label check)"
+    df.to_csv(out / "one_update_negdiag_atyp.csv", index=False)
+    print(df.to_string())
+
+
 # ----------------------------------------------------------------------------------------------------------------
 def cmd_summary(a):
     """After report (and ou_lr.py): decision.json (B5 / B9), direction table, grid choices and best epochs, training
@@ -880,7 +932,8 @@ def cmd_summary(a):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["scores", "report", "negctl", "m4check", "m4repro", "b7", "summary", "negdiag"])
+    ap.add_argument("cmd", choices=["scores", "report", "negctl", "m4check", "m4repro", "b7", "summary", "negdiag",
+                                       "atyp"])
     ap.add_argument("--negruns", default="negctl,negctl_extra")
     ap.add_argument("--root", default=None, help="default $COMP_WORK/ou")
     ap.add_argument("--rq3-root", default=None, help="default $COMP_WORK/rq3 (read-only)")
@@ -898,7 +951,8 @@ def main():
     a.rq3_root = a.rq3_root or str(RD.default_root())
     a.dataset = a.dataset or str(Path(a.rq3_root) / "dataset.npz")
     {"scores": cmd_scores, "report": cmd_report, "negctl": cmd_negctl, "m4check": cmd_m4check, "m4repro": cmd_m4repro,
-     "b7": cmd_b7, "summary": cmd_summary, "negdiag": cmd_negdiag}[a.cmd](a)
+     "b7": cmd_b7, "summary": cmd_summary, "negdiag": cmd_negdiag,
+     "atyp": cmd_atyp}[a.cmd](a)
 
 
 if __name__ == "__main__":
