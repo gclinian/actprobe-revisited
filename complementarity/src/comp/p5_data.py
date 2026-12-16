@@ -172,6 +172,16 @@ def common_pairs(*cutoffs: int):
     return PairSet(c, Q.f_key, Q.s_key, Q.gi, Q.task, Q.init, Q.Lf, Q.Ls)
 
 
+def episode_frame() -> pd.DataFrame:
+    """The 1,500 episodes in the layout of comp.pairing.real_episode_frame() (key, g, task, fold, fail, n_calls, in_E),
+    for comp.pairing.build_pair_table(episode_frame(), c, n_scenes_total=500): within-, cross-scene and same-task pairs
+    of addendum A2 on pi0.5 (its within-scene subset equals build_pairs(c); checked by p5_selftest.py pairs)."""
+    e = episodes()
+    return pd.DataFrame(dict(key=e.key.astype(str), g=e.cell_id.astype(int), task=e.task.astype(str),
+                             fold=e.fold.astype(int), fail=e.fail.astype(int), n_calls=e.n_calls.astype(int),
+                             in_E=e.in_E.astype(int)))
+
+
 # ----------------------------------------------------------------------------------------------------------------
 def load_data(vis: bool = True, mmap_vis: bool = True):
     """The pi0.5 RQ3 data as a comp.rq3_data.Data object (T = 50 calls)."""

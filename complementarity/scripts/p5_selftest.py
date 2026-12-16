@@ -25,7 +25,9 @@ timeorder        addendum B1 for pi0.5 on 40 random episodes (default_rng(202612
                  the raw files (after the data set is built).
 pairs            comp.pairs.PairSet objects of pi0.5 at c' = 26, 50, 25, 49 (comp.p5_data.build_pairs): counts per task,
                  scene and fold against the inventory; gi in comp.pairs.cells(); the phase-1 bootstrap runs on them
-                 (checked with SYNTHETIC per-pair values only: constant 0.5 and fixed random numbers).
+                 (checked with SYNTHETIC per-pair values only: constant 0.5 and fixed random numbers); the phase-2
+                 pairing table (comp.pairing.build_pair_table on comp.p5_data.episode_frame()) gives the same
+                 within-scene pairs and the cross-scene / same-task counts.
 """
 from __future__ import annotations
 
@@ -314,6 +316,16 @@ def cmd_pairs(a):
             m = np.array([tasks.index(x) == t for x in P.task]) if len(P) else np.zeros(0, bool)
             rows.append(dict(cutoff=c, task_id=t, task=tasks[t], n_pairs=int(m.sum()), n_scenes=int(len(set(P.gi[m])))))
         P.table().to_csv(OUT / f"pairs_c{c}.csv", index=False)
+        # cross-scene / same-task pairs (addendum A2) with the phase-2 library on the pi0.5 episode frame
+        from comp import pairing as PG
+        T = PG.build_pair_table(PD.episode_frame(), c, n_scenes_total=len(cl))
+        W = T.pairing("within")
+        res["pairs"][f"c{c}"]["pairing_library"] = dict(
+            within=W.n_pairs, cross=T.pairing("cross").n_pairs, same_task=T.pairing("same_task").n_pairs,
+            within_equals_build_pairs=bool(W.n_pairs == P.n_pairs
+                                           and np.array_equal(W.f_key.astype(str), P.f_key.astype(str))
+                                           and np.array_equal(W.s_key.astype(str), P.s_key.astype(str))
+                                           and np.array_equal(W.gf, P.gi) and np.array_equal(W.gs, P.gi)))
     Pc = PD.common_pairs(26, 50)
     res["common_26_50"] = dict(n_pairs=Pc.n_pairs, n_scenes=Pc.n_cells)
     res["all_match_inventory"] = bool(ok)
