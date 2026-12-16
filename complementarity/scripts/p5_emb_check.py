@@ -43,6 +43,9 @@ def main():
     ap.add_argument("--tag", required=True)
     ap.add_argument("--every", type=int, default=5)
     ap.add_argument("--max-call", type=int, default=50)
+    ap.add_argument("--frames", default=str(FRAMES), help="directory of restored frames (default: pi05_probe/frames)")
+    ap.add_argument("--only", default="", help="comma list of <task_id>:<init>:<seed>:<call>; check only these calls "
+                                               "(no control)")
     a = ap.parse_args()
     assert os.environ.get("RUN_DIR") == str(AUDIT), "set RUN_DIR=$ACTPROBE_AUDIT_ROOT (checkpoint and tokenizer)"
     assert os.environ.get("CUDA_VISIBLE_DEVICES"), "GPU job without CUDA_VISIBLE_DEVICES"
@@ -56,22 +59,28 @@ def main():
     sc = Pi05Scorer(n_alt_max=0, n_samples=0, record_attn=False)
     assert sc.share_images and not sc.drop_empty_cameras
     t_load = time.time() - t0
+    only = {tuple(int(v) for v in x.split(":")) for x in a.only.split(",") if x}
     rows = []
     for rec in pilot_set():
+        ek = (int(rec["task_id"]), int(rec["init"]), int(rec["seed"]))
+        if only and not any(o[:3] == ek for o in only):
+            continue
         stem = Path(rec["file"]).name[:-4]
         with np.load(PI05_DIR / rec["file"], allow_pickle=False) as z:
             meta = json.loads(str(z["meta_json"]))
             emb = np.asarray(z["emb"])[:, 0]          # (K, 4, 2048) float16
             chs = np.asarray(z["chunks_env"])[:, 0]   # (K, 50, 7) float16
             cs = np.asarray(z["call_state"])
-        with np.load(FRAMES / f"{stem}.npz", allow_pickle=False) as f:
+        with np.load(Path(a.frames) / f"{stem}.npz", allow_pickle=False) as f:
             ag, wr = f["agent"], f["wrist"]
         instr = meta["instruction"]
         gen = torch.Generator().manual_seed(int(rec["noise_seed"]))
         n = min(len(ag), a.max_call)
         for i in range(n):
             todo = [("same", i)] if i % a.every == 0 else []
-            if i == 5 and n > 6:
+            if only:
+                todo = [("same", i)] if ek + (i,) in only else []
+            elif i == 5 and n > 6:
                 todo.append(("control_next_frame", i + 1))
             if not todo:
                 torch.randn(1, sc.cfg.chunk_size, sc.cfg.max_action_dim, generator=gen)  # advance like the rollout
@@ -95,12 +104,13 @@ def main():
     df = pd.DataFrame(rows)
     df.to_csv(OUT / f"emb_check_{a.tag}.csv", index=False)
     s, c = df[df.kind == "same"], df[df.kind != "same"]
-    info = dict(tag=a.tag, cuda_visible_devices=os.environ.get("CUDA_VISIBLE_DEVICES"),
+    info = dict(tag=a.tag, frames=Path(a.frames).name, only=a.only, cuda_visible_devices=os.environ.get("CUDA_VISIBLE_DEVICES"),
                 gpu=torch.cuda.get_device_name(0), model_load_s=round(t_load, 1), wall_s=round(time.time() - t0, 1),
                 n_episodes=int(df.key.nunique()), n_calls_checked=len(s),
                 same_emb_bitexact=int(s.emb_bitexact.sum()),
                 same_emb_agent_maxdiff=float(s.emb_agent_maxdiff.max()), same_emb_wrist_maxdiff=float(s.emb_wrist_maxdiff.max()),
                 same_chunk_maxdiff=float(s.chunk_maxdiff.max()), same_chunk_exact=int((s.chunk_maxdiff == 0).sum()),
+                same_emb_bitexact_keys=[f"{k}@{i}" for k, i in zip(s.key, s.call)] if only else None,
                 control_n=len(c), control_emb_agent_maxdiff_min=float(c.emb_agent_maxdiff.min()) if len(c) else None,
                 control_emb_wrist_maxdiff_min=float(c.emb_wrist_maxdiff.min()) if len(c) else None,
                 control_emb_bitexact=int(c.emb_bitexact.sum()) if len(c) else None)
