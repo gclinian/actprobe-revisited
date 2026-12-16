@@ -60,7 +60,7 @@ Among rollouts of the \emph{same} task, ActProbe has no consistent advantage ove
 (4) We build LEVELS, a detector that keeps the task prior, the run-level evidence and the alarm threshold apart. It is slightly but consistently ahead of ActProbe in cross-validation ($+3.8$ pooled, $+6.3$ same-task) and spreads false alarms more evenly over tasks, but it is not established above the training-free score.
 (5) We apply ActProbe to world-action models. On Cosmos3-Edge it behaves as on a VLA once the policy is re-planned; the detector shipped with the paper does not transfer to any other policy.
 (6) In a pre-registered test on the replicated scenes, a hidden-state detector and the training-free score are right on different rollouts, yet neither fusing them ($-0.6$ points) nor giving a monitor continued vision ($-1.9$, as large as with shuffled labels; a stricter reading of the plan leaves this one not judged) gave a gain of 3 points or more within a scene in the first quarter of an episode. At mid-episode both questions stay open.
-(7) In an exploratory follow-up fixed before its numbers, adding the first image to actions and proprioception improves a monitor under no pairing and lowers it at mid-episode (SmolVLA $-6.4$, \pioh{} $-18.8$); one fresh frame for a shared-weight monitor, not judged because a control failed, changes the within-scene AUROC by $+0.3$ \ci{$-1.3$}{$+2.0$}.
+(7) Exploratory, rules fixed in advance: the first image does not improve a non-visual monitor under any pairing, lowering it mid-episode (SmolVLA $-6.4$, \pioh{} $-18.8$); $\Delta$Update is not judged (a control failed): $+0.3$ \ci{$-1.3$}{$+2.0$}.
 We recommend that failure-detection papers report a task-prior baseline, a same-task metric and, where rollouts can be generated, replicated scenes, and that a monitor given a new modality be compared with the same model that sees it only at the first step.
 \end{abstract}
 
@@ -85,7 +85,7 @@ A pooled ROC-AUC compares every failed rollout with every successful one. Most o
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.8\linewidth]{fig/fig15_levels_schematic.pdf}
+  \includegraphics[width=0.92\linewidth]{fig/fig15_levels_schematic.pdf}
   \caption{Three levels of failure predictability. The pooled early AUROC rewards all three (and the clock); only level~2 needs a runtime monitor. The bottom row gives values measured on our own SmolVLA rollouts on LIBERO.}
   \label{fig:levels}
 \end{figure*}
@@ -192,7 +192,7 @@ The instruction embedding adds nothing at this level: full minus action-only is 
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.74\linewidth]{fig/fig2_pooled_vs_runlevel.pdf}
+  \includegraphics[width=0.86\linewidth]{fig/fig2_pooled_vs_runlevel.pdf}
   \caption{Paper metric (filled, left) against same-task metric (open, right) for each detector and setting. The task prior falls to 50 by construction; ActProbe loses most of its lead over the training-free STAC-Single.}
   \label{fig:pooled}
 \end{figure*}
@@ -268,7 +268,7 @@ With the simulator state restored exactly, outcomes from one scene correlate at 
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.76\linewidth]{fig/fig18_scene_sensitivity.pdf}
+  \includegraphics[width=0.90\linewidth]{fig/fig18_scene_sensitivity.pdf}
   \caption{Sensitivity to object displacement (SmolVLA, LIBERO-10). (a) Correlation of outcomes with replicates of the original scene. (b) Same-task AUROC when one or four replicates of the original scene are used as the predictor. (c) Share of scenes whose single outcome changes with the noise seed held fixed.}
   \label{fig:scene}
 \end{figure*}
@@ -367,7 +367,7 @@ STAC-Single and SAFE-LSTM~\cite{safe}, which reads the policy's hidden states, d
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.86\linewidth]{fig/fig_deltas.pdf}
+  \includegraphics[width=0.97\linewidth]{fig/fig_deltas.pdf}
   \caption{Within-scene differences in same-scene AUROC (points) with 95\,\% intervals; the band is $\pm\delta$. Stars: the two primary comparisons (first quarter). Top: equal-weight percentile fusion minus STAC-Single. Middle: M7 (current frames) minus M6 (first frame repeated), same architecture and parameter count, for the LSTM, logistic regression and the LSTM trained on shuffled labels. Bottom: visual swap on M7 (swapped minus original).}
   \label{fig:comp}
 \end{figure}
@@ -377,12 +377,12 @@ Seven SAFE-style LSTM monitors M1--M7 read, at each policy call, combinations of
 The controls pass. Trained on shuffled labels, M7 and M6 score 48.2 \ci{45.3}{51.2} and 50.0 \ci{46.9}{53.0}. A linear probe on the image features detects that a tracked object is lifted by 2\,cm at 99.5 \ci{99.3}{99.6} (gate: 80) and at 96.4 \ci{95.6}{97.0} within strata of equal task and call index, best at zero label shift. A non-linear probe on proprioception alone, however, reaches 95.7 within strata (exploratory), so for this property image and proprioception are largely redundant (image $+0.7$ \ci{$+0.2$}{$+1.2$}).
 Replacing M7's images of calls $1..c{-}1$ by those of another replicate of the same scene changes its AUROC by $-11.8$ \ci{$-16.3$}{$-7.3$} at mid-episode and by $-2.1$ \ci{$-5.3$}{$+1.2$} in the first quarter: M7 demonstrably uses the current images at mid-episode only. Continued vision costs 233.7\,ms per 25 calls on an RTX 3090 against 14.1 for M6 and 4.0 for M4 without images, almost all of it image encoding. In the first quarter no setting of M1--M7 reaches the training-free STAC-Single (60.7).
 
-\paragraph{Follow-up: what does vision add beyond actions? (exploratory)}
-After the results above and before their own numbers, we fixed further analyses in a dated addendum; they re-use the same rollouts, so they are not an independent validation (App.~\ref{app:vision}).
-The initial image improved the monitor under no pairing: within a scene M6 $-$ M4 is $+0.1$ \ci{$-3.2$}{$+3.3$} at $c=13$ (cannot be distinguished from zero) and lower at $c=25$, $-6.4$ \ci{$-10.6$}{$-2.1$}; across scenes it is lower at both cutoffs ($-7.0$, $-10.8$).
-So the $+3.3$ of continued vision at mid-episode is measured against a first-image monitor that is itself below the no-vision M4 (a description): M7 $-$ M4 is $-3.1$ \ci{$-7.7$}{$+1.3$} within and $-5.5$ \ci{$-9.9$}{$-1.4$} across scenes.
-$\Delta$Update is not judged (a control failed): one fresh frame for a shared-weight monitor at $c=25$ changes its AUROC by $+0.3$ \ci{$-1.3$}{$+2.0$}; neither reading supports an improvement.
-On \pioh, with monitors retrained on its own rollouts, five of six differences have the SmolVLA direction with overlapping intervals 1.6--2.4 times wider; at 250 steps M6 $-$ M4 is $-18.8$ \ci{$-26.8$}{$-10.5$}.
+\paragraph{Follow-up: vision beyond actions (exploratory).}
+Fixed in a dated addendum after these results, before its own numbers; same rollouts, so not an independent validation (App.~\ref{app:vision}).
+Adding the first image does not improve M4 (A+P) under any pairing: within a scene it cannot be distinguished from zero at $c=13$ and is lower at $c=25$ ($-6.4$ \ci{$-10.6$}{$-2.1$}); across scenes it is lower at both cutoffs.
+So the mid-episode $+3.3$ of continued vision starts from this lowered M6 (a description).
+$\Delta$Update is not judged (a control failed): one fresh frame at $c=25$ gives $+0.3$ \ci{$-1.3$}{$+2.0$}; neither reading supports an improvement.
+On \pioh{} (monitors retrained on its rollouts; low power) five of six differences replicate the SmolVLA direction with overlapping intervals; at 250 steps M6 $-$ M4 is $-18.8$ \ci{$-26.8$}{$-10.5$}.
 
 \paragraph{Reading.}
 Detectors do err on different rollouts, but neither fusing a hidden-state detector with the training-free action score nor feeding the monitor continued vision gave a gain of 3 points or more within a scene in the first quarter of an episode; at mid-episode both questions stay open. The vision test has a narrow scope: frozen pooled image features sampled at policy calls only, at most 25 calls, 1{,}920 training episodes per fold with image LSTMs that stop improving after 1--2 epochs, one policy in simulation, and the final outcome rather than the failure time as label.
@@ -434,7 +434,7 @@ Cosmos3-Edge executes all 16 predicted steps before the next query, so consecuti
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.78\linewidth]{fig/F8_transfer_left.png}
+  \includegraphics[width=0.80\linewidth]{fig/F8_transfer_left.png}
   \caption{Cross-policy transfer of ActProbe (same-task AUROC; rows: trained on, columns: applied to). Transfer to Light-WAM is below chance.}
   \label{fig:transfer}
 \end{figure}
@@ -459,7 +459,7 @@ Its follow-up (App.~\ref{app:vision}) is exploratory and re-uses the same rollou
 
 The pooled early-detection AUROC of multi-task failure detectors mostly measures which tasks are hard. For ActProbe and for SAFE, a per-task lookup table explains most of the published score, and among rollouts of the same task neither is consistently above a training-free consistency score. A large part of what remains is the difficulty of the scene. A detector that keeps these levels apart is more even across tasks and slightly better, but not a new state of the art; and the same picture holds on a world-action model.
 Two further sources did not change this early in an episode. A hidden-state detector is right on other rollouts than the training-free score, yet neither fusing the two nor feeding the monitor continued vision gave a gain of 3 points or more within a scene in the first quarter; for vision this holds only for the pre-registered monitor (a stricter reading leaves it not judged), and the difference is as large as with shuffled labels. At mid-episode both questions stay open.
-In an exploratory follow-up, the first image improved a monitor that already reads actions and proprioception under no pairing, and a one-update comparison is not judged because a control failed.
+In an exploratory follow-up, the first image did not improve a monitor that already reads actions and proprioception under any pairing, and a one-update comparison is not judged because a control failed.
 
 We recommend four items for future failure-detection evaluations: (1) a lookup-table baseline next to every pooled number; (2) a same-task metric on rollouts that are still running, with task-level intervals; (3) where rollouts can be generated, a few replicates per scene and the within-scene part of any same-task score; (4) when a modality is added to a monitor, a comparison with the same model that sees the modality only at the first step, and a shuffled-label control, scored exactly like the monitor; when tasks differ in failure rate, add a control whose labels never see the outcomes.
 
@@ -481,13 +481,13 @@ The follow-up analyses of App.~\ref{app:vision} were fixed in a dated addendum b
 \label{app:vision}
 
 \subsection{Status and rules}
-After the pre-registered results of Sec.~\ref{sec:comp} and before any of their numbers, we fixed further, \emph{exploratory} analyses in a dated addendum to the plan (16 December 2026): what do the first image (V$_0$, in M6) and later images (V$_t$, in M7) add to a monitor that reads actions and proprioception (M4)? Of its five dated change-log entries, 2 and 4 (second-policy details and label controls) precede any of its monitors; 3 and 5 were written after results and are marked so. Threshold $\delta=3$ points. Wording rule: a difference \emph{improves} only if its 95\,\% lower bound is above 0, is \emph{lower} if its upper bound is below 0, and otherwise \emph{cannot be distinguished from zero}, with a note on whether the upper bound excludes a gain of $\delta$. A.2--A.4 re-slice the SmolVLA rollouts of Sec.~\ref{sec:comp}: not an independent validation. Defaults: AUROC $\times 100$, within-scene pairs, LSTM monitors (mean of three seeds), 95\,\% bootstrap intervals over scenes within task; one SmolVLA call is 10 environment steps. No multiple-comparison correction.
+After the pre-registered results of Sec.~\ref{sec:comp} and before any of their numbers, we fixed further, \emph{exploratory} analyses in a dated addendum to the plan (16 December 2026): what do the first image (V$_0$, in M6) and later images (V$_t$, in M7) add to a monitor that reads actions and proprioception (M4)? Of its five dated change-log entries, 1 corrects a rounding; 2 and 4 (second-policy details and label controls) were recorded before any \pioh{} monitor was trained, except one pipeline-test model of which only the validation loss was recorded (entry 4); 3 and 5 were written after results and are marked so. Threshold $\delta=3$ points. Wording rule: a difference \emph{improves} only if its 95\,\% lower bound is above 0, is \emph{lower} if its upper bound is below 0, and otherwise \emph{cannot be distinguished from zero}, with a note on whether the upper bound excludes a gain of $\delta$. A.2--A.4 re-slice the SmolVLA rollouts of Sec.~\ref{sec:comp}: not an independent validation. Defaults: AUROC $\times 100$, within-scene pairs, LSTM monitors (mean of three seeds), 95\,\% bootstrap intervals over scenes within task; one SmolVLA call is 10 environment steps. No multiple-comparison correction.
 
 \subsection{Vision by pairing}
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.6\linewidth]{fig/fig_p2_pairing.pdf}
+  \includegraphics[width=0.95\textwidth]{fig/fig_p2_pairing.pdf}
   \caption{Vision by pairing (exploratory). SmolVLA, LIBERO-10 (simulation). LSTM monitors M4 $=$ A+P, M6 $=$ A+P+V$_0$, M7 $=$ A+P+V$_0$+V$_t$; score: running maximum over calls $0..c{-}1$, mean of three training seeds. Left: $c=13$ calls (130 environment steps), within-scene 1{,}190 pairs / 188 scenes, cross-scene 26{,}062 / 480, same-task 27{,}252 / 480. Right: $c=25$ calls (250 steps), 815 / 151, 15{,}713 / 376, 16{,}528 / 376. Bars: 95\,\% bootstrap intervals over scenes within task; band: $\pm\delta=\pm3$ points.}
   \label{fig:p2pairing}
 \end{figure*}
@@ -519,21 +519,15 @@ After the pre-registered results of Sec.~\ref{sec:comp} and before any of their 
 \end{table*}
 
 
-\begin{figure*}[t]
-  \centering
-  \includegraphics[width=0.6\linewidth]{fig/fig_p2_policies.pdf}
-  \caption{Within-scene differences for two policies (exploratory). SmolVLA (circles) and \pioh{} (diamonds) on the same LIBERO-10 scenes; LSTM monitors M4 $=$ A+P, M6 $=$ A+P+V$_0$, M7 $=$ A+P+V$_0$+V$_t$, each trained on its own policy's rollouts; score: running maximum over the calls before the cutoff, mean of three training seeds. Left: 130 environment steps (SmolVLA $c=13$ calls, 1{,}190 pairs / 188 scenes; \pioh{} $c'=26$, 158 / 79). Right: 250 steps (SmolVLA $c=25$, 815 / 151; \pioh{} $c'=50$, 127 / 69). Bars: 95\,\% bootstrap over scenes within task; band: $\pm\delta$.}
-  \label{fig:p2policies}
-\end{figure*}
-
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.72\linewidth]{fig/fig_p2_update.pdf}
+  \includegraphics[width=\linewidth]{fig/fig_p2_update.pdf}
   \caption{One-update monitor U (exploratory). SmolVLA, LIBERO-10. LSTM with inputs A+P+V$_0$; image slot V$_0$ (stale, $u_R$) or, at the scoring call $c{-}1$, V$_t$ (fresh, $u_F$); score: output at call $c{-}1$; within-scene pairs. Top four rows (seeds 0--2): $\Delta$Update at $c=25$ calls (250 steps; 815 pairs / 151 scenes), not judged because a control failed; $c=13$ (130 steps; 1{,}190 / 188); U-last at $c=25$; $u_F$ minus same-scoring M4 at $c=25$. Bottom rows: $u_F-u_R$ at $c=25$ with U retrained on control labels (seeds 3--12; diagnosis, not pre-specified). Bars: 95\,\% bootstrap over scenes within task; band: $\pm\delta$. No row is a conclusion.}
   \label{fig:p2update}
 \end{figure}
 
-The initial image (M6 $-$ M4; Fig.~\ref{fig:p2pairing}, Table~\ref{tab:p2pairing}) improves the monitor under no pairing: within a scene it cannot be distinguished from zero at $c=13$ (a gain of $\delta$ is not excluded) and is lower at $c=25$; across scenes it is lower at both cutoffs. No D, restricted or not, is clearly positive, so the plan's case ``helps across scenes'' did not occur. Continued vision (M7 $-$ M6) improves only across scenes at $c=25$; total vision (M7 $-$ M4) is lower across scenes and cannot be distinguished from zero within a scene, with upper bounds that exclude a gain of $\delta$. With logistic regression (a direction check) every difference, including D, has an interval containing zero.
+
+The initial image (M6 $-$ M4; Fig.~\ref{fig:p2pairing}, Table~\ref{tab:p2pairing}) does not improve the monitor under any pairing: within a scene it cannot be distinguished from zero at $c=13$ (a gain of $\delta$ is not excluded) and is lower at $c=25$; across scenes it is lower at both cutoffs. No D, restricted or not, is clearly positive, so the plan's case ``helps across scenes'' did not occur. Continued vision (M7 $-$ M6) improves on cross-scene pairs at $c=25$ (and on the same-task set that contains them); total vision (M7 $-$ M4) is lower across scenes and cannot be distinguished from zero within a scene, with upper bounds that exclude a gain of $\delta$. With logistic regression (a direction check) every difference, including D, has an interval containing zero.
 
 \paragraph{Initial risk.} Nested L2 logistic regressions on call~0 only (task; $+$P$_0$; $+$V$_0$), 3{,}000 episodes of 500 scenes: adding V$_0$ makes the test log loss worse, $+0.034$ \ci{$+0.017$}{$+0.051$} nats.
 
@@ -541,9 +535,16 @@ The initial image (M6 $-$ M4; Fig.~\ref{fig:p2pairing}, Table~\ref{tab:p2pairing
 
 \subsection{One update}
 
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{fig/fig_p2_policies.pdf}
+  \caption{Within-scene differences for two policies (exploratory). SmolVLA (circles) and \pioh{} (diamonds) on the same LIBERO-10 scenes; LSTM monitors M4 $=$ A+P, M6 $=$ A+P+V$_0$, M7 $=$ A+P+V$_0$+V$_t$, each trained on its own policy's rollouts; score: running maximum over the calls before the cutoff, mean of three training seeds. Left: 130 environment steps (SmolVLA $c=13$ calls, 1{,}190 pairs / 188 scenes; \pioh{} $c'=26$, 158 / 79). Right: 250 steps (SmolVLA $c=25$, 815 / 151; \pioh{} $c'=50$, 127 / 69). Bars: 95\,\% bootstrap over scenes within task; band: $\pm\delta$.}
+  \label{fig:p2policies}
+\end{figure*}
+
 \paragraph{Design.} One monitor U, with the architecture of M6/M7, reads the same history (A, P, V$_0$; V$_0$ also in the second image slot). At the scoring call $c{-}1$ that slot holds V$_0$ again (stale, $u_R$) or the current frame V$_t$ (fresh, $u_F$), from the same state with the same weights; no branch indicator. Training averages the cross-entropy of both branches with equal weights at every valid call. The score is the output at call $c{-}1$, not a running maximum. Primary comparison: $\Delta$Update $=$ AUROC($u_F$) $-$ AUROC($u_R$) at $c=25$.
 
-\paragraph{Checks fixed in advance.} (i) Time order, every input known at the scoring call: passed. (ii) With dropout off and V$_0$ in both slots the branches give identical scores (largest difference 0 over 240 models): passed. (iii) Scene-disjoint folds, test labels never reach the fitting code: passed. (iv) Shuffled labels (permuted within task): the paired part passed ($u_F-u_R=+0.3$ \ci{$-2.9$}{$+4.0$}), the level part failed, with AUROCs 59.6 \ci{55.5}{64.0} ($u_F$) and 59.3 \ci{55.4}{63.4} ($u_R$) whose lower bounds are above 50.
+\paragraph{Checks fixed in advance.} (i) Time order, every input known at the scoring call: passed. (ii) With dropout off and V$_0$ in both slots the branches give identical scores (largest difference 0 over 240 models): passed. (iii) Shuffled labels (permuted within task): the paired part passed ($u_F-u_R=+0.3$ \ci{$-2.9$}{$+4.0$}), the level part failed, with AUROCs 59.6 \ci{55.5}{64.0} ($u_F$) and 59.3 \ci{55.4}{63.4} ($u_R$) whose lower bounds are above 50. (iv) Scene-disjoint folds, test labels never reach the fitting code: passed.
 
 \paragraph{Result.} $\Delta$Update is \emph{not judged (a control failed)}: $+0.3$ \ci{$-1.3$}{$+2.0$} ($u_F$ 72.6, $u_R$ 72.3; Fig.~\ref{fig:p2update}). The comparison is not used as evidence and is kept on record with the failed check. A side remark recorded after the result: with only the paired part of the control, which passed, the rule would read ``limited, below $\delta$''. Neither reading supports an improvement.
 
@@ -568,6 +569,6 @@ Two statistics need no labels and no training; they are fixed functions of the e
 \paragraph{Robustness and power.} The largest task holds 54 of 158 pairs at $c'=26$ and 54 of 127 at $c'=50$. Leaving out one task at a time, M6 $-$ M4 at 250 steps has an upper bound below zero in all 9 versions (points $-20.9$ to $-14.7$), M7 $-$ M4 in 8 of 9; at 130 steps M6 $-$ M4 has a lower bound above zero in 4 of 10. Continued vision is not stable: at the sensitivity cutoff $c'=49$ (245 steps) M7 $-$ M6 changes direction ($-3.0$ \ci{$-10.8$}{$+5.2$}), and logistic regression (direction check) at $c'=26$ gives $-7.6$ \ci{$-14.5$}{$-0.7$}. With intervals 1.6--2.4 times wider than SmolVLA's, power is low: ``replicates'' means only that no contradiction was seen, not that the two policies give equal results.
 
 \subsection{What can and cannot be said}
-For these monitors, features and cutoffs: the first image improved a monitor that reads actions and proprioception under no pairing and lowered it at mid-episode, on SmolVLA and \pioh. The mid-episode gain of continued vision is measured against this lowered monitor; no monitor with image features was established above the no-vision M4 within a scene. Whether one fresh frame helps is not judged (a control failed); neither reading supports an improvement. Nothing here shows that vision is useless or that it works, or localises the time of a failure: the label is the final outcome.
+For these monitors, features and cutoffs: the first image did not improve a monitor that reads actions and proprioception under any pairing and lowered it at mid-episode, on SmolVLA and \pioh. The mid-episode gain of continued vision is measured against this lowered monitor; no monitor with image features was established above the no-vision M4 within a scene. Whether one fresh frame helps is not judged (a control failed); neither reading supports an improvement. Nothing here shows that vision is useless or that it works, or localises the time of a failure: the label is the final outcome.
 
 \end{document}
