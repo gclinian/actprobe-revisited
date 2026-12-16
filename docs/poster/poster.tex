@@ -74,11 +74,11 @@
 
 %---------------------------------------------------------------- 1 background
 \posterbox[title={1\quad Problem: one pooled number mixes three things}]
-  {name=bg,column=1,span=3,row=8,rowspan=11}{\body
+  {name=bg,column=1,span=3,row=8,rowspan=10}{\body
   \textbf{ActProbe} (arXiv:2606.08508) detects failures of a robot policy from its action chunks: the consistency error between consecutive chunks and the chunk magnitude, fed to a task-conditioned LSTM-MLP. Like SAFE and later work, it reports \textbf{one ROC-AUC pooled over all tasks}.
   \vspace{2mm}
 
-  \centering\includegraphics[width=0.80\linewidth]{fig/fig15_levels_schematic.pdf}\par
+  \centering\includegraphics[width=0.66\linewidth]{fig/fig15_levels_schematic.pdf}\par
   \raggedright\vspace{1mm}
   \begin{itemize}
     \item Tasks differ widely in failure rate (0--94\,\%). A score that only knows ``this task is hard'' ranks most pairs correctly.
@@ -88,12 +88,12 @@
 }
 
 %---------------------------------------------------------------- 2 audit
-\posterbox[title={2\quad Audit: the pooled metric is mostly the task prior}]
-  {name=audit,column=4,span=3,row=8,rowspan=7}{\body
-  \begin{minipage}[t]{0.50\linewidth}\vspace{0pt}\centering
+\posterbox[top=5mm,bottom=5mm,title={2\quad Audit: the pooled metric is mostly the task prior}]
+  {name=audit,column=4,span=3,row=8,rowspan=6}{\body
+  \begin{minipage}[t]{0.44\linewidth}\vspace{0pt}\centering
   \includegraphics[width=\linewidth]{fig/fig2_pooled_vs_runlevel.pdf}
   \end{minipage}\hfill
-  \begin{minipage}[t]{0.483\linewidth}\vspace{0pt}\raggedright
+  \begin{minipage}[t]{0.543\linewidth}\vspace{0pt}\raggedright
   \begin{itemize}[topsep=0mm]
     \item A \hl{lookup table} of per-task failure rates never sees a rollout, yet scores 69--83.
     \item At its \textbf{first policy call}, before any action is executed, ActProbe already has 65--98\,\% of its above-chance pooled score.
@@ -106,7 +106,7 @@
 
 %---------------------------------------------------------------- 3 SAFE + alarms
 \posterbox[title={3\quad The same holds for SAFE, and alarms flag hard tasks}]
-  {name=safe,column=1,span=3,row=19,rowspan=6}{\body
+  {name=safe,column=1,span=3,row=18,rowspan=6}{\body
   \begin{minipage}[t]{0.483\linewidth}\vspace{0pt}
   {\fontsize{22}{27}\selectfont
   \begin{tabular}{@{}l@{\hspace{3mm}}c@{\hspace{3mm}}c@{}}
@@ -133,7 +133,7 @@
 
 %---------------------------------------------------------------- 4 scenes
 \posterbox[title={4\quad Replicated scenes: the scene decides a lot}]
-  {name=scene,column=4,span=3,row=15,rowspan=8}{\body
+  {name=scene,column=4,span=3,row=14,rowspan=8}{\body
   15{,}500 own rollouts (SmolVLA, \pioh, \pio{} on LIBERO), several noise seeds from the \textbf{same simulator state}.
   \vspace{1mm}
 
@@ -148,7 +148,7 @@
 
 %---------------------------------------------------------------- 5 LEVELS
 \posterbox[title={5\quad LEVELS: keep prior, evidence and alarm apart}]
-  {name=levels,column=1,span=3,row=25,rowspan=7}{\body
+  {name=levels,column=1,span=3,row=24,rowspan=7}{\body
   \begin{minipage}[t]{0.405\linewidth}\vspace{0pt}\raggedright
   \begin{itemize}[topsep=0mm,itemsep=1mm]
     \item \textbf{Prior:} shrunk per-task failure rate; unseen tasks: neighbours in instruction space.
@@ -181,7 +181,7 @@
 
 %---------------------------------------------------------------- 6 WAM
 \posterbox[title={6\quad ActProbe on world-action models}]
-  {name=wam,column=4,span=3,row=23,rowspan=9}{\body
+  {name=wam,column=4,span=3,row=22,rowspan=9}{\body
   \begin{minipage}[t]{0.70\linewidth}\vspace{0pt}
   {\fontsize{22}{26}\selectfont
   \begin{tabular}{@{}l@{\hspace{4mm}}c@{\hspace{4mm}}c@{\hspace{4mm}}c@{\hspace{4mm}}c@{}}
@@ -211,62 +211,86 @@
   \end{itemize}
 }
 
-%---------------------------------------------------------------- 7 complementarity (new)
+%---------------------------------------------------------------- 7 complementarity
 \posterbox[newsec,title={7\quad Do other signals complement the action stream?}]
-  {name=comp,column=1,span=6,row=32,rowspan=13}{\body
-  \textbf{Question:} does a second detector, or a monitor that keeps looking at the images, add \hl{δ = 3 points} or more of same-scene AUROC? \quad SmolVLA on LIBERO-10, 500 scenes $\times$ 6 noise seeds; pairs are the failing and a successful replicate of one scene; \textbf{first quarter} ($c = 13$ calls; 1{,}190 pairs, 188 scenes) and mid-episode ($c = 25$; 815 pairs).
+  {name=comp,column=1,span=3,row=31,rowspan=14}{\body
+  \raggedright\textbf{Question:} does a second detector, or a monitor that keeps looking at the images, add \hl{δ = 3 points} or more of same-scene AUROC? SmolVLA, LIBERO-10, 6 seeds per scene; failing vs successful replicate of a scene; \textbf{first quarter} ($c = 13$ calls; 1{,}190 pairs, 188 scenes), mid-episode ($c = 25$; 815 pairs).
   \vspace{3mm}
 
-  \begin{minipage}[t]{0.325\linewidth}\vspace{0pt}\raggedright
+  \begin{minipage}[t]{0.32\linewidth}\vspace{0pt}\centering
+  \includegraphics[width=\linewidth]{fig/fig_deltas.pdf}\par\vspace{1mm}
+  {\small\color{muted}\raggedright Points; 95\,\% intervals over scenes within task; band: ±δ; {\color{accent}\ding{72}} primary.\par}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.645\linewidth}\vspace{0pt}\raggedright
   \subhead{Fusion: STAC-Single + SAFE-LSTM}
   \begin{itemize}[topsep=0mm]
-    \item Alone, first quarter: STAC-Single (training-free) 60.7, SAFE-LSTM (hidden states) 57.8, ActProbe 59.2.
-    \item They \hl{disagree on 38.6\,\%} of pairs, against 29.4\,\% between two SAFE-LSTM training seeds (difference 9.1 \ci{6.3}{12.3}): they are right on different pairs.
-    \item But their errors are positively correlated (φ = 0.20 \ci{0.14}{0.26}): an oracle right when either is right reaches 78.5, below 83.4 expected under independence.
-    \item \textbf{ΔFusion} (percentile mean − STAC-Single) = −0.6 \ci{−2.6}{+1.2}: \verdict{gain is limited (below δ)}. Fusion fixes 31.7 pairs and breaks 38.0.
-    \item Mid-episode: +1.6 \ci{−0.2}{+3.3}, not enough evidence. With ActProbe instead: +0.4 \ci{−0.9}{+1.7}.
+    \item They \hl{disagree on 38.6\,\%} of pairs (two SAFE-LSTM seeds: 29.4\,\%), but their errors are positively correlated (φ = 0.20 \ci{0.14}{0.26}).
+    \item \textbf{ΔFusion} (percentile mean − STAC-Single) = −0.6 \ci{−2.6}{+1.2}: \verdict{gain is limited (below δ)}. Mid-episode: +1.6 \ci{−0.2}{+3.3}, not enough evidence.
   \end{itemize}
-  \end{minipage}\hfill
-  \begin{minipage}[t]{0.235\linewidth}\vspace{0pt}\centering
-  \includegraphics[width=\linewidth]{fig/fig_deltas.pdf}\par\vspace{1mm}
-  {\small\color{muted}\raggedright Differences in points, 95\,\% bootstrap intervals over scenes within task; band: ±δ; {\color{accent}\ding{72}} primary.\par}
-  \end{minipage}\hfill
-  \begin{minipage}[t]{0.40\linewidth}\vspace{0pt}\raggedright
+  \vspace{2mm}
   \subhead{Continued vision: M6 vs M7}
   \begin{itemize}[topsep=0mm]
-    \item LSTM monitor on action chunk + proprioception + frozen DINOv3 image features (agent + wrist). \textbf{M6} sees only the first frame, \textbf{M7} also the current one; same architecture, 954{,}241 parameters.
-    \item \textbf{ΔVision} (M7 − M6) = −1.9 \ci{−5.8}{+1.9}: \verdict{gain is limited (below δ)}, for the pre-registered LSTM in the first quarter only. Directions differ (mid-episode +3.3 \ci{−1.1}{+7.5}, logistic regression +0.8 / −0.4, 4 tasks up, 6 down); a stricter reading gives ``not judged''. Neither reading supports an improvement.
-    \item With \textbf{shuffled labels}, M7 − M6 = −1.8 \ci{−5.3}{+1.7}, as large as ΔVision: the estimate may be a label-free offset of the running max (seen after the results).
-    \item Controls pass (shuffled: M7 48.2, M6 50.0). Image features detect ``object lifted 2\,cm'' at 99.5 (96.4 within task and call), but non-linear proprioception alone reaches 95.7: the image adds only +0.7 \ci{+0.2}{+1.2} (exploratory).
-    \item Swapping M7's images for another replicate's: −11.8 \ci{−16.3}{−7.3} at mid-episode, −2.1 \ci{−5.3}{+1.2} in the first quarter.
-    \item Per 25 calls (RTX 3090): M6 \hl{14.1\,ms}, M7 \hl{233.7\,ms}. In the first quarter no M1--M7 beats STAC-Single.
+    \item LSTM on actions, proprioception and frozen DINOv3 features of the first frame (\textbf{M6}) or also the current one (\textbf{M7}).
   \end{itemize}
   \end{minipage}
-  \vspace{3mm}
+  \begin{itemize}
+    \item \textbf{ΔVision} (M7 − M6) = −1.9 \ci{−5.8}{+1.9}: \verdict{gain is limited (below δ)}, for the pre-registered LSTM in the first quarter only; a stricter reading gives ``not judged''. Neither reading supports an improvement.
+    \item With \textbf{shuffled labels}, M7 − M6 = −1.8 \ci{−5.3}{+1.7}, as large as ΔVision: possibly a label-free offset of the running max (seen after the results).
+    \item Swapping M7's images for another replicate's: −11.8 \ci{−16.3}{−7.3} at mid-episode, −2.1 \ci{−5.3}{+1.2} in the first quarter. Per 25 calls (RTX 3090): M6 \hl{14.1\,ms}, M7 \hl{233.7\,ms}.
+  \end{itemize}
+  \vspace{2mm}
 
   \begin{tcolorbox}[sub,halign=center]
   {\fontsize{26}{31}\selectfont\bfseries\color{accent}Detectors do err on different rollouts, but neither fusing a hidden-state detector with the training-free action score nor feeding the monitor continued vision gave a gain of 3 points or more within a scene in the first quarter of an episode; at mid-episode both questions stay open.\par}
   \end{tcolorbox}
 }
 
+%---------------------------------------------------------------- 8 phase-2 follow-up (exploratory)
+\posterbox[newsec,fonttitle=\fontsize{34}{40}\selectfont\bfseries,title={8\enspace Follow-up (exploratory): what does vision add beyond actions?}]
+  {name=vis,column=4,span=3,row=31,rowspan=14}{\body\raggedright
+  \textbf{Question:} a monitor already reads actions and proprioception (\textbf{M4}): what does the first image add (\textbf{M6}), and what do later images add (\textbf{M7})? Rules fixed in a dated addendum before the numbers; same rollouts as section 7 (\textbf{not an independent validation}).
+  \vspace{3mm}
+
+  \begin{minipage}[t]{0.53\linewidth}\vspace{0pt}
+  \includegraphics[width=\linewidth,trim=0 0 0 40,clip]{fig/fig_p2_pairing.pdf}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.45\linewidth}\vspace{0pt}\raggedright
+  {\small\color{muted}SmolVLA, LIBERO-10; $c = 13$ calls (130 env steps) and $c = 25$ (250 steps); running max over calls. Within-scene 1{,}190 / 188 and 815 / 151 pairs / scenes; cross-scene 26{,}062 / 480 and 15{,}713 / 376. 95\,\% bootstrap over scenes within task; band: ±δ.\par}
+  \end{minipage}
+  \vspace{2mm}
+
+  \begin{itemize}[topsep=0mm]
+    \item \textbf{First image}, M6 − M4, within a scene: +0.1 \ci{−3.2}{+3.3} ($c = 13$), −6.4 \ci{−10.6}{−2.1} ($c = 25$); across scenes −7.0 \ci{−12.3}{−1.6}, −10.8 \ci{−16.3}{−5.2}. It \hl{improves under no pairing}.
+    \item \textbf{Continued vision}, M7 − M6 at mid-episode (against the first-image monitor): +3.3 \ci{−1.1}{+7.5} within, +5.3 \ci{+1.8}{+9.4} across; M7 − M4: −3.1 \ci{−7.7}{+1.3} within, −5.5 \ci{−9.9}{−1.4} across.
+    \item \textbf{One fresh frame} at call 25, same weights and history: \textbf{ΔUpdate} \verdict{not judged: a control failed} +0.3 \ci{−1.3}{+2.0}. With shuffled labels the monitor still scored 59.6 \ci{55.5}{64.0} against 50; the excess needs no true labels. No reading supports an improvement.
+    \item \textbf{\pioh} (retrained on its own rollouts): 5 of 6 differences in the SmolVLA direction, all intervals overlap, 1.6--2.4$\times$ wider (low power). First image at 250 steps: −18.8 \ci{−26.8}{−10.5}.
+    \item \textit{Descriptive, not pre-specified:} within a scene the failing replicate has moved less by mid-episode: −(end-effector path length) 71.3, M4 69.6, STAC-Single 75.5.
+  \end{itemize}
+  \vspace{2mm}
+
+  \begin{tcolorbox}[sub,halign=center]
+  {\fontsize{26}{31}\selectfont\bfseries\color{accent}The first image did not improve a monitor that reads actions and proprioception under any pairing; later images did not lift it above that monitor (exploratory).\par}
+  \end{tcolorbox}
+}
+
 %---------------------------------------------------------------- takeaways
-\posterbox[plain,valign=center]{name=take,column=1,span=4,row=45,rowspan=4}{\body
+\posterbox[plain,valign=center]{name=take,column=1,span=3.6,row=45,rowspan=4}{\body
   {\fontsize{36}{42}\selectfont\bfseries\color{accent}Recommendations for failure-detection evaluations\par}
   \vspace{3mm}
   \begin{enumerate}[leftmargin=1.3em,itemsep=1mm,topsep=0mm,label={\bfseries\color{accent}\arabic*.}]
     \item Report a \textbf{per-task lookup table} next to every pooled number.
     \item Report a \textbf{same-task metric} on rollouts still running, with task-level intervals.
     \item Where rollouts can be generated, add \textbf{a few replicates per scene} and the within-scene part of the score.
-    \item When adding a modality, compare with \textbf{the same monitor that sees it only at the first step}, and run a \textbf{shuffled-label control}.
+    \item When adding a modality, compare with \textbf{the same monitor that sees it only at the first step}, and run a \textbf{shuffled-label control}, scored like the monitor; if tasks differ in failure rate, also labels that never see the outcomes.
   \end{enumerate}
 }
 
-\posterbox[plain,valign=center]{name=code,column=5,span=2,row=45,rowspan=4}{\body
+\posterbox[plain,valign=center,top=5mm,bottom=5mm]{name=code,column*=6,span=2.4,row=45,rowspan=4}{\body
   {\fontsize{36}{42}\selectfont\bfseries\color{accent}Code and limits\par}
-  \vspace{3mm}
+  \vspace{1mm}
   {\fontsize{22}{27}\selectfont
   \textbf{Code:} \texttt{github.com/gclinian/actprobe-revisited}\par\vspace{2mm}
-  Simulation only (LIBERO); one audited preprint + one SAFE setting; one world-action model with 32 failures. Experiments were run with AI research agents under the authors' direction; predictions were registered before results. The analysis plan of section 7 was fixed before its results; one reading of its robustness check was recorded afterwards, and both readings are shown.\par}
+  Simulation only (LIBERO); one audited preprint + one SAFE setting; one world-action model with 32 failures. Experiments were run with AI research agents under the authors' direction; predictions were registered before results. The analysis plan of section 7 was fixed before its results; one reading of its robustness check was recorded afterwards, and both readings are shown. Section 8 is an exploratory follow-up (rules fixed before its numbers); one of its controls failed and is reported.\par}
 }
 
 \end{tcbposter}
