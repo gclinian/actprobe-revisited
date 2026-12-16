@@ -144,6 +144,8 @@ D 是兩種評估條件下的差異，不能解讀為場景難度的因果占比
 | 集合 E（2,750 筆） | 500 個場景全部完全相同 | 實質相同：6 個任務共 82 個場景出現差異，最大差 0.001（float16 的進位量級），場景內最大 cosine 距離 1.7e-10 到 1.2e-9 |
 | 全部 3,000 筆 | 完全相同 | KITCHEN_SCENE3、4、6、8 與 STUDY_SCENE1 的所有場景都有差異（最大 cosine 距離 0.008–0.051），差異來自不在 E 的 episode；其他 5 個任務與 E 相同 |
 
+**註：與第一階段 0.006–0.048 的差異（2026-12-17 補充）。** 第一階段文件（[`../03_rq3/results.md`](../03_rq3/results.md) 第 9 節）寫的場景內最大 cosine 距離是 0.006–0.048（`complementarity/results/03_rq3_vision/vis_v0_spread_by_task.csv` 的 `v0_within_cell_cosdist_max`），上表是 0.008–0.051（`initial_risk_identity.csv` 的 `V0_max_within_scene_cosine_distance`，`episodes = all` 的列）。兩者用同一批 episode（每個任務的全部 300 筆，即全部 3,000 筆）與同樣兩個視角，差別只在統計量的定義：第一階段（`rq3_build_dataset.py feats-check`）把 V₀ 的 3,072 維分成四段各 768 維（agent 視角 CLS、agent 視角 patch 平均、wrist 視角 CLS、wrist 視角 patch 平均），每段各算一次 cosine 距離，再取四段的平均；本節（`b1_initial_risk.py`）把 3,072 維的整個向量算一次 cosine 距離。以兩種定義從第一階段的特徵檔（唯讀）重算，五個任務的值分別與兩個檔案相同（到小數第 6 位），float32 與 float64 的差別不影響結果。所以兩個數字都正確，只是定義不同；第一階段的數字不需要更正，兩者的結論（這五個任務的 V₀ 在同一場景的重複試驗中不完全相同，差異來自不在 E 的 episode）也相同。
+
 所以在集合 E 內，出發前的資訊對同一場景的重複試驗是一樣的，場景才是這個檢查的單位；within-scene 配對的 AUROC 因此必然接近 0.5（模型 (3) 在 c = 13 的 within 配對是 0.499，來自 float16 進位造成的微小差異）。第一階段文件（[`../03_rq3/results.md`](../03_rq3/results.md) 第 9 節）寫的「V₀ 在 KITCHEN_SCENE3、4、6、8 與 STUDY_SCENE1 不完全相同」，就這裡的數字看，來自不在 E 的 episode；在 E 之內只有 float16 量級的差異。
 
 ## 4. 中段基準：c = 25 時 M6 低於 M4 的描述與可能來源（A7）

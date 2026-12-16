@@ -17,7 +17,8 @@ in every scheme (comp.rq3_train.fit_lstm asserts it).
 
 Result files: exactly the format of scripts/rq3_run.py (<root>/runs/<run>/models/<id>.npz with meta, percall, part,
 keys_sha; <id>.pt with the weights), so `rq3_eval.py scores` reads them unchanged. The meta adds label_mode,
-label_rng, p_task (Bernoulli), the per-task label rates, y_fit_sha (same definition as rq3_run.py) and the GPU uuid.
+label_rng, p_task (Bernoulli), the per-task label rates, y_fit_sha (same definition as rq3_run.py) and the GPU model name
+(no hardware identifier is written).
 
   source complementarity/env.sh; export CUDA_VISIBLE_DEVICES=<i>          # tools/gpu_status.sh
   R=$COMP_WORK/pi05/rq3; OPT="--root $R --dataset $R/dataset.npz --vis $R/vis_dinov3_vitb16.npy"
@@ -147,8 +148,7 @@ def do_train_worker(a, jobs: list) -> None:
     if not os.environ.get("CUDA_VISIBLE_DEVICES") or not torch.cuda.is_available():
         sys.exit("CUDA_VISIBLE_DEVICES is not set or no GPU: export the GPU picked by tools/gpu_status.sh")
     device = "cuda"
-    gpu_uuid = str(torch.cuda.get_device_properties(0).uuid)
-    log(f"worker {a.worker_id}: device {torch.cuda.get_device_name(0)} uuid {gpu_uuid} "
+    log(f"worker {a.worker_id}: device {torch.cuda.get_device_name(0)} "
         f"(CUDA_VISIBLE_DEVICES={os.environ.get('CUDA_VISIBLE_DEVICES')})")
     dd = RT.DevData(d, device, True)
     splits = {f: RD.make_split(d, f) for f in range(RD.N_FOLDS)}
@@ -165,7 +165,7 @@ def do_train_worker(a, jobs: list) -> None:
         y_fit, linfo = labels_for(d, sp, a.label_mode, j["seed"])
         meta = dict(j, run=a.run, shuffle_labels=a.label_mode == "shuffle_task", vis=Path(a.vis).name,
                     slots=[list(x) for x in RD.GROUPS[j["group"]]], n_train=len(sp.train), n_val=len(sp.val),
-                    n_test=len(sp.test), device=device, host_gpu=torch.cuda.get_device_name(0), gpu_uuid=gpu_uuid,
+                    n_test=len(sp.test), device=device, host_gpu=torch.cuda.get_device_name(0),
                     y_fit_sum=float(np.nansum(y_fit)), y_fit_sha=y_sha(y_fit), runner="p5_labels.py", **linfo)
         g = grid[j["cfg"]]
         model, info = RT.fit_lstm(dd, d, sp, y_fit, j["group"], j["c"], g["lr"], g["wd"], j["seed"],
@@ -330,7 +330,8 @@ def cmd_fingerprints(a):
                         rows.append(dict(run=run, label_mode=mode, group=g, fold=f, seed=s, cfg=cfg,
                                          exists=p.exists(), y_fit_sha=m.get("y_fit_sha"),
                                          y_fit_sum=m.get("y_fit_sum"), n_params=m.get("n_params"),
-                                         gpu_uuid=m.get("gpu_uuid"), host_gpu=m.get("host_gpu")))
+                                         gpu_uuid=None,  # column kept, left blank: no hardware identifiers
+                                         host_gpu=m.get("host_gpu")))
     df = pd.DataFrame(rows)
     exp = {}
     for run, mode in runs.items():
