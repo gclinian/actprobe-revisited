@@ -504,8 +504,13 @@ def cmd_evalsynth(a):
         # 6) |uF - uR| distribution
         ab = pd.DataFrame(OE.absdiff_rows(uC, uC + 0.02, running))
         # 7) B9 reading
-        v = [OE.verdict_b9(0.01, 0.08, None), OE.verdict_b9(-0.01, 0.05, True), OE.verdict_b9(-0.02, 0.02, True),
-             OE.verdict_b9(-0.02, 0.02, None), OE.verdict_b9(-0.02, 0.02, False)]
+        v = [OE.verdict_b9(0.01, 0.08, True), OE.verdict_b9(-0.01, 0.05, True), OE.verdict_b9(-0.02, 0.02, True),
+             OE.verdict_b9(0.01, 0.08, False), OE.verdict_b9(-0.02, 0.02, False)]
+        try:
+            OE.verdict_b9(-0.02, 0.02, None)
+            v.append("ACCEPTED None")
+        except ValueError:
+            v.append("refused None")
         res[f"c{c}"] = dict(
             n_pairs=pr.P.n_pairs, n_cells=pr.P.n_cells,
             random_auroc_equals_comp_pairs=abs(r1["point"] - ref.point) < 1e-15 and
@@ -526,7 +531,9 @@ def cmd_evalsynth(a):
                           < 1e-12 and r["ll_n"] == r["n_running"]
                           and np.allclose(r["const_bootstrap"], 0.3, atol=1e-12) and abs(r["absdiff_median"] - 0.02) < 1e-9
                           and v[0].startswith("supports") and v[1].startswith("insufficient")
-                          and v[2].startswith("limited gain (< delta); only") and "IF" in v[3] and v[4].startswith("not"))
+                          and v[2].startswith("limited gain (< delta); only") and v[3].startswith("not judged")
+                          and v[4].startswith("not judged") and v[5] == "refused None"
+                          and all("[B7:" in x for x in v[:5]))
     # 8) current scores on hand-made per-call arrays
     st = np.array([[0.1, 0.9, 0.2, 0.3], [0.5, 0.4, np.nan, np.nan]])
     fr = np.array([[0.1, 0.8, 0.95, 0.05], [0.5, 0.6, np.nan, np.nan]])
@@ -608,11 +615,115 @@ def cmd_evalsynth(a):
         res["external_pairing"] = dict(available=True, **ext, pass_=all(v["pass_"] for v in ext.values()))
     except NotImplementedError as e:
         res["external_pairing"] = dict(available=False, message=str(e), pass_=True)
+    # 11) end to end: report, negctl and summary on SYNTHETIC score files (random scores, fixed seed) in a scratch
+    #     root, so that every function of the report path runs before any real score exists
+    res["end_to_end"] = e2e_synthetic(OE, CP, RD, d, keys, y)
     res["pass"] = all(v["pass_"] for v in res.values())
     log(json.dumps(res, indent=1, default=str))
     write_json(a.out_json, res)
     if not res["pass"]:
         sys.exit(1)
+
+
+def e2e_synthetic(OE, CP, RD, d, keys, y) -> dict:
+    """ou_eval.py report / negctl / summary end to end on synthetic score files (default_rng(20261216)). Known answers:
+    variant 'every' has uF = uR at c = 13 (Delta-Update exactly 0 with a [0, 0] interval) and independent random
+    scores at c = 25 (AUROC equals comp.pairs.evaluate; Delta-Update equals comp.pairs.bootstrap of the pair-value
+    difference); donor files that copy uF give a donor change of exactly 0; an 'lr' file (one seed) is handled; the
+    B9 reading appears on the main row only and carries the B7 condition; report refuses a missing --b7."""
+    import argparse as _ap
+    import shutil
+    import tempfile
+    import pandas as pd
+    rng = np.random.default_rng(20261216)
+    (RD.work_dir() / "ou" / "scratch").mkdir(parents=True, exist_ok=True)
+    tmp = Path(tempfile.mkdtemp(prefix="e2e_", dir=RD.work_dir() / "ou" / "scratch"))
+    out = tmp / "out"
+    out.mkdir()
+    S = 3
+    ref = {}
+    try:
+        for run in ("synth", "synthneg"):
+            for v in ("every", "last", "lr"):
+                for c in (13, 25):
+                    has = np.minimum(d.n_calls, RD.T_MAX) >= c
+                    s_ = 1 if v == "lr" else S
+                    uR = rng.random((s_, d.N))
+                    uF = uR.copy() if (v == "every" and c == 13) else rng.random((s_, d.N))
+                    arr = dict(keys=keys, test_fold=d.fold, seeds=np.arange(s_), n_calls=d.n_calls,
+                               uR=np.where(has, uR, np.nan), uF=np.where(has, uF, np.nan))
+                    if v != "lr":
+                        arr["rR"] = np.where(has, np.maximum(uR, rng.random((s_, d.N))), np.nan)
+                        arr["rF"] = np.where(has, np.maximum(uF, rng.random((s_, d.N))), np.nan)
+                    p = tmp / "scores" / run / f"ou-{v}-c{c}.npz"
+                    p.parent.mkdir(parents=True, exist_ok=True)
+                    np.savez(p, **arr)
+                    ref[(run, v, c)] = arr
+                    if run == "synth" and v == "every" and c == 25:
+                        dd = tmp / "runs" / run / "donor"
+                        dd.mkdir(parents=True, exist_ok=True)
+                        for r in range(2):
+                            np.savez(dd / f"ou-every-c25-r{r:02d}.npz", uF=arr["uF"], donor=np.arange(d.N),
+                                     n_without_donor=np.array(0), keys=keys, seeds=np.arange(S))
+        (out / "b7_checks.json").write_text(json.dumps(dict(all_pass=True, note="synthetic")))
+        base = dict(root=str(tmp), rq3_root=str(RD.default_root()), dataset=str(RD.default_root() / "dataset.npz"),
+                    repo=os.environ.get("COMP_REPO", str(HERE.parents[1])), seeds="0,1,2", out=str(out))
+        refused = False
+        try:
+            OE.cmd_report(_ap.Namespace(**base, run="synth", variants="every", cutoffs="25", pairings="within", b7=None))
+        except SystemExit:
+            refused = True
+        OE.cmd_report(_ap.Namespace(**base, run="synth", variants="every,last,lr", cutoffs="13,25",
+                                    pairings="within,cross,same_task", b7="pass"))
+        OE.cmd_negctl(_ap.Namespace(**base, run="synthneg", variants="every", cutoffs="25", pairings="within", b7=None))
+        A = pd.read_csv(out / "one_update_scores_synth.csv")
+        C = pd.read_csv(out / "one_update_paired_ci_synth.csv")
+        T = pd.read_csv(out / "one_update_per_task_synth.csv")
+        L = pd.read_csv(out / "one_update_calibration_synth.csv")
+        X = pd.read_csv(out / "one_update_absdiff_synth.csv")
+        Dn = pd.read_csv(out / "one_update_donor_synth.csv")
+        M4 = pd.read_csv(out / "one_update_m4_reproduction_synth.csv")
+        N = pd.read_csv(out / "one_update_negctl_synthneg.csv")
+        e25 = ref[("synth", "every", 25)]
+        ev = CP.evaluate(OE.seed_dicts(keys, e25["uF"]), 25, OE.TOL)
+        a_uF = A[(A.variant == "every") & (A.c == 25) & (A.pairing == "within") & (A.item == "uF")].iloc[0]
+        P25 = CP.build_pairs(25)
+        MF = CP.pair_value_matrix(OE.seed_dicts(keys, e25["uF"]), P25, OE.TOL)
+        MR = CP.pair_value_matrix(OE.seed_dicts(keys, e25["uR"]), P25, OE.TOL)
+        bd = CP.bootstrap(MF.mean(0) - MR.mean(0), P25)
+        du = "Delta-Update = uF - uR"
+        cm = C[(C.variant == "every") & (C.c == 25) & (C.pairing == "within") & (C.item == du)].iloc[0]
+        c13 = C[(C.variant == "every") & (C.c == 13) & (C.item == du)]
+        lr = C[C.variant == "lr"]
+        mains = C[C.status == "main"]
+        r = dict(
+            refuses_missing_b7=refused,
+            auroc_equals_comp_pairs=bool(abs(a_uF.point - ev.point) < 1e-15 and a_uF.init_lo == ev.lo("init")),
+            delta_equals_comp_pairs_bootstrap=bool(abs(cm.point - bd.point) < 1e-15 and cm.init_lo == bd.lo("init")
+                                                   and cm.task_hi == bd.hi("task")),
+            identical_scores_zero_delta_all_pairings=bool((c13.point == 0).all() and (c13.init_lo == 0).all()
+                                                          and (c13.init_hi == 0).all() and len(c13) == 3),
+            n_main_rows=int(len(mains)), main_reading_has_b7=bool(mains.b9_reading.str.contains(r"\[B7:").all()),
+            other_rows_no_reading=bool((C[C.status != "main"].b9_reading == "-").all()),
+            lr_rows=int(len(lr)), lr_items=sorted(lr.item.unique().tolist()),
+            per_task_tasks=int(T[(T.variant == "every") & (T.c == 25) & (T.pairing == "within") & (T.item == du)]
+                               .task.nunique()),
+            calibration_rows=int(len(L)), absdiff_rows=int(len(X)),
+            donor_delta=[float(Dn.iloc[0].point), float(Dn.iloc[0].init_lo), float(Dn.iloc[0].init_hi)],
+            m4_reproduction_pass=bool(M4.pass_.all()), m4_recomputed=M4.auroc_recomputed.tolist(),
+            reference_rows_m6_m7=int((A.status == OE.NOT_PRESPEC).sum()),
+            negctl_has_check=bool((N.item == "B7 shuffled-label check").any()),
+            negctl_two_sided_cols=bool("two_sided_uF_ci_contains_05" in N.columns))
+        r["pass_"] = bool(r["refuses_missing_b7"] and r["auroc_equals_comp_pairs"] and
+                          r["delta_equals_comp_pairs_bootstrap"] and r["identical_scores_zero_delta_all_pairings"] and
+                          r["n_main_rows"] == 1 and r["main_reading_has_b7"] and r["other_rows_no_reading"] and
+                          r["lr_rows"] == 6 and r["lr_items"] == [du] and r["per_task_tasks"] == 10 and
+                          r["calibration_rows"] > 0 and r["absdiff_rows"] > 0 and r["donor_delta"] == [0.0, 0.0, 0.0]
+                          and r["m4_reproduction_pass"] and r["reference_rows_m6_m7"] > 0 and r["negctl_has_check"]
+                          and r["negctl_two_sided_cols"])
+        return r
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
 
 
 def main():

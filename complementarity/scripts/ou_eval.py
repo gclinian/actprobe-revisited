@@ -3,12 +3,16 @@ and every evaluation of B5-B7.
 
   # 1) per-episode score files (selection by validation loss per (variant, cutoff, fold, seed))
   $COMP_PY -B complementarity/scripts/ou_eval.py scores --run main --variants every,last --cutoffs 13,25
-  # 2) results (run by the agent that owns the results; NOT run in X2a)
-  $COMP_PY -B complementarity/scripts/ou_eval.py report --run main --variants every,last --cutoffs 13,25 \
-      --pairings within --b7 pending --out $COMP_WORK/out/07_one_update
-  # 3) B7 shuffled-label control
+  # 2) B7 shuffled-label control
   $COMP_PY -B complementarity/scripts/ou_eval.py scores --run negctl --variants every --cutoffs 25
   $COMP_PY -B complementarity/scripts/ou_eval.py negctl --run negctl --variants every --cutoffs 25 --out $COMP_WORK/out/07_one_update
+  # 3) labelled reproduction of the published M4 (0.588 / 0.696) and the four B7 checks -> b7_checks.json
+  $COMP_PY -B complementarity/scripts/ou_eval.py m4repro --cutoffs 13,25 --out $COMP_WORK/out/07_one_update
+  $COMP_PY -B complementarity/scripts/ou_eval.py b7 --variants every,last --cutoffs 13,25 --out $COMP_WORK/out/07_one_update
+  # 4) results: --b7 pass|fail is REQUIRED (it must agree with b7_checks.json)
+  $COMP_PY -B complementarity/scripts/ou_eval.py report --run main --variants every,last,lr --cutoffs 13,25 \
+      --pairings within,cross,same_task --b7 pass --out $COMP_WORK/out/07_one_update
+  $COMP_PY -B complementarity/scripts/ou_eval.py summary --variants every,last --cutoffs 13,25 --out $COMP_WORK/out/07_one_update
   # label-free checks of the stored M4 file (no AUROC): running max of the stored per-call scores == stored score
   $COMP_PY -B complementarity/scripts/ou_eval.py m4check --cutoffs 13,25 --out <dir>
 
@@ -315,28 +319,64 @@ def absdiff_rows(uR: np.ndarray, uF: np.ndarray, running: np.ndarray) -> list:
     return rows
 
 
+B9_RULE = ("Addendum B9 (pre-registration section 7 table, delta = 0.03), exploratory: 95 % CI lower end > 0 -> "
+           "supports 'one look at the current frame improves this monitor's prediction'; interval contains 0 and "
+           "upper end >= delta -> insufficient evidence, a practically relevant gain is still possible; all B7 checks "
+           "passed and upper end < delta -> limited gain (< delta), only a positive gain of this size is excluded, "
+           "not equivalence; a B7 check failed -> not judged.")
+
+
 def verdict_b9(lo: float, hi: float, b7_pass, delta: float = DELTA) -> str:
     """Addendum B9 (= pre-registration section 7 table with delta = 0.03) applied mechanically to the 95 % [init]
-    interval of Delta-Update. b7_pass: True, False or None (not all B7 checks known yet)."""
+    interval of Delta-Update. b7_pass must be given explicitly: True (all four B7 checks passed) or False (at least one
+    failed). Every reading carries the B7 condition it was made under."""
+    if b7_pass is not True and b7_pass is not False:
+        raise ValueError("verdict_b9 needs an explicit B7 outcome (True = all passed, False = a check failed)")
     if b7_pass is False:
-        return "not judged (a B7 check failed)"
+        return "not judged (a B7 check failed) [B7: failed]"
+    tag = " [B7: all four checks passed; exploratory]"
     if lo > 0:
-        return "supports: one look at the current frame improves this monitor's prediction (lower end > 0)"
+        return "supports: one look at the current frame improves this monitor's prediction (lower end > 0)" + tag
     if lo <= 0 <= hi and hi >= delta:
-        return "insufficient evidence; a practically relevant gain is still possible (interval contains 0, upper >= delta)"
+        return ("insufficient evidence; a practically relevant gain is still possible (interval contains 0, "
+                "upper >= delta)" + tag)
     if hi < delta:
-        return ("limited gain (< delta); only a positive gain of this size is excluded, not equivalence" if b7_pass
-                else "limited gain (< delta) IF every B7 check passes (pending)")
-    return "no rule matches"
+        return "limited gain (< delta); only a positive gain of this size is excluded, not equivalence" + tag
+    return "no rule matches" + tag
+
+
+SECOND_TABLE = {
+    1: "Visual Swap lowers the score, but one look at the current frame gives no clear improvement -> the model is "
+       "sensitive to image-action mismatch; the present data do not show a practical benefit of looking again",
+    2: "one look improves, but does not beat the same-scoring M4 -> the update helps this monitor that already read the "
+       "initial image; whether the extra visual computation is worth it remains open",
+    3: "one look improves and beats the same-scoring M4 -> supports that the current frame carries additional "
+       "predictive cues; final outcome labels alone cannot establish which error the model saw",
+}
+
+
+def second_table_row(delta_lo: float, m4diff_lo: float, swap_hi: float):
+    """Row of the second B9 table (operationalised with the A8 / B9 wording rule: 'clear improvement' = 95 % [init]
+    lower end of Delta-Update > 0; 'beats the same-scoring M4' = 95 % [init] lower end of uF - M4 current > 0;
+    'Visual Swap lowers the score' = 95 % [init] upper end of the phase-1 swap change of M7 at c = 25 < 0).
+    Returns (row number or None, text)."""
+    improved, beats, swap_lowers = delta_lo > 0, m4diff_lo > 0, swap_hi < 0
+    if not improved and swap_lowers:
+        return 1, SECOND_TABLE[1]
+    if improved and not beats:
+        return 2, SECOND_TABLE[2]
+    if improved and beats:
+        return 3, SECOND_TABLE[3]
+    return None, "no row of the second table applies (no clear improvement and the swap does not lower the score)"
 
 
 # ----------------------------------------------------------------------------------------------------------------
 # 4) the same-scoring M4 baseline (stored phase-1 model, not retrained)
-def m4_scores(rq3_root: Path, c: int) -> dict:
-    """Current score of the stored M4 at call c-1 (test-fold model) and its stored running max.
-    percall_allfolds of rq3/scores/main/lstm-M4-c<c>.npz at the episode's test fold. Label-free check: the running max
-    of those per-call scores reproduces the stored 'score' (max abs difference returned)."""
-    with np.load(rq3_root / "scores" / "main" / f"lstm-M4-c{c}.npz", allow_pickle=False) as z:
+def m4_scores(rq3_root: Path, c: int, group: str = "M4") -> dict:
+    """Current score of a stored phase-1 LSTM monitor (default M4) at call c-1 (test-fold model) and its stored
+    running max. percall_allfolds of rq3/scores/main/lstm-<group>-c<c>.npz at the episode's test fold. Label-free
+    check: the running max of those per-call scores reproduces the stored 'score' (max abs difference returned)."""
+    with np.load(rq3_root / "scores" / "main" / f"lstm-{group}-c{c}.npz", allow_pickle=False) as z:
         keys = z["keys"].astype(str)
         tf = z["test_fold"]
         pc = z["percall_allfolds"][tf, :, np.arange(len(keys))].transpose(1, 0, 2)     # (S, N, c)
@@ -355,9 +395,12 @@ def m4_published_check(a, c: int, m4: dict) -> dict:
     st = CP.evaluate(seed_dicts(m4["keys"], m4["rM4"]), c, TOL)
     pub = pd.read_csv(Path(a.repo) / "complementarity/results/03_rq3_novision/auroc_main.csv")
     p = pub[(pub.probe == "lstm") & (pub.group == "M4") & (pub.c == c)].iloc[0]
+    expect = {13: 0.588, 25: 0.696}[c]                    # the numbers quoted in the addendum (3 decimals)
     return dict(c=c, auroc_recomputed=st.point, auroc_published=float(p.point),
                 abs_diff=abs(st.point - float(p.point)), init_lo=st.lo("init"), init_lo_published=float(p.init_lo),
-                pass_=abs(st.point - float(p.point)) < 1e-4)
+                init_hi=st.hi("init"), init_hi_published=float(p.init_hi), addendum_value=expect,
+                rounds_to_addendum=bool(round(st.point, 3) == expect),
+                pass_=bool(abs(st.point - float(p.point)) < 1e-4 and round(st.point, 3) == expect))
 
 
 # ----------------------------------------------------------------------------------------------------------------
@@ -376,19 +419,91 @@ def cmd_m4check(a):
         df.to_csv(Path(a.out) / "m4_labelfree_check.csv", index=False)
 
 
+def cmd_m4repro(a):
+    """Labelled reproduction of the published M4 (B6 baseline loader): running max of the stored per-call scores ->
+    0.588 at c = 13 and 0.696 at c = 25, within 1e-4 of auroc_main.csv. Writes one_update_m4_reproduction.csv."""
+    rows = []
+    for c in ints(a.cutoffs):
+        m4 = m4_scores(Path(a.rq3_root), c)
+        assert m4["runmax_vs_stored_maxdiff"] <= 1e-12, m4["runmax_vs_stored_maxdiff"]
+        rows.append(m4_published_check(a, c, m4))
+    df = pd.DataFrame(rows)
+    print(df.to_string())
+    if a.out:
+        Path(a.out).mkdir(parents=True, exist_ok=True)
+        df.to_csv(Path(a.out) / "one_update_m4_reproduction.csv", index=False)
+    if not df.pass_.all():
+        sys.exit("published M4 not reproduced")
+
+
+# labels of the report tables
+BRANCH = {"uF": ("fresh", "current"), "uR": ("stale", "current"), "rF": ("fresh", "running max"),
+          "rR": ("stale", "running max"), "M4 current": ("M4 (stored phase-1)", "current"),
+          "M4 running max": ("M4 (stored phase-1)", "running max"), "M6 current": ("M6 (stored phase-1)", "current"),
+          "M7 current": ("M7 (stored phase-1)", "current")}
+NOT_PRESPEC = "not pre-specified, no difference computed"
+
+
+def level_status(run, variant, c, kind, item) -> str:
+    if item in ("M6 current", "M7 current"):
+        return NOT_PRESPEC
+    if item == "M4 running max":
+        return "check (published M4 reproduction)"
+    if variant == "lr":
+        return "direction-check"
+    if run != "main":
+        return "B7 check"
+    if variant == "every" and c == 25 and kind == "within" and item in ("uF", "uR"):
+        return "main"
+    if item in ("rF", "rR"):
+        return "auxiliary"
+    return "secondary"
+
+
+def contrast_status(run, variant, c, kind, lab) -> str:
+    if run != "main":
+        return "B7 check"
+    if variant == "lr":
+        return "direction-check"
+    if variant == "every" and c == 25 and kind == "within" and lab.startswith("Delta-Update"):
+        return "main"
+    if lab.startswith("rF - rR"):
+        return "auxiliary"
+    return "secondary"
+
+
+def check_finite_on_pairs(pairing, sd: list, item: str) -> None:
+    eps = pairing.episodes()
+    for s in sd:
+        bad = [k for k in eps if not np.isfinite(s[k])]
+        assert not bad, f"{item}: {len(bad)} paired episodes without a score (e.g. {bad[:2]})"
+
+
+def read_b7(out: Path):
+    p = out / "b7_checks.json"
+    return json.loads(p.read_text()) if p.exists() else None
+
+
 def cmd_report(a):
-    """B5-B6 results (EXPLORATORY). Writes into --out:
-       one_update_scores[_<run>].csv     AUROC of uF, uR, rF, rR, M4 current, M4 running max (per pairing, variant, c)
-       one_update_paired_ci[_<run>].csv  uF - uR (Delta-Update), rF - rR, uF - M4cur, uR - M4cur; B9 reading for the
-                                         primary row (variant every, c = 25, within) only
+    """B5-B6 results (EXPLORATORY). --b7 pass|fail is required (B7 checks are judged before this runs; if
+    b7_checks.json exists in --out it must agree). Writes into --out:
+       one_update_scores[_<run>].csv     every AUROC level: variant, c, branch, pairing, scoring, point, intervals,
+                                         per seed, counts, status (U: uF, uR, rF, rR; stored M4 current and running
+                                         max; stored M6 and M7 current = reference rows, not pre-specified)
+       one_update_paired_ci[_<run>].csv  uF - uR (Delta-Update), rF - rR, uF - M4 current, uR - M4 current
+                                         (LR: uF - uR only); B9 reading on the main row only
        one_update_per_task[_<run>].csv, one_update_calibration[_<run>].csv, one_update_absdiff[_<run>].csv,
        one_update_donor[_<run>].csv (if donor files exist), one_update_m4_reproduction.csv"""
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     sfx = "" if a.run == "main" else f"_{a.run}"
-    b7 = {"pass": True, "fail": False, "pending": None}[a.b7]
+    if a.b7 not in ("pass", "fail"):
+        sys.exit("report needs an explicit --b7 pass|fail (judge the B7 checks first: ou_eval.py b7)")
+    b7 = a.b7 == "pass"
+    jb = read_b7(out)
+    if jb is not None and a.run == "main":
+        assert bool(jb["all_pass"]) == b7, f"--b7 {a.b7} disagrees with b7_checks.json (all_pass={jb['all_pass']})"
     d = RD.load_dataset(a.dataset)
-    # cell order of the dataset = comp.pairs.cells() (checked)
     from comp import data as CD
     cl, _, _ = CP.cells()
     ep = CD.episodes().set_index("key")
@@ -399,50 +514,68 @@ def cmd_report(a):
         assert np.array_equal(m4["keys"], d.keys)
         assert m4["runmax_vs_stored_maxdiff"] <= 1e-12, m4["runmax_vs_stored_maxdiff"]
         m4rows.append(m4_published_check(a, c, m4))
+        refs = {g: m4_scores(Path(a.rq3_root), c, g) for g in ("M6", "M7")}
         running = np.minimum(d.n_calls, RD.T_MAX) >= c        # test episodes still running at c (every episode is
         for v in strs(a.variants):                             # a test episode of exactly one fold)
             o = load_scores(a, v, c)
-            assert np.array_equal(o["keys"], d.keys)
-            sd = {k: seed_dicts(d.keys, o[k]) for k in ITEMS}
-            sd["M4 current"] = seed_dicts(d.keys, m4["uM4"])
-            sd["M4 running max"] = seed_dicts(d.keys, m4["rM4"])
+            assert np.array_equal(o["keys"].astype(str), d.keys)
+            items = [k for k in ITEMS if k in o]
+            sd = {k: seed_dicts(d.keys, o[k]) for k in items}
+            if v != "lr":
+                sd["M4 current"] = seed_dicts(d.keys, m4["uM4"])
+                sd["M4 running max"] = seed_dicts(d.keys, m4["rM4"])
+                for g in ("M6", "M7"):
+                    sd[f"{g} current"] = seed_dicts(d.keys, refs[g]["uM4"])
             for kind in strs(a.pairings):
                 pr = get_pairing(kind, c)
                 Ms = {}
-                for k, lab in (("uF", "uF (fresh, current)"), ("uR", "uR (stale, current)"),
-                               ("rF", "rF (fresh, running max)"), ("rR", "rR (stale, running max)"),
-                               ("M4 current", "M4 current score at call c-1"),
-                               ("M4 running max", "M4 running max (published scoring)")):
-                    r, Ms[k] = auroc_row(pr, sd[k], lab)
-                    arows.append(dict(run=a.run, variant=v, c=c, pairing=kind, **r))
-                for ka, kb, lab in (("uF", "uR", "Delta-Update = uF - uR"), ("rF", "rR", "rF - rR (running max)"),
-                                    ("uF", "M4 current", "uF - M4 current"), ("uR", "M4 current", "uR - M4 current")):
+                for k in sd:
+                    check_finite_on_pairs(pr, sd[k], k)
+                    r, Ms[k] = auroc_row(pr, sd[k], k)
+                    br, sc = BRANCH[k]
+                    r["n_scenes"] = r.pop("n_cells", r.get("n_scenes"))
+                    arows.append(dict(run=a.run, variant=v, c=c, branch=br, pairing=kind, scoring=sc,
+                                      status=level_status(a.run, v, c, kind, k), **r))
+                cons = [("uF", "uR", "Delta-Update = uF - uR")]
+                if v != "lr":
+                    cons += [("rF", "rR", "rF - rR (running max)"), ("uF", "M4 current", "uF - M4 current"),
+                             ("uR", "M4 current", "uR - M4 current")]
+                for ka, kb, lab in cons:
                     r = contrast_row(pr, Ms[ka], Ms[kb], lab)
-                    primary = (a.run == "main" and v == "every" and c == 25 and kind == "within"
-                               and lab.startswith("Delta-Update"))
-                    r.update(run=a.run, variant=v, c=c, pairing=kind,
-                             role="PRIMARY (exploratory, addendum B5)" if primary else "secondary (addendum B6)",
-                             b9_reading=verdict_b9(r["init_lo"], r["init_hi"], b7) if primary else "-")
+                    r["n_scenes"] = r.pop("n_cells", r.get("n_scenes"))
+                    stt = contrast_status(a.run, v, c, kind, lab)
+                    r.update(run=a.run, variant=v, c=c, pairing=kind, status=stt,
+                             b9_reading=verdict_b9(r["init_lo"], r["init_hi"], b7) if stt == "main" else "-")
                     crows.append(r)
                     for t in per_task_rows(pr, Ms[ka], Ms[kb], lab):
-                        trows.append(dict(run=a.run, variant=v, c=c, pairing=kind, **t))
+                        trows.append(dict(run=a.run, variant=v, c=c, pairing=kind, status=stt, **t))
             for r in calibration_rows(o["uR"], o["uF"], d.fail, d.cell_id, running):
-                lrows.append(dict(run=a.run, variant=v, c=c, **r))
+                lrows.append(dict(run=a.run, variant=v, c=c,
+                                  status="direction-check" if v == "lr" else "secondary", **r))
             for r in absdiff_rows(o["uR"], o["uF"], running):
-                xrows.append(dict(run=a.run, variant=v, c=c, **r))
-            drows += donor_rows(a, v, c, d, o)
-    pd.DataFrame(arows).to_csv(out / f"one_update_scores{sfx}.csv", index=False)
-    pd.DataFrame(crows).to_csv(out / f"one_update_paired_ci{sfx}.csv", index=False)
+                xrows.append(dict(run=a.run, variant=v, c=c, status="auxiliary", **r))
+            if v != "lr":
+                drows += donor_rows(a, v, c, d, o)
+    first = ["run", "variant", "c", "branch", "pairing", "scoring", "item", "status", "point", "init_lo", "init_hi",
+             "init_lo_975", "init_hi_975", "task_lo", "task_hi", "task_lo_975", "task_hi_975", "seed0", "seed1",
+             "seed2", "sd_seeds", "n_pairs", "n_scenes", "n_tasks"]
+    A = pd.DataFrame(arows)
+    A[[x for x in first if x in A] + [x for x in A if x not in first]].to_csv(out / f"one_update_scores{sfx}.csv",
+                                                                                index=False)
+    first_c = ["run", "variant", "c", "pairing", "item", "status", "point", "init_lo", "init_hi", "init_lo_975",
+               "init_hi_975", "task_lo", "task_hi", "task_lo_975", "task_hi_975", "paired_seed0", "paired_seed1",
+               "paired_seed2", "n_pairs", "n_scenes", "n_tasks", "b9_reading"]
+    C = pd.DataFrame(crows)
+    C = C[[x for x in first_c if x in C] + [x for x in C if x not in first_c]]
+    C.to_csv(out / f"one_update_paired_ci{sfx}.csv", index=False)
     pd.DataFrame(trows).to_csv(out / f"one_update_per_task{sfx}.csv", index=False)
     pd.DataFrame(lrows).to_csv(out / f"one_update_calibration{sfx}.csv", index=False)
     pd.DataFrame(xrows).to_csv(out / f"one_update_absdiff{sfx}.csv", index=False)
-    pd.DataFrame(m4rows).to_csv(out / "one_update_m4_reproduction.csv", index=False)
+    pd.DataFrame(m4rows).to_csv(out / f"one_update_m4_reproduction{sfx}.csv", index=False)
     if drows:
         pd.DataFrame(drows).to_csv(out / f"one_update_donor{sfx}.csv", index=False)
-    cols = ["variant", "c", "pairing", "item", "point", "init_lo", "init_hi", "init_lo_975", "init_hi_975", "task_lo",
-            "task_hi", "n_pairs", "n_cells"]
     print(pd.DataFrame(m4rows).to_string())
-    print(pd.DataFrame(crows)[[x for x in cols + ["role", "b9_reading"] if x in pd.DataFrame(crows)]].to_string())
+    print(C[[x for x in first_c if x in C]].to_string())
 
 
 def donor_rows(a, variant, c, d, o) -> list:
@@ -458,20 +591,27 @@ def donor_rows(a, variant, c, d, o) -> list:
     for p in files:
         with np.load(p, allow_pickle=False) as z:
             assert np.array_equal(z["keys"].astype(str), d.keys)
-            Md = pr.value_matrix(seed_dicts(d.keys, z["uF"]))
+            sdd = seed_dicts(d.keys, z["uF"])
+            check_finite_on_pairs(pr, sdd, f"donor {p.stem}")
+            Md = pr.value_matrix(sdd)
             reps.append(dict(repeat=p.stem, delta=float((Md.mean(0) - M0.mean(0)).mean()),
                              n_without_donor=int(z["n_without_donor"])))
         deltas.append(Md.mean(0) - M0.mean(0))
     st = pr.bootstrap(np.mean(deltas, 0))
-    return [dict(run=a.run, variant=variant, c=c, item="AUROC(uF donor frame) - AUROC(uF)", n_repeats=len(files),
-                 max_without_donor=max(r["n_without_donor"] for r in reps),
-                 n_repeats_below_0=int(sum(r["delta"] < 0 for r in reps)), **st.row())]
+    r = dict(run=a.run, variant=variant, c=c, item="AUROC(uF donor frame) - AUROC(uF)", status="auxiliary",
+             n_repeats=len(files), max_without_donor=max(r["n_without_donor"] for r in reps),
+             n_repeats_below_0=int(sum(r["delta"] < 0 for r in reps)),
+             sd_over_repeats=float(np.std([r["delta"] for r in reps], ddof=1)) if len(reps) > 1 else np.nan,
+             auroc_uF=float(M0.mean(0).mean()), **st.row())
+    r["n_scenes"] = r.pop("n_cells", None)
+    return [r]
 
 
 def cmd_negctl(a):
-    """B7 shuffled-label check (run trained with --shuffle-labels): passes when the 95 % [init] interval of uF - uR
-    contains 0 AND the 95 % [init] lower ends of AUROC(uF) and AUROC(uR) are both <= 0.5. Within-scene pairs.
-    Also confirms that the fit labels are the phase-1 permutation (y_fit_sha of the phase-1 negctl_M6M7 models)."""
+    """B7 shuffled-label check (run trained with --shuffle-labels, configurations selected by validation loss with
+    ou_eval.py scores): passes when the 95 % [init] interval of uF - uR contains 0 AND the 95 % [init] lower ends of
+    AUROC(uF) and AUROC(uR) are both <= 0.5. Within-scene pairs. Also reported (not part of the rule): whether each
+    AUROC interval contains 0.5 (two-sided reading)."""
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     rows = []
@@ -480,24 +620,193 @@ def cmd_negctl(a):
         for v in strs(a.variants):
             o = load_scores(a, v, c)
             keys = o["keys"].astype(str)
-            rF, MF = auroc_row(pr, seed_dicts(keys, o["uF"]), "uF shuffled")
-            rR, MR = auroc_row(pr, seed_dicts(keys, o["uR"]), "uR shuffled")
+            sF, sR = seed_dicts(keys, o["uF"]), seed_dicts(keys, o["uR"])
+            check_finite_on_pairs(pr, sF, "uF")
+            check_finite_on_pairs(pr, sR, "uR")
+            rF, MF = auroc_row(pr, sF, "uF shuffled")
+            rR, MR = auroc_row(pr, sR, "uR shuffled")
             dr = contrast_row(pr, MF, MR, "uF - uR shuffled")
             ok = (dr["init_lo"] <= 0 <= dr["init_hi"]) and rF["init_lo"] <= 0.5 and rR["init_lo"] <= 0.5
             for r in (rF, rR, dr):
+                r["n_scenes"] = r.pop("n_cells", None)
                 rows.append(dict(run=a.run, variant=v, c=c, **r))
             rows.append(dict(run=a.run, variant=v, c=c, item="B7 shuffled-label check",
                              diff_ci_contains_0=bool(dr["init_lo"] <= 0 <= dr["init_hi"]),
                              auroc_uF_lo_not_above_05=bool(rF["init_lo"] <= 0.5),
-                             auroc_uR_lo_not_above_05=bool(rR["init_lo"] <= 0.5), pass_=bool(ok)))
+                             auroc_uR_lo_not_above_05=bool(rR["init_lo"] <= 0.5),
+                             two_sided_uF_ci_contains_05=bool(rF["init_lo"] <= 0.5 <= rF["init_hi"]),
+                             two_sided_uR_ci_contains_05=bool(rR["init_lo"] <= 0.5 <= rR["init_hi"]), pass_=bool(ok)))
     df = pd.DataFrame(rows)
     df.to_csv(out / f"one_update_negctl_{a.run}.csv", index=False)
     print(df.to_string())
 
 
+# ----------------------------------------------------------------------------------------------------------------
+def models_split_check(a, run: str, shuffle: bool) -> dict:
+    """B7 row 4 on the trained models (label-free): every model file's part equals the fold split (train / val /
+    test scenes disjoint, comp.rq3_data.make_split asserts it), and its fit-label fingerprint equals that of the
+    labels with every test episode hidden (NaN), unshuffled for run main, phase-1 permutation for negctl."""
+    import hashlib
+    from comp import one_update as OU
+    d = RD.load_dataset(a.dataset)
+    md = ou_root(a) / "runs" / run / "models"
+    sp = {f: RD.make_split(d, f) for f in range(RD.N_FOLDS)}
+    n = bad_part = bad_sha = 0
+    for p in sorted(md.glob("ou-*.npz")):
+        m = RT.read_meta(p)
+        f, s = m["fold"], m["seed"]
+        with np.load(p, allow_pickle=False) as z:
+            part = z["part"]
+        y = RD.fit_labels(d, sp[f], shuffle=shuffle, seed=s)
+        sha = hashlib.sha1(np.nan_to_num(y, nan=-1.0).astype(np.int8).tobytes()).hexdigest()
+        n += 1
+        bad_part += int(not np.array_equal(part, sp[f].part(d.N)))
+        bad_sha += int(m.get("y_fit_sha") != sha or bool(m.get("shuffle_labels")) != shuffle)
+    disjoint = all(len(np.intersect1d(sp[f].train_cells, sp[f].test_cells)) == 0 and
+                   len(np.intersect1d(sp[f].val_cells, sp[f].test_cells)) == 0 and
+                   len(np.intersect1d(sp[f].train_cells, sp[f].val_cells)) == 0 for f in sp)
+    return dict(run=run, n_models=n, n_part_mismatch=bad_part, n_label_fingerprint_mismatch=bad_sha,
+                cells_disjoint_all_folds=bool(disjoint), pass_=bool(n > 0 and bad_part == 0 and bad_sha == 0 and disjoint))
+
+
+def cmd_b7(a):
+    """Collect the four B7 checks into <out>/b7_checks.json BEFORE any Delta-Update number is computed. Reads only:
+    timeorder.json (X2a), v0_equivalence_main.csv (ou_run.py rescore --mode v0), one_update_negctl_negctl.csv
+    (ou_eval.py negctl), selftest_b7.json (ou_selftest.py model, rerun after the full training), the model files."""
+    out = Path(a.out)
+    to = json.loads((out / "timeorder.json").read_text())
+    eq = pd.read_csv(out / "v0_equivalence_main.csv")
+    ng = pd.read_csv(out / "one_update_negctl_negctl.csv")
+    stf = json.loads((out / "selftest_b7.json").read_text())
+    n_expected = len(strs(a.variants)) * len(ints(a.cutoffs)) * RD.N_FOLDS * len(ints(a.seeds)) * 4
+    r1 = dict(rule="all inputs known at the scoring time (B1)", source="timeorder.json (X2a; independently re-checked "
+              "in docs/experiments/05_audit/p2_x2a_one_update_prep.md section 2)", pass_=bool(to["summary"]["pass"]))
+    r2 = dict(rule="dropout off, V0 in the fresh slot: |fresh - stale| <= 1e-6 on every trained model of run main",
+              source="v0_equivalence_main.csv", n_models=int(len(eq)), n_models_expected=n_expected,
+              max_abs_diff=float(eq.max_abs_diff_v0_fresh_vs_stale.max()),
+              n_values_total=int(eq.n_values.sum()),
+              pass_=bool(len(eq) == n_expected and eq.max_abs_diff_v0_fresh_vs_stale.max() <= 1e-6))
+    g = ng[ng.item == "B7 shuffled-label check"].iloc[0]
+    rows = {r.item: r for r in ng.itertuples()}
+    rF, rR, dr = rows["uF shuffled"], rows["uR shuffled"], rows["uF - uR shuffled"]
+    r3 = dict(rule="c = 25, variant every, train + val labels shuffled within task, configurations selected by "
+                   "validation loss: 95 % CI of shuffled uF - uR contains 0 AND the 95 % CI lower end of the "
+                   "same-scene AUROC of each branch is not above 0.5", source="one_update_negctl_negctl.csv",
+              diff=[float(dr.point), float(dr.init_lo), float(dr.init_hi)],
+              auroc_uF=[float(rF.point), float(rF.init_lo), float(rF.init_hi)],
+              auroc_uR=[float(rR.point), float(rR.init_lo), float(rR.init_hi)],
+              n_pairs=int(dr.n_pairs), n_scenes=int(dr.n_scenes),
+              two_sided_uF_ci_contains_05=bool(g.two_sided_uF_ci_contains_05),
+              two_sided_uR_ci_contains_05=bool(g.two_sided_uR_ci_contains_05), pass_=bool(g.pass_))
+    sm = {run: models_split_check(a, run, run == "negctl") for run in ("main", "negctl")}
+    r4 = dict(rule="train, validation and test scenes disjoint for every fold; test labels never reach the fitting code",
+              source="selftest_b7.json (ou_selftest.py model 'no_test', rerun) and the model files",
+              selftest_no_test=bool(stf["tests"]["no_test"]["pass_"]),
+              selftest_all=bool(stf["pass"]), selftest_tests={k: bool(v["pass_"]) for k, v in stf["tests"].items()},
+              models=sm,
+              pass_=bool(stf["pass"] and stf["tests"]["no_test"]["pass_"] and all(v["pass_"] for v in sm.values())))
+    res = {"(i) time order": r1, "(ii) equivalence": r2, "(iii) shuffled labels": r3, "(iv) scenes disjoint": r4}
+    res = dict(checks=res, all_pass=bool(all(v["pass_"] for v in res.values())),
+               note="written before any Delta-Update number was computed (ou_eval.py b7 runs before report)")
+    (out / "b7_checks.json").write_text(json.dumps(res, indent=1, default=lambda x: x.item() if hasattr(x, "item")
+                                                   else str(x)))
+    print(json.dumps(res, indent=1, default=str))
+
+
+# ----------------------------------------------------------------------------------------------------------------
+def cmd_summary(a):
+    """After report (and ou_lr.py): decision.json (B5 / B9), direction table, grid choices and best epochs, training
+    time per run. Reads the csv files of --out and the score meta files."""
+    out = Path(a.out)
+    C = pd.read_csv(out / "one_update_paired_ci.csv")
+    T = pd.read_csv(out / "one_update_per_task.csv")
+    b7j = read_b7(out)
+    b7 = bool(b7j["all_pass"])
+    du = "Delta-Update = uF - uR"
+    main = C[(C.variant == "every") & (C.c == 25) & (C.pairing == "within") & (C.item == du)].iloc[0]
+    m4d = C[(C.variant == "every") & (C.c == 25) & (C.pairing == "within") & (C.item == "uF - M4 current")].iloc[0]
+    sw = pd.read_csv(Path(a.repo) / "complementarity/results/03_rq3_vision/swap_main_lstm_M7.csv")
+    sw = sw[sw.c == 25].iloc[0]
+    row, text = second_table_row(main.init_lo, m4d.init_lo, sw.delta_init_hi)
+    dec = dict(status="EXPLORATORY (addendum B, proposed after the phase-1 results were seen)",
+               comparison="Delta-Update = same-scene AUROC(uF) - same-scene AUROC(uR); variant every, c = 25, "
+                          "within-scene pairs of comp.pairs.build_pairs(25), tie tolerance 1e-6, mean over training "
+                          "seeds 0-2; scene bootstrap within task (2,000 resamples, seed 20261118)",
+               point=float(main.point), ci95_init=[float(main.init_lo), float(main.init_hi)],
+               ci975_init=[float(main.init_lo_975), float(main.init_hi_975)],
+               ci95_task=[float(main.task_lo), float(main.task_hi)],
+               per_seed=[float(main.paired_seed0), float(main.paired_seed1), float(main.paired_seed2)],
+               n_pairs=int(main.n_pairs), n_scenes=int(main.n_scenes), n_tasks=int(main.n_tasks), delta=DELTA,
+               b7_all_pass=b7, rule=B9_RULE, b9_reading=verdict_b9(main.init_lo, main.init_hi, b7),
+               second_table=dict(
+                   rule="second table of B9; 'clear improvement' = 95 % lower end of Delta-Update > 0; 'beats the "
+                        "same-scoring M4' = 95 % lower end of uF - M4 current > 0 (variant every, c = 25, within); "
+                        "'Visual Swap lowers the score' = 95 % upper end of the phase-1 M7 swap change at c = 25 < 0",
+                   uF_minus_M4=[float(m4d.point), float(m4d.init_lo), float(m4d.init_hi)],
+                   phase1_swap_M7_c25=[float(sw.delta_point), float(sw.delta_init_lo), float(sw.delta_init_hi)],
+                   phase1_swap_source="complementarity/results/03_rq3_vision/swap_main_lstm_M7.csv",
+                   row=row, reading=text),
+               source="one_update_paired_ci.csv (row variant every, c 25, pairing within, item Delta-Update)")
+    (out / "decision.json").write_text(json.dumps(dec, indent=1))
+    print(json.dumps(dec, indent=1))
+    # direction table of Delta-Update
+    rows = []
+    def add(setting, val, n=None, status="direction-check"):
+        rows.append(dict(setting=setting, delta_update=float(val), direction="+" if val > 0 else "-" if val < 0
+                         else "0", n_pairs=n, status=status))
+    add("main: every, c = 25, within, seed mean", main.point, int(main.n_pairs), "main")
+    for i in range(3):
+        add(f"every, c = 25, within, seed {i}", main[f"paired_seed{i}"], int(main.n_pairs))
+    tm = T[(T.variant == "every") & (T.c == 25) & (T.pairing == "within") & (T.item == du)]
+    for t in tm.itertuples():
+        add(f"every, c = 25, within, task {t.task}", t.delta, int(t.n_pairs))
+    for v, c in (("last", 25), ("every", 13), ("last", 13)):
+        r = C[(C.variant == v) & (C.c == c) & (C.pairing == "within") & (C.item == du)]
+        if len(r):
+            add(f"{v}, c = {c}, within", r.iloc[0].point, int(r.iloc[0].n_pairs))
+    for c in (25, 13):
+        r = C[(C.variant == "lr") & (C.c == c) & (C.pairing == "within") & (C.item == du)]
+        if len(r):
+            add(f"logistic regression, c = {c}, within", r.iloc[0].point, int(r.iloc[0].n_pairs))
+    D = pd.DataFrame(rows)
+    D.to_csv(out / "one_update_direction.csv", index=False)
+    print(D.to_string())
+    # grid choices, best epochs, training time
+    gr, tt = [], []
+    for run, vs, cs in (("main", strs(a.variants), ints(a.cutoffs)), ("negctl", ["every"], [25])):
+        for v in vs:
+            for c in cs:
+                mp = scores_path(a, v, c, run).with_suffix(".meta.json")
+                if not mp.exists():
+                    continue
+                for m in json.loads(mp.read_text()):
+                    ci = [g["cfg"] for g in RT.grid_configs()].index(m["chosen"])
+                    gr.append(dict(run=run, variant=v, c=c, fold=m["fold"], seed=m["seed"], chosen=m["chosen"],
+                                   val_loss=m["chosen_val_loss"], best_epoch=m["best_epoch"][ci],
+                                   epochs_run=m["epochs_run"][ci], **{f"val_loss_{k}": x for k, x in
+                                                                     m["val_losses"].items()}))
+                    for g_, t_, e_, be, mem in zip(RT.grid_configs(), m["train_time_s"], m["epochs_run"],
+                                                   m["best_epoch"], m["peak_gpu_mem_reserved_mib"]):
+                        tt.append(dict(run=run, variant=v, c=c, fold=m["fold"], seed=m["seed"], cfg=g_["cfg"],
+                                       train_time_s=t_, epochs_run=e_, best_epoch=be, peak_mem_reserved_mib=mem))
+    G = pd.DataFrame(gr)
+    G.to_csv(out / "one_update_grid_choice.csv", index=False)
+    TT = pd.DataFrame(tt)
+    if TT.empty:
+        return
+    agg = TT.groupby(["run", "variant", "c"]).agg(n_models=("cfg", "size"), train_time_s_sum=("train_time_s", "sum"),
+                                                   train_time_s_median=("train_time_s", "median"),
+                                                   epochs_run_median=("epochs_run", "median"),
+                                                   best_epoch_median=("best_epoch", "median"),
+                                                   best_epoch_max=("best_epoch", "max"),
+                                                   peak_mem_reserved_mib_max=("peak_mem_reserved_mib", "max")).reset_index()
+    agg.to_csv(out / "one_update_train_time.csv", index=False)
+    print(agg.to_string())
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["scores", "report", "negctl", "m4check"])
+    ap.add_argument("cmd", choices=["scores", "report", "negctl", "m4check", "m4repro", "b7", "summary"])
     ap.add_argument("--root", default=None, help="default $COMP_WORK/ou")
     ap.add_argument("--rq3-root", default=None, help="default $COMP_WORK/rq3 (read-only)")
     ap.add_argument("--dataset", default=None)
@@ -507,13 +816,14 @@ def main():
     ap.add_argument("--cutoffs", default="25")
     ap.add_argument("--seeds", default="0,1,2")
     ap.add_argument("--pairings", default="within")
-    ap.add_argument("--b7", default="pending", choices=["pass", "fail", "pending"])
+    ap.add_argument("--b7", default=None, choices=["pass", "fail"], help="report: required, judged before report")
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
     a.root = a.root or str(RD.work_dir() / "ou")
     a.rq3_root = a.rq3_root or str(RD.default_root())
     a.dataset = a.dataset or str(Path(a.rq3_root) / "dataset.npz")
-    {"scores": cmd_scores, "report": cmd_report, "negctl": cmd_negctl, "m4check": cmd_m4check}[a.cmd](a)
+    {"scores": cmd_scores, "report": cmd_report, "negctl": cmd_negctl, "m4check": cmd_m4check, "m4repro": cmd_m4repro,
+     "b7": cmd_b7, "summary": cmd_summary}[a.cmd](a)
 
 
 if __name__ == "__main__":
