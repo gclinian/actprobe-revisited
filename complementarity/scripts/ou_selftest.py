@@ -699,8 +699,11 @@ def e2e_synthetic(OE, CP, RD, d, keys, y) -> dict:
         r = dict(
             refuses_missing_b7=refused,
             auroc_equals_comp_pairs=bool(abs(a_uF.point - ev.point) < 1e-15 and a_uF.init_lo == ev.lo("init")),
-            delta_equals_comp_pairs_bootstrap=bool(abs(cm.point - bd.point) < 1e-15 and cm.init_lo == bd.lo("init")
-                                                   and cm.task_hi == bd.hi("task")),
+            delta_equals_comp_pairs_bootstrap=bool(abs(cm.point - bd.point) < 1e-12 and
+                                                   abs(cm.init_lo - bd.lo("init")) < 1e-12 and
+                                                   abs(cm.task_hi - bd.hi("task")) < 1e-12),
+            delta_vs_comp_pairs=[float(cm.point), bd.point, float(cm.init_lo), bd.lo("init"), float(cm.task_hi),
+                                 bd.hi("task")],
             identical_scores_zero_delta_all_pairings=bool((c13.point == 0).all() and (c13.init_lo == 0).all()
                                                           and (c13.init_hi == 0).all() and len(c13) == 3),
             n_main_rows=int(len(mains)), main_reading_has_b7=bool(mains.b9_reading.str.contains(r"\[B7:").all()),

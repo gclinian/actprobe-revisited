@@ -451,7 +451,7 @@ def level_status(run, variant, c, kind, item) -> str:
         return "check (published M4 reproduction)"
     if variant == "lr":
         return "direction-check"
-    if run != "main":
+    if run.startswith("negctl"):
         return "B7 check"
     if variant == "every" and c == 25 and kind == "within" and item in ("uF", "uR"):
         return "main"
@@ -461,7 +461,7 @@ def level_status(run, variant, c, kind, item) -> str:
 
 
 def contrast_status(run, variant, c, kind, lab) -> str:
-    if run != "main":
+    if run.startswith("negctl"):
         return "B7 check"
     if variant == "lr":
         return "direction-check"
