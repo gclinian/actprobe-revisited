@@ -77,17 +77,17 @@ def main():
                   fontsize=6.5)
     ax.text(1.01, n - 0.3, "point [95 % CI]  pairs / scenes", transform=ax.get_yaxis_transform(), fontsize=6.5,
             va="bottom", fontweight="bold")
-    ax.set_title(f"B7 shuffled-label check failed (shuffled AUROC lower ends > 0.5): B9 reading of Delta-Update = "
-                 f"not judged", fontsize=7, loc="left")
+    fig.text(0.01, 0.985, "B7 shuffled-label check failed (shuffled AUROC lower ends > 0.5): B9 reading of "
+             "Delta-Update = not judged", fontsize=7, ha="left", va="top")
     ax.set_ylim(-0.7, n - 0.3)
     for s in ("top", "right"):
         ax.spines[s].set_visible(False)
     handles = [plt.Line2D([], [], color=COL[k], marker="o", lw=1.4, label=k) for k in COL]
     ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.12), fontsize=6.5, frameon=False, ncol=5)
-    fig.subplots_adjust(left=0.30, right=0.69, top=0.93, bottom=0.17)
+    fig.subplots_adjust(left=0.30, right=0.69, top=0.90, bottom=0.17)
     (out / "figures").mkdir(parents=True, exist_ok=True)
-    fig.savefig(out / "figures" / "fig_one_update.pdf")
-    fig.savefig(out / "figures" / "fig_one_update.png", dpi=200)
+    fig.savefig(out / "figures" / "fig_one_update.pdf", bbox_inches="tight", pad_inches=0.03)
+    fig.savefig(out / "figures" / "fig_one_update.png", dpi=200, bbox_inches="tight", pad_inches=0.03)
     pd.DataFrame([dict(row=lab, status=st, point=p, init_lo=lo, init_hi=hi, n_pairs=npairs, n_scenes=nsc)
                   for lab, st, (p, lo, hi, npairs, nsc) in rows]).to_csv(out / "figures" / "fig_one_update_data.csv",
                                                                           index=False)
