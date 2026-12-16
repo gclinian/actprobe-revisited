@@ -91,7 +91,7 @@
 2. **只更新一次畫面**（[`07_one_update/`](07_one_update/results.md)）：同一個共用權重的監控器 U，在評分的第 c − 1 次呼叫時看第一張畫面（uᴿ，stale）或當下畫面（uᶠ，fresh），歷史與權重相同。主要比較 ΔUpdate = AUROC(uᶠ) − AUROC(uᴿ)。
 3. **第二個 Policy**（[`08_second_policy/`](08_second_policy/results.md)）：π0.5 在相同場景上的 rollout，M4、M6、M7 在 π0.5 自己的資料上重新訓練。這是低檢定力的跨 Policy 重現，不是零樣本轉移。
 
-**單位**：0–1 尺度，同場景 AUROC 的差值（LSTM，三個 training seed 平均）；SmolVLA 的分數是前 c 次呼叫的 running max（One-Update 用第 c − 1 次呼叫的當下分數）；π0.5 每 5 個環境步呼叫一次，依相同環境步數對齊 c′ = 2c。區間是 95% percentile bootstrap（各任務內以場景重抽，2,000 次）。判讀依追加約定 A8：下界大於 0 才寫「改善」，上界小於 0 寫「變低」，其餘寫「無法區分」並註明上界是否低於 δ = 0.03。
+**單位**：0–1 尺度（LSTM，三個 training seed 平均）。多數列是同場景 AUROC 的差值；有些列是跨場景配對的差值、D（跨場景差值減同場景差值）、AUROC 水準（B7 (iii) 的 uᶠ、uᴿ）或測試 log loss 的差值（`B-log-3m2`），每列在「配對」與「比較」欄寫明；SmolVLA 的分數是前 c 次呼叫的 running max（One-Update 用第 c − 1 次呼叫的當下分數）；π0.5 每 5 個環境步呼叫一次，依相同環境步數對齊 c′ = 2c。區間是 95% percentile bootstrap（各任務內以場景重抽，2,000 次）。判讀依追加約定 A8：下界大於 0 才寫「改善」，上界小於 0 寫「變低」，其餘寫「無法區分」並註明上界是否低於 δ = 0.03。
 
 | 比較 | Policy，c（環境步） | 配對 | 配對 / 場景 | 0–1 [95% CI] | 判讀 | `id` |
 |---|---|---|---|---|---|---|
@@ -195,6 +195,7 @@
 | [`p2_x3_inventory.md`](05_audit/p2_x3_inventory.md)、[`p2_x3_prep.md`](05_audit/p2_x3_prep.md)、[`p2_x3_run.md`](05_audit/p2_x3_run.md) | X3 π0.5：盤點、準備、重現 |
 | [`p2_sheet.md`](05_audit/p2_sheet.md) | 正式結果表、三張總結圖與團隊摘要 |
 | [`p2_fixes.md`](05_audit/p2_fixes.md) | 查核筆記中剩下的 minor 點 |
+| [`p2_index.md`](05_audit/p2_index.md) | 結果索引、三份 README 與最後的 minor 修正 |
 
 重跑方式見 [`../../complementarity/README.md`](../../complementarity/README.md) 與每份文件最後的「重跑」一節。
 

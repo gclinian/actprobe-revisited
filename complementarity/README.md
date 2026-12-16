@@ -140,7 +140,8 @@ differed by at most 3.6e-7, below the tie tolerance of 1e-6 (`docs/experiments/0
 The exact commands, with every option, are in the rerun sections of the phase-2 documents: `06_pairing/results.md`
 section 9, `07_one_update/alignment_and_controls.md` section 8 and `results.md` section 10, `07_one_update/diagnosis.md`
 section 11, `08_second_policy/data.md` section 9 and `results.md` section 9, `09_phase2_summary/summary.md` section (g)
-(all under `docs/experiments/`). The order is:
+(all under `docs/experiments/`). The list below is abridged: it gives the order and the main subcommands, not every
+command; the documents list each one. The order is:
 
 9. X1 (CPU, about a minute): `test_pairing.py --data`, then `b1_pairing.py freeze`, `b1_pairing.py gate` (addendum
    A5; `tables` and `midpoint` refuse to run if it failed), `b1_pairing.py tables`, `b1_pairing.py midpoint`,
@@ -148,7 +149,9 @@ section 11, `08_second_policy/data.md` section 9 and `results.md` section 9, `09
 10. X2a/X2b one update: `ou_selftest.py timeorder` / `evalsynth` and `ou_eval.py m4check` (CPU); `ou_run.py train`
     (GPU; `--run main --variants every,last --cutoffs 13,25`, then the B7 shuffled-label run `--run negctl --variants
     every --cutoffs 25 --shuffle-labels`), `ou_run.py rescore --mode v0` and `--mode donor` (GPU), `ou_selftest.py
-    model`, `ou_lr.py --cutoffs 13,25`; then on the CPU `ou_eval.py scores`, `negctl`, `m4repro`, `b7`, and only after
+    model`, `ou_lr.py --cutoffs 13,25`; then on the CPU `ou_eval.py scores`, `negctl`, `m4repro`, `b7`; the follow-up of
+    the failed B7 check (not pre-specified): `ou_run.py train --run negctl_extra ... --shuffle-labels` (GPU, seeds 3–12),
+    `ou_eval.py scores` / `negctl --run negctl_extra`, `ou_eval.py negdiag`, `atyp`; and only after
     them `ou_eval.py report ... --b7 fail` (it refuses without an explicit `pass` or `fail` that agrees with
     `b7_checks.json`), `ou_eval.py summary`, `ou_figures.py`; cost `ou_cost.py` (GPU).
 11. X2c diagnosis (not pre-specified): `ou_selftest.py labels`, `ou_diag.py observe`, the predictions
@@ -160,7 +163,7 @@ section 11, `08_second_policy/data.md` section 9 and `results.md` section 9, `09
     `p5_selftest.py feats-recompute`; dataset `p5_build_dataset.py dataset` / `feats` / `check`,
     `p5_selftest.py timeorder` / `pairs`, `p5_run.py check` / `smoke` / `estimate`; training with the phase-1 scripts
     on the pi0.5 dataset (`rq3_run.py train --root $R --dataset $R/dataset.npz --vis $R/vis_dinov3_vitb16.npy ...`,
-    main run and `--shuffle-labels`) and `p5_labels.py train` (the Bernoulli and across-task label controls); then
+    main run and `--shuffle-labels`), `p5_labels.py selftest` and `p5_labels.py train` (the Bernoulli and across-task label controls); then
     `rq3_eval.py scores`, `p5_labels.py fingerprints`, `p5_eval.py checks` (must come first; the other commands refuse
     without it or if it says stop), `p5_eval.py main`, `robust`, `side`, `supp`, `p5_figures.py`.
 13. X4: `p2_summary.py --out $COMP_WORK/out/09_phase2_summary` (reads only the tracked tables in `results/`; pandas
