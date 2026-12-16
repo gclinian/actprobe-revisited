@@ -22,6 +22,8 @@
 | 加總：配對數，c = 25 | 同上 | 815 + 15,713 = 16,528 | 是 |
 | 加總：AUROC 依配對數加權還原 Same-task AUROC | 還原 | 兩個時點、14 個監控器（M1–M7 × LSTM、LR）最大差 1.1e-16 | 是 |
 
+「加總」中 AUROC 的還原檢查力道有限：within-scene 與 cross-scene 配對由同一份配對值分割而來，只要兩者正好把 same-task 配對分成兩半（不重複、不遺漏），依配對數加權還原 same-task 的 AUROC 就是代數恆等式。所以這項檢查只能抓到配對集合分割錯誤，抓不到分數本身的錯誤；分數的正確性由「重現六個 AUROC」那一項檢查。它是 A5 規定的檢查，照原文執行。
+
 「8 列」：六個數字各比一次 `complementarity/results/03_rq3_vision/auroc_main.csv`，M4 另外再比一次 `complementarity/results/03_rq3_novision/auroc_main.csv`。來源：`gate_reproduction.csv`。差距在浮點精度內，因為兩邊讀的是同一批分數檔，配對與重抽樣本也相同。
 
 被重現的六個數字（LSTM，三個 seed 平均，Within-scene = 原本的 Same-scene AUROC）：
@@ -51,7 +53,9 @@
 
 ## 3. 凍結的輸入
 
-`complementarity/results/06_pairing/run_info.json`（在任何表格產生前寫入；`gate`、`tables`、`midpoint` 每次執行前都重算 sha256，與這個檔案不符就停止）：
+`complementarity/results/06_pairing/run_info.json`（在任何表格產生前寫入；`gate`、`tables`、`midpoint` 每次執行前都重算分數檔與 `dataset.npz` 的 sha256，`b1_initial_risk.py` 在讀取前重算影像特徵檔的 sha256，與這個檔案不符就停止）：
+
+執行的 commit：`run_info.json` 是在 commit `281e951` 寫入的（下表的 git commit）。`gate`、`tables` 與 `midpoint` 是在之後的 commit 上執行的；這些後來的 commit 只改了兩件事：gate 預期的比對列數（`9feee11`，一行：9 改成正確的 8，即六個數字各一列，加上 c = 13、25 的 M4 與 `03_rq3_novision/auroc_main.csv` 再比一次的兩列），以及圖（`6b1163f` 加入 `b1_figures.py`，之後的 commit 只改圖的版面）。計算本身沒有改變。因為這個列數錯誤，第一次執行 gate 時回報 FAILED；兩次執行中所有數值差距都在浮點精度內，失敗只來自列數條件。改正列數後重跑，gate 通過。另外，`b1_initial_risk.py` 在第一批之後（commit `1c9d818`）加上了影像特徵檔的 sha256 核對；在 server A 上以 CPU 重跑後，`initial_risk.csv`、`initial_risk_models.csv`、`initial_risk_identity.csv` 與重跑前逐位元組相同，影像特徵檔的 sha256 與 `run_info.json` 的紀錄相符。
 
 | 項目 | 值 |
 |---|---|
