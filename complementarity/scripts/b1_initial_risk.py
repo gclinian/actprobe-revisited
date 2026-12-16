@@ -18,6 +18,8 @@ model 3 - model 2, model 3 - model 1 (negative = the added input lowers the loss
 as every phase-1 number (comp.pairs.boot_weights): scene bootstrap = weight w_scene on every episode of the scene;
 task bootstrap = weight m on every episode of a task drawn m times.
 Supplementary: within-scene, cross-scene and same-task AUROC of each model's risk score with comp.pairing.
+Before the image-feature file is read, its sha256 is compared with the value recorded in run_info.json by
+"b1_pairing.py freeze"; the script stops if they differ.
 
   source complementarity/env.sh; export CUDA_VISIBLE_DEVICES=""
   nice -n 10 $COMP_PY -B complementarity/scripts/b1_initial_risk.py
@@ -31,6 +33,7 @@ import os
 for _v in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
     os.environ.setdefault(_v, "4")
 
+import hashlib
 import json
 import time
 from pathlib import Path
@@ -91,9 +94,32 @@ def weighted_dist(x: np.ndarray, cell: np.ndarray, W: np.ndarray) -> np.ndarray:
     return (s @ W.T) / (W @ n)[None, :]
 
 
+VIS_KEY = "vis_dinov3_vitb16.npy (initial-risk check)"   # key written by b1_pairing.py freeze
+
+
+def sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for b in iter(lambda: f.read(1 << 22), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def check_vis_frozen(vis: Path) -> str:
+    """The image-feature file must be the one recorded in run_info.json at freeze time; stop otherwise."""
+    ri = json.loads((out_dir() / "run_info.json").read_text())
+    rec = ri["sha256"][VIS_KEY]
+    got = sha256(vis)
+    assert got == rec, f"input changed since freeze: {vis.name} sha256 {got} != recorded {rec}"
+    print(f"sha256 of {vis.name} matches run_info.json: {got}")
+    return got
+
+
 def main():
     t0 = time.time()
-    d = RD.load_dataset(vis=RD.vis_path("dinov3_vitb16"), mmap_vis=True)
+    vis = RD.vis_path("dinov3_vitb16")
+    check_vis_frozen(vis)                              # before the file is read
+    d = RD.load_dataset(vis=vis, mmap_vis=True)
     P0 = np.asarray(d.P[:, 0, :], np.float32)
     V0 = np.asarray(d.V[:, 0, :], np.float32)
     assert np.isfinite(P0).all() and np.isfinite(V0).all()
