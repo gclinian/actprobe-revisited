@@ -1,6 +1,8 @@
 # 查核：P2-index（結果索引、三份 README、最後的 minor 修正）
 
-**結論：工作項目本身的內容正確，但有一項 major 留著：`05_audit/p2_fixes.md` 第 27 行仍有被要求移除的 8 碼 GPU UUID 前綴。** 這一行不在工作者可以修改的檔案範圍內，需要另外指派（只改一個 token）。其餘只有 minor。
+**結論（第二輪，2026-12-17，見第 6 節）：工作項目本身的內容正確，第一輪的 minor 1、2、4 已修正；但 major 仍未解決：`05_audit/p2_fixes.md` 第 27 行仍有被要求移除的 8 碼 GPU UUID 前綴（`origin/main` 也一樣）。** 這一行不在工作者可以修改的檔案範圍內，需要另外指派（只改一個 token）。在它修正之前，這個工作項目不算通過。
+
+第 1 到 5 節是第一輪查核的紀錄。
 
 查核對象：commit `06573d1`（`p2_summary.py`）與 `19217fc`（索引、README、重新產生的表、五份文件的小修正）。我沒有修改這兩個 commit 的任何檔案，只寫了這份筆記。
 
@@ -43,3 +45,18 @@
 2. `complementarity/README.md` 的重跑順序是摘要版，少了幾個指令（`negctl_extra` 的訓練與評分、`ou_eval.py negdiag`、`atyp`、`p5_labels.py selftest`）。它寫明完整指令在各文件中，而且沒有寫出不存在的選項。
 3. `p2_summary.py` 寫的 PDF 帶 `/CreationDate`，重跑無法逐位元重現（工作者已提出）。
 4. 索引的查核紀錄表不含這份 `p2_index.md`（它寫在之後）。
+
+## 6. 第二輪查核（commit `2fb371e` 之後）
+
+查核對象：工作者的修正 commit `2fb371e`，並以自己的程式重新做第 1 到 4 節的主要檢查。我沒有修改工作者的任何檔案，也沒有執行訓練。
+
+- **修正內容**：`docs/experiments/README.md` 的「單位」一句改為列出表中各種列（同場景差值為主，另有跨場景差值、D、uᶠ、uᴿ 的 AUROC 水準、`B-log-3m2` 的 log loss 差值），與表中各列相符；查核紀錄表加上本檔。`complementarity/README.md` 的重跑順序註明是摘要版，並補上 `ou_run.py train --run negctl_extra ... --shuffle-labels`、`ou_eval.py scores` / `negctl --run negctl_extra`、`negdiag`、`atyp`、`p5_labels.py selftest`。這些子指令與選項都在 `ou_run.py`、`ou_eval.py`（`cmd` 的 choices 含 `negdiag`、`atyp`、`m4check`）、`p5_labels.py`（choices 含 `selftest`）的 argparse 中，也與 `07_one_update/results.md` 第 10 節的指令一致（seed 3–12）。第一輪的 minor 1、2、4 已解決；minor 3（PDF 的 `/CreationDate`）照工作者所說留到之後。
+- **數字**：我用程式讀 `official_table.csv`（260 列），重新核對索引表 14 列與說明中引用的 21 個 `id`（含 `A-25-st-M7mM6`、`A-25-cr-M7mM4`、`A-13-Dr`、`A-25-Dr`、`D-25-last`、`D-B7-iii-diff`）：0–1 數字由 `point`、`lo95`、`hi95` 取三位小數後全部相同，配對數 / 場景數相同，判讀欄與 `reading` 一致。`README.md` 的 points 數字與 `_pts` 欄相同；六個 SmolVLA LSTM 的 M6 − M4 列沒有一列是 improves；aligned 時點（26、50）的 `F-sbs-*` 六列中五列 replicates，與「five of six」相符。
+- **措辭**：ΔUpdate 每次先寫暫不判定；事後補記的讀法只在一處說明內容並標為事後，且寫出兩種讀法都不支持改善；沒有單獨寫排除 3 點以上增益；π0.5 寫明重現的定義、低檢定力與「不能說兩個 Policy 的結果相同」；沒有「影像有用 / 沒有用」或定位失誤時間的說法；未預先約定的項目都有標示。
+- **連結**：我的程式檢查了七個相關檔案（三份 README、summary.md、08 results.md、07 alignment_and_controls.md、p2_x2c_diagnosis.md）中的 132 個相對連結，全部存在；交付項目表中以反引號寫出的 40 多個檔案與目錄也都存在。
+- **B 部分**：以 git 取出 `c39e80c`（修改前）與目前的 `official_table.csv` 逐欄比較：260 列、欄名與 `id` 順序相同，只有 `note` 欄在 28 列不同（`A-13-D`、`A-25-D`、`A-13-Dr`、`A-25-Dr` 與 24 個 `D-diag-*` 列）。四個 D 列的 note 寫出的配對數相加等於 `n_pairs`（1,190 + 26,062、815 + 15,713、1,190 + 6,638、815 + 3,501）。`run_info.json` 只改了 `script_sha256`，等於目前 `p2_summary.py` 的 sha256。`headline.md`、`tables.md`、values 檔與 `complementarity/figures/09_phase2_summary/` 自 `c39e80c` 起沒有任何改變。summary.md 中 303 列表格與產生的表逐字相同，其餘是手寫說明表。六項修正（`inventory.json` 的 `n_success` 1,359、`n_fail` 141；「以及包含它們的 same-task」；Visual Swap 改用第一階段說法；「沒有訂通過標準」；「最佳 epoch 的中位數是 1」，`C-25-M6/M7-bestepoch` 為 1、M4 為 7；08 的日期註記；07 的一句與 diagnosis.md 一致；p2_x2c_diagnosis.md 的前綴已刪）都在。
+- **執行時的決定**：與追加約定 B3（主要損失與 U-last）、更動紀錄 2（c′ = 2c、2c − 1 為敏感度）、更動紀錄 3（排查、預測先提交、B7 未通過後仍做 π0.5，標為結果已知之後）、更動紀錄 4 與 5 補充 1–3 的文字一致。
+- **私人資訊**：我對所有追蹤檔案搜尋 `GPU-` 加 4 個以上 hex、完整 UUID 格式、私有的 `leak_patterns.txt`、`/home/`、`/mnt/`、e-mail。
+  - **major（仍在）**：`05_audit/p2_fixes.md` 第 27 行的 8 碼 GPU UUID 前綴，`git fetch` 之後的 `origin/main` 也還在。需要該檔的負責人把前綴換成中性文字（例如「8 碼前綴」）後 sync。本檔沒有引用該值。
+  - 其他命中：`audit/` 中的 `GPU-0000…`、`GPU-1111…` 是占位字串。`leak_patterns.txt` 的一條通用樣式在 `wam/` 的五個舊檔案命中（第四部分既有的檔案，不屬於這個工作項目，也不是主機名稱或使用者名稱），只記錄不處理。
+  - 三個總結圖 PDF 的 metadata 只有 Matplotlib 的 Creator / Producer；工作者的檔案都小於 3 MB。完整 UUID 仍在 git 歷史中（需要改寫歷史，不在這項工作內）。
