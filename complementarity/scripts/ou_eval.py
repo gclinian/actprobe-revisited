@@ -442,6 +442,7 @@ BRANCH = {"uF": ("fresh", "current"), "uR": ("stale", "current"), "rF": ("fresh"
           "M4 running max": ("M4 (stored phase-1)", "running max"), "M6 current": ("M6 (stored phase-1)", "current"),
           "M7 current": ("M7 (stored phase-1)", "current")}
 NOT_PRESPEC = "not pre-specified, no difference computed"
+NEG_DIAG = "not pre-specified (shuffled-label diagnostic)"
 
 
 def level_status(run, variant, c, kind, item) -> str:
@@ -452,7 +453,8 @@ def level_status(run, variant, c, kind, item) -> str:
     if variant == "lr":
         return "direction-check"
     if run.startswith("negctl"):
-        return "B7 check"
+        return ("B7 check" if run == "negctl" and kind == "within" and item in ("uF", "uR")
+                else NEG_DIAG)
     if variant == "every" and c == 25 and kind == "within" and item in ("uF", "uR"):
         return "main"
     if item in ("rF", "rR"):
@@ -462,7 +464,7 @@ def level_status(run, variant, c, kind, item) -> str:
 
 def contrast_status(run, variant, c, kind, lab) -> str:
     if run.startswith("negctl"):
-        return "B7 check"
+        return "B7 check" if run == "negctl" and kind == "within" and lab.startswith("Delta-Update") else NEG_DIAG
     if variant == "lr":
         return "direction-check"
     if variant == "every" and c == 25 and kind == "within" and lab.startswith("Delta-Update"):
@@ -550,10 +552,11 @@ def cmd_report(a):
                     for t in per_task_rows(pr, Ms[ka], Ms[kb], lab):
                         trows.append(dict(run=a.run, variant=v, c=c, pairing=kind, status=stt, **t))
             for r in calibration_rows(o["uR"], o["uF"], d.fail, d.cell_id, running):
-                lrows.append(dict(run=a.run, variant=v, c=c,
-                                  status="direction-check" if v == "lr" else "secondary", **r))
+                lrows.append(dict(run=a.run, variant=v, c=c, status=NEG_DIAG if a.run.startswith("negctl") else
+                                  "direction-check" if v == "lr" else "secondary", **r))
             for r in absdiff_rows(o["uR"], o["uF"], running):
-                xrows.append(dict(run=a.run, variant=v, c=c, status="auxiliary", **r))
+                xrows.append(dict(run=a.run, variant=v, c=c,
+                                  status=NEG_DIAG if a.run.startswith("negctl") else "auxiliary", **r))
             if v != "lr":
                 drows += donor_rows(a, v, c, d, o)
     first = ["run", "variant", "c", "branch", "pairing", "scoring", "item", "status", "point", "init_lo", "init_hi",
