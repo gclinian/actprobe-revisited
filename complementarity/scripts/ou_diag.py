@@ -352,24 +352,28 @@ def outcome(a, L, S):
 
     res = dict(status=STATUS, predictions_file=Path(a.predictions).name, criteria=pj.get("criteria"))
     b, w, gl = "diag_bern", "negctl_extra", "diag_global"
-    p1 = {}
+    p1, p2 = {}, {}
     for item in ("uR", "uF"):
         pt, lo, hi = ci(b, item)
         ptw = ci(w, item)[0]
-        tt_, tv = top_task(b, item)
+        tw, twv = top_task(w, item)                   # top task (>= 50 pairs) under the within-task permutation
+        tb, tbv = top_task(b, item)
+        md, mlo, mhi = ci(b, f"{item}: this scheme - within-task permutation")
         p1[item] = dict(point=pt, lo=lo, hi=hi, within_task_point=ptw, abs_diff_to_within_task=abs(pt - ptw),
-                        top_task=short(tt_), top_task_value=tv, focus_task_value=task_mean(b, item),
-                        lo_above_05=lo > 0.5, close=abs(pt - ptw) <= 0.03,
-                        same_task=tt_.endswith(FOCUS) and tv >= 0.62,
-                        leak_pattern=(lo <= 0.5 <= hi) and pt < 0.52)
+                        matched_diff=[md, mlo, mhi], top_task_within=short(tw), top_task_within_value=twv,
+                        top_task_bern=short(tb), top_task_bern_value=tbv, lo_above_05=lo > 0.5,
+                        close=abs(pt - ptw) <= 0.03, same_task=(tb == tw) and tbv >= 0.62,
+                        leak_pattern=(lo <= 0.5 <= hi) and pt < 0.52, matched_diff_below_0=mhi < 0)
+        pg, glo, ghi = ci(gl, item)
+        tv = task_mean(gl, item, tw.split("/")[-1])
+        p2[item] = dict(point=pg, lo=glo, hi=ghi, ci_contains_05=glo <= 0.5 <= ghi, top_task_within=short(tw),
+                        that_task_value_global=tv, that_task_not_high=tv <= 0.60)
     p1_held = all(v["lo_above_05"] and v["close"] and v["same_task"] for v in p1.values())
-    leak = all(v["leak_pattern"] for v in p1.values()) and all(ci(w, i)[0] >= 0.55 for i in ("uR", "uF"))
-    p2 = {}
-    for item in ("uR", "uF"):
-        pt, lo, hi = ci(gl, item)
-        p2[item] = dict(point=pt, lo=lo, hi=hi, ci_contains_05=lo <= 0.5 <= hi, focus_task_value=task_mean(gl, item),
-                        focus_task_not_high=task_mean(gl, item) <= 0.60)
-    p2_held = all(v["ci_contains_05"] and v["focus_task_not_high"] for v in p2.values())
+    within_high = all(ci(w, i)[0] >= 0.55 for i in ("uR", "uF"))
+    leak_full = all(v["leak_pattern"] for v in p1.values()) and within_high
+    leak_partial = all(v["matched_diff_below_0"] for v in p1.values())
+    leak = bool(leak_full or leak_partial)
+    p2_held = all(v["ci_contains_05"] and v["that_task_not_high"] for v in p2.values())
     p3 = {}
     for run in (b, gl):
         pt, lo, hi = ci(run, "uF - uR")
@@ -379,12 +383,13 @@ def outcome(a, L, S):
         h = "no"
     elif p1_held and p2_held and p3_held:
         h = "yes"
-    elif p1_held or any(v["lo_above_05"] for v in p1.values()):
+    elif p1_held:
         h = "partly"
     else:
-        h = "no"
+        h = "not established (P1 neither held nor showed the leak pattern)"
     res.update(P1=dict(held=bool(p1_held), detail=p1), P2=dict(held=bool(p2_held), detail=p2),
-               P3=dict(held=bool(p3_held), detail=p3), leak_suspected=bool(leak), H=h)
+               P3=dict(held=bool(p3_held), detail=p3), leak_full_pattern=bool(leak_full),
+               leak_partial_pattern=bool(leak_partial), leak_suspected=leak, H=h)
     (out / "diag_predictions_outcome.json").write_text(json.dumps(res, indent=1, default=lambda x: bool(x)
                                                        if isinstance(x, np.bool_) else str(x)))
     print(json.dumps(res, indent=1, default=str))

@@ -1,0 +1,39 @@
+{
+ "title": "X2c: diagnosis of the failed B7 shuffled-label check of the one-update monitor U (phase 2, EXPLORATORY)",
+ "status": "not pre-specified; diagnosis after the result. Changes no pre-specified reading: Delta-Update stays 'not judged' (addendum B9).",
+ "written_at": "2026-12-16 23:30 (UTC+8), before any model of the runs diag_bern or diag_global was trained",
+ "verified_observations_before_predictions": {
+  "source": "diag_observe_per_task.csv, diag_observe_levels.csv, diag_observe_percall.csv, diag_task_rates.csv, diag_observe_motion.json (ou_diag.py observe, stored scores of negctl and negctl_extra only)",
+  "obs1_uR": "within-task permutation, seeds 3-12, uR: LR2 soup + tomato sauce (fail 0.62, 140 pairs) seed mean 0.754, 9 of 10 seeds >= 0.62; LR2 cream cheese + butter (fail 0.14, 71 pairs) 0.420; the other 8 tasks 0.491-0.577. Confirmed for uR.",
+  "obs1_uF": "for uF the excess is NOT concentrated in that task: LR1 soup + cream cheese (fail 0.35, 143 pairs) 0.699 (9 of 10 seeds >= 0.62), K3 moka pot (20 pairs) 0.695, LR2 soup + tomato sauce 0.597. The orchestrator's observation (1) holds for uR only.",
+  "obs2": "task failure rates (3,000 episodes) 0.037-0.620; overall 0.319; among episodes still running at call 25: 0.484. Confirmed.",
+  "obs3": "within the 815 c = 25 pairs the failing replicate has the shorter end-effector path over calls 0..24 in 71.3 % and the smaller motion over the last five calls (five intervals ending at call 24) in 73.4 % of the pairs. Confirmed."
+ },
+ "design": {
+  "runs": {
+   "diag_bern": "label mode bernoulli_task",
+   "diag_global": "label mode shuffle_global"
+  },
+  "like_negctl_extra": "variant every, c = 25, folds 0-4 of rq3/splits.json, grid lr {1e-3, 3e-4} x wd {1e-4, 1e-2} selected by validation loss, training seeds 3-12 with label seed = training seed, 200 models per run; test labels NaN",
+  "bernoulli_task": "label ~ Bernoulli(p_task) independently per fit (train + val) episode, p_task = failure rate of the task among the fit episodes of the fold, default_rng([20261218, fold, seed]); the drawing function receives no outcome (comp.one_update.draw_bernoulli_labels)",
+  "shuffle_global": "labels permuted across all fit episodes of the fold regardless of task, default_rng([20261219, fold, seed])",
+  "comparison": "within-task permutation = run negctl_extra (seeds 3-12); scoring and pairs identical to the pre-specified check (current score at call 24, 815 pairs / 151 scenes, 95 % scene interval)"
+ },
+ "hypothesis_H": "the within-task permutation keeps the between-task differences in failure rate in the training labels; the model can learn any input feature that predicts the task-level failure rate, and such features also differ between the replicates of one scene in a way related to the outcome. Under H no true episode label is needed for the excess.",
+ "predictions": {
+  "P1": "truth-free Bernoulli labels: the same-scene AUROC of uR and uF at c = 25 stays above 0.5, close to the within-task permutation value (seeds 3-12: uR 0.555, uF 0.554), and is concentrated in the same task as under the within-task permutation.",
+  "P2": "global permutation: the 95 % interval of the same-scene AUROC of uR and of uF at c = 25 contains 0.5, and the task that was high under the within-task permutation is no longer high.",
+  "P3": "in both controls the 95 % interval of uF - uR contains 0."
+ },
+ "criteria": {
+  "P1_held": "for BOTH uR and uF under diag_bern: (a) 95 % scene-interval lower end > 0.5; (b) |point - within-task point (negctl_extra)| <= 0.03; (c) the top task by seed-mean per-task AUROC among the tasks with >= 50 pairs is the same task as under negctl_extra for that branch (uR: LR2 soup + tomato sauce; uF: LR1 soup + cream cheese) and its seed mean is >= 0.62",
+  "leak_full_pattern": "for BOTH uR and uF under diag_bern the 95 % interval contains 0.5 and the point is < 0.52, while the within-task points are >= 0.55",
+  "leak_partial_pattern": "for BOTH uR and uF the 95 % interval of the matched difference AUROC(diag_bern) - AUROC(negctl_extra) (same pairs, same resamples) lies entirely below 0: the true outcomes contribute to the excess",
+  "leak_suspected": "leak_full_pattern OR leak_partial_pattern; then stop and report where a leak could be",
+  "P2_held": "for BOTH uR and uF under diag_global: the 95 % interval contains 0.5, AND the seed-mean per-task AUROC of the branch's top task under negctl_extra (uR: LR2 soup + tomato sauce; uF: LR1 soup + cream cheese) is <= 0.60",
+  "P3_held": "the 95 % interval of uF - uR contains 0 under diag_bern AND under diag_global",
+  "H": "leak suspected -> 'no'; P1, P2 and P3 held -> 'yes'; P1 held but P2 or P3 not -> 'partly' (what remains unexplained is reported, no story); P1 neither held nor showed a leak pattern -> 'not established'",
+  "interval": "95 % percentile interval, 2,000 resamples of scenes within task (comp.pairs, seed 20261118), pair values of the 10 seeds averaged per pair; the range over seeds is reported next to every interval but is not part of the criteria",
+  "evaluation_code": "complementarity/scripts/ou_diag.py compare (function outcome), commit with this file"
+ }
+}
