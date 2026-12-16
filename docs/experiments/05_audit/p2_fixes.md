@@ -24,7 +24,7 @@
 - `label_fingerprints.csv`：我從 git 取出修改前後兩版，逐列比較。兩版都是 721 行（含表頭）、表頭相同、每列 14 欄；除了 `gpu_uuid` 之外，**720 列中沒有任何一列有任何欄位不同**（字串層級比較）。`gpu_uuid` 修改前有 360 列有值（`neg_bern` 180 列、`neg_global` 180 列，全部是同一個值），修改後 0 列有值。
 - server 上 `$COMP_WORK/out/08_second_policy/label_fingerprints.csv` 已被工作者覆寫為清空版，md5 與追蹤的檔案相同，所以之後 `fetch_results.sh` 不會把 UUID 帶回來。server 上 06、07、08 三個 out 目錄都沒有完整 UUID。
 - `p5_labels.py`：不再讀取 uuid，log、模型 meta 與 fingerprints 都不寫；`gpu_uuid` 欄保留但填空。可以編譯。`complementarity/scripts`、`src`、`tools` 中已沒有其他寫 uuid 的地方。
-- **我自己的洩漏搜尋**：範圍是 `git diff --name-only ea90641..HEAD` 與工作要求列舉的目錄（06_pairing、07_one_update、08_second_policy、05_audit/p2_*、ou_*、p5_*、b1_*、one_update.py、p5_data.py、pairing.py、三個 results 目錄、figures）的聯集，共 210 個檔案。(a) 私有的 `leak_patterns.txt`（9 條）：0 個檔案命中。(b) 我自己的通用模式（絕對路徑 `/home/`、`/mnt/` 等、e-mail、`GPU-` 加 8 個以上 hex、完整 UUID、PCI bus id、使用者名稱）：只有 `05_audit/p2_x2c_diagnosis.md` 第 118 行的 `GPU-88f40f8b…`（8 碼前綴，不是完整 UUID；不是工作者的檔案，工作者已列為待處理）。(c) 42 個 PNG/PDF（PDF 先解壓 stream）：只有 3 個第一階段 PNG 的壓縮位元組偶然像 `@x.yy`，不是文字。
+- **我自己的洩漏搜尋**：範圍是 `git diff --name-only ea90641..HEAD` 與工作要求列舉的目錄（06_pairing、07_one_update、08_second_policy、05_audit/p2_*、ou_*、p5_*、b1_*、one_update.py、p5_data.py、pairing.py、三個 results 目錄、figures）的聯集，共 210 個檔案。(a) 私有的 `leak_patterns.txt`（9 條）：0 個檔案命中。(b) 我自己的通用模式（絕對路徑 `/home/`、`/mnt/` 等、e-mail、`GPU-` 加 8 個以上 hex、完整 UUID、PCI bus id、使用者名稱）：只有 `05_audit/p2_x2c_diagnosis.md` 第 118 行的 GPU uuid 的 8 碼前綴（8 碼前綴，不是完整 UUID；不是工作者的檔案，工作者已列為待處理）。(c) 42 個 PNG/PDF（PDF 先解壓 stream）：只有 3 個第一階段 PNG 的壓縮位元組偶然像 `@x.yy`，不是文字。
 
 ## 4. 第 5 點：數字
 
