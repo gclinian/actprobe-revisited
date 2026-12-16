@@ -899,6 +899,18 @@ def cmd_summary(a):
             add(f"logistic regression, c = {c}, within", r.iloc[0].point, int(r.iloc[0].n_pairs))
     D = pd.DataFrame(rows)
     D.to_csv(out / "one_update_direction.csv", index=False)
+    # per-seed table: AUROC levels (seed s) and contrasts (seed s of A minus seed s of B), LSTM variants
+    A_ = pd.read_csv(out / "one_update_scores.csv")
+    ps = []
+    for r in A_[A_.variant != "lr"].itertuples():
+        for i in range(3):
+            ps.append(dict(variant=r.variant, c=r.c, pairing=r.pairing, item=r.item, kind="AUROC", status=r.status,
+                           seed=i, value=getattr(r, f"seed{i}")))
+    for r in C[C.variant != "lr"].itertuples():
+        for i in range(3):
+            ps.append(dict(variant=r.variant, c=r.c, pairing=r.pairing, item=r.item, kind="difference (same seed)",
+                           status=r.status, seed=i, value=getattr(r, f"paired_seed{i}")))
+    pd.DataFrame(ps).to_csv(out / "one_update_per_seed.csv", index=False)
     print(D.to_string())
     # grid choices, best epochs, training time
     gr, tt = [], []
