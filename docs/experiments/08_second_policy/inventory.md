@@ -11,7 +11,7 @@
 | 條件 | 門檻 | 實測 | 判定 | 來源 |
 |---|---|---|---|---|
 | (1) 配對數 | 對齊後的主時點 ≥ 100 對、≥ 50 個場景 | 主時點 c = 13 對齊為 π0.5 的 c′ = 26：**158 對、79 個場景、10 個任務**。次要時點 c = 25（c′ = 50）：127 對、69 個場景、9 個任務 | 成立 | `inventory.json`（`pi05_pairs`） |
-| (2) 20 筆試跑的影像完全重現 | 依第一階段的規則：settle 後狀態逐位元相同、不需錨定、重播 qpos 差 ≤ 1e-6 | **20 / 20 筆精確重播**（settle 差 0.0、錨定 0 次、qpos 最大差 1.19e-7）。另外用 π0.5 自己重算紀錄中的影像嵌入：199 次呼叫中 198 次逐位元相同，剩下 1 次的差距落在渲染雜訊的範圍內（見第 5 節） | 成立（附註見第 5 節） | `replay_state_serverA.json`、`replay_render_serverA_gpu1.json`、`emb_check_*.json` |
+| (2) 20 筆試跑的影像完全重現 | 依第一階段的規則：settle 後狀態逐位元相同、不需錨定、重播 qpos 差 ≤ 1e-6 | **20 / 20 筆精確重播**（settle 差 0.0、錨定 0 次、qpos 最大差 1.19e-7）。另外用 π0.5 自己重算紀錄中的影像嵌入：只用一次渲染的影像時，199 次呼叫中 197 次逐位元相同；不同的 2 次改用另一次渲染的影像後，其中 1 次逐位元相同。剩下 1 次的影像嵌入差距小於負對照（見第 5 節） | 成立（附註見第 5 節） | `replay_state_serverA.json`、`replay_render_serverA_gpu1.json`、`emb_check_*.json` |
 | (3) 需要的欄位齊全 | M4、M6、M7 與重播所需欄位都存在 | 全部存在，格式與 SmolVLA 的 episode 檔相同（第 4 節） | 成立 | 第 4 節；`inventory.json`（`per_episode_checks`） |
 | (4) 推估總時間 | ≤ 6 小時 | 計算約 1.5 小時（還原與編碼約 25 分鐘、訓練約 20 分鐘，其餘為建資料與評估）；加上改寫程式、自我測試與獨立查核，估計合計約 3.5–4.5 小時 | 成立（含人工估計，見第 6 節） | 第 6 節 |
 
@@ -32,7 +32,7 @@
 | c、c′ | SmolVLA 的 cutoff c 與對齊後的 π0.5 cutoff c′：使用第 0 到第 c′−1 次 Policy Call |
 | 有效配對 | 同一場景中的（一次失敗, 一次成功），成功那次在 cutoff 時仍在執行（`n_calls ≥ c′`）。與 `comp.pairs.build_pairs` 相同的規則 |
 | 精確重播 | 第一階段 `render_frames.py` 的規則：10 個 settle step 後的狀態與 float64 紀錄逐位元相同、全程不需錨定、重播 qpos 與紀錄差 ≤ 1e-6 |
-| server A | parts 1-3 的 rollout 主機（SmolVLA 與 π0.5 都在它的 GPU 1 上跑，π0.5 的 `episodes.jsonl` 記錄 1,500 筆都在 GPU 1） |
+| server A、B、C、D | 四台 server，依 `hosts.env` 中 `GPU_HOSTS` 的順序（第二階段的共同標記）。server B 是 parts 1-3 的 rollout 主機（SmolVLA 與 π0.5 都在它的 GPU 1 上跑，π0.5 的 `episodes.jsonl` 記錄 1,500 筆都在 GPU 1；它的 GPU 0 有故障，永遠不用）；server D 無法逐位元重現物理模擬。結果檔名中的 `serverA` 是本文件初版沿用 `01_rendering/pilot.md` 的舊標記，指的是 server B；檔名不改，以免查核筆記的引用失效 |
 
 所有檔案在 `complementarity/results/08_second_policy/`，由 `complementarity/scripts/p5_inventory.py`、`p5_replay_pilot.py`、`p5_emb_check.py` 產生。資料只讀自 parts 1-3 run 目錄的 `data/pi05_nominal/campaign6_valid`（π0.5）與 `data/smolvla_nominal/campaign1_valid`、`campaign2_valid`（SmolVLA，用來比對場景）。
 
@@ -148,18 +148,18 @@ A 的維度：兩個 Policy 都是 50 × 7 = 350（`rq3_data.A_DIM = 350`），P
 
 ## 5. 影像還原試跑（20 筆）
 
-**試跑集合**（在看任何重播結果之前固定，`p5_replay_pilot.pilot_set`）：每個任務取 init 最小、且三筆重複試驗兼有成功與失敗的場景，取其中 noise seed 最小的失敗與成功各一筆，共 20 筆（10 筆失敗、10 筆成功）。全部在 server A 上執行（第一階段確認能逐位元重現物理模擬的主機；也是 π0.5 rollout 的主機與 GPU）。沒有修改 `comp/render.py` 或 `render_frames.py`，只從自己的程式呼叫。
+**試跑集合**（在看任何重播結果之前固定，`p5_replay_pilot.pilot_set`）：每個任務取 init 最小、且三筆重複試驗兼有成功與失敗的場景，取其中 noise seed 最小的失敗與成功各一筆，共 20 筆（10 筆失敗、10 筆成功）。全部在 server B 上執行（第一階段確認能逐位元重現物理模擬的主機；也是 π0.5 rollout 的主機與 GPU）。沒有修改 `comp/render.py` 或 `render_frames.py`，只從自己的程式呼叫。
 
 | 檢查 | 設定 | 結果 | 來源 |
 |---|---|---|---|
-| 主機自我檢查（`render_frames.host_selftest`，SmolVLA 試跑 episode） | server A，只用 CPU | 精確（settle 差 0.0、錨定 0、qpos 差 1.18e-7） | `replay_state_serverA.json` |
+| 主機自我檢查（`render_frames.host_selftest`，SmolVLA 試跑 episode） | server B，只用 CPU | 精確（settle 差 0.0、錨定 0、qpos 差 1.18e-7） | `replay_state_serverA.json` |
 | 整段重播，只用 CPU（全部呼叫，1,598 次呼叫、7,890 步） | 精確重播的規則 | **20 / 20 精確**：settle 差 0.0、錨定 0 次、qpos 最大差 1.19e-7 | `replay_state_serverA.json`、`.csv` |
 | Proprioception 對上 `call_state` | ≤ 1e-4 | 20 / 20；位置最大差 5.96e-8 m、夾爪 1.86e-9 | 同上 |
 | 觀測取樣的子步 | — | 全部在第 24 個子步（與 SmolVLA 相同） | 同上 |
-| 帶相機重播（第 0–49 次呼叫，共 989 次） | server A, GPU 1，EGL，8 個 worker | 20 / 20 精確；18.7 秒，52.9 calls/s；影像檔 145.5 MB | `replay_render_serverA_gpu1.json` |
+| 帶相機重播（第 0–49 次呼叫，共 989 次） | server B, GPU 1，EGL，8 個 worker | 20 / 20 精確；18.7 秒，52.9 calls/s；影像檔 145.5 MB | `replay_render_serverA_gpu1.json` |
 | 同一張 GPU 再算一次 | 兩次的影像檔比較 | 最大差 1 個灰階，只在 2 次呼叫的 wrist 影像（2 與 6 個像素；全部像素的 2.1e-8） | `render_repeat_serverA_gpu1.json` |
 
-**直接檢查「還原的影像就是 Policy 看到的影像」**（SmolVLA 的 rollout 沒有存任何影像衍生量，第一階段做不到這一步）：π0.5 的紀錄中有每次呼叫的 `emb`（PaliGemma prefix 中 agent-view 影像 token、wrist 影像 token、指令 token、全部語言 token 各自的平均）與執行的 chunk。這兩者由兩張影像、Proprioception 與指令決定（chunk 另外依賴 episode 的 noise generator）。`p5_emb_check.py` 把還原的影像、紀錄的 `call_state` 與指令送進同一個 scorer（`vlafd.policy.Pi05Scorer`，lean 設定，只 import、不修改），在同一張 GPU（server A, GPU 1，RTX 3090）上重算，與紀錄比較。每筆 episode 檢查第 0、5、…、45 次呼叫（generator 照 rollout 每次呼叫前進一次）。
+**直接檢查「還原的影像就是 Policy 看到的影像」**（SmolVLA 的 rollout 沒有存任何影像衍生量，第一階段做不到這一步）：π0.5 的紀錄中有每次呼叫的 `emb`（PaliGemma prefix 中 agent-view 影像 token、wrist 影像 token、指令 token、全部語言 token 各自的平均）與執行的 chunk。這兩者由兩張影像、Proprioception 與指令決定（chunk 另外依賴 episode 的 noise generator）。`p5_emb_check.py` 把還原的影像、紀錄的 `call_state` 與指令送進同一個 scorer（`vlafd.policy.Pi05Scorer`，lean 設定，只 import、不修改），在同一張 GPU（server B, GPU 1，RTX 3090）上重算，與紀錄比較。每筆 episode 檢查第 0、5、…、45 次呼叫（generator 照 rollout 每次呼叫前進一次）。
 
 | 比較 | 呼叫數 | `emb` 逐位元相同 | chunk 完全相同 | 最大差（agent / wrist emb；chunk） | 來源 |
 |---|---|---|---|---|---|
@@ -167,7 +167,18 @@ A 的維度：兩個 Policy 都是 50 × 7 = 350（`rq3_data.A_DIM = 350`），P
 | 上面 2 次不同的呼叫，改用第一次重播的影像 | 2 | 1 | 1 | 0.16 / 0.20；0.0029（剩下的 1 次） | `emb_check_serverA_gpu1_run1frames_2calls.json`、`.csv` |
 | 負對照：第 5 次呼叫改餵第 6 次的影像 | 20 | 0 | 0 | 最小差 0.50 / 0.51；chunk 最小差 0.19 | `emb_check_serverA_gpu1.json` |
 
-解讀：197 / 199 次呼叫逐位元相同；不同的 2 次正好是兩次渲染之間相差 1 個灰階的那 2 次呼叫。其中一次改用第一次渲染的影像後逐位元相同，所以以第一次渲染的影像計是 198 / 199。剩下的 1 次（任務 3，init 25，seed 1，第 20 次呼叫）兩次渲染都不完全相同，差距（emb 最多 0.36、chunk 0.0029）小於負對照的最小差（0.50、0.19）。這與第一階段定義的渲染雜訊（最大差 ≤ 2 個灰階、只在極少數像素）一致，但也可能來自 bf16 推論的非決定性，這裡無法區分。
+解讀：以單一一次渲染（第二次）的影像計，199 次呼叫中 197 次逐位元相同；不同的 2 次正好是兩次渲染之間相差 1 個灰階的那 2 次呼叫。這 2 次改用第一次渲染的影像重算，其中 1 次逐位元相同（2 次中 1 次）。這是從兩次渲染中各取對自己有利的一次，所以不寫成「198 / 199」；第一次渲染的影像只補算了這 2 次，沒有完整的 199 次。
+
+剩下的 1 次（任務 3，init 25，seed 1，第 20 次呼叫）兩次渲染都不完全相同。比較同一個量（來源：兩個 `emb_check_*.csv` 的同一列與負對照的 20 列）：
+
+| 量 | 第一次渲染 | 第二次渲染 | 負對照的最小值（20 次） |
+|---|---:|---:|---:|
+| agent-view 影像 token 的 `emb` 最大差 | 0.16 | 0.078 | 0.50 |
+| wrist 影像 token 的 `emb` 最大差 | 0.20 | 0.096 | 0.51 |
+| 全部語言 token 的 `emb` 最大差 | 0.36 | 0.18 | 0.36 |
+| 執行的 chunk 最大差 | 0.0029 | 0.0029 | 0.19 |
+
+兩個影像 token 的差與 chunk 的差都遠小於負對照的最小值；語言 token 的差在第一次渲染時（0.363）與負對照的最小值（0.362）同樣大小，第二次渲染時約為一半。（本文件初版把這次呼叫的語言 token 差 0.36 拿去和負對照的影像 token 差 0.50 比較，比的不是同一個量，已更正。）影像 token 的差與第一階段定義的渲染雜訊（最大差 ≤ 2 個灰階、只在極少數像素）一致，但也可能來自 bf16 推論的非決定性，這裡無法區分。
 
 **對條件 (2) 的判定**：依第一階段的操作定義（精確重播，影像差在渲染雜訊以內），20 / 20 筆成立。若把「完全重現」解讀成「每一次呼叫的影像都逐位元等於 Policy 當時的輸入」，已檢查的 199 次中有 1 次無法證明，原因是渲染器本身每次執行有 1 個灰階的雜訊（第一階段 SmolVLA 的影像也有同樣的雜訊）。我依第一階段的定義判為成立，並把這一點列在這裡。只檢查了每 5 次呼叫中的 1 次（989 次中的 199 次）。
 
@@ -177,7 +188,7 @@ A 的維度：兩個 Policy 都是 50 × 7 = 350（`rq3_data.A_DIM = 350`），P
 
 | 步驟 | 第一階段實測 | π0.5 的工作量 | 估計 |
 |---|---|---|---|
-| 影像還原 | 2,900 筆、1,467 秒、47.2 calls/s（server A, GPU 1，8 個 worker；`01_rendering/full_render.md`） | 每筆到 c′ = 50 為止：70,765 次呼叫（SmolVLA 為 71,570） | 約 25 分鐘（試跑 52.9 calls/s） |
+| 影像還原 | 2,900 筆、1,467 秒、47.2 calls/s（server B, GPU 1，8 個 worker；`01_rendering/full_render.md`，該文件稱為 server A） | 每筆到 c′ = 50 為止：70,765 次呼叫（SmolVLA 為 71,570） | 約 25 分鐘（試跑 52.9 calls/s） |
 | DINOv3 編碼 | 與還原同時進行，還原結束後 7 秒完成（`full_render.md`） | 同樣的影像數 | 與還原重疊，約 0–5 分鐘額外 |
 | 建資料集 | 數分鐘（CPU） | 1,500 個檔 | ≤ 10 分鐘 |
 | 訓練 M4、M6、M7（LSTM 與 LR，兩個時點、5 折、3 seed、4 組超參數） | 三組的單一模型訓練時間總和 1,453 秒（`03_rq3_vision/train_time_main.csv`）；全部七組 360 個 LSTM 與 30 個 LR 的 run 共 8.6 分鐘（4 個 worker，`run_facts.json`） | episode 數減半、序列長度加倍（50 對 25 次呼叫） | 約 10–20 分鐘 |
@@ -190,8 +201,8 @@ A 的維度：兩個 Policy 都是 50 × 7 = 350（`rq3_data.A_DIM = 350`），P
 
 ## 本次試跑的資源與檔案
 
-- GPU：每次啟動前都執行 `gpu_status.sh`，四次 PICK 都是 server A, GPU 1，照用。帶相機的重播（兩次，各約 19 秒）跑完得太快，`nvidia-smi` 的 compute 程序列表看不到它（EGL 渲染不列在 compute 程序中）；兩次 `emb` 檢查（tmux `comp-p5emb`、`comp-p5emb2`）在 `nvidia-smi` 中確認只在 GPU 1（約 9.4 GB）。
-- 只用 CPU 的步驟：盤點在 server B，整段重播在 server A，都設 `CUDA_VISIBLE_DEVICES=""`。
+- GPU：每次啟動前都執行 `gpu_status.sh`，四次 PICK 都是 server B, GPU 1，照用。帶相機的重播（兩次，各約 19 秒）跑完得太快，`nvidia-smi` 的 compute 程序列表看不到它（EGL 渲染不列在 compute 程序中）；兩次 `emb` 檢查（tmux `comp-p5emb`、`comp-p5emb2`）在 `nvidia-smi` 中確認只在 GPU 1（約 9.4 GB）。
+- 只用 CPU 的步驟：盤點在 server A，整段重播在 server B，都設 `CUDA_VISIBLE_DEVICES=""`。
 - 暫存目錄 `$COMP_WORK/pi05_probe`：278 MB（兩次重播的影像檔，預算 1 GB）。
 
 | 檔案（`complementarity/results/08_second_policy/`） | 內容 |
@@ -205,4 +216,15 @@ A 的維度：兩個 Policy 都是 50 × 7 = 350（`rq3_data.A_DIM = 350`），P
 
 ## 時間盒
 
-開始 21:49，本文件寫完約 22:10，在 60 分鐘以內。沒有在時間盒內做的事：全部 989 次呼叫的 `emb` 檢查（只做了 199 次）；在 server B、C 上帶相機還原 π0.5（第一階段也只在 server A 上比較過影像）；改寫第 4 節列出的程式。
+開始 21:49，本文件寫完約 22:10，在 60 分鐘以內。沒有在時間盒內做的事：全部 989 次呼叫的 `emb` 檢查（只做了 199 次）；在 server A、C 上帶相機還原 π0.5（第一階段也只在 server B 上比較過影像）；改寫第 4 節列出的程式。其中帶相機還原與改寫程式之後由 X3-prep 完成，見 [`data.md`](data.md)（全部 1,500 筆在 server C 上還原，試跑的 20 筆與本節 server B 的影像逐像素比較過）；`emb` 檢查仍只有這裡的 199 次。
+
+## 更正紀錄
+
+2026-12-16（X3-prep，依查核筆記 [`p2_x3_inventory.md`](../05_audit/p2_x3_inventory.md) 第 4 節的三個 minor；判定與所有數字都沒有改變）：
+
+1. 第 5 節剩下那一次呼叫：改成比較同一個量（影像 token 對影像 token、語言 token 對語言 token），加上表格。初版拿語言 token 的差 0.36 與負對照的影像 token 差 0.50 比較；同一個量比較時，影像 token 與 chunk 的差遠小於負對照，語言 token 的差（第一次渲染）與負對照的最小值相同。
+2. 不再寫「198 / 199」：改寫成「單一一次渲染 197 / 199，不同的 2 次改用另一次渲染後 2 次中 1 次逐位元相同」（開頭的條件表與第 5 節）。
+3. `emb_check_serverA_gpu1_run1frames_2calls.json` 中名稱容易誤導的欄位 `same_emb_bitexact_keys`（實際內容是檢查過的呼叫）改名為 `same_checked_keys`；`p5_emb_check.py` 同步改名，並另外輸出負對照語言 token 差的最小值。
+
+另外，server 的標記改用第二階段的共同標記（`hosts.env` 中 `GPU_HOSTS` 的順序）：初版的 server A（rollout 主機）改稱 server B，初版的 server B 改稱 server A；結果檔名不改（見「名詞」）。
+

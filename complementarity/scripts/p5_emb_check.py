@@ -110,9 +110,10 @@ def main():
                 same_emb_bitexact=int(s.emb_bitexact.sum()),
                 same_emb_agent_maxdiff=float(s.emb_agent_maxdiff.max()), same_emb_wrist_maxdiff=float(s.emb_wrist_maxdiff.max()),
                 same_chunk_maxdiff=float(s.chunk_maxdiff.max()), same_chunk_exact=int((s.chunk_maxdiff == 0).sum()),
-                same_emb_bitexact_keys=[f"{k}@{i}" for k, i in zip(s.key, s.call)] if only else None,
+                same_checked_keys=[f"{k}@{i}" for k, i in zip(s.key, s.call)] if only else None,
                 control_n=len(c), control_emb_agent_maxdiff_min=float(c.emb_agent_maxdiff.min()) if len(c) else None,
                 control_emb_wrist_maxdiff_min=float(c.emb_wrist_maxdiff.min()) if len(c) else None,
+                control_emb_lang_maxdiff_min=float(c.emb_lang_maxdiff.min()) if len(c) else None,
                 control_emb_bitexact=int(c.emb_bitexact.sum()) if len(c) else None)
     json.dump(info, open(OUT / f"emb_check_{a.tag}.json", "w"), indent=1)
     print(json.dumps(info, indent=1))
