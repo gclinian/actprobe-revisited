@@ -71,9 +71,9 @@ def fig_pairing(pc: pd.DataFrame, out: Path):
     h, l = axes[0].get_legend_handles_labels()
     h.append(Patch(color="#e6e6e6", lw=0))
     l.append("±δ = ±0.03")
-    axes[1].legend(h, l, loc="lower right", frameon=False, title="pairs (LSTM, 95% [init] CI)",
-                   title_fontsize=7)
-    fig.tight_layout()
+    fig.tight_layout(rect=(0, 0.09, 1, 1))
+    fig.legend(h, l, loc="lower center", ncol=4, frameon=False, bbox_to_anchor=(0.5, 0.0),
+               title="pairs (LSTM, seed mean, 95% [init] CI)", title_fontsize=7)
     save(fig, out, "fig_pairing")
 
 
