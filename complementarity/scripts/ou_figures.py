@@ -36,28 +36,28 @@ def main():
         return float(r.point), float(r.init_lo), float(r.init_hi), int(r.n_pairs), int(r.n_scenes)
 
     rows = [
-        ("Delta-Update (main): U-every, c = 25, within-scene", "main", g("every", 25, "within", DU)),
-        ("U-every, c = 13, within-scene", "secondary", g("every", 13, "within", DU)),
-        ("U-last, c = 25, within-scene", "secondary", g("last", 25, "within", DU)),
-        ("U-last, c = 13, within-scene", "secondary", g("last", 13, "within", DU)),
-        ("U-every, c = 25, cross-scene", "secondary", g("every", 25, "cross", DU)),
-        ("U-every, c = 25, same-task", "secondary", g("every", 25, "same_task", DU)),
-        ("running max rF - rR, c = 25", "auxiliary", g("every", 25, "within", "rF - rR (running max)")),
+        ("Delta-Update (main): every, c=25, within", "main", g("every", 25, "within", DU)),
+        ("every, c=13, within", "secondary", g("every", 13, "within", DU)),
+        ("U-last, c=25, within", "secondary", g("last", 25, "within", DU)),
+        ("U-last, c=13, within", "secondary", g("last", 13, "within", DU)),
+        ("every, c=25, cross-scene", "secondary", g("every", 25, "cross", DU)),
+        ("every, c=25, same-task", "secondary", g("every", 25, "same_task", DU)),
+        ("running max rF - rR, c=25", "auxiliary", g("every", 25, "within", "rF - rR (running max)")),
     ]
     r = N[N.item == "uF - uR shuffled"].iloc[0]
-    rows.append(("shuffled labels (B7), c = 25", "B7 check",
+    rows.append(("shuffled labels uF - uR (B7), c=25", "B7 check",
                  (float(r.point), float(r.init_lo), float(r.init_hi), int(r.n_pairs), int(r.n_scenes))))
     rows += [
-        ("fresh - M4 (same scoring), c = 25", "secondary", g("every", 25, "within", "uF - M4 current")),
-        ("stale - M4 (same scoring), c = 25", "secondary", g("every", 25, "within", "uR - M4 current")),
-        ("logistic regression, c = 25", "direction-check", g("lr", 25, "within", DU)),
+        ("uF - M4 (same scoring), c=25", "secondary", g("every", 25, "within", "uF - M4 current")),
+        ("uR - M4 (same scoring), c=25", "secondary", g("every", 25, "within", "uR - M4 current")),
+        ("logistic regression, c=25", "direction-check", g("lr", 25, "within", DU)),
     ]
     r = Dn[(Dn.variant == "every") & (Dn.c == 25)].iloc[0]
-    rows.append(("image content: donor frame - own frame, c = 25", "auxiliary",
+    rows.append(("donor frame - own frame, c=25", "auxiliary",
                  (float(r.point), float(r.init_lo), float(r.init_hi), int(r.n_pairs), int(r.n_scenes))))
 
-    plt.rcParams.update({"font.size": 8, "font.family": "DejaVu Sans"})
-    fig, ax = plt.subplots(figsize=(7.0, 4.2))
+    plt.rcParams.update({"font.size": 7, "font.family": "DejaVu Sans"})
+    fig, ax = plt.subplots(figsize=(7.0, 4.4))
     n = len(rows)
     ax.axvspan(-0.03, 0.03, color="#DDDDDD", zorder=0, lw=0)
     ax.axvline(0, color="#555555", lw=0.8, zorder=1)
@@ -66,22 +66,25 @@ def main():
         ax.plot([lo, hi], [y, y], color=COL[st], lw=2.2 if st == "main" else 1.4, zorder=2)
         ax.plot(p, y, "D" if st == "main" else "o", color=COL[st], ms=6 if st == "main" else 4.5, zorder=3)
         ax.text(1.01, y, f"{p:+.3f} [{lo:+.3f}, {hi:+.3f}]  {npairs:,} / {nsc}", transform=ax.get_yaxis_transform(),
-                va="center", fontsize=7)
+                va="center", fontsize=6.5)
     ax.set_yticks(range(n))
     ax.set_yticklabels([r[0] for r in rows][::-1])
     for t, (_, st, _) in zip(ax.get_yticklabels(), rows[::-1]):
         t.set_color(COL[st])
         if st == "main":
             t.set_fontweight("bold")
-    ax.set_xlabel("difference in AUROC (0-1 scale); bar = 95 % scene-bootstrap interval; grey band = +/- 0.03")
-    ax.text(1.01, n - 0.3, "point [95 % CI]  pairs / scenes", transform=ax.get_yaxis_transform(), fontsize=7,
+    ax.set_xlabel("difference in AUROC (0-1 scale); bar = 95 % scene-bootstrap interval; grey band = +/- 0.03",
+                  fontsize=6.5)
+    ax.text(1.01, n - 0.3, "point [95 % CI]  pairs / scenes", transform=ax.get_yaxis_transform(), fontsize=6.5,
             va="bottom", fontweight="bold")
+    ax.set_title(f"B7 shuffled-label check failed (shuffled AUROC lower ends > 0.5): B9 reading of Delta-Update = "
+                 f"not judged", fontsize=7, loc="left")
     ax.set_ylim(-0.7, n - 0.3)
     for s in ("top", "right"):
         ax.spines[s].set_visible(False)
     handles = [plt.Line2D([], [], color=COL[k], marker="o", lw=1.4, label=k) for k in COL]
-    ax.legend(handles=handles, loc="lower left", fontsize=6.5, frameon=False, ncol=1)
-    fig.subplots_adjust(left=0.36, right=0.73, top=0.97, bottom=0.11)
+    ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.12), fontsize=6.5, frameon=False, ncol=5)
+    fig.subplots_adjust(left=0.30, right=0.69, top=0.93, bottom=0.17)
     (out / "figures").mkdir(parents=True, exist_ok=True)
     fig.savefig(out / "figures" / "fig_one_update.pdf")
     fig.savefig(out / "figures" / "fig_one_update.png", dpi=200)
