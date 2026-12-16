@@ -1,0 +1,15 @@
+{
+ "n_probe_episodes": 20,
+ "n_compared": 20,
+ "n_calls_compared": 989,
+ "all_call_t_equal": true,
+ "episodes_bitidentical_both": 15,
+ "agent_maxdiff": 1,
+ "wrist_maxdiff": 1,
+ "calls_with_any_diff": 8,
+ "pixels_diff_total": 15,
+ "pixels_total": 129630208,
+ "render_noise_bound": 2,
+ "note": "probe = inventory render on server B GPU 1 (the rollout host and GPU); full = scripts/p5_render.py",
+ "within_render_noise": true
+}

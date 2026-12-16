@@ -1,0 +1,90 @@
+{
+ "episodes": 1500,
+ "with_frames": 1500,
+ "manifest_lines": 1500,
+ "error_records": 0,
+ "missing": 0,
+ "missing_by_reason": {},
+ "missing_keys": [],
+ "refused_keys": [],
+ "calls": 70765,
+ "calls_expected": 70765,
+ "frames_bytes": 10400622874,
+ "complete": true,
+ "stop": false,
+ "settle_err_max": 0.0,
+ "n_anchored_total": 0,
+ "track_qpos_err_max": 1.1920899956052722e-07,
+ "pos_err_max": 5.960343907318588e-08,
+ "grip_err_max": 1.8626251652165138e-09,
+ "rot_err_max": 1.1920726805669801e-07,
+ "sample_substeps": [
+  24
+ ],
+ "episodes_checked_in_manifest": 1500,
+ "host_runs": [
+  {
+   "time": "2026-12-16 22:27:40",
+   "server_label": "C",
+   "cuda_visible_devices": "0",
+   "smolvla": {
+    "key": "nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket|seed1|init0",
+    "settle_err": 0.0,
+    "n_anchored": 0,
+    "track_qpos_err_max": 1.1847487346727803e-07,
+    "exact": true
+   },
+   "pi05": {
+    "key": "nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket|seed1|init14",
+    "settle_err": 0.0,
+    "n_anchored": 0,
+    "track_qpos_err_max": 1.1894681817281594e-07,
+    "pos_err_max": 2.946265609260479e-08,
+    "exact": true
+   },
+   "exact": true
+  },
+  {
+   "time": "2026-12-16 22:30:05",
+   "server_label": "C",
+   "cuda_visible_devices": "0",
+   "smolvla": {
+    "key": "nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket|seed1|init0",
+    "settle_err": 0.0,
+    "n_anchored": 0,
+    "track_qpos_err_max": 1.1847487346727803e-07,
+    "exact": true
+   },
+   "pi05": {
+    "key": "nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket|seed1|init14",
+    "settle_err": 0.0,
+    "n_anchored": 0,
+    "track_qpos_err_max": 1.1894681817281594e-07,
+    "pos_err_max": 2.946265609260479e-08,
+    "exact": true
+   },
+   "exact": true
+  },
+  {
+   "time": "2026-12-16 22:31:00",
+   "server_label": "C",
+   "cuda_visible_devices": "0",
+   "smolvla": {
+    "key": "nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket|seed1|init0",
+    "settle_err": 0.0,
+    "n_anchored": 0,
+    "track_qpos_err_max": 1.1847487346727803e-07,
+    "exact": true
+   },
+   "pi05": {
+    "key": "nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket|seed1|init14",
+    "settle_err": 0.0,
+    "n_anchored": 0,
+    "track_qpos_err_max": 1.1894681817281594e-07,
+    "pos_err_max": 2.946265609260479e-08,
+    "exact": true
+   },
+   "exact": true
+  }
+ ]
+}

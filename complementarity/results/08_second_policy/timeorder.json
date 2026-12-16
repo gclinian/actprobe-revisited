@@ -1,0 +1,42 @@
+{
+ "n_episodes": 40,
+ "n_calls": 2130,
+ "sample_seed": 20261216,
+ "call_t_every5": 40,
+ "replan_values": [
+  5
+ ],
+ "exec_first_k_maxdiff": 0.0004878044128417969,
+ "executed_steps_per_call": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "calls_with_k_ne5_that_are_not_the_last": 0,
+ "plan_after_k_vs_later_executed": {
+  "n_calls": 2090,
+  "n_within_1e3": 0,
+  "min_maxdiff": 0.022770985960960388,
+  "median_maxdiff": 0.5596715994179249
+ },
+ "P_pos_vs_obs_maxdiff": 0.0,
+ "P_grip_vs_obs_maxdiff": 0.0,
+ "P_rot_vs_obs_maxdiff": 2.524560773764506e-07,
+ "P_pos_vs_after_first_action_median_m": 0.006209623534232378,
+ "frames_call_t_equal": 40,
+ "feats_call_t_equal": 40,
+ "dataset_A_bitequal": 40,
+ "dataset_P_bitequal": 40,
+ "render_all_episodes": {
+  "n": 1500,
+  "pos_err_max": 5.960343907318588e-08,
+  "grip_err_max": 1.8626251652165138e-09,
+  "rot_err_max": 1.1920726805669801e-07,
+  "n_anchored_total": 0,
+  "sample_substeps": [
+   24
+  ]
+ }
+}

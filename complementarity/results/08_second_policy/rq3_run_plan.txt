@@ -1,0 +1,28 @@
+## rq3_run.py train --root <pi05/rq3> --dataset <pi05/rq3/dataset.npz> --vis <pi05/rq3/vis_dinov3_vitb16.npy> --run main --groups M4,M6,M7 --probes lstm,lr --cutoffs 26,50,25,49 --workers 4 --threads 1 --plan
+780 jobs, 0 done, 780 to do; estimated 370.0 model-minutes = 92.5 min wall with 4 workers (if the GPU keeps up)
+## rq3_run.py train --root <pi05/rq3> --dataset <pi05/rq3/dataset.npz> --vis <pi05/rq3/vis_dinov3_vitb16.npy> --run negctl_M6M7 --groups M6,M7 --probes lstm --cutoffs 26 --shuffle-labels --workers 4 --threads 1 --plan
+120 jobs, 0 done, 120 to do; estimated 60.0 model-minutes = 15.0 min wall with 4 workers (if the GPU keeps up)
+## --groups M4 --probes lstm --cutoffs 26
+60 jobs, 0 done, 60 to do; estimated 30.0 model-minutes = 7.5 min wall with 4 workers (if the GPU keeps up)
+## --groups M4 --probes lstm --cutoffs 50
+60 jobs, 0 done, 60 to do; estimated 30.0 model-minutes = 7.5 min wall with 4 workers (if the GPU keeps up)
+## --groups M4 --probes lr --cutoffs 26
+5 jobs, 0 done, 5 to do; estimated 0.8 model-minutes = 0.2 min wall with 4 workers (if the GPU keeps up)
+## --groups M4 --probes lr --cutoffs 50
+5 jobs, 0 done, 5 to do; estimated 0.8 model-minutes = 0.2 min wall with 4 workers (if the GPU keeps up)
+## --groups M6 --probes lstm --cutoffs 26
+60 jobs, 0 done, 60 to do; estimated 30.0 model-minutes = 7.5 min wall with 4 workers (if the GPU keeps up)
+## --groups M6 --probes lstm --cutoffs 50
+60 jobs, 0 done, 60 to do; estimated 30.0 model-minutes = 7.5 min wall with 4 workers (if the GPU keeps up)
+## --groups M6 --probes lr --cutoffs 26
+5 jobs, 0 done, 5 to do; estimated 0.8 model-minutes = 0.2 min wall with 4 workers (if the GPU keeps up)
+## --groups M6 --probes lr --cutoffs 50
+5 jobs, 0 done, 5 to do; estimated 0.8 model-minutes = 0.2 min wall with 4 workers (if the GPU keeps up)
+## --groups M7 --probes lstm --cutoffs 26
+60 jobs, 0 done, 60 to do; estimated 30.0 model-minutes = 7.5 min wall with 4 workers (if the GPU keeps up)
+## --groups M7 --probes lstm --cutoffs 50
+60 jobs, 0 done, 60 to do; estimated 30.0 model-minutes = 7.5 min wall with 4 workers (if the GPU keeps up)
+## --groups M7 --probes lr --cutoffs 26
+5 jobs, 0 done, 5 to do; estimated 0.8 model-minutes = 0.2 min wall with 4 workers (if the GPU keeps up)
+## --groups M7 --probes lr --cutoffs 50
+5 jobs, 0 done, 5 to do; estimated 0.8 model-minutes = 0.2 min wall with 4 workers (if the GPU keeps up)

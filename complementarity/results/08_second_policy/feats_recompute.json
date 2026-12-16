@@ -1,0 +1,13 @@
+{
+ "n_episodes": 20,
+ "calls": 917,
+ "gpu": "RTX 3090",
+ "sample_seed": 20261216,
+ "maxdiff_f16": 0.001953125,
+ "maxdiff_vs_float32": 0.0019521713256835938,
+ "episodes_all_parts_bitidentical": 0,
+ "call_t_equal": true,
+ "encoders": [
+  "dinov3_vitb16"
+ ]
+}

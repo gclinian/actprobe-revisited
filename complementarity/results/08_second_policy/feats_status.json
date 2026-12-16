@@ -1,0 +1,12 @@
+{
+ "frames_dir": "<COMP_WORK>/pi05/frames",
+ "feats_dir": "<COMP_WORK>/pi05/feats/dinov3_vitb16",
+ "frames_files": 1500,
+ "manifest_lines": 1500,
+ "frames_COMPLETE": true,
+ "features_done": 1500,
+ "features_pending": 0,
+ "feats_COMPLETE": true,
+ "episodes_with_f16_overflow": 0,
+ "STOP": false
+}

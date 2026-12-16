@@ -1,0 +1,21 @@
+{
+ "n_episodes": 1500,
+ "n_bad": 0,
+ "bad": [],
+ "calls": 70765,
+ "calls_expected": 70765,
+ "images": 141530,
+ "frames_bytes": 10400622874,
+ "manifest_episodes": 1500,
+ "settle_err_max": 0.0,
+ "n_anchored_total": 0,
+ "track_qpos_err_max": 1.1920899956052722e-07,
+ "pos_err_max": 5.960343907318588e-08,
+ "grip_err_max": 1.8626251652165138e-09,
+ "rot_err_max": 1.1920726805669801e-07,
+ "sample_substeps": [
+  24
+ ],
+ "errors_jsonl_lines": 0,
+ "pass": true
+}

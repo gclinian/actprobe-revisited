@@ -1,0 +1,136 @@
+{
+ "smoke_sec_per_epoch": 0.09832171293405387,
+ "smoke_epochs_run": 13,
+ "group_time_ratio_vs_M7": {
+  "M4": 0.7772418837497443,
+  "M6": 0.6400189710474411,
+  "M7": 1.0
+ },
+ "epochs_assumed": {
+  "M4": 20.0,
+  "M6": 12.0,
+  "M7": 12.0
+ },
+ "n_lstm_models": 840,
+ "n_lr_models": 60,
+ "lstm_model_hours_typical": 0.36526804501285925,
+ "lstm_model_hours_worst": 2.554030161168918,
+ "lr_cpu_hours": 0.20833333333333334,
+ "wall_hours_typical_4_workers": 0.29965034458654816,
+ "wall_hours_worst_4_workers": 0.8468408736255628,
+ "jobs": [
+  {
+   "run": "main",
+   "group": "M4",
+   "c": 26,
+   "n": 60,
+   "sec_per_model": 1.5283950674873126,
+   "sec_per_model_worst_100_epochs": 7.641975337436563
+  },
+  {
+   "run": "main",
+   "group": "M6",
+   "c": 26,
+   "n": 60,
+   "sec_per_model": 0.7551331385241005,
+   "sec_per_model_worst_100_epochs": 6.292776154367504
+  },
+  {
+   "run": "main",
+   "group": "M7",
+   "c": 26,
+   "n": 60,
+   "sec_per_model": 1.1798605552086463,
+   "sec_per_model_worst_100_epochs": 9.832171293405386
+  },
+  {
+   "run": "main",
+   "group": "M4",
+   "c": 50,
+   "n": 60,
+   "sec_per_model": 2.9392212836294473,
+   "sec_per_model_worst_100_epochs": 14.696106418147236
+  },
+  {
+   "run": "main",
+   "group": "M6",
+   "c": 50,
+   "n": 60,
+   "sec_per_model": 1.452179112546347,
+   "sec_per_model_worst_100_epochs": 12.101492604552892
+  },
+  {
+   "run": "main",
+   "group": "M7",
+   "c": 50,
+   "n": 60,
+   "sec_per_model": 2.268962606170474,
+   "sec_per_model_worst_100_epochs": 18.90802171808728
+  },
+  {
+   "run": "main",
+   "group": "M4",
+   "c": 25,
+   "n": 60,
+   "sec_per_model": 1.4696106418147237,
+   "sec_per_model_worst_100_epochs": 7.348053209073618
+  },
+  {
+   "run": "main",
+   "group": "M6",
+   "c": 25,
+   "n": 60,
+   "sec_per_model": 0.7260895562731735,
+   "sec_per_model_worst_100_epochs": 6.050746302276446
+  },
+  {
+   "run": "main",
+   "group": "M7",
+   "c": 25,
+   "n": 60,
+   "sec_per_model": 1.134481303085237,
+   "sec_per_model_worst_100_epochs": 9.45401085904364
+  },
+  {
+   "run": "main",
+   "group": "M4",
+   "c": 49,
+   "n": 60,
+   "sec_per_model": 2.8804368579568584,
+   "sec_per_model_worst_100_epochs": 14.402184289784293
+  },
+  {
+   "run": "main",
+   "group": "M6",
+   "c": 49,
+   "n": 60,
+   "sec_per_model": 1.42313553029542,
+   "sec_per_model_worst_100_epochs": 11.859462752461834
+  },
+  {
+   "run": "main",
+   "group": "M7",
+   "c": 49,
+   "n": 60,
+   "sec_per_model": 2.2235833540470646,
+   "sec_per_model_worst_100_epochs": 18.529861283725538
+  },
+  {
+   "run": "negctl",
+   "group": "M6",
+   "c": 26,
+   "n": 60,
+   "sec_per_model": 0.7551331385241005,
+   "sec_per_model_worst_100_epochs": 6.292776154367504
+  },
+  {
+   "run": "negctl",
+   "group": "M7",
+   "c": 26,
+   "n": 60,
+   "sec_per_model": 1.1798605552086463,
+   "sec_per_model_worst_100_epochs": 9.832171293405386
+  }
+ ],
+ "note": "estimate: time per epoch scaled by cutoff / 26 and by the phase-1 group ratio; epochs = phase-1 medians (M4 20, M6 and M7 12); worst = every model runs 100 epochs; 4 workers share one GPU"
+}
