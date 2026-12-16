@@ -205,7 +205,7 @@ def cmd_gate(a):
     cnt_ok = bool((rep.n_pairs == rep.ref_n_pairs).all() and (rep.n_scenes == rep.ref_n_cells).all())
     checks.append(dict(check="six LSTM AUROC (M4, M6, M7 x c 13, 25) and all interval end points vs phase-1 files",
                        expected=f"max |diff| < {GATE_TOL:g}", measured=f"max |diff| = {mx:.2e} over {len(rep)} rows "
-                       f"x {len(REF_COLS)} columns", passed=bool(mx < GATE_TOL and cnt_ok and len(rep) == 9)))
+                       f"x {len(REF_COLS)} columns", passed=bool(mx < GATE_TOL and cnt_ok and len(rep) == 8)))   # 6 + M4 twice (novision)
     passed = all(x["passed"] for x in checks)
     rep.to_csv(out_dir() / "gate_reproduction.csv", index=False)
     g = dict(gate="addendum A5", passed=passed, checks=checks, max_abs_diff_auroc_and_ci=mx,
