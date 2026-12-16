@@ -1,0 +1,15 @@
+{
+ "definition": "GPU time if every model of the plan runs one at a time on one GPU like the pilot",
+ "n_models_main": 240,
+ "n_models_shuffled": 60,
+ "n_models_total": 300,
+ "per_model_s_median_pilot": 3.028905987739563,
+ "per_epoch_s_max_pilot": 0.314139982064565,
+ "per_model_s_worst_case_100_epochs": 31.460163672765095,
+ "est_gpu_hours": 0.25240883231163025,
+ "est_gpu_hours_worst_case": 2.621680306063758,
+ "rule_b8_limit_gpu_hours": 8.0,
+ "rule_b8_outcome": "run the complete plan (estimate and worst case both within 8 GPU-hours)",
+ "disk_mib_per_model_pilot": 4.280038833618164,
+ "disk_gib_total_estimate": 1.2539176270365715
+}

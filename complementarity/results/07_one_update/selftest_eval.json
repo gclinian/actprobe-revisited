@@ -1,0 +1,151 @@
+{
+ "c13": {
+  "n_pairs": 1190,
+  "n_cells": 188,
+  "random_auroc_equals_comp_pairs": true,
+  "self_difference_zero": true,
+  "oracle_auroc": 1.0,
+  "const_auroc": 0.5,
+  "oracle_minus_const": 0.5,
+  "oracle_minus_const_ci": [
+   0.5,
+   0.5
+  ],
+  "tie_auroc": 0.5,
+  "ll_improvement": 0.6418538861723947,
+  "ll_expected": 0.6418538861723947,
+  "brier_improvement": 0.2475,
+  "brier_expected": 0.2475,
+  "n_running": 3000,
+  "ll_n": 3000,
+  "const_bootstrap": [
+   0.3,
+   0.3000000000000001,
+   0.3000000000000002,
+   0.2999999999999997,
+   0.30000000000000077
+  ],
+  "absdiff_median": 0.020000000000000018,
+  "verdicts": [
+   "supports: one look at the current frame improves this monitor's prediction (lower end > 0)",
+   "insufficient evidence; a practically relevant gain is still possible (interval contains 0, upper >= delta)",
+   "limited gain (< delta); only a positive gain of this size is excluded, not equivalence",
+   "limited gain (< delta) IF every B7 check passes (pending)",
+   "not judged (a B7 check failed)"
+  ],
+  "pass_": true
+ },
+ "c25": {
+  "n_pairs": 815,
+  "n_cells": 151,
+  "random_auroc_equals_comp_pairs": true,
+  "self_difference_zero": true,
+  "oracle_auroc": 1.0,
+  "const_auroc": 0.5,
+  "oracle_minus_const": 0.5,
+  "oracle_minus_const_ci": [
+   0.5,
+   0.5
+  ],
+  "tie_auroc": 0.5,
+  "ll_improvement": 0.6418538861723948,
+  "ll_expected": 0.6418538861723947,
+  "brier_improvement": 0.24750000000000003,
+  "brier_expected": 0.2475,
+  "n_running": 1976,
+  "ll_n": 1976,
+  "const_bootstrap": [
+   0.29999999999999993,
+   0.2999999999999998,
+   0.3,
+   0.2999999999999997,
+   0.30000000000000016
+  ],
+  "absdiff_median": 0.020000000000000018,
+  "verdicts": [
+   "supports: one look at the current frame improves this monitor's prediction (lower end > 0)",
+   "insufficient evidence; a practically relevant gain is still possible (interval contains 0, upper >= delta)",
+   "limited gain (< delta); only a positive gain of this size is excluded, not equivalence",
+   "limited gain (< delta) IF every B7 check passes (pending)",
+   "not judged (a B7 check failed)"
+  ],
+  "pass_": true
+ },
+ "current_scores": {
+  "uR": [
+   0.3,
+   NaN
+  ],
+  "uF": [
+   0.05,
+   NaN
+  ],
+  "rR": [
+   0.9,
+   NaN
+  ],
+  "rF": [
+   0.9,
+   NaN
+  ],
+  "c2": {
+   "uR": [
+    0.9,
+    0.4
+   ],
+   "uF": [
+    0.8,
+    0.6
+   ],
+   "rR": [
+    0.9,
+    0.5
+   ],
+   "rF": [
+    0.8,
+    0.6
+   ]
+  },
+  "pass_": true
+ },
+ "assembly": {
+  "selection_is_argmin": true,
+  "test_fold_equals_dataset_fold": true,
+  "test_fold_model_values": true,
+  "nan_where_fewer_than_c": true,
+  "pass_": true
+ },
+ "external_pairing": {
+  "available": true,
+  "c13": {
+   "n_within": 1190,
+   "n_cross": 26062,
+   "n_same_task": 27252,
+   "within_point_equals_comp_pairs": true,
+   "within_init_ci_equals_comp_pairs": true,
+   "cross_auroc_random": 0.4922108817435347,
+   "cross_self_difference": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "pass_": true
+  },
+  "c25": {
+   "n_within": 815,
+   "n_cross": 15713,
+   "n_same_task": 16528,
+   "within_point_equals_comp_pairs": true,
+   "within_init_ci_equals_comp_pairs": true,
+   "cross_auroc_random": 0.49330702815078814,
+   "cross_self_difference": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "pass_": true
+  },
+  "pass_": true
+ },
+ "pass": true
+}
