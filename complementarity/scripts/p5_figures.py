@@ -62,9 +62,10 @@ def fig_second_policy(sb: pd.DataFrame, out: Path):
         ax.set_yticks(range(len(CONTRASTS)))
         ax.set_yticklabels([CLABEL[q] for q in CONTRASTS])
         r0 = x[x.smolvla_c == cs].iloc[0]
-        ax.set_title(f"{10 * cs} env steps: SmolVLA c = {cs} calls, π0.5 c′ = {cp} calls\n"
-                     f"SmolVLA {int(r0.smolvla_n_pairs):,} pairs / {int(r0.smolvla_n_scenes)} scenes; "
-                     f"π0.5 {int(r0.pi05_n_pairs)} pairs / {int(r0.pi05_n_scenes)} scenes")
+        ax.set_title(f"{10 * cs} env steps\n"
+                     f"SmolVLA c = {cs} calls: {int(r0.smolvla_n_pairs):,} pairs / {int(r0.smolvla_n_scenes)} scenes\n"
+                     f"π0.5 c′ = {cp} calls: {int(r0.pi05_n_pairs)} pairs / {int(r0.pi05_n_scenes)} scenes",
+                     fontsize=7.5)
         ax.set_xlabel("difference in same-scene AUROC (0–1 scale)")
         ax.grid(axis="x", color="#eeeeee", lw=0.6)
     axes[0].invert_yaxis()
