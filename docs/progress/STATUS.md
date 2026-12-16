@@ -1,8 +1,9 @@
 # 進度看板
 
-計畫見 [`../plan/PLAN.md`](../plan/PLAN.md)，判讀規則見 [`../plan/PREREGISTRATION.md`](../plan/PREREGISTRATION.md)。
+第一階段：計畫 [`../plan/PLAN.md`](../plan/PLAN.md)，判讀規則 [`../plan/PREREGISTRATION.md`](../plan/PREREGISTRATION.md)。
+第二階段（12/16 起，What Does Vision Add Beyond Actions?）：計畫 [`../plan/PLAN_1223.md`](../plan/PLAN_1223.md)，事前約定 [`../plan/PREREGISTRATION_ADDENDUM.md`](../plan/PREREGISTRATION_ADDENDUM.md)。
 
-最後更新：2026-12-16 04:00
+最後更新：2026-12-16 21:55
 
 | 編號 | 工作 | 狀態 | 結果文件 |
 |---|---|---|---|
@@ -18,6 +19,12 @@
 | W6 | Positive Control | 完成，已獨立驗證（修正一次） | `docs/experiments/04_controls/` |
 | W7 | 獨立稽核 | 完成：最終稽核通過（無重大問題） | `docs/experiments/05_audit/` |
 | W8 | 報告、海報、README | 完成，已稽核 | `docs/report/`、`docs/poster/` |
+| X0 | 第二階段：追加分析的規則寫定 | 完成（早於任何新數字） | `docs/plan/PREREGISTRATION_ADDENDUM.md` |
+| X1 | 第一批：三種配對下的 M4、M6、M7，D，初始風險檢查 | 進行中 | `docs/experiments/06_pairing/` |
+| X2a | 第二批準備：時間順序查核、One-Update 程式、試跑 | 進行中 | `docs/experiments/07_one_update/` |
+| X2b | 第二批：完整訓練與主要新增比較 ΔUpdate | 未開始 | `docs/experiments/07_one_update/` |
+| X3 | 選做一項：π0.5 重現，或 SmolVLA 逐任務排除 | 未開始 | `docs/experiments/08_*/` |
+| X4 | 稽核、結果索引、報告與海報更新 | 未開始 | |
 
 ## 紀錄
 
@@ -64,3 +71,8 @@
   - **最終稽核**（`docs/experiments/05_audit/w4_final.md`）：兩個主要差值與打亂標籤的對照由 server 上的原始分數重算，與結果檔差距小於 1e-6；報告、海報、README 與各文件中所有新增或更動的數字都對過結果檔；原有內容的數字沒有變動或消失。列出的小問題已修正（AI 協助聲明補上「Robustness 的一種讀法是結果之後才記錄」、兩處「沒有 M 組別高於 STAC-Single」限定在主時點、案例文件補上「依規則標籤」）。
   - **作者**：報告與海報以中文原名列出三位組員（字型子集放在各自的 `fonts/`，不依賴系統字型）。英文拼法確定後改一個 macro 即可。
   - **待決定**：(1) 作者英文拼法；(2) 課程的頁數限制（目前照 CVPR 慣例：正文 8 頁，參考文獻另計）；(3) 原始 run 目錄內有 18 個 numba 快取檔，是先前影像還原時匯入 robosuite 產生的，可重新產生、未刪除；`env.sh` 已改為把這類快取寫到 `work/`。
+- 2026-12-16 21:55：第二階段開始。
+  - 依組內 12/16 修訂的交件計畫，新增兩批分析與一項選做。計畫寫在 `docs/plan/PLAN_1223.md`，樣本、比較與判讀規則寫在 `docs/plan/PREREGISTRATION_ADDENDUM.md`，兩者都在任何新數字產生之前提交。
+  - 這些分析是看過 M4、M6、M7 的同場景結果之後才提出的，全部標示為探索性；原本的兩個主要比較與結論不變。
+  - 第二批的一個補充決定：兩支（重複初始畫面、提供當前畫面）的損失用在每一次呼叫，而不是只用在最後一次，理由寫在追加約定 B3；照字面的版本一併訓練並報告。
+  - 作者：報告與海報維持中文姓名（已確認）。
