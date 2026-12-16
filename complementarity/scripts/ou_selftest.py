@@ -344,10 +344,12 @@ def cmd_model(a):
         for variant in ("last", "every"):
             x, fv, sh, mk = OU.inputs(dd, ii, c)
             fvg = fv.clone().float().requires_grad_(True)
-            st, fr = OU.forward_ou(m, x, fvg, sh)
-            ws, wf = OU.loss_weights(variant, dd.L[ii], c)
-            s_, n_ = OU.loss_sums(st, fr, y, ws, wf)
-            (s_ / n_).backward()
+            # eval mode (no dropout); cuDNN refuses an RNN backward in eval mode, so the native kernel is used here
+            with torch.backends.cudnn.flags(enabled=False):
+                st, fr = OU.forward_ou(m, x, fvg, sh)
+                ws, wf = OU.loss_weights(variant, dd.L[ii], c)
+                s_, n_ = OU.loss_sums(st, fr, y, ws, wf)
+                (s_ / n_).backward()
             gn = fvg.grad.abs().sum(-1)                            # (B, c)
             has = (dd.L[ii] >= c)
             per_call = gn.sum(0).cpu().numpy()
