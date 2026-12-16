@@ -1,0 +1,12 @@
+task,task_short,n_episodes,fail_rate_all,fail_rate_E,n_running_c25,fail_rate_running_c25,fail_rate_fit_mean_over_folds,fail_rate_fit_min,fail_rate_fit_max
+nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,K3 moka pot on stove,300,0.07666666666666666,0.08,161,0.14285714285714285,0.07666666666666666,0.05,0.0875
+nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,K4 bowl in drawer,300,0.03666666666666667,0.032,73,0.1506849315068493,0.03666666666666667,0.020833333333333332,0.04583333333333333
+nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,K6 mug in microwave,300,0.3233333333333333,0.34,289,0.3356401384083045,0.32333333333333336,0.30833333333333335,0.35
+nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,K8 two moka pots,300,0.55,0.54,300,0.55,0.55,0.5375,0.5666666666666667
+nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,LR1 soup + cream cheese,300,0.35,0.35,222,0.47297297297297297,0.35,0.3416666666666667,0.37083333333333335
+nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,LR2 soup + tomato sauce,300,0.62,0.62,300,0.62,0.6199999999999999,0.5958333333333333,0.6375
+nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,LR2 cream cheese + butter,300,0.14333333333333334,0.14333333333333334,210,0.20476190476190476,0.1433333333333333,0.13333333333333333,0.15416666666666667
+nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,LR5 two mugs on plates,300,0.44333333333333336,0.44333333333333336,174,0.764367816091954,0.44333333333333336,0.42916666666666664,0.4791666666666667
+nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,LR6 mug + pudding,300,0.5433333333333333,0.5433333333333333,197,0.8274111675126904,0.5433333333333333,0.5208333333333334,0.5583333333333333
+nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,S1 book in caddy,300,0.1,0.096,50,0.6,0.1,0.07916666666666666,0.11666666666666667
+ALL,all,3000,0.31866666666666665,0.328,1976,0.48380566801619435,,,

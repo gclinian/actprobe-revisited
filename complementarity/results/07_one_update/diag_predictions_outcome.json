@@ -1,0 +1,106 @@
+{
+ "status": "not pre-specified; diagnosis after the result (X2c)",
+ "predictions_file": "predictions.json",
+ "criteria": {
+  "P1_held": "for BOTH uR and uF under diag_bern: (a) 95 % scene-interval lower end > 0.5; (b) |point - within-task point (negctl_extra)| <= 0.03; (c) the top task by seed-mean per-task AUROC among the tasks with >= 50 pairs is the same task as under negctl_extra for that branch (uR: LR2 soup + tomato sauce; uF: LR1 soup + cream cheese) and its seed mean is >= 0.62",
+  "leak_full_pattern": "for BOTH uR and uF under diag_bern the 95 % interval contains 0.5 and the point is < 0.52, while the within-task points are >= 0.55",
+  "leak_partial_pattern": "for BOTH uR and uF the 95 % interval of the matched difference AUROC(diag_bern) - AUROC(negctl_extra) (same pairs, same resamples) lies entirely below 0: the true outcomes contribute to the excess",
+  "leak_suspected": "leak_full_pattern OR leak_partial_pattern; then stop and report where a leak could be",
+  "P2_held": "for BOTH uR and uF under diag_global: the 95 % interval contains 0.5, AND the seed-mean per-task AUROC of the branch's top task under negctl_extra (uR: LR2 soup + tomato sauce; uF: LR1 soup + cream cheese) is <= 0.60",
+  "P3_held": "the 95 % interval of uF - uR contains 0 under diag_bern AND under diag_global",
+  "H": "leak suspected -> 'no'; P1, P2 and P3 held -> 'yes'; P1 held but P2 or P3 not -> 'partly' (what remains unexplained is reported, no story); P1 neither held nor showed a leak pattern -> 'not established'",
+  "interval": "95 % percentile interval, 2,000 resamples of scenes within task (comp.pairs, seed 20261118), pair values of the 10 seeds averaged per pair; the range over seeds is reported next to every interval but is not part of the criteria",
+  "evaluation_code": "complementarity/scripts/ou_diag.py compare (function outcome), commit with this file"
+ },
+ "P1": {
+  "held": false,
+  "detail": {
+   "uR": {
+    "point": 0.5666871165644172,
+    "lo": 0.5337698190789474,
+    "hi": 0.602368852178372,
+    "within_task_point": 0.5548466257668712,
+    "abs_diff_to_within_task": 0.01184049079754601,
+    "matched_diff": [
+     0.011840490797546016,
+     -0.009343376304693432,
+     0.03404657937357689
+    ],
+    "top_task_within": "LR2 soup + tomato sauce",
+    "top_task_within_value": 0.7535714285714286,
+    "top_task_bern": "LR2 soup + tomato sauce",
+    "top_task_bern_value": 0.8235714285714286,
+    "lo_above_05": true,
+    "close": true,
+    "same_task": true,
+    "leak_pattern": false,
+    "matched_diff_below_0": false
+   },
+   "uF": {
+    "point": 0.5822699386503067,
+    "lo": 0.5493223700863354,
+    "hi": 0.6164091274692524,
+    "within_task_point": 0.5537423312883435,
+    "abs_diff_to_within_task": 0.028527607361963248,
+    "matched_diff": [
+     0.02852760736196319,
+     0.009374426955990217,
+     0.04720790886186877
+    ],
+    "top_task_within": "LR1 soup + cream cheese",
+    "top_task_within_value": 0.6993006993006994,
+    "top_task_bern": "LR2 soup + tomato sauce",
+    "top_task_bern_value": 0.705,
+    "lo_above_05": true,
+    "close": true,
+    "same_task": false,
+    "leak_pattern": false,
+    "matched_diff_below_0": false
+   }
+  }
+ },
+ "P2": {
+  "held": false,
+  "detail": {
+   "uR": {
+    "point": 0.5253987730061349,
+    "lo": 0.5031253497220205,
+    "hi": 0.5475334009320566,
+    "ci_contains_05": false,
+    "top_task_within": "LR2 soup + tomato sauce",
+    "that_task_value_global": 0.48678571428571427,
+    "that_task_not_high": true
+   },
+   "uF": {
+    "point": 0.5254601226993865,
+    "lo": 0.5025567197425955,
+    "hi": 0.5491558214472544,
+    "ci_contains_05": false,
+    "top_task_within": "LR1 soup + cream cheese",
+    "that_task_value_global": 0.5874125874125874,
+    "that_task_not_high": true
+   }
+  }
+ },
+ "P3": {
+  "held": true,
+  "detail": {
+   "diag_bern": {
+    "point": 0.015582822085889576,
+    "lo": -0.010041670802675162,
+    "hi": 0.042849130526397064,
+    "ci_contains_0": true
+   },
+   "diag_global": {
+    "point": 6.134969325152917e-05,
+    "lo": -0.022982378108103795,
+    "hi": 0.02356356873136085,
+    "ci_contains_0": true
+   }
+  }
+ },
+ "leak_full_pattern": false,
+ "leak_partial_pattern": false,
+ "leak_suspected": false,
+ "H": "not established (P1 neither held nor showed the leak pattern)"
+}

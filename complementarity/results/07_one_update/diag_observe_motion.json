@@ -1,0 +1,18 @@
+{
+ "status": "not pre-specified; diagnosis after the result (X2c)",
+ "n_pairs": 815,
+ "definition": "Label-free motion statistics of every episode from the proprioception P (end-effector position = P[..., :3])\n    at the calls 0..min(L, c)-1: path = sum of |p_t - p_{t-1}| over those calls; last5 = sum over the five intervals\n    ending at the last call used (calls k-5..k-1, k = min(L, c); fewer if k < 6).",
+ "path": {
+  "share_failure_smaller": 0.7128834355828221,
+  "share_equal": 0.0,
+  "share_failure_smaller_ties_half": 0.7128834355828221
+ },
+ "last5": {
+  "share_failure_smaller": 0.7337423312883435,
+  "share_equal": 0.0,
+  "share_failure_smaller_ties_half": 0.7337423312883435
+ },
+ "last5_four_intervals": {
+  "share_failure_smaller": 0.7226993865030675
+ }
+}

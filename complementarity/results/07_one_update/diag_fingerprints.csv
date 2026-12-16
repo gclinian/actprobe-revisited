@@ -1,0 +1,4 @@
+run,label_mode,n_models,n_mismatch,n_distinct_label_sets,n_fold_seed,pass_,status
+diag_bern,bernoulli_task,200,0,50,50,True,not pre-specified; diagnosis after the result (X2c)
+diag_global,shuffle_global,200,0,50,50,True,not pre-specified; diagnosis after the result (X2c)
+negctl_extra,shuffle_task,200,0,50,50,True,not pre-specified; diagnosis after the result (X2c)
