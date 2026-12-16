@@ -581,10 +581,29 @@ def cmd_evalsynth(a):
                                pass_=bool(ok and ok_tf and ok_vals and np.isnan(o["uR"][:, ~has]).all()))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
-    # 10) pairing plug-in: comp.pairing absent or present
+    # 10) pairing plug-in (comp.pairing): within-scene through the adapter == comp.pairs; cross / same-task counts
+    #     add up; identical synthetic scores give a zero difference
     try:
-        OE.get_pairing("cross", 25)
-        res["external_pairing"] = dict(available=True, pass_=True)
+        ext = {}
+        for c in (13, 25):
+            uR = rng.random((S, d.N))
+            pw, px, ps = OE.ExternalPairing(c, "within"), OE.ExternalPairing(c, "cross"), OE.ExternalPairing(c, "same_task")
+            rw, _ = OE.auroc_row(pw, OE.seed_dicts(keys, uR), "x")
+            ref = CP.evaluate(OE.seed_dicts(keys, uR), c, OE.TOL)
+            rx, Mx = OE.auroc_row(px, OE.seed_dicts(keys, uR), "x")
+            dz = OE.contrast_row(px, Mx, Mx, "x - x")
+            ext[f"c{c}"] = dict(n_within=pw.P.n_pairs, n_cross=px.P.n_pairs, n_same_task=ps.P.n_pairs,
+                                within_point_equals_comp_pairs=abs(rw["point"] - ref.point) < 1e-12,
+                                within_init_ci_equals_comp_pairs=bool(np.allclose([rw["init_lo"], rw["init_hi"]],
+                                                                                  [ref.lo("init"), ref.hi("init")],
+                                                                                  atol=1e-12)),
+                                cross_auroc_random=rx["point"], cross_self_difference=[dz["point"], dz["init_lo"],
+                                                                                       dz["init_hi"]])
+            e_ = ext[f"c{c}"]
+            e_["pass_"] = bool(e_["n_within"] + e_["n_cross"] == e_["n_same_task"] and
+                               e_["within_point_equals_comp_pairs"] and e_["within_init_ci_equals_comp_pairs"] and
+                               e_["cross_self_difference"] == [0.0, 0.0, 0.0])
+        res["external_pairing"] = dict(available=True, **ext, pass_=all(v["pass_"] for v in ext.values()))
     except NotImplementedError as e:
         res["external_pairing"] = dict(available=False, message=str(e), pass_=True)
     res["pass"] = all(v["pass_"] for v in res.values())

@@ -21,8 +21,8 @@ plus .meta.json (per fold and seed: the four validation losses, chosen configura
 
 Pairings. 'within' = the phase-1 same-scene pairs of comp.pairs (build_pairs(c): 1,190 / 188 at c = 13, 815 / 151 at
 c = 25) and its bootstrap (2,000 resamples within task by scene, seed 20261118; 95 % and 97.5 %; task-level).
-'cross' and 'same_task' (addendum A2) come from comp.pairing (another work item); ExternalPairing below is the adapter
-and states the interface it expects. Every comparison is computed on the same pairs and the same resamples.
+'cross', 'same_task' and 'cross_restricted' (addendum A2, A4) come from comp.pairing (work item X1) through
+ExternalPairing. Every comparison is computed on the same pairs and the same resamples.
 
 The tie tolerance of learned scores is 1e-6 (pre-registration section 2). Pair values of the three training seeds are
 averaged per pair before the bootstrap (comp.pairs convention).
@@ -166,24 +166,22 @@ class WithinScene:
 
 
 class ExternalPairing:
-    """Adapter for comp.pairing (addendum A2: 'cross' = same task, same test fold, different scenes; 'same_task' =
-    within + cross). Expected interface of comp.pairing (adapt the three calls below to the real names once that
-    module exists):
-        pairs = comp.pairing.build_pairs(c, kind)      # object with arrays f_key, s_key, task (one entry per pair)
-        stat  = comp.pairing.bootstrap(values, pairs)  # comp.pairs.Stat-like: .point, .lo(scheme, level), .row()
-                                                       # (scene weights w_i for within, w_i * w_j for cross pairs)
-    Pair values are computed here with comp.pairs.compare_scores (tie tolerance 1e-6)."""
+    """Addendum A2 pairings from comp.pairing (work item X1): 'cross' = same task, same test fold, different scenes;
+    'same_task' = within + cross; 'cross_restricted' = cross pairs whose two scenes both have a within-scene pair.
+    Uses comp.pairing.eligible_pairs(c).pairing(kind) (a PairTable with f_key, s_key, task) and comp.pairing.estimate
+    (scene bootstrap with weight w_i for within-scene and w_i * w_j for cross-scene pairs, task bootstrap; the same
+    2,000 resamples as comp.pairs). Pair values: comp.pairs.compare_scores, tie tolerance 1e-6."""
 
     def __init__(self, c: int, kind: str):
         try:
             from comp import pairing as PG
         except ImportError as e:
-            raise NotImplementedError("comp.pairing is not available yet; only --pairings within works") from e
-        for fn in ("build_pairs", "bootstrap"):
+            raise NotImplementedError("comp.pairing is not available; only --pairings within works") from e
+        for fn in ("eligible_pairs", "estimate"):
             if not hasattr(PG, fn):
                 raise NotImplementedError(f"comp.pairing has no {fn}(); adapt ExternalPairing to its interface")
         self.PG, self.c, self.name = PG, c, kind
-        self.P = PG.build_pairs(c, kind)
+        self.P = PG.eligible_pairs(c).pairing(kind)
 
     def value_matrix(self, seed_scores: list) -> np.ndarray:
         rows = []
@@ -194,7 +192,7 @@ class ExternalPairing:
         return np.stack(rows)
 
     def bootstrap(self, values: np.ndarray):
-        return self.PG.bootstrap(values, self.P)
+        return self.PG.estimate(np.asarray(values, float), self.P)
 
     def per_task(self, values: np.ndarray) -> pd.DataFrame:
         df = pd.DataFrame(dict(task=np.asarray(self.P.task), v=np.asarray(values, float)))
