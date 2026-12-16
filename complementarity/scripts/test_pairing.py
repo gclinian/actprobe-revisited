@@ -301,7 +301,7 @@ def main():
             fails += 1
             print("FAIL data_tests")
             traceback.print_exc()
-    print(f"{len(TESTS) - fails if not a.data else '-'} / {len(TESTS)} synthetic tests passed; failures: {fails}")
+    print(f"{len(TESTS)} synthetic tests{' + data tests' if a.data else ''} run; failures: {fails}")
     sys.exit(1 if fails else 0)
 
 
