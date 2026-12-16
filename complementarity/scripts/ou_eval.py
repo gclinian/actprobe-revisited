@@ -714,6 +714,76 @@ def cmd_b7(a):
 
 
 # ----------------------------------------------------------------------------------------------------------------
+def stored_percall(rq3_root: Path, run: str, group: str, c: int):
+    """(keys, (S, N, c) per-call scores of the test-fold model, stored running-max score (S, N)) of a phase-1 LSTM."""
+    with np.load(rq3_root / "scores" / run / f"lstm-{group}-c{c}.npz", allow_pickle=False) as z:
+        keys = z["keys"].astype(str)
+        tf = z["test_fold"]
+        pc = z["percall_allfolds"][tf, :, np.arange(len(keys))].transpose(1, 0, 2).astype(float)
+        return keys, pc, z["score"].astype(float)
+
+
+def scorings(pc: np.ndarray, c: int) -> dict:
+    """Episode scores of per-call scores (S, N, c): current (call c-1; NaN if absent), running max, per-call mean,
+    call 0, call c//2."""
+    x = pc[..., :c]
+    return {"current (call c-1)": x[..., c - 1], "running max": np.nanmax(x, -1), "per-call mean": np.nanmean(x, -1),
+            "call 0": x[..., 0], f"call {c // 2}": x[..., c // 2]}
+
+
+def cmd_negdiag(a):
+    """NOT PRE-SPECIFIED diagnostics of a failed B7 shuffled-label check (uses labels; no Delta-Update number):
+    (1) shuffled U (runs given by --negruns, c = 25): same-scene AUROC of uF and uR per (fold, seed) and of other
+    scorings of the stale stream (running max, per-call mean, call 0, call 12); (2) the stored phase-1 shuffled-label
+    LSTMs (negctl_M4, negctl_M4_extra, negctl_M6M7, negctl_M6M7_extra; c = 13): the same scorings, in particular the
+    current score at call c-1. Writes one_update_negdiag.csv and one_update_negdiag_folds.csv."""
+    out = Path(a.out)
+    rows, frows = [], []
+    for run in strs(a.negruns):
+        c = 25
+        p = scores_path(a, "every", c, run)
+        if not p.exists():
+            continue
+        o = load_scores(a, "every", c, run)
+        keys = o["keys"].astype(str)
+        pr = WithinScene(c)
+        tf = o["test_fold"]
+        st = o["stale_allfolds"][tf, :, np.arange(len(keys))].transpose(1, 0, 2).astype(float)
+        sc = {"uF (fresh, current)": o["uF"], "uR (stale, current)": o["uR"], "rF (fresh, running max)": o["rF"]}
+        sc.update({f"stale {k}": v for k, v in scorings(st, c).items() if k != "current (call c-1)"})
+        kidx = {k: i for i, k in enumerate(keys)}
+        pfold = tf[[kidx[k] for k in pr.P.f_key]]
+        for lab, arr in sc.items():
+            r, M = auroc_row(pr, seed_dicts(keys, arr), lab)
+            r["n_scenes"] = r.pop("n_cells", None)
+            rows.append(dict(source=f"U {run}", model="U every", c=c, n_seeds=len(arr), **r))
+            if lab.startswith(("uF", "uR")):
+                for si, s in enumerate(o["seeds"]):
+                    for f in range(RD.N_FOLDS):
+                        m = pfold == f
+                        frows.append(dict(source=f"U {run}", item=lab, seed=int(s), fold=f, n_pairs=int(m.sum()),
+                                          auroc=float(M[si][m].mean())))
+    for run, groups in (("negctl_M4", ["M4"]), ("negctl_M4_extra", ["M4"]), ("negctl_M6M7", ["M6", "M7"]),
+                        ("negctl_M6M7_extra", ["M6", "M7"])):
+        for g in groups:
+            c = 13
+            keys, pc, score = stored_percall(Path(a.rq3_root), run, g, c)
+            pr = WithinScene(c)
+            for lab, arr in scorings(pc, c).items():
+                r, _ = auroc_row(pr, seed_dicts(keys, arr), lab)
+                r["n_scenes"] = r.pop("n_cells", None)
+                rows.append(dict(source=f"phase-1 {run}", model=g, c=c, n_seeds=len(arr), **r))
+    df = pd.DataFrame(rows)
+    df["status"] = "not pre-specified (diagnostic of the failed B7 shuffled-label check)"
+    df.to_csv(out / "one_update_negdiag.csv", index=False)
+    F = pd.DataFrame(frows)
+    F.to_csv(out / "one_update_negdiag_folds.csv", index=False)
+    print(df[["source", "model", "c", "item", "n_seeds", "point", "init_lo", "init_hi"]].to_string())
+    if len(F):
+        print(F.pivot_table(index=["source", "item", "seed"], columns="fold", values="auroc").round(3).to_string())
+
+
+# ----------------------------------------------------------------------------------------------------------------
 def cmd_summary(a):
     """After report (and ou_lr.py): decision.json (B5 / B9), direction table, grid choices and best epochs, training
     time per run. Reads the csv files of --out and the score meta files."""
@@ -727,7 +797,11 @@ def cmd_summary(a):
     m4d = C[(C.variant == "every") & (C.c == 25) & (C.pairing == "within") & (C.item == "uF - M4 current")].iloc[0]
     sw = pd.read_csv(Path(a.repo) / "complementarity/results/03_rq3_vision/swap_main_lstm_M7.csv")
     sw = sw[sw.c == 25].iloc[0]
-    row, text = second_table_row(main.init_lo, m4d.init_lo, sw.delta_init_hi)
+    if b7:
+        row, text = second_table_row(main.init_lo, m4d.init_lo, sw.delta_init_hi)
+    else:
+        row, text = None, ("not applied: a B7 check failed, so B9 gives 'not judged' for Delta-Update and no row of "
+                           "the second table is read")
     dec = dict(status="EXPLORATORY (addendum B, proposed after the phase-1 results were seen)",
                comparison="Delta-Update = same-scene AUROC(uF) - same-scene AUROC(uR); variant every, c = 25, "
                           "within-scene pairs of comp.pairs.build_pairs(25), tie tolerance 1e-6, mean over training "
@@ -806,7 +880,8 @@ def cmd_summary(a):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["scores", "report", "negctl", "m4check", "m4repro", "b7", "summary"])
+    ap.add_argument("cmd", choices=["scores", "report", "negctl", "m4check", "m4repro", "b7", "summary", "negdiag"])
+    ap.add_argument("--negruns", default="negctl,negctl_extra")
     ap.add_argument("--root", default=None, help="default $COMP_WORK/ou")
     ap.add_argument("--rq3-root", default=None, help="default $COMP_WORK/rq3 (read-only)")
     ap.add_argument("--dataset", default=None)
@@ -823,7 +898,7 @@ def main():
     a.rq3_root = a.rq3_root or str(RD.default_root())
     a.dataset = a.dataset or str(Path(a.rq3_root) / "dataset.npz")
     {"scores": cmd_scores, "report": cmd_report, "negctl": cmd_negctl, "m4check": cmd_m4check, "m4repro": cmd_m4repro,
-     "b7": cmd_b7, "summary": cmd_summary}[a.cmd](a)
+     "b7": cmd_b7, "summary": cmd_summary, "negdiag": cmd_negdiag}[a.cmd](a)
 
 
 if __name__ == "__main__":
