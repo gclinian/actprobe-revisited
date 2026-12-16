@@ -168,6 +168,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--limit", type=int, default=0, help="only the first N episodes (testing)")
+    ap.add_argument("--set", default="all", choices=("all", "pilot"),
+                    help="all 1,500 episodes, or only the 20 episodes of the inventory replay pilot (p5_replay_pilot)")
     ap.add_argument("--status", action="store_true")
     ap.add_argument("--out-json", default=None)
     ap.add_argument("--server-label", default="", help="letter of the server in the documents (A, B, C)")
@@ -193,6 +195,10 @@ def main():
         sys.exit(3)
     e = PD.episodes()
     eps = e.to_dict("records")
+    if a.set == "pilot":
+        import p5_replay_pilot as RP
+        pk = {r["key"] for r in RP.pilot_set()}
+        eps = [ep for ep in eps if ep["key"] in pk]
     if a.limit:
         eps = eps[: a.limit]
     man_keys = {m["key"] for m in PD.read_jsonl(FRAMES / "manifest.jsonl")}
@@ -238,7 +244,7 @@ def main():
     if missing:
         print(f"{len(missing)} episodes still without frames (STOP file: {(FRAMES / 'STOP').exists()})")
         sys.exit(1)
-    if not a.limit:
+    if not a.limit and a.set == "all":
         (FRAMES / "COMPLETE").write_text(json.dumps(dict(n_episodes=len(eps), n_calls_max=PD.T_MAX,
                                                          time=time.strftime("%Y-%m-%d %H:%M:%S"))) + "\n")
         print("all 1,500 episodes done: wrote COMPLETE")
