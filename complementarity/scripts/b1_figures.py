@@ -60,15 +60,19 @@ def fig_pairing(pc: pd.DataFrame, out: Path):
         ax.set_xlim(-lim, lim)
         ax.set_yticks(range(len(CONTRASTS)))
         ax.set_yticklabels([CLABEL[q] for q in CONTRASTS])
-        ax.invert_yaxis()
         Tw = x[(x.cutoff == c) & (x.pairing == "within-scene")].iloc[0]
         Tx = x[(x.cutoff == c) & (x.pairing == "cross-scene")].iloc[0]
         ax.set_title(f"c = {c} calls  (within {int(Tw.n_pairs):,} pairs / {int(Tw.n_scenes)} scenes;\n"
                      f"cross {int(Tx.n_pairs):,} pairs / {int(Tx.n_scenes)} scenes)")
         ax.set_xlabel("difference in AUROC (0–1 scale)")
         ax.grid(axis="x", color="#eeeeee", lw=0.6)
-    axes[0].legend(loc="lower left", frameon=False, title="pairs", title_fontsize=7.5)
-    axes[1].text(DELTA, 2.62, "±δ = 0.03", fontsize=7, color="#555555", ha="center", va="top")
+    axes[0].invert_yaxis()          # shared y axis: invert once (first contrast on top)
+    from matplotlib.patches import Patch
+    h, l = axes[0].get_legend_handles_labels()
+    h.append(Patch(color="#e6e6e6", lw=0))
+    l.append("±δ = ±0.03")
+    axes[1].legend(h, l, loc="lower right", frameon=False, title="pairs (LSTM, 95% [init] CI)",
+                   title_fontsize=7)
     fig.tight_layout()
     save(fig, out, "fig_pairing")
 
@@ -95,8 +99,7 @@ def fig_D(pc: pd.DataFrame, out: Path):
     ax.set_yticklabels(labels)
     ax.invert_yaxis()
     ax.set_xlabel("D = (M6 − M4)[cross] − (M6 − M4)[within]")
-    ax.text(0.99, 0.02, "filled: LSTM   open: LR", transform=ax.transAxes, ha="right", va="bottom", fontsize=6.5,
-            color="#555555")
+    ax.set_title("filled: LSTM, open: LR; 95% [init] CI; grey: ±δ", fontsize=7, color="#555555")
     fig.tight_layout()
     save(fig, out, "fig_pairing_D")
 
