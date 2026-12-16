@@ -9,6 +9,8 @@
                                     summary document (numbers are never typed by hand)
   <out>/run_info.json               sha256 of this script and of every source file read
   <fig-out>/fig_p2_pairing.{pdf,png}   SmolVLA, three vision differences by pairing, c = 13 and c = 25 (7 in wide)
+  <fig-out>/fig_p2_pairing_poster.{pdf,png}  poster variant of fig_p2_pairing (4.4 in wide, same font sizes in pt,
+                                    no title in the figure); asserts that its plotted values equal fig_p2_pairing's
   <fig-out>/fig_p2_policies.{pdf,png}  SmolVLA and pi0.5, three within-scene differences, 130 / 250 env steps (7 in)
   <fig-out>/fig_p2_update.{pdf,png}    one-update monitor: Delta-Update and six related rows (3.3 in wide)
   <out>/fig_p2_*_values.csv         every plotted number (0-1 and points) with source file, selector and row
@@ -22,7 +24,9 @@ here); where a document gives the reading in words, the script asserts that it a
 Asserts (the script stops with an error otherwise): every selector matches exactly one row; within-scene plus
 cross-scene pair counts equal the same-task counts; every tabulated difference equals its source's own difference row
 and that row equals the difference of the source's raw levels (rounded levels are never subtracted); values that
-appear in two source files agree. Needs pandas and matplotlib only (no data disk, no GPU).
+appear in two source files agree; the poster figure draws exactly the values of fig_p2_pairing and no text of it
+is clipped or overlaps. PDF metadata carry no date, so a rerun reproduces every output byte for byte.
+Needs pandas and matplotlib only (no data disk, no GPU).
 Colours: Okabe-Ito (colour-blind safe); identity is never carried by colour alone (marker shape differs as well).
 """
 from __future__ import annotations
@@ -836,9 +840,14 @@ def style(size=8):
                          "font.family": ["DejaVu Sans"]})
 
 
+# PDF metadata without volatile entries (matplotlib writes the creation date by default), so that a rerun gives
+# byte-identical files; Creator and Producer name the matplotlib version only. PNG metadata (Software) is not dated.
+PDF_META = {"CreationDate": None, "ModDate": None}
+
+
 def save(fig, out: Path, name: str):
     out.mkdir(parents=True, exist_ok=True)
-    fig.savefig(out / f"{name}.pdf")
+    fig.savefig(out / f"{name}.pdf", metadata=PDF_META)
     fig.savefig(out / f"{name}.png", dpi=250)
     plt.close(fig)
     for ext in ("pdf", "png"):
@@ -909,8 +918,96 @@ def fig_pairing(T: Table, fout: Path, vout: Path):
     fig.legend(h, l, loc="lower center", ncol=4, frameon=False, bbox_to_anchor=(0.55, 0.0),
                title="pairs (failure vs success, same task, same test fold); 95% CI: scene bootstrap within task",
                title_fontsize=7)
+    drawn = plotted(axes)
     save(fig, fout, "fig_p2_pairing")
     values_file(vals, vout / "fig_p2_pairing_values.csv")
+    return drawn, vals
+
+
+def plotted(axes):
+    """Every line and marker drawn in the panels, read back from the figure: x and y data, colour, marker, width."""
+    return [[(tuple(map(float, l.get_xdata())), tuple(map(float, l.get_ydata())), l.get_color(), l.get_marker(),
+              l.get_markersize(), l.get_linewidth()) for l in ax.get_lines()]
+            + [(tuple(map(tuple, p.get_patch_transform().transform(p.get_path().vertices).tolist())),
+                p.get_facecolor()) for p in ax.patches] for ax in axes]
+
+
+def check_layout(fig, groups):
+    """Stop if a text or legend leaves the figure or if two of the given groups of artists overlap."""
+    fig.canvas.draw()
+    rr = fig.canvas.get_renderer()
+    fb = fig.bbox
+    boxes = []
+    for name, arts in groups.items():
+        for a in arts:
+            if not a.get_visible() or (hasattr(a, "get_text") and not a.get_text()):
+                continue
+            b = a.get_window_extent(rr)
+            assert b.x0 >= fb.x0 - 0.5 and b.y0 >= fb.y0 - 0.5 and b.x1 <= fb.x1 + 0.5 and b.y1 <= fb.y1 + 0.5, \
+                f"layout: {name} is clipped ({b} outside {fb})"
+            boxes.append((name, b))
+    for i, (n1, b1) in enumerate(boxes):
+        for n2, b2 in boxes[i + 1:]:
+            if n1 != n2:
+                assert not b1.overlaps(b2), f"layout: {n1} overlaps {n2}"
+
+
+def fig_pairing_poster(T: Table, fout: Path, vout: Path, ref):
+    """Poster variant of fig_p2_pairing: same data, colours, markers, band and panels, designed 4.4 in wide with the
+    font sizes in points of the 7-in figure; no title in the figure (the poster caption carries policy, monitors and
+    scoring); panel titles on two lines."""
+    style(8)
+    by = {r["id"]: r for r in T.rows}
+    P = [("wi", "within-scene", OI["blue"], "o"), ("cr", "cross-scene", OI["orange"], "s"),
+         ("st", "same-task", OI["green"], "^")]
+    lab = {"M6 - M4": "M6 − M4\n(initial\nimage)", "M7 - M6": "M7 − M6\n(continued\nvision)",
+           "M7 - M4": "M7 − M4\n(total\nvision)"}
+    W, H = 4.4, 3.2
+    fig = plt.figure(figsize=(W, H))
+    x0, w, g, bot, top = 0.68, 1.62, 0.32, 0.88, 0.40          # inches: left edge, panel width, gap, bottom, top
+    axes = [fig.add_axes([(x0 + k * (w + g)) / W, bot / H, w / W, (H - bot - top) / H]) for k in (0, 1)]
+    vals = []
+    lim = max(max(abs(by[f"A-{c}-{p}-{q.replace(' - ', 'm')}"][k]) for c in (13, 25) for p, *_ in P for q in CON
+                  for k in ("lo95", "hi95")) * 100 * 1.06, 10)
+    for ax, c in zip(axes, (13, 25)):
+        band(ax)
+        for i, q in enumerate(CON):
+            for j, (p, pn, col, mk) in enumerate(P):
+                r = by[f"A-{c}-{p}-{q.replace(' - ', 'm')}"]
+                y = i + (j - 1) * 0.25
+                ax.plot([100 * r["lo95"], 100 * r["hi95"]], [y, y], color=col, lw=2, solid_capstyle="round", zorder=2)
+                ax.plot(100 * r["point"], y, marker=mk, color=col, ms=5.5, mec="white", mew=0.8, ls="none", zorder=3,
+                        label=pn if (i == 0 and c == 13) else None)
+                vals.append((f"{q}, {pn}", r, f"c = {c}"))
+        ax.set_xlim(-lim, lim)
+        ax.set_ylim(2.55, -0.55)
+        ax.set_yticks(range(3))
+        ax.set_yticklabels([lab[q] for q in CON] if c == 13 else [])
+        ax.xaxis.set_major_locator(matplotlib.ticker.MultipleLocator(10))
+        ax.xaxis.set_minor_locator(matplotlib.ticker.MultipleLocator(5))
+        tick_fmt(ax)
+        w_, x_ = by[f"A-{c}-wi-M4"], by[f"A-{c}-cr-M4"]
+        ax.set_title(f"c = {c} calls ({10 * c} env steps)\n"
+                     f"within {w_['n_pairs']:,}/{w_['n_scenes']}, cross {x_['n_pairs']:,}/{x_['n_scenes']}",
+                     fontsize=7.5)
+    xl = fig.text((x0 + w + g / 2) / W, (bot - 0.36) / H, "difference in AUROC (points, ×100)",
+                  ha="center", va="center", fontsize=8)
+    from matplotlib.patches import Patch
+    h, l = axes[0].get_legend_handles_labels()
+    h.append(Patch(color="#e6e6e6", lw=0))
+    l.append("±δ = ±3 points")
+    leg = fig.legend(h, l, loc="lower center", ncol=4, frameon=False, bbox_to_anchor=((x0 + w + g / 2) / W, 0.0),
+                     title="pairs (failure vs success, same task); 95% CI: scene bootstrap", title_fontsize=7,
+                     handlelength=1.4, columnspacing=1.0, handletextpad=0.5, borderaxespad=0.1)
+    tl = [t for ax in axes for t in ax.get_xticklabels() if abs(t.get_position()[0]) <= lim]   # drawn ticks only
+    check_layout(fig, {"panel title 1": [axes[0].title], "panel title 2": [axes[1].title],
+                       "row labels": axes[0].get_yticklabels(), "x tick labels": tl, "x label": [xl],
+                       "legend": [leg], "panel 1": [axes[0]], "panel 2": [axes[1]]})
+    drawn = plotted(axes)
+    assert drawn == ref[0], "poster pairing figure: plotted values differ from fig_p2_pairing"
+    assert [(a, r["id"], b) for a, r, b in vals] == [(a, r["id"], b) for a, r, b in ref[1]]
+    save(fig, fout, "fig_p2_pairing_poster")
+    values_file(vals, vout / "fig_p2_pairing_poster_values.csv")
 
 
 def fig_policies(T: Table, fout: Path, vout: Path):
@@ -1029,7 +1126,8 @@ def main():
     assert df.id.is_unique
     df.to_csv(out / "official_table.csv", index=False, float_format="%.17g")
     markdown(T, out)
-    fig_pairing(T, fout, out)
+    ref = fig_pairing(T, fout, out)
+    fig_pairing_poster(T, fout, out, ref)
     fig_policies(T, fout, out)
     fig_update(T, fout, out)
     sha = (lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest())
