@@ -11,6 +11,10 @@ model. The data (dataset, splits, image features) are read from $COMP_WORK/rq3 (
   $COMP_PY -B complementarity/scripts/ou_run.py train --run main --variants every,last --cutoffs 13,25 --workers 4
   # B7 shuffled-label control: variant every, c = 25, labels of train + val permuted within task (phase-1 permutation)
   $COMP_PY -B complementarity/scripts/ou_run.py train --run negctl --variants every --cutoffs 25 --shuffle-labels --workers 4
+  # X2c diagnosis (NOT pre-specified): truth-free Bernoulli(p_task) labels and labels permuted across all tasks,
+  # designed like negctl_extra (variant every, c = 25, seeds 3-12; label seed = training seed)
+  $COMP_PY -B complementarity/scripts/ou_run.py train --run diag_bern --label-mode bernoulli_task --variants every --cutoffs 25 --seeds 3,4,5,6,7,8,9,10,11,12 --workers 4
+  $COMP_PY -B complementarity/scripts/ou_run.py train --run diag_global --label-mode shuffle_global --variants every --cutoffs 25 --seeds 3,4,5,6,7,8,9,10,11,12 --workers 4
   # B6 image-content check: fresh slot filled with a same-scene replicate's frame (20 repeats, selected models)
   $COMP_PY -B complementarity/scripts/ou_run.py rescore --run main --variants every --cutoffs 25 --mode donor
   # B7 equivalence on every trained model: fresh slot filled with V0 (label-free; max |fresh - stale|)
@@ -102,6 +106,8 @@ def run_config(a) -> dict:
     rd.mkdir(parents=True, exist_ok=True)
     cur = dict(shuffle_labels=bool(a.shuffle_labels), max_epochs=a.max_epochs, split_seed=RD.SPLIT_SEED,
                dataset=Path(a.dataset).name, vis=Path(a.vis).name, model="one_update U (comp.one_update)")
+    if a.label_mode not in ("true", "shuffle_task"):
+        cur["label_mode"] = a.label_mode          # runs before X2c have no label_mode (implied by shuffle_labels)
     p = rd / "run.json"
     if p.exists():
         old = json.loads(p.read_text())
@@ -150,11 +156,14 @@ def do_train_worker(a, jobs: list) -> None:
         if out.exists():
             continue
         sp = splits[j["fold"]]
-        y_fit = RD.fit_labels(d, sp, shuffle=a.shuffle_labels, seed=j["seed"])
+        y_fit, linfo = OU.make_fit_labels(d, sp, a.label_mode, j["seed"])
+        if a.label_mode in ("true", "shuffle_task"):     # bit-identical to the labels of the runs before X2c
+            assert np.array_equal(np.nan_to_num(y_fit, nan=-1), np.nan_to_num(
+                RD.fit_labels(d, sp, shuffle=a.shuffle_labels, seed=j["seed"]), nan=-1))
         meta = dict(j, run=a.run, model="U", shuffle_labels=bool(a.shuffle_labels), vis=Path(a.vis).name,
                     n_train=len(sp.train), n_val=len(sp.val), n_test=len(sp.test), device=device,
                     host_gpu=torch.cuda.get_device_name(0) if device == "cuda" else None,
-                    y_fit_sum=float(np.nansum(y_fit)), y_fit_sha=y_sha(y_fit), workers=a.workers)
+                    y_fit_sum=float(np.nansum(y_fit)), y_fit_sha=y_sha(y_fit), workers=a.workers, **linfo)
         if device == "cuda":
             torch.cuda.synchronize()
             torch.cuda.reset_peak_memory_stats()
@@ -360,7 +369,11 @@ def main():
     ap.add_argument("--cutoffs", default="25")
     ap.add_argument("--folds", default="0,1,2,3,4")
     ap.add_argument("--seeds", default="0,1,2")
-    ap.add_argument("--shuffle-labels", action="store_true", help="B7 control: permute fit labels within task")
+    ap.add_argument("--shuffle-labels", action="store_true", help="B7 control: permute fit labels within task "
+                    "(= --label-mode shuffle_task)")
+    ap.add_argument("--label-mode", default=None, choices=list(OU.LABEL_MODES),
+                    help="fit-label scheme (comp.one_update.make_fit_labels); default true, or shuffle_task with "
+                         "--shuffle-labels")
     ap.add_argument("--max-epochs", type=int, default=RT.MAX_EPOCHS)
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--worker-id", type=int, default=None)
@@ -373,6 +386,11 @@ def main():
     ap.add_argument("--repeats", type=int, default=20)
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
+    if a.label_mode is None:
+        a.label_mode = "shuffle_task" if a.shuffle_labels else "true"
+    elif a.shuffle_labels and a.label_mode != "shuffle_task":
+        sys.exit("--shuffle-labels contradicts --label-mode")
+    a.shuffle_labels = a.label_mode == "shuffle_task"
     a.root = a.root or str(OU.default_root())
     a.dataset = a.dataset or str(RD.default_root() / "dataset.npz")
     a.vis = a.vis or str(RD.vis_path("dinov3_vitb16"))

@@ -6,6 +6,8 @@
   $COMP_PY -B complementarity/scripts/ou_selftest.py model --trained <pt>[,<pt>...] --out-json <dir>/selftest.json
   # evaluation code on synthetic scores only (CPU)
   CUDA_VISIBLE_DEVICES="" $COMP_PY -B complementarity/scripts/ou_selftest.py evalsynth --out-json <dir>/selftest_eval.json
+  # X2c label schemes of the shuffled-label diagnosis (CPU; NOT pre-specified)
+  CUDA_VISIBLE_DEVICES="" $COMP_PY -B complementarity/scripts/ou_selftest.py labels --out-json <dir>/selftest_labels.json
 
 Model tests (no test-scene AUROC, pair value, log loss or contrast of U is computed anywhere here):
   params       U = MonitorLSTM with the M7 slots, 954,241 parameters, state dict identical in names and shapes to a
@@ -729,16 +731,103 @@ def e2e_synthetic(OE, CP, RD, d, keys, y) -> dict:
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+# ================================================================================================================
+# X2c fit-label schemes (NOT pre-specified; diagnosis of the failed B7 shuffled-label check)
+def cmd_labels(a):
+    """Tests of comp.one_update.make_fit_labels on the real dataset (labels only, no model, no score):
+    bern_no_outcome_arg  draw_bernoulli_labels has no parameter that could carry an outcome, and make_fit_labels
+                         passes it only (p_task, task ids, fit indices, N, fold, seed);
+    bern_invariant       the Bernoulli labels are identical when the true outcomes of the fit episodes are replaced by
+                         another vector with the same per-task failure counts (a within-task permutation): the true
+                         outcome of an episode cannot enter its own label;
+    bern_rates           over the seeds 3-12 the per-task mean of the drawn labels is close to p_task (|diff| < 0.05)
+                         and the within-task correlation of drawn and true labels is small (reported);
+    global_rates         the global permutation keeps the number of failures of the fold but changes the per-task
+                         failure rates (max |change| > 0.05 in every fold and seed) and shrinks their spread;
+    task_identical       shuffle_task == comp.rq3_data.fit_labels(shuffle=True) and true == fit_labels() bit for bit;
+    test_hidden          every scheme: NaN on every test episode, finite on every fit episode, all folds and seeds;
+    fingerprints_differ  the label fingerprints of the four schemes differ for every (fold, seed)."""
+    import inspect
+    from comp import one_update as OU
+    d = RD.load_dataset()
+    seeds = list(range(3, 13))
+    sha = lambda y: hashlib.sha1(np.nan_to_num(y, nan=-1.0).astype(np.int8).tobytes()).hexdigest()
+    T = {}
+    params = list(inspect.signature(OU.draw_bernoulli_labels).parameters)
+    src = inspect.getsource(OU.make_fit_labels)
+    call = [ln.strip() for ln in src.splitlines() if "draw_bernoulli_labels(" in ln]
+    T["bern_no_outcome_arg"] = dict(params=params, call=call,
+                                    pass_=bool(params == ["p_task", "task_id", "fit_idx", "n", "fold", "seed"]
+                                               and len(call) == 1 and "fail" not in call[0].split("(", 1)[1]))
+    inv, rate_err, corr, g_change, g_spread, ident, hidden, fp = [], [], [], [], [], [], [], []
+    rng_alt = np.random.default_rng(20261220)
+    for f in range(RD.N_FOLDS):
+        sp = RD.make_split(d, f)
+        fit = np.sort(np.concatenate([sp.train, sp.val]))
+        true_rate = OU.task_fail_rates(d.fail.astype(float), d.task_id, fit, d.n_tasks)
+        # an alternative outcome vector: fit outcomes permuted within task (same counts per task)
+        alt = d.fail.astype(float).copy()
+        for t in range(d.n_tasks):
+            idx = fit[d.task_id[fit] == t]
+            alt[idx] = alt[rng_alt.permutation(idx)]
+        assert not np.array_equal(alt, d.fail.astype(float))
+        d_alt = RD.Data(**{**vars(d), "fail": alt.astype(d.fail.dtype)})
+        Yb = []
+        for s in seeds:
+            yb, ib = OU.make_fit_labels(d, sp, "bernoulli_task", s)
+            yb2, _ = OU.make_fit_labels(d_alt, sp, "bernoulli_task", s)
+            inv.append(bool(np.array_equal(np.nan_to_num(yb, nan=-1), np.nan_to_num(yb2, nan=-1))))
+            Yb.append(yb)
+            yt, _ = OU.make_fit_labels(d, sp, "true", s)
+            ys, _ = OU.make_fit_labels(d, sp, "shuffle_task", s)
+            yg, ig = OU.make_fit_labels(d, sp, "shuffle_global", s)
+            ident.append(bool(np.array_equal(np.nan_to_num(ys, nan=-1),
+                                             np.nan_to_num(RD.fit_labels(d, sp, shuffle=True, seed=s), nan=-1))
+                              and np.array_equal(np.nan_to_num(yt, nan=-1), np.nan_to_num(RD.fit_labels(d, sp), nan=-1))))
+            for y in (yt, ys, yb, yg):
+                hidden.append(bool(np.isnan(y[sp.test]).all() and np.isfinite(y[fit]).all()))
+            fp.append(len({sha(yt), sha(ys), sha(yb), sha(yg)}) == 4)
+            gr = np.array(ig["fit_task_rate"])
+            g_change.append(float(np.abs(gr - true_rate).max()))
+            g_spread.append((float(np.std(true_rate)), float(np.std(gr)),
+                             bool(np.nansum(yg[fit]) == np.nansum(d.fail[fit]))))
+            for t in range(d.n_tasks):
+                idx = fit[d.task_id[fit] == t]
+                if d.fail[idx].std() > 0 and yb[idx].std() > 0:
+                    corr.append(float(np.corrcoef(yb[idx], d.fail[idx])[0, 1]))
+        mean_rate = np.mean([[np.mean(y[fit[d.task_id[fit] == t]]) for t in range(d.n_tasks)] for y in Yb], 0)
+        rate_err.append(float(np.abs(mean_rate - true_rate).max()))
+    T["bern_invariant"] = dict(n=len(inv), n_identical=int(sum(inv)), pass_=bool(all(inv)))
+    T["bern_rates"] = dict(max_abs_mean_rate_minus_p_task=max(rate_err), within_task_corr_mean=float(np.mean(corr)),
+                           within_task_corr_sd=float(np.std(corr)), within_task_corr_maxabs=float(np.max(np.abs(corr))),
+                           n_corr=len(corr), pass_=bool(max(rate_err) < 0.05))
+    T["global_rates"] = dict(min_over_fold_seed_of_max_abs_task_rate_change=min(g_change),
+                             sd_true_task_rates_mean=float(np.mean([x[0] for x in g_spread])),
+                             sd_global_task_rates_mean=float(np.mean([x[1] for x in g_spread])),
+                             n_failures_kept=bool(all(x[2] for x in g_spread)),
+                             pass_=bool(min(g_change) > 0.05 and all(x[2] for x in g_spread)
+                                        and all(x[1] < x[0] for x in g_spread)))
+    T["task_identical"] = dict(n=len(ident), pass_=bool(all(ident)))
+    T["test_hidden"] = dict(n=len(hidden), pass_=bool(all(hidden)))
+    T["fingerprints_differ"] = dict(n=len(fp), pass_=bool(all(fp)))
+    res = dict(tests=T, pass_=bool(all(v["pass_"] for v in T.values())), seeds=seeds,
+               status="not pre-specified; diagnosis after the result (X2c)")
+    log(json.dumps(res, indent=1, default=str))
+    write_json(a.out_json, res)
+    if not res["pass_"]:
+        sys.exit(1)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["timeorder", "model", "evalsynth"])
+    ap.add_argument("cmd", choices=["timeorder", "model", "evalsynth", "labels"])
     ap.add_argument("--n-per-campaign", type=int, default=20)
     ap.add_argument("--trained", default="", help="comma-separated .pt files of trained U models")
     ap.add_argument("--det-epochs", type=int, default=3)
     ap.add_argument("--threads", type=int, default=4)
     ap.add_argument("--out-json", required=True)
     a = ap.parse_args()
-    {"timeorder": cmd_timeorder, "model": cmd_model, "evalsynth": cmd_evalsynth}[a.cmd](a)
+    {"timeorder": cmd_timeorder, "model": cmd_model, "evalsynth": cmd_evalsynth, "labels": cmd_labels}[a.cmd](a)
 
 
 if __name__ == "__main__":

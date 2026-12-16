@@ -337,3 +337,69 @@ def load_model(path, device: str):
     m.eval()
     assert n_params(m) == N_PARAMS
     return m, ck.get("meta", {})
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# fit-label schemes of the shuffled-label diagnosis (work item X2c; NOT pre-specified, diagnosis after the result)
+#   true            the real outcomes of the training and validation episodes (run main)
+#   shuffle_task    the pre-specified control (B7): permuted within task, comp.rq3_data.fit_labels(shuffle=True),
+#                   default_rng([NEG_SEED, fold, seed]); runs negctl, negctl_extra
+#   bernoulli_task  truth-free: label ~ Bernoulli(p_task) independently per fit episode, p_task = failure rate of the
+#                   task among the fit episodes of the fold, default_rng([BERN_SEED, fold, seed]). The function that
+#                   draws the labels receives only p_task, the task ids and the indices, never an outcome
+#   shuffle_global  permuted across ALL fit episodes of the fold regardless of task, default_rng([GLOBAL_SEED, fold,
+#                   seed]) (task failure rates equal in expectation)
+# Test episodes are NaN in every scheme (the fitting code cannot see them).
+LABEL_MODES = ("true", "shuffle_task", "bernoulli_task", "shuffle_global")
+BERN_SEED = 20261218
+GLOBAL_SEED = 20261219
+
+
+def task_fail_rates(fail: np.ndarray, task_id: np.ndarray, fit_idx: np.ndarray, n_tasks: int) -> np.ndarray:
+    """Failure rate of every task among the fit (training + validation) episodes; the only use of true outcomes in
+    the bernoulli_task scheme."""
+    fit_idx = np.asarray(fit_idx)
+    return np.array([float(np.mean(fail[fit_idx[task_id[fit_idx] == t]])) for t in range(n_tasks)])
+
+
+def draw_bernoulli_labels(p_task: np.ndarray, task_id: np.ndarray, fit_idx: np.ndarray, n: int, fold: int,
+                          seed: int) -> np.ndarray:
+    """Truth-free labels: (n,) float, NaN everywhere except the fit episodes, which get independent Bernoulli(p_task)
+    draws in ascending index order from default_rng([BERN_SEED, fold, seed]). Receives no outcome of any episode."""
+    fit = np.sort(np.asarray(fit_idx))
+    rng = np.random.default_rng([BERN_SEED, fold, seed])
+    y = np.full(n, np.nan)
+    y[fit] = (rng.random(len(fit)) < np.asarray(p_task, float)[task_id[fit]]).astype(np.float64)
+    return y
+
+
+def global_shuffle_labels(fail: np.ndarray, fit_idx: np.ndarray, test_idx: np.ndarray, fold: int,
+                          seed: int) -> np.ndarray:
+    """Labels of the fit episodes permuted across all of them regardless of task; test episodes NaN."""
+    y = np.asarray(fail, np.float64).copy()
+    y[np.asarray(test_idx)] = np.nan
+    fit = np.sort(np.asarray(fit_idx))
+    rng = np.random.default_rng([GLOBAL_SEED, fold, seed])
+    y[fit] = y[rng.permutation(fit)]
+    return y
+
+
+def make_fit_labels(d: RD.Data, sp: RD.Split, mode: str, seed: int) -> tuple:
+    """(labels (N,) with NaN on the test episodes, info dict for the model meta)."""
+    assert mode in LABEL_MODES, mode
+    fit = np.sort(np.concatenate([sp.train, sp.val]))
+    info = dict(label_mode=mode)
+    if mode in ("true", "shuffle_task"):
+        y = RD.fit_labels(d, sp, shuffle=mode == "shuffle_task", seed=seed)
+        info["label_rng"] = f"default_rng([{RD.NEG_SEED}, {sp.fold}, {seed}])" if mode == "shuffle_task" else None
+    elif mode == "bernoulli_task":
+        p = task_fail_rates(d.fail.astype(np.float64), d.task_id, fit, d.n_tasks)
+        y = draw_bernoulli_labels(p, d.task_id, fit, d.N, sp.fold, seed)
+        info.update(label_rng=f"default_rng([{BERN_SEED}, {sp.fold}, {seed}])", p_task=p.tolist())
+    else:
+        y = global_shuffle_labels(d.fail, fit, sp.test, sp.fold, seed)
+        info["label_rng"] = f"default_rng([{GLOBAL_SEED}, {sp.fold}, {seed}])"
+    assert np.isnan(y[sp.test]).all() and np.isfinite(y[fit]).all()
+    info["fit_task_rate"] = task_fail_rates(y, d.task_id, fit, d.n_tasks).tolist()
+    info["fit_true_task_rate"] = task_fail_rates(d.fail.astype(np.float64), d.task_id, fit, d.n_tasks).tolist()
+    return y, info
