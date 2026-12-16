@@ -29,6 +29,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import sys
 import time
 import zlib
@@ -55,6 +56,12 @@ def md5(a) -> str:
 
 def read_jsonl(p: Path) -> list[dict]:
     return [json.loads(l) for l in open(p) if l.strip()]
+
+
+def xml_norm_hash(xml: bytes) -> str:
+    """md5 of the model XML without the content_type attribute of <mesh> elements (the only difference seen between
+    replicates of one scene: written by MuJoCo on a re-used environment; no physical meaning)."""
+    return hashlib.md5(re.sub(rb' content_type="[^"]*"', b"", xml)).hexdigest()
 
 
 def load_one(rec: dict) -> dict:
@@ -90,7 +97,7 @@ def load_one(rec: dict) -> dict:
                    h_after_reset=md5(np.asarray(z["sim_state_after_reset"], np.float64)[1:]),
                    h_settled=md5(np.asarray(z["sim_state_settled"], np.float64)[1:]),
                    h_body=md5(np.concatenate([np.asarray(z["model_body_pos"]).ravel(), np.asarray(z["model_body_quat"]).ravel()])),
-                   h_xml=hashlib.md5(xml).hexdigest(),
+                   h_xml=hashlib.md5(xml).hexdigest(), h_xml_norm=xml_norm_hash(xml),
                    h_fixture=md5(np.asarray(z["fixture_pos"], np.float64)) if z["fixture_pos"].size else "none",
                    bddl=meta["bddl"], camera=int(meta["camera"]), settle=int(meta["settle_steps"]),
                    replan=int(meta["replan"]), policy=meta["policy"], max_steps=int(meta["max_steps"]),
@@ -105,7 +112,7 @@ def load_smol(e: dict) -> dict:
                     h_after_init=md5(np.asarray(z["sim_state_after_init"], np.float64)[1:]),
                     h_settled=md5(np.asarray(z["sim_state_settled"], np.float64)[1:]),
                     h_body=md5(np.concatenate([np.asarray(z["model_body_pos"]).ravel(), np.asarray(z["model_body_quat"]).ravel()])),
-                    h_xml=hashlib.md5(xml).hexdigest())
+                    h_xml=hashlib.md5(xml).hexdigest(), h_xml_norm=xml_norm_hash(xml))
 
 
 def pairs(df: pd.DataFrame, c: int) -> pd.DataFrame:
@@ -142,9 +149,9 @@ def main():
                           n_fail=int(g.fail.sum()), n_succ=int(g.success.sum()),
                           same_after_init=g.h_after_init.nunique() == 1, same_after_reset=g.h_after_reset.nunique() == 1,
                           same_settled=g.h_settled.nunique() == 1, same_body=g.h_body.nunique() == 1,
-                          same_xml=g.h_xml.nunique() == 1, same_fixture=g.h_fixture.nunique() == 1))
+                          same_xml=g.h_xml.nunique() == 1, same_xml_norm=g.h_xml_norm.nunique() == 1, same_fixture=g.h_fixture.nunique() == 1))
     cells = pd.DataFrame(cells)
-    cells["identical_scene"] = cells[["same_after_init", "same_settled", "same_body", "same_xml", "same_fixture"]].all(axis=1)
+    cells["identical_scene"] = cells[["same_after_init", "same_settled", "same_body", "same_xml_norm", "same_fixture"]].all(axis=1)
     cells["both_outcomes"] = (cells.n_fail > 0) & (cells.n_succ > 0)
     cells.to_csv(OUT / "pi05_cells.csv", index=False)
     inv["episodes"] = dict(
@@ -153,6 +160,7 @@ def main():
         replicates_per_scene=dict(Counter(map(int, cells.n_rep))),
         scenes_identical_state_all_replicates=int(cells.identical_scene.sum()),
         scenes_same_after_reset=int(cells.same_after_reset.sum()),
+        scenes_same_xml_raw=int(cells.same_xml.sum()), scenes_same_xml_without_content_type=int(cells.same_xml_norm.sum()),
         failures_per_scene=dict(sorted(Counter(map(int, cells.n_fail)).items())),
         scenes_with_both_outcomes=int(cells.both_outcomes.sum()),
         scenes_all_success=int((cells.n_fail == 0).sum()), scenes_all_fail=int((cells.n_succ == 0).sum()),
@@ -189,13 +197,16 @@ def main():
         r0 = ref.loc[(t, i)]
         eq = lambda col: bool((g[col] == r0[col]).all())  # noqa: E731
         cmp.append(dict(task_id=t, init=i, after_init=eq("h_after_init"), settled=eq("h_settled"),
-                        body=eq("h_body"), xml=eq("h_xml")))
+                        body=eq("h_body"), xml=eq("h_xml"), xml_norm=eq("h_xml_norm")))
     cmp = pd.DataFrame(cmp)
-    smE = sm.groupby(["task_id", "init"]).apply(lambda g: g[g.in_E == 1].h_body.nunique() <= 1).all()
+    smE = all(g[g.in_E == 1].h_body.nunique() <= 1 for _, g in sm.groupby(["task_id", "init"]))
+    smX = sum(g[g.in_E == 1].h_xml.nunique() > 1 for _, g in sm.groupby(["task_id", "init"]))
+    smXn = sum(g[g.in_E == 1].h_xml_norm.nunique() > 1 for _, g in sm.groupby(["task_id", "init"]))
     inv["scenes_vs_smolvla_seed0"] = dict(
         n_scenes=len(cmp), same_after_init=int(cmp.after_init.sum()), same_settled=int(cmp.settled.sum()),
-        same_body_pos_quat=int(cmp.body.sum()), same_model_xml=int(cmp.xml.sum()),
+        same_body_pos_quat=int(cmp.body.sum()), same_model_xml=int(cmp.xml.sum()), same_model_xml_without_content_type=int(cmp.xml_norm.sum()),
         smolvla_E_episodes_share_body_pos_within_scene=bool(smE),
+        smolvla_E_scenes_with_raw_xml_differences=int(smX), smolvla_E_scenes_with_xml_differences_without_content_type=int(smXn),
         smolvla_set_E_size=int(sm.in_E.sum()),
         smolvla_notE_seeds=dict(Counter(map(int, sm[sm.in_E == 0].seed))))
 
