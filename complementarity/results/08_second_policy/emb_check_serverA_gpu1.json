@@ -1,0 +1,18 @@
+{
+ "tag": "serverA_gpu1",
+ "cuda_visible_devices": "1",
+ "gpu": "NVIDIA GeForce RTX 3090",
+ "model_load_s": 141.4,
+ "wall_s": 203.2,
+ "n_episodes": 20,
+ "n_calls_checked": 199,
+ "same_emb_bitexact": 197,
+ "same_emb_agent_maxdiff": 0.1875,
+ "same_emb_wrist_maxdiff": 0.1328125,
+ "same_chunk_maxdiff": 0.00341796875,
+ "same_chunk_exact": 197,
+ "control_n": 20,
+ "control_emb_agent_maxdiff_min": 0.5,
+ "control_emb_wrist_maxdiff_min": 0.50537109375,
+ "control_emb_bitexact": 0
+}

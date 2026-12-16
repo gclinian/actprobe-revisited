@@ -13,7 +13,7 @@ Outputs ($COMP_WORK/out/08_second_policy/):
   pi05_cells.csv          one row per scene (replicates, failures, identical-scene flags)
   pairs_by_task.csv       valid same-scene pairs per task and cutoff (pi0.5 and the SmolVLA reference)
   pairs_by_fold.csv       pi0.5 pairs per proposed test fold (SmolVLA scene folds carried over)
-  fields.csv              per-field shape / dtype of a pi0.5 and a SmolVLA episode file, and what uses it
+(The field list of the episode files is in docs/experiments/08_second_policy/inventory.md, read with numpy directly.)
 
 Cutoff alignment: SmolVLA replans every 10 env steps (call_t = 0, 10, 20, ...), pi0.5 every 5 (call_t = 0, 5, ...).
   * main ("budget") alignment, as in the task: SmolVLA cutoff c covers 10 c env steps -> pi0.5 c' = 10 c / 5 = 2 c

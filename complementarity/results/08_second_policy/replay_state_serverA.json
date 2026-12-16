@@ -1,0 +1,30 @@
+{
+ "mode": "state",
+ "tag": "serverA",
+ "n_episodes": 20,
+ "started": "2026-12-16 21:52:39",
+ "cuda_visible_devices": "",
+ "egl_device": null,
+ "host_selftest_smolvla": {
+  "key": "nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket|seed1|init0",
+  "settle_err": 0.0,
+  "n_anchored": 0,
+  "track_qpos_err_max": 1.1847487346727803e-07,
+  "exact": true
+ },
+ "n_exact": 20,
+ "n_prop_ok": 20,
+ "settle_err_max": 0.0,
+ "n_anchored_total": 0,
+ "track_qpos_err_max": 1.1918775255637115e-07,
+ "pos_err_max": 5.958515014725663e-08,
+ "grip_err_max": 1.8623187089672477e-09,
+ "calls_replayed": 1598,
+ "steps_replayed": 7890,
+ "episode_seconds_sum": 80.23999999999998,
+ "wall_seconds": 25.7,
+ "workers": 8,
+ "sample_substeps": [
+  "24"
+ ]
+}

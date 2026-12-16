@@ -1,0 +1,24 @@
+{
+ "tag": "serverA_gpu1_run1frames_2calls",
+ "frames": "frames_run1",
+ "only": "3:25:1:20,8:1:0:10",
+ "cuda_visible_devices": "1",
+ "gpu": "NVIDIA GeForce RTX 3090",
+ "model_load_s": 71.9,
+ "wall_s": 72.8,
+ "n_episodes": 2,
+ "n_calls_checked": 2,
+ "same_emb_bitexact": 1,
+ "same_emb_agent_maxdiff": 0.15625,
+ "same_emb_wrist_maxdiff": 0.1962890625,
+ "same_chunk_maxdiff": 0.0029296875,
+ "same_chunk_exact": 1,
+ "same_emb_bitexact_keys": [
+  "nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it|seed1|init25@20",
+  "nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove|seed0|init1@10"
+ ],
+ "control_n": 0,
+ "control_emb_agent_maxdiff_min": null,
+ "control_emb_wrist_maxdiff_min": null,
+ "control_emb_bitexact": null
+}
