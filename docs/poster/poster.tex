@@ -260,13 +260,13 @@
   \begin{itemize}[topsep=0mm,itemsep=1mm]
     \item \textbf{First image}, M6 − M4, within a scene: +0.1 \ci{−3.2}{+3.3} ($c = 13$), −6.4 \ci{−10.6}{−2.1} ($c = 25$); across scenes −7.0 \ci{−12.3}{−1.6}, −10.8 \ci{−16.3}{−5.2}. It \hl{does not improve under any pairing}.
     \item \textbf{Continued vision}, M7 − M6 at mid-episode (against the first-image monitor): +3.3 \ci{−1.1}{+7.5} within, +5.3 \ci{+1.8}{+9.4} across; M7 − M4: −3.1 \ci{−7.7}{+1.3} within, −5.5 \ci{−9.9}{−1.4} across.
-    \item \textbf{One fresh frame} at call 25 (same weights): \textbf{ΔUpdate} \verdict{not judged: a control failed} +0.3 \ci{−1.3}{+2.0}. Shuffled labels still scored 59.6 \ci{55.5}{64.0} against 50; a post-hoc diagnosis (not pre-specified) found this excess needs no true labels. No reading supports an improvement.
+    \item \textbf{One fresh frame} at $c = 25$ (same weights): \textbf{ΔUpdate} \verdict{not judged: a control failed} +0.3 \ci{−1.3}{+2.0}. Shuffled labels still scored 59.6 \ci{55.5}{64.0} against 50; a post-hoc diagnosis (not pre-specified) found this excess needs no true labels. No reading supports an improvement.
     \item \textbf{\pioh} (retrained on its own rollouts; 158 and 127 within-scene pairs at 130 and 250 steps): 5 of 6 differences in the SmolVLA direction, all intervals overlap, 1.6--2.4$\times$ wider (low power). First image at 250 steps: −18.8 \ci{−26.8}{−10.5}.
     \item \textit{Descriptive, not pre-specified:} within a scene the failing replicate tends to have moved less by mid-episode: −(end-effector path length) 71.3, M4 69.6, STAC-Single 75.5.
   \end{itemize}
 
   \begin{tcolorbox}[sub,halign=center]
-  {\fontsize{26}{31}\selectfont\bfseries\color{accent}The first image did not improve a monitor that reads actions and proprioception under any pairing; no monitor with images was established above it (exploratory).\par}
+  {\fontsize{26}{31}\selectfont\bfseries\color{accent}SmolVLA: the first image did not improve a monitor on actions and proprioception under any pairing; no image monitor was established above it (exploratory).\par}
   \end{tcolorbox}
 }
 
@@ -287,7 +287,7 @@
   \vspace{1mm}
   {\fontsize{22}{27}\selectfont
   \textbf{Code:} \texttt{github.com/gclinian/actprobe-revisited}\par\vspace{2mm}
-  Simulation only (LIBERO); one audited preprint + one SAFE setting; one world-action model with 32 failures. Experiments were run with AI research agents under the authors' direction; predictions were registered before results. The analysis plan of section 7 was fixed before its results; one reading of its robustness check was recorded afterwards, and both readings are shown. Section 8 is an exploratory follow-up (planned analyses fixed before its numbers; later additions are marked); one of its controls failed and is reported.\par}
+  Simulation only (LIBERO); one audited preprint + one SAFE setting; one world-action model with 32 failures. Experiments were run with AI research agents under the authors' direction; predictions were registered before results. The analysis plan of section 7 was fixed before its results; one reading of its robustness check was recorded afterwards, and both readings are shown. Section 8 is exploratory (planned analyses fixed before its numbers; later additions marked); one control failed and is reported.\par}
 }
 
 \end{tcbposter}

@@ -1,6 +1,6 @@
 # 第二階段總表與摘要：監控器已讀動作與 Proprioception 時，影像還能加多少？
 
-**地位：探索性分析。** 第二階段的全部分析都在看過第一階段結果之後才提出，規則在數字產生之前寫進 [`PREREGISTRATION_ADDENDUM.md`](../../plan/PREREGISTRATION_ADDENDUM.md)。第一階段兩個預先約定的主要結果（ΔFusion、ΔVision）不受影響，本文件只原樣引用。ΔUpdate 的正式結論是**暫不判定**，因為一項事先約定的檢查沒有通過（更動紀錄 3）。
+**地位：探索性分析。** 第二階段的全部分析都在看過第一階段結果之後才提出；預定分析的規則在數字產生之前寫進 [`PREREGISTRATION_ADDENDUM.md`](../../plan/PREREGISTRATION_ADDENDUM.md)，之後才追加的項目（ΔUpdate 檢查失敗後的診斷、描述性統計）都標為「未預先指定」，不作為證據。第一階段兩個預先約定的主要結果（ΔFusion、ΔVision）不受影響，本文件只原樣引用。ΔUpdate 的正式結論是**暫不判定**，因為一項事先約定的檢查沒有通過（更動紀錄 3）。
 
 本文件的每個數字都由 [`complementarity/scripts/p2_summary.py`](../../../complementarity/scripts/p2_summary.py) 從已查核的結果檔讀出，寫在 [`official_table.csv`](../../../complementarity/results/09_phase2_summary/official_table.csv)（260 列，每列有 `source_file` 與 `source_selector`）。文中括號裡的 `A-25-wi-M7mM6` 這類代號是該表的 `id`，可以直接查到來源檔與列。數字的寫法是「點估計 [95% CI 下界, 上界]」，0–1 尺度取三位小數；AUROC 的「點」(points) 是 0–1 數值乘 100、取一位小數。
 
