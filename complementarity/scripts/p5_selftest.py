@@ -319,13 +319,13 @@ def cmd_pairs(a):
         # cross-scene / same-task pairs (addendum A2) with the phase-2 library on the pi0.5 episode frame
         from comp import pairing as PG
         T = PG.build_pair_table(PD.episode_frame(), c, n_scenes_total=len(cl))
-        W = T.pairing("within")
+        Wt = T.pairing("within")
         res["pairs"][f"c{c}"]["pairing_library"] = dict(
-            within=W.n_pairs, cross=T.pairing("cross").n_pairs, same_task=T.pairing("same_task").n_pairs,
-            within_equals_build_pairs=bool(W.n_pairs == P.n_pairs
-                                           and np.array_equal(W.f_key.astype(str), P.f_key.astype(str))
-                                           and np.array_equal(W.s_key.astype(str), P.s_key.astype(str))
-                                           and np.array_equal(W.gf, P.gi) and np.array_equal(W.gs, P.gi)))
+            within=Wt.n_pairs, cross=T.pairing("cross").n_pairs, same_task=T.pairing("same_task").n_pairs,
+            within_equals_build_pairs=bool(Wt.n_pairs == P.n_pairs
+                                           and np.array_equal(Wt.f_key.astype(str), P.f_key.astype(str))
+                                           and np.array_equal(Wt.s_key.astype(str), P.s_key.astype(str))
+                                           and np.array_equal(Wt.gf, P.gi) and np.array_equal(Wt.gs, P.gi)))
     Pc = PD.common_pairs(26, 50)
     res["common_26_50"] = dict(n_pairs=Pc.n_pairs, n_scenes=Pc.n_cells)
     res["all_match_inventory"] = bool(ok)
