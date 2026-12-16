@@ -17,7 +17,7 @@ seeds 3-12, label seed = training seed, same folds and grid).
   # 3) only if P1 held (no leak): label-free motion statistics as scores next to STAC-Single and the same-scoring M4
   $COMP_PY -B complementarity/scripts/ou_diag.py motion --out $COMP_WORK/out/07_one_update
   # 4) figure (reads only the CSVs)
-  $COMP_PY -B complementarity/scripts/ou_diag.py figure --out $COMP_WORK/out/07_one_update
+  $COMP_PY -B complementarity/scripts/ou_diag.py figure --out $COMP_WORK/out/07_one_update --fig-dir $COMP_WORK/out/07_one_update/figures
 
 Conventions as ou_eval.py: same-scene pairs of comp.pairs (815 pairs / 151 scenes at c = 25), tie tolerance 1e-6
 for learned scores and 0 for the deterministic motion statistics and STAC-Single, pair values of the training seeds
@@ -465,7 +465,7 @@ def cmd_figure(a):
     fd.mkdir(parents=True, exist_ok=True)
     for ext in ("png", "pdf"):
         fig.savefig(fd / f"fig_label_schemes.{ext}", dpi=150)
-    S.to_csv(out / "fig_label_schemes_data.csv", index=False)
+    S[S.run.isin([r[0] for r in runs])].to_csv(fd / "fig_label_schemes_data.csv", index=False)
     print("written", fd)
 
 
