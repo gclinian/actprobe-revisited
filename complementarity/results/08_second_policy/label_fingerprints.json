@@ -1,0 +1,17 @@
+{
+ "all_exist": true,
+ "n_models": 720,
+ "n_expected": 720,
+ "one_sha_per_run_fold_seed": true,
+ "sha_matches_label_function": true,
+ "schemes_differ_every_fold_seed": true,
+ "m6_m7_n_params": [
+  954241
+ ],
+ "m6_m7_same_n_params": true,
+ "gpus": {
+  "NVIDIA GeForce RTX 3090": 720
+ },
+ "status": "exploratory (phase 2, change-log entry 4)",
+ "pass_": true
+}
