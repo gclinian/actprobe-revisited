@@ -1,0 +1,73 @@
+cutoff,probe,pairing,quantity,point_all_tasks,n_tasks,n_tasks_pos,n_tasks_neg,n_tasks_zero,pairs_in_pos_tasks,pairs_in_neg_tasks,n_seeds_pos,n_seeds_neg
+13,lr,cross-scene,M6 - M4,-0.012009822730412067,10,4,6,0,7372,18690,0,0
+13,lr,cross-scene,M7 - M4,-0.0048729951653748715,10,4,6,0,9201,16861,0,0
+13,lr,cross-scene,M7 - M6,0.007136827565037196,10,8,2,0,24226,1836,0,0
+13,lr,cross-scene minus within-scene,D (M6 - M4),-0.025455200881672524,10,3,7,0,6974,19088,0,0
+13,lr,cross-scene minus within-scene,D (M7 - M4),-0.026721734661173113,10,3,7,0,5853,20209,0,0
+13,lr,cross-scene minus within-scene,D (M7 - M6),-0.0012665337795005893,10,4,6,0,9549,16513,0,0
+13,lr,"cross-scene, both scenes with a within-scene pair",M6 - M4,-0.018830973184694177,10,5,5,0,1733,4905,0,0
+13,lr,"cross-scene, both scenes with a within-scene pair",M7 - M4,-0.009641458270563397,10,6,4,0,2955,3683,0,0
+13,lr,"cross-scene, both scenes with a within-scene pair",M7 - M6,0.00918951491413078,10,7,3,0,5127,1511,0,0
+13,lr,"cross-scene, both scenes with a within-scene pair minus within-scene",D restricted (M6 - M4),-0.032276351335954634,10,5,5,0,2603,4035,0,0
+13,lr,"cross-scene, both scenes with a within-scene pair minus within-scene",D restricted (M7 - M4),-0.03149019776636164,10,5,5,0,3693,2945,0,0
+13,lr,"cross-scene, both scenes with a within-scene pair minus within-scene",D restricted (M7 - M6),0.0007861535695929955,10,5,5,0,3299,3339,0,0
+13,lr,same-task,M6 - M4,-0.01089828269484805,10,4,6,0,7754,19498,0,0
+13,lr,same-task,M7 - M4,-0.003706150007338871,10,4,6,0,9649,17603,0,0
+13,lr,same-task,M7 - M6,0.0071921326875091784,10,8,2,0,25356,1896,0,0
+13,lr,within-scene,M6 - M4,0.013445378151260456,10,5,4,1,615,408,0,0
+13,lr,within-scene,M7 - M4,0.02184873949579824,10,6,3,1,698,405,0,0
+13,lr,within-scene,M7 - M6,0.008403361344537785,10,5,4,1,678,482,0,0
+13,lstm,cross-scene,M6 - M4,-0.06960964878622766,10,1,9,0,4164,21898,0,3
+13,lstm,cross-scene,M7 - M4,-0.053743636968255126,10,2,8,0,4514,21548,0,3
+13,lstm,cross-scene,M7 - M6,0.015866011817972536,10,6,4,0,17362,8700,3,0
+13,lstm,cross-scene minus within-scene,D (M6 - M4),-0.07101020901031718,10,3,7,0,7907,18155,0,3
+13,lstm,cross-scene minus within-scene,D (M7 - M4),-0.03637669018954359,10,2,8,0,4982,21080,0,3
+13,lstm,cross-scene minus within-scene,D (M7 - M6),0.03463351882077359,10,6,4,0,17207,8855,3,0
+13,lstm,"cross-scene, both scenes with a within-scene pair",M6 - M4,-0.06465300793411677,10,2,8,0,771,5867,0,3
+13,lstm,"cross-scene, both scenes with a within-scene pair",M7 - M4,-0.05405744702219539,10,2,8,0,771,5867,0,3
+13,lstm,"cross-scene, both scenes with a within-scene pair",M7 - M6,0.010595560911921376,10,5,5,0,6001,637,2,1
+13,lstm,"cross-scene, both scenes with a within-scene pair minus within-scene",D restricted (M6 - M4),-0.06605356815820629,10,2,8,0,771,5867,0,3
+13,lstm,"cross-scene, both scenes with a within-scene pair minus within-scene",D restricted (M7 - M4),-0.03669050024348386,10,2,8,0,1641,4997,0,3
+13,lstm,"cross-scene, both scenes with a within-scene pair minus within-scene",D restricted (M7 - M6),0.02936306791472243,10,6,4,0,4747,1891,3,0
+13,lstm,same-task,M6 - M4,-0.0665088800821958,10,1,9,0,4397,22855,0,3
+13,lstm,same-task,M7 - M4,-0.052155193502617436,10,2,8,0,4767,22485,0,3
+13,lstm,same-task,M7 - M6,0.014353686579578362,10,6,4,0,18197,9055,3,0
+13,lstm,within-scene,M6 - M4,0.0014005602240895199,10,5,5,0,656,534,1,2
+13,lstm,within-scene,M7 - M4,-0.017366946778711534,10,4,6,0,450,740,1,2
+13,lstm,within-scene,M7 - M6,-0.018767507002801054,10,4,6,0,447,743,1,2
+25,lr,cross-scene,M6 - M4,-0.008973461465028976,10,3,7,0,2403,13310,0,0
+25,lr,cross-scene,M7 - M4,-0.0012091898428052694,10,6,3,1,11659,3963,0,0
+25,lr,cross-scene,M7 - M6,0.007764271622223706,10,8,2,0,12742,2971,0,0
+25,lr,cross-scene minus within-scene,D (M6 - M4),-0.016335424655213093,10,3,7,0,5476,10237,0,0
+25,lr,cross-scene minus within-scene,D (M7 - M4),-0.004890171437897384,10,6,4,0,8543,7170,0,0
+25,lr,cross-scene minus within-scene,D (M7 - M6),0.01144525321731571,10,6,4,0,9489,6224,0,0
+25,lr,"cross-scene, both scenes with a within-scene pair",M6 - M4,-0.010996858040559832,9,4,4,1,580,2181,0,0
+25,lr,"cross-scene, both scenes with a within-scene pair",M7 - M4,-0.005998286203941716,9,5,3,1,1926,1562,0,0
+25,lr,"cross-scene, both scenes with a within-scene pair",M7 - M6,0.004998571836618115,9,5,4,0,1926,1575,0,0
+25,lr,"cross-scene, both scenes with a within-scene pair minus within-scene",D restricted (M6 - M4),-0.01835882123074395,9,5,4,0,1320,2181,0,0
+25,lr,"cross-scene, both scenes with a within-scene pair minus within-scene",D restricted (M7 - M4),-0.00967926779903383,9,5,4,0,1320,2181,0,0
+25,lr,"cross-scene, both scenes with a within-scene pair minus within-scene",D restricted (M7 - M6),0.008679553431710119,9,5,4,0,1926,1575,0,0
+25,lr,same-task,M6 - M4,-0.008167957405614712,10,3,7,0,2591,13937,0,0
+25,lr,same-task,M7 - M4,-0.0009680542110357404,10,6,4,0,12226,4302,0,0
+25,lr,same-task,M7 - M6,0.0071999031945789715,10,8,2,0,13398,3130,0,0
+25,lr,within-scene,M6 - M4,0.007361963190184118,10,2,3,5,243,240,0,0
+25,lr,within-scene,M7 - M4,0.0036809815950921143,10,3,7,0,326,489,0,0
+25,lr,within-scene,M7 - M6,-0.0036809815950920033,10,3,6,1,326,349,0,0
+25,lstm,cross-scene,M6 - M4,-0.1077239652941302,10,0,9,1,0,14740,0,3
+25,lstm,cross-scene,M7 - M4,-0.05453021913914158,10,2,8,0,1965,13748,0,3
+25,lstm,cross-scene,M7 - M6,0.05319374615498862,10,8,2,0,12988,2725,3,0
+25,lstm,cross-scene minus within-scene,D (M6 - M4),-0.04351128635752499,10,4,6,0,4690,11023,0,3
+25,lstm,cross-scene minus within-scene,D (M7 - M4),-0.023037376603354143,10,6,4,0,9883,5830,0,3
+25,lstm,cross-scene minus within-scene,D (M7 - M6),0.02047390975417085,10,5,5,0,9438,6275,3,0
+25,lstm,"cross-scene, both scenes with a within-scene pair",M6 - M4,-0.08540417023707514,9,0,9,0,0,3501,0,3
+25,lstm,"cross-scene, both scenes with a within-scene pair",M7 - M4,-0.059554413024849984,9,1,8,0,323,3178,0,3
+25,lstm,"cross-scene, both scenes with a within-scene pair",M7 - M6,0.025849757212225155,9,4,5,0,1196,2305,3,0
+25,lstm,"cross-scene, both scenes with a within-scene pair minus within-scene",D restricted (M6 - M4),-0.021191491300469933,9,4,5,0,1875,1626,0,3
+25,lstm,"cross-scene, both scenes with a within-scene pair minus within-scene",D restricted (M7 - M4),-0.02806157048906255,9,3,6,0,1098,2403,0,3
+25,lstm,"cross-scene, both scenes with a within-scene pair minus within-scene",D restricted (M7 - M6),-0.006870079188592615,9,4,5,0,2144,1357,1,2
+25,lstm,same-task,M6 - M4,-0.10557841239109389,10,0,10,0,0,16528,0,3
+25,lstm,same-task,M7 - M4,-0.05339424007744431,10,2,8,0,2148,14380,0,3
+25,lstm,same-task,M7 - M6,0.05218417231364958,10,8,2,0,13640,2888,3,0
+25,lstm,within-scene,M6 - M4,-0.0642126789366052,10,0,9,1,0,809,0,3
+25,lstm,within-scene,M7 - M4,-0.031492842535787435,10,4,6,0,293,522,0,3
+25,lstm,within-scene,M7 - M6,0.03271983640081777,10,6,4,0,456,359,3,0

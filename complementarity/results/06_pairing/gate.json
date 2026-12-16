@@ -1,0 +1,64 @@
+{
+ "gate": "addendum A5",
+ "passed": true,
+ "checks": [
+  {
+   "check": "within-scene count c=13",
+   "expected": "1190 pairs / 188 scenes",
+   "measured": "1190 pairs / 188 scenes",
+   "passed": true
+  },
+  {
+   "check": "n_within + n_cross = n_same_task c=13",
+   "expected": "27252",
+   "measured": "1190 + 26062 = 27252",
+   "passed": true
+  },
+  {
+   "check": "recombination of within and cross AUROC = same-task AUROC c=13 (14 monitors)",
+   "expected": "< 1e-12",
+   "measured": "max |diff| = 1.11e-16",
+   "passed": true
+  },
+  {
+   "check": "within-scene count c=25",
+   "expected": "815 pairs / 151 scenes",
+   "measured": "815 pairs / 151 scenes",
+   "passed": true
+  },
+  {
+   "check": "n_within + n_cross = n_same_task c=25",
+   "expected": "16528",
+   "measured": "815 + 15713 = 16528",
+   "passed": true
+  },
+  {
+   "check": "recombination of within and cross AUROC = same-task AUROC c=25 (14 monitors)",
+   "expected": "< 1e-12",
+   "measured": "max |diff| = 1.11e-16",
+   "passed": true
+  },
+  {
+   "check": "six LSTM AUROC (M4, M6, M7 x c 13, 25) and all interval end points vs phase-1 files",
+   "expected": "max |diff| < 0.0001",
+   "measured": "max |diff| = 2.22e-16 over 8 rows x 13 columns",
+   "passed": true
+  }
+ ],
+ "max_abs_diff_auroc_and_ci": 2.220446049250313e-16,
+ "columns_compared": [
+  "point",
+  "init_lo",
+  "init_hi",
+  "init_lo_975",
+  "init_hi_975",
+  "task_lo",
+  "task_hi",
+  "task_lo_975",
+  "task_hi_975",
+  "seed0",
+  "seed1",
+  "seed2",
+  "sd_seeds"
+ ]
+}

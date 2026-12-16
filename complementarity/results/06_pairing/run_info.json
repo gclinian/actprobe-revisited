@@ -1,0 +1,72 @@
+{
+ "item": "X1 phase 2 batch 1 (addendum A), EXPLORATORY",
+ "created": "2026-12-16 21:56:22",
+ "git_commit": "281e951f5b62b3f0e5b45269fef35f3512114524",
+ "cutoffs": [
+  13,
+  25
+ ],
+ "training_seeds": [
+  0,
+  1,
+  2
+ ],
+ "lr_seeds": [
+  0
+ ],
+ "tie_tolerance_learned": 1e-06,
+ "tie_tolerance_stac_single": 0.0,
+ "bootstrap_seed": 20261118,
+ "n_resamples": 2000,
+ "schemes": [
+  "init",
+  "task"
+ ],
+ "levels": [
+  0.95,
+  0.975
+ ],
+ "score_array": "score (test-fold model only); score_allfolds never read",
+ "run": "main",
+ "gate_tolerance": 0.0001,
+ "dataset_keys_sha1": "1dc1d9e44ac64fd5bb1acafe4352db75971ec2ac",
+ "n_episodes": 3000,
+ "sha256": {
+  "scores/main/lstm-M1-c13.npz": "2622b091b97529b7fc3607b507481e892849765f1d07653d1c249caca8d35567",
+  "scores/main/lstm-M2-c13.npz": "964826737241a1eef37fe86a11c64b86691e54d4741d3c1c2df0b6fdfa032517",
+  "scores/main/lstm-M3-c13.npz": "1f5ba975ff777bdc2dcfbd828100d214169add361f5bf8b0b3bcc7c60ffdd108",
+  "scores/main/lstm-M4-c13.npz": "38d9f8d84532d4d2384b774a6f881e023cdfd5e03651fe6003f8c24caa780374",
+  "scores/main/lstm-M5-c13.npz": "a2453dda06c32e0b7ab8cb5171fd8aa418e5fbe1d66c1f6231ebc0e3856da998",
+  "scores/main/lstm-M6-c13.npz": "040d54762fd8266a181c7dbe1c748a1c95e682e912ae1156f4d0c267c15a0c45",
+  "scores/main/lstm-M7-c13.npz": "19117bea6cc84f7f211c8feb0be18e862b66c8d3b258e5c4fc9e2a82dcc04cdd",
+  "scores/main/lr-M1-c13.npz": "3f1e3e7b7fd331a12e946bdcbdcae68686c68d897ed7f036b19fc01d64ab9b2a",
+  "scores/main/lr-M2-c13.npz": "c8b11db6ce851f35ba056417836088c2aa0ee9e83ffe243ace03eb402a950e2f",
+  "scores/main/lr-M3-c13.npz": "c3e3249ac48b692379411ef58e70893e483fd01bba079939dc21bcd36f892dd6",
+  "scores/main/lr-M4-c13.npz": "3bcc88a506b1a172c1629ce1297b88a1a8d9af58fc2550c13d32380daf46f75f",
+  "scores/main/lr-M5-c13.npz": "6e878cd6fce4db8b016167beb1234d4c703d470252d69bf429ffae93725464da",
+  "scores/main/lr-M6-c13.npz": "a5d525e9c003ce7cb3b33ae8b8834175feca237dbce8bd5a8eaa7211ed53545a",
+  "scores/main/lr-M7-c13.npz": "a2c5abe90e5b6fbd6ecc09b978e2ad2fa44762d6ea43d5a59faaf0e823824cfb",
+  "scores/main/lstm-M1-c25.npz": "7c4c78cfc0ef0fc4878b21559ab787e5c1d844610e7d7f0da511c2c7e4ddfe49",
+  "scores/main/lstm-M2-c25.npz": "23dea9c9ba2d1a37f7a688cbe1a738c85d82eef1786f4517d933afac4b4c1376",
+  "scores/main/lstm-M3-c25.npz": "80d66227c3faba070b4bd26c7193f49ec829b467ad1434e3190fd96c2dacc0fd",
+  "scores/main/lstm-M4-c25.npz": "529054ea6441216c0d231343d0d2f5e3f0e9cb3b640ea72fcdf1007c727a20f5",
+  "scores/main/lstm-M5-c25.npz": "340c56b7b31541e5c8fa3075ba73c0c98980caba298de5d793b1e24c8026e49b",
+  "scores/main/lstm-M6-c25.npz": "4a7cbb37485f57ca76247caab57ddfb71cc2a9ae3e734489f18650f27780e886",
+  "scores/main/lstm-M7-c25.npz": "67fd65afaf9383b8a86335cc2204553f8a4432185912cbbaabb6a36e89cd49b6",
+  "scores/main/lr-M1-c25.npz": "b7e0d5635700a2b84d6c3fc296155333e7a0fef07b07a6c0bea656b5182ed87a",
+  "scores/main/lr-M2-c25.npz": "b9e39efc48355d6b295d1e21aa13790a4c2a6178fc59f5b245bfa91860ef249e",
+  "scores/main/lr-M3-c25.npz": "1c64c8b46dbfda1c379158b6ae28bf1c11f08fff28e278775c0e94a47feb61dd",
+  "scores/main/lr-M4-c25.npz": "6fd00bb0ca5b477985e816fa45eef02b9d9b4d3a0505c2d1233a42b0bdcce53c",
+  "scores/main/lr-M5-c25.npz": "5145d03654e7996a2fd4d78298e9a9d2857b839ea92d04d53b2b12e16013f382",
+  "scores/main/lr-M6-c25.npz": "ce3f78312976ec19e5a9d65a8dfcd7c13cb1240b9dc56d78f3666d4ea4137bdc",
+  "scores/main/lr-M7-c25.npz": "e0b2bb912c07052a66c75742fd19f497859ca29ea9ba08373ae856fc9aa50424",
+  "dataset.npz": "e523d020a5c75580852c745255458bc7229832369b135b96f894088f26802204",
+  "vis_dinov3_vitb16.npy (initial-risk check)": "e491d637918b1dbfe6c3a3fba6253dd01b48f0e09335d8c4026ab311368cebe5",
+  "results/03_rq3_vision/auroc_main.csv (gate reference)": "62d9140fc7180d0473149488bbe4f97d26cb28331737f7da80a6dc718343586d",
+  "results/03_rq3_novision/auroc_main.csv (gate reference)": "c989231dee901ab2d7e8943433ff44faeae7d7979eb65079502dd1a7e997d6ce"
+ },
+ "boot_weights_sha256": {
+  "init": "c26111cdecdfc0f91e298e3bbc92c061448e3fffd9673354aaf0ea282faa803e",
+  "task": "fd982af5d3b811f9120a05eeec770d73133271957d4dd1127cefaa79ca7a843d"
+ }
+}
