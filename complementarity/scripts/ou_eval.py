@@ -878,8 +878,8 @@ def cmd_summary(a):
     # direction table of Delta-Update
     rows = []
     def add(setting, val, n=None, status="direction-check"):
-        rows.append(dict(setting=setting, delta_update=float(val), direction="+" if val > 0 else "-" if val < 0
-                         else "0", n_pairs=n, status=status))
+        rows.append(dict(setting=setting, delta_update=float(val), direction="+" if val > 1e-12 else "-"
+                         if val < -1e-12 else "0", n_pairs=n, status=status))
     add("main: every, c = 25, within, seed mean", main.point, int(main.n_pairs), "main")
     for i in range(3):
         add(f"every, c = 25, within, seed {i}", main[f"paired_seed{i}"], int(main.n_pairs))
@@ -899,7 +899,8 @@ def cmd_summary(a):
     print(D.to_string())
     # grid choices, best epochs, training time
     gr, tt = [], []
-    for run, vs, cs in (("main", strs(a.variants), ints(a.cutoffs)), ("negctl", ["every"], [25])):
+    for run, vs, cs in (("main", strs(a.variants), ints(a.cutoffs)), ("negctl", ["every"], [25]),
+                        ("negctl_extra", ["every"], [25])):
         for v in vs:
             for c in cs:
                 mp = scores_path(a, v, c, run).with_suffix(".meta.json")
