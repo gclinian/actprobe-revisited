@@ -2,7 +2,7 @@
 
 **地位：探索性分析。** 第二階段的全部分析都是在看過第一階段結果之後才提出的（[`PREREGISTRATION_ADDENDUM.md`](../../plan/PREREGISTRATION_ADDENDUM.md) 開頭的「這些分析的地位」）。本文件是追加約定 C 與其更動紀錄 2 的資料準備。第一階段的兩個預先約定主要結果（ΔFusion、ΔVision）不受影響。
 
-**本文件沒有任何監控器的結果。** 這一步沒有在完整格點上訓練監控器，沒有計算任何測試場景的 AUROC、配對值或差值。唯一訓練過的模型是一個 smoke test（第 7 節），只報它的驗證損失、epoch 數、時間與記憶體；它沒有對任何 episode 計分，訓練完就丟棄。π0.5 的重現由下一個工作項目執行，而且要等另一個項目（X2b）通過查核之後。
+**本文件沒有任何監控器的結果**（重現的結果在 [`results.md`](results.md)）。 這一步沒有在完整格點上訓練監控器，沒有計算任何測試場景的 AUROC、配對值或差值。唯一訓練過的模型是一個 smoke test（第 7 節），只報它的驗證損失、epoch 數、時間與記憶體；它沒有對任何 episode 計分，訓練完就丟棄。π0.5 的重現由下一個工作項目執行，而且要等另一個項目（X2b）通過查核之後。
 
 ## 結果
 
@@ -17,7 +17,7 @@
 | 資料集 A、P | 與原始檔逐位元相同 | 1,500 / 1,500 筆 | 通過 | `dataset_check.json` |
 | 標籤 | 1,359 成功 / 141 失敗 | 1,359 / 141，1,500 筆都與 `episodes.jsonl` 相同 | 通過 | 同上 |
 | 折 | 每折 100 個場景、300 筆 episode；等於 SmolVLA 同場景的測試折 | 每折 100 / 300；1,500 / 1,500 筆的折等於 SmolVLA 同場景的折；訓練、驗證、測試場景與 SmolVLA 的 `splits.json` 完全相同（五折） | 通過 | 同上 |
-| V₀ 在同場景重複試驗間相同 | 差不超過 float16 的精度 | 第 0 次呼叫的影像 500 / 500 個場景逐位元相同；V₀ 有 490 / 500 個場景逐位元相同，其餘最大差 4.9e-4（低於 float16 在 6 附近的間距 0.0039） | 通過 | 同上、`v0_replicates.csv` |
+| V₀ 在同場景重複試驗間相同 | 差不超過 1 個 float16 ulp（數值在 0.5 到 1 之間時為 4.9e-4） | 第 0 次呼叫的影像 500 / 500 個場景逐位元相同；V₀ 有 490 / 500 個場景逐位元相同，其餘 10 個場景最大差 4.9e-4，也就是 1 個 float16 ulp | 通過 | 同上、`v0_replicates.csv` |
 | NaN | 無 | A、P、V 都沒有 NaN；超過 L 的部分全為 0 | 通過 | `dataset_build.json`、`dataset_check.json` |
 | 時間順序（同追加約定 B1） | 每個輸入在該次呼叫當下已知 | 40 筆、2,130 次呼叫：每 5 步呼叫一次；Aₜ 前 k 步等於執行的動作（差 ≤ 4.9e-4）；其後是發出當下的計畫；Pₜ 等於該次呼叫讀到的觀測（差 0.0）；影像取自同一個觀測 | 通過 | `timeorder.json` |
 | 配對（PairSet） | 與盤點相同：158 / 79 / 10，127 / 69 / 9，158 / 79，129 / 70 | 完全相同；`gi` 指向 `comp.pairs.cells()`，第一階段的 bootstrap 直接可用 | 通過 | `pairs_check.json` |
@@ -55,7 +55,7 @@
 
 來源：`render_status.json`（由 manifest 彙總）、`frames_check.json`（重新讀每一個影像檔）。
 
-**GPU 型號的檢查（不是預先約定的檢查）**：盤點時的試跑影像是在 server B 的 GPU 1（RTX 3090，也就是 π0.5 rollout 用的 GPU）上渲染的，而且其中 199 次呼叫已用 π0.5 本身確認過與 Policy 當時讀到的影像一致（[`inventory.md`](inventory.md) 第 5 節）。這次在 RTX 4090 上重新渲染同樣 20 筆，逐像素比較：989 次呼叫、1,978 張影像中有 8 張不同，共 15 個像素（全部 1.30 億個像素中），差都是 1 個灰階；20 筆中 15 筆完全相同。這與同一張 GPU 渲染兩次的差異同一量級（盤點：最大 1 個灰階，2 張影像共 8 個像素）。來源：`frames_vs_probe_serverC_gpu0.json`、`.csv`。全部 1,500 筆的影像沒有逐一用 π0.5 本身檢查。
+**GPU 型號的檢查（不是預先約定的檢查）**：盤點時的試跑影像是在 server B 的 GPU 1（RTX 3090，也就是 π0.5 rollout 用的 GPU）上渲染的。其中 199 次呼叫曾用 π0.5 本身重算紀錄中的影像嵌入來檢查：只用單一一次渲染時，199 次中 197 次逐位元相同；不同的 2 次改用另一次渲染後，2 次中 1 次逐位元相同，剩下 1 次無法證明（[`inventory.md`](inventory.md) 第 5 節）。這次在 RTX 4090 上重新渲染同樣 20 筆，逐像素比較：989 次呼叫、1,978 張影像中有 8 張不同，共 15 個像素（全部 1.30 億個像素中），差都是 1 個灰階；20 筆中 15 筆完全相同。這與同一張 GPU 渲染兩次的差異同一量級（盤點：最大 1 個灰階，2 張影像共 8 個像素）。來源：`frames_vs_probe_serverC_gpu0.json`、`.csv`。全部 1,500 筆的影像沒有逐一用 π0.5 本身檢查。
 
 ## 2. 影像特徵
 
@@ -99,7 +99,7 @@
 | `tasks` 與 SmolVLA 資料集的 `tasks` 相同 | 是 |
 | V 與特徵檔逐值相同；超過 L 為 0；V 的第 0 次呼叫等於特徵檔的第 0 列；無 NaN | 不符 0 筆 |
 | 第 0 次呼叫的影像在同場景三筆之間 | 500 / 500 個場景逐位元相同 |
-| V₀ 在同場景三筆之間 | 490 / 500 個場景逐位元相同；其餘 10 個最大差 4.9e-4（每筆 episode 的影像分批編碼，批次組成不同造成的 float32 微小差異，經 float16 捨入後偶爾進到相鄰值） |
+| V₀ 在同場景三筆之間 | 490 / 500 個場景逐位元相同；其餘 10 個最大差 4.9e-4（1 個 float16 ulp）。原因推測是批次組成：每筆 episode 的影像分批編碼，同一張影像在不同的 batch 形狀下 float32 結果有微小差異，經 float16 捨入後偶爾進到相鄰值。這是推論，沒有用實驗驗證 |
 
 ## 4. 折與驗證場景
 
@@ -281,7 +281,15 @@ CUDA_VISIBLE_DEVICES="" $COMP_PY -B complementarity/scripts/p5_run.py estimate
 - GPU：每次啟動前都在本機執行 `gpu_status.sh`，表格已附加到 `complementarity/local/gpu_dispatch.log`，照 PICK 執行。
   - 影像還原（3 次啟動：4 筆測試、20 筆試跑、全部）：PICK 都是 server C GPU 0，它是唯一的 GPU；EGL 渲染不列在 `nvidia-smi` 的 compute 程序中，執行時 GPU 0 的記憶體用量約 2.0 GB。
   - 特徵 sanity 與抽取（2 次）：PICK 都是 server D GPU 0（唯一的 GPU）；`nvidia-smi` 確認抽取程序在 GPU 0（1,982 MiB）。
-  - 特徵重算、訓練檢查、smoke test（3 次）：PICK 都是 server B GPU 1；`nvidia-smi` 以 GPU UUID 確認特徵重算與 smoke test 的程序在 GPU 1（1,794 MiB、1,452 MiB）；訓練檢查在 45 秒內結束，取樣時沒有看到它。server B 的 GPU 0（EXCLUDED）沒有使用。
+  - 特徵重算、訓練檢查、smoke test（3 次）：PICK 都是 server B GPU 1；`nvidia-smi` 以 GPU UUID 確認特徵重算與 smoke test 的程序在 GPU 1（1,794 MiB、1,452 MiB）。訓練檢查（`p5_run.py check`）這一次 GPU 啟動**沒有 `nvidia-smi` 的確認**：它在 45 秒內結束，取樣時沒有看到它，程式內也沒有記下 GPU UUID，所以不符合規則 2「每次啟動都確認」。它只由 `CUDA_VISIBLE_DEVICES=1` 與當時 dispatch 表的 PICK（server B 1）保證。這一點不影響任何數字。server B 的 GPU 0（EXCLUDED）沒有使用。
 - 只用 CPU 的步驟（資料集、檢查、時間順序、配對、plan）在 server A 上執行，`CUDA_VISIBLE_DEVICES=""`、`nice -n 10`、BLAS 4 執行緒、至多 8 個 worker。
 - 只讀 parts 1-3 run 目錄的 `data/pi05_nominal/campaign6_valid`、SmolVLA 的 episode 表與折（經 `comp.data`），以及 `$COMP_WORK/rq3/dataset.npz`、`splits.json`（唯讀）；所有輸出都在 `$COMP_WORK/pi05/` 與 `$COMP_WORK/out/08_second_policy/`。
 - 程式：`complementarity/src/comp/p5_data.py`、`complementarity/scripts/p5_render.py`、`p5_build_dataset.py`、`p5_selftest.py`、`p5_run.py`；第一階段的檔案都沒有修改。
+
+## 更正紀錄
+
+2026-12-17，依查核筆記 [`p2_x3_prep.md`](../05_audit/p2_x3_prep.md) 第 9 節的三個 minor，數字沒有變動：
+
+1. 第 1 節「199 次呼叫已用 π0.5 本身確認過」說得比數字多，改成單一一次渲染 197 / 199 逐位元相同，其餘依 [`inventory.md`](inventory.md) 第 5 節。
+2. V₀ 的容許值改寫成「1 個 float16 ulp」（原本寫 float16 在 6 附近的間距 0.0039，太寬）；差異的原因（批次組成）標明是推論。
+3. 訓練檢查那一次 GPU 啟動沒有 `nvidia-smi` 的確認，在「資源與執行紀錄」照實寫明。之後的訓練（[`results.md`](results.md)）在程式內記下 GPU UUID，或以 `nvidia-smi` 確認。
