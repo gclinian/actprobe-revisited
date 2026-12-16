@@ -60,3 +60,13 @@
   - **major（仍在）**：`05_audit/p2_fixes.md` 第 27 行的 8 碼 GPU UUID 前綴，`git fetch` 之後的 `origin/main` 也還在。需要該檔的負責人把前綴換成中性文字（例如「8 碼前綴」）後 sync。本檔沒有引用該值。
   - 其他命中：`audit/` 中的 `GPU-0000…`、`GPU-1111…` 是占位字串。`leak_patterns.txt` 的一條通用樣式在 `wam/` 的五個舊檔案命中（第四部分既有的檔案，不屬於這個工作項目，也不是主機名稱或使用者名稱），只記錄不處理。
   - 三個總結圖 PDF 的 metadata 只有 Matplotlib 的 Creator / Producer；工作者的檔案都小於 3 MB。完整 UUID 仍在 git 歷史中（需要改寫歷史，不在這項工作內）。
+
+## 7. 第三輪查核（工作者本輪沒有修改）
+
+工作者回報本輪沒有修改任何檔案，理由是剩下的 major 在不屬於它的檔案中。我核對了這個說法：
+
+- `git fetch` 之後，`origin/main`（`844ad0e`）自第二輪查核（`a163d40`）以來只改了 `docs/report/` 與 `docs/report.pdf`（P2-report 的工作），工作者的檔案沒有變動，所以第 6 節的數字、措辭、B 部分與執行時決定的結論仍然成立。
+- 我重新檢查三份 README 的相對連結，全部存在；工作者的檔案（三份 README、`09_phase2_summary/`、`08_second_policy/`、`07_one_update/`、`p2_summary.py`、`complementarity/results/09_phase2_summary/`）中沒有 `GPU-` 加 hex 的字串；`p2_x2c_diagnosis.md` 中已沒有 `GPU-`。
+- **major（仍在，不是工作者能修的）**：`05_audit/p2_fixes.md` 第 27 行仍有 8 碼 GPU UUID 前綴，`origin/main` 也還在。這個檔案不在工作者的檔案清單中，工作者照規則沒有修改它，這個說法屬實。需要由協調者交給該檔的負責人，把前綴換成中性文字後 sync。在那之前，這個工作項目所在的 repo 狀態仍不符合「公開檔案中沒有硬體識別碼」的規則。
+- 其他命中（`audit/` 的占位字串、`paperB.csv` 與 `auditB_B_build.py` 中的論文審查文字、本檔第 39 與 61 行只寫 `GPU-0000…`、`GPU-1111…` 占位字串）都不是識別碼。
+- minor（照舊）：PDF 的 `/CreationDate`、git 歷史中的完整 UUID，與工作者的說明一致，留到之後。
