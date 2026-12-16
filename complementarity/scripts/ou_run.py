@@ -15,6 +15,8 @@ model. The data (dataset, splits, image features) are read from $COMP_WORK/rq3 (
   $COMP_PY -B complementarity/scripts/ou_run.py rescore --run main --variants every --cutoffs 25 --mode donor
   # B7 equivalence on every trained model: fresh slot filled with V0 (label-free; max |fresh - stale|)
   $COMP_PY -B complementarity/scripts/ou_run.py rescore --run main --variants every,last --cutoffs 13,25 --mode v0
+  # B8 pilot table and GPU-time estimate of the complete plan (time and memory only)
+  $COMP_PY -B complementarity/scripts/ou_run.py pilot --run main --variants every --cutoffs 25 --folds 0 --seeds 0 --out <dir>
 
 Model files: <id>.npz with meta (json), stale (N, c) and fresh (N, c) per-call sigmoid scores (NaN beyond L) of ALL
 3,000 episodes, part (N,) (0 train, 1 val, 2 test of this fold), keys_sha; <id>.pt with the state dict and meta.
@@ -294,9 +296,62 @@ def cmd_rescore(a):
                 log(f"donor {v} c={c} repeat {r}: {n_none} receivers without an eligible donor")
 
 
+def cmd_pilot(a):
+    """B8: timing table of the pilot models (run --run, variant(s), cutoff(s), folds, seeds of the arguments) and the
+    GPU-time estimate of the complete plan: variants every and last x c in {13, 25} x 5 folds x 3 seeds x 4
+    configurations, plus the shuffled-label run (variant every, c = 25, 5 x 3 x 4). Per model: the median pilot time
+    (training + scoring all 3,000 episodes, one model at a time on the pilot GPU), the c = 25 time also used for
+    c = 13 (shorter sequences: an upper bound); worst case: every model runs all 100 epochs at the slowest pilot
+    time per epoch. Looks only at time and memory (B8), never at a result."""
+    import pandas as pd
+    md = Path(a.root) / "runs" / a.run / "models"
+    rows = []
+    for j in all_jobs(a):
+        p = md / f"{j['id']}.npz"
+        if not p.exists():
+            continue
+        m = RT.read_meta(p)
+        rows.append(dict(model=j["id"], variant=m["variant"], c=m["c"], fold=m["fold"], seed=m["seed"], cfg=m["cfg"],
+                         train_time_s=m["train_time_s"], score_time_s=m["score_time_s"], epochs_run=m["epochs_run"],
+                         best_epoch=m["best_epoch"], val_loss=m["val_loss"],
+                         val_bce_stale=m["val_parts"]["bce_stale"], val_bce_fresh_all=m["val_parts"]["bce_fresh_all"],
+                         val_bce_fresh_last=m["val_parts"]["bce_fresh_last"],
+                         peak_gpu_mem_allocated_mib=m.get("peak_gpu_mem_allocated_mib"),
+                         peak_gpu_mem_reserved_mib=m.get("peak_gpu_mem_reserved_mib"), gpu=m.get("host_gpu"),
+                         n_params=m["n_params"], workers=m.get("workers")))
+    df = pd.DataFrame(rows)
+    if df.empty:
+        sys.exit("no pilot models found")
+    per_model = float((df.train_time_s + df.score_time_s).median())
+    per_epoch_max = float((df.train_time_s / df.epochs_run).max())
+    worst = per_epoch_max * RT.MAX_EPOCHS + float(df.score_time_s.max())
+    n_main = len(OU.VARIANTS) * 2 * RD.N_FOLDS * 3 * len(RT.grid_configs())
+    n_neg = 1 * 1 * RD.N_FOLDS * 3 * len(RT.grid_configs())
+    est = dict(definition="GPU time if every model of the plan runs one at a time on one GPU like the pilot",
+               n_models_main=n_main, n_models_shuffled=n_neg, n_models_total=n_main + n_neg,
+               per_model_s_median_pilot=per_model, per_epoch_s_max_pilot=per_epoch_max,
+               per_model_s_worst_case_100_epochs=worst,
+               est_gpu_hours=(n_main + n_neg) * per_model / 3600,
+               est_gpu_hours_worst_case=(n_main + n_neg) * worst / 3600,
+               rule_b8_limit_gpu_hours=8.0)
+    est["rule_b8_outcome"] = ("run the complete plan (estimate and worst case both within 8 GPU-hours)"
+                              if est["est_gpu_hours_worst_case"] <= 8.0 else
+                              "run the complete plan (estimate within 8 GPU-hours; worst case above)"
+                              if est["est_gpu_hours"] <= 8.0 else "reduce in the order of B8")
+    disk = sum(p.stat().st_size for p in md.glob(f"*")) / len(df) / 2 ** 20
+    est["disk_mib_per_model_pilot"] = disk
+    est["disk_gib_total_estimate"] = disk * (n_main + n_neg) / 1024
+    log(df.to_string())
+    log(json.dumps(est, indent=1))
+    if a.out:
+        Path(a.out).mkdir(parents=True, exist_ok=True)
+        df.to_csv(Path(a.out) / "pilot_models.csv", index=False)
+        (Path(a.out) / "pilot_estimate.json").write_text(json.dumps(est, indent=1))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["train", "rescore"])
+    ap.add_argument("cmd", choices=["train", "rescore", "pilot"])
     ap.add_argument("--root", default=None, help="default $COMP_WORK/ou")
     ap.add_argument("--dataset", default=None, help="default $COMP_WORK/rq3/dataset.npz")
     ap.add_argument("--vis", default=None, help="default $COMP_WORK/rq3/vis_dinov3_vitb16.npy")
@@ -321,7 +376,7 @@ def main():
     a.root = a.root or str(OU.default_root())
     a.dataset = a.dataset or str(RD.default_root() / "dataset.npz")
     a.vis = a.vis or str(RD.vis_path("dinov3_vitb16"))
-    {"train": cmd_train, "rescore": cmd_rescore}[a.cmd](a)
+    {"train": cmd_train, "rescore": cmd_rescore, "pilot": cmd_pilot}[a.cmd](a)
 
 
 if __name__ == "__main__":
