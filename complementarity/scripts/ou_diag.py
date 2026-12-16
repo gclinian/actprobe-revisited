@@ -14,7 +14,9 @@ seeds 3-12, label seed = training seed, same folds and grid).
   #    model, the three label schemes side by side, per task, predictions P1-P3, B7-style level check of each scheme
   $COMP_PY -B complementarity/scripts/ou_diag.py fingerprints --runs diag_bern,diag_global --out $COMP_WORK/out/07_one_update
   $COMP_PY -B complementarity/scripts/ou_diag.py compare --out $COMP_WORK/out/07_one_update
-  # 3) only if P1 held (no leak): label-free motion statistics as scores next to STAC-Single and the same-scoring M4
+  # 3) only if P1 held under its fixed criteria (no leak): B7 level rule for every scheme as a measured fact, and the
+  #    label-free motion statistics as scores next to STAC-Single and the same-scoring M4 (both refuse otherwise)
+  $COMP_PY -B complementarity/scripts/ou_diag.py levelcheck --out $COMP_WORK/out/07_one_update
   $COMP_PY -B complementarity/scripts/ou_diag.py motion --out $COMP_WORK/out/07_one_update
   # 4) figure (reads only the CSVs)
   $COMP_PY -B complementarity/scripts/ou_diag.py figure --out $COMP_WORK/out/07_one_update --fig-dir $COMP_WORK/out/07_one_update/figures
@@ -267,9 +269,8 @@ def cmd_fingerprints(a):
 
 
 def cmd_compare(a):
-    """The label schemes side by side (diag_label_schemes.csv), per task (diag_label_schemes_per_task.csv), the
-    B7-style level check of every scheme (diag_level_check.csv) and the outcome of the predictions fixed in
-    predictions.json (diag_predictions_outcome.json)."""
+    """The label schemes side by side (diag_label_schemes.csv), per task (diag_label_schemes_per_task.csv) and the
+    outcome of the predictions fixed in predictions.json (diag_predictions_outcome.json)."""
     out = Path(a.out)
     d = RD.load_dataset(a.dataset)
     tt = task_table(d)
@@ -308,14 +309,32 @@ def cmd_compare(a):
     S["fail_rate_all"] = S.task.map(rate)
     S["status"] = STATUS
     S.to_csv(out / "diag_label_schemes_per_task.csv", index=False)
+    print(L.round(3).to_string())
+    print(S[S.item.isin(["uR", "uF"])].pivot_table(index=["task_short", "fail_rate_all"], columns=["run", "item"],
+                                                    values="seed_mean").round(3).to_string())
+    outcome(a, L, S)
+
+
+def require_p1(a):
+    """Items 5a and 5b of the task were to be added if and only if P1 held (no leak)."""
+    o = json.loads((Path(a.out) / "diag_predictions_outcome.json").read_text())
+    if not (o["P1"]["held"] and not o["leak_suspected"]):
+        sys.exit("P1 did not hold under its fixed criteria (diag_predictions_outcome.json): item not run")
+
+
+def cmd_levelcheck(a):
+    """Item 5b (only if P1 held): the B7 level rule applied to every label scheme as a measured fact, no reading of
+    Delta-Update. Writes diag_level_check.csv."""
+    require_p1(a)
+    out = Path(a.out)
+    L = pd.read_csv(out / "diag_label_schemes.csv")
     # B7-style level check of every scheme (measured fact; the pre-specified check is the negctl row)
     chk = []
+    f3 = lambda g, it: [float(g.loc[it, "point"]), float(g.loc[it, "init_lo"]), float(g.loc[it, "init_hi"])]
     for run, scheme, seeds in SCHEMES:
         g = L[(L.run == run)].set_index("item")
         chk.append(dict(run=run, scheme=scheme, seeds=seeds,
-                        uF=[g.loc["uF", "point"], g.loc["uF", "init_lo"], g.loc["uF", "init_hi"]],
-                        uR=[g.loc["uR", "point"], g.loc["uR", "init_lo"], g.loc["uR", "init_hi"]],
-                        diff=[g.loc["uF - uR", "point"], g.loc["uF - uR", "init_lo"], g.loc["uF - uR", "init_hi"]],
+                        uF=f3(g, "uF"), uR=f3(g, "uR"), diff=f3(g, "uF - uR"),
                         uF_lo_not_above_05=bool(g.loc["uF", "init_lo"] <= 0.5),
                         uR_lo_not_above_05=bool(g.loc["uR", "init_lo"] <= 0.5),
                         diff_ci_contains_0=bool(g.loc["uF - uR", "init_lo"] <= 0 <= g.loc["uF - uR", "init_hi"])))
@@ -324,11 +343,7 @@ def cmd_compare(a):
     C_ = pd.DataFrame(chk)
     C_["status"] = STATUS + "; the B7 rule applied as a measured fact, no reading of Delta-Update"
     C_.to_csv(out / "diag_level_check.csv", index=False)
-    print(L.round(3).to_string())
-    print(S[S.item.isin(["uR", "uF"])].pivot_table(index=["task_short", "fail_rate_all"], columns=["run", "item"],
-                                                    values="seed_mean").round(3).to_string())
     print(C_.to_string())
-    outcome(a, L, S)
 
 
 def outcome(a, L, S):
@@ -401,6 +416,7 @@ def cmd_motion(a):
     pairs at c = 13 and 25 (sign: less motion = higher failure score; tie tolerance 0), next to STAC-Single
     (running max, tie tolerance 0) and the same-scoring phase-1 M4 (current score at call c-1, tolerance 1e-6)."""
     from comp import data as CD
+    require_p1(a)
     out = Path(a.out)
     d = RD.load_dataset(a.dataset)
     rows = []
@@ -471,7 +487,7 @@ def cmd_figure(a):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["observe", "fingerprints", "compare", "motion", "figure"])
+    ap.add_argument("cmd", choices=["observe", "fingerprints", "compare", "levelcheck", "motion", "figure"])
     ap.add_argument("--root", default=None, help="default $COMP_WORK/ou")
     ap.add_argument("--rq3-root", default=None, help="default $COMP_WORK/rq3 (read-only)")
     ap.add_argument("--dataset", default=None)
@@ -487,7 +503,8 @@ def main():
     a.dataset = a.dataset or str(RD.default_root() / "dataset.npz")
     a.predictions = a.predictions or str(Path(__file__).resolve().parents[1] / "results" / "07_one_update" /
                                          "predictions.json")
-    {"observe": cmd_observe, "fingerprints": cmd_fingerprints, "compare": cmd_compare, "motion": cmd_motion,
+    {"observe": cmd_observe, "fingerprints": cmd_fingerprints, "compare": cmd_compare, "levelcheck": cmd_levelcheck,
+     "motion": cmd_motion,
      "figure": cmd_figure}[a.cmd](a)
 
 
