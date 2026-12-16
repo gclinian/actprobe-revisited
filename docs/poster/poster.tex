@@ -246,27 +246,24 @@
 }
 
 %---------------------------------------------------------------- 8 phase-2 follow-up (exploratory)
-\posterbox[newsec,fonttitle=\fontsize{34}{40}\selectfont\bfseries,title={8\enspace Follow-up (exploratory): what does vision add beyond actions?}]
+\posterbox[newsec,top=5mm,bottom=5mm,title={8\quad Exploratory follow-up: what does vision add?}]
   {name=vis,column=4,span=3,row=31,rowspan=14}{\body\raggedright
-  \textbf{Question:} a monitor already reads actions and proprioception (\textbf{M4}): what does the first image add (\textbf{M6}), and what do later images add (\textbf{M7})? Rules fixed in a dated addendum before the numbers; same rollouts as section 7 (\textbf{not an independent validation}).
-  \vspace{3mm}
-
-  \begin{minipage}[t]{0.53\linewidth}\vspace{0pt}
-  \includegraphics[width=\linewidth,trim=0 0 0 40,clip]{fig/fig_p2_pairing.pdf}
+  \begin{minipage}[t]{0.52\linewidth}\vspace{0pt}\raggedright
+  \textbf{Question:} a monitor already reads actions and proprioception (\textbf{M4}): what does the first image add (\textbf{M6}), and what do later images add (\textbf{M7})? Rules fixed in a dated addendum before the numbers; same rollouts as section 7 (\textbf{not an independent validation}).\par\vspace{2mm}
+  {\small\color{muted}SmolVLA, LIBERO-10; M4 = actions + proprioception, M6 = + first image, M7 = + current images. Cutoff $c = 13$ calls (130 env steps), $c = 25$ (250 steps); running max over calls, mean of 3 training seeds. Pairs~/ scenes within-scene 1{,}190~/~188, 815~/~151; cross-scene 26{,}062~/~480, 15{,}713~/~376. 95\,\% bootstrap over scenes within task; band ±δ.\par}
   \end{minipage}\hfill
-  \begin{minipage}[t]{0.45\linewidth}\vspace{0pt}\raggedright
-  {\small\color{muted}SmolVLA, LIBERO-10; $c = 13$ calls (130 env steps) and $c = 25$ (250 steps); running max over calls. Within-scene 1{,}190 / 188 and 815 / 151 pairs / scenes; cross-scene 26{,}062 / 480 and 15{,}713 / 376. 95\,\% bootstrap over scenes within task; band: ±δ.\par}
+  \begin{minipage}[t]{0.465\linewidth}\vspace{0pt}
+  \includegraphics[width=\linewidth]{fig/fig_p2_pairing_poster.pdf}
   \end{minipage}
   \vspace{2mm}
 
-  \begin{itemize}[topsep=0mm]
-    \item \textbf{First image}, M6 − M4, within a scene: +0.1 \ci{−3.2}{+3.3} ($c = 13$), −6.4 \ci{−10.6}{−2.1} ($c = 25$); across scenes −7.0 \ci{−12.3}{−1.6}, −10.8 \ci{−16.3}{−5.2}. It \hl{improves under no pairing}.
+  \begin{itemize}[topsep=0mm,itemsep=1mm]
+    \item \textbf{First image}, M6 − M4, within a scene: +0.1 \ci{−3.2}{+3.3} ($c = 13$), −6.4 \ci{−10.6}{−2.1} ($c = 25$); across scenes −7.0 \ci{−12.3}{−1.6}, −10.8 \ci{−16.3}{−5.2}. It \hl{does not improve under any pairing}.
     \item \textbf{Continued vision}, M7 − M6 at mid-episode (against the first-image monitor): +3.3 \ci{−1.1}{+7.5} within, +5.3 \ci{+1.8}{+9.4} across; M7 − M4: −3.1 \ci{−7.7}{+1.3} within, −5.5 \ci{−9.9}{−1.4} across.
     \item \textbf{One fresh frame} at call 25, same weights and history: \textbf{ΔUpdate} \verdict{not judged: a control failed} +0.3 \ci{−1.3}{+2.0}. With shuffled labels the monitor still scored 59.6 \ci{55.5}{64.0} against 50; the excess needs no true labels. No reading supports an improvement.
-    \item \textbf{\pioh} (retrained on its own rollouts): 5 of 6 differences in the SmolVLA direction, all intervals overlap, 1.6--2.4$\times$ wider (low power). First image at 250 steps: −18.8 \ci{−26.8}{−10.5}.
+    \item \textbf{\pioh} (retrained on its own rollouts; 158 and 127 within-scene pairs at 130 and 250 steps): 5 of 6 differences in the SmolVLA direction, all intervals overlap, 1.6--2.4$\times$ wider (low power). First image at 250 steps: −18.8 \ci{−26.8}{−10.5}.
     \item \textit{Descriptive, not pre-specified:} within a scene the failing replicate has moved less by mid-episode: −(end-effector path length) 71.3, M4 69.6, STAC-Single 75.5.
   \end{itemize}
-  \vspace{2mm}
 
   \begin{tcolorbox}[sub,halign=center]
   {\fontsize{26}{31}\selectfont\bfseries\color{accent}The first image did not improve a monitor that reads actions and proprioception under any pairing; later images did not lift it above that monitor (exploratory).\par}
@@ -281,7 +278,7 @@
     \item Report a \textbf{per-task lookup table} next to every pooled number.
     \item Report a \textbf{same-task metric} on rollouts still running, with task-level intervals.
     \item Where rollouts can be generated, add \textbf{a few replicates per scene} and the within-scene part of the score.
-    \item When adding a modality, compare with \textbf{the same monitor that sees it only at the first step}, and run a \textbf{shuffled-label control}, scored like the monitor; if tasks differ in failure rate, also labels that never see the outcomes.
+    \item When a modality is added to a monitor, a comparison with \textbf{the same model that sees the modality only at the first step}, and a \textbf{shuffled-label control}, scored exactly like the monitor; when tasks differ in failure rate, add a control whose labels never see the outcomes.
   \end{enumerate}
 }
 
