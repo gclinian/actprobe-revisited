@@ -55,8 +55,8 @@ All numbers are AUROC × 100 (50 = chance). Details, intervals and caveats are i
   failed check) it would be "not judged", and neither reading supports an improvement. With shuffled training labels
   the same difference is −1.8 [−5.3, +1.7], so the estimate may be a label-free offset of the score. At mid-episode:
   +3.3 [−1.1, +7.5], not enough evidence. Continued vision costs 233.7 ms per 25 policy calls on an RTX 3090.
-- **What vision adds beyond actions** (part 5, phase 2; exploratory, rules fixed in a dated addendum before the
-  numbers; [summary](docs/experiments/09_phase2_summary/summary.md)). For a monitor that already reads the action
+- **What vision adds beyond actions** (part 5, phase 2; exploratory, planned analyses fixed in a dated addendum
+  before their numbers; [summary](docs/experiments/09_phase2_summary/summary.md)). For a monitor that already reads the action
   chunks and the proprioception, adding the first image did not improve the AUROC under any of the three pairings
   (within a scene: first quarter +0.1 [−3.2, +3.3], cannot be distinguished from zero; mid-episode −6.4 [−10.6, −2.1],
   lower). Adding the later images to the first-image monitor (M7 − M6) improves at mid-episode on cross-scene pairs
