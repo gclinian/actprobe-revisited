@@ -115,7 +115,7 @@ diagnosis.md 沒有改變 ΔUpdate 的判讀，也沒有提出 ΔUpdate 的其�
 2. 限制一節改成只描述 M6 在 c = 13 的偏移，並寫出 M4、M7 的區間包含 0.5。已修正。
 3. 第二張表的反事實句已刪除，只留供查核的數字。已修正。
 
-**GPU**：只有一次 GPU 工作。`gpu_dispatch.log` 在 23:26:39 有完整表格，PICK 是 server B 的 GPU 1。訓練 log 開頭記錄的 uuid（GPU-88f40f8b…）就是 server B 的 index 1，不是被排除的 GPU 0。模型 meta 中的 `host_gpu` 是 RTX 3090。
+**GPU**：只有一次 GPU 工作。`gpu_dispatch.log` 在 23:26:39 有完整表格，PICK 是 server B 的 GPU 1。訓練 log 開頭記錄的 uuid 就是 server B 的 index 1，不是被排除的 GPU 0。模型 meta 中的 `host_gpu` 是 RTX 3090。
 
 **其他**：版控中新增或修改的檔案，都沒有主機名稱、絕對路徑、使用者名稱或 e-mail，也沒有超過 3 MB 的檔案。`$COMP_WORK` 的 `rq3`、`feats`、`frames`、`calib`、`poscontrol` 在 23:20 之後沒有被寫入。`ACTPROBE_AUDIT_ROOT` 中只有一個檔案在這段時間被更新：第一階段持續寫入的 GPU 感測 log（`logs/sensor/gpu_log.csv`，每分鐘寫入，現在仍在寫）。本 repo 的程式不會寫這個檔，所以不是 X2c 造成的。`$COMP_WORK/ou` 是 4.0 GB。
 

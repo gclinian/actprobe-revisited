@@ -17,6 +17,19 @@ different rollouts, but neither fusing a hidden-state detector with the training
 monitor continued vision gave a gain of 3 points or more within a scene in the first quarter of an episode; at
 mid-episode both questions stay open.
 
+**Phase 2 (exploratory).** After the pre-registered results above, the authors fixed further analyses in a dated
+addendum before their numbers were computed ([`docs/plan/PREREGISTRATION_ADDENDUM.md`](../docs/plan/PREREGISTRATION_ADDENDUM.md),
+change-log entries 1-5; plan [`docs/plan/PLAN_1223.md`](../docs/plan/PLAN_1223.md)). They are exploratory and change
+none of the phase-1 numbers. Question: a monitor already reads the executed action chunks (A) and the proprioception
+(P); what does the first image add (V0), and what do later images add (Vt)? Three parts: vision by pairing (M4 / M6 / M7
+on within-scene, cross-scene and same-task pairs of the phase-1 SmolVLA rollouts, so not an independent validation),
+a one-update monitor (fresh against stale image at the scoring call; its main comparison is **not judged** because a
+pre-specified shuffled-label control failed) and a second policy, pi0.5 (monitors retrained on its own rollouts of the
+same scenes; a low-power cross-policy replication). Start with
+[`docs/experiments/09_phase2_summary/summary.md`](../docs/experiments/09_phase2_summary/summary.md); every phase-2
+number is in [`results/09_phase2_summary/official_table.csv`](results/09_phase2_summary/official_table.csv), and the
+index lists every deliverable, check and decision.
+
 ## Layout
 
 ```
@@ -42,6 +55,9 @@ local/            machine-specific settings (gitignored, never committed)
 | `vision.py` | frozen DINOv3 ViT-B/16 image encoder |
 | `rq3_data.py`, `rq3_models.py`, `rq3_train.py` | RQ3: cached inputs and splits, the seven monitors M1-M7 (LSTM and logistic regression), training, scoring, visual-swap donors |
 | `poscontrol.py` | positive control: "object lifted 2 cm" labels, weighted AUROC and scene bootstrap |
+| `pairing.py` | phase 2, batch 1: within-scene, cross-scene and same-task pairs (same test fold) and their weighted scene bootstrap |
+| `one_update.py` | phase 2, batch 2: the one-update monitor U (stale and fresh branch, shared weights), training and scoring |
+| `p5_data.py` | phase 2, second policy: pi0.5 episode table, paths, folds and same-scene pairs |
 
 The interface of `data` and `pairs` is documented in
 [`docs/experiments/00_foundation/api.md`](../docs/experiments/00_foundation/api.md).
@@ -58,6 +74,11 @@ The interface of `data` and `pairs` is documented in
 | W5 RQ3 | `rq3_build_dataset.py`, `rq3_selftest.py`, `rq3_run.py`, `rq3_eval.py`, `rq3_figures.py` | `03_rq3_novision/`, `03_rq3_vision/` | `03_rq3/` | `03_rq3/pipeline_and_no_vision.md`, `results.md` |
 | W6 positive control | `positive_control.py` | `04_controls/` | `04_controls/` | `04_controls/positive_control.md` |
 | W8 summary | `summary_figures.py` | `05_summary/` | `05_summary/` | `README.md` |
+| X1 vision by pairing (phase 2) | `test_pairing.py`, `b1_pairing.py`, `b1_initial_risk.py`, `b1_figures.py` | `06_pairing/` | `06_pairing/` | `06_pairing/results.md`, `reproduction_checks.md` |
+| X2a/X2b one update (phase 2) | `ou_selftest.py`, `ou_run.py`, `ou_eval.py`, `ou_lr.py`, `ou_cost.py`, `ou_figures.py` | `07_one_update/` | `07_one_update/` | `07_one_update/alignment_and_controls.md`, `results.md` |
+| X2c label-control diagnosis (phase 2, not pre-specified) | `ou_diag.py` (and `ou_run.py`, `ou_eval.py`) | `07_one_update/` (`predictions.json`, `diag_*`) | `07_one_update/` | `07_one_update/diagnosis.md` |
+| X3 second policy pi0.5 (phase 2) | `p5_inventory.py`, `p5_replay_pilot.py`, `p5_emb_check.py`, `p5_render.py`, `extract_features.py`, `p5_selftest.py`, `p5_build_dataset.py`, `p5_run.py`, `rq3_run.py`, `rq3_eval.py`, `p5_labels.py`, `p5_eval.py`, `p5_figures.py` | `08_second_policy/` | `08_second_policy/` | `08_second_policy/inventory.md`, `data.md`, `results.md` |
+| X4 phase-2 table and summary | `p2_summary.py` | `09_phase2_summary/` | `09_phase2_summary/` | `09_phase2_summary/summary.md` |
 
 Independent audits of every item: `docs/experiments/05_audit/`.
 
@@ -113,3 +134,38 @@ The exact commands are in the "如何重跑" section at the end of each document
 
 Retraining an RQ3 model on the same GPU reproduces the stored scores bit for bit; re-scoring on another GPU model
 differed by at most 3.6e-7, below the tie tolerance of 1e-6 (`docs/experiments/03_rq3/results.md`, section 10).
+
+### Phase 2 (exploratory)
+
+The exact commands, with every option, are in the rerun sections of the phase-2 documents: `06_pairing/results.md`
+section 9, `07_one_update/alignment_and_controls.md` section 8 and `results.md` section 10, `07_one_update/diagnosis.md`
+section 11, `08_second_policy/data.md` section 9 and `results.md` section 9, `09_phase2_summary/summary.md` section (g)
+(all under `docs/experiments/`). The order is:
+
+9. X1 (CPU, about a minute): `test_pairing.py --data`, then `b1_pairing.py freeze`, `b1_pairing.py gate` (addendum
+   A5; `tables` and `midpoint` refuse to run if it failed), `b1_pairing.py tables`, `b1_pairing.py midpoint`,
+   `b1_initial_risk.py`, `b1_figures.py`.
+10. X2a/X2b one update: `ou_selftest.py timeorder` / `evalsynth` and `ou_eval.py m4check` (CPU); `ou_run.py train`
+    (GPU; `--run main --variants every,last --cutoffs 13,25`, then the B7 shuffled-label run `--run negctl --variants
+    every --cutoffs 25 --shuffle-labels`), `ou_run.py rescore --mode v0` and `--mode donor` (GPU), `ou_selftest.py
+    model`, `ou_lr.py --cutoffs 13,25`; then on the CPU `ou_eval.py scores`, `negctl`, `m4repro`, `b7`, and only after
+    them `ou_eval.py report ... --b7 fail` (it refuses without an explicit `pass` or `fail` that agrees with
+    `b7_checks.json`), `ou_eval.py summary`, `ou_figures.py`; cost `ou_cost.py` (GPU).
+11. X2c diagnosis (not pre-specified): `ou_selftest.py labels`, `ou_diag.py observe`, the predictions
+    (`predictions.json`) committed before any diagnostic model, `ou_run.py train --label-mode bernoulli_task` and
+    `--label-mode shuffle_global` (GPU), `ou_eval.py scores` / `negctl` for both runs, then `ou_diag.py fingerprints`,
+    `compare`, `figure`, `seedci` and `motion --override-p1-gate "<reason>"` (change-log entry 5, point 3).
+12. X3 pi0.5: inventory `p5_inventory.py`, `p5_replay_pilot.py`, `p5_emb_check.py`; images and features
+    `p5_render.py` (GPU, EGL), `p5_selftest.py frames-vs-probe` / `frames-check`, `extract_features.py`,
+    `p5_selftest.py feats-recompute`; dataset `p5_build_dataset.py dataset` / `feats` / `check`,
+    `p5_selftest.py timeorder` / `pairs`, `p5_run.py check` / `smoke` / `estimate`; training with the phase-1 scripts
+    on the pi0.5 dataset (`rq3_run.py train --root $R --dataset $R/dataset.npz --vis $R/vis_dinov3_vitb16.npy ...`,
+    main run and `--shuffle-labels`) and `p5_labels.py train` (the Bernoulli and across-task label controls); then
+    `rq3_eval.py scores`, `p5_labels.py fingerprints`, `p5_eval.py checks` (must come first; the other commands refuse
+    without it or if it says stop), `p5_eval.py main`, `robust`, `side`, `supp`, `p5_figures.py`.
+13. X4: `p2_summary.py --out $COMP_WORK/out/09_phase2_summary` (reads only the tracked tables in `results/`; pandas
+    and matplotlib, no GPU; figures go to `<out>/figures` unless `--fig-out` is given), then
+    `tools/fetch_results.sh 09_phase2_summary` and copy the figures to `figures/09_phase2_summary/`.
+
+After each item: `tools/fetch_results.sh <item>` on the local machine; figures are copied from `results/<item>/figures/`
+to `figures/<item>/`.

@@ -55,6 +55,17 @@ All numbers are AUROC × 100 (50 = chance). Details, intervals and caveats are i
   failed check) it would be "not judged", and neither reading supports an improvement. With shuffled training labels
   the same difference is −1.8 [−5.3, +1.7], so the estimate may be a label-free offset of the score. At mid-episode:
   +3.3 [−1.1, +7.5], not enough evidence. Continued vision costs 233.7 ms per 25 policy calls on an RTX 3090.
+- **What vision adds beyond actions** (part 5, phase 2; exploratory, rules fixed in a dated addendum before the
+  numbers; [summary](docs/experiments/09_phase2_summary/summary.md)). For a monitor that already reads the action
+  chunks and the proprioception, adding the first image improved the AUROC under none of the three pairings (within a
+  scene: first quarter +0.1 [−3.2, +3.3], cannot be distinguished from zero; mid-episode −6.4 [−10.6, −2.1], lower).
+  Adding the later images to that monitor improves at mid-episode on cross-scene pairs (and on the same-task set that
+  contains them; +5.3 [+1.8, +9.4] cross-scene); within a scene it cannot be distinguished from zero (+3.3 [−1.1,
+  +7.5]). Showing the current frame once at the scoring call is not judged, because a pre-specified shuffled-label
+  control failed; its difference (+0.3 [−1.3, +2.0]) is kept on record and not used as evidence. On a second policy,
+  π0.5, with monitors retrained on its own rollouts, five of six differences replicate SmolVLA (same direction,
+  overlapping intervals; the first image is lower at 250 environment steps, −18.8 [−26.8, −10.5]), with low power: its
+  intervals are 1.6 to 2.4 times wider.
 
 Documents: [report (CVPR template, PDF)](docs/report.pdf) · [poster (A0, PDF)](docs/poster.pdf) · LaTeX sources in
 `docs/report/` and `docs/poster/`.
@@ -81,8 +92,10 @@ wam/                   part 4: files to overlay on the ActProbe repository (see 
   README_WAM.md        the authors' original usage notes for this part
 complementarity/       part 5: library, scripts, small result tables and figures (see complementarity/README.md)
 docs/                  report (CVPR template) and poster (A0), PDFs and LaTeX sources
-  plan/                part 5: plan and pre-registration (sample, primary comparisons, decision rules, change log)
-  experiments/         part 5: one result document per work item, audit notes, results index (Traditional Chinese)
+  plan/                part 5: plan and pre-registration (sample, primary comparisons, decision rules, change log);
+                       phase 2: PLAN_1223.md and PREREGISTRATION_ADDENDUM.md (exploratory analyses, change log 1-5)
+  experiments/         part 5: one result document per work item, audit notes, results index (Traditional Chinese);
+                       phase 2 in 06_pairing/, 07_one_update/, 08_second_policy/; start at 09_phase2_summary/summary.md
   progress/            part 5: progress log (STATUS.md)
   proposal/            part 5: the project proposal
 LICENSES/              full text of third-party licenses
@@ -204,6 +217,12 @@ steps of these pipelines, number audits (`audit*`, `lead_check*`) or one-off che
 ## Status and limitations
 
 - Simulation only (LIBERO; the released ActProbe and SAFE data). No real-robot experiment.
+- Part 5, phase 2 is exploratory: the analyses were proposed after the pre-registered phase-1 results and fixed in an
+  addendum before their numbers; they make many comparisons without a multiplicity correction. Its first two parts
+  re-split the phase-1 SmolVLA rollouts and are not an independent validation; the one-update comparison is not judged
+  (a control failed); the π0.5 replication has 127 to 158 pairs. Labels are the final outcome only, so no result says
+  when a failure happens. See section (f) of
+  [`docs/experiments/09_phase2_summary/summary.md`](docs/experiments/09_phase2_summary/summary.md).
 - This is research code. It was produced largely by automated coding agents under human direction. Comments refer to
   the agents' working files (`JOURNAL.md`, `DECISIONS.md`, `rounds/`), which are not included.
 - For the release, absolute paths were replaced by environment variables with defaults relative to the checkout, and
