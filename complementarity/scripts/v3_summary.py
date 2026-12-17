@@ -1299,8 +1299,8 @@ def checks_md(T: Table, outdir: Path, out_hashes: dict) -> str:
         if f.endswith((".pdf", ".png")):
             row("Y5", f"figure size and text ({f})", "< 500 KB; no text under 6 pt; no text outside the figure",
                 f"{h['bytes'] / 1e3:.0f} kB", f"figures/{f}", h["bytes"] < 500_000)
-    row("Y5", "cross-anchors: A Own(M4/M6/M7) = N cross-scene AUROC (value, interval, pairs, scenes); R = Own - Peer; "
-        "K = R(M7) - R(M4); D = Matched - Reversed", "|diff| <= 1e-9", "26 equalities asserted",
+    row("Y5", "cross-anchors: A Own(M4/M6/M7) at c = 13 = N cross-scene AUROC (value, interval, pairs, scenes); R = Own - Peer; "
+        "K = R(M7) - R(M4); D = Matched - Reversed", "|diff| <= 1e-9", "23 equalities asserted",
         "main_table.csv", True)
     row("Y5", "determinism", "two runs byte-identical (main_table.csv, summary_values.json, checks.md, figures)",
         "measured by the script (second run in a temporary directory; stops if different); manifest.json "
@@ -1495,7 +1495,7 @@ def manifest(out: Path, run_info: Path):
                                       "mentioned under row 4; 'caused by one task'; figure 2 run labels 'seed' and "
                                       "'+0'; no cross-anchors and two_run_identical given on the command line)",
              "fix": "summary paragraph describes the quantity only; wording of the minor points corrected; figure 2 "
-                    "labels 'ns' (noise seed) and '0'; 26 cross-anchors and identities asserted; the script measures "
+                    "labels 'ns' (noise seed) and '0'; 23 cross-anchors and identities asserted; the script measures "
                     "two_run_identical itself; numbers unchanged",
              "where": "docs/experiments/05_audit/v3_sheet.md; audit/results/final_1223_v3/summary.md"}],
         outputs_of_this_script={f: {"sha256": h["sha256"], "bytes": h["bytes"]} for f, h in ri["outputs"].items()},
@@ -1551,8 +1551,9 @@ def build(out: Path, fout: Path, repeat: bool = True):
     assert T["P-FOUND-ACCEPT-OK"]["value"] == T["P-FOUND-ACCEPT-N"]["value"] == 112
     assert T["P-PI05-B-SCENES"]["value"] == 0 and T["P-PI05-MAXREP"]["value"] == 3
     # cross-anchors between blocks (different source files must agree)
+    # at c = 13 population A equals the full cross-scene pairs (no attrition); at c = 25 it does not (15,466 of 15,713)
     n_anchor = 0
-    for c in (13, 25):
+    for c in (13,):
         for mo in ("M4", "M6", "M7"):
             a_, n_ = T[f"A-c{c}-OWN-{mo}"], T[f"N-A-{c}-cr-{mo}"]
             for f in ("value", "lo95", "hi95"):
@@ -1571,7 +1572,7 @@ def build(out: Path, fout: Path, repeat: bool = True):
         d_ = T[f"B-c{c}-D"]["value"]
         assert abs(d_ - (T[f"B-c{c}-MATCH"]["value"] - T[f"B-c{c}-REV"]["value"])) <= 1e-9, (c, "D")
         n_anchor += 1
-    assert n_anchor == 26, n_anchor
+    assert n_anchor == 23, n_anchor
     print(f"cross-anchors and identities: {n_anchor} asserted")
     out.mkdir(parents=True, exist_ok=True)
     def cell(x):
