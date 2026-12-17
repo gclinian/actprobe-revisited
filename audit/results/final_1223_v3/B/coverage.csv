@@ -1,0 +1,23 @@
+cutoff,task,scenes_total,scenes_within,pairs_within,scenes_B,pairs_B,quads_B,ordered_receiver_donor_B,eligible_runs_B,scenes_no_within_pair,status
+13,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,50,6,30,3,18,36,60,15,44,in B
+13,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,50,5,20,0,0,0,0,0,45,task excluded: no scene with >= 2 eligible failures and >= 2 eligible successes
+13,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,50,19,96,10,60,120,200,50,31,in B
+13,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,50,29,142,13,78,156,260,65,21,in B
+13,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,50,23,167,15,127,444,450,90,27,in B
+13,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,50,21,140,10,85,300,300,60,29,in B
+13,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,50,12,87,8,67,228,240,48,38,in B
+13,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,50,34,245,23,190,624,690,138,16,in B
+13,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,50,33,233,21,173,564,630,126,17,in B
+13,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,50,6,30,3,18,36,60,15,44,in B
+13,ALL,500,188,1190,106,816,2508,2890,607,312,expected 106 / 816 / 9 tasks / 2508
+25,nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,50,4,20,3,16,28,52,14,46,in B
+25,nom_long/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,50,5,17,0,0,0,0,0,45,task excluded: no scene with >= 2 eligible failures and >= 2 eligible successes
+25,nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,50,19,93,9,54,108,180,45,31,in B
+25,nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,50,29,142,13,78,156,260,65,21,in B
+25,nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,50,23,143,14,107,336,370,79,27,in B
+25,nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,50,21,140,10,85,300,300,60,29,in B
+25,nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,50,11,71,6,48,156,170,35,39,in B
+25,nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,50,19,100,10,69,188,244,54,31,in B
+25,nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,50,19,83,7,47,128,164,37,31,in B
+25,nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,50,1,6,1,6,12,20,5,49,in B
+25,ALL,500,151,815,73,510,1412,1760,394,349,expected 73 / 510 / 9 tasks / 1412
