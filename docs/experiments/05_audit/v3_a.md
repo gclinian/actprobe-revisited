@@ -7,7 +7,11 @@
 
 規則來源是 `docs/plan/PLAN_1223_V3.md` 第 5、7 節。查核時間：2026-12-17 16:20–16:45（台北時間），一台 server，只用 CPU（`CUDA_VISIBLE_DEVICES=""`），沒有用 GPU。我的程式與輸出都在 `$COMP_WORK/audit_tmp/v3_a/`（不追蹤），log 是 `$COMP_WORK/logs/v3_audit_a_indep*.log`。
 
-## 結論：不通過（1 個 major，2 個 minor）
+## 修正後的再查核（2026-12-17 16:46–16:52，台北時間）：通過
+
+worker 以 commit `c392977`（程式）與 `3c0fe15`（結果、checks、文件）修正。三個問題都已修正，沒有新的 blocker 或 major。細節見第 8 節。
+
+## 第一次查核的結論：不通過（1 個 major，2 個 minor）
 
 所有數字都獨立重算過，而且與 worker 的結果檔相符：逐對值、744 列對比與區間、錨點、comparator、實例都對。問題只出在文件的文字。
 
@@ -159,4 +163,64 @@ source <mirror>/complementarity/env.sh
 cd $COMP_WORK/audit_tmp/v3_a
 CUDA_VISIBLE_DEVICES="" nice -n 10 $COMP_PY -B indep.py    # 約 18 分鐘：逐對值、744 列對比、與 worker 檔案比較
 CUDA_VISIBLE_DEVICES="" nice -n 10 $COMP_PY -B indep2.py   # 約 3 分鐘：錨點、時點差、donor 分布、comparator
+CUDA_VISIBLE_DEVICES="" nice -n 10 $COMP_PY -B indep3.py   # 約 30 秒：從原始分數重算 cutoff_difference.csv 全部 30 列
 ```
+
+## 8. 修正後的再查核
+
+查核時間是 2026-12-17 16:46–16:52（台北時間），一台 server，只用 CPU，沒有用 GPU。
+
+**新的結果檔 `A/cutoff_difference.csv`（NOT pre-specified，只作描述）。** 我寫了 `indep3.py`，它沒有 import `comp.v3` 或 `comp.v3_peer`，也不讀 worker 的 `peer_by_pair.csv.gz`。做法如下：
+
+- 從原始的 `episodes.csv` 與 `lstm-{M4,M6,M7}-c{13,25}.npz`，用雙重迴圈重建兩個時點的母體 A（c = 13 有 26,062 對，c = 25 有 15,466 對）。
+- 程式先確認 `score` 等於 `score_allfolds` 的測試折那一列，而且 key 的順序相同。
+- 共同配對有 15,466 對，c = 25 的每一對都在 c = 13 的配對中。
+- 每一對、每個 training seed 用純迴圈算 Own 與 Peer。Peer 的 donor 是該時點場景內除了這兩次執行本身之外的所有合格執行，不依成敗篩選。
+- 先對 seed 平均，再用 `comp.pairs` 的 2,000 次共同重抽計算區間，配對權重是兩個場景倍數的乘積。
+
+**比對結果。** worker 檔案有 30 列，我的也有 30 列，沒有多出或缺少的列。這 30 列包括：
+
+- 兩個時點各自在共同配對上的 Own、Peer、R、K；
+- 時點差 c25 − c13。
+
+點估計、lo95、hi95 與三個 seed 各自的值，最大差是 4.4e-16。配對數、場景數（340）與任務數（10）都相同。輸出是 `indep3_cutoff_diff.csv`，log 是 `$COMP_WORK/logs/v3_audit_a_indep3.log`，執行時間 27 秒。
+
+**worker 程式。** `cutoff_difference()` 的做法如下：
+
+- 用 c = 13 主母體的逐對值，依 (f_idx, s_idx) 對上 c = 25 的配對；如果有一對不在 c = 13 中，會出現 KeyError。
+- 對 f_idx、s_idx、gf、gs、task、fold 做 assert。
+- 在同一組重抽上相減。
+
+它不改動其他輸出。
+
+**其他輸出沒有改變。** 用 `git diff cc6b529 HEAD` 檢查：
+
+- `contrasts.csv`、`readings.csv`、`coverage.csv`、`example_two_scenes.csv`、`anchors.csv`、`episode_index.csv`、`unit_tests.json`、`comparators_check.json` 都沒有改變。
+- `peer_by_pair.csv.gz` 解壓後的 md5 與修正前相同。
+- `manifest.json` 列出的 11 個輸出檔，sha256 都與追蹤的檔案相符。
+- 本地的 `cutoff_difference.csv` 與 server 上的副本相同。
+- 修正只動到 worker 自己的檔案。
+- 新增的文字中沒有主機名、絕對路徑或硬體識別碼。
+
+**文件。** 我逐一核對新段落的數字，都與 `cutoff_difference.csv` 進位後相同。例如：
+
+| 量 | 時點差 c25 − c13 |
+|---|---|
+| R(M4) | +0.040 [+0.021, +0.060] |
+| R(M6) | +0.026 [+0.015, +0.039] |
+| R(M7) | +0.036 [+0.022, +0.054] |
+| K | −0.003 [−0.021, +0.017] |
+| Own(M4) | +0.112 [+0.071, +0.155] |
+| Peer(M4) | +0.073 [+0.030, +0.115] |
+
+共同配對上 c = 13 的 K 是 −0.012 [−0.025, −0.001]。points 欄（+4.0、+2.6、+3.6、−0.3）也相符。
+
+三個問題的處理如下：
+
+1. **major**：已修正。結果第 2 點只說 c = 25 的三個 R 也為正。時點差放在第 5 節，標成 NOT pre-specified、只作描述，結果一節不用它下結論。限制一節中自相矛盾的句子也改了。
+2. **minor**：已修正。「M7 沒有比 M4 更依賴當次執行」只用於 c = 13。c = 25 的 K 寫成無法區分，並說明不說兩者相同。
+3. **minor**：已修正。「接近 0」那一句限定為 c = 13 與 c = 25 的 R，並註明 c = 1 只作起始對照。
+
+這句話沒有提到 c = 13 的 K，但它談的是「R 與 0 等效」，所以不算錯。
+
+**剩下的意見（不列為問題）。** 第 5 節寫了「在這組共同配對上，三個 R 在 c = 25 都比 c = 13 大」。這句有直接估計支持（三個下界都大於 0），也標明不是事先寫定的、不當成結論，符合規格第 7 節與規則 9。
