@@ -386,6 +386,14 @@ def main():
             M = mats["M6"][gg]
             m6diff = max(m6diff, float(np.abs(M - np.stack([np.diag(M[s]) for s in range(3)])[:, :, None]).max()))
         D6 = V6["matched"] - V6["reversed"]
+        # descriptive (not pre-specified): share of swapped scores s(i, j), j != i, equal to s(i, i) within 1e-6
+        eq, tot = 0, 0
+        for gg, M in mats["M7"].items():
+            dg = np.stack([np.diag(M[s]) for s in range(3)])[:, :, None]
+            off = ~np.eye(M.shape[1], dtype=bool)[None].repeat(3, 0)
+            eq += int((np.abs(M - dg) <= v3.TOL)[off].sum())
+            tot += int(off.sum())
+        chk["share_swapped_equal_natural_M7"] = dict(equal=eq, total=tot, share=eq / tot)
         chk["check2_M6"] = dict(max_abs_s_ij_minus_s_ii=m6diff, max_abs_D_pair=float(np.abs(D6).max()),
                                 D=E6["delta_donor_outcome"].point)
         br = dict(np.load(cache() / f"demo_m6broken_c{c}.npz", allow_pickle=False))
@@ -468,7 +476,13 @@ def main():
         # ---------------- worked example (c = 25: one scene with two failures and two successes)
         if c == 25:
             cand = Bsc[(Bsc.n_F == 2) & (Bsc.n_S == 2)].sort_values("g")
+            # rule (fixed before looking at the values of any one scene): the lowest scene index among the scenes with
+            # exactly two eligible failures and two eligible successes whose seed-mean D is not 0 (a scene in which
+            # no swap changes any score would not illustrate the conditions)
+            Dg = pd.Series(V7m["delta_donor_outcome"]).groupby(T.gf).mean()
+            cand = cand[cand.g.map(lambda x: abs(Dg.loc[x]) > 0)]
             gx = int(cand.g.iloc[0])
+            chk["example_scene"] = dict(g=gx, rule="lowest g with n_F = n_S = 2 at c = 25 and seed-mean D != 0")
             example(out, gx, runs[gx], mats["M7"][gx], fail, ep, c)
     # ---------------- write
     pd.DataFrame(coverage).to_csv(out / "coverage.csv", index=False)
@@ -573,6 +587,13 @@ def write_checks(out, checks, readings):
                  f"over folds: {k['sd_floor_dims']}.")
         L.append(f"- Call-0 image features shared by all eligible runs of a B scene: max |V(i, 0) - V(j, 0)| = "
                  f"{k['call0_frame_maxabs_within_B_scenes']:.3g} (0 = receiver and donor share the call-0 frame).")
+        se_ = k["share_swapped_equal_natural_M7"]
+        L.append(f"- Descriptive (not pre-specified): M7 swapped scores s(i, j), j != i, equal to s(i, i) within 1e-6: "
+                 f"{se_['equal']} of {se_['total']} ({se_['share']:.3f}); such a swap cannot change any condition "
+                 f"(typically the running maximum is reached at call 0, which stays the receiver's own).")
+        if "example_scene" in k:
+            L.append(f"- Worked example (example_scene.csv): scene g = {k['example_scene']['g']}; rule: "
+                     f"{k['example_scene']['rule']}.")
         L.append(f"- Low-mismatch split: {k['low_mismatch_attrition']}.")
         L.append(f"- boot_weighted (equal weights) vs comp.pairing estimate: max |diff| = "
                  f"{k['boot_weighted_equals_estimate']:.3g}.")
