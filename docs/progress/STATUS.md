@@ -3,7 +3,7 @@
 第一階段：計畫 [`../plan/PLAN.md`](../plan/PLAN.md)，判讀規則 [`../plan/PREREGISTRATION.md`](../plan/PREREGISTRATION.md)。
 第二階段（12/16 起，What Does Vision Add Beyond Actions?）：計畫 [`../plan/PLAN_1223.md`](../plan/PLAN_1223.md)，事前約定 [`../plan/PREREGISTRATION_ADDENDUM.md`](../plan/PREREGISTRATION_ADDENDUM.md)。
 
-最後更新：2026-12-17 15:54
+最後更新：2026-12-17 16:54
 
 | 編號 | 工作 | 狀態 | 結果文件 |
 |---|---|---|---|
@@ -26,11 +26,11 @@
 | X3 | 選做一項：π0.5 重現（盤點後四個條件都成立） | 完成，已獨立驗證 | `docs/experiments/08_second_policy/` |
 | X4 | 稽核、結果索引、報告與海報更新 | 完成，已獨立驗證（總稽核三輪） | `docs/experiments/09_phase2_summary/`、`docs/report.pdf`、`docs/poster.pdf` |
 | Y0 | 第三階段（v3）：計畫與規則寫定 | 完成（早於任何新數字） | `docs/plan/PLAN_1223_V3.md` |
-| Y1 | 鎖定資料與基準：重現既有數字，盤點分數、checkpoint、影像特徵 | 進行中 | `audit/results/final_1223_v3/foundation/` |
-| Y2 | S：SAFE 與 STAC-Single 的逐 split、逐任務分解（限時兩小時） | 進行中 | `audit/results/final_1223_v3/safe_by_task.csv` |
-| Y3 | A：Cross-seed Score Replacement | 等 Y1 | `audit/results/final_1223_v3/A/` |
-| Y4 | B：Outcome-controlled Visual Swap | 等 Y1 | `audit/results/final_1223_v3/B/` |
-| Y5 | 整合：正式結果表、三張主圖、繁中摘要 | 未開始 | `audit/results/final_1223_v3/` |
+| Y1 | 鎖定資料與基準：重現既有數字，盤點分數、checkpoint、影像特徵 | 完成，已獨立驗證 | `audit/results/final_1223_v3/foundation/` |
+| Y2 | S：SAFE 與 STAC-Single 的逐 split、逐任務分解（限時兩小時） | 完成，已獨立驗證 | `audit/results/final_1223_v3/safe_by_task.csv` |
+| Y3 | A：Cross-seed Score Replacement | 完成，已獨立驗證 | `audit/results/final_1223_v3/A/` |
+| Y4 | B：Outcome-controlled Visual Swap | 完成，已獨立驗證 | `audit/results/final_1223_v3/B/` |
+| Y5 | 整合：正式結果表、三張主圖、繁中摘要 | 進行中 | `audit/results/final_1223_v3/` |
 | Y6 | 稽核、結果索引、報告與海報更新 | 未開始 | `docs/experiments/10_final_v3/` |
 
 ## 紀錄
@@ -150,3 +150,10 @@
   - 規則已寫定在 `docs/plan/PLAN_1223_V3.md`，早於任何新數字。計畫沒有寫死的操作定義（解讀門檻、合格條件、敏感度的做法）在文件中標為「執行者的決定」。
   - 盤點：起點是 commit `7d653bc`，工作目錄乾淨。M4、M6、M7 的測試折分數與 frozen checkpoint 都在 server 上，B 不需要重訓。
   - 不重訓 Policy、不產生新的 rollout、不刪資料、不覆寫既有結果；新輸出只寫到 `audit/results/final_1223_v3/` 與 `docs/experiments/10_final_v3/`。
+- 2026-12-17 16:54：第三階段的 Y1–Y4 完成，每一項都由另一個 agent 獨立重算後通過。以下全部是探索性結果；AUROC 為 0–1 尺度，括號內是 95% CI。文件在 `docs/experiments/10_final_v3/`，稽核紀錄是 `docs/experiments/05_audit/v3_*.md`。
+  - **Y1 基準**：112 項驗收全部重現（與正式結果表的最大差 1e-16）。90 個 frozen checkpoint 都在。B 的母體是 106 個場景 / 816 對（c = 13）與 73 / 510（c = 25），與計畫的估計相同。
+  - **Y2（S，RQ1）**：SAFE-LSTM − STAC-Single 在 Pooled 為正（Seen +0.090、Unseen +0.062），在 Same-task 是 Seen +0.010、Unseen −0.141。恆等式 Δpool = w·Δsame + (1−w)·Δcross 在每個 split 成立；Unseen 的 Δcross 是 +0.105，跨任務配對占 80.5%。Unseen Same-task 的負值來自 Task 5：排除它之後是 +0.056。STAC-Single 與原論文的落差已找到原因：原論文的表列的是 running mean 版本，用那個版本可以重現原論文的 85.46 / 81.16。
+  - **Y3（A，RQ2）**：把一次執行的分數換成同起點其他執行的分數，跨場景的排序大部分保留。c = 13 時 M4 的 Own 0.677、Peer 0.643；損失 R 是 M4 +0.034 [+0.021, +0.049]、M6 +0.015 [+0.008, +0.024]、M7 +0.019 [+0.010, +0.030]。主要對比 K = R(M7) − R(M4) = −0.015 [−0.025, −0.006]（c = 13）；c = 25 是 −0.015 [−0.031, +0.000]，無法區分。有影像的監控器沒有更依賴當次執行。K 不是視覺增益。
+  - **Y4（B，RQ3）**：c = 25（510 對 / 73 個場景 / 9 個任務）時 Original 0.652、Matched 0.670、Reversed 0.443。D = Matched − Reversed = +0.226 [+0.123, +0.327]；Original − Matched = −0.017 [−0.043, +0.006]。Reversed 的 Action 與 Proprioception 錯配也比較大，而且在低錯配的一半中 D = +0.093 [−0.035, +0.205]，所以依事先寫定的規則，機制暫不判定，「錯配程度不同」列為替代解釋。c = 13 的 D 是 +0.046 [−0.023, +0.115]。同一子集上自然輸入的 M7 − M4 是 −0.045 [−0.106, +0.011]：加影像是否更好仍然沒有確立。
+  - 驗證找到並已修正的問題：A 的文件開頭寫了「c = 25 時 R 較大」但沒有直接估計時點差（已補上共同配對上的估計，標為未預先約定）；B 的文件寫「全部 510 對的 D 為正」，實際是合併值為正，逐對是 296 正 / 90 零 / 124 負。兩者都只是措辭，數字沒有變。
+  - GPU：B 的推論在 server B 的 GPU 1 上跑了 9.5 秒；派工前三次列出四台 server 的使用情況。壞掉的那顆 GPU 沒有使用。
