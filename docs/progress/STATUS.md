@@ -3,7 +3,7 @@
 第一階段：計畫 [`../plan/PLAN.md`](../plan/PLAN.md)，判讀規則 [`../plan/PREREGISTRATION.md`](../plan/PREREGISTRATION.md)。
 第二階段（12/16 起，What Does Vision Add Beyond Actions?）：計畫 [`../plan/PLAN_1223.md`](../plan/PLAN_1223.md)，事前約定 [`../plan/PREREGISTRATION_ADDENDUM.md`](../plan/PREREGISTRATION_ADDENDUM.md)。
 
-最後更新：2026-12-17 18:44
+最後更新：2026-12-17 19:17
 
 | 編號 | 工作 | 狀態 | 結果文件 |
 |---|---|---|---|
@@ -166,3 +166,9 @@
   - 前一輪留下的小問題（基準驗收的一列、圖 1 的版面、幾處措辭）已修正；除了那一列驗收之外，所有結果檔逐位元不變。
   - π0.5 不能做分析 B：每個起點只有 3 次重複，符合條件的起點數是 0。
   - 下一步 Y6：報告與海報依 v3 的三個研究問題改寫；舊版 PDF 另存。
+- 2026-12-17 19:17：Y6（報告與海報改寫）的準備完成，改寫與查核進行中。
+  - **舊版保留**：第二階段結束時的報告與海報 PDF 另存在 `docs/archive/`，內容沒有更動；LaTeX 原始檔在 commit `7d653bc`。
+  - **相關文獻查證**（`docs/experiments/10_final_v3/related_work.md`，查核紀錄 `docs/experiments/05_audit/v3_related.md`）：組內計畫附錄點名的 11 篇都實際打開頁面核對標題、作者、第一版日期，以及計畫歸給各篇的說法（每篇引一句原文並標出章節）。全部對得上；另一個 agent 重新抓取後逐字相符。`docs/report/main.bib` 新增 7 個 entry；Sentinel 與既有的 `stac` 是同一篇。文件裡也列了每一篇在報告中可以寫的一句話，以及只取 repository 能支持的專案時間線。
+  - **數字巨集**（`complementarity/scripts/v3_report_numbers.py` 產生 `docs/report/v3_numbers.tex` 與 `docs/poster/v3_numbers.tex`）：由 v3 的正式結果表與第一、二階段的正式結果表自動產生，報告與海報用 id 取值（例如 `\Vci{A-c13-K}`），不手打；id 打錯時編譯會停下。3,319 個巨集由另一個 agent 用自己的程式全部重算相符。
+  - **報告版的三張圖**（`docs/report/fig/fig_v3_*.pdf`，來源 `audit/results/final_1223_v3/report_figs/`）：內容與已驗證的圖相同，改成雙欄版面的全寬、單位統一為 points、圖內長說明移到圖說。畫出的每個數都與正式結果表相符；在全新的 clone 重畫，逐位元相同。
+  - 報告依三個研究問題改寫：正文 8 頁（引言與前例、研究設計、RQ1、RQ2、RQ3、限制與結論）；舊版的 ActProbe 重現、評估稽核細節、重複場景、LEVELS、World-Action Model 與第二階段的附錄移到新報告的附錄，數字不動。
