@@ -2,7 +2,7 @@
  "item": "Y4 v3_b (analysis B, outcome-controlled visual swap)",
  "status": "exploratory (phase 3, proposed 2026-12-17 after the phase-1 results were seen)",
  "spec": "docs/plan/PLAN_1223_V3.md section 6",
- "git_head": "96792de017fcc5231fb3e3a22dcaf47394bb984e",
+ "git_head": "29e6ccf9dab292fe3f64367a714798019f123554",
  "python": "3.12.16",
  "numpy": "2.2.6",
  "pandas": "2.3.3",
@@ -336,7 +336,7 @@
   "CUDA_VISIBLE_DEVICES='' nice -n 10 $COMP_PY -B complementarity/scripts/v3_b_analyze.py",
   "locally: bash complementarity/tools/fetch_v3.sh B"
  ],
- "analysis_started_taipei": "2026-12-17 16:20:08 CST",
- "analysis_finished_taipei": "2026-12-17 16:20:15 CST",
- "analysis_seconds": 2.6489579677581787
+ "analysis_started_taipei": "2026-12-17 16:32:47 CST",
+ "analysis_finished_taipei": "2026-12-17 16:32:59 CST",
+ "analysis_seconds": 2.988187074661255
 }
