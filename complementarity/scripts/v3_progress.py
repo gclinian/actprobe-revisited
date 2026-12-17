@@ -661,7 +661,8 @@ def build_table(pm: pd.DataFrame, bins: pd.DataFrame, cm: pd.DataFrame, bounds: 
         T.add(f"PG-a-c{c}-M6-MAXABSD", "PG-a (donor-progress bins of B)",
               "M6 wiring control: largest |D| over T1, T2, T3 and pooled (must be exactly 0)", "check",
               float(np.abs(m6.D.to_numpy()).max()), base=dict(base, monitors="M6 (LSTM, A + P + V0)"), source_file=BD,
-              selector=f"c={c}; monitor=M6; column=D", reading="point estimate only")
+              selector=f"c={c}; monitor=M6; bin=T1,T2,T3,ALL (four rows); column=D; value = max of |D| over the four rows",
+              reading="point estimate only")
     AM = f"{OUTREL}/a_motion_row.csv"
     for c in PR.CUTOFFS:
         base = dict(policy=SMOL, cutoff_calls=c, cutoff_env_steps=10 * c, pairing_or_population=POP_A, fold_use=OOF,
@@ -689,7 +690,8 @@ def build_table(pm: pd.DataFrame, bins: pd.DataFrame, cm: pd.DataFrame, bounds: 
                 T.add(f"PG-c-c{c}-R{m}mR{ref}", "PG-c (motion-score row of A)",
                       f"R({m}) - R({LABEL[ref]}) on the same resamples", "diff", float(r.value), float(r.lo95),
                       float(r.hi95), (int(r.pairs), int(r.scenes), int(r.tasks)),
-                      dict(base, monitors=f"{LABEL[m]} minus {LABEL[ref]}", inputs="n/a", scoring=RM), AM,
+                      dict(base, monitors=f"{LABEL[m]} minus {LABEL[ref]}", inputs="n/a",
+                           scoring=f"{m}: {RM}; {LABEL[ref]}: {RM_MOTION}"), AM,
                       f"c={c}; quantity={q}", note="not a contrast of A; K = R(M7) - R(M4) stays the only main contrast")
     BO = f"{OUTREL}/bounds.csv"
     for b in bounds:
@@ -842,6 +844,10 @@ DEVIATIONS = [
     "seen before the full anchor check. In that trial every anchor point estimate already matched (only interval "
     "bounds differed, as expected with 100 resamples). No definition, threshold, set or rule was changed afterwards; "
     "the print was removed (commit a45d4ec) and the full run checked every anchor before computing the new statistics.",
+    "Report macros: the macro file of 10.7 (docs/report/v3_progress_numbers.tex) is not produced by this script; it is "
+    "generated from progress_table.csv in the report step that follows (this step does not change docs/report/).",
+    "(d) bounds_rows also has a branch for a source row with lo95 > 0 (marked not included: the interval excludes 0), a "
+    "case 10.6 does not mention; none of the seven candidates triggers it.",
 ]
 
 
