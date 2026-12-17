@@ -1,7 +1,7 @@
 {
  "item": "v3 Y3 analysis A (exploratory)",
  "spec": "docs/plan/PLAN_1223_V3.md sections 5, 7",
- "git_head": "6189b963c0f7a34ee5af4ac5f6ad075d97a44902",
+ "git_head": "c3929775015cc9b0389f358872d5a61b19e78468",
  "python": "3.12.16",
  "numpy": "2.2.6",
  "pandas": "2.3.3",
@@ -73,6 +73,10 @@
    "sha256": "6f4f3e4441bff1f60532760c232781158a0cab4162cfe842051a1cfd80022a82",
    "bytes": 94985
   },
+  "cutoff_difference.csv": {
+   "sha256": "0c7e9311a1b4e3b97de0a986a94ad3e05748e8ddad717e956cef5f9f8411a4ca",
+   "bytes": 16791
+  },
   "episode_index.csv": {
    "sha256": "d79446e068c2fe5cfeafcbf08d9728180ef308fa427be10865784e15f9aa5cb7",
    "bytes": 645693
@@ -82,7 +86,7 @@
    "bytes": 25473
   },
   "peer_by_pair.csv.gz": {
-   "sha256": "3ea2a74254a076ca95eac53a10ddb052fdb1409b5d5cfec64df8edccbb8e7444",
+   "sha256": "1ba5059fe4f1086c5324dfd0a96b51068a18583a71f50bb67174471794615406",
    "bytes": 793651
   },
   "readings.csv": {
@@ -90,7 +94,7 @@
    "bytes": 3598
   },
   "timing.json": {
-   "sha256": "9cd39c0d61a890f94c2be83d58646f84cae78b4381c842f628d5969bd17d86ea",
+   "sha256": "dfc111e259b8032006a394125880176a32f4f89ce32cb38f6582a685ab5731de",
    "bytes": 484
   },
   "unit_tests.json": {

@@ -49,3 +49,12 @@
 - **實例的選法**：c = 13 主母體在 PairTable 順序中的第一對，不依結果挑選。
 - **既有分析是否已有同一估計量**：團隊計畫要求先查 `audit/results/pre/` 與 `audit/scripts/rep_decomp.py`。兩者估計的是執行前的預測器與場景分解，不是 Own / Peer，所以沒有可直接重用的數字。
 - 這份 `checks.md` 是從本目錄的檔案手寫整理的，不由程式產生。
+
+## 6. 驗證後的修正（台北時間 2026-12-17 16:43–16:50）
+
+獨立驗證（`docs/experiments/05_audit/v3_a.md`）沒有發現計算錯誤，指出文件的三處文字問題（1 主要、2 次要）。修正：
+
+- `v3_a_run.py` 新增 `cutoff_difference()`，輸出 `cutoff_difference.csv`：在兩個時點都屬於母體 A 的 15,466 對上，直接估計 Own、Peer、R、K 的時點差 c25 − c13（同一組 2,000 次重抽）。這一項是 NOT pre-specified（規格第 7 節要求有這個估計才能說效果隨時間改變），只作描述。R(M4) +0.0397 [+0.0206, +0.0599]、R(M6) +0.0260 [+0.0148, +0.0395]、R(M7) +0.0365 [+0.0219, +0.0537]、K −0.0032 [−0.0214, +0.0166]，與驗證者的獨立估計相同。
+- 程式內 assert：共同配對在 c = 13 表中的 f_idx、s_idx、gf、gs、task、fold 與 c = 25 表逐對相同。
+- 重跑（16:43:41–16:43:53，11.5 秒）後，`contrasts.csv`、`readings.csv`、`coverage.csv`、`example_two_scenes.csv`、`anchors.csv` 與修正前逐位元相同（`cmp`）；`peer_by_pair.csv.gz` 解壓後的 md5 相同，只有 gzip 檔頭時間不同；`timing.json`、`manifest.json` 是新一次執行的紀錄。
+- 文件 `rq2_score_replacement.md`：結果第 2 點刪去「c = 25 時 R 較大」；結果第 3 點與第 6 節的「M7 沒有比 M4 更依賴當次執行」只限 c = 13；「接近 0」的句子限定在 c = 13 與 c = 25 的 R。新、舊文字列在該文件第 10 節。
