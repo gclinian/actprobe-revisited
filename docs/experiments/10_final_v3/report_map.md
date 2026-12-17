@@ -149,3 +149,31 @@ AI 聲明在第 8 頁左欄結束；References 從第 8 頁右欄開始；全文
 | 27 | 表 2 | 欄寬 0.37 / 0.40（overfull 7.2 pt） | 欄寬 0.36 / 0.38；最終 log 無 overfull |
 | 28 | §1 Precedents、貢獻 (i) | ActProbe 與 Sentinel 的訊號細節；貢獻 (i) 的「with both a rollout-level and a task-level interval」 | 縮短（細節仍在 §2 Monitors、§3 與 App. C）；為壓縮引言篇幅 |
 | 29 | App. F | 漏掉舊 §7 的兩段 | 恢復（見第 2 部分第 12 項） |
+
+## 7. 第二輪查核後的潤飾（2026-12-17 19:54，主流程）
+
+兩位查核者在第二輪都判定通過，只留下小問題。以下是對 `docs/report/main.tex` 的處理；沒有任何數字改變，新出現的數字都由巨集印出。
+
+| 位置 | 改動 | 原因 |
+|---|---|---|
+| 摘要 RQ1 | 「ActProbe leads ... by +9.2 ... but by −0.0 on same-task pairs」改為「over nine published cells, ActProbe's mean lead ... is +9.2 on pooled pairs ... and −0.0 among same-task rollouts still running」；同任務差值後加「(negative with the tasks fixed; the task-level interval contains zero)」 | 補回舊報告的限定語（九格平均、仍在執行的 rollout）；兩種區間都要交代 |
+| 摘要 RQ2 | 加「in the first quarter」 | ΔFusion 的正式讀法只適用第一個四分之一 |
+| 摘要 RQ3 | 合併值 D 後加「an artificial contrast built with the true outcomes and not a deployable score」 | 規則 5（B） |
+| 表 1 | 「(below δ)」改為「in the first quarter ... (below 3 points)」；「a frame swap lowers M7」加「at mid-episode」 | δ 在第 2 節才定義；c = 13 的換圖無法與 0 區分 |
+| §3 ActProbe 段 | 補回「−3.6 without the two OpenVLA cells, where the consistency error carries no signal」 | 舊報告原句的限定語 |
+| §4 式 (2) | Peer 獨立成一行 | 原式超出欄寬約 6 pt |
+| §4 Results | 加上 c = 25 的 Own(M7) − Own(M4) 與 Peer(M7) − Peer(M4)（`A-c25-OWN7m4`、`A-c25-PEER7m4`） | 規格要求每個 K 旁邊都列出水準 |
+| 附錄 A 兩張解讀表 | 「do not call non-significant equivalent」改為「do not call an indistinguishable difference equivalent」 | 沒有做顯著性檢定 |
+| 附錄 F Reading 段 | 補上兩句之間漏掉的空格 | 排版 |
+| 表 3 | 列標籤縮短（Original (natural)、D, all pairs、Action dist., Rev. − Mat. 等），縮寫寫進表說 | 表格在印刷尺寸下字太小 |
+
+沒有處理的項目：
+
+- 附錄 G 的「No D, restricted or not, is clearly positive」是舊報告的原句，依「舊內容原文保留」維持不變。
+- 摘要約 270 字、附錄約 10.5 頁，都超過原先的目標；兩者不是硬性限制，為了保留舊報告的內容與摘要的限定語而不再刪減。
+- 附錄的表 16、17 字仍偏小。
+- 第 3 部分漏列的幾個正文數字，來源如下：「five of six」（舊報告第 386 行）、「mid-November 2026」（`related_work.md` 的時間線）、「five scene-disjoint folds」與「three training seeds」（舊報告第 120、535 行）、「of 10 versions」（`A-c13-K-LOTO-NNEG` 的 quantity 欄）。
+- 第 5 部分的頁數以查核者的實測為準（`docs/experiments/05_audit/v3_report_exam.md`）：標題＋摘要＋§1 1.32、§2 1.18、§3 0.80、§5 2.46、§6 0.59 頁。
+
+重建後共 19 頁；「Statement on AI assistance」在第 8 頁結束，References 從第 8 頁開始；log 沒有 overfull 與未定義的引用。
+

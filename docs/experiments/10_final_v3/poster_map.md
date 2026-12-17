@@ -83,3 +83,15 @@ RQ3：N-A-13-wi-M7mM4、N-A-25-wi-M7mM4、N-G-dvision、N-G-swap-25、N-G-swap-1
 - The question 的第二個 stat 寫成「change in M7 when its frames come from another run ... (pre-registered secondary)」；第一個 stat 標「(exploratory, phase-2 addendum)」。
 - Status 加「Rows marked not pre-specified are descriptive and support no conclusion」。
 - 版面：A+B 框 bottom 6 mm；RQ2 最後一點縮成一行（「R > 0 is not "the monitor sees the failure"」）以免溢出；Status 框 top 4 mm。92.7% 的百分號間距由 macro 產生，保持不變。
+
+## 7. 第二輪查核後的潤飾（2026-12-17 19:54，主流程）
+
+第二輪查核通過，留下 3 個小問題，都已處理；數字沒有改變。
+
+- The question：「M7 is not above M4」改為「M7 is not established above M4」。
+- RQ2 第一點：「in one scene」改為「within a scene,」（指的是同場景內的配對，不是某一個場景）。
+- RQ2 的正式讀法：改為「after the replacement only M6 at c = 13 retains most of this cross-scene ordering」，補上「換掉分數之後」的條件，並維持三行以免區塊溢出。
+- RQ1 區塊底部：verdict 前的間距由 2 mm 改為 1 mm。
+
+沒有處理：RQ1、RQ2 的圖內文字在 A0 上約 14–16 pt，近看可讀但偏小。
+

@@ -86,7 +86,7 @@
   \end{minipage}\hfill
   \begin{minipage}[c]{0.47\linewidth}\raggedright
   {\fontsize{26}{31}\selectfont\bfseries\color{accent}Observation to explain (SmolVLA, mid-episode, within a scene)\par}\vspace{3mm}
-  \begin{minipage}[t]{0.48\linewidth}\stat{\Vt{N-A-25-wi-M7mM4}}{full multimodal \textbf{M7 − M4} with natural input \ci{\Vlo{N-A-25-wi-M7mM4}}{\Vhi{N-A-25-wi-M7mM4}}: M7 is not above M4 (exploratory, phase-2 addendum)}\end{minipage}\hfill
+  \begin{minipage}[t]{0.48\linewidth}\stat{\Vt{N-A-25-wi-M7mM4}}{full multimodal \textbf{M7 − M4} with natural input \ci{\Vlo{N-A-25-wi-M7mM4}}{\Vhi{N-A-25-wi-M7mM4}}: M7 is not established above M4 (exploratory, phase-2 addendum)}\end{minipage}\hfill
   \begin{minipage}[t]{0.48\linewidth}\stat{\Vt{N-G-swap-25}}{change in M7 when its frames come from \textbf{another run} of the same start \ci{\Vlo{N-G-swap-25}}{\Vhi{N-G-swap-25}} (pre-registered secondary)}\end{minipage}\par\vspace{3mm}
   \textbf{A monitor that is sensitive to images is not thereby a better judge because of images.}\par
   \end{minipage}
@@ -106,7 +106,7 @@
     \item Δ\textsubscript{pool} = $w$\,Δ\textsubscript{same} + (1 − $w$)\,Δ\textsubscript{cross} ($w$: share of same-task pairs) is an accounting identity, not a causal share of a task prior.
   \end{itemize}
   \figcap{Our STAC-Single \V{S-STAC-RAW-UNS} vs SAFE's published \V{S-STAC-PAPER-UNS} (unseen, pooled): SAFE's table reports the running-mean variant (\V{S-STAC-RMEAN-UNS}; not pre-specified, descriptive), which reproduces it. Nothing here concerns SAFE's real-robot or alarm-time results.}
-  \vspace{2mm}
+  \vspace{1mm}
   \verdict{ranking is sensitive to the pairing}\ \status{exploratory}\par\vspace{1mm}
   In this project's reproduction, the ranking of SAFE-LSTM and STAC-Single is sensitive to the pairing.
 }
@@ -115,7 +115,7 @@
 \posterbox[title={RQ2\quad What carries over to another run of the same start?}]
   {name=rq2,column=4,span=3,row=9,rowspan=16.5}{\body\raggedright
   \begin{itemize}[topsep=0mm,itemsep=1mm]
-    \item \textbf{The scene inflates the same-task metric:} in one scene STAC-Single drops 70.9 → \V{P2:G-stac-13} (first quarter); about half of the early same-task signal is the difficulty of the scene (46--59\,\%).
+    \item \textbf{The scene inflates the same-task metric:} within a scene, STAC-Single drops 70.9 → \V{P2:G-stac-13} (first quarter); about half of the early same-task signal is the difficulty of the scene (46--59\,\%).
     \item \textbf{STAC-Single and SAFE-LSTM disagree on 38.6\,\% of pairs} (two seeds of SAFE-LSTM: 29.4\,\%), but their errors are positively correlated. Pre-registered ΔFusion = \Vci{N-G-dfusion}: \verdict{gain is limited (below δ)}, first quarter, δ = 3 points.
   \end{itemize}\vspace{1mm}
   {\fontsize{30}{36}\selectfont\bfseries\color{accent}Analysis A: replace the score of a run\quad}\status{exploratory}\par\vspace{2mm}
@@ -126,7 +126,7 @@
   \textbf{Own}: AUROC of failure $i$ against success $j$ of one task from different initial states. \textbf{Peer}: the same with the scores of $i$ and $j$ replaced by those of other eligible runs of their initial states (mean over donor pairs). \textbf{R} = Own − Peer: the loss. \textbf{K} = R(M7) − R(M4).
   \end{tcolorbox}
   \begin{itemize}[itemsep=1mm]
-    \item R(M4), R(M6), R(M7): \V{A-c13-R-M4}, \V{A-c13-R-M6}, \V{A-c13-R-M7} at $c$ = 13; \V{A-c25-R-M4}, \V{A-c25-R-M6}, \V{A-c25-R-M7} at $c$ = 25: all \textbf{positive}. Formal reading: only M6 at $c$ = 13 retains most of this cross-scene ordering; at $c$ = 25 the score of the run itself has value, but this \textbf{cannot be attributed to the extra images}.
+    \item R(M4), R(M6), R(M7): \V{A-c13-R-M4}, \V{A-c13-R-M6}, \V{A-c13-R-M7} at $c$ = 13; \V{A-c25-R-M4}, \V{A-c25-R-M6}, \V{A-c25-R-M7} at $c$ = 25: all \textbf{positive}. Formal reading: after the replacement only M6 at $c$ = 13 retains most of this cross-scene ordering; at $c$ = 25 the score of the run itself has value, but this \textbf{cannot be attributed to the extra images}.
     \item \textbf{K is not a visual gain or loss.} K = \Vci{A-c13-K} at $c$ = 13, negative and near zero (described only; not ``M7 depends less on the run''); \Vci{A-c25-K} at $c$ = 25, cannot be distinguished from zero.
     \item Other runs of a start share scene and noise-seed structure: R > 0 is not ``the monitor sees the failure''.
   \end{itemize}
