@@ -4,13 +4,13 @@
  "spec": "docs/plan/PLAN_1223_V3.md sections 2 and 7",
  "versions": {
   "base_commit": "7d653bc",
-  "head_at_this_manifest": "17ca86937b275a672b504028473d233a63aa2200",
+  "head_at_this_manifest": "610e5fdadff042a2dddf2f8e48897cdad3f94303",
   "item_code_commits": {
    "Y1 foundation": "680ba83",
    "Y2 S": "680ba83 (first run: 0dc3d3e)",
    "Y3 A": "c392977",
    "Y4 B": "29e6ccf",
-   "Y5 summary": "17ca869"
+   "Y5 summary": "610e5fd"
   },
   "commits_since_base": [
    {
@@ -192,6 +192,42 @@
    {
     "commit": "17ca869",
     "subject": "v3 Y5 fix: assert no attrition at c = 13 before the cross-anchor"
+   },
+   {
+    "commit": "e2be017",
+    "subject": "v3 Y5 fix: summary paragraph describes D without the row-1 conclusion; minor wording (A-only equal weighting, K near zero, c = 1 start control, task 5); figure 2 labels; checks and manifest regenerated (values unchanged)"
+   },
+   {
+    "commit": "13462c7",
+    "subject": "Audit: v3 Y5 sheet re-verification after fixes (pass; table byte-identical, 4 perturbations trip the new cross-anchors, 1 new minor)"
+   },
+   {
+    "commit": "5c70eca",
+    "subject": "v3 index: phase-3 section in the results index (results table read from main_table.csv by id, team-plan deliverables, checks, executor's decisions, comparisons that are not evidence, audit notes); v3 libraries, scripts, fetch_v3.sh and rerun steps in complementarity/README.md; phase-3 headline, layout and limitations in README.md"
+   },
+   {
+    "commit": "49216ed",
+    "subject": "Audit: v3 index verification (numbers, links and rerun commands pass; 2 major in the README.md phase-3 headline: causal D wording and invisible not-pre-specified labels)"
+   },
+   {
+    "commit": "059fc17",
+    "subject": "v3 index fix: README phase-3 headline describes D only as the pooled artificial contrast (no row-1 conclusion); visible not-pre-specified labels for the task-level interval and per-pair counts; full ids; A-c25-K upper bound with one more digit; c column header and note; thread settings in rerun step 15"
+   },
+   {
+    "commit": "de48f3b",
+    "subject": "v3 index fix: state the A-c25-K upper bound note in words (no derived number outside main_table)"
+   },
+   {
+    "commit": "59ad69c",
+    "subject": "Audit: v3 index re-verification after fixes (pass; both majors fixed, minors 1-4 fixed, 1 new minor)"
+   },
+   {
+    "commit": "07f9ba2",
+    "subject": "Audit: v3 final examination (numbers, fresh-clone rerun and integrity pass; 3 major wording issues: Matched ~ Original equivalence in the B document, STATUS row-1 overreach for A, B mechanism-not-judged ordering)"
+   },
+   {
+    "commit": "610e5fd",
+    "subject": "v3 final-exam fixes (wording): B mechanism-not-judged before D, no Matched ~ Original equivalence; summary tables with points; figure 3 steps and B reading; S n_pairs and RMEAN selectors; NA note; audit status in the v3 index"
    }
   ],
   "python": {
@@ -933,7 +969,7 @@
   "Y3 A (CPU)": "11.5 s",
   "Y4 B inference (the one GPU job)": "9.5 s on one GPU, peak GPU memory 960 MiB, float32, TF32 off (rq3_train.setup_torch), eval mode, score_lstm chunk 512, all test episodes of a fold per pass",
   "Y4 B analysis (CPU)": "3.0 s",
-  "Y5 this script (CPU)": "3.3 s wall, peak resident memory 188 MiB",
+  "Y5 this script (CPU)": "4.8 s wall, peak resident memory 198 MiB",
   "peak CPU memory of Y1-Y4": "not recorded by those items"
  },
  "run_times_asia_taipei": {
@@ -949,7 +985,7 @@
   },
   "Y3 A": "2026-12-17 16:43:41 to 2026-12-17 16:43:53",
   "Y4 B": "inference 2026-12-17 16:18:29 CST to 2026-12-17 16:18:39 CST; analysis 2026-12-17 16:32:47 CST to 2026-12-17 16:32:59 CST",
-  "Y5": "2026-12-17 17:52:05"
+  "Y5": "2026-12-17 18:29:51"
  },
  "deviations_from_specification": {
   "Y1": "acceptance threshold 1e-9 (stricter than 'rounding error'); comp.pairing does not check the failure's n_calls (no effect: all failures run 50 calls); see foundation.md section 8",
@@ -1003,16 +1039,22 @@
    "finding": "WORDING ERROR (major): the paste-ready summary paragraph of summary.md used the row-1 conclusion for B ('the donor's outcome direction changes the ranking of M7') although row 1 does not hold; 6 minor (B equal weightings listed as not pre-specified; 'near zero' missing for K at c = 13; c = 1 start control not mentioned under row 4; 'caused by one task'; figure 2 run labels 'seed' and '+0'; no cross-anchors and two_run_identical given on the command line)",
    "fix": "summary paragraph describes the quantity only; wording of the minor points corrected; figure 2 labels 'ns' (noise seed) and '0'; 23 cross-anchors and identities asserted; the script measures two_run_identical itself; numbers unchanged",
    "where": "docs/experiments/05_audit/v3_sheet.md; audit/results/final_1223_v3/summary.md"
+  },
+  {
+   "item": "final examination",
+   "finding": "WORDING ERRORS (3 major): rq3_visual_swap.md called Matched and Original 'nearly the same' from a difference that cannot be distinguished (B-c25-OmM) and drew a conclusion from it; the B document stated D before 'mechanism not judged'; STATUS.md applied row 1 of the A table to all monitors (not this script's file); 9 minor (ordering of D in other documents, stale audit status, unlabelled task-level interval, no points in summary tables 2 and 3, figure 3 without environment steps and B reading, 20 S rows without pair counts, S-RMEAN selectors without the bootstrap part, empty cells of safe_by_task.csv, spec change log)",
+   "fix": "wording corrected and 'mechanism not judged' placed before D; points added to the summary tables; figure 3 states 130 / 250 environment steps and the B reading; n_pairs filled for the 20 S rows and the bootstrap part added to the S-RMEAN selectors; empty cell = NA stated in the documents; values unchanged",
+   "where": "docs/experiments/05_audit/v3_final.md; rq3_visual_swap.md section 10"
   }
  ],
  "outputs_of_this_script": {
   "main_table.csv": {
-   "sha256": "0020e153dfbfc17cb5215c62f94139b92b7970cc46cdc193af019c56fe0878e2",
-   "bytes": 435125
+   "sha256": "7a7abe16c4d2cdda8b4b5888d4e5fba2e0a82272471177639b975f61e79b94d2",
+   "bytes": 437711
   },
   "summary_values.json": {
-   "sha256": "d378e2becdbcf85bb70edbe7a398a774d3899d19b244ca5755d007547c5b9aad",
-   "bytes": 234671
+   "sha256": "24c2dad514713de4b5d4ff3d9a83dce3ab1bb39a87b2536cd1bac1ed84076e46",
+   "bytes": 236559
   },
   "fig2_score_replacement.pdf": {
    "sha256": "550293f0a85a9958076dcf06cb0b1f24605ed7899f548270bba0ab48cda0d0de",
@@ -1023,15 +1065,15 @@
    "bytes": 409104
   },
   "fig3_visual_evidence.pdf": {
-   "sha256": "3606eb5c4687740964394b17400930d2d331e1999b2570496b501eff94ff069f",
-   "bytes": 44034
+   "sha256": "12991e1045750628ca524ff7abfffe135f386ac0f8c6ebc32adfac88f429a9f1",
+   "bytes": 44374
   },
   "fig3_visual_evidence.png": {
-   "sha256": "1f1371ca23f5c04146d08d1ffc99e014f130509cc84832b45484b8f4e2bb045a",
-   "bytes": 334242
+   "sha256": "0a601f02f880d89d6895e67cce614b231a4199115b7e69ab04fad8b612f954c4",
+   "bytes": 369920
   },
   "checks.md": {
-   "sha256": "720aa35e33326b2f7cd1cd802bde51121169e68f7593a152cda9f6db85d9b468",
+   "sha256": "f77da1ba8a887caba00f63172e2d3d30fea1335f42c98dd48f425d5fd7052329",
    "bytes": 13089
   }
  },

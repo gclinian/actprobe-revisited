@@ -75,7 +75,7 @@ Written by `complementarity/scripts/v3_summary.py` from the result files named i
 | 69 | Y5 | figure size and text (fig2_score_replacement.pdf) | < 500 KB; no text under 6 pt; no text outside the figure | 43 kB | `figures/fig2_score_replacement.pdf` | pass |
 | 70 | Y5 | figure size and text (fig2_score_replacement.png) | < 500 KB; no text under 6 pt; no text outside the figure | 409 kB | `figures/fig2_score_replacement.png` | pass |
 | 71 | Y5 | figure size and text (fig3_visual_evidence.pdf) | < 500 KB; no text under 6 pt; no text outside the figure | 44 kB | `figures/fig3_visual_evidence.pdf` | pass |
-| 72 | Y5 | figure size and text (fig3_visual_evidence.png) | < 500 KB; no text under 6 pt; no text outside the figure | 334 kB | `figures/fig3_visual_evidence.png` | pass |
+| 72 | Y5 | figure size and text (fig3_visual_evidence.png) | < 500 KB; no text under 6 pt; no text outside the figure | 370 kB | `figures/fig3_visual_evidence.png` | pass |
 | 73 | Y5 | cross-anchors: A Own(M4/M6/M7) at c = 13 = N cross-scene AUROC (value, interval, pairs, scenes); R = Own - Peer; K = R(M7) - R(M4); D = Matched - Reversed | \|diff\| <= 1e-9 | 23 equalities asserted | `main_table.csv` | pass |
 | 74 | Y5 | determinism | two runs byte-identical (main_table.csv, summary_values.json, checks.md, figures) | measured by the script (second run in a temporary directory; stops if different); manifest.json two_run_identical | `manifest.json` | pass |
 
