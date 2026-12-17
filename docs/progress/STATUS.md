@@ -3,7 +3,7 @@
 第一階段：計畫 [`../plan/PLAN.md`](../plan/PLAN.md)，判讀規則 [`../plan/PREREGISTRATION.md`](../plan/PREREGISTRATION.md)。
 第二階段（12/16 起，What Does Vision Add Beyond Actions?）：計畫 [`../plan/PLAN_1223.md`](../plan/PLAN_1223.md)，事前約定 [`../plan/PREREGISTRATION_ADDENDUM.md`](../plan/PREREGISTRATION_ADDENDUM.md)。
 
-最後更新：2026-12-17 02:13
+最後更新：2026-12-17 15:54
 
 | 編號 | 工作 | 狀態 | 結果文件 |
 |---|---|---|---|
@@ -25,6 +25,13 @@
 | X2b | 第二批：完整訓練與主要新增比較 ΔUpdate | 完成，已獨立驗證；打亂標籤檢查未通過，ΔUpdate 依約定「暫不判定」；排查完成，不是成敗標籤外洩 | `docs/experiments/07_one_update/` |
 | X3 | 選做一項：π0.5 重現（盤點後四個條件都成立） | 完成，已獨立驗證 | `docs/experiments/08_second_policy/` |
 | X4 | 稽核、結果索引、報告與海報更新 | 完成，已獨立驗證（總稽核三輪） | `docs/experiments/09_phase2_summary/`、`docs/report.pdf`、`docs/poster.pdf` |
+| Y0 | 第三階段（v3）：計畫與規則寫定 | 完成（早於任何新數字） | `docs/plan/PLAN_1223_V3.md` |
+| Y1 | 鎖定資料與基準：重現既有數字，盤點分數、checkpoint、影像特徵 | 進行中 | `audit/results/final_1223_v3/foundation/` |
+| Y2 | S：SAFE 與 STAC-Single 的逐 split、逐任務分解（限時兩小時） | 進行中 | `audit/results/final_1223_v3/safe_by_task.csv` |
+| Y3 | A：Cross-seed Score Replacement | 等 Y1 | `audit/results/final_1223_v3/A/` |
+| Y4 | B：Outcome-controlled Visual Swap | 等 Y1 | `audit/results/final_1223_v3/B/` |
+| Y5 | 整合：正式結果表、三張主圖、繁中摘要 | 未開始 | `audit/results/final_1223_v3/` |
+| Y6 | 稽核、結果索引、報告與海報更新 | 未開始 | `docs/experiments/10_final_v3/` |
 
 ## 紀錄
 
@@ -139,3 +146,7 @@
     - server 上 `complementarity/work/` 約 36 GB（第二階段：`pi05/` 15 GB，其中影像 9.7 GB；`ou/` 4.0 GB）。是否清理由作者決定。
     - 較早的 `wam/` 目錄有五個檔案含有相對於家目錄的路徑片段（第二階段之前就存在）。
     - 原始的計畫檔沒有放進這個公開 repo，只放了由它整理出的 `docs/plan/PLAN_1223.md`。
+- 2026-12-17 15:54：第三階段（v3）開始。依組內 12/17 的整合計畫 v3，新增三項探索性分析：S（SAFE 與 STAC-Single 的逐任務分解）、A（Cross-seed Score Replacement）、B（Outcome-controlled Visual Swap）。
+  - 規則已寫定在 `docs/plan/PLAN_1223_V3.md`，早於任何新數字。計畫沒有寫死的操作定義（解讀門檻、合格條件、敏感度的做法）在文件中標為「執行者的決定」。
+  - 盤點：起點是 commit `7d653bc`，工作目錄乾淨。M4、M6、M7 的測試折分數與 frozen checkpoint 都在 server 上，B 不需要重訓。
+  - 不重訓 Policy、不產生新的 rollout、不刪資料、不覆寫既有結果；新輸出只寫到 `audit/results/final_1223_v3/` 與 `docs/experiments/10_final_v3/`。
