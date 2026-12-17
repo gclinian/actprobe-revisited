@@ -102,7 +102,7 @@ def pair_conditions(M: np.ndarray, fail: np.ndarray, pairs: list, combo_mask=Non
     M (S, n, n): s(receiver a, donor b); fail (n,) 0/1 of the scene's eligible runs (local order);
     pairs: [(a_F, b_S)] local indices; combo_mask: optional {(a_F, b_S): (nF-1, nS-1) bool} of retained (F', S').
     variant 'standard'; 'swap_roles' (F' and S' exchange roles: check 3); 'bug_reversed' (a deliberately wrong
-    Reversed = h(s(F, S'), s(S, S')) used only to show that check 3 can fail).
+    Reversed = h(s(F, S'), s(S, S')) used only to show that check 3 can fail); 'bug_reversed+swap_roles' (both).
     Returns {cond: (S, n_pairs) array, 'n_combo': (n_pairs,)}; a pair whose retained set is empty gets NaN."""
     F = np.flatnonzero(fail == 1)
     S = np.flatnonzero(fail == 0)
@@ -123,12 +123,12 @@ def pair_conditions(M: np.ndarray, fail: np.ndarray, pairs: list, combo_mask=Non
             res["original"][:, q] = np.nan
             continue
         fp, sp = fp[keep], sp[keep]
-        if variant == "swap_roles":
+        if "swap_roles" in variant:
             fp, sp = sp, fp                                     # F' plays S' and vice versa
         sFFp, sSSp = M[:, f, fp], M[:, s, sp]                   # (S, K)
         sFSp, sSFp = M[:, f, sp], M[:, s, fp]
         mt = h(sFFp, sSSp)
-        rv = h(sFSp, sSFp) if variant != "bug_reversed" else h(sFSp, sSSp)
+        rv = h(sFSp, sSSp) if "bug_reversed" in variant else h(sFSp, sSFp)
         sh = (h(sFFp, sSFp) + h(sFSp, sSSp)) / 2.0
         res["matched"][:, q] = mt.mean(1)
         res["reversed"][:, q] = rv.mean(1)
