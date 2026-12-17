@@ -4,13 +4,13 @@
  "spec": "docs/plan/PLAN_1223_V3.md sections 2 and 7",
  "versions": {
   "base_commit": "7d653bc",
-  "head_at_this_manifest": "c45639257b992f08031e2aacdefbcc9e0cb6f14e",
+  "head_at_this_manifest": "17ca86937b275a672b504028473d233a63aa2200",
   "item_code_commits": {
    "Y1 foundation": "680ba83",
    "Y2 S": "680ba83 (first run: 0dc3d3e)",
    "Y3 A": "c392977",
    "Y4 B": "29e6ccf",
-   "Y5 summary": "c456392"
+   "Y5 summary": "17ca869"
   },
   "commits_since_base": [
    {
@@ -172,6 +172,26 @@
    {
     "commit": "c456392",
     "subject": "v3 Y5: figure example values in the values file; stricter sign check in --check-docs"
+   },
+   {
+    "commit": "b9deb22",
+    "subject": "v3 Y5: main table, figures 2 and 3, values file, checks, manifest, summary and v3 results index (exploratory)"
+   },
+   {
+    "commit": "7b37ceb",
+    "subject": "Audit: v3 Y5 sheet verification (482 rows re-selected, byte-identical rerun, assertions trip; 1 major: summary paragraph uses the row-1 conclusion for B)"
+   },
+   {
+    "commit": "28f02d4",
+    "subject": "v3 Y5 fix: cross-anchors and identities asserted, two-run determinism measured by the script, figure 2 run labels (noise seed, 0)"
+   },
+   {
+    "commit": "5b77e8a",
+    "subject": "v3 Y5 fix: cross-anchor of A Own to the official cross-scene AUROC at c = 13 only (c = 25 has attrition)"
+   },
+   {
+    "commit": "17ca869",
+    "subject": "v3 Y5 fix: assert no attrition at c = 13 before the cross-anchor"
    }
   ],
   "python": {
@@ -901,7 +921,7 @@
   "Y5": [
    "source <mirror>/complementarity/env.sh",
    "CUDA_VISIBLE_DEVICES=\"\" nice -n 10 $COMP_PY -B complementarity/scripts/v3_summary.py --out $COMP_WORK/out/final_1223_v3/summary --fig-out $COMP_WORK/out/final_1223_v3/figures",
-   "(run twice into a scratch directory and compared with cmp: two_run_identical)",
+   "(the script runs itself a second time into a temporary directory and compares the 7 outputs byte for byte: two_run_identical; it stops if they differ)",
    "CUDA_VISIBLE_DEVICES=\"\" $COMP_PY -B complementarity/scripts/v3_summary.py --manifest $COMP_WORK/out/final_1223_v3/summary/run_info.json --out $COMP_WORK/out/final_1223_v3/summary",
    "locally: bash complementarity/tools/fetch_v3.sh summary; bash complementarity/tools/fetch_v3.sh figures; move summary/{main_table.csv,summary_values.json,checks.md,manifest.json} to audit/results/final_1223_v3/",
    "$COMP_PY -B complementarity/scripts/v3_summary.py --check-docs audit/results/final_1223_v3/summary.md docs/experiments/10_final_v3/README.md"
@@ -913,7 +933,7 @@
   "Y3 A (CPU)": "11.5 s",
   "Y4 B inference (the one GPU job)": "9.5 s on one GPU, peak GPU memory 960 MiB, float32, TF32 off (rq3_train.setup_torch), eval mode, score_lstm chunk 512, all test episodes of a fold per pass",
   "Y4 B analysis (CPU)": "3.0 s",
-  "Y5 this script (CPU)": "3.6 s wall, peak resident memory 188 MiB",
+  "Y5 this script (CPU)": "3.3 s wall, peak resident memory 188 MiB",
   "peak CPU memory of Y1-Y4": "not recorded by those items"
  },
  "run_times_asia_taipei": {
@@ -929,7 +949,7 @@
   },
   "Y3 A": "2026-12-17 16:43:41 to 2026-12-17 16:43:53",
   "Y4 B": "inference 2026-12-17 16:18:29 CST to 2026-12-17 16:18:39 CST; analysis 2026-12-17 16:32:47 CST to 2026-12-17 16:32:59 CST",
-  "Y5": "2026-12-17 17:38:06"
+  "Y5": "2026-12-17 17:52:05"
  },
  "deviations_from_specification": {
   "Y1": "acceptance threshold 1e-9 (stricter than 'rounding error'); comp.pairing does not check the failure's n_calls (no effect: all failures run 50 calls); see foundation.md section 8",
@@ -977,6 +997,12 @@
    "finding": "WORDING ERROR (major): the document said D is positive 'in all 510 pairs'; it is the pooled value (per pair at c = 25: 296 positive, 90 zero, 124 negative); 3 minor (lead sentence used the row-1 conclusion; boot_weighted docstring; post-hoc example-scene rule)",
    "fix": "wording corrected; per-pair counts added; numbers unchanged",
    "where": "docs/experiments/05_audit/v3_b.md; rq3_visual_swap.md section 10"
+  },
+  {
+   "item": "Y5",
+   "finding": "WORDING ERROR (major): the paste-ready summary paragraph of summary.md used the row-1 conclusion for B ('the donor's outcome direction changes the ranking of M7') although row 1 does not hold; 6 minor (B equal weightings listed as not pre-specified; 'near zero' missing for K at c = 13; c = 1 start control not mentioned under row 4; 'caused by one task'; figure 2 run labels 'seed' and '+0'; no cross-anchors and two_run_identical given on the command line)",
+   "fix": "summary paragraph describes the quantity only; wording of the minor points corrected; figure 2 labels 'ns' (noise seed) and '0'; 23 cross-anchors and identities asserted; the script measures two_run_identical itself; numbers unchanged",
+   "where": "docs/experiments/05_audit/v3_sheet.md; audit/results/final_1223_v3/summary.md"
   }
  ],
  "outputs_of_this_script": {
@@ -989,12 +1015,12 @@
    "bytes": 234671
   },
   "fig2_score_replacement.pdf": {
-   "sha256": "1d38da6db44f480c88bd85df4c3d947c2bcdc68629a2cf983ad3da2ee849b5bf",
-   "bytes": 42566
+   "sha256": "550293f0a85a9958076dcf06cb0b1f24605ed7899f548270bba0ab48cda0d0de",
+   "bytes": 42972
   },
   "fig2_score_replacement.png": {
-   "sha256": "043c2b5f3def0dad5976c82a028fd0fca7e8510f42cead41777fdb2e98d47561",
-   "bytes": 408482
+   "sha256": "c0ee4cb93f227d5c3806514cd0d07444f4bb9977c219f0c2d1a8a31fb7bd69f2",
+   "bytes": 409104
   },
   "fig3_visual_evidence.pdf": {
    "sha256": "3606eb5c4687740964394b17400930d2d331e1999b2570496b501eff94ff069f",
@@ -1005,9 +1031,9 @@
    "bytes": 334242
   },
   "checks.md": {
-   "sha256": "357f9beed65d6b1d3a874da852df8f1b66aea40214f433771d5f032a341b4684",
-   "bytes": 12790
+   "sha256": "720aa35e33326b2f7cd1cd802bde51121169e68f7593a152cda9f6db85d9b468",
+   "bytes": 13089
   }
  },
- "two_run_identical": "true"
+ "two_run_identical": true
 }

@@ -6,7 +6,7 @@
 
 ## 摘要
 
-v3 全部是探索性分析，結果如下。RQ1：在本專案的重現中，SAFE-LSTM 與 STAC-Single 的名次對配對方式敏感；Unseen 任務的 Pooled 差值是 +0.062，同任務差值是 −0.141，後者主要由一個任務造成，把任務也當成樣本時無法區分。RQ2：把一次執行的分數換成同一起點其他執行的分數，三個監控器都有損失 R（c = 13 時 M4 是 +0.034）；主要對比 K 在 c = 13 是 −0.015，為負，在 c = 25 無法區分，K 不是視覺增益。RQ3：c = 25 時外來畫面的成敗方向改變 M7 的排序，D 是 +0.226，但低錯配的一半區間包含 0，機制暫不判定，錯配程度不同是替代解釋；實際使用時加影像是否更好，要看自然輸入的 M7 − M4，目前在兩個時點都沒有確立。A 與 B 的母體不同，不相加減。
+v3 全部是探索性分析，結果如下。RQ1：在本專案的重現中，SAFE-LSTM 與 STAC-Single 的名次對配對方式敏感；Unseen 任務的 Pooled 差值是 +0.062，同任務差值是 −0.141，後者主要來自一個任務（task 5），把任務也當成樣本時無法區分。RQ2：把一次執行的分數換成同一起點其他執行的分數，三個監控器都有損失 R（c = 13 時 M4 是 +0.034）；主要對比 K 在 c = 13 是 −0.015，為負且接近 0，在 c = 25 無法區分，K 不是視覺增益。RQ3：c = 25 時 Matched − Reversed 的差 D（用真實結局建立的人為對照，合併所有配對）是 +0.226，但 Reversed 的錯配也較大，只看低錯配的一半時區間包含 0，所以機制暫不判定；實際使用時加影像是否更好，要看自然輸入的 M7 − M4，目前在兩個時點都沒有確立。A 與 B 的母體不同，不相加減。
 
 **限制。** 三項分析都在看過先前結果之後才提出，重用同一批 rollout，所以只能描述，不能當作確認。S 的 rollout 重抽固定了任務，回答的是「同一組任務換一批 rollout」；把任務也當成樣本時（既有的任務層級區間），Unseen 同任務差值的區間包含 0。A 的同起點其他執行保留了場景與 noise seed 的共同因素，R 為正不能說成「看見了失誤」。B 的 Matched 與 Reversed 用真實結局建立人為對照，不能部署，也不表示監控器達到這些 AUROC；Reversed 的動作與本體狀態錯配也比較大。A 與 B 的母體不同，不能相加、相減或換算成百分比。所有分析只有 SmolVLA（RQ2、RQ3）或 π0-FAST（RQ1）一個 policy；B 無法在 π0.5 上做（見第 6 節）。
 
@@ -45,7 +45,7 @@ Policy SmolVLA × LIBERO-10；監控器 M4（A + P）、M6（+ V₀）、M7（+ 
 | `A-c13-R-M4` / `A-c25-R-M4` | R(M4) | +0.034 [+0.021, +0.049]，為正 | +0.075 [+0.050, +0.102]，為正 |
 | `A-c13-R-M6` / `A-c25-R-M6` | R(M6) | +0.015 [+0.008, +0.024]，為正，接近 0 | +0.044 [+0.026, +0.065]，為正 |
 | `A-c13-R-M7` / `A-c25-R-M7` | R(M7) | +0.019 [+0.010, +0.030]，為正 | +0.060 [+0.040, +0.082]，為正 |
-| `A-c13-K` / `A-c25-K` | K = R(M7) − R(M4) | −0.015 [−0.025, −0.006]，為負 | −0.015 [−0.031, +0.000]，無法區分 |
+| `A-c13-K` / `A-c25-K` | K = R(M7) − R(M4) | −0.015 [−0.025, −0.006]，為負，接近 0 | −0.015 [−0.031, +0.000]，無法區分 |
 | `A-c13-OWN7m4` / `A-c25-OWN7m4` | Own(M7) − Own(M4)，同一組配對 | −0.054 [−0.104, −0.003]，為負 | −0.055 [−0.101, −0.015]，為負 |
 | `A-c13-PEER7m4` / `A-c25-PEER7m4` | Peer(M7) − Peer(M4) | −0.039 [−0.090, +0.010]，無法區分 | −0.040 [−0.084, +0.000]，無法區分 |
 | `A-c13-PEER-M4` / `A-c25-PEER-M4` | Peer(M4) 的水準 | 0.643 [0.598, 0.686] | 0.744 [0.696, 0.787] |
@@ -58,7 +58,7 @@ Policy SmolVLA × LIBERO-10；監控器 M4（A + P）、M6（+ V₀）、M7（+ 
 - c = 25 符合第 2 列「R 為正，K 無法區分」：「當次執行的分數有價值，但不能把它歸因於額外的影像」。
 - c = 13 只有 M6 符合第 1 列「Peer 的下界 > 0.5，R 的區間落在 ±0.03 內」：「換成同起點另一次執行的分數，這項跨場景排序保留了大部分；列出區間能排除多大的損失」。M6 的 Peer 是 0.593 [0.541, 0.644]（`A-c13-PEER-M6`），R 的區間排除大於 0.024 的損失。
 - c = 13 的 K 為負，表中沒有對應的列，只描述：在這組配對上，換掉當次分數時 M7 損失的比 M4 少；同時 M7 的 Own 比 M4 低。負的 K 不轉成機制，也不支持「M7 比 M4 更依賴當次執行」。
-- 第 3 列（K 為正）與第 4 列（點估計的方向隨時點、任務改變）都不符合。
+- 第 3 列（K 為正）不符合。第 4 列（點估計的方向隨時點、任務改變）也不符合：K 的點估計在 c = 13、c = 25 與所有列出的敏感度中都為負。起始對照 c = 1 的 K 點估計為正（+0.002 [−0.002, +0.007]，`A-c1-K`），但 c = 1 只用第 0 次呼叫，是起始對照，不是主要時點，不得用來改選時點；它的區間整個落在 ±0.03 內。
 - 不可以說：K 是視覺增益或損失；c = 25 的 K 無法區分代表兩者相同；R 為正代表模型「看見失誤」。時點差不是事先指定的分析。
 
 ## 3. RQ3：外來畫面的成敗方向會改變排序嗎？（項目 B）
@@ -105,9 +105,9 @@ A 與 B 的母體不同：A 在同任務、不同起點之間，保留全成或�
 
 *Figure 1.* (a) Seen and (b) Unseen tasks: Δ = SAFE-LSTM − STAC-Single (points) for each SAFE split and the mean of the three splits, pooled pairs next to same-task pairs; (c) which tasks make up the Unseen same-task pairs of each split. Policy π0-FAST, LIBERO-10, 500 rollouts; SAFE-LSTM reads π0-FAST internal features, STAC-Single reads consecutive action chunks; score = running max within the per-task window (29 to 104 calls); three SAFE splits of 7 Seen and 3 Unseen tasks; 4,000 to 5,621 pooled pairs and 270 to 1,549 same-task pairs per split; no repeated initial states; point estimates without intervals (intervals in the `S-*` rows). Status: exploratory, fixed in the v3 specification before its number.
 
-**圖 2**（[`figures/fig2_score_replacement.pdf`](figures/fig2_score_replacement.pdf)）。(a) 分析 A 的一個真實配對（KITCHEN_SCENE3，測試折 0，c = 13）：i（失敗）與 j（成功）以及它們起點的其他執行 k、l，數字是 M4（training seed 0）的分數；Own = 1，Peer = 12/16 = 0.75；3 個 training seed 平均是 Own 0.333、Peer 0.250、R 0.083。(b) c = 13、(c) c = 25：M4、M6、M7 的 Own 與 Peer（點與 95% CI），每列下方是 R = Own − Peer [95% CI]，底部是 K = R(M7) − R(M4)。Policy SmolVLA，LIBERO-10；輸入 M4 = A + P、M6 = A + P + V₀、M7 = A + P + V₀ + Vₜ；評分 = 第 0 到 c − 1 次呼叫的 running max（130、250 個 environment step）；測試折分數，3 個 training seed 平均；c = 13 是 26,062 對 / 480 個場景 / 10 個任務，c = 25 是 15,466 對 / 340 個場景 / 10 個任務；95% CI 是 2,000 次在任務內以場景為單位的重抽。K 不是視覺增益。地位：探索性（v3 規格寫定）。
+**圖 2**（[`figures/fig2_score_replacement.pdf`](figures/fig2_score_replacement.pdf)）。(a) 分析 A 的一個真實配對（KITCHEN_SCENE3，測試折 0，c = 13）：i（失敗）與 j（成功）以及它們起點的其他執行 k、l，數字是 M4（training seed 0）的分數，每次執行以 noise seed 標示（ns）；Own = 1，Peer = 12/16 = 0.75；3 個 training seed 平均是 Own 0.333、Peer 0.250、R 0.083。(b) c = 13、(c) c = 25：M4、M6、M7 的 Own 與 Peer（點與 95% CI），每列下方是 R = Own − Peer [95% CI]，底部是 K = R(M7) − R(M4)。Policy SmolVLA，LIBERO-10；輸入 M4 = A + P、M6 = A + P + V₀、M7 = A + P + V₀ + Vₜ；評分 = 第 0 到 c − 1 次呼叫的 running max（130、250 個 environment step）；測試折分數，3 個 training seed 平均；c = 13 是 26,062 對 / 480 個場景 / 10 個任務，c = 25 是 15,466 對 / 340 個場景 / 10 個任務；95% CI 是 2,000 次在任務內以場景為單位的重抽。K 不是視覺增益。地位：探索性（v3 規格寫定）。
 
-*Figure 2.* (a) One real pair of analysis A (KITCHEN_SCENE3, test fold 0, c = 13): failure i, success j and the other runs k, l of their initial states, labelled with M4 scores (training seed 0); Own = 1, Peer = 12/16 = 0.75; over the 3 training seeds Own 0.333, Peer 0.250, R 0.083. (b) c = 13 and (c) c = 25: Own and Peer of M4, M6, M7 (point and 95% CI), with R = Own − Peer [95% CI] under each row and K = R(M7) − R(M4) below. Policy SmolVLA, LIBERO-10; inputs M4 = A + P, M6 = A + P + V₀, M7 = A + P + V₀ + Vₜ; score = running max over calls 0..c − 1 (130 and 250 environment steps); test-fold scores, mean of 3 training seeds; c = 13: 26,062 pairs / 480 scenes / 10 tasks, c = 25: 15,466 pairs / 340 scenes / 10 tasks; 95% CI from 2,000 resamples of whole scenes within task. K is not a visual gain. Status: exploratory, fixed in the v3 specification before its number.
+*Figure 2.* (a) One real pair of analysis A (KITCHEN_SCENE3, test fold 0, c = 13): failure i, success j and the other runs k, l of their initial states, labelled with M4 scores (training seed 0) and the noise seed of each run (ns); Own = 1, Peer = 12/16 = 0.75; over the 3 training seeds Own 0.333, Peer 0.250, R 0.083. (b) c = 13 and (c) c = 25: Own and Peer of M4, M6, M7 (point and 95% CI), with R = Own − Peer [95% CI] under each row and K = R(M7) − R(M4) below. Policy SmolVLA, LIBERO-10; inputs M4 = A + P, M6 = A + P + V₀, M7 = A + P + V₀ + Vₜ; score = running max over calls 0..c − 1 (130 and 250 environment steps); test-fold scores, mean of 3 training seeds; c = 13: 26,062 pairs / 480 scenes / 10 tasks, c = 25: 15,466 pairs / 340 scenes / 10 tasks; 95% CI from 2,000 resamples of whole scenes within task. K is not a visual gain. Status: exploratory, fixed in the v3 specification before its number.
 
 **圖 3**（[`figures/fig3_visual_evidence.pdf`](figures/fig3_visual_evidence.pdf)）。(a) 自然輸入、within-scene 的 M6 − M4、M7 − M6、M7 − M4（第二階段的正式數字；c = 13 是 1,190 對 / 188 個場景 / 10 個任務，c = 25 是 815 對 / 151 個場景 / 10 個任務），灰帶是 ±3 points。(b) 分析 B 的 M7：Original、Matched、Reversed、Shared，c = 25 與 c = 13（c = 25 是 510 對 / 73 個場景，c = 13 是 816 對 / 106 個場景，都是 9 個任務），D = Matched − Reversed 寫在橫軸下方。(c) 錯配檢查：接受者與 donor 的動作、本體狀態距離，Matched 與 Reversed（同 b 的配對）。(d) 所有 B 配對與低錯配一半的 D（低錯配一半：c = 25 是 327 對 / 56 個場景，c = 13 是 542 對 / 87 個場景）。Policy SmolVLA，LIBERO-10；評分 = running max；B 用接受者測試折的 frozen checkpoint，3 個 training seed 平均；95% CI 是 2,000 次在任務內以場景為單位的重抽。Matched、Reversed、Shared 用真實結局建立，是人為對照，不能部署，不作因果說法；加影像是否更好只看 (a)。地位：(a) 是第二階段附錄事先寫定的探索性數字，(b)–(d) 是 v3 規格寫定的探索性分析。
 
@@ -125,7 +125,7 @@ B 需要一個起點至少有兩次失敗與兩次成功，也就是至少 4 次
 | 第一階段 Random Visual Swap | pre-registered secondary of phase 1 | `N-G-swap-13`、`N-G-swap-25` |
 | 第二階段的 within-scene / cross-scene 數字、π0.5 差值、One-Update | exploratory, fixed in the phase-2 addendum before its number；One-Update 的正式讀法是「暫不判定」 | `N-A-*`、`N-F-*`、`N-D-main` |
 | v3 的 S、A、B 主要量與規格列出的敏感度 | exploratory, fixed in the v3 specification before its number | `S-*`、`A-*`、`B-*`、`P-*` 多數 |
-| 時點差、場景等權與任務等權、donor noise seed 的拆分、逐對正負號、逐任務 D、去掉 split 1、既有任務層級區間、running-mean 版的 STAC-Single | not pre-specified, descriptive；不支持任何結論 | 例如 `A-CUT-*`、`B-c25-D-NPAIRS-*`、`S-UNS-SAME-NOS1` |
+| 時點差、A 的場景等權與任務等權、donor noise seed 的拆分、逐對正負號、逐任務 D、去掉 split 1、既有任務層級區間、running-mean 版的 STAC-Single | not pre-specified, descriptive；不支持任何結論 | 例如 `A-CUT-*`、`B-c25-D-NPAIRS-*`、`S-UNS-SAME-NOS1` |
 | SAFE 論文的 STAC-Single 數字 | external reference (published value) | `S-STAC-PAPER-*` |
 
 ## 8. 檔案與重跑
@@ -147,4 +147,4 @@ CUDA_VISIBLE_DEVICES="" nice -n 10 $COMP_PY -B complementarity/scripts/v3_summar
 $COMP_PY -B complementarity/scripts/v3_summary.py --manifest $COMP_WORK/out/final_1223_v3/summary/run_info.json --out $COMP_WORK/out/final_1223_v3/summary
 ```
 
-本機：`bash complementarity/tools/fetch_v3.sh summary` 與 `bash complementarity/tools/fetch_v3.sh figures`，再把 `summary/` 的四個檔移到 `audit/results/final_1223_v3/`。程式只讀 repo 中已追蹤的檔案，寫完表之後用新的讀取器逐列重選來源並比對；兩次執行的輸出逐位元相同（`manifest.json` 的 `two_run_identical`）。文件中的數字可以用 `--check-docs` 檢查：每個小數都必須等於 `main_table.csv` 的某個格式化值。
+本機：`bash complementarity/tools/fetch_v3.sh summary` 與 `bash complementarity/tools/fetch_v3.sh figures`，再把 `summary/` 的四個檔移到 `audit/results/final_1223_v3/`。程式只讀 repo 中已追蹤的檔案，寫完表之後用新的讀取器逐列重選來源並比對；程式另外斷言幾個跨區塊的錨點與恆等式：c = 13 時 A 的 Own(M4/M6/M7) 等於第二階段的 cross-scene AUROC，以及 R = Own − Peer、K = R(M7) − R(M4)、D = Matched − Reversed。程式會自己在暫存資料夾再跑一次，逐位元比對 7 個輸出，不同就停止；結果寫在 `manifest.json` 的 `two_run_identical`。文件中的數字可以用 `--check-docs` 檢查：每個小數都必須等於 `main_table.csv` 的某個格式化值。

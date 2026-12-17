@@ -73,9 +73,10 @@ Written by `complementarity/scripts/v3_summary.py` from the result files named i
 | 67 | Y5 | every selector matches exactly one source row | 1 | asserted for every row | `main_table.csv` | pass |
 | 68 | Y5 | pi0.5: scenes with >= 2 failures and >= 2 successes (analysis B possible?) | report | 0 of 500 scenes; max replicates per scene 3 | `complementarity/results/08_second_policy/pi05_cells.csv` | pass |
 | 69 | Y5 | figure size and text (fig2_score_replacement.pdf) | < 500 KB; no text under 6 pt; no text outside the figure | 43 kB | `figures/fig2_score_replacement.pdf` | pass |
-| 70 | Y5 | figure size and text (fig2_score_replacement.png) | < 500 KB; no text under 6 pt; no text outside the figure | 408 kB | `figures/fig2_score_replacement.png` | pass |
+| 70 | Y5 | figure size and text (fig2_score_replacement.png) | < 500 KB; no text under 6 pt; no text outside the figure | 409 kB | `figures/fig2_score_replacement.png` | pass |
 | 71 | Y5 | figure size and text (fig3_visual_evidence.pdf) | < 500 KB; no text under 6 pt; no text outside the figure | 44 kB | `figures/fig3_visual_evidence.pdf` | pass |
 | 72 | Y5 | figure size and text (fig3_visual_evidence.png) | < 500 KB; no text under 6 pt; no text outside the figure | 334 kB | `figures/fig3_visual_evidence.png` | pass |
-| 73 | Y5 | determinism | two runs byte-identical (main_table.csv, summary_values.json, checks.md, figures) | see manifest.json (two_run_identical) | `manifest.json` | recorded in manifest |
+| 73 | Y5 | cross-anchors: A Own(M4/M6/M7) at c = 13 = N cross-scene AUROC (value, interval, pairs, scenes); R = Own - Peer; K = R(M7) - R(M4); D = Matched - Reversed | \|diff\| <= 1e-9 | 23 equalities asserted | `main_table.csv` | pass |
+| 74 | Y5 | determinism | two runs byte-identical (main_table.csv, summary_values.json, checks.md, figures) | measured by the script (second run in a temporary directory; stops if different); manifest.json two_run_identical | `manifest.json` | pass |
 
-73 rows. A row reads 'pass' when the measured value meets the requirement; other entries are explained in the item documents.
+74 rows. A row reads 'pass' when the measured value meets the requirement; other entries are explained in the item documents.
