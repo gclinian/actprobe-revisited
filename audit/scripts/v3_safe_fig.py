@@ -20,8 +20,8 @@ plt.rcParams.update({"font.size": 7.5, "axes.titlesize": 8, "axes.labelsize": 7.
 BLUE, VERM = "#0072B2", "#D55E00"  # Okabe-Ito
 fig, axs = plt.subplots(1, 3, figsize=(7.0, 2.45), gridspec_kw={"width_ratios": [1, 1, 1.25]})
 groups = ["0", "1", "2", "mean"]
-labels = ["split 0", "split 1", "split 2", "mean"]
-for ax, st, ttl in [(axs[0], "val_seen", "(a) Seen tasks (val_seen)"), (axs[1], "val_unseen", "(b) Unseen tasks (val_unseen)")]:
+labels = ["0", "1", "2", "mean"]
+for ax, st, ttl in [(axs[0], "val_seen", "(a) Seen (val_seen)"), (axs[1], "val_unseen", "(b) Unseen (val_unseen)")]:
     g = dec[dec.eval_set == st].set_index("split")
     x = np.arange(len(groups)); wd = 0.36
     p = [100 * g.loc[k, "delta_pooled"] for k in groups]
@@ -29,12 +29,12 @@ for ax, st, ttl in [(axs[0], "val_seen", "(a) Seen tasks (val_seen)"), (axs[1], 
     b1 = ax.bar(x - wd / 2, p, wd, color=BLUE, label="Pooled pairs")
     b2 = ax.bar(x + wd / 2, s, wd, color=VERM, hatch="////", edgecolor="white", linewidth=0, label="Same-task pairs")
     for xi, v in zip(x - wd / 2, p):
-        ax.text(xi, v + (1 if v >= 0 else -1), f"{v:+.1f}", ha="center", va="bottom" if v >= 0 else "top", fontsize=6)
+        ax.text(xi, v + (1 if v >= 0 else -1), f"{v:+.1f}", ha="center", va="bottom" if v >= 0 else "top", fontsize=5.5)
     for xi, v in zip(x + wd / 2, s):
-        ax.text(xi, v + (1 if v >= 0 else -1), f"{v:+.1f}", ha="center", va="bottom" if v >= 0 else "top", fontsize=6)
+        ax.text(xi, v + (1 if v >= 0 else -1), f"{v:+.1f}", ha="center", va="bottom" if v >= 0 else "top", fontsize=5.5)
     ax.axhline(0, color="black", lw=0.6)
     ax.axvline(2.5, color="0.6", lw=0.5, ls=":")
-    ax.set_xticks(x); ax.set_xticklabels(labels)
+    ax.set_xticks(x); ax.set_xticklabels(labels); ax.set_xlabel("SAFE split")
     ax.set_ylim(-45, 25)
     ax.set_title(ttl, loc="left")
     ax.spines[["top", "right"]].set_visible(False)
@@ -64,7 +64,7 @@ for k, sp in enumerate(["0", "1", "2"]):
 ax.set_yticks([0, 1, 2]); ax.set_yticklabels(["split 0", "split 1", "split 2"])
 ax.invert_yaxis()
 ax.set_xlim(0, 100); ax.set_xlabel("share of same-task pairs (%)")
-ax.set_title("(c) Unseen: same-task pairs by task", loc="left")
+ax.set_title("(c) Unseen: same-task pairs", loc="left")
 ax.spines[["top", "right"]].set_visible(False)
 fig.text(0.005, 0.005, "Exploratory. SAFE pi0-FAST LIBERO-10 rollouts; SAFE-LSTM (lstm_encoded_mean) vs STAC-Single; "
          "score = max over the task's minimal window; T5 = SAFE task id 5.", fontsize=5.5, color="0.35")
