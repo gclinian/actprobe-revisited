@@ -29,7 +29,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import pandas as pd  # noqa: E402
 
 # the repository root (the working directory when the script is piped to python on stdin)
-REPO = Path(__file__).resolve().parents[2] if "__file__" in globals() else Path.cwd()
+REPO = Path(__file__).resolve().parents[2] if str(globals().get("__file__", "")).endswith(".py") else Path.cwd()
 V3 = "audit/results/final_1223_v3"
 MAIN = f"{V3}/main_table.csv"
 BYTASK = f"{V3}/safe_by_task.csv"
@@ -212,14 +212,14 @@ def fig_safe(T, out):
     dec = dec[dec.eval_set == "val_unseen"]
     greys = ["#c9c9c9", "#e3e3e3", "#b0b0b0"]
     for s in (0, 1, 2):
-        rows = bt[(bt.split == str(s)) & (bt.row_type == "task")].copy()
-        rows["n"] = rows.n_pairs.astype(int)
-        rows = rows[rows.n > 0].sort_values("task_id", key=lambda c: c.astype(int))
+        alltask = bt[(bt.split == str(s)) & (bt.row_type == "task")].copy()
+        alltask["n"] = alltask.n_pairs.astype(int)
+        one_class = alltask[alltask.n == 0]
+        rows = alltask[alltask.n > 0].sort_values("task_id", key=lambda c: c.astype(int))
         same = bt[(bt.split == str(s)) & (bt.row_type == "same_task")].iloc[0]
         rs = T[f"S-UNS-SAME-S{s}"]
         assert int(same.n_pairs) == rows.n.sum() == int(rs["n_pairs"]) == \
             int(dec[dec.split == str(s)].iloc[0].n_pairs_same_task), s
-        one_class = bt[(bt.split == str(s)) & (bt.row_type == "task") & (bt.n_pairs.astype(int) == 0)]
         y = s
         left = 0.0
         gi = 0
@@ -230,7 +230,7 @@ def fig_safe(T, out):
             if is5:
                 rt = T[f"S-UNS-T5-SHARE-S{s}"]
                 assert rt["value"] == share and int(rt["n_pairs"]) == t.n, s
-            col = OI["verm"] if is5 else greys[gi % 3]
+            col = "#333333" if is5 else greys[gi % 3]
             gi += 0 if is5 else 1
             axc.barh(y, 100 * share, left=100 * left, height=0.62, color=col, ec="white", lw=0.6, zorder=2)
             cx = 100 * (left + share / 2)
@@ -251,7 +251,7 @@ def fig_safe(T, out):
         axc.text(-3, y, lab, ha="right", va="center", fontsize=6.5, linespacing=1.05)
         d = spts(rs["value"])
         check_printed(rs, "v", d)
-        axc.text(103, y, f"\u0394 {d}", ha="left", va="center", fontsize=7, clip_on=False)
+        axc.text(133, y, f"{d}", ha="right", va="center", fontsize=7, clip_on=False)
         note("fig_v3_safe", "c", f"same-task Delta split {s}", rs, printed=d)
     axc.set_xlim(0, 100)
     axc.set_ylim(2.5, -0.5)
@@ -260,7 +260,8 @@ def fig_safe(T, out):
     axc.set_xticks([0, 25, 50, 75, 100])
     axc.set_xlabel("share of the same-task pairs (%)")
     axc.set_title("(c) unseen: tasks in the same-task pairs", loc="left", x=-0.42)
-    axc.text(103, -0.62, "same-task", ha="left", va="center", fontsize=6.5, color="#333333", clip_on=False)
+    axc.text(133, -0.62, "same-task \u0394", ha="right", va="center", fontsize=6.5, color="#333333",
+              clip_on=False)
     save(fig, out, "fig_v3_safe", H)
 
 
@@ -272,12 +273,12 @@ def fig_replacement(T, out):
     runs = ex[ex.row_type == "run"]
     s0 = ex[(ex.row_type == "summary") & (ex.monitor == "M4") & (ex.seed == "0")].iloc[0]
     comp = ex[(ex.row_type == "comparison") & (ex.monitor == "M4") & (ex.seed == "0")]
-    ax = fig.add_axes([0.0, 0.0, 0.40, 1.0])
+    ax = fig.add_axes([0.0, 0.0, 0.42, 1.0])
     ax.set_xlim(0, 10)
     ax.set_ylim(0, 10)
     ax.axis("off")
     task = runs.task.iloc[0].split("/")[-1].split("_")
-    ax.text(0.15, 9.75, f"(a) one real pair: {task[0]}_{task[1]}, M4, c = 13", ha="left", va="top",
+    ax.text(0.15, 9.75, f"(a) one real pair: {task[0]}_{task[1]}; M4, training seed 0; c = 13", ha="left", va="top",
             fontsize=7.5)
     xs = {"scene of i (failure)": 0.35, "scene of j (success)": 5.55}
     pos = {}
@@ -297,8 +298,8 @@ def fig_replacement(T, out):
             tcol = "black" if elig else "#999999"
             ax.text(x0 + 0.85, y, tag, va="center", fontsize=7, color=tcol, style="italic",
                     weight="bold" if r.role in ("i", "j") else "normal")
-            ax.text(x0 + 1.35, y, f"seed {r.noise_seed}", va="center", fontsize=6.5, color=tcol)
-            sc = f"{float(r.score_M4_seed0):.4f}" if elig else "not eligible"
+            ax.text(x0 + 1.35, y, f"ns {r.noise_seed}", va="center", fontsize=6.5, color=tcol)
+            sc = f"{float(r.score_M4_seed0):.4f}" if elig else "excluded"
             ax.text(x0 + 3.95, y, sc, va="center", ha="right", fontsize=6.5, color=tcol)
             if elig:
                 note("fig_v3_replacement", "a", f"M4 seed-0 score, {side}, noise seed {r.noise_seed}", None,
@@ -330,8 +331,8 @@ def fig_replacement(T, out):
     ax.text(1.5, 0.65, f"Peer: mean h(s$_k$, s$_l$) over {int(float(s0.peer_count))} donor pairs = "
                        f"{int(float(s0.peer_sum))}/{int(float(s0.peer_count))}", va="center", fontsize=6.5)
     # (b), (c) Own and Peer per monitor, two cutoffs
-    for c, x0, panel in ((13, 0.535, "b"), (25, 0.79, "c")):
-        axp = fig.add_axes([x0, 0.29, 0.20, 0.555])
+    for c, x0, panel in ((13, 0.505, "b"), (25, 0.77, "c")):
+        axp = fig.add_axes([x0, 0.30, 0.215, 0.53])
         mons = ["M4", "M6", "M7"]
         for m_i, m in enumerate(mons):
             ro, rp, rr = T[f"A-c{c}-OWN-{m}"], T[f"A-c{c}-PEER-{m}"], T[f"A-c{c}-R-{m}"]
@@ -352,16 +353,16 @@ def fig_replacement(T, out):
         axp.grid(axis="x", color="#eeeeee", lw=0.4, zorder=0)
         axp.set_xlabel("AUROC (points)")
         n = T[f"A-c{c}-OWN-M4"]
-        axp.set_title(f"({panel}) c = {c}: {n_int(n['n_pairs'])} pairs / {n_int(n['n_scenes'])} scenes",
+        axp.set_title(f"({panel}) c = {c}\n{n_int(n['n_pairs'])} pairs / {n_int(n['n_scenes'])} scenes",
                       loc="left", fontsize=7)
         K = T[f"A-c{c}-K"]
-        kt = f"K = R(M7) {MINUS} R(M4) = {spts(K['value'])} [{spts(K['lo95'])}, {spts(K['hi95'])}]"
+        kt = f"K = R(M7) {MINUS} R(M4)\n    = {spts(K['value'])} [{spts(K['lo95'])}, {spts(K['hi95'])}]"
         for f, v in (("v", K["value"]), ("lo", K["lo95"]), ("hi", K["hi95"])):
             check_printed(K, f, spts(v))
-        axp.text(0.0, -0.33, kt, transform=axp.transAxes, ha="left", va="top", fontsize=6.5)
+        axp.text(0.0, -0.30, kt, transform=axp.transAxes, ha="left", va="top", fontsize=6.5)
         note("fig_v3_replacement", panel, f"K c={c}", K, printed=kt)
         if c == 13:
-            axp.legend(loc="lower right", frameon=False, bbox_to_anchor=(1.0, 0.0))
+            axp.legend(loc="upper right", frameon=False, bbox_to_anchor=(1.02, 1.0))
         for rid in (f"A-c{c}-OWN-M4", f"A-c{c}-OWN-M7", f"A-c{c}-R-M6", f"A-c{c}-K"):
             assert T[rid]["n_pairs"] == n["n_pairs"] and T[rid]["n_scenes"] == n["n_scenes"]
     save(fig, out, "fig_v3_replacement", H)
@@ -371,18 +372,21 @@ def fig_replacement(T, out):
 def fig_visual(T, out):
     H = 2.6
     fig = plt.figure(figsize=(WIDTH, H))
-    y0, h = 0.235, 0.53
-    axa = fig.add_axes([0.085, y0, 0.15, h])
-    axb = fig.add_axes([0.335, y0, 0.15, h])
-    axc = fig.add_axes([0.585, y0, 0.15, h])
-    axd = fig.add_axes([0.845, y0, 0.15, h])
+    # four panels in one row; positions in inches: (left edge of the plot area, width)
+    yb, hh = 0.60, 1.48
+    PX = [(0.55, 1.05), (2.25, 1.03), (3.80, 0.98), (5.33, 1.25)]
+    axa, axb, axc, axd = [fig.add_axes([x / WIDTH, yb / H, w / WIDTH, hh / H]) for x, w in PX]
+
+    def title(ax, lines, left_in):
+        ax.text(-left_in / (ax.get_position().width * WIDTH), 1.04, "\n".join(lines), transform=ax.transAxes,
+                ha="left", va="bottom", fontsize=7, linespacing=1.15)
     # (a) natural input within a scene
     band(axa)
     CON = [("M6mM4", f"M6 {MINUS} M4"), ("M7mM6", f"M7 {MINUS} M6"), ("M7mM4", f"M7 {MINUS} M4")]
     for i, (qq, lab) in enumerate(CON):
-        for c, dy in ((13, -0.16), (25, 0.16)):
+        for c, dy in ((13, -0.17), (25, 0.17)):
             r = T[f"N-A-{c}-wi-{qq}"]
-            whisk(axa, r, i + dy, *CC[c], label=f"c = {c}" if i == 0 else None)
+            whisk(axa, r, i + dy, *CC[c])
             note("fig_v3_visual", "a", f"{qq} c={c}", r)
     axa.set_ylim(2.6, -0.6)
     axa.set_yticks(range(3))
@@ -390,19 +394,20 @@ def fig_visual(T, out):
     axa.set_xlim(-12, 10)
     axa.set_xticks([-10, -5, 0, 5, 10])
     tick_signed(axa)
-    axa.set_xlabel(f"difference (AUROC points)")
+    axa.set_xlabel("difference (AUROC points)")
     w13, w25 = T["N-A-13-wi-M4"], T["N-A-25-wi-M4"]
     for qq, _ in CON:
         for c, w in ((13, w13), (25, w25)):
             assert T[f"N-A-{c}-wi-{qq}"]["n_pairs"] == w["n_pairs"]
-    axa.set_title(f"(a) natural input, within scene\nc = 13: {n_int(w13['n_pairs'])} / {w13['n_scenes']}; "
-                  f"c = 25: {w25['n_pairs']} / {w25['n_scenes']}", loc="left", x=-0.5, fontsize=7)
+            assert T[f"N-A-{c}-wi-{qq}"]["n_scenes"] == w["n_scenes"]
+    title(axa, ["(a) natural input, within scene", f"c = 13: {n_int(w13['n_pairs'])} / {w13['n_scenes']}",
+                f"c = 25: {n_int(w25['n_pairs'])} / {w25['n_scenes']}"], 0.50)
     # (b) B, four conditions of M7
-    CB = [("ORIG", "Original"), ("MATCH", "Matched\u2020"), ("REV", "Reversed\u2020"), ("SHARED", "Shared\u2020")]
+    CB = [("ORIG", "Original"), ("MATCH", "Matched†"), ("REV", "Reversed†"), ("SHARED", "Shared†")]
     for i, (qq, lab) in enumerate(CB):
-        for c, dy in ((13, -0.16), (25, 0.16)):
+        for c, dy in ((13, -0.17), (25, 0.17)):
             r = T[f"B-c{c}-{qq}"]
-            whisk(axb, r, i + dy, *CC[c], label=f"c = {c}" if i == 0 else None)
+            whisk(axb, r, i + dy, *CC[c])
             note("fig_v3_visual", "b", f"{qq} c={c}", r)
     axb.axvline(50, color="#555555", lw=0.5, zorder=1)
     axb.set_ylim(3.6, -0.6)
@@ -415,55 +420,57 @@ def fig_visual(T, out):
     for qq, _ in CB:
         for c, b in ((13, b13), (25, b25)):
             assert T[f"B-c{c}-{qq}"]["n_pairs"] == b["n_pairs"] and T[f"B-c{c}-{qq}"]["n_scenes"] == b["n_scenes"]
-    axb.set_title(f"(b) analysis B, M7\nc = 25: {b25['n_pairs']} / {b25['n_scenes']}; "
-                  f"c = 13: {b13['n_pairs']} / {b13['n_scenes']}", loc="left", x=-0.5, fontsize=7)
-    axb.legend(loc="lower right", frameon=False, bbox_to_anchor=(1.04, -0.02))
+    title(axb, ["(b) analysis B, M7", f"c = 13: {n_int(b13['n_pairs'])} / {b13['n_scenes']}",
+                f"c = 25: {n_int(b25['n_pairs'])} / {b25['n_scenes']}"], 0.60)
     # (c) mismatch check
-    rows = [("A", 25), ("P", 25), ("A", 13), ("P", 13)]
+    rows = [("A", 13), ("P", 13), ("A", 25), ("P", 25)]
     for i, (a, c) in enumerate(rows):
-        for qq, col, mk, dy, lab in (("MATCH", OI["green"], "o", -0.16, "Matched"),
-                                     ("REV", OI["verm"], "D", 0.16, "Reversed")):
+        for qq, col, mk, dy in (("MATCH", OI["green"], "o", -0.17), ("REV", OI["verm"], "D", 0.17)):
             r = T[f"B-c{c}-MIS-{a}-{qq}"]
-            assert r["n_pairs"] == T[f"B-c{c}-ORIG"]["n_pairs"]
-            whisk(axc, r, i + dy, col, mk, scale=1, label=lab if i == 0 else None)
+            assert r["n_pairs"] == T[f"B-c{c}-ORIG"]["n_pairs"] and r["n_scenes"] == T[f"B-c{c}-ORIG"]["n_scenes"]
+            whisk(axc, r, i + dy, col, mk, scale=1, ms=3.4 if mk == "o" else 3.0)
             note("fig_v3_visual", "c", f"mismatch {a} {qq} c={c}", r, scale=1)
     axc.set_ylim(3.6, -0.6)
     axc.set_yticks(range(4))
-    axc.set_yticklabels([f"{'action' if a == 'A' else 'proprio.'}, c = {c}" for a, c in rows])
+    axc.set_yticklabels([f"{'action' if a == 'A' else 'proprio.'}\nc = {c}" for a, c in rows], linespacing=1.0)
     axc.set_xlim(0, 0.72)
     axc.set_xticks([0, 0.2, 0.4, 0.6])
     axc.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:g}"))
-    axc.set_xlabel("distance to donor (standardised)")
-    axc.set_title("(c) mismatch check\nsame pairs as (b)", loc="left", x=-0.62, fontsize=7)
-    axc.legend(loc="lower right", frameon=False, bbox_to_anchor=(1.04, -0.02))
+    axc.set_xlabel("distance to donor (std.)")
+    title(axc, ["(c) mismatch to the donor", "same pairs as (b)"], 0.50)
     # (d) D = Matched - Reversed: all B pairs and the low-mismatch half
     band(axd)
-    rows = [("D", 25, "all, c = 25"), ("LOWMIS-D", 25, "low half, c = 25"),
-            ("D", 13, "all, c = 13"), ("LOWMIS-D", 13, "low half, c = 13")]
+    l25, l13 = T["B-c25-LOWMIS-D"], T["B-c13-LOWMIS-D"]
+    rows = [("D", 13, "all\nc = 13"), ("LOWMIS-D", 13, "low half\nc = 13"),
+            ("D", 25, "all\nc = 25"), ("LOWMIS-D", 25, "low half\nc = 25")]
     for i, (qq, c, lab) in enumerate(rows):
         r = T[f"B-c{c}-{qq}"]
         whisk(axd, r, i, *CC[c])
         note("fig_v3_visual", "d", f"{qq} c={c}", r)
     axd.set_ylim(3.6, -0.6)
     axd.set_yticks(range(4))
-    axd.set_yticklabels([lab for *_, lab in rows])
-    axd.set_xlim(-12, 36)
+    axd.set_yticklabels([lab for *_, lab in rows], linespacing=1.0)
+    axd.set_xlim(-12, 40)
     axd.set_xticks([-10, 0, 10, 20, 30])
     tick_signed(axd)
     axd.set_xlabel(f"D = Matched {MINUS} Reversed (points)")
-    l25, l13 = T["B-c25-LOWMIS-D"], T["B-c13-LOWMIS-D"]
-    axd.set_title(f"(d) D; low half: c = 25: {l25['n_pairs']} / {l25['n_scenes']};\n"
-                  f"c = 13: {l13['n_pairs']} / {l13['n_scenes']}", loc="left", x=-0.62, fontsize=7)
     # the rule fixed in advance: mechanism not judged at c = 25 when the low-mismatch interval contains 0
     assert l25["lo95"] <= 0 <= l25["hi95"]
-    axd.annotate("", xy=(37.5, -0.25), xytext=(37.5, 1.25), xycoords="data",
-                 arrowprops=dict(arrowstyle="-", color="#333333", lw=0.6), annotation_clip=False)
-    axd.text(0.5, -0.36, "c = 25: mechanism not judged", transform=axd.transAxes, ha="center", va="top",
-             fontsize=6.5, style="italic")
-    fig.text(0.335 - 0.15 * 0.5, 0.012, "\u2020 built with true outcomes; not deployable", ha="left",
-             va="bottom", fontsize=6.5)
-    fig.text(0.003, 0.012, "pairs / scenes in the panel titles", ha="left", va="bottom", fontsize=6.5,
-             color="#555555")
+    axd.axhline(1.5, color="#999999", lw=0.4, ls=":", zorder=0)
+    axd.text(22.5, 3.0, "mechanism\nnot judged", ha="left", va="center", fontsize=6.5, style="italic",
+             linespacing=1.0, zorder=5)
+    title(axd, ["(d) D: all B pairs, low-mismatch half", f"low half, c = 13: {l13['n_pairs']} / {l13['n_scenes']}",
+                f"low half, c = 25: {l25['n_pairs']} / {l25['n_scenes']}"], 0.50)
+    # one legend line for the figure
+    H_ = [matplotlib.lines.Line2D([], [], color=CC[13][0], marker=CC[13][1], ms=3.6, mec="white", mew=0.4, lw=1.3),
+          matplotlib.lines.Line2D([], [], color=CC[25][0], marker=CC[25][1], ms=3.6, mec="white", mew=0.4, lw=1.3),
+          matplotlib.lines.Line2D([], [], color=OI["green"], marker="o", ms=3.4, mec="white", mew=0.4, lw=1.3),
+          matplotlib.lines.Line2D([], [], color=OI["verm"], marker="D", ms=3.0, mec="white", mew=0.4, lw=1.3),
+          matplotlib.patches.Patch(color="#e8e8e8", lw=0)]
+    fig.legend(H_, ["c = 13", "c = 25", "Matched (c)", "Reversed (c)", f"±3 points"], loc="lower left",
+               bbox_to_anchor=(0.0, 0.0), ncol=5, frameon=False, fontsize=6.5, columnspacing=1.2)
+    fig.text(0.995, 0.035, "x / y = pairs / scenes;  † built with true outcomes; not deployable", ha="right",
+             va="center", fontsize=6.5)
     save(fig, out, "fig_v3_visual", H)
 
 
