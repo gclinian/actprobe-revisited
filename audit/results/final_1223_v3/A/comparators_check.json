@@ -1,0 +1,29 @@
+{
+ "safe_lstm_fold_equals_monitor_fold": true,
+ "monitor_score_file_test_fold_equals_safe_fold": {
+  "M4-c13": true,
+  "M4-c25": true,
+  "M6-c13": true,
+  "M6-c25": true,
+  "M7-c13": true,
+  "M7-c25": true
+ },
+ "per_call_length_equals_n_calls_safe_lstm_in_E": true,
+ "per_call_length_equals_n_calls_stac_single_in_E": true,
+ "finite_scores": {
+  "safe_lstm-c13": true,
+  "safe_lstm-c25": true,
+  "safe_lstm-c1": true,
+  "stac_single-c13": true,
+  "stac_single-c25": true,
+  "stac_single-c1": true
+ },
+ "stac_single_c1_distinct_values_in_E": 1,
+ "stac_single_c1_min_max_in_E": [
+  0.0,
+  0.0
+ ],
+ "time_rule": "running max over calls 0..c-1 (comp.data.score_at), the same rule as the monitors' score",
+ "safe_lstm_scores": "comp.data 'safe_lstm' (TF32-emulated main-row scores of the phase-1 RQ1), 3 training seeds, tolerance 1e-6",
+ "stac_single_scores": "training-free, tolerance 0"
+}

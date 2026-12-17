@@ -1,0 +1,20 @@
+{
+ "start_local": "2026-12-17 16:15:47",
+ "anchors_s": 0.63,
+ "comparators_check_s": 0.35,
+ "analysis_c13_s": 3.31,
+ "analysis_c25_s": 2.67,
+ "analysis_c1_s": 1.96,
+ "tables_s": 2.14,
+ "total_s": 11.34,
+ "end_local": "2026-12-17 16:15:58",
+ "foundation_population_match": {
+  "c13-main": true,
+  "c13-noise_seed_1_removed": true,
+  "c13-all_E_members_eligible": true,
+  "c25-main": true,
+  "c25-noise_seed_1_removed": true,
+  "c25-all_E_members_eligible": true,
+  "c1-main": true
+ }
+}

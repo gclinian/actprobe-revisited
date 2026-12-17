@@ -1,0 +1,190 @@
+{
+ "all_passed": true,
+ "seconds": 0.69,
+ "data": "synthetic scores only",
+ "tests": {
+  "1_constant_in_scene_R_zero": {
+   "expected": "R = 0 exactly for every pair and seed",
+   "n_pairs": 137,
+   "max_abs_R": 0.0,
+   "passed": true,
+   "bad_input": "independent N(0,1) noise added to every run's score",
+   "bad_max_abs_R": 1.0,
+   "fails_on_bad_input": true
+  },
+  "2_all_equal_half": {
+   "expected": "Own = Peer = PeerIncl = 0.5 for every pair",
+   "own": 0.5,
+   "peer": 0.5,
+   "peer_incl": 0.5,
+   "passed": true,
+   "bad_input": "one failing run's score raised by 1e-3 (> tolerance 1e-6)",
+   "fails_on_bad_input": true
+  },
+  "3_two_scenes_label_score": {
+   "expected": "Own = 1, Peer = 0, PeerIncl = 0.5 (derived by hand in the source)",
+   "n_pairs": 2,
+   "own": 1.0,
+   "peer": 0.0,
+   "peer_incl": 0.5,
+   "passed": true,
+   "bad_input": "score = success label (1 - fail)",
+   "bad_values": {
+    "own": 0.0,
+    "peer": 1.0
+   },
+   "fails_on_bad_input": true
+  },
+  "4_bruteforce_equals_vectorised": {
+   "expected": "identical pair sets; Own, Peer, PeerIncl, donor counts and noise-seed split exactly equal; weighted means (6 resample weight vectors x 6 pair-weight vectors) equal to <= 1e-12 (summation order)",
+   "reps": {
+    "rep0": {
+     "c": 1,
+     "tol": 1e-06,
+     "n_pairs": 172,
+     "same_pair_set": true,
+     "exact_equal": {
+      "own": true,
+      "peer": true,
+      "peer_incl": true,
+      "peer_same": true,
+      "peer_diff": true,
+      "n_f": true,
+      "n_s": true,
+      "cnt_same": true,
+      "cnt_diff": true
+     },
+     "weighted_max_abs_diff": {
+      "pair": 3.3306690738754696e-16,
+      "pair*random": 4.996003610813204e-16,
+      "scene": 8.326672684688674e-16,
+      "scene*random": 3.3306690738754696e-16,
+      "task": 2.6645352591003757e-15,
+      "task*random": 4.440892098500626e-16
+     },
+     "passed": true
+    },
+    "rep1": {
+     "c": 1,
+     "tol": 1e-06,
+     "n_pairs": 117,
+     "same_pair_set": true,
+     "exact_equal": {
+      "own": true,
+      "peer": true,
+      "peer_incl": true,
+      "peer_same": true,
+      "peer_diff": true,
+      "n_f": true,
+      "n_s": true,
+      "cnt_same": true,
+      "cnt_diff": true
+     },
+     "weighted_max_abs_diff": {
+      "pair": 2.220446049250313e-16,
+      "pair*random": 2.220446049250313e-16,
+      "scene": 2.220446049250313e-16,
+      "scene*random": 2.220446049250313e-16,
+      "task": 5.551115123125783e-16,
+      "task*random": 4.440892098500626e-16
+     },
+     "passed": true
+    },
+    "rep2": {
+     "c": 1,
+     "tol": 0.0,
+     "n_pairs": 77,
+     "same_pair_set": true,
+     "exact_equal": {
+      "own": true,
+      "peer": true,
+      "peer_incl": true,
+      "peer_same": true,
+      "peer_diff": true,
+      "n_f": true,
+      "n_s": true,
+      "cnt_same": true,
+      "cnt_diff": true
+     },
+     "weighted_max_abs_diff": {
+      "pair": 2.220446049250313e-16,
+      "pair*random": 3.3306690738754696e-16,
+      "scene": 3.3306690738754696e-16,
+      "scene*random": 4.440892098500626e-16,
+      "task": 6.661338147750939e-16,
+      "task*random": 3.3306690738754696e-16
+     },
+     "passed": true
+    },
+    "rep3": {
+     "c": 25,
+     "tol": 0.0,
+     "n_pairs": 66,
+     "same_pair_set": true,
+     "exact_equal": {
+      "own": true,
+      "peer": true,
+      "peer_incl": true,
+      "peer_same": true,
+      "peer_diff": true,
+      "n_f": true,
+      "n_s": true,
+      "cnt_same": true,
+      "cnt_diff": true
+     },
+     "weighted_max_abs_diff": {
+      "pair": 1.1102230246251565e-16,
+      "pair*random": 2.220446049250313e-16,
+      "scene": 4.440892098500626e-16,
+      "scene*random": 2.220446049250313e-16,
+      "task": 8.326672684688674e-16,
+      "task*random": 1.1102230246251565e-16
+     },
+     "passed": true
+    },
+    "rep4": {
+     "c": 25,
+     "tol": 1e-06,
+     "n_pairs": 75,
+     "same_pair_set": true,
+     "exact_equal": {
+      "own": true,
+      "peer": true,
+      "peer_incl": true,
+      "peer_same": true,
+      "peer_diff": true,
+      "n_f": true,
+      "n_s": true,
+      "cnt_same": true,
+      "cnt_diff": true
+     },
+     "weighted_max_abs_diff": {
+      "pair": 3.3306690738754696e-16,
+      "pair*random": 2.220446049250313e-16,
+      "scene": 2.220446049250313e-16,
+      "scene*random": 1.1102230246251565e-16,
+      "task": 6.661338147750939e-16,
+      "task*random": 2.220446049250313e-16
+     },
+     "passed": true
+    }
+   },
+   "passed": true,
+   "bad_input": "a wrong vectorised Peer that keeps the run itself among the donors, compared with brute force",
+   "fails_on_bad_input": true
+  },
+  "5_bootstrap_weights_equal_comp_pairing": {
+   "expected": "per-pair weight of resample b = w_gf * w_gs (comp.pairing rule 'product'); bootstrap distribution identical to comp.pairing.boot_distribution (init and task schemes)",
+   "resample": 7,
+   "n_pairs": 26062,
+   "weights_identical": true,
+   "max_abs_dist_init": 0.0,
+   "max_abs_dist_task": 0.0,
+   "bruteforce_resample_abs_diff": 2.220446049250313e-16,
+   "passed": true,
+   "bad_input": "weights w_gf + w_gs (sum instead of product)",
+   "fails_on_bad_input": true,
+   "note": "real resample multiplicities and real pair structure; the per-pair values are synthetic"
+  }
+ }
+}

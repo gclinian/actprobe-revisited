@@ -1,0 +1,21 @@
+c,row,subject,condition,evidence,applies
+13,1,M4,Peer lower bound > 0.5 and the R interval within +-0.03,"Peer lo95 = 0.5977; R = 0.0339 [0.0207, 0.0492]",False
+13,1,M6,Peer lower bound > 0.5 and the R interval within +-0.03,"Peer lo95 = 0.5411; R = 0.0150 [0.0080, 0.0235]",True
+13,1,M7,Peer lower bound > 0.5 and the R interval within +-0.03,"Peer lo95 = 0.5552; R = 0.0189 [0.0095, 0.0304]",False
+13,2,M4,R positive and K indistinguishable,"R(M4) = 0.0339 [0.0207, 0.0492] (positive); K = -0.0150 [-0.0253, -0.0059] (negative)",False
+13,2,M7,R positive and K indistinguishable,"R(M7) = 0.0189 [0.0095, 0.0304] (positive); K = -0.0150 [-0.0253, -0.0059] (negative)",False
+13,2,M6,R positive and K indistinguishable,"R(M6) = 0.0150 [0.0080, 0.0235] (positive); K = -0.0150 [-0.0253, -0.0059] (negative)",False
+13,3,K,"K positive, but Own(M7) - Own(M4) or within-scene M7 - M4 not positive (lower bound <= 0)","K (negative); Own(M7)-Own(M4) = -0.0537 [-0.1045, -0.0033]; within-scene M7-M4 = -0.0174 [-0.0537, 0.0212]",False
+25,1,M4,Peer lower bound > 0.5 and the R interval within +-0.03,"Peer lo95 = 0.6957; R = 0.0751 [0.0496, 0.1018]",False
+25,1,M6,Peer lower bound > 0.5 and the R interval within +-0.03,"Peer lo95 = 0.6124; R = 0.0439 [0.0260, 0.0649]",False
+25,1,M7,Peer lower bound > 0.5 and the R interval within +-0.03,"Peer lo95 = 0.6545; R = 0.0596 [0.0397, 0.0823]",False
+25,2,M4,R positive and K indistinguishable,"R(M4) = 0.0751 [0.0496, 0.1018] (positive); K = -0.0155 [-0.0315, 0.0004] (indistinguishable)",True
+25,2,M7,R positive and K indistinguishable,"R(M7) = 0.0596 [0.0397, 0.0823] (positive); K = -0.0155 [-0.0315, 0.0004] (indistinguishable)",True
+25,2,M6,R positive and K indistinguishable,"R(M6) = 0.0439 [0.0260, 0.0649] (positive); K = -0.0155 [-0.0315, 0.0004] (indistinguishable)",True
+25,3,K,"K positive, but Own(M7) - Own(M4) or within-scene M7 - M4 not positive (lower bound <= 0)","K (indistinguishable); Own(M7)-Own(M4) = -0.0553 [-0.1010, -0.0148]; within-scene M7-M4 = -0.0315 [-0.0775, 0.0129]",False
+13 and 25,4,K = R(M7) - R(M4),"direction of the point estimate changes with the cutoff, the task left out or the scene subset (all E members eligible)","main sign c=13 -1, c=25 -1; populations with the other sign: c=13 none; c=25 none; zero point estimates: 0",False
+13 and 25,4,R(M4),"direction of the point estimate changes with the cutoff, the task left out or the scene subset (all E members eligible)","main sign c=13 +1, c=25 +1; populations with the other sign: c=13 none; c=25 none; zero point estimates: 0",False
+13 and 25,4,R(M6),"direction of the point estimate changes with the cutoff, the task left out or the scene subset (all E members eligible)","main sign c=13 +1, c=25 +1; populations with the other sign: c=13 none; c=25 none; zero point estimates: 0",False
+13 and 25,4,R(M7),"direction of the point estimate changes with the cutoff, the task left out or the scene subset (all E members eligible)","main sign c=13 +1, c=25 +1; populations with the other sign: c=13 none; c=25 none; zero point estimates: 0",False
+13 and 25,4,R(M7) - R(M6),"direction of the point estimate changes with the cutoff, the task left out or the scene subset (all E members eligible)","main sign c=13 +1, c=25 +1; populations with the other sign: c=13 none; c=25 none; zero point estimates: 0",False
+13 and 25,4,R(M6) - R(M4),"direction of the point estimate changes with the cutoff, the task left out or the scene subset (all E members eligible)","main sign c=13 -1, c=25 -1; populations with the other sign: c=13 none; c=25 none; zero point estimates: 0",False
