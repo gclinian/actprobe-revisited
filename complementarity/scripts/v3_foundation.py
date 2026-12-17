@@ -235,10 +235,31 @@ def population_B(acc: list):
                 r["ordered_receiver_donor"], "team plan section 6 (estimate, not in PLAN_1223_V3)", 0)
         Bs = B.merge(ep.groupby("g").agg(init=("init", "first")).reset_index(), on="g")
         Bs["c"] = c
-        scenes.append(Bs[["c", "g", "task", "init", "fold", "n_E", "n_elig", "n_F", "n_S", "n_pairs", "n_quad",
-                          "n_ordered"]])
-        # per-task coverage
-    return pd.DataFrame(summ), pd.concat(scenes), pd.DataFrame(rules)
+        Bs["in_B"] = True
+        # scenes with a within-scene pair that are NOT in B (excluded: fewer than 2 eligible F or fewer than 2 S)
+        Xs = sc_all[sc_all.g.isin(sorted(set(P.gi.tolist()) - set(B.g.tolist())))].copy()
+        Xs = Xs.merge(ep.groupby("g").agg(init=("init", "first")).reset_index(), on="g")
+        Xs["c"], Xs["in_B"] = c, False
+        Xs["n_pairs"] = Xs.n_F * Xs.n_S
+        Xs["n_quad"] = Xs.n_F * Xs.n_S * (Xs.n_F - 1) * (Xs.n_S - 1)
+        Xs["n_ordered"] = Xs.n_elig * (Xs.n_elig - 1)
+        cols = ["c", "in_B", "g", "task", "init", "fold", "n_E", "n_elig", "n_F", "n_S", "n_pairs", "n_quad",
+                "n_ordered"]
+        scenes.append(pd.concat([Bs[cols], Xs[cols]]))
+    sc = pd.concat(scenes)
+    sc["task"] = sc.task.str.split("/").str[-1]
+    return pd.DataFrame(summ), sc, pd.DataFrame(rules)
+
+
+def population_B_by_task(scenes: pd.DataFrame) -> pd.DataFrame:
+    """Per cutoff and task: scenes / pairs with a within-scene pair, and how many are in B."""
+    rows = []
+    for (c, t), d in scenes.groupby(["c", "task"]):
+        b = d[d.in_B]
+        rows.append(dict(c=c, task=t, scenes_within=len(d), pairs_within=int(d.n_pairs.sum()), scenes_B=len(b),
+                         pairs_B=int(b.n_pairs.sum()), quads_B=int(b.n_quad.sum()),
+                         ordered_B=int(b.n_ordered.sum())))
+    return pd.DataFrame(rows)
 
 
 def population_A(acc: list):
@@ -246,13 +267,16 @@ def population_A(acc: list):
     variants = {"main": (None, False), "noise_seed_1_removed": (ep.noise_seed.to_numpy() != 1, False),
                 "all_E_members_eligible": (None, True)}
     rows, dons = [], []
-    for c in v3.CUTOFFS:
+    for c in (1,) + v3.CUTOFFS:             # c = 1: population of the call-0 row of analysis A
         Tc = v3.pair_table(c).pairing("cross")
-        acc_row(acc, f"cross-scene pairs c={c}", OFFICIAL_N[c]["cross_pairs"], Tc.n_pairs,
-                f"official_table.csv id A-{c}-cr-M4", 0)
-        acc_row(acc, f"cross-scene scenes c={c}", OFFICIAL_N[c]["cross_scenes"], Tc.n_scenes,
-                f"official_table.csv id A-{c}-cr-M4", 0)
+        if c in OFFICIAL_N:
+            acc_row(acc, f"cross-scene pairs c={c}", OFFICIAL_N[c]["cross_pairs"], Tc.n_pairs,
+                    f"official_table.csv id A-{c}-cr-M4", 0)
+            acc_row(acc, f"cross-scene scenes c={c}", OFFICIAL_N[c]["cross_scenes"], Tc.n_scenes,
+                    f"official_table.csv id A-{c}-cr-M4", 0)
         for name, (mask, allel) in variants.items():
+            if c == 1 and name != "main":
+                continue
             TA, df_, ds_ = v3.cross_pairs_A(c, mask, allel)
             base = (Tc if mask is None else v3.pair_table_from(mask, c).pairing("cross"))
             sc = v3.scene_counts(c, mask).set_index("g")
@@ -423,6 +447,7 @@ def main():
     pb.to_csv(out / "population_B.csv", index=False)
     pbs.to_csv(out / "population_B_scenes.csv", index=False)
     pbr.to_csv(out / "population_B_rules.csv", index=False)
+    population_B_by_task(pbs).to_csv(out / "population_B_by_task.csv", index=False)
     pa, pad = population_A(acc)
     pa.to_csv(out / "population_A.csv", index=False)
     pad.to_csv(out / "population_A_donors.csv", index=False)
