@@ -910,7 +910,6 @@ def main():
     (out / "manifest.json").write_text(json.dumps(manifest(out, args, timing, readings, DEVIATIONS), indent=1,
                                                   default=lambda x: x.item() if hasattr(x, "item") else str(x)))
     log(f"done in {timing['total_s']} s -> {out.name}")
-    print(json.dumps(readings, indent=1, default=lambda x: x.item() if hasattr(x, "item") else str(x))[:6000])
 
 
 if __name__ == "__main__":
