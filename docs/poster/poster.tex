@@ -86,8 +86,8 @@
   \end{minipage}\hfill
   \begin{minipage}[c]{0.47\linewidth}\raggedright
   {\fontsize{26}{31}\selectfont\bfseries\color{accent}Observation to explain (SmolVLA, mid-episode, within a scene)\par}\vspace{3mm}
-  \begin{minipage}[t]{0.48\linewidth}\stat{\Vt{N-A-25-wi-M7mM4}}{full multimodal \textbf{M7 − M4} with natural input \ci{\Vlo{N-A-25-wi-M7mM4}}{\Vhi{N-A-25-wi-M7mM4}}: M7 is not above M4}\end{minipage}\hfill
-  \begin{minipage}[t]{0.48\linewidth}\stat{\Vt{N-G-swap-25}}{M7 given the frames of \textbf{another run} of the same start \ci{\Vlo{N-G-swap-25}}{\Vhi{N-G-swap-25}}}\end{minipage}\par\vspace{3mm}
+  \begin{minipage}[t]{0.48\linewidth}\stat{\Vt{N-A-25-wi-M7mM4}}{full multimodal \textbf{M7 − M4} with natural input \ci{\Vlo{N-A-25-wi-M7mM4}}{\Vhi{N-A-25-wi-M7mM4}}: M7 is not above M4 (exploratory, phase-2 addendum)}\end{minipage}\hfill
+  \begin{minipage}[t]{0.48\linewidth}\stat{\Vt{N-G-swap-25}}{change in M7 when its frames come from \textbf{another run} of the same start \ci{\Vlo{N-G-swap-25}}{\Vhi{N-G-swap-25}} (pre-registered secondary)}\end{minipage}\par\vspace{3mm}
   \textbf{A monitor that is sensitive to images is not thereby a better judge because of images.}\par
   \end{minipage}
 }
@@ -105,7 +105,7 @@
     \item \textbf{Two intervals, two questions.} Rollouts resampled, tasks fixed: \Vci{S-UNS-SAME-MEAN}, negative. Tasks resampled too (not pre-specified, descriptive): \Vci{S-UNS-SAME-MEAN-TASKBOOT}, contains zero.
     \item Δ\textsubscript{pool} = $w$\,Δ\textsubscript{same} + (1 − $w$)\,Δ\textsubscript{cross} ($w$: share of same-task pairs) is an accounting identity, not a causal share of a task prior.
   \end{itemize}
-  \figcap{Our STAC-Single \V{S-STAC-RAW-UNS} vs SAFE's published \V{S-STAC-PAPER-UNS} (unseen, pooled): SAFE's table reports the running-mean variant (\V{S-STAC-RMEAN-UNS}). Nothing here concerns SAFE's real-robot or alarm-time results.}
+  \figcap{Our STAC-Single \V{S-STAC-RAW-UNS} vs SAFE's published \V{S-STAC-PAPER-UNS} (unseen, pooled): SAFE's table reports the running-mean variant (\V{S-STAC-RMEAN-UNS}; not pre-specified, descriptive), which reproduces it. Nothing here concerns SAFE's real-robot or alarm-time results.}
   \vspace{2mm}
   \verdict{ranking is sensitive to the pairing}\ \status{exploratory}\par\vspace{1mm}
   In this project's reproduction, the ranking of SAFE-LSTM and STAC-Single is sensitive to the pairing.
@@ -115,9 +115,9 @@
 \posterbox[title={RQ2\quad What carries over to another run of the same start?}]
   {name=rq2,column=4,span=3,row=9,rowspan=16.5}{\body\raggedright
   \begin{itemize}[topsep=0mm,itemsep=1mm]
-    \item \textbf{The scene inflates the same-task metric:} in one scene STAC-Single drops 70.9 → 60.7 (first quarter); about half of the early same-task signal is the difficulty of the scene (46--59\,\%).
-    \item \textbf{Monitors err on different runs} (STAC-Single and SAFE-LSTM disagree on 38.6\,\% of pairs), yet the pre-registered ΔFusion = \Vci{N-G-dfusion}: \verdict{gain is limited (below δ)}, first quarter, δ = 3 points.
-  \end{itemize}\vspace{2mm}
+    \item \textbf{The scene inflates the same-task metric:} in one scene STAC-Single drops 70.9 → \V{P2:G-stac-13} (first quarter); about half of the early same-task signal is the difficulty of the scene (46--59\,\%).
+    \item \textbf{STAC-Single and SAFE-LSTM disagree on 38.6\,\% of pairs} (two seeds of SAFE-LSTM: 29.4\,\%), but their errors are positively correlated. Pre-registered ΔFusion = \Vci{N-G-dfusion}: \verdict{gain is limited (below δ)}, first quarter, δ = 3 points.
+  \end{itemize}\vspace{1mm}
   {\fontsize{30}{36}\selectfont\bfseries\color{accent}Analysis A: replace the score of a run\quad}\status{exploratory}\par\vspace{2mm}
   SmolVLA; LSTM monitors \textbf{M4} = actions + proprioception, \textbf{M6} = + first image, \textbf{M7} = + current images; running max over the first $c$ policy calls ($c$ = 13: first quarter; 25: mid-episode).\par\vspace{1mm}
   \centering\includegraphics[width=\linewidth]{fig/fig_v3_replacement.pdf}\par\vspace{1mm}
@@ -128,7 +128,7 @@
   \begin{itemize}[itemsep=1mm]
     \item R(M4), R(M6), R(M7): \V{A-c13-R-M4}, \V{A-c13-R-M6}, \V{A-c13-R-M7} at $c$ = 13; \V{A-c25-R-M4}, \V{A-c25-R-M6}, \V{A-c25-R-M7} at $c$ = 25: all \textbf{positive}. Formal reading: only M6 at $c$ = 13 retains most of this cross-scene ordering; at $c$ = 25 the score of the run itself has value, but this \textbf{cannot be attributed to the extra images}.
     \item \textbf{K is not a visual gain or loss.} K = \Vci{A-c13-K} at $c$ = 13, negative and near zero (described only; not ``M7 depends less on the run''); \Vci{A-c25-K} at $c$ = 25, cannot be distinguished from zero.
-    \item Other runs of a start share the scene and noise-seed structure: a positive R does not mean the monitor sees the failure.
+    \item Other runs of a start share scene and noise-seed structure: R > 0 is not ``the monitor sees the failure''.
   \end{itemize}
 }
 
@@ -173,13 +173,13 @@
   \begin{itemize}[itemsep=1mm]
     \item † Built with the \textbf{true outcomes}: an artificial contrast, not deployable; no monitor reaches these AUROCs; no causal claim. Original − Matched \Vci{B-c25-OmM}: indistinguishable from zero.
     \item Per pair at $c$ = 25 (not pre-specified): \V{B-c25-D-NPAIRS-POS} positive, \V{B-c25-D-NPAIRS-ZERO} zero, \V{B-c25-D-NPAIRS-NEG} negative.
-    \item \textbf{\pioh} (\Vnp{N-F-26-M7mM4} / \Vnp{N-F-50-M7mM4} pairs): 5 of 6 natural-input differences in the SmolVLA direction, low power. B is impossible (\V{P-PI05-MAXREP} runs per start).
+    \item \textbf{\pioh} (\Vnp{N-F-26-M7mM4} / \Vnp{N-F-50-M7mM4} pairs): 5 of 6 natural-input differences in SmolVLA's direction, all intervals overlap: no contradiction seen (low power). B is impossible (\V{P-PI05-MAXREP} runs per start).
   \end{itemize}
   \end{minipage}
 }
 
 %---------------------------------------------------------------- A and B together
-\posterbox[top=5mm,bottom=4mm,title={Reading A and B together}]
+\posterbox[top=5mm,bottom=6mm,title={Reading A and B together}]
   {name=ab,column=1,span=6,below=rq3,rowspan=4.5}{\body\raggedright
   {\fontsize{22}{26.5}\selectfont
   \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}@{\hspace{4mm}}>{\raggedright\arraybackslash}p{0.17\linewidth}@{\hspace{4mm}}>{\raggedright\arraybackslash}p{0.33\linewidth}@{\hspace{4mm}}>{\raggedright\arraybackslash}p{0.2\linewidth}@{}}
@@ -197,9 +197,9 @@
 }
 
 %---------------------------------------------------------------- bottom band
-\posterbox[plain,top=6mm,bottom=6mm]{name=status,column=1,span=2,below=ab,rowspan=5}{\fontsize{22}{26.5}\selectfont\color{ink}\raggedright
+\posterbox[plain,top=4mm,bottom=5mm]{name=status,column=1,span=2,below=ab,rowspan=5}{\fontsize{22}{26.5}\selectfont\color{ink}\raggedright
   {\fontsize{32}{38}\selectfont\bfseries\color{accent}Status and limits\par}\vspace{1mm}
-  \textbf{Pre-registered} (phase 1): ΔFusion, ΔVision (first quarter, δ = 3 points); random swap as secondary. \textbf{Exploratory}, fixed before their numbers in a dated addendum (vision by pairing; one-update comparison, not judged as a control failed; \pioh, low power) or in the v3 specification (RQ1 decomposition, A, B). v3 re-uses the same rollouts and came after the earlier results: \textbf{not an independent validation}. Simulation only; one policy for RQ2 and RQ3; the label is the final outcome, so nothing is said about when a failure happens. Run with AI research agents under the authors' direction.\par
+  \textbf{Pre-registered} (phase 1): ΔFusion, ΔVision (first quarter, δ = 3 points); random swap as secondary. \textbf{Exploratory}, fixed before their numbers in a dated addendum (vision by pairing; one-update comparison, not judged as a control failed; \pioh, low power) or in the v3 specification (RQ1 decomposition, A, B). v3 re-uses the same rollouts and came after the earlier results: \textbf{not an independent validation}. Simulation only; one policy for RQ2 and RQ3; the label is the final outcome, so nothing is said about when a failure happens. Rows marked not pre-specified are descriptive and support no conclusion. Run with AI research agents under the authors' direction.\par
 }
 
 \posterbox[plain,top=6mm,bottom=6mm]{name=also,column=3,span=2,below=ab,rowspan=5}{\fontsize{22}{26.5}\selectfont\color{ink}\raggedright
@@ -215,10 +215,9 @@
 \posterbox[plain,top=6mm,bottom=6mm]{name=take,column=5,span=2,below=ab,rowspan=5}{\fontsize{22}{26.5}\selectfont\color{ink}\raggedright
   {\fontsize{32}{38}\selectfont\bfseries\color{accent}Recommendations\par}\vspace{1mm}
   \begin{enumerate}[leftmargin=1.3em,itemsep=0mm,topsep=0mm,label={\bfseries\color{accent}\arabic*.}]
-    \item A \textbf{per-task lookup table} next to every pooled number.
-    \item A \textbf{same-task metric} on running rollouts, task-level intervals.
-    \item Where possible, \textbf{a few replicates per scene} and the within-scene part of the score.
-    \item For an added modality, \textbf{the same model seeing it only at the first step} and a \textbf{shuffled-label control}.
+    \item Next to every pooled number, a \textbf{task-prior baseline} (per-task lookup table) and a \textbf{same-task metric}.
+    \item Where rollouts can be generated, \textbf{replicate initial states} and report the within-scene part.
+    \item For an added modality, compare with \textbf{the same model seeing it only at the first step}, and report the \textbf{natural-input gain next to any swap sensitivity}, with a \textbf{mismatch check}.
   \end{enumerate}\vspace{1mm}
   \textbf{Code:} \texttt{github.com/gclinian/actprobe-revisited}\par
 }

@@ -20,12 +20,12 @@
 | 1 Problem（fig15 示意圖、三點） | 改成「The question」條：三個來源（task、initial scene、this run）、replicated scenes 一句與計數、要解釋的觀察（兩個 `\stat`）。fig15 試排後因空間不足未使用 |
 | 2 Audit（fig2、lookup 69–83、first call 65–98 %、3 of 9） | 縮成「Also in this project」兩行（ActProbe 重現、lookup table）；fig2 與「3 of 9 cells」刪去 |
 | 3 SAFE + alarms（表、9.0 / 1.0、警報） | SAFE 的部分由 RQ1（v3 S 的 macro）取代；舊表與警報、timer 的三點刪去 |
-| 4 Replicated scenes（fig18、70.9 → 60.7、0.48、0.1 mm） | 70.9 → 60.7 移到 RQ2 第一點；fig18、0.48、0.1 mm、15,500 rollouts 刪去 |
+| 4 Replicated scenes（fig18、70.9 → 60.7、0.48、0.1 mm） | 70.9 → 60.7 移到 RQ2 第一點（60.7 改由 `\V{P2:G-stac-13}` 印出）；fig18、0.48、0.1 mm、15,500 rollouts 刪去 |
 | 5 LEVELS（表、三點） | 「Also in this project」一行：more even and slightly better；not established above the training-free score |
 | 6 WAM（表、F8 圖、四點） | 「Also in this project」一行：re-planned every 8 steps、70.2 vs 69.9、shipped detector does not transfer |
-| 7 Complementarity（fig_deltas、ΔFusion、ΔVision、shuffled、swap、latency） | ΔFusion、38.6 % 移到 RQ2；ΔVision、random swap 移到 RQ3（macro）；shuffled-label −1.8、latency、φ、29.4 % 刪去；fig_deltas 由 fig_v3_visual (a) 取代 |
+| 7 Complementarity（fig_deltas、ΔFusion、ΔVision、shuffled、swap、latency） | ΔFusion、38.6 % 移到 RQ2；ΔVision、random swap 移到 RQ3（macro）；38.6 % 連同 29.4 % 對照與「errors positively correlated」一起保留；shuffled-label −1.8、latency、φ 數值刪去；fig_deltas 由 fig_v3_visual (a) 取代 |
 | 8 Exploratory follow-up（fig_p2_pairing_poster、first image、continued vision、ΔUpdate、π0.5、path length） | M7 − M4 自然輸入移到 RQ3（macro）；π0.5 一點（macro 的配對數、「5 of 6」）；ΔUpdate 只在 Status 中寫「not judged as a control failed」；first image 的各配對、path length、59.6 刪去 |
-| Recommendations（四項） | 保留四項，縮短（第 4 項刪去「when tasks differ in failure rate, add a control whose labels never see the outcomes」半句） |
+| Recommendations（四項） | 改為與新報告結論（`docs/report/main.tex` 的 Recommendations for evaluations）一致的三項：(1) task-prior baseline（per-task lookup table）與 same-task metric；(2) 能產生 rollout 時複製初始狀態並報告 within-scene 部分；(3) 加模態時與只在第一步看到它的同一模型比較，並把自然輸入的增益與任何 swap 敏感度並列，附 mismatch check。舊版的 shuffled-label control 一項不再列出 |
 | Code and limits | 拆成「Status and limits」（v3 的地位規則）與 Recommendations 末行的 code 連結；「Run with AI research agents under the authors' direction」保留在 Status |
 
 新區塊：RQ1（fig_v3_safe）、RQ2 的 Analysis A（fig_v3_replacement）、RQ3（fig_v3_visual 與 B 的表）、Reading A and B together（四列表與「不同母體」一句）。
@@ -39,14 +39,14 @@
 | × 100；50 = chance | The question | 單位說明 |
 | +9.2 → −0.0 | RQ1 `\stat` | 7d653bc 海報 stat tile（ActProbe's lead over a training-free score: pooled → same task） |
 | 3 splits | RQ1 | SAFE 的 split 數（`rq1_safe.md`） |
-| 70.9 → 60.7、46–59 %、38.6 % | RQ2 | 7d653bc 海報第 4、7 節與 stat tile，原意不變 |
+| 70.9、46–59 %、38.6 %、29.4 % | RQ2 | 7d653bc 海報第 4、7 節與 stat tile，原意不變（38.6 % 的單位是 pairs，附兩個 SAFE-LSTM seed 的 29.4 % 與「errors positively correlated」，同 7d653bc 海報第 7 節）；60.7 不再手打，改用 `\V{P2:G-stac-13}` |
 | δ = 3 points | RQ2、RQ3、Status | 第一階段預先約定的門檻 |
 | c = 13、25；calls 1 to c − 1 | RQ2、RQ3 | 定義（PLAN_1223_V3 第 3、6 節） |
 | ≥ 2 failures and ≥ 2 successes | RQ3、A+B 表 | B 的母體定義（PLAN_1223_V3 第 6 節） |
-| 5 of 6 differences | RQ3 π0.5 | 7d653bc 海報第 8 節 |
+| 5 of 6 differences（all intervals overlap） | RQ3 π0.5 | 7d653bc 海報第 8 節 |
 | KITCHEN\_SCENE3、seed 0 | RQ2 圖說 | 示例的說明（`A/example_two_scenes.csv`，與圖中印的相同） |
 | 0.9 points、65–98 %、69–83、≤ 3.6、4 of 5、8 steps、70.2、69.9 | Also in this project | 7d653bc 海報第 1、2 節、stat tile 與第 6 節 |
-| 4 recommendations 的編號 | Recommendations | 7d653bc 報告結論 |
+| 3 recommendations 的編號 | Recommendations | 新報告結論（main.tex 的 Recommendations for evaluations） |
 
 圖中印出的數字屬於已查核的圖（`report_figs/values.json`），不在此列。
 
@@ -58,7 +58,7 @@ The question 的區間：`\Vlo`／`\Vhi` 的 N-A-25-wi-M7mM4、N-G-swap-25。
 
 RQ1：S-SEEN-POOL-S0/S1/S2、S-SEEN-SAME-S0/S1/S2、S-UNS-POOL-S0/S1/S2、S-UNS-SAME-S0/S1/S2（`\Vnp`，配對數）；S-UNS-T5-SHARE-S1、S-UNS-SAME-LOTO-T5（`\V`）；S-UNS-SAME-MEAN、S-UNS-SAME-MEAN-TASKBOOT（`\Vci`）；S-STAC-RAW-UNS、S-STAC-PAPER-UNS、S-STAC-RMEAN-UNS（`\V`）。
 
-RQ2：N-G-dfusion（`\Vci`）；A-c13-R-M4、A-c13-R-M6、A-c13-R-M7、A-c25-R-M4、A-c25-R-M6、A-c25-R-M7（`\V`）；A-c13-K、A-c25-K（`\Vci`）。
+RQ2：P2:G-stac-13（`\V`）；N-G-dfusion（`\Vci`）；A-c13-R-M4、A-c13-R-M6、A-c13-R-M7、A-c25-R-M4、A-c25-R-M6、A-c25-R-M7（`\V`）；A-c13-K、A-c25-K（`\Vci`）。
 
 RQ3：N-A-13-wi-M7mM4、N-A-25-wi-M7mM4、N-G-dvision、N-G-swap-25、N-G-swap-13、B-c25-ORIG、B-c25-MATCH、B-c25-REV、B-c25-SHARED、B-c25-D、B-c25-LOWMIS-D、B-c25-MIS-A-DIFF、B-c25-MIS-P-DIFF、B-c13-D、B-c13-LOWMIS-D、B-c25-OmM（`\Vci`）；B-c25-D、B-c25-LOWMIS-D（`\Vnp`、`\Vns`）；B-c25-D-NPAIRS-POS/ZERO/NEG、P-PI05-MAXREP（`\V`）；N-F-26-M7mM4、N-F-50-M7mM4（`\Vnp`）。
 
@@ -71,3 +71,15 @@ RQ3：N-A-13-wi-M7mM4、N-A-25-wi-M7mM4、N-G-dvision、N-G-swap-25、N-G-swap-1
 - RQ3：「mechanism not judged」框與理由放在表與任何 D 值之前；圖說的 (d) 也先寫 mechanism not judged（圖本身在 c = 25 低錯配列旁印有同一句）；Matched／Reversed／Shared 標 †，寫明用真實結局、不能部署、沒有監控器達到這些 AUROC、不作因果說法；Original − Matched 寫「indistinguishable from zero」；逐對正負號標 not pre-specified；寫明 c = 25 是看過舊的 swap 結果後才選的；自然輸入的 M7 − M4 在兩個時點都「not established」；ΔVision 附 stricter reading「not judged」；π0.5 低檢定力、B 無法做。
 - A 與 B 不相加減，寫在「Reading A and B together」。Status 寫明哪些預先約定、哪些探索性、v3 不是獨立驗證、只有模擬、RQ2 與 RQ3 只有一個 policy、標籤是最終結果。
 - PDF metadata 只有 Creator = tectonic，沒有路徑、主機名或使用者名；`strings` 檢查 PDF 沒有本機路徑。
+
+## 6. 查核後的修正（2026-12-17 19:35）
+
+依 `docs/experiments/05_audit/v3_poster.md` 的意見修正：
+- RQ2 的 60.7 改為 `\V{P2:G-stac-13}`（規則 4a）。
+- Recommendations 改為新報告的三項（見第 2 節）。
+- 38.6 % 一句：單位改為 pairs，加入兩個 SAFE-LSTM seed 的 29.4 % 與「errors positively correlated」（7d653bc 海報原句）。
+- π0.5 一點加「all intervals overlap: no contradiction seen (low power)」。
+- running-mean 值 S-STAC-RMEAN-UNS 標「not pre-specified, descriptive」。
+- The question 的第二個 stat 寫成「change in M7 when its frames come from another run ... (pre-registered secondary)」；第一個 stat 標「(exploratory, phase-2 addendum)」。
+- Status 加「Rows marked not pre-specified are descriptive and support no conclusion」。
+- 版面：A+B 框 bottom 6 mm；RQ2 最後一點縮成一行（「R > 0 is not "the monitor sees the failure"」）以免溢出；Status 框 top 4 mm。92.7% 的百分號間距由 macro 產生，保持不變。
