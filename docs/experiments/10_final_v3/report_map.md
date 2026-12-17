@@ -1,0 +1,104 @@
+# v3 報告對照表（report_map）
+
+本檔對照 `docs/report/main.tex`（v3，Y6）與上一版報告（commit 7d653bc 的 `docs/report/main.tex`，下稱「舊版」）。行號都指舊版檔案。建置：tectonic，只編譯 main.tex；PDF 複製到 `docs/report.pdf`，共 19 頁。
+
+## 1. 舊版各節、表、圖的去向
+
+| 舊版 | 新版位置 | 說明 |
+|---|---|---|
+| 摘要（舊 55–66 行） | 重寫為新摘要 | 改以三個研究問題 RQ1–RQ3 為主軸；舊 (1)–(7) 的內容移到附錄，數字不變 |
+| §1 Introduction（69–86） | 新 §1 開頭與 App. C 開頭 | ActProbe 與 SAFE 協定的介紹移到 App. C 開頭；舊貢獻列表 (i)–(vi) 改為新貢獻 (i)–(iii)，舊內容由附錄 C–H 承接 |
+| 圖 fig:levels（fig15，87–92） | App. C 開頭 | 圖與圖說原文保留 |
+| §2 Setup and Metrics（95–121） | Data、Baselines → 新 §2（Data、Monitors）；Three levels、Pair decomposition、Metrics、Statistics → App. C | eq:decomp 保留於 App. C；新 §2 另有 eq:identity |
+| §3 Reproduction（123–149），表 tab:repro | App. C.1 | 原文保留 |
+| §4 Audit（152–232），表 tab:audit、tab:safe，圖 fig:pooled | App. C.2–C.5；重點摘要於新 §3 開頭「ActProbe on its released data」 | SAFE 小節的一句改寫（見第 2 部分） |
+| §5 Replicated Scenes（234–276），表 tab:scene，圖 fig:scene | App. D；重點摘要於新 §4「Earlier evidence」 | 表中「Inside one scene」一列改由巨集 `P2:G-stac-13/25` 輸出，值相同（60.7 [56.1, 65.0] / 75.5 [70.8, 80.0]） |
+| §6 LEVELS（278–327），表 tab:levels | App. E | 原文保留；「Sec. 5」等交叉引用改為 App. D |
+| §7 Complementarity（329–391），表 tab:comp，圖 fig:comp（fig_deltas） | App. F；ΔFusion 與 ΔVision 摘要於新 §4、§5.1 | tab:comp 中與 official_table 相同的數改由 `P2:` 巨集輸出，值相同 |
+| §8 WAM（393–442），表 tab:wam，圖 fig:transfer | App. H | 原文保留 |
+| §9 Limitations（444–456） | 新 §6 Limitations（共通部分）與各附錄的 Limitations 段落 | 見第 2 部分 |
+| §10 Conclusion（458–470） | 新 §6 Conclusion 與 Recommendations | 重寫 |
+| Code、AI 聲明（472–476） | 新 §6 | AI 聲明更新為三個階段 |
+| App. A（481–575），圖 fig:p2pairing、fig:p2update、fig:p2policies，表 tab:p2pairing | App. G（G.1–G.6），標籤 app:update 保留 | 原文保留；「Sec. 7」改為 App. F |
+| （新增） | App. A 判讀規則（表 tab:rulesA、tab:rulesB）、App. B 相關工作與時間軸（表 tab:timeline）、App. I v3 細節（表 tab:s-splits、tab:a-more、tab:a-sens、tab:b-sens、tab:b-task） | |
+| （新增）新 §1–§5 的表 tab:rqs、tab:status、tab:b、tab:ab，圖 fig:safe、fig:replacement、fig:visual | 主文 | 圖為 `docs/report/fig/fig_v3_*.pdf`，未修改 |
+
+## 2. 刪除或實質改寫的舊句子
+
+1. 舊 205 行：「One caveat: our STAC-Single is 83.7 / 77.5 where SAFE publishes 85.46 / 81.16; we could not find the cause.」→ 改為說明 v3 找到原因（SAFE 程式的表格選用每次呼叫分數的 running mean，可重現 85.5 / 81.2），並標明「Found in v3」。理由：任務規定；依據 `rq1_safe.md` 第 11 行與巨集 `S-STAC-RMEAN-*`。數字 83.7 / 77.5 改由巨集 `S-STAC-RAW-SEEN/UNS` 輸出，值不變。
+2. 舊摘要 (3)：「With 15{,}500 own rollouts in replicated scenes, we show that about half of the remaining same-task signal early in an episode is the difficulty of the scene, which is fixed before the robot moves.」→ 刪除。理由：新摘要改以 RQ 為主軸；內容由 App. D 的「46--59 % ... in the first quarter」承接（數字未改）。
+3. 舊摘要 (4)、(5)（LEVELS、WAM）→ 刪除於摘要。理由：這兩項不屬於 v3 的三個研究問題，完整內容在 App. E、H。
+4. 舊摘要 (7)：「(within a scene: SmolVLA $-6.4$ points, \pioh{} $-18.8$)」→ 摘要中刪除。理由：篇幅；同樣的量在新 §5.1、§5.4 以巨集輸出（`N-A-25-wi-M6mM4`、`N-F-50-M6mM4`）。
+5. 舊引言「The paper reports state-of-the-art early-detection ROC-AUC on four policies.」→ 移到 App. C 開頭，句子不變（描述論文自己的說法）。
+6. 舊引言「This report asks how much of the reported performance is of this kind, what remains when it is removed, and whether a detector built on that analysis does better. We also test ActProbe on world-action models, which the original paper does not cover.」→ 刪除。理由：新報告的問題改為 RQ1–RQ3（表 tab:rqs）。
+7. 舊 Limitations：「The audit covers one preprint and one setting of SAFE.」→ 移到 App. C 末段。「Failure anomalies are labelled by rules from simulator state, without human validation.」與「The weak π0 checkpoint runs at 42 % success ...」→ 移到 App. D 末段。「The WAM study has one qualifying model ...」→ App. H 末段。「LEVELS is not established above the training-free baseline.」→ App. E 的 Reading 段已有同句。「The complementarity study (Sec. 7) has one policy ...」→ App. F 末段（「Sec. 7」改為本附錄的說法）。「Its follow-up (App. A) is exploratory ...」→ App. G 末段（改為「This follow-up」）。理由：任務規定附錄材料的限制移到對應附錄。
+8. 舊結論全文（458–466 行）→ 改寫為新 §6 Conclusion（RQ1–RQ3 的結論）。舊結論中「A detector that keeps these levels apart is more even across tasks and slightly better, but not a new state of the art; and the same picture holds on a world-action model.」不再出現於主文，App. E 的 Reading 段保留同義原文。舊建議 (1)–(4) 合併為新建議 (1)–(3)：舊 (1)(2) 合併為新 (1)；舊 (4) 中「and a shuffled-label control, scored exactly like the monitor; when tasks differ in failure rate, add a control whose labels never see the outcomes」刪除，改為「report the natural-input gain next to any swap sensitivity, together with a mismatch check」。理由：v3 的結果支持的建議不同；shuffled-label 控制的細節保留在 App. G。
+9. 舊 AI 聲明 → 改寫，加入 v3 規格與獨立重算；不改變任何數字。
+10. 舊 App. A.1 中「G.2--G.4」原為「A.2--A.4」，「Sec. 7」改為 App. F：只是交叉引用。
+11. 新版主文 §3 的 ActProbe 段把舊 58 行「a lookup table of per-task failure rates is within 3.6 points of ActProbe in four of five settings」與舊 181、191 行的句子合併；數字與限定詞未改。
+
+舊版的其餘句子都在附錄中逐字保留，只改交叉引用、段首與時態（例如 App. D 的「We separate them」改為「We separated them」）。
+
+## 3. 主文（摘要與第 1–6 節）中不經巨集輸出的數字
+
+| 數字（新版位置） | 來源 |
+|---|---|
+| 50（摘要、§2：chance） | 定義（AUROC × 100） |
+| +9.2、−0.0（摘要；§3） | 舊 59、191 行 |
+| 84–97 %、3.6、four of five、+3.4、+7.2、seven of nine、three of nine、+14.6、−5.8（§3） | 舊 58、181、191 行 |
+| 27 checkpoints、five settings、commit bcdd52d（§2） | 舊 99 行 |
+| 7 seen / 3 unseen（§2） | `docs/experiments/10_final_v3/rq1_safe.md` 第 16 行；`audit/results/final_1223_v3/summary.md` 第 15 行 |
+| 3,000 runs、500 scenes（§2） | 舊 335 行 |
+| 2,750 runs、902 failures、500 scenes（§2） | `foundation/acceptance.csv` 第 2–3 列（E episodes 2750、E failures 902）；`foundation/structure_scene_mix.csv` 列 E（scenes 500） |
+| 250 scenes 五次、250 scenes 六次（§2） | `foundation/structure_seeds_per_scene.csv`（"0,2,3,4,5" → 250；"0,1,2,3,4,5" → 250） |
+| π0.5 1,500 runs、three per scene（§2） | 舊 564 行 |
+| 68、244、188；105、129、151、115（§2 Eligibility） | `foundation/structure_scene_mix.csv` 列 E（only_failures 68、only_successes 244、mixed 188）與列「eligible c=25」（105、129、151、empty 115） |
+| c = 13 / 130 steps、c = 25 / 250 steps（全文） | 規格定義（舊 App. A：一次 SmolVLA 呼叫 = 10 環境步） |
+| 2,000 resamples、95 %（§2、圖說） | 規格定義；`summary.md` 圖說 |
+| ±3（near zero）、δ = 3（§2、§4–5） | 規格；舊 335 行 |
+| 29 calls（§3） | 巨集 `S-*-F29-*` 的說明（main_table.csv）；`rq1_safe.md` 第 19 行 |
+| task 5、splits 0 與 1（§3） | `rq1_safe.md` 第 8、16 行 |
+| 圖 2 圖說：initial states 39 與 7、test fold 0、training seed 0、16 條、12 條、12/16 | `audit/results/final_1223_v3/A/example_two_scenes.csv`（summary 列 monitor=M4 seed=0：peer_sum 12、peer_count 16）；`report_figs/values.json`；`summary.md` 第 112 行 |
+| 70.9、84.3（§4） | 舊 243 行 |
+| 38.6 %、29.4 %（§4） | 舊 367 行 |
+| +1.6 [−0.2, +3.3]（§4） | 舊 349、367 行 |
+| 25 calls、RTX 3090（§5.1、§6） | 舊 359、454 行 |
+| Sec. 7（表 4 圖說：規格章節） | `docs/plan/PLAN_1223_V3.md` §7 |
+| 1, 2, 3（建議編號）、phase 1/2（各處） | 編號，不是結果 |
+
+主文其他所有結果數字都由 `v3_numbers.tex` 的巨集輸出。
+
+## 4. 各節使用的巨集 id
+
+- **Abstract**（11 個）：`S-UNS-POOL-MEAN`, `S-UNS-SAME-MEAN`, `N-G-dfusion`, `A-c13-R-M4`, `A-c25-R-M4`, `A-c13-K`, `N-A-13-wi-M7mM4`, `N-A-25-wi-M7mM4`, `N-G-swap-25`, `B-c25-LOWMIS-D`, `B-c25-D`
+- **Introduction**（2 個）：`N-A-25-wi-M7mM4`, `N-G-swap-25`
+- **Study design**（0 個）：
+- **RQ1: the evaluation changes the ranking**（35 個）：`S-SEEN-POOL-S0`, `S-SEEN-POOL-S1`, `S-SEEN-POOL-S2`, `S-SEEN-SAME-S0`, `S-SEEN-SAME-S1`, `S-SEEN-SAME-S2`, `S-UNS-POOL-S0`, `S-UNS-POOL-S1`, `S-UNS-POOL-S2`, `S-UNS-SAME-S0`, `S-UNS-SAME-S1`, `S-UNS-SAME-S2`, `S-SEEN-POOL-MEAN`, `S-SEEN-SAME-MEAN`, `S-SEEN-CROSS-MEAN`, `S-SEEN-W-MEAN`, `S-UNS-POOL-MEAN`, `S-UNS-SAME-MEAN`, `S-UNS-CROSS-MEAN`, `S-UNS-W-MEAN`, `P-S-IDENTITY-MAXRESID`, `S-UNS-T5-SHARE-S1`, `S-UNS-SAME-LOTO-T5`, `S-UNS-SAME-LOTO-MIN`, `S-UNS-SAME-LOTO-MAX`, `S-UNS-SAME-MEAN-TASKBOOT`, `S-UNS-MACRO-MEAN`, `S-UNS-F29-POOL-MEAN`, `S-UNS-F29-SAME-MEAN`, `S-STAC-RAW-SEEN`, `S-STAC-RAW-UNS`, `S-STAC-PAPER-SEEN`, `S-STAC-PAPER-UNS`, `S-STAC-RMEAN-SEEN`, `S-STAC-RMEAN-UNS`
+- **RQ2: what carries over to another run**（26 個）：`A-c13-K`, `A-c25-K`, `P2:G-stac-13`, `P2:G-stac-25`, `N-G-dfusion`, `A-c13-OWN-M4`, `A-c13-PEER-M4`, `A-c25-OWN-M4`, `A-c25-PEER-M4`, `A-c13-R-M4`, `A-c13-R-M6`, `A-c13-R-M7`, `A-c25-R-M4`, `A-c25-R-M6`, `A-c25-R-M7`, `A-c13-OWN7m4`, `A-c13-PEER7m4`, `A-c1-K`, `A-c13-R-SAFE`, `A-c13-R-STAC`, `A-c13-K-LOTO-NNEG`, `A-c13-K-LOTO-MIN`, `A-c13-K-LOTO-MAX`, `A-c25-K-LOTO-NNEG`, `A-c25-K-LOTO-NIND`, `A-c13-PEER-M6`
+- **RQ3: outcome cues in images and predictive value**（63 個）：`N-A-13-wi-M7mM4`, `N-A-25-wi-M7mM4`, `B-c13-D`, `B-c25-D`, `B-c13-LOWMIS-D`, `B-c25-LOWMIS-D`, `N-G-dvision`, `P2:G-negctl`, `N-A-13-wi-M6mM4`, `N-A-25-wi-M6mM4`, `N-A-13-wi-M7mM6`, `N-A-25-wi-M7mM6`, `N-A-25-cr-M7mM6`, `N-A-25-cr-M6mM4`, `N-A-13-cr-M7mM4`, `N-A-25-cr-M7mM4`, `P2:G-cost-M7`, `P2:G-cost-M6`, `P2:G-cost-M4`, `N-G-swap-13`, `N-G-swap-25`, `P-B-REPRO-MAXDIFF`, `B-c25-M6-D`, `B-c25-ORIG`, `B-c13-ORIG`, `B-c25-MATCH`, `B-c13-MATCH`, `B-c25-REV`, `B-c13-REV`, `B-c25-SHARED`, `B-c13-SHARED`, `B-c25-MIS-A-DIFF`, `B-c13-MIS-A-DIFF`, `B-c25-MIS-P-DIFF`, `B-c13-MIS-P-DIFF`, `B-c25-NAT-M7m4`, `B-c13-NAT-M7m4`, `B-c25-P1SWAP`, `B-c13-P1SWAP`, `B-c25-OmM`, `B-c25-OmR`, `B-c25-D-LOTO-MIN`, `B-c25-D-LOTO-MAX`, `B-c25-D-TS0`, `B-c25-D-TS1`, `B-c25-D-TS2`, `B-c25-D-TASKEQ`, `B-c25-D-NPAIRS-POS`, `B-c25-D-NPAIRS-ZERO`, `B-c25-D-NPAIRS-NEG`, `B-c25-LOWMIS-ORIG`, `B-c25-LOWMIS-MIS-A-DIFF`, `B-c25-NAT-M4`, `N-F-50-M6mM4`, `N-F-50-M7mM4`, `N-F-26-M7mM4`, `P-PI05-MAXREP`, `P-PI05-B-SCENES`, `N-D-main`, `A-c13-R-M4`, `A-c25-R-M4`, `A-c13-K`, `A-c25-K`
+- **Limitations and conclusion**（0 個）：
+- **Status of the analyses and reading rules**（5 個）：`B-c25-LOWMIS-D`, `B-c25-D`, `B-c25-D-LOTO-MIN`, `B-c25-D-TS2`, `B-c25-OmM`
+- **Related work after mid-November 2026 and project timeline**（0 個）：
+- **Evaluation audit: details**（4 個）：`S-STAC-RAW-SEEN`, `S-STAC-RAW-UNS`, `S-STAC-RMEAN-SEEN`, `S-STAC-RMEAN-UNS`
+- **Replicated scenes: details**（2 個）：`P2:G-stac-13`, `P2:G-stac-25`
+- **LEVELS: a factorised detector**（0 個）：
+- **Complementarity within a scene (pre-registered): details**（17 個）：`P2:G-dfusion`, `P2:G-swap-25`, `P2:G-stac-13`, `P2:G-stac-25`, `P2:A-13-wi-M4`, `P2:A-25-wi-M4`, `P2:A-13-wi-M6`, `P2:A-25-wi-M6`, `P2:A-13-wi-M7`, `P2:A-25-wi-M7`, `P2:G-dvision`, `P2:A-25-wi-M7mM6`, `P2:G-negctl`, `P2:G-swap-13`, `P2:G-cost-M4`, `P2:G-cost-M6`, `P2:G-cost-M7`
+- **Vision beyond actions (exploratory follow-up)**（97 個）：`P2:A-13-wi-M4`, `P2:A-13-cr-M4`, `P2:A-13-st-M4`, `P2:A-25-wi-M4`, `P2:A-25-cr-M4`, `P2:A-25-st-M4`, `P2:A-13-wi-M6`, `P2:A-13-cr-M6`, `P2:A-25-wi-M6`, `P2:A-25-cr-M6`, `P2:A-13-wi-M7`, `P2:A-13-cr-M7`, `P2:A-25-wi-M7`, `P2:A-25-cr-M7`, `P2:A-13-wi-M6mM4`, `P2:A-13-cr-M6mM4`, `P2:A-25-wi-M6mM4`, `P2:A-25-cr-M6mM4`, `P2:A-13-wi-M7mM6`, `P2:A-13-cr-M7mM6`, `P2:A-25-wi-M7mM6`, `P2:A-25-cr-M7mM6`, `P2:A-13-wi-M7mM4`, `P2:A-13-cr-M7mM4`, `P2:A-25-wi-M7mM4`, `P2:A-25-cr-M7mM4`, `P2:A-13-D`, `P2:A-25-D`, `P2:A-13-Dr`, `P2:A-25-Dr`, `P2:B-log-3m2`, `P2:C-25-M4-valloss`, `P2:C-25-M6-valloss`, `P2:C-25-M7-valloss`, `P2:C-25-M4-bestepoch`, `P2:C-25-M6-bestepoch`, `P2:C-25-M7-bestepoch`, `P2:D-main`, `P2:D-13-main`, `P2:D-B7-ii`, `P2:D-B7-iii-diff`, `P2:D-B7-iii-uF`, `P2:D-B7-iii-uR`, `P2:D-25-uF`, `P2:D-25-uR`, `P2:D-diag-bern-uR-scene`, `P2:D-diag-bern-uF-scene`, `P2:D-diag-glob-uR-scene`, `P2:D-diag-glob-uF-scene`, `P2:D-diag-glob-uR-seed`, `P2:D-diag-glob-uF-seed`, `P2:D-25-M4cur`, `P2:D-25-uFmM4`, `P2:D-25-cr`, `P2:D-25-logloss`, `P2:D-cost-M4-cache`, `P2:D-cost-M4-live`, `P2:D-cost-M4-nenc`, `P2:D-cost-M6-cache`, `P2:D-cost-M6-live`, `P2:D-cost-M6-nenc`, `P2:D-cost-U-cache`, `P2:D-cost-U-live`, `P2:D-cost-U-nenc`, `P2:D-cost-M7-cache`, `P2:D-cost-M7-live`, `P2:D-cost-M7-nenc`, `P2:E-13-path`, `P2:E-25-path`, `P2:E-13-last5`, `P2:E-25-last5`, `P2:E-13-stac`, `P2:E-25-stac`, `P2:E-13-m4-rmax`, `P2:E-25-m4-rmax`, `P2:F-26-M4`, `P2:F-50-M4`, `P2:F-ctl-wt-M4`, `P2:F-ctl-wt-M6`, `P2:F-ctl-wt-M7`, `P2:F-ctl-wt-M7mM6`, `P2:F-ctl-wt-M6mM4`, `P2:F-26-M6mM4`, `P2:F-26-M7mM6`, `P2:F-26-M7mM4`, `P2:F-50-M6mM4`, `P2:F-50-M7mM4`, `P2:F-50-M7mM6`, `P2:F-share-26`, `P2:F-share-50`, `P2:F-loto-50-M6mM4-hi`, `P2:F-loto-50-M6mM4-range`, `P2:F-loto-50-M7mM4-hi`, `P2:F-loto-26-M6mM4-lo`, `P2:F-49-M7mM6`, `P2:F-LR-26-M7mM6`, `P2:F-49-M7mM4`
+- **ActProbe on world-action models**（0 個）：
+- **v3 analyses: populations, checks and sensitivities**（215 個）：`S-SEEN-POOL-S0`, `S-SEEN-SAME-S0`, `S-SEEN-CROSS-S0`, `S-SEEN-W-S0`, `S-SEEN-POOL-S1`, `S-SEEN-SAME-S1`, `S-SEEN-CROSS-S1`, `S-SEEN-W-S1`, `S-SEEN-POOL-S2`, `S-SEEN-SAME-S2`, `S-SEEN-CROSS-S2`, `S-SEEN-W-S2`, `S-SEEN-POOL-MEAN`, `S-SEEN-SAME-MEAN`, `S-SEEN-CROSS-MEAN`, `S-SEEN-W-MEAN`, `S-UNS-POOL-S0`, `S-UNS-SAME-S0`, `S-UNS-CROSS-S0`, `S-UNS-W-S0`, `S-UNS-POOL-S1`, `S-UNS-SAME-S1`, `S-UNS-CROSS-S1`, `S-UNS-W-S1`, `S-UNS-POOL-S2`, `S-UNS-SAME-S2`, `S-UNS-CROSS-S2`, `S-UNS-W-S2`, `S-UNS-POOL-MEAN`, `S-UNS-SAME-MEAN`, `S-UNS-CROSS-MEAN`, `S-UNS-W-MEAN`, `S-UNS-T5-S0`, `S-UNS-T5-SHARE-S0`, `S-UNS-T5-S1`, `S-UNS-T5-SHARE-S1`, `S-UNS-SAME-LOTO-T5`, `S-UNS-SAME-LOTO-MIN`, `S-UNS-SAME-LOTO-MAX`, `S-SEEN-SAME-LOTO-MIN`, `S-SEEN-SAME-LOTO-MAX`, `S-UNS-SAME-NOS1`, `S-SEEN-MACRO-MEAN`, `S-UNS-MACRO-MEAN`, `S-SEEN-F29-POOL-MEAN`, `S-SEEN-F29-SAME-MEAN`, `S-UNS-F29-POOL-MEAN`, `S-UNS-F29-SAME-MEAN`, `P-S-REPRO-MAXDIFF`, `S-RMEAN-SEEN-POOL-MEAN`, `S-RMEAN-SEEN-SAME-MEAN`, `S-RMEAN-UNS-POOL-MEAN`, `S-RMEAN-UNS-SAME-MEAN`, `S-RMEAN-UNS-CROSS-MEAN`, `A-c13-PAIRS-START`, `A-c25-PAIRS-START`, `A-c25-PAIRS-DROP-F`, `A-c25-PAIRS-DROP-S`, `A-c25-PAIRS-DROP-FS`, `A-c25-PAIRS-POP`, `A-c25-PAIRS-1DONOR-FAIL`, `A-c25-PAIRS-1DONOR-SUCCESS`, `P-A-ANCHOR-MAXDIFF`, `A-c13-PEER-M4`, `A-c13-R-M4`, `A-c25-PEER-M4`, `A-c25-R-M4`, `A-c13-PEER-M6`, `A-c13-R-M6`, `A-c25-PEER-M6`, `A-c25-R-M6`, `A-c13-PEER-M7`, `A-c13-R-M7`, `A-c25-PEER-M7`, `A-c25-R-M7`, `A-c13-PEER-SAFE`, `A-c13-R-SAFE`, `A-c25-PEER-SAFE`, `A-c25-R-SAFE`, `A-c13-PEER-STAC`, `A-c13-R-STAC`, `A-c25-PEER-STAC`, `A-c25-R-STAC`, `A-c13-R7mR6`, `A-c25-R7mR6`, `A-c13-R6mR4`, `A-c25-R6mR4`, `A-c13-OWN7m6`, `A-c25-OWN7m6`, `A-c1-R-M4`, `A-c1-R-M6`, `A-c1-R-M7`, `A-c13-K`, `A-c25-K`, `A-c13-K-ALLELIG`, `A-c25-K-ALLELIG`, `A-c13-K-NS02345`, `A-c25-K-NS02345`, `A-c13-K-SAMENS`, `A-c25-K-SAMENS`, `A-c13-K-DIFFNS`, `A-c25-K-DIFFNS`, `A-c13-K-TS0`, `A-c25-K-TS0`, `A-c13-K-TS1`, `A-c25-K-TS1`, `A-c13-K-TS2`, `A-c25-K-TS2`, `A-c13-K-SCENEEQ`, `A-c25-K-SCENEEQ`, `A-c13-K-TASKEQ`, `A-c25-K-TASKEQ`, `A-c13-K-LOTO-MIN`, `A-c13-K-LOTO-MAX`, `A-c25-K-LOTO-MIN`, `A-c25-K-LOTO-MAX`, `A-c13-PEERSEED-M4`, `A-c13-PEERSEED-M6`, `A-c13-PEERSEED-M7`, `A-c25-PEERSEED-M4`, `A-c25-PEERSEED-M6`, `A-c25-PEERSEED-M7`, `A-CUT-K-DIFF`, `A-CUT-R-M4-DIFF`, `A-CUT-R-M6-DIFF`, `A-CUT-R-M7-DIFF`, `B-c25-POP-SCENES`, `B-c25-POP-WI-SCENES`, `B-c25-POP-PAIRS`, `B-c25-POP-WI-PAIRS`, `B-c25-POP-TASKS`, `B-c25-POP-EXCLTASKS`, `B-c25-POP-QUADS`, `B-c25-POP-ORDERED`, `B-c25-POP-RUNS`, `B-c13-POP-SCENES`, `B-c13-POP-WI-SCENES`, `B-c13-POP-PAIRS`, `B-c13-POP-WI-PAIRS`, `B-c13-POP-TASKS`, `B-c13-POP-EXCLTASKS`, `B-c13-POP-QUADS`, `B-c13-POP-ORDERED`, `B-c13-POP-RUNS`, `P-B-REPRO-MAXDIFF`, `P-B-WIRING-MAXDIFF`, `B-c13-M6-D`, `B-c25-M6-D`, `B-c25-MIS-A-MATCH`, `B-c25-MIS-A-REV`, `B-c25-MIS-P-MATCH`, `B-c25-MIS-P-REV`, `B-c13-MIS-A-MATCH`, `B-c13-MIS-A-REV`, `B-c13-MIS-P-MATCH`, `B-c13-MIS-P-REV`, `B-c25-LOWMIS-QUADS`, `B-c25-LOWMIS-LOST-PAIRS`, `B-c25-LOWMIS-LOST-SCENES`, `B-c13-LOWMIS-QUADS`, `B-c13-LOWMIS-LOST-PAIRS`, `B-c13-LOWMIS-LOST-SCENES`, `B-c25-LOWMIS-ORIG`, `B-c25-LOWMIS-MATCH`, `B-c25-LOWMIS-REV`, `B-c25-LOWMIS-MIS-A-DIFF`, `B-c25-LOWMIS-MIS-P-DIFF`, `B-c25-D`, `B-c13-D`, `B-c25-D-SCENEEQ`, `B-c13-D-SCENEEQ`, `B-c25-D-TASKEQ`, `B-c13-D-TASKEQ`, `B-c25-D-TS0`, `B-c13-D-TS0`, `B-c25-D-TS1`, `B-c13-D-TS1`, `B-c25-D-TS2`, `B-c13-D-TS2`, `B-c25-D-LOTO-MIN`, `B-c25-D-LOTO-MAX`, `B-c13-D-LOTO-MIN`, `B-c13-D-LOTO-MAX`, `B-c25-D-NPAIRS-POS`, `B-c25-D-NPAIRS-ZERO`, `B-c25-D-NPAIRS-NEG`, `B-c13-D-NPAIRS-POS`, `B-c13-D-NPAIRS-ZERO`, `B-c13-D-NPAIRS-NEG`, `B-c25-OmM`, `B-c13-OmM`, `B-c25-OmR`, `B-c13-OmR`, `B-c25-NAT-M7m6`, `B-c13-NAT-M7m6`, `B-c25-NAT-M6m4`, `B-c13-NAT-M6m4`, `B-c25-D-TASK-KITCHENSCENE3turnonthestoveandputthemoka`, `B-c13-D-TASK-KITCHENSCENE3turnonthestoveandputthemoka`, `B-c25-D-TASK-KITCHENSCENE6puttheyellowandwhitemuginth`, `B-c13-D-TASK-KITCHENSCENE6puttheyellowandwhitemuginth`, `B-c25-D-TASK-KITCHENSCENE8putbothmokapotsonthestove`, `B-c13-D-TASK-KITCHENSCENE8putbothmokapotsonthestove`, `B-c25-D-TASK-LIVINGROOMSCENE1putboththealphabetsoupan`, `B-c13-D-TASK-LIVINGROOMSCENE1putboththealphabetsoupan`, `B-c25-D-TASK-LIVINGROOMSCENE2putboththealphabetsoupan`, `B-c13-D-TASK-LIVINGROOMSCENE2putboththealphabetsoupan`, `B-c25-D-TASK-LIVINGROOMSCENE2putboththecreamcheesebox`, `B-c13-D-TASK-LIVINGROOMSCENE2putboththecreamcheesebox`, `B-c25-D-TASK-LIVINGROOMSCENE5putthewhitemugontheleftp`, `B-c13-D-TASK-LIVINGROOMSCENE5putthewhitemugontheleftp`, `B-c25-D-TASK-LIVINGROOMSCENE6putthewhitemugontheplate`, `B-c13-D-TASK-LIVINGROOMSCENE6putthewhitemugontheplate`, `B-c25-D-TASK-STUDYSCENE1pickupthebookandplaceitintheb`, `B-c13-D-TASK-STUDYSCENE1pickupthebookandplaceitintheb`
+
+
+## 5. 頁數（實測，`/tmp` 中的建置，pdftotext 與逐頁 70/120 dpi 檢視）
+
+| 部分 | 起始頁 | 實測篇幅（約） | 預算 |
+|---|---|---|---|
+| 摘要 + §1 引言（含前例） | 1 | 1.3 頁 | 1 |
+| §2 研究設計 | 2 | 1.0 頁 | 1.5 |
+| §3 RQ1（含圖 1） | 3 | 0.9 頁 | 1 |
+| §4 RQ2（含圖 2） | 3（右欄底） | 1.1 頁 | 1.25 |
+| §5 RQ3（含圖 3、表 3、表 4） | 5 | 2.2 頁 | 2.5 |
+| §6 限制與結論（含 Code、AI 聲明） | 7 | 0.7 頁 | 0.75 |
+| References | 8 | 1 頁 | — |
+| 附錄 A–I | 9–19 | 約 10.5 頁 | 目標 ≤ 9 |
+
+AI 聲明在第 8 頁左欄結束；References 從第 8 頁開始；全文 19 頁。附錄起始頁：A 9、B 9、C 10、D 11、E 12、F 13、G 14、H 17、I 17。

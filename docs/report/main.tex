@@ -25,9 +25,12 @@
 \usepackage{multirow}
 \usepackage{caption}
 \usepackage{microtype}
+\usepackage{array}
 \newcommand{\pio}{$\pi_0$}
 \newcommand{\pioh}{$\pi_{0.5}$}
 \newcommand{\ci}[2]{{\scriptsize[#1,\,#2]}}
+% Number macros generated from the two verified result tables (do not edit v3_numbers.tex by hand).
+\input{v3_numbers}
 \renewcommand{\paragraph}[1]{\smallskip\noindent\textbf{#1}\hspace{0.4em}}
 % Tighter float spacing (to keep the main text within eight pages).
 \setlength{\textfloatsep}{10pt plus 2pt minus 3pt}
@@ -35,6 +38,7 @@
 \setlength{\floatsep}{8pt plus 2pt minus 2pt}
 \setlength{\dblfloatsep}{8pt plus 2pt minus 2pt}
 \captionsetup{skip=4pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 
 \definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
 \usepackage[pagebackref,breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
@@ -43,7 +47,7 @@
 \def\confName{Course Final Project}
 \def\confYear{2026}
 
-\title{Revisiting ActProbe: What Do Early Failure Detectors\\for Robot Policies Actually Measure?}
+\title{What Do Multimodal Robot Failure Detectors Actually Learn?\\Disentangling Task Priors, Scene Difficulty, and Visual Evidence}
 
 \author{\authornames}
 
@@ -52,37 +56,402 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{abstract}
-Early failure detectors for generative robot policies are compared by one pooled ROC-AUC over rollouts of many tasks.
-We study what this number measures, using ActProbe, a recent action-space detector, as the case.
-(1) We reproduce ActProbe with its released code: its checkpoints match the published table within 0.9 points.
-(2) We audit the evaluation. On seen tasks, 84--97\,\% of the failure--success pairs behind the pooled metric compare \emph{different} tasks, and a lookup table of per-task failure rates is within 3.6 points of ActProbe in four of five settings.
-Among rollouts of the \emph{same} task, ActProbe has no consistent advantage over a training-free consistency score (mean difference $-0.0$ points, against $+9.2$ pooled). The same pattern holds for SAFE on its own data.
-(3) With 15{,}500 own rollouts in replicated scenes, we show that about half of the remaining same-task signal early in an episode is the difficulty of the scene, which is fixed before the robot moves.
-(4) We build LEVELS, a detector that keeps the task prior, the run-level evidence and the alarm threshold apart. It is slightly but consistently ahead of ActProbe in cross-validation ($+3.8$ pooled, $+6.3$ same-task) and spreads false alarms more evenly over tasks, but it is not established above the training-free score.
-(5) We apply ActProbe to world-action models. On Cosmos3-Edge it behaves as on a VLA once the policy is re-planned; the detector shipped with the paper does not transfer to any other policy.
-(6) In a pre-registered test on the replicated scenes, a hidden-state detector and the training-free score are right on different rollouts, yet neither fusing them ($-0.6$ points) nor giving a monitor continued vision ($-1.9$, as large as with shuffled labels; a stricter reading of the plan leaves this one not judged) gave a gain of 3 points or more within a scene in the first quarter of an episode. At mid-episode both questions stay open.
-(7) In an exploratory follow-up, adding the first image to a monitor that reads only actions and proprioception did not improve it and lowered it at mid-episode (within a scene: SmolVLA $-6.4$ points, \pioh{} $-18.8$); a test of one fresh image ($+0.3$ \ci{$-1.3$}{$+2.0$}) is not judged because a control failed.
-We recommend that failure-detection papers report a task-prior baseline, a same-task metric and, where rollouts can be generated, replicated scenes, and that a monitor given a new modality be compared with the same model that sees it only at the first step.
+A failure monitor's risk score for a robot policy can be high because the task often fails, because this initial scene is hard, or because of what happens in this run. We ask what multimodal monitors add for the last source, using released data of two detectors and our own SmolVLA rollouts on LIBERO in which every initial scene is repeated five or six times (AUROC in points, 50 is chance).
+RQ1: pooled comparisons are mostly cross-task. ActProbe leads a training-free consistency score by $+9.2$ pooled but $-0.0$ among same-task rollouts; on SAFE's data, SAFE-LSTM minus STAC-Single on unseen tasks is \V{S-UNS-POOL-MEAN} pooled and \V{S-UNS-SAME-MEAN} same-task, the latter mostly from one task. In this reproduction the ranking is sensitive to the pairing.
+RQ2: within a scene two detectors err on different rollouts, yet fusing them gave a limited gain (pre-registered; \V{N-G-dfusion}). Replacing a run's score by the scores of other runs from the same initial state costs \V{A-c13-R-M4} (first quarter) and \V{A-c25-R-M4} (mid-episode) for a monitor without images, and the monitor with images does not lose more ($K=$ \V{A-c13-K}; $K$ is not a visual gain).
+RQ3: with natural inputs the full multimodal monitor is not established above the one without images (\V{N-A-13-wi-M7mM4}, \V{N-A-25-wi-M7mM4}), although swapping its frames lowers it at mid-episode (\V{N-G-swap-25}). For an outcome-controlled swap the mechanism is not judged by a rule fixed in advance: in the low-mismatch half the difference $D$ is \V{B-c25-LOWMIS-D} \ci{\Vlo{B-c25-LOWMIS-D}}{\Vhi{B-c25-LOWMIS-D}}, and donors with the opposite outcome also mismatch more; pooled over pairs $D$ is \V{B-c25-D}.
+The fusion and vision tests in the first quarter were pre-registered; the rest is exploratory and re-uses the same rollouts. Sensitivity to images is not the same as predictive gain from images.
 \end{abstract}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Introduction}
 \label{sec:intro}
 
-Vision-language-action (VLA) policies fail in ways that are hard to foresee. A runtime failure detector watches a rollout and raises an alarm before the failure, so that a supervisor can stop, retry or ask for help.
-ActProbe~\cite{actprobe} is a recent detector of this kind. It reads only the action chunks that the policy outputs: the temporal consistency error between two consecutive chunks, and the magnitude of the current chunk. A small LSTM-MLP, conditioned on an embedding of the task instruction, maps these two signals to a failure probability at each policy call. The paper reports state-of-the-art early-detection ROC-AUC on four policies.
+A robot reaches for a cup, and a runtime monitor reports a high risk of failure. The score can be high because the task often fails, because the cup stands where this policy often misses it, or because something goes wrong in this attempt. Put robot and cup back in exactly the same start and repeat: sometimes the attempt succeeds, sometimes it fails. Only the third source, which we call \emph{run-level evidence}, differs between these repeats; the first two are the \emph{task prior} and the \emph{scene difficulty}.
 
-ActProbe follows the multi-task protocol that SAFE~\cite{safe} introduced: one detector is trained on rollouts of several tasks, and one ROC-AUC is computed over all test rollouts. Earlier detectors such as STAC~\cite{stac}, FAIL-Detect~\cite{faildetect} and FIPER~\cite{fiper} are fitted and evaluated per task.
+Failure detectors for vision-language-action (VLA) policies are usually compared by one ROC-AUC over rollouts of many tasks~\cite{safe,actprobe}. We ask what such scores carry and, for monitors that read images, what the images add to run-level evidence. Table~\ref{tab:rqs} lists the three research questions with the evidence this project already had and what this report adds.
 
-A pooled ROC-AUC compares every failed rollout with every successful one. Most of these pairs come from different tasks, and tasks differ widely in failure rate (Fig.~\ref{fig:levels}). A score that only encodes ``this task is hard'' ranks most pairs correctly without looking at the rollout. This report asks how much of the reported performance is of this kind, what remains when it is removed, and whether a detector built on that analysis does better. We also test ActProbe on world-action models, which the original paper does not cover.
+The observation to explain comes from our SmolVLA rollouts at mid-episode. The full multimodal monitor M7 (actions, proprioception and images) is not above the monitor M4 that reads only actions and proprioception (M7 $-$ M4 $=$ \Vci{N-A-25-wi-M7mM4} within a scene), yet replacing M7's frames by those of another run of the same scene lowers it by \V{N-G-swap-25} \ci{\Vlo{N-G-swap-25}}{\Vhi{N-G-swap-25}}. A monitor that is sensitive to images is not thereby a better judge because of images. Our aim is neither to overturn SAFE nor to show that vision is useless.
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}L{0.29\linewidth}L{0.32\linewidth}L{0.33\linewidth}@{}}
+    \toprule
+    Question & Earlier evidence here & Added in this report \\
+    \midrule
+    RQ1: How does the evaluation (which failure--success pairs are compared) change the ranking of methods? &
+    ActProbe and SAFE-LSTM lead a training-free score pooled, not among same-task rollouts (App.~\ref{app:audit}) &
+    S: SAFE-LSTM against STAC-Single per split, per task and pair weight (Sec.~\ref{sec:rq1}) \\
+    \addlinespace
+    RQ2: How much of a score carries over to another run from the same initial state; do monitors complement each other? &
+    The scene inflates same-task scores; two detectors disagree within a scene, but fusing them gave a limited gain (App.~\ref{app:scenes},~\ref{app:comp}) &
+    A: a run's score replaced by the scores of other runs of its initial state (Sec.~\ref{sec:rq2}) \\
+    \addlinespace
+    RQ3: Can outcome cues in images be turned into extra predictive value? &
+    Continued vision is sometimes above the first image, not established above no images; a frame swap lowers M7 (App.~\ref{app:comp},~\ref{app:vision}) &
+    B: frames from a run of the same or the opposite outcome, with a mismatch check (Sec.~\ref{sec:rq3}) \\
+    \bottomrule
+  \end{tabular}
+  \caption{The three research questions. S, A and B are the analyses added in this phase; all three are exploratory.}
+  \label{tab:rqs}
+\end{table}
+
+\paragraph{Precedents.}
+Our bases of comparison are three detectors. SAFE~\cite{safe} trains a failure detector on VLA internal features from seen tasks and evaluates it on rollouts of held-out unseen tasks; its paper reports that STAC performs best on unseen tasks in \pio-FAST LIBERO. ActProbe~\cite{actprobe} predicts failure from two action-chunk signals, the temporal consistency error between consecutive chunks and the chunk magnitude, with a task-conditioned LSTM-MLP. Sentinel~\cite{stac} combines a temporal action-consistency detector (STAC) for erratic failures with a vision-language-model monitor for task-progression failures.
+Pair-level evaluation is not new. A public technical report on OpenVLA~\cite{extendsafe} decomposes pooled AUC of SAFE-style probes, split by split, into within-task and between-task pair rankings weighted by their pair counts. For LLM agents, \cite{disentangle} uses repeated runs of the same task and separates the pairs behind pooled AUROC into pairs within and across model--task units. Streaming Failure Forecasting~\cite{streaming} ranks failures with a within-task AUROC so that a score cannot gain by recognising harder tasks. A probing study of frozen VLA features~\cite{frozenvla} evaluates its probes on pairs that share task and timestep. CalVLA~\cite{calvla} pairs successful and failed observations of the same task at similar normalised elapsed times in its training objective and states that this pairing does not match physical states.
+Work that appeared after mid-November 2026 is described in App.~\ref{app:related}.
+We therefore claim no new metric and no priority. What this project adds is a set of controls, chiefly replicated initial states, and a statement of what each comparison can and cannot exclude.
 
 \paragraph{Contributions.}
-(i) A reproduction of ActProbe from its released code and data (Sec.~\ref{sec:repro}).
-(ii) An audit of the pooled metric on ActProbe's and SAFE's own data (Sec.~\ref{sec:audit}).
-(iii) A replicated-scene study that separates scene difficulty from run-level evidence (Sec.~\ref{sec:scenes}).
-(iv) LEVELS, a factorised detector, with positive and negative results (Sec.~\ref{sec:method}).
-(v) ActProbe on world-action models against VLAs under one protocol (Sec.~\ref{sec:wam}).
-(vi) A pre-registered test of whether a hidden-state detector (through score fusion) or continued vision complements the action stream within a scene (Sec.~\ref{sec:comp}), and an exploratory follow-up on what vision adds beyond actions (App.~\ref{app:vision}).
+(i) RQ1: on SAFE's data, the pooled difference between SAFE-LSTM and STAC-Single split into same-task and cross-task parts per split and task, with both a rollout-level and a task-level interval (control: same-task pairs).
+(ii) RQ2: score replacement between runs of one initial state for three LSTM monitors, with a start control and two comparators (control: replicated initial states).
+(iii) RQ3: an outcome-controlled frame swap on a frozen multimodal monitor, read next to the natural-input gain and a mismatch check (control: frames from the same scene with the outcome of the donor run assigned).
+Which analyses were fixed before their numbers is stated in Sec.~\ref{sec:design}.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Study design}
+\label{sec:design}
+
+\paragraph{Data.}
+\emph{Released data.} ActProbe's official repository (commit \texttt{bcdd52d}) with its per-call features, partitions and 27 checkpoints in five settings: \pio~\cite{pi0} and OpenVLA~\cite{openvla} on LIBERO~\cite{libero}, and GR00T~\cite{groot} and \pioh~\cite{pi05} (single- and multi-stage tasks) on RoboCasa~\cite{robocasa}. SAFE's released \pio-FAST~\cite{fast} rollouts on the ten LIBERO-10 tasks with SAFE's three splits of 7 seen and 3 unseen tasks, its training script and metric function.
+\emph{Own rollouts} (simulation). SmolVLA~\cite{smolvla} on the ten long-horizon LIBERO tasks: 3{,}000 runs from 500 initial scenes, each started from an exactly restored simulator state with different noise seeds. Pairs are built from the exact-replicate set, 2{,}750 runs with 902 failures in 500 scenes: 250 scenes have five runs and 250 have six. A second policy, \pioh, has 1{,}500 runs of the same 500 scenes, three per scene. Further rollouts used by the earlier phases (displaced objects, a weak \pio{} checkpoint, world-action models) are described in Apps.~\ref{app:scenes} and~\ref{app:wam}.
+
+\paragraph{Monitors.}
+The \emph{lookup table} assigns to every rollout the failure rate of its task in the training split; it never observes a rollout. \emph{STAC-Single} is the training-free temporal consistency error of consecutive action chunks, the action-consistency score of Sentinel~\cite{stac} as implemented in SAFE's code. \emph{SAFE-LSTM}~\cite{safe} reads the policy's hidden states; \emph{ActProbe}~\cite{actprobe} reads its two action-chunk signals. Three LSTM monitors read, at each policy call, the executed action chunk (A), the proprioception (P) and frozen DINOv3 ViT-B/16~\cite{dinov3} pooled features of the agent and wrist images: \emph{M4} $=$ A$+$P; \emph{M6} $=$ A$+$P$+$V$_0$, where V$_0$ is the image of the first call and the second image slot repeats it; \emph{M7} $=$ A$+$P$+$V$_0$$+$V$_t$, where V$_t$ is the current image. M6 and M7 have identical architecture and parameter count and are trained separately. We call M6 $-$ M4 the \emph{first image}, M7 $-$ M6 \emph{continued vision} and M7 $-$ M4 \emph{total vision}.
+
+\paragraph{Pairings.}
+An AUROC is the mean over failure--success pairs of $h(s_f,s_s)$, which is 1 if the failure scores higher, $\tfrac12$ for a tie and 0 otherwise. The analyses differ in which pairs enter:
+\emph{pooled}, all pairs of an evaluation set;
+\emph{same-task}, failure and success of one task;
+\emph{cross-task}, the other pooled pairs;
+\emph{cross-scene}, one task and test fold, different initial scenes;
+\emph{within-scene}, two runs of one initial scene.
+With $w$ the share of same-task pairs and $\Delta$ a difference between two detectors on the same pairs,
+\begin{equation}
+\Delta_{\mathrm{pool}} = w\,\Delta_{\mathrm{same}} + (1-w)\,\Delta_{\mathrm{cross}}.
+\label{eq:identity}
+\end{equation}
+This is an accounting identity, not a causal share of a task prior.
+
+\paragraph{Scoring.}
+A rollout's score is the running maximum of the monitor output over the first $c$ policy calls. We use $c=13$ (130 environment steps, the first quarter of an episode) and $c=25$ (250 steps, mid-episode). Only runs still running at the cutoff enter. Scores are those of the test fold, with five scene-disjoint folds, and the LSTM monitors are means of three training seeds. On SAFE's data the score is the running maximum within the shortest rollout of each task, as in SAFE's evaluation; each split is computed separately and the three splits are averaged.
+
+\paragraph{Eligibility and outcome mix.}
+A run is eligible at cutoff $c$ if it belongs to the exact-replicate set and is still running at call $c$; failures run to the end of the episode, so at $c=25$ some successes have already finished. In the replicate set 68 scenes have only failures, 244 only successes and 188 both outcomes; among the runs eligible at $c=25$ the counts are 105, 129 and 151, and 115 scenes have no eligible run. Within-scene pairs therefore come only from scenes with both outcomes, while cross-scene pairs also use scenes with one outcome.
+
+\paragraph{What each control can exclude.}
+Same-task pairs remove the task prior by construction, but not the difficulty of the scene. Within-scene pairs remove both, so only differences between runs from one restored simulator state remain; the runs still share the scene, and physical states diverge after the start. Score replacement (A) keeps the scene and the monitor and asks whether the run's own score is needed. The outcome-controlled swap (B) keeps the receiver's actions, proprioception and model and changes only which run's frames are shown and the outcome of that run. None of these controls says when a failure happens, because the label is the final outcome.
+
+\paragraph{Statistics and reading words.}
+AUROCs and their differences are given in points (AUROC $\times 100$; 50 is chance). Intervals are 95\,\% percentile bootstraps with 2{,}000 resamples of whole scenes within task; a cross-scene pair is weighted by the product of its two scenes' counts, and every difference is computed on the same resamples. On SAFE's data rollouts are resampled within task and outcome with the tasks fixed; we also give the task-level interval of the earlier audit. A difference is \emph{positive} (or \emph{above zero}) if its lower bound is above 0, \emph{negative} (\emph{lower}) if its upper bound is below 0, and otherwise \emph{cannot be distinguished from zero}; it is \emph{near zero} only if the whole interval lies within $\pm3$ points. For the pre-registered comparisons the practical threshold is $\delta=3$ points: an interval above zero supports a gain; one that contains zero and reaches $\delta$ is ``not enough evidence''; one whose upper end is below $\delta$, with all checks passed, reads ``the gain is limited (below $\delta$)''; a failed check leaves the comparison not judged. App.~\ref{app:rules} gives the reading tables of every analysis.
+
+\paragraph{Status.}
+Table~\ref{tab:status} gives the status of each analysis. All analyses added in this phase (S, A, B) were proposed after the earlier results had been seen and re-use the same rollouts: they are exploratory and not an independent validation.
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}L{0.37\linewidth}L{0.40\linewidth}l@{}}
+    \toprule
+    Status & Analyses & Where \\
+    \midrule
+    Pre-registered primary (phase 1) & $\Delta$Fusion and $\Delta$Vision, first quarter, $\delta=3$ & \ref{sec:rq2}, \ref{sec:rq3} \\
+    Pre-registered secondary (phase 1) & Random visual swap & \ref{sec:rq3} \\
+    Exploratory, fixed in a dated addendum before its numbers (phase 2) & Vision by pairing; one-update comparison; second policy \pioh & \ref{sec:rq3}, App.~\ref{app:vision} \\
+    Exploratory, fixed in the v3 specification before its numbers & S, A, B and their listed sensitivities & \ref{sec:rq1}--\ref{sec:rq3}, App.~\ref{app:v3} \\
+    Not pre-specified, descriptive & Rows so marked (e.g.\ task-level interval of S, cutoff differences, per-pair signs of $D$) & where used \\
+    \bottomrule
+  \end{tabular}
+  \caption{Status of each analysis. The earlier audit of ActProbe and SAFE, the replicated-scene study, LEVELS and the world-action-model study (Apps.~\ref{app:audit}--\ref{app:levels},~\ref{app:wam}) keep the wording of the previous report.}
+  \label{tab:status}
+\end{table}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{RQ1: the evaluation changes the ranking}
+\label{sec:rq1}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig/fig_v3_safe.pdf}
+  \caption{RQ1 on SAFE's data (exploratory, fixed in the v3 specification before its numbers). (a) Seen and (b) unseen tasks: $\Delta=$ SAFE-LSTM $-$ STAC-Single in AUROC points for each SAFE split and the mean of the three, on pooled and on same-task pairs; error bars are 95\,\% intervals with rollouts resampled within task and outcome and the tasks fixed. Pairs per split 0/1/2: seen pooled \Vnp{S-SEEN-POOL-S0}/\Vnp{S-SEEN-POOL-S1}/\Vnp{S-SEEN-POOL-S2}, seen same-task \Vnp{S-SEEN-SAME-S0}/\Vnp{S-SEEN-SAME-S1}/\Vnp{S-SEEN-SAME-S2}; unseen pooled \Vnp{S-UNS-POOL-S0}/\Vnp{S-UNS-POOL-S1}/\Vnp{S-UNS-POOL-S2}, unseen same-task \Vnp{S-UNS-SAME-S0}/\Vnp{S-UNS-SAME-S1}/\Vnp{S-UNS-SAME-S2}. (c) Which tasks make up the unseen same-task pairs of each split (T5 $=$ SAFE task 5, dark; numbers are pairs; ``one outcome'': task 8 fails in all rollouts and has no same-task pair), with the same-task $\Delta$ of the split at the right. Policy \pio-FAST, LIBERO-10; score: running maximum within the shortest rollout of each task.}
+  \label{fig:safe}
+\end{figure*}
+
+\paragraph{ActProbe on its released data.}
+The earlier audit (App.~\ref{app:audit}) found that on seen tasks 84--97\,\% of the failure--success pairs behind ActProbe's pooled metric compare different tasks. A lookup table of per-task failure rates, which never observes a rollout, is within 3.6 points of ActProbe in four of five settings; ActProbe is established above it only on GR00T ($+3.4$) and OpenVLA ($+7.2$). Against the training-free STAC-Single, ActProbe is ahead in seven of nine cells of the published table on the pooled metric (mean $+9.2$) and in three of nine among same-task rollouts that are still running (mean $-0.0$). Only two same-task differences are established, a lead on OpenVLA seen tasks ($+14.6$) and a deficit on \pioh{} single-stage unseen tasks ($-5.8$); we call this ``no consistent advantage'', not ``equal''.
+
+\paragraph{SAFE's data, split by split.}
+Analysis S repeats the comparison for SAFE-LSTM and STAC-Single on SAFE's \pio-FAST data and splits each difference by Eq.~\eqref{eq:identity} (Fig.~\ref{fig:safe}). On seen tasks $\Delta$ is \Vci{S-SEEN-POOL-MEAN} pooled, \Vci{S-SEEN-SAME-MEAN} on same-task pairs and \Vci{S-SEEN-CROSS-MEAN} on cross-task pairs, with a same-task share $w=$ \V{S-SEEN-W-MEAN}. On unseen tasks $\Delta$ is \Vci{S-UNS-POOL-MEAN} pooled, \Vci{S-UNS-SAME-MEAN} same-task and \Vci{S-UNS-CROSS-MEAN} cross-task, with $w=$ \V{S-UNS-W-MEAN}. The identity holds in every split (largest residual \V{P-S-IDENTITY-MAXRESID}).
+
+The negative unseen same-task difference comes mostly from one task. SAFE task 5 is unseen in splits 0 and 1; in split 1 it makes up \V{S-UNS-T5-SHARE-S1} of the same-task pairs, and that split's same-task $\Delta$ is \Vci{S-UNS-SAME-S1}. With task 5 left out of every split, the mean same-task $\Delta$ is \V{S-UNS-SAME-LOTO-T5} (a point estimate only); leaving out any other unseen task gives values from \V{S-UNS-SAME-LOTO-MIN} to \V{S-UNS-SAME-LOTO-MAX}. Task 5 also has the shortest scoring window; the data cannot say why it behaves this way.
+The two kinds of interval answer different questions. The rollout-level interval, with the tasks fixed, gives \Vci{S-UNS-SAME-MEAN} for the unseen same-task $\Delta$: for these tasks, another draw of rollouts. The task-level interval of the earlier audit (not pre-specified, descriptive) treats tasks as sampled and gives \ci{\Vlo{S-UNS-SAME-MEAN-TASKBOOT}}{\Vhi{S-UNS-SAME-MEAN-TASKBOOT}}, which contains zero.
+Two sensitivities keep the direction: task-equal weighting gives \Vci{S-UNS-MACRO-MEAN} for the unseen same-task $\Delta$, and a common window of the first 29 calls gives \Vci{S-UNS-F29-POOL-MEAN} pooled and \Vci{S-UNS-F29-SAME-MEAN} same-task.
+
+\paragraph{The STAC-Single gap is explained.}
+Our STAC-Single scores \V{S-STAC-RAW-SEEN} / \V{S-STAC-RAW-UNS} pooled (seen / unseen) where SAFE publishes \V{S-STAC-PAPER-SEEN} / \V{S-STAC-PAPER-UNS}. The implementation matches SAFE's code; the table-building code of SAFE's repository also selects the running mean of the per-call score, and that variant reproduces the published values (\V{S-STAC-RMEAN-SEEN} / \V{S-STAC-RMEAN-UNS}). We keep the per-call score, as fixed in the specification. A decomposition with the running-mean variant is not pre-specified and supports no conclusion (App.~\ref{app:v3}).
+
+\paragraph{What can be said.}
+In this project's reproduction, the ranking of SAFE-LSTM and STAC-Single is sensitive to the pairing: SAFE-LSTM is ahead on pooled pairs in both sets, while on same-task pairs the seen difference cannot be distinguished from zero and the unseen one is negative with the tasks fixed, carried mostly by one task. We do not claim that SAFE is wrong or overturned, that cross-task performance must come from task identity, or anything about SAFE's real-robot or alarm-time results.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{RQ2: what carries over to another run}
+\label{sec:rq2}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig/fig_v3_replacement.pdf}
+  \caption{RQ2, analysis A (exploratory, fixed in the v3 specification before its numbers). (a) One real pair: task KITCHEN\_SCENE3, initial states 39 and 7, test fold 0, $c=13$, M4 with training seed 0. Each row is a run of its initial state, labelled by its noise seed (ns) and M4 score; cross: failure, open circle: success, grey: run excluded from the exact-replicate set. $i$ is the failed run and $j$ the successful run being compared; $k$ and $l$ are the other eligible runs of the two initial states. The black arrow is the Own comparison $h(s_i,s_j)$; the 16 thin lines are the donor pairs $(k,l)$, of which 12 rank the $k$ run above the $l$ run, so Peer $=12/16$ for this seed. (b) $c=13$: \Vnp{A-c13-K} pairs / \Vns{A-c13-K} scenes / \Vnt{A-c13-K} tasks; (c) $c=25$: \Vnp{A-c25-K} / \Vns{A-c25-K} / \Vnt{A-c25-K}. Own (diamond) and Peer (circle) of M4, M6 and M7 in AUROC points with 95\,\% intervals; $R=$ Own $-$ Peer under each monitor, $K=R(\text{M7})-R(\text{M4})$ under each panel. $K$ is not a visual gain. SmolVLA, LIBERO-10; score: running maximum over calls $0..c{-}1$; test-fold scores, mean of three training seeds; intervals from 2{,}000 resamples of scenes within task.}
+  \label{fig:replacement}
+\end{figure*}
+
+\paragraph{Earlier evidence.}
+Replicated scenes showed that the scene inflates the same-task metric: for STAC-Single the AUROC falls from 70.9 over all same-task pairs to \V{P2:G-stac-13} inside one scene in the first quarter, and from 84.3 to \V{P2:G-stac-25} at mid-episode (App.~\ref{app:scenes}). Inside a scene the detectors are still above chance (STAC-Single \Vci{P2:G-stac-13} in the first quarter). Within a scene, STAC-Single and SAFE-LSTM disagree on 38.6\,\% of the pairs against 29.4\,\% between two training seeds of SAFE-LSTM, yet their equal-weight fusion minus STAC-Single is $\Delta$Fusion $=$ \Vci{N-G-dfusion} (pre-registered primary): \emph{the gain is limited (below $\delta$)}. At mid-episode the difference is $+1.6$ \ci{$-0.2$}{$+3.3$}: not enough evidence (App.~\ref{app:comp}).
+
+\paragraph{Analysis A: score replacement (exploratory).}
+If a monitor ranks failure $i$ above success $j$ from two different initial states, is it the score of the run itself that does so, or would any run of those initial states do? For a cross-scene pair $(i,j)$ let $K_i$ and $L_j$ be the other eligible runs of the initial states of $i$ and $j$, taken regardless of their outcomes; the labels of $i$ and $j$ are not changed. Then
+\begin{equation}
+\begin{aligned}
+\mathrm{Own} &= h(s_i,s_j), \quad
+\mathrm{Peer} = \tfrac{1}{|K_i||L_j|}\textstyle\sum_{k\in K_i}\sum_{l\in L_j} h(s_k,s_l),\\
+R &= \mathrm{Own}-\mathrm{Peer}, \qquad K = R(\text{M7})-R(\text{M4}),
+\end{aligned}
+\label{eq:a}
+\end{equation}
+each averaged over pairs. $R$ is the loss when a run's score is replaced by the scores of other runs from the same initial state, and Fig.~\ref{fig:replacement}a shows one pair. The population is all cross-scene pairs of one task and test fold whose two initial states have at least two eligible runs each, scenes with one outcome included: \Vnp{A-c13-K} pairs, \Vns{A-c13-K} scenes and \Vnt{A-c13-K} tasks at $c=13$ (the main cutoff) and \Vnp{A-c25-K} / \Vns{A-c25-K} / \Vnt{A-c25-K} at $c=25$ (the sensitivity cutoff; attrition in App.~\ref{app:v3}).
+
+\paragraph{Results.}
+At $c=13$, M4 has Own \Vci{A-c13-OWN-M4} and Peer \Vci{A-c13-PEER-M4}; at $c=25$ Own \Vci{A-c25-OWN-M4} and Peer \Vci{A-c25-PEER-M4}. $R$ is positive for all three monitors at both cutoffs: at $c=13$ it is \Vci{A-c13-R-M4} for M4, \Vci{A-c13-R-M6} for M6 and \Vci{A-c13-R-M7} for M7; at $c=25$ it is \Vci{A-c25-R-M4}, \Vci{A-c25-R-M6} and \Vci{A-c25-R-M7}. The main contrast is $K=$ \Vci{A-c13-K} at $c=13$, negative and near zero, and \Vci{A-c25-K} at $c=25$, which cannot be distinguished from zero. Because $K$ can also move with a monitor's Peer, it is read next to the levels: on the same pairs Own(M7) $-$ Own(M4) is \Vci{A-c13-OWN7m4} and Peer(M7) $-$ Peer(M4) is \Vci{A-c13-PEER7m4} at $c=13$.
+At the start control $c=1$, which uses only the score of the first call and was never used to choose a cutoff, $K$ is \Vci{A-c1-K}. Two comparators on the same pairs also lose: $R$ is \Vci{A-c13-R-SAFE} for SAFE-LSTM and \Vci{A-c13-R-STAC} for STAC-Single at $c=13$. Leaving out one task at a time, $K$ at $c=13$ is negative in \V{A-c13-K-LOTO-NNEG} of 10 versions (point estimates \V{A-c13-K-LOTO-MIN} to \V{A-c13-K-LOTO-MAX}); at $c=25$ it is negative in \V{A-c25-K-LOTO-NNEG} and cannot be distinguished from zero in \V{A-c25-K-LOTO-NIND}.
+
+\paragraph{Reading.}
+We apply the reading table of the specification (App.~\ref{app:rules}) mechanically. Its first row (Peer's lower bound above 50 and $R$ within $\pm3$) holds only for M6 at $c=13$ (Peer \Vci{A-c13-PEER-M6}): for M6 at the first quarter, most of this cross-scene ordering is retained when the run's score is replaced, and the interval excludes a loss above \Vhi{A-c13-R-M6} points. At $c=25$ the second row applies ($R$ positive, $K$ not distinguishable from zero): the score of the run itself has value, but this cannot be attributed to the extra images. The negative $K$ at $c=13$ matches no row and is only described: on these pairs M7 loses less than M4 when the run's score is replaced, while its Own is lower than M4's. This does not support ``M7 depends less on the run'', and $K$ at $c=25$ is not ``equal''.
+Three limits apply. Other runs of an initial state share the scene and the structure of common noise seeds, so a positive $R$ does not mean that the monitor sees the failure; it may also come from the random actions of the first calls. $K$ is never a visual gain or loss. A difference between the cutoffs was not pre-specified (App.~\ref{app:v3}).
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{RQ3: outcome cues in images and predictive value}
+\label{sec:rq3}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig/fig_v3_visual.pdf}
+  \caption{RQ3. (a) Natural input, within a scene: first image (M6 $-$ M4), continued vision (M7 $-$ M6) and total vision (M7 $-$ M4); $c=13$: \Vnp{N-A-13-wi-M7mM4} pairs / \Vns{N-A-13-wi-M7mM4} scenes, $c=25$: \Vnp{N-A-25-wi-M7mM4} / \Vns{N-A-25-wi-M7mM4}, \Vnt{N-A-13-wi-M7mM4} tasks; M7 $-$ M6 at $c=13$ is the pre-registered $\Delta$Vision, the other rows are exploratory (phase-2 addendum). (b)--(d) Analysis B on M7 (exploratory, fixed in the v3 specification). By the rule fixed in advance the mechanism is not judged at $c=25$: in the low-mismatch half the interval of $D$ contains 0, and the Reversed donors also differ more from the receiver in actions and proprioception. (b) Original, Matched, Reversed and Shared; $c=13$: \Vnp{B-c13-D} pairs / \Vns{B-c13-D} scenes, $c=25$: \Vnp{B-c25-D} / \Vns{B-c25-D}, \Vnt{B-c25-D} tasks; $\dagger$: built with the true outcomes, an artificial contrast and not deployable. (c) Standardised action and proprioception distance between receiver and donor, Matched against Reversed, same pairs as (b). (d) $D=$ Matched $-$ Reversed for all B pairs (the ``all'' rows use the pairs of (b)) and for the low-mismatch half ($c=13$: \Vnp{B-c13-LOWMIS-D} / \Vns{B-c13-LOWMIS-D}, $c=25$: \Vnp{B-c25-LOWMIS-D} / \Vns{B-c25-LOWMIS-D}). Grey band: $\pm3$ points. SmolVLA, LIBERO-10; score: running maximum over calls $0..c{-}1$; mean of three training seeds; intervals from 2{,}000 resamples of scenes within task. Whether images help is read only from (a).}
+  \label{fig:visual}
+\end{figure*}
+
+\subsection{Natural input}
+The pre-registered primary comparison is continued vision in the first quarter: $\Delta$Vision $=$ M7 $-$ M6 $=$ \Vci{N-G-dvision} within a scene, which reads \emph{the gain is limited (below $\delta$)} for the pre-registered LSTM only; under a stricter reading, in which inconsistent directions fail a check, it is not judged. With shuffled training labels M7 $-$ M6 is \Vci{P2:G-negctl}, as large as $\Delta$Vision.
+The exploratory comparisons by pairing (Fig.~\ref{fig:visual}a) tell the same story at both cutoffs. Within a scene, the first image gives \Vci{N-A-13-wi-M6mM4} at $c=13$ and \Vci{N-A-25-wi-M6mM4} at $c=25$; continued vision \Vci{N-A-13-wi-M7mM6} and \Vci{N-A-25-wi-M7mM6}; total vision \Vci{N-A-13-wi-M7mM4} and \Vci{N-A-25-wi-M7mM4}. Across scenes at mid-episode, continued vision is positive (\Vci{N-A-25-cr-M7mM6}), but this is a gain over an M6 that the first image had lowered (M6 $-$ M4 $=$ \Vci{N-A-25-cr-M6mM4}); total vision across scenes is negative at both cutoffs (\Vci{N-A-13-cr-M7mM4}, \Vci{N-A-25-cr-M7mM4}). No monitor with image features is established above M4. Continued vision costs \V{P2:G-cost-M7}\,ms per 25 calls on an RTX 3090, against \V{P2:G-cost-M6} for M6 and \V{P2:G-cost-M4} for M4, almost all of it image encoding.
+
+\subsection{The monitor is nevertheless sensitive to its frames}
+In the pre-registered secondary analysis, M7's images of calls $1..c{-}1$ were replaced by those of a randomly chosen other run of the same scene. Its within-scene AUROC changed by \Vci{N-G-swap-13} in the first quarter and by \Vci{N-G-swap-25} at mid-episode. M7's score thus depends on its current frames at mid-episode. This does not show a predictive gain: the swap moves M7 away from inputs it was trained on, so a drop can come from frames that no longer fit the run as well as from outcome cues, and the natural-input total vision above, which is what a user would get, is not established.
+
+\subsection{Analysis B: outcome-controlled swap (exploratory)}
+Analysis B asks whether the drop depends on the \emph{outcome} of the run that donates the frames. The receiver keeps its actions, proprioception, first image and the frame of call 0; only the frames of calls $1..c{-}1$ (both views) come from another run of the same scene. The model is the frozen M7 checkpoint of the receiver's test fold, and no model is retrained. Let $s(x,y)$ be the score of run $x$ with the frames of run $y$, let $F$ and $S$ be a failure and a success of one scene, and $F'$ and $S'$ another failure and another success of that scene. Then Original $=h(s(F,F),s(S,S))$ and
+\begin{equation}
+\begin{aligned}
+\mathrm{Matched} &= h\big(s(F,F'),\,s(S,S')\big),\\
+\mathrm{Reversed} &= h\big(s(F,S'),\,s(S,F')\big),\\
+D &= \mathrm{Matched}-\mathrm{Reversed};
+\end{aligned}
+\label{eq:b}
+\end{equation}
+Shared averages the two rankings in which $F$ and $S$ see the same donor frames. Each pair $(F,S)$ is averaged over all its $(F',S')$, then over pairs and training seeds. Matched and Reversed use the same two donor sequences and differ only in their assignment; both are built with the true outcomes, an artificial contrast and not deployable scores. The population is scenes with at least two eligible failures and two eligible successes: \Vnp{B-c25-D} pairs / \Vns{B-c25-D} scenes / \Vnt{B-c25-D} tasks at $c=25$ and \Vnp{B-c13-D} / \Vns{B-c13-D} / \Vnt{B-c13-D} at $c=13$; one task has no such scene and is excluded. We chose $c=25$ as the diagnostic focus after the earlier swap result had been seen; $c=13$ is shown in full.
+The checks pass: the recomputed natural scores reproduce the stored ones (largest difference \V{P-B-REPRO-MAXDIFF}), and M6, which does not read the current frames, gives $D$ exactly \V{B-c25-M6-D} under the same wiring. A mismatch check measures the standardised distance of actions (A) and proprioception (P) between receiver and donor over calls $1..c{-}1$; a low-mismatch half keeps the four-run combinations whose A and P differences between the two conditions are at most the median.
+
+\begin{table}[t]
+  \centering
+  \small
+  \setlength{\tabcolsep}{3pt}
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    M7, analysis B & $c=25$ (focus) & $c=13$ \\
+    \midrule
+    Pairs / scenes / tasks & \Vnp{B-c25-D} / \Vns{B-c25-D} / \Vnt{B-c25-D} & \Vnp{B-c13-D} / \Vns{B-c13-D} / \Vnt{B-c13-D} \\
+    Original (natural input) & \Vci{B-c25-ORIG} & \Vci{B-c13-ORIG} \\
+    Matched$^\dagger$ & \Vci{B-c25-MATCH} & \Vci{B-c13-MATCH} \\
+    Reversed$^\dagger$ & \Vci{B-c25-REV} & \Vci{B-c13-REV} \\
+    Shared$^\dagger$ & \Vci{B-c25-SHARED} & \Vci{B-c13-SHARED} \\
+    $D=$ Matched $-$ Reversed, all pairs$^\dagger$ & \Vci{B-c25-D} & \Vci{B-c13-D} \\
+    \midrule
+    Action distance, Reversed $-$ Matched & \Vci{B-c25-MIS-A-DIFF} & \Vci{B-c13-MIS-A-DIFF} \\
+    Proprioception distance, Rev.\ $-$ Matched & \Vci{B-c25-MIS-P-DIFF} & \Vci{B-c13-MIS-P-DIFF} \\
+    $D$, low-mismatch half$^\dagger$ & \Vci{B-c25-LOWMIS-D} & \Vci{B-c13-LOWMIS-D} \\
+    \quad pairs / scenes & \Vnp{B-c25-LOWMIS-D} / \Vns{B-c25-LOWMIS-D} & \Vnp{B-c13-LOWMIS-D} / \Vns{B-c13-LOWMIS-D} \\
+    \midrule
+    Natural input M7 $-$ M4, same pairs & \Vci{B-c25-NAT-M7m4} & \Vci{B-c13-NAT-M7m4} \\
+    Random swap (phase 1), same pairs & \Vci{B-c25-P1SWAP} & \Vci{B-c13-P1SWAP} \\
+    \bottomrule
+  \end{tabular}}
+  \caption{Analysis B (exploratory; mechanism not judged at $c=25$ by the rule fixed in advance). AUROC points with 95\,\% intervals; distances are standardised squared differences, not AUROCs. $^\dagger$Built with the true outcomes: an artificial contrast, not deployable, no causal claim.}
+  \label{tab:b}
+\end{table}
+
+\paragraph{Formal reading first.}
+By the rule fixed in advance the mechanism is \emph{not judged} at $c=25$. The row that would support an outcome signal in the donor frames requires $D$ to stay above zero in the low-mismatch half, and there its interval contains zero; the Reversed donors also differ more from the receiver in actions and in proprioception, both differences with intervals above zero, so a different degree of mismatch is a listed alternative explanation. The rule's last row therefore applies: report direction, uncertainty and exceptions, and do not call an indistinguishable difference equivalent. At $c=13$ the same row applies.
+
+\paragraph{Numbers (Table~\ref{tab:b}, Fig.~\ref{fig:visual}b--d).}
+With that reading, at $c=25$ Matched is \V{B-c25-MATCH} and Reversed \V{B-c25-REV}, and $D$ pooled over pairs is \Vci{B-c25-D}; in the low-mismatch half it is \Vci{B-c25-LOWMIS-D}. Original $-$ Matched is \Vci{B-c25-OmM}, which cannot be distinguished from zero; this does not make them the same. Original $-$ Reversed is \Vci{B-c25-OmR}, which only describes that Reversed is lower. Shared, in which failure and success see the same donor frames, is \Vci{B-c25-SHARED}. At $c=13$, $D$ is \Vci{B-c13-D}. On the same pairs the natural-input M7 $-$ M4 is \Vci{B-c25-NAT-M7m4} at $c=25$, and the phase-1 random swap is \Vci{B-c25-P1SWAP}.
+The pooled $D$ at $c=25$ is not carried by one task or seed: leaving out one task gives \V{B-c25-D-LOTO-MIN} to \V{B-c25-D-LOTO-MAX}, the three training seeds give \V{B-c25-D-TS0}, \V{B-c25-D-TS1} and \V{B-c25-D-TS2}, and task-equal weighting gives \Vci{B-c25-D-TASKEQ}. It is a pooled value, not a property of each pair: per pair (not pre-specified) \V{B-c25-D-NPAIRS-POS} pairs are positive, \V{B-c25-D-NPAIRS-ZERO} zero and \V{B-c25-D-NPAIRS-NEG} negative (App.~\ref{app:v3}).
+The low-mismatch half does not simply remove mismatch from the same pairs. Its selection changes which pairs are compared: Original there is \Vci{B-c25-LOWMIS-ORIG} against \V{B-c25-ORIG} on all B pairs. The action distance difference that remains is still above zero (\Vci{B-c25-LOWMIS-MIS-A-DIFF}), and the check cannot rule out other kinds of mismatch, such as task progress or object positions.
+The B population also differs from the full within-scene population: it favours scenes with both outcomes in larger numbers and excludes one task, so on the B pairs M4 scores \Vci{B-c25-NAT-M4} and the phase-1 swap is \V{B-c25-P1SWAP} rather than \V{N-G-swap-25}. Whole-population numbers do not carry over to this subset.
+
+\paragraph{What cannot be said.}
+B makes no causal claim. It does not show that the monitor sees, recognises or detects the failure in the image, and no monitor reaches the Matched or Reversed AUROCs. Whether images help in use is answered only by the natural-input M7 $-$ M4, which is not established at either cutoff.
+
+\subsection{A second policy and one update}
+On \pioh{} (monitors retrained on its rollouts; cutoffs aligned by environment steps), five of six natural-input differences have SmolVLA's direction with overlapping intervals; at 250 steps the first image (\Vci{N-F-50-M6mM4}) and total vision (\Vci{N-F-50-M7mM4}) are lower, and at 130 steps none can be distinguished from zero (total vision \Vci{N-F-26-M7mM4}). With intervals much wider than SmolVLA's, ``replicates'' means only that no contradiction was seen. Analysis B cannot be run on \pioh: a scene has at most \V{P-PI05-MAXREP} runs, so \V{P-PI05-B-SCENES} scenes have two failures and two successes. A monitor that sees one fresh frame at the scoring call gives $\Delta$Update $=$ \Vci{N-D-main}: \emph{not judged (a control failed)}, and not used as evidence (App.~\ref{app:vision}).
+
+\subsection{Reading A and B together}
+Table~\ref{tab:ab} lists which comparison answers which question. A and B have different populations: A compares cross-scene pairs of one task and keeps scenes with one outcome, B stays within scenes with at least two failures and two successes. Their numbers are never added, subtracted or turned into percentages of information. Neither says when a failure happens, since the label is the final outcome, and two cutoffs do not establish a change over time.
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{2.5pt}
+  \begin{tabular}{@{}L{0.22\linewidth}L{0.18\linewidth}L{0.29\linewidth}L{0.24\linewidth}@{}}
+    \toprule
+    Question & Comparison & Result here & Limit of the reading \\
+    \midrule
+    Does replacing the run's score cost anything? & A: $R=$ Own $-$ Peer & Positive for M4, M6, M7 at both cutoffs (M4: \V{A-c13-R-M4}, \V{A-c25-R-M4}) & Dependence on the run, from any input \\
+    \addlinespace
+    Does the monitor with images depend more on the run? & A: $K=R(\text{M7})-R(\text{M4})$ & \V{A-c13-K} at $c=13$ (negative), \V{A-c25-K} at $c=25$ (not distinguishable) & May also reflect M7's lower Peer; read the levels \\
+    \addlinespace
+    Does the outcome of the donor frames change the ranking? & B: $D=$ Matched $-$ Reversed & Not judged at $c=25$ (low-mismatch half \V{B-c25-LOWMIS-D}); pooled \V{B-c25-D}, artificial contrast & Diagnoses the model; read with the mismatch check \\
+    \addlinespace
+    Do images help in use? & Natural M7 $-$ M4; M7 $-$ M6 as supplement & Not distinguishable at either cutoff (\V{N-A-13-wi-M7mM4}, \V{N-A-25-wi-M7mM4}) & Not replaceable by $K$, $D$ or a swap drop \\
+    \bottomrule
+  \end{tabular}
+  \caption{Reading A and B together (specification, Sec.~7). SmolVLA; AUROC points. A and B have different populations.}
+  \label{tab:ab}
+\end{table}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Limitations and conclusion}
+\label{sec:conclusion}
+
+\paragraph{Limitations.}
+All own experiments are in simulation, on LIBERO, with scenes that can be reset exactly; no real robot was used. RQ2 and RQ3 rest on one policy, SmolVLA, with a second policy of low power, and the monitors see frozen pooled image features sampled at policy calls, for at most 25 calls. The label is the final outcome, not the time of failure. RQ1 uses one setting of SAFE with ten tasks, and its same-task result depends on one task. The B contrast uses true outcomes and is confounded with the degree of mismatch. Everything added in this phase is exploratory and re-uses rollouts on which earlier results had been seen. One GPU of our server was found faulty during the project; every rollout and training that had run on it was re-run on a healthy GPU before the numbers in this report were computed. Limitations of the earlier studies are in the appendices.
+
+\paragraph{Conclusion.}
+\emph{RQ1.} Pooled comparisons of failure detectors are mostly cross-task, and in this project's reproduction the ranking of SAFE-LSTM and STAC-Single is sensitive to the pairing. On unseen tasks the same-task difference is negative with the tasks fixed but carried mostly by one task, and the task-level interval contains zero.
+\emph{RQ2.} Replacing a run's score by those of other runs from its initial state costs every monitor something, so the score of the run itself has value. The monitor with images does not lose more, and this value cannot be attributed to the images.
+\emph{RQ3.} M7 is sensitive to its frames at mid-episode. Whether the outcome of the run that supplies the frames changes its ranking is, by the rule fixed in advance, not judged: the low-mismatch half does not separate $D$ from zero, and donors with the opposite outcome also fit the receiver's actions and proprioception less well. With natural inputs, images are not established to add predictive value beyond actions and proprioception: sensitivity to images is not the same as predictive gain from images.
+
+\paragraph{Recommendations for evaluations.}
+(1) Next to every pooled number, report a task-prior baseline and a same-task metric. (2) Where rollouts can be generated, replicate initial states and report the within-scene part. (3) When a modality is added to a monitor, compare with the same model that sees it only at the first step, and report the natural-input gain next to any swap sensitivity, together with a mismatch check.
+
+\paragraph{Code.} Code, result tables and the experiment ledger: \url{https://github.com/gclinian/actprobe-revisited}.
+
+\paragraph{Statement on AI assistance.} The experiments, analyses and drafts of this text were produced with AI research agents under the authors' direction. The rules of each phase were fixed in dated files before its numbers: the pre-registration of phase 1, the addendum of phase 2 and the v3 specification; later additions are marked. Every result was recomputed by an independent agent, and the numbers in this report are printed from the verified result tables. One reading of the phase-1 robustness check was recorded after the results; both readings are reported. The analyses of this phase (S, A, B) are exploratory.
+
+{
+    \small
+    \bibliographystyle{ieeenat_fullname}
+    \bibliography{main}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\appendix
+\footnotesize % the appendix is set two sizes smaller (no page limit, kept compact)
+
+\noindent\textbf{Appendices.} App.~\ref{app:rules} gives the reading rules; App.~\ref{app:related} the later related work and the project timeline. Apps.~\ref{app:audit}--\ref{app:wam} contain the studies of the previous version of this report with their tables and figures; their numbers and qualifiers are unchanged, and only cross-references, section openers and tense were adapted. App.~\ref{app:v3} gives populations, checks and sensitivities of the analyses S, A and B.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Status of the analyses and reading rules}
+\label{app:rules}
+
+\paragraph{Phase 1 (pre-registered).} Before any result we fixed the samples, two primary comparisons ($\Delta$Fusion, $\Delta$Vision), a practical threshold $\delta=3$ points and a decision rule: an interval above zero supports a gain; one that contains zero and reaches $\delta$ is ``not enough evidence''; one whose upper end is below $\delta$, with all checks passed, means ``the gain is limited (below $\delta$)''; failed checks leave the question not judged. The random visual swap was a secondary analysis. Rows that applied: $\Delta$Fusion in the first quarter, ``the gain is limited (below $\delta$)''; $\Delta$Vision in the first quarter, ``the gain is limited (below $\delta$)'' for the pre-registered LSTM, and ``not judged'' under the stricter reading in which inconsistent directions fail a check; at mid-episode both questions stay open (App.~\ref{app:comp}).
+
+\paragraph{Phase 2 (exploratory, fixed in a dated addendum before its numbers).} Wording rule: a difference \emph{improves} only if its 95\,\% lower bound is above 0, is \emph{lower} if its upper bound is below 0, and otherwise \emph{cannot be distinguished from zero}, with a note on whether the upper bound excludes a gain of $\delta$. The one-update comparison read ``not judged (a control failed)''; for the second policy, ``replicates'' was defined as the same direction with overlapping intervals (App.~\ref{app:vision}).
+
+\paragraph{Analysis A (v3 specification, Sec.~5).} Thresholds (an executor's decision written in the specification): positive if the 95\,\% lower bound $>0$, negative if the upper bound $<0$, otherwise cannot be distinguished; ``near zero'' only if the whole interval lies within $\pm3$ points. Table~\ref{tab:rulesA} gives the reading table with the row that applied.
+
+\begin{table}[h]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{2.5pt}
+  \begin{tabular}{@{}L{0.30\linewidth}L{0.36\linewidth}L{0.28\linewidth}@{}}
+    \toprule
+    Observation & What may be written & Applied \\
+    \midrule
+    1. Peer's lower bound $>50$, $R$ within $\pm3$ & Replaced by the score of another run of the same initial state, this cross-scene ordering keeps most of its value; give the loss the interval excludes & $c=13$: M6 only; $c=25$: none \\
+    2. $R$ positive, $K$ cannot be distinguished & The score of the run itself has value, but it cannot be attributed to the extra images & $c=25$ (each monitor) \\
+    3. $K$ positive, but M7's Own or within-scene AUROC not above M4 & M7 is more sensitive to which run the score comes from; choose monitors by raw predictive performance & Neither cutoff \\
+    4. Point estimates change direction with cutoff, task or a few scenes & Report heterogeneity and coverage; keep the main table; do not call non-significant equivalent & Neither cutoff \\
+    \bottomrule
+  \end{tabular}
+  \caption{Reading table of analysis A. $K$ at $c=13$ is negative, a case without a row: it is only described.}
+  \label{tab:rulesA}
+\end{table}
+
+\paragraph{Analysis B (v3 specification, Sec.~6).} Same thresholds. Table~\ref{tab:rulesB} gives the reading table; at $c=25$ the first row fails because the low-mismatch interval of $D$ has lower bound \Vlo{B-c25-LOWMIS-D}, while $D$ (lower bound \Vlo{B-c25-D}), the leave-one-task-out minimum (\V{B-c25-D-LOTO-MIN}) and the smallest seed value (\V{B-c25-D-TS2}) meet their conditions; the second row fails because $D$'s interval is not within $\pm3$ and Original $-$ Matched has lower bound \Vlo{B-c25-OmM}. The fourth row applies at both cutoffs.
+
+\begin{table}[h]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{2.5pt}
+  \begin{tabular}{@{}L{0.36\linewidth}L{0.40\linewidth}L{0.18\linewidth}@{}}
+    \toprule
+    Result & Conclusion it can support & Applied \\
+    \midrule
+    1. $D$ at $c=25$ has lower bound $>0$, also in the low-mismatch half, and every leave-one-task-out and training-seed point estimate is $>0$ & With the initial state fixed, M7's ranking moves with the outcome of the run that supplied the frames; the frames carry an outcome-related signal & No \\
+    2. $D$'s interval within $\pm3$, and Original $-$ Matched and Original $-$ Reversed with lower bounds $>0$ & Closer to ``sensitive to how well the frames fit the run''; the old swap drop does not show that the model recognised failure & No \\
+    3. Row 1 holds, but the natural-input M7 $-$ M4 has lower bound $\le0$ & The model reacts to images, but its extra predictive value is not established; both statements hold & No (row 1 fails) \\
+    4. Other cases (wide intervals, flipped directions, dependence on a few tasks) & Report direction, uncertainty and exceptions; mechanism not judged; do not call non-significant equivalent & Yes ($c=25$, $c=13$) \\
+    \bottomrule
+  \end{tabular}
+  \caption{Reading table of analysis B. A different degree of mismatch is listed as an alternative explanation whenever the interval of a distance difference excludes zero, which is the case for A and P at both cutoffs.}
+  \label{tab:rulesB}
+\end{table}
+
+\paragraph{Analysis S (v3 specification, Sec.~4).} The only sentence fixed for writing: in this project's reproduction the ranking of the two methods is sensitive to the pairing. Not to be written: that SAFE is overturned, that cross-task performance must come from task identity, or anything about SAFE's real-robot or alarm-time results.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Related work after mid-November 2026 and project timeline}
+\label{app:related}
+
+Three preprints that overlap with this project appeared after mid-November 2026 (arXiv v1 dates). We describe what each does and how this project's design differs, without ranking.
+\emph{EgoOddball} (v1 28 November)~\cite{egooddball} audits how much of a failure detector's score elapsed time alone can explain, reports a task-prior reference, and measures the increment of a visual pipeline; for SAFE it analyzes the released scores without rerunning the learned detectors. Here, RQ1 analyses SAFE-LSTM as retrained on \pio-FAST in this project's reproduction, and RQ2 and RQ3 use replicated initial states of another policy.
+\emph{WAIT} (v1 3 December)~\cite{introspective} builds failure-prediction features from relations among VLA internal signals and evaluates them under a task-disjoint protocol in which test tasks are absent from predictor training. Here the original training splits are kept and only the pairs compared at test time change.
+\emph{Smoke Before Fire} (v1 15 December)~\cite{smokefire} compares within-task AUROC at the start of execution with that at a later shared horizon, to separate anomalies that emerge during execution from static initial difficulty. Here the simulated initial state is fixed and runs of the same scene are compared; their physical states still diverge after the start.
+
+\paragraph{Timeline.} Taipei time. The git history starts with the public release of 3 December 2026; earlier dates are taken from the content of files (``the files are dated'') and cannot be confirmed by git.
+
+\begin{table}[h]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{2.5pt}
+  \begin{tabular}{@{}L{0.27\linewidth}L{0.69\linewidth}@{}}
+    \toprule
+    Date (2026) & Event \\
+    \midrule
+    17--18 Nov (file date) & Search date of the ActProbe related-work notes \\
+    20 Nov, 23:24 (file date) & LIBERO-10 replicated-scene analysis built \\
+    3 Dec, 21:06 & Audit and replicated-scene work made public (first commit of both files) \\
+    13 Dec (file date) & Multimodal complementarity proposal dated \\
+    15 Dec, 23:28 & Phase-1 plan and pre-registration committed \\
+    15 Dec, 23:53 & Proposal file first committed \\
+    16 Dec, 04:00 & Phase 1 complete (report, poster, final audit) \\
+    16 Dec, 21:45 / 21:55 & Phase-2 plan and addendum committed; phase 2 starts \\
+    17 Dec, 00:54 & Phase-2 official table committed \\
+    17 Dec, 02:13 & Phase 2 complete \\
+    17 Dec, 15:54 & v3 specification committed, before any v3 number \\
+    17 Dec, 16:54 & S, A and B complete and independently recomputed \\
+    17 Dec, 17:38 & v3 results table and summary committed \\
+    17 Dec, 18:44 & v3 integration complete \\
+    \bottomrule
+  \end{tabular}
+  \caption{Project timeline as supported by the repository.}
+  \label{tab:timeline}
+\end{table}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Evaluation audit: details}
+\label{app:audit}
 
 \begin{figure*}[t]
   \centering
@@ -91,13 +460,8 @@ A pooled ROC-AUC compares every failed rollout with every successful one. Most o
   \label{fig:levels}
 \end{figure*}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Setup and Metrics}
-\label{sec:setup}
-
-\paragraph{Data.}
-We use the official ActProbe repository (commit \texttt{bcdd52d}) with its released per-call features, partitions and 27 checkpoints. They cover five settings: \pio~\cite{pi0} and OpenVLA~\cite{openvla} on LIBERO~\cite{libero}, and GR00T~\cite{groot} and \pioh~\cite{pi05} (single- and multi-stage tasks) on RoboCasa~\cite{robocasa}. For SAFE we use its released \pio-FAST~\cite{fast} rollouts on LIBERO-10 with SAFE's splits, training script and metric function.
-For Secs.~\ref{sec:scenes}--\ref{sec:wam} we generate our own rollouts on LIBERO in simulation.
+This appendix contains the audit of ActProbe and SAFE from the previous version of this report (summarised in Sec.~\ref{sec:rq1}).
+ActProbe~\cite{actprobe} reads only the action chunks that the policy outputs: the temporal consistency error between two consecutive chunks, and the magnitude of the current chunk. A small LSTM-MLP, conditioned on an embedding of the task instruction, maps these two signals to a failure probability at each policy call. The paper reports state-of-the-art early-detection ROC-AUC on four policies. ActProbe follows the multi-task protocol that SAFE~\cite{safe} introduced: one detector is trained on rollouts of several tasks, and one ROC-AUC is computed over all test rollouts. Earlier detectors such as STAC~\cite{stac}, FAIL-Detect~\cite{faildetect} and FIPER~\cite{fiper} are fitted and evaluated per task.
 
 \paragraph{Three levels.}
 We separate three sources of predictability (Fig.~\ref{fig:levels}). \emph{Level~0} is the task prior $P(Y\,|\,G)$: how often task $G$ fails. \emph{Level~1} is what the initial scene adds before execution. \emph{Level~2} is evidence from the rollout itself. A \emph{clock} confound is added when successes end early.
@@ -113,22 +477,17 @@ where $w=\sum_g n_g^+ n_g^- / (n^+ n^-)$ is the share of same-task pairs. A scor
 \paragraph{Metrics.}
 The \emph{paper metric} is the pooled AUROC of the running-maximum score in the first 25\,\% of the episode. The \emph{same-task metric} uses same-task pairs only, among rollouts that are still running at the cutoff. It removes level~0 by construction and the clock by conditioning. All AUROCs are $\times 100$; 50 is chance.
 
-\paragraph{Baselines.}
-The \emph{lookup table} assigns to every rollout the failure rate of its task in the training split. It never observes a rollout. \emph{STAC-Single} is the training-free temporal consistency error of consecutive chunks~\cite{stac}.
-
 \paragraph{Statistics.}
 Test sets are small (22--59 failures in three settings), and training noise alone is 2--5 points. We therefore replace the three released partitions by five-fold cross-validation with three training seeds, so every episode is tested once. Each difference has two bootstrap intervals: over episodes and over tasks. We call a difference \emph{established} only if both exclude zero.
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Reproduction of ActProbe}
-\label{sec:repro}
+\subsection{Reproduction of ActProbe}
 
 Table~\ref{tab:repro} gives the result. The released checkpoints reproduce the published table within 0.9 points. Retraining with the released recipe reproduces seven of nine cells within about 2 points.
 GR00T does not reproduce by retraining (unseen 63.7 against 76.3 published): its six released checkpoints carry normalisation statistics that match no training set we could build from the released partitions, whereas the other 21 match exactly.
 
 Two facts about the released code matter later. First, the three ``seeds'' of the published table are three fixed data partitions with one model seed. Second, the early window is 25\,\% of the longest \emph{test} episode of the task, so it depends on test outcomes; the effect on ActProbe's own numbers is small (at most 0.4 points on the seen mean).
 
-\begin{table}[t]
+\begin{table}[h]
   \centering
   \small
   \setlength{\tabcolsep}{3pt}
@@ -148,9 +507,7 @@ Two facts about the released code matter later. First, the three ``seeds'' of th
   \label{tab:repro}
 \end{table}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Audit of the Evaluation}
-\label{sec:audit}
+\subsection{The pooled metric is mostly the task prior}
 
 \begin{table*}[t]
   \centering
@@ -176,8 +533,6 @@ Two facts about the released code matter later. First, the three ``seeds'' of th
   \label{tab:audit}
 \end{table*}
 
-\subsection{The pooled metric is mostly the task prior}
-
 Table~\ref{tab:audit} (left) shows the paper metric on seen tasks. Between 84 and 97\,\% of the pairs are cross-task. The lookup table scores within 0.1 points of the full probe on \pio, 1.6--3.6 points below it on GR00T and both \pioh{} settings, and 5.7 points below it on OpenVLA. The probe is established above the lookup table only on GR00T ($+3.4$) and OpenVLA ($+7.2$).
 
 At its first policy call, when the temporal chunk error is zero by definition, ActProbe already scores 66--83. This is 65--98\,\% of the above-chance score it reaches in the 25\,\% window. The prior is also cheap: estimated from only 10 past rollouts per task, it scores 80.5 / 65.6 / 77.3 / 70.1 / 70.7 on the five settings.
@@ -193,17 +548,17 @@ The instruction embedding adds nothing at this level: full minus action-only is 
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.86\linewidth]{fig/fig2_pooled_vs_runlevel.pdf}
+  \includegraphics[width=0.74\linewidth]{fig/fig2_pooled_vs_runlevel.pdf}
   \caption{Paper metric (filled, left) against same-task metric (open, right) for each detector and setting. The task prior falls to 50 by construction; ActProbe loses most of its lead over the training-free STAC-Single.}
   \label{fig:pooled}
 \end{figure*}
 
 \subsection{The same pattern on SAFE's own data}
 
-We repeat the measurement on the rollouts that SAFE released, with SAFE's splits and metric function. The best seen-task method of SAFE's Table~1 comes out at 93.59 / 83.85 against 93.56 / 83.79 published, so data, splits and metric match. Table~\ref{tab:safe} gives the result: 92\,\% of the pairs are cross-task; the lookup table scores 84.6; SAFE-LSTM leads STAC-Single by 9.0 points on SAFE's metric and by 1.0 among same-task rollouts (\ci{$-8.1$}{$+10.5$}). Adding the lookup table's prior logit to the calibrated STAC-Single score gives 91.3, above the published SAFE-MLP, with no hidden states and no training.
-One caveat: our STAC-Single is 83.7 / 77.5 where SAFE publishes 85.46 / 81.16; we could not find the cause.
+We repeated the measurement on the rollouts that SAFE released, with SAFE's splits and metric function. The best seen-task method of SAFE's Table~1 comes out at 93.59 / 83.85 against 93.56 / 83.79 published, so data, splits and metric match. Table~\ref{tab:safe} gives the result: 92\,\% of the pairs are cross-task; the lookup table scores 84.6; SAFE-LSTM leads STAC-Single by 9.0 points on SAFE's metric and by 1.0 among same-task rollouts (\ci{$-8.1$}{$+10.5$}). Adding the lookup table's prior logit to the calibrated STAC-Single score gives 91.3, above the published SAFE-MLP, with no hidden states and no training.
+One caveat: our STAC-Single is \V{S-STAC-RAW-SEEN} / \V{S-STAC-RAW-UNS} where SAFE publishes 85.46 / 81.16. \emph{Found in v3} (Sec.~\ref{sec:rq1}): the table-building code of SAFE's repository selects the running mean of the per-call score, which reproduces the published values (\V{S-STAC-RMEAN-SEEN} / \V{S-STAC-RMEAN-UNS}); this report keeps the per-call score.
 
-\begin{table}[t]
+\begin{table}[h]
   \centering
   \small
   \setlength{\tabcolsep}{4pt}
@@ -213,7 +568,7 @@ One caveat: our STAC-Single is 83.7 / 77.5 where SAFE publishes 85.46 / 81.16; w
     Detector (seen / unseen) & SAFE's metric & Same-task \\
     \midrule
     Lookup table & 84.6 / -- & 50 / -- \\
-    STAC-Single (no training) & 83.7 / 77.5 & 81.6 / 74.5 \\
+    STAC-Single (no training) & \V{S-STAC-RAW-SEEN} / \V{S-STAC-RAW-UNS} & 81.6 / 74.5 \\
     Lookup table + STAC-Single & 91.3 / 77.5 & 81.6 / 74.5 \\
     Mahalanobis (hidden states) & 93.6 / 83.9 & 84.9 / 66.6 \\
     SAFE-LSTM & 92.7 / 83.7 & 82.6 / 60.4 \\
@@ -230,19 +585,21 @@ ActProbe raises an alarm when its score exceeds one split-conformal threshold ca
 
 A rule with no detector is a strong decision baseline. Refusing the hardest tasks and timing out long attempts saves 26--61\,\% of the time spent in failing attempts at 7--11\,\% lost successes. At equal loss, adding a detector to this rule gives 0--10 points more.
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Replicated Scenes}
-\label{sec:scenes}
+\paragraph{Limitations of the audit.} The audit covers one preprint and one setting of SAFE.
 
-Published rollouts contain every initial scene once. Then run-level evidence and scene difficulty cannot be told apart. We separate them by rolling out policies several times from the same simulator state with different noise seeds.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Replicated scenes: details}
+\label{app:scenes}
+
+Published rollouts contain every initial scene once. Then run-level evidence and scene difficulty cannot be told apart. We separated them by rolling out policies several times from the same simulator state with different noise seeds.
 
 \paragraph{Data.}
 12{,}500 rollouts of SmolVLA~\cite{smolvla} on LIBERO: two noise seeds per initial state on 40 tasks; five to six on the 500 scenes of the ten long-horizon tasks; 2{,}500 with every object displaced by a set distance and 1{,}000 replicates of scenes displaced by 3\,mm; 1{,}500 with image noise; 1{,}500 with a shorter re-planning interval. In addition, 1{,}500 rollouts each of \pioh{} and of a weak \pio{} checkpoint on the same 500 scenes.
 
 \paragraph{The scene inflates the same-task metric.}
-Table~\ref{tab:scene} compares all same-task pairs with pairs from one scene. For STAC-Single the AUROC falls from 70.9 to 60.7 in the first quarter of the episode and from 84.3 to 75.5 at its middle. Over five detectors, 46--59\,\% of the above-chance part disappears in the first quarter and 19--26\,\% at mid-episode. Failures of scenes that always fail are separated at 80, failures of scenes with both outcomes at 65: the scores partly read how hard the scene is. Inside a scene, no learned probe is above the training-free score (ActProbe $-1.5$ / $-1.5$; SAFE-LSTM $-2.9$ / $-6.1$, the latter with an interval that excludes zero).
+Table~\ref{tab:scene} compares all same-task pairs with pairs from one scene. For STAC-Single the AUROC falls from 70.9 to \V{P2:G-stac-13} in the first quarter of the episode and from 84.3 to \V{P2:G-stac-25} at its middle. Over five detectors, 46--59\,\% of the above-chance part disappears in the first quarter and 19--26\,\% at mid-episode. Failures of scenes that always fail are separated at 80, failures of scenes with both outcomes at 65: the scores partly read how hard the scene is. Inside a scene, no learned probe is above the training-free score (ActProbe $-1.5$ / $-1.5$; SAFE-LSTM $-2.9$ / $-6.1$, the latter with an interval that excludes zero).
 
-\begin{table}[t]
+\begin{table}[h]
   \centering
   \small
   \setlength{\tabcolsep}{3pt}
@@ -252,7 +609,7 @@ Table~\ref{tab:scene} compares all same-task pairs with pairs from one scene. Fo
     Failures vs.\ successes & First quarter & Middle \\
     \midrule
     All same-task pairs & 70.9 \ci{66.9}{74.5} & 84.3 \ci{81.2}{87.1} \\
-    Inside one scene & 60.7 \ci{56.1}{65.0} & 75.5 \ci{70.8}{80.0} \\
+    Inside one scene & \Vci{P2:G-stac-13} & \Vci{P2:G-stac-25} \\
     Always-fail scenes vs.\ other scenes & 79.9 \ci{74.0}{86.2} & 88.9 \ci{84.7}{93.0} \\
     Mixed scenes vs.\ other scenes & 64.7 \ci{59.8}{69.2} & 80.5 \ci{76.5}{84.0} \\
     \bottomrule
@@ -269,16 +626,18 @@ With the simulator state restored exactly, outcomes from one scene correlate at 
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.90\linewidth]{fig/fig18_scene_sensitivity.pdf}
+  \includegraphics[width=0.78\linewidth]{fig/fig18_scene_sensitivity.pdf}
   \caption{Sensitivity to object displacement (SmolVLA, LIBERO-10). (a) Correlation of outcomes with replicates of the original scene. (b) Same-task AUROC when one or four replicates of the original scene are used as the predictor. (c) Share of scenes whose single outcome changes with the noise seed held fixed.}
   \label{fig:scene}
 \end{figure*}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{LEVELS: a Factorised Detector}
-\label{sec:method}
+\paragraph{Limitations.} Failure anomalies are labelled by rules from simulator state, without human validation. The weak \pio{} checkpoint runs at 42\,\% success where 85\,\% is published, so it is not a policy at published level.
 
-The audit suggests a design rule: do not make one network learn the task prior, the clock and the evidence together. LEVELS keeps them apart.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{LEVELS: a factorised detector}
+\label{app:levels}
+
+The audit suggested a design rule: do not make one network learn the task prior, the clock and the evidence together. LEVELS keeps them apart.
 
 \paragraph{Prior.} $\pi(g)$ is the Beta-binomial shrunk failure rate of task $g$ in the training split. For an unseen task it is a kernel-weighted mean of the training tasks' rates in instruction-embedding space.
 
@@ -291,7 +650,7 @@ Table~\ref{tab:levels} gives one evaluation run per protocol; 39 variants were s
 On SAFE's benchmark LEVELS scores 93.2 / 89.0 (seen / unseen) against SAFE-LSTM 92.7 / 83.7; the unseen lead of $+5.3$ \ci{$-2.7$}{$+18.0$} is not established, and Mahalanobis (93.6) is still best on seen tasks.
 On our own SmolVLA rollouts, same-task AUROCs are 73.0 (boosted model), 72.5 (training-free), 71.1 (ActProbe), 68.3 (SAFE-MLP) and 64.5 (SAFE-LSTM). The lead over the training-free score is $+0.5$ \ci{$-1.2$}{$+2.4$}.
 
-\begin{table}[t]
+\begin{table}[h]
   \centering
   \small
   \setlength{\tabcolsep}{2.5pt}
@@ -320,21 +679,21 @@ On our own SmolVLA rollouts, same-task AUROCs are 73.0 (boosted model), 72.5 (tr
 Fifteen directions were tried. Sequential statistics, a hazard formulation, one-class bands, cross-setting training, self-referenced scores, hidden-state members, anomaly events and dispersion dynamics gave no gain; reasons are in the experiment ledger of the code release.
 
 \paragraph{Rehearsal (privileged).}
-Sec.~\ref{sec:scenes} suggests using the scene itself. We roll the policy out in a simulator twin of the scene and add the outcome to the training-free monitor. On development scenes this gives $+10.6$ to $+15.5$ points of same-task AUROC. On 180 locked scenes, evaluated once, it fails the rule we had registered: $+9.2$ in an exact twin and $+7.8$ at 1\,mm, but $-1.5$ \ci{$-5.8$}{$+5.6$} at 3\,mm, and no established gain in decision value even when rehearsals are free.
+App.~\ref{app:scenes} suggests using the scene itself. We rolled the policy out in a simulator twin of the scene and added the outcome to the training-free monitor. On development scenes this gives $+10.6$ to $+15.5$ points of same-task AUROC. On 180 locked scenes, evaluated once, it fails the rule we had registered: $+9.2$ in an exact twin and $+7.8$ at 1\,mm, but $-1.5$ \ci{$-5.8$}{$+5.6$} at 3\,mm, and no established gain in decision value even when rehearsals are free.
 
 \paragraph{Reading.}
-LEVELS is a more even and slightly better detector than ActProbe, but its evidence model does not see more than the training-free score. This agrees with Secs.~\ref{sec:audit}--\ref{sec:scenes}: once task and scene are removed, little run-level signal is left in the action stream early in an episode. We do not claim a new state of the art.
+LEVELS is a more even and slightly better detector than ActProbe, but its evidence model does not see more than the training-free score. This agrees with Apps.~\ref{app:audit}--\ref{app:scenes}: once task and scene are removed, little run-level signal is left in the action stream early in an episode. We do not claim a new state of the art. LEVELS is not established above the training-free baseline.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Do Other Signals Complement the Action Stream?}
-\label{sec:comp}
+\section{Complementarity within a scene (pre-registered): details}
+\label{app:comp}
 
-If little run-level signal is left in the action stream early in an episode, other sources may carry it. We test two: the policy's hidden states, through a detector fused with the action score, and continued vision.
+If little run-level signal is left in the action stream early in an episode, other sources may carry it. We tested two: the policy's hidden states, through a detector fused with the action score, and continued vision.
 
 \paragraph{Protocol.}
-We use the six-seed SmolVLA replicates of the ten long-horizon tasks (Sec.~\ref{sec:scenes}; 3{,}000 rollouts, 500 scenes) and only same-scene pairs: a failing and a successful replicate of one scene, each scored by the running maximum over the first $c$ policy calls. The first quarter of an episode is $c=13$ (primary; 1{,}190 pairs, 188 scenes, 10 tasks), mid-episode is $c=25$ (815 pairs, 151 scenes). Intervals are 95\,\% bootstraps over scenes within task; learned monitors are means of three training seeds. Before any result we fixed the samples, two primary comparisons ($\Delta$Fusion, $\Delta$Vision), a practical threshold $\delta=3$ points and a decision rule: an interval above zero supports a gain; one that contains zero and reaches $\delta$ is ``not enough evidence''; one whose upper end is below $\delta$, with all checks passed, means ``the gain is limited (below $\delta$)''; failed checks leave the question not judged. The plan and its change log are in the repository.
+We use the six-seed SmolVLA replicates of the ten long-horizon tasks (App.~\ref{app:scenes}; 3{,}000 rollouts, 500 scenes) and only same-scene pairs: a failing and a successful replicate of one scene, each scored by the running maximum over the first $c$ policy calls. The first quarter of an episode is $c=13$ (primary; \Vnp{P2:G-dfusion} pairs, \Vns{P2:G-dfusion} scenes, \Vnt{P2:G-dfusion} tasks), mid-episode is $c=25$ (\Vnp{P2:G-swap-25} pairs, \Vns{P2:G-swap-25} scenes). Intervals are 95\,\% bootstraps over scenes within task; learned monitors are means of three training seeds. Before any result we fixed the samples, two primary comparisons ($\Delta$Fusion, $\Delta$Vision), a practical threshold $\delta=3$ points and a decision rule: an interval above zero supports a gain; one that contains zero and reaches $\delta$ is ``not enough evidence''; one whose upper end is below $\delta$, with all checks passed, means ``the gain is limited (below $\delta$)''; failed checks leave the question not judged. The plan and its change log are in the repository.
 
-\begin{table}[t]
+\begin{table}[h]
   \centering
   \small
   \setlength{\tabcolsep}{3pt}
@@ -343,20 +702,20 @@ We use the six-seed SmolVLA replicates of the ten long-horizon tasks (Sec.~\ref{
     \toprule
     Same-scene AUROC & First quarter & Mid-episode \\
     \midrule
-    STAC-Single & 60.7 \ci{56.1}{65.0} & 75.5 \ci{70.8}{80.0} \\
+    STAC-Single & \Vci{P2:G-stac-13} & \Vci{P2:G-stac-25} \\
     SAFE-LSTM & 57.8 \ci{54.0}{61.5} & 69.4 \ci{64.9}{73.5} \\
     STAC + SAFE-LSTM fusion & 60.0 \ci{55.4}{64.4} & 77.0 \ci{72.4}{81.5} \\
-    $\Delta$Fusion$^\star$ & $-0.6$ \ci{$-2.6$}{$+1.2$} & $+1.6$ \ci{$-0.2$}{$+3.3$} \\
+    $\Delta$Fusion$^\star$ & \Vci{P2:G-dfusion} & $+1.6$ \ci{$-0.2$}{$+3.3$} \\
     Oracle (either right) & 78.5 \ci{75.4}{81.4} & 87.9 \ci{85.0}{90.8} \\
     \midrule
-    M4 (A+P) & 58.8 \ci{54.9}{62.6} & 69.6 \ci{64.9}{74.0} \\
-    M6 (A+P+V$_0$) & 58.9 \ci{54.9}{62.7} & 63.1 \ci{58.8}{67.6} \\
-    M7 (A+P+V$_0$+V$_t$) & 57.1 \ci{53.2}{61.0} & 66.4 \ci{61.6}{71.0} \\
-    $\Delta$Vision$^\star$ (M7 $-$ M6) & $-1.9$ \ci{$-5.8$}{$+1.9$} & $+3.3$ \ci{$-1.1$}{$+7.5$} \\
-    $\Delta$Vision, shuffled labels & $-1.8$ \ci{$-5.3$}{$+1.7$} & -- \\
-    Visual swap on M7 & $-2.1$ \ci{$-5.3$}{$+1.2$} & $-11.8$ \ci{$-16.3$}{$-7.3$} \\
+    M4 (A+P) & \Vci{P2:A-13-wi-M4} & \Vci{P2:A-25-wi-M4} \\
+    M6 (A+P+V$_0$) & \Vci{P2:A-13-wi-M6} & \Vci{P2:A-25-wi-M6} \\
+    M7 (A+P+V$_0$+V$_t$) & \Vci{P2:A-13-wi-M7} & \Vci{P2:A-25-wi-M7} \\
+    $\Delta$Vision$^\star$ (M7 $-$ M6) & \Vci{P2:G-dvision} & \Vci{P2:A-25-wi-M7mM6} \\
+    $\Delta$Vision, shuffled labels & \Vci{P2:G-negctl} & -- \\
+    Visual swap on M7 & \Vci{P2:G-swap-13} & \Vci{P2:G-swap-25} \\
     \midrule
-    \multicolumn{3}{@{}l}{Monitor cost per 25 calls (RTX 3090): M4 4.0\,ms, M6 14.1\,ms, M7 233.7\,ms} \\
+    \multicolumn{3}{@{}l}{Monitor cost per 25 calls (RTX 3090): M4 \V{P2:G-cost-M4}\,ms, M6 \V{P2:G-cost-M6}\,ms, M7 \V{P2:G-cost-M7}\,ms} \\
     \bottomrule
   \end{tabular}}
   \caption{Complementarity on same-scene pairs of the six-seed SmolVLA replicates (AUROC $\times$ 100; first quarter: $c=13$ calls, mid-episode: $c=25$). Intervals: 95\,\% bootstrap over scenes within task; learned monitors: mean of three training seeds. $^\star$Primary comparisons (first quarter), read by the pre-registered rule with $\delta=3$. Oracle: share of pairs on which STAC-Single or SAFE-LSTM is right. Swap: M7 with its images of calls $1..c{-}1$ taken from another replicate of the same scene, minus M7. The shuffled-label control was run in the first quarter only.}
@@ -364,9 +723,9 @@ We use the six-seed SmolVLA replicates of the ten long-horizon tasks (Sec.~\ref{
 \end{table}
 
 \paragraph{Fusing two detectors.}
-STAC-Single and SAFE-LSTM~\cite{safe}, which reads the policy's hidden states, disagree on 38.6\,\% of the pairs in the first quarter, against 29.4\,\% between two training seeds of SAFE-LSTM (difference 9.1 \ci{6.3}{12.3} points): they are right on different pairs. Their errors are, however, positively correlated ($\phi=0.203$ \ci{0.145}{0.260}), and an oracle that is right when either is right reaches 78.5, below the 83.4 expected under independence. We turn both scores into percentiles of held-out validation rollouts and average them with equal weights. Fusion minus STAC-Single is $\Delta$Fusion $=-0.6$ \ci{$-2.6$}{$+1.2$} (97.5\,\%: \ci{$-2.9$}{$+1.4$}; Table~\ref{tab:comp}, Fig.~\ref{fig:comp}): \emph{the gain is limited (below $\delta$)}. Fusion fixes 31.7 pairs and breaks 38.0 (seed means); all three seeds are negative, and 6 tasks are negative, 3 positive and 1 zero. At mid-episode the difference is $+1.6$ \ci{$-0.2$}{$+3.3$}: not enough evidence. Fusing with ActProbe instead gives $+0.4$ \ci{$-0.9$}{$+1.7$}; max-fusion and learned weights (exploratory) are no better. Representative pairs, one per failure type, are in the repository (\texttt{docs/experiments/02\_rq2/cases.md}).
+STAC-Single and SAFE-LSTM~\cite{safe}, which reads the policy's hidden states, disagree on 38.6\,\% of the pairs in the first quarter, against 29.4\,\% between two training seeds of SAFE-LSTM (difference 9.1 \ci{6.3}{12.3} points): they are right on different pairs. Their errors are, however, positively correlated ($\phi=0.203$ \ci{0.145}{0.260}), and an oracle that is right when either is right reaches 78.5, below the 83.4 expected under independence. We turn both scores into percentiles of held-out validation rollouts and average them with equal weights. Fusion minus STAC-Single is $\Delta$Fusion $=$ \Vci{P2:G-dfusion} (97.5\,\%: \ci{$-2.9$}{$+1.4$}; Table~\ref{tab:comp}, Fig.~\ref{fig:comp}): \emph{the gain is limited (below $\delta$)}. Fusion fixes 31.7 pairs and breaks 38.0 (seed means); all three seeds are negative, and 6 tasks are negative, 3 positive and 1 zero. At mid-episode the difference is $+1.6$ \ci{$-0.2$}{$+3.3$}: not enough evidence. Fusing with ActProbe instead gives $+0.4$ \ci{$-0.9$}{$+1.7$}; max-fusion and learned weights (exploratory) are no better. Representative pairs, one per failure type, are in the repository (\texttt{docs/experiments/02\_rq2/cases.md}).
 
-\begin{figure}[t]
+\begin{figure}[h]
   \centering
   \includegraphics[width=0.97\linewidth]{fig/fig_deltas.pdf}
   \caption{Within-scene differences in same-scene AUROC (points) with 95\,\% intervals; the band is $\pm\delta$. Stars: the two primary comparisons (first quarter). Top: equal-weight percentile fusion minus STAC-Single. Middle: M7 (current frames) minus M6 (first frame repeated), same architecture and parameter count, for the LSTM, logistic regression and the LSTM trained on shuffled labels. Bottom: visual swap on M7 (swapped minus original).}
@@ -374,31 +733,118 @@ STAC-Single and SAFE-LSTM~\cite{safe}, which reads the policy's hidden states, d
 \end{figure}
 
 \paragraph{Continued vision.}
-Seven SAFE-style LSTM monitors M1--M7 read, at each policy call, combinations of the executed action chunk (A), the proprioception (P) and frozen DINOv3 ViT-B/16~\cite{dinov3} features of the agent and wrist images of call 0 (V$_0$) or of the current call (V$_t$); the images were re-rendered by exact replay of the recorded rollouts (71{,}570 calls, all bit-exact). The primary pair is M6 (A+P+V$_0$, the first frame repeated) and M7 (A+P+V$_0$+V$_t$), with identical architecture and parameter count (954{,}241). $\Delta$Vision $=$ M7 $-$ M6 $=-1.9$ \ci{$-5.8$}{$+1.9$} (97.5\,\%: \ci{$-6.4$}{$+2.5$}): \emph{the gain is limited (below $\delta$)}, a verdict that holds only for the pre-registered LSTM in the first quarter. With shuffled training labels M7 $-$ M6 is $-1.8$ \ci{$-5.3$}{$+1.7$}, as large as $\Delta$Vision, so the point estimate may be a label-free offset of the running-maximum score (an observation made after the results; it does not change the verdict). Directions are not consistent: $+3.3$ \ci{$-1.1$}{$+7.5$} at mid-episode (not enough evidence on its own), $+0.8$ and $-0.4$ with logistic regression, 4 tasks positive and 6 negative. Under the stricter reading, in which inconsistent directions fail a check, the verdict would be ``not judged''; neither reading supports an improvement.
+Seven SAFE-style LSTM monitors M1--M7 read, at each policy call, combinations of the executed action chunk (A), the proprioception (P) and frozen DINOv3 ViT-B/16~\cite{dinov3} features of the agent and wrist images of call 0 (V$_0$) or of the current call (V$_t$); the images were re-rendered by exact replay of the recorded rollouts (71{,}570 calls, all bit-exact). The primary pair is M6 (A+P+V$_0$, the first frame repeated) and M7 (A+P+V$_0$+V$_t$), with identical architecture and parameter count (954{,}241). $\Delta$Vision $=$ M7 $-$ M6 $=$ \Vci{P2:G-dvision} (97.5\,\%: \ci{$-6.4$}{$+2.5$}): \emph{the gain is limited (below $\delta$)}, a verdict that holds only for the pre-registered LSTM in the first quarter. With shuffled training labels M7 $-$ M6 is \Vci{P2:G-negctl}, as large as $\Delta$Vision, so the point estimate may be a label-free offset of the running-maximum score (an observation made after the results; it does not change the verdict). Directions are not consistent: \Vci{P2:A-25-wi-M7mM6} at mid-episode (not enough evidence on its own), $+0.8$ and $-0.4$ with logistic regression, 4 tasks positive and 6 negative. Under the stricter reading, in which inconsistent directions fail a check, the verdict would be ``not judged''; neither reading supports an improvement.
 The controls pass. Trained on shuffled labels, M7 and M6 score 48.2 \ci{45.3}{51.2} and 50.0 \ci{46.9}{53.0}. A linear probe on the image features detects that a tracked object is lifted by 2\,cm at 99.5 \ci{99.3}{99.6} (gate: 80) and at 96.4 \ci{95.6}{97.0} within strata of equal task and call index, best at zero label shift. A non-linear probe on proprioception alone, however, reaches 95.7 within strata (exploratory), so for this property image and proprioception are largely redundant (image $+0.7$ \ci{$+0.2$}{$+1.2$}).
-Replacing M7's images of calls $1..c{-}1$ by those of another replicate of the same scene changes its AUROC by $-11.8$ \ci{$-16.3$}{$-7.3$} at mid-episode and by $-2.1$ \ci{$-5.3$}{$+1.2$} in the first quarter: M7 demonstrably uses the current images at mid-episode only. Continued vision costs 233.7\,ms per 25 calls on an RTX 3090 against 14.1 for M6 and 4.0 for M4 without images, almost all of it image encoding. In the first quarter no setting of M1--M7 reaches the training-free STAC-Single (60.7).
-
-\paragraph{Follow-up: vision beyond actions (exploratory).}
-Fixed in a dated addendum after these results, before its own numbers; same rollouts, so not an independent validation (App.~\ref{app:vision}).
-Adding the first image does not improve M4 (A+P) under any pairing: within a scene it cannot be distinguished from zero at $c=13$ and is lower at $c=25$ ($-6.4$ \ci{$-10.6$}{$-2.1$}); across scenes it is lower at both cutoffs.
-So the mid-episode $+3.3$ of continued vision starts from this lowered M6 (a description).
-$\Delta$Update is not judged (a control failed): one fresh frame at $c=25$ gives $+0.3$ \ci{$-1.3$}{$+2.0$}; neither reading (App.~\ref{app:update}) supports an improvement.
-On \pioh{} (monitors retrained on its rollouts; low power) five of six differences replicate the SmolVLA direction with overlapping intervals; at 250 steps M6 $-$ M4 is $-18.8$ \ci{$-26.8$}{$-10.5$}.
+Replacing M7's images of calls $1..c{-}1$ by those of another replicate of the same scene changes its AUROC by \Vci{P2:G-swap-25} at mid-episode and by \Vci{P2:G-swap-13} in the first quarter: M7 demonstrably uses the current images at mid-episode only. Continued vision costs \V{P2:G-cost-M7}\,ms per 25 calls on an RTX 3090 against \V{P2:G-cost-M6} for M6 and \V{P2:G-cost-M4} for M4 without images, almost all of it image encoding. In the first quarter no setting of M1--M7 reaches the training-free STAC-Single (\V{P2:G-stac-13}).
 
 \paragraph{Reading.}
 Detectors do err on different rollouts, but neither fusing a hidden-state detector with the training-free action score nor feeding the monitor continued vision gave a gain of 3 points or more within a scene in the first quarter of an episode; at mid-episode both questions stay open. The vision test has a narrow scope: frozen pooled image features sampled at policy calls only, at most 25 calls, 1{,}920 training episodes per fold with image LSTMs that stop improving after 1--2 epochs, one policy in simulation, and the final outcome rather than the failure time as label.
-The follow-up does not change this reading: no monitor with image features was established above the no-vision monitor M4 within a scene (M7 $-$ M4: $-1.7$ \ci{$-5.4$}{$+2.1$} at $c=13$, $-3.1$ \ci{$-7.7$}{$+1.3$} at $c=25$).
+
+\paragraph{Limitations.} The complementarity study has one policy and one fusion partner, and its monitors see frozen pooled image features at policy calls only, for at most 25 calls, with 1{,}920 training episodes per fold. It predicts the final outcome, not the time of failure, and its vision verdict holds only for the pre-registered LSTM in the first quarter of an episode.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{ActProbe on World-Action Models}
-\label{sec:wam}
+\section{Vision beyond actions (exploratory follow-up)}
+\label{app:vision}
 
-ActProbe was published on VLAs. A world-action model (WAM) is one model that jointly predicts future observations and actions and outputs action chunks. We ask whether the same detector works there.
+\subsection{Status and rules}
+After the pre-registered results of App.~\ref{app:comp} and before any of their numbers, we fixed further, \emph{exploratory} analyses in a dated addendum to the plan (16 December 2026): what do the first image (V$_0$, in M6) and later images (V$_t$, in M7) add to a monitor that reads actions and proprioception (M4)? Of its five dated change-log entries, 1 corrects a rounding; 2 and 4 (second-policy details and label controls) were recorded before any \pioh{} monitor was trained, except one pipeline-test model of which only the validation loss was recorded (entry 4); 3 and 5 were written after results and are marked so. Threshold $\delta=3$ points. Wording rule: a difference \emph{improves} only if its 95\,\% lower bound is above 0, is \emph{lower} if its upper bound is below 0, and otherwise \emph{cannot be distinguished from zero}, with a note on whether the upper bound excludes a gain of $\delta$. G.2--G.4 re-use the SmolVLA rollouts of App.~\ref{app:comp}: not an independent validation. Defaults: AUROC $\times 100$, within-scene pairs, LSTM monitors (mean of three seeds), 95\,\% bootstrap intervals over scenes within task; one SmolVLA call is 10 environment steps. No multiple-comparison correction.
+
+\subsection{Vision by pairing}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{fig/fig_p2_pairing.pdf}
+  \caption{Vision by pairing (exploratory). SmolVLA, LIBERO-10 (simulation). LSTM monitors M4 $=$ A+P, M6 $=$ A+P+V$_0$, M7 $=$ A+P+V$_0$+V$_t$; score: running maximum over calls $0..c{-}1$, mean of three training seeds. Left: $c=13$ calls (130 environment steps), within-scene \Vnp{P2:A-13-wi-M4} pairs / \Vns{P2:A-13-wi-M4} scenes, cross-scene \Vnp{P2:A-13-cr-M4} / \Vns{P2:A-13-cr-M4}, same-task \Vnp{P2:A-13-st-M4} / \Vns{P2:A-13-st-M4}. Right: $c=25$ calls (250 steps), \Vnp{P2:A-25-wi-M4} / \Vns{P2:A-25-wi-M4}, \Vnp{P2:A-25-cr-M4} / \Vns{P2:A-25-cr-M4}, \Vnp{P2:A-25-st-M4} / \Vns{P2:A-25-st-M4}. Bars: 95\,\% bootstrap intervals over scenes within task; band: $\pm\delta=\pm3$ points.}
+  \label{fig:p2pairing}
+\end{figure*}
+
+\begin{table*}[t]
+  \centering
+  \small
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    & \multicolumn{2}{c}{$c=13$ calls (130 steps)} & \multicolumn{2}{c}{$c=25$ calls (250 steps)} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+    Pairs / scenes & Within: \Vnp{P2:A-13-wi-M4} / \Vns{P2:A-13-wi-M4} & Cross: \Vnp{P2:A-13-cr-M4} / \Vns{P2:A-13-cr-M4} & Within: \Vnp{P2:A-25-wi-M4} / \Vns{P2:A-25-wi-M4} & Cross: \Vnp{P2:A-25-cr-M4} / \Vns{P2:A-25-cr-M4} \\
+    \midrule
+    M4 (A+P) & \Vci{P2:A-13-wi-M4} & \Vci{P2:A-13-cr-M4} & \Vci{P2:A-25-wi-M4} & \Vci{P2:A-25-cr-M4} \\
+    M6 (A+P+V$_0$) & \Vci{P2:A-13-wi-M6} & \Vci{P2:A-13-cr-M6} & \Vci{P2:A-25-wi-M6} & \Vci{P2:A-25-cr-M6} \\
+    M7 (A+P+V$_0$+V$_t$) & \Vci{P2:A-13-wi-M7} & \Vci{P2:A-13-cr-M7} & \Vci{P2:A-25-wi-M7} & \Vci{P2:A-25-cr-M7} \\
+    \midrule
+    M6 $-$ M4 (initial image) & \Vci{P2:A-13-wi-M6mM4} & \Vci{P2:A-13-cr-M6mM4} & \Vci{P2:A-25-wi-M6mM4} & \Vci{P2:A-25-cr-M6mM4} \\
+    M7 $-$ M6 (continued vision) & \Vci{P2:A-13-wi-M7mM6} & \Vci{P2:A-13-cr-M7mM6} & \Vci{P2:A-25-wi-M7mM6} & \Vci{P2:A-25-cr-M7mM6} \\
+    M7 $-$ M4 (total vision) & \Vci{P2:A-13-wi-M7mM4} & \Vci{P2:A-13-cr-M7mM4} & \Vci{P2:A-25-wi-M7mM4} & \Vci{P2:A-25-cr-M7mM4} \\
+    \midrule
+    D, all same-task pairs & \multicolumn{2}{c}{\Vci{P2:A-13-D}; \Vnp{P2:A-13-D} / \Vns{P2:A-13-D}} & \multicolumn{2}{c}{\Vci{P2:A-25-D}; \Vnp{P2:A-25-D} / \Vns{P2:A-25-D}} \\
+    D, scenes with both outcomes & \multicolumn{2}{c}{\Vci{P2:A-13-Dr}; \Vnp{P2:A-13-Dr} / \Vns{P2:A-13-Dr}} & \multicolumn{2}{c}{\Vci{P2:A-25-Dr}; \Vnp{P2:A-25-Dr} / \Vns{P2:A-25-Dr}} \\
+    \bottomrule
+  \end{tabular}
+  \caption{Levels and differences by pairing (exploratory). SmolVLA, LIBERO-10; LSTM monitors with the inputs given; score: running maximum over calls $0..c{-}1$, mean of three training seeds; AUROC $\times 100$, 95\,\% bootstrap intervals over scenes within task. Within: failing and successful repeat of one scene; cross: same task and test fold, different scenes. D $=$ (M6 $-$ M4)$_\mathrm{cross}$ $-$ (M6 $-$ M4)$_\mathrm{within}$ (not the $D$ of analysis B); last row: cross pairs restricted to scenes that both have a within-scene pair.}
+  \label{tab:p2pairing}
+\end{table*}
+
+The initial image (M6 $-$ M4; Fig.~\ref{fig:p2pairing}, Table~\ref{tab:p2pairing}) does not improve the monitor under any pairing: within a scene it cannot be distinguished from zero at $c=13$ (a gain of $\delta$ is not excluded) and is lower at $c=25$; across scenes it is lower at both cutoffs. No D, restricted or not, is clearly positive, so the plan's case ``helps across scenes'' did not occur. Continued vision (M7 $-$ M6) improves on cross-scene pairs at $c=25$ (and on the same-task set that contains them); total vision (M7 $-$ M4) is lower across scenes and cannot be distinguished from zero within a scene, with upper bounds that exclude a gain of $\delta$. With logistic regression (a direction check) every difference, including D, has an interval containing zero.
+
+\paragraph{Initial risk.} Nested L2 logistic regressions on call~0 only (task; $+$P$_0$; $+$V$_0$), 3{,}000 episodes of 500 scenes: adding V$_0$ makes the test log loss worse, \Vci{P2:B-log-3m2} nats.
+
+\paragraph{Mid-episode baseline (a description).} At $c=25$ the selected models (5 folds $\times$ 3 seeds) of M4, M6 and M7 have mean validation losses of \V{P2:C-25-M4-valloss}, \V{P2:C-25-M6-valloss} and \V{P2:C-25-M7-valloss} and median best epochs of \V{P2:C-25-M4-bestepoch} (range \Vlo{P2:C-25-M4-bestepoch}--\Vhi{P2:C-25-M4-bestepoch}), \V{P2:C-25-M6-bestepoch} (\Vlo{P2:C-25-M6-bestepoch}--\Vhi{P2:C-25-M6-bestepoch}) and \V{P2:C-25-M7-bestepoch} (\Vlo{P2:C-25-M7-bestepoch}--\Vhi{P2:C-25-M7-bestepoch}). This does not explain why adding V$_0$ lowers the AUROC.
+
+\subsection{One update}\label{app:update}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\linewidth]{fig/fig_p2_update.pdf}
+  \caption{One-update monitor U (exploratory). SmolVLA, LIBERO-10. LSTM with inputs A+P+V$_0$; image slot V$_0$ (stale, $u_R$) or, at the scoring call $c{-}1$, V$_t$ (fresh, $u_F$); score: output at call $c{-}1$; within-scene pairs. Top four rows (seeds 0--2): $\Delta$Update at $c=25$ calls (250 steps; \Vnp{P2:D-main} pairs / \Vns{P2:D-main} scenes), not judged because a control failed; $c=13$ (130 steps; \Vnp{P2:D-13-main} / \Vns{P2:D-13-main}); U-last at $c=25$; $u_F$ minus same-scoring M4 at $c=25$. Bottom rows: $u_F-u_R$ at $c=25$ with U retrained on control labels (seeds 3--12; diagnosis, not pre-specified). Bars: 95\,\% bootstrap over scenes within task; band: $\pm\delta$. No row is a conclusion.}
+  \label{fig:p2update}
+\end{figure}
+
+\paragraph{Design.} One monitor U, with the architecture of M6/M7, reads the same history (A, P, V$_0$; V$_0$ also in the second image slot). At the scoring call $c{-}1$ that slot holds V$_0$ again (stale, $u_R$) or the current frame V$_t$ (fresh, $u_F$), from the same state with the same weights; no branch indicator. Training averages the cross-entropy of both branches with equal weights at every valid call. The score is the output at call $c{-}1$, not a running maximum. Primary comparison: $\Delta$Update $=$ AUROC($u_F$) $-$ AUROC($u_R$) at $c=25$.
+
+\paragraph{Checks fixed in advance.} (i) Time order, every input known at the scoring call: passed. (ii) With dropout off and V$_0$ in both slots the branches give identical scores (largest difference \V{P2:D-B7-ii} over 240 models): passed. (iii) Shuffled labels (permuted within task): the paired part passed ($u_F-u_R=$ \Vci{P2:D-B7-iii-diff}), the level part failed, with AUROCs \Vci{P2:D-B7-iii-uF} ($u_F$) and \Vci{P2:D-B7-iii-uR} ($u_R$) whose lower bounds are above 50. (iv) Scene-disjoint folds, test labels never reach the fitting code: passed.
+
+\paragraph{Result.} $\Delta$Update is \emph{not judged (a control failed)}: \Vci{P2:D-main} ($u_F$ \V{P2:D-25-uF}, $u_R$ \V{P2:D-25-uR}; Fig.~\ref{fig:p2update}). The comparison is not used as evidence and is kept on record with the failed check. A side remark recorded after the result: with only the paired part of the control, which passed, the rule would read ``limited, below $\delta$''. Neither reading supports an improvement.
+
+\paragraph{Diagnosis.} Predictions and a reading rule were fixed before any diagnostic model. Truth-free labels (drawn from task failure rates) reproduce the elevated level (for the fresh branch not with the same top task, so prediction P1 did not hold; $u_R$ \Vci{P2:D-diag-bern-uR-scene}, $u_F$ \Vci{P2:D-diag-bern-uF-scene}; seeds 3--12). After a permutation across tasks the level is \V{P2:D-diag-glob-uR-scene} for both branches, with scene-level intervals \ci{\Vlo{P2:D-diag-glob-uR-scene}}{\Vhi{P2:D-diag-glob-uR-scene}} ($u_R$) and \ci{\Vlo{P2:D-diag-glob-uF-scene}}{\Vhi{P2:D-diag-glob-uF-scene}} ($u_F$) and seed-level intervals \ci{\Vlo{P2:D-diag-glob-uR-seed}}{\Vhi{P2:D-diag-glob-uR-seed}} and \ci{\Vlo{P2:D-diag-glob-uF-seed}}{\Vhi{P2:D-diag-glob-uF-seed}}. $u_F-u_R$ contains zero under all three label schemes. By the rule fixed in advance, the hypothesis that the level comes from failure-rate differences between tasks is \emph{not established}; no leak of outcome labels is indicated. The elevated level needs no true outcome labels; its source is unknown. Not pre-specified; no conclusion rests on it.
+
+\paragraph{Same scoring, secondary rows, cost.} Listed, not interpreted (a check failed): under the same scoring, M4 reaches \Vci{P2:D-25-M4cur} and fresh minus M4 is \Vci{P2:D-25-uFmM4}; across scenes $u_F-u_R=$ \Vci{P2:D-25-cr}; log-loss difference, stale minus fresh, \Vci{P2:D-25-logloss} nats. Monitor time per episode up to $c=25$, cached / live image encoding: M4 \V{P2:D-cost-M4-cache} / \V{P2:D-cost-M4-live}\,ms (\V{P2:D-cost-M4-nenc} encodings), M6 \V{P2:D-cost-M6-cache} / \V{P2:D-cost-M6-live}\,ms (\V{P2:D-cost-M6-nenc}), U \V{P2:D-cost-U-cache} / \V{P2:D-cost-U-live}\,ms (\V{P2:D-cost-U-nenc}), M7 \V{P2:D-cost-M7-cache} / \V{P2:D-cost-M7-live}\,ms (\V{P2:D-cost-M7-nenc}); measured differently from Table~\ref{tab:comp}.
+
+\subsection{Label-free motion statistics (descriptive, not pre-specified)}
+
+Two statistics need no labels and no training; they are fixed functions of the end-effector position in P, defined after seeing the data. On SmolVLA's within-scene pairs, at $c=13$ (130 steps; \Vnp{P2:E-13-path} pairs / \Vns{P2:E-13-path} scenes) and $c=25$ (250 steps; \Vnp{P2:E-25-path} / \Vns{P2:E-25-path}), minus the end-effector path over calls $0..c{-}1$ scores \Vci{P2:E-13-path} and \Vci{P2:E-25-path}, and minus the motion over the last five call intervals \Vci{P2:E-13-last5} and \Vci{P2:E-25-last5}; for reference, STAC-Single scores \V{P2:E-13-stac} and \V{P2:E-25-stac} (Table~\ref{tab:comp}) and M4 \V{P2:E-13-m4-rmax} and \V{P2:E-25-m4-rmax} (Table~\ref{tab:p2pairing}), both as running maxima. Within a scene, the repeat that ends in failure tends to have moved less by mid-episode, so they separate failures from successes to some degree without outcome labels, by an amount that depends on statistic and cutoff. They do not show when a failure happens, they use the proprioception up to the cutoff, and we did not test whether U or the shuffled-label models use this signal.
+
+\subsection{Second policy}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{fig/fig_p2_policies.pdf}
+  \caption{Within-scene differences for two policies (exploratory). SmolVLA (circles) and \pioh{} (diamonds) on the same LIBERO-10 scenes; LSTM monitors M4 $=$ A+P, M6 $=$ A+P+V$_0$, M7 $=$ A+P+V$_0$+V$_t$, each trained on its own policy's rollouts; score: running maximum over the calls before the cutoff, mean of three training seeds. Left: 130 environment steps (SmolVLA $c=13$ calls, \Vnp{P2:A-13-wi-M4} pairs / \Vns{P2:A-13-wi-M4} scenes; \pioh{} $c'=26$, \Vnp{P2:F-26-M4} / \Vns{P2:F-26-M4}). Right: 250 steps (SmolVLA $c=25$, \Vnp{P2:A-25-wi-M4} / \Vns{P2:A-25-wi-M4}; \pioh{} $c'=50$, \Vnp{P2:F-50-M4} / \Vns{P2:F-50-M4}). Bars: 95\,\% bootstrap over scenes within task; band: $\pm\delta$.}
+  \label{fig:p2policies}
+\end{figure*}
+
+\paragraph{Data and alignment.} \pioh{} has 1{,}500 rollouts of the same 500 scenes (three exact repeats each; 141 failures). M4, M6, M7 were retrained on them with identical settings: a cross-policy replication, not zero-shot transfer. \pioh{} replans every 5 environment steps, SmolVLA every 10; cutoffs are aligned by steps, $c'=2c$: 26 calls (130 steps; \Vnp{P2:F-26-M4} pairs / \Vns{P2:F-26-M4} scenes) and 50 calls (250 steps; \Vnp{P2:F-50-M4} / \Vns{P2:F-50-M4}); $c'=2c-1$ is a sensitivity check.
+
+\paragraph{Label controls.} The pre-specified within-task check passed: with labels permuted within task, M4, M6, M7 score \V{P2:F-ctl-wt-M4}, \V{P2:F-ctl-wt-M6}, \V{P2:F-ctl-wt-M7} at $c'=26$ with lower bounds not above 50 (\Vlo{P2:F-ctl-wt-M4}, \Vlo{P2:F-ctl-wt-M6}, \Vlo{P2:F-ctl-wt-M7}), and M7 $-$ M6 is \Vci{P2:F-ctl-wt-M7mM6}. The other two schemes (truth-free labels, permutation across tasks) are only reported; their rules apply only after a failed within-task check. By the rule fixed in advance the M6 $-$ M4 difference is readable: with labels permuted within task it is \Vci{P2:F-ctl-wt-M6mM4}, containing zero. Not pre-specified: this is about as large as the real-label \V{P2:F-26-M6mM4} at 130 steps; both intervals contain zero.
+
+\paragraph{Six differences} (Fig.~\ref{fig:p2policies})\textbf{.} At 130 steps M6 $-$ M4 $=$ \Vci{P2:F-26-M6mM4}, M7 $-$ M6 $=$ \Vci{P2:F-26-M7mM6}, M7 $-$ M4 $=$ \Vci{P2:F-26-M7mM4}: none can be distinguished from zero. At 250 steps M6 $-$ M4 $=$ \Vci{P2:F-50-M6mM4} and M7 $-$ M4 $=$ \Vci{P2:F-50-M7mM4} are lower; M7 $-$ M6 $=$ \Vci{P2:F-50-M7mM6} cannot be distinguished from zero. Five of six have the SmolVLA direction and all intervals overlap, so five \emph{replicate} by the definition fixed in advance; the exception is M7 $-$ M4 at 130 steps, indistinguishable from zero for both policies.
+
+\paragraph{Robustness and power.} The largest task holds 54 of \Vnp{P2:F-share-26} pairs at $c'=26$ and 54 of \Vnp{P2:F-share-50} at $c'=50$. Leaving out one task at a time, M6 $-$ M4 at 250 steps has an upper bound below zero in all \V{P2:F-loto-50-M6mM4-hi} versions (points \Vlo{P2:F-loto-50-M6mM4-range} to \Vhi{P2:F-loto-50-M6mM4-range}), M7 $-$ M4 in \V{P2:F-loto-50-M7mM4-hi} of 9; at 130 steps M6 $-$ M4 has a lower bound above zero in \V{P2:F-loto-26-M6mM4-lo} of 10. Continued vision is not stable: at the sensitivity cutoff $c'=49$ (245 steps) M7 $-$ M6 changes direction (\Vci{P2:F-49-M7mM6}), and logistic regression (direction check) at $c'=26$ gives \Vci{P2:F-LR-26-M7mM6}. At $c'=49$ the total-vision difference M7 $-$ M4 (\Vci{P2:F-49-M7mM4}) no longer overlaps SmolVLA's interval. With intervals 1.6--2.4 times wider than SmolVLA's, power is low: ``replicates'' means only that no contradiction was seen, not that the two policies give equal results.
+
+\subsection{What can and cannot be said}
+For these monitors, features and cutoffs: the first image did not improve a monitor that reads actions and proprioception under any pairing on SmolVLA and within a scene on \pioh, and lowered it at mid-episode on both. The mid-episode difference M7 $-$ M6 is measured against this lowered monitor; no monitor with image features was established above the no-vision M4 within a scene. Whether one fresh frame helps is not judged (a control failed); neither reading supports an improvement. Nothing here shows that vision is useless or that it works, or localises the time of a failure: the label is the final outcome.
+
+\paragraph{Limitations.} This follow-up is exploratory and re-uses the same rollouts; one control failed (the one-update comparison is not judged), and its second policy has only 141 failures.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{ActProbe on world-action models}
+\label{app:wam}
+
+ActProbe was published on VLAs. A world-action model (WAM) is one model that jointly predicts future observations and actions and outputs action chunks. We asked whether the same detector works there.
 
 \paragraph{Policies.}
 A survey of about 35 models left one qualifying WAM that we could run on a benchmark ActProbe supports: Cosmos3-Edge~\cite{cosmos3edge} on LIBERO-10 (4.6\,B parameters; video latents and the action chunk are sampled jointly at every query). Light-WAM~\cite{lightwam} is trained with a joint video-action objective but acts without generating video; we report it separately. VLA references are \pio{} (the paper's released features), SmolVLA and \pioh. All arms use LIBERO-10 with 10 tasks $\times$ 50 initial states and one analysis pipeline.
 
-Cosmos3-Edge executes all 16 predicted steps before the next query, so consecutive chunks do not overlap and the consistency error is undefined. We run two arms: \emph{A}, the official setting plus one monitoring-only query every 8 steps; and \emph{B}, the policy re-planned every 8 steps (not a released setting).
+Cosmos3-Edge executes all 16 predicted steps before the next query, so consecutive chunks do not overlap and the consistency error is undefined. We ran two arms: \emph{A}, the official setting plus one monitoring-only query every 8 steps; and \emph{B}, the policy re-planned every 8 steps (not a released setting).
 
 \begin{table*}[t]
   \centering
@@ -433,143 +879,173 @@ Cosmos3-Edge executes all 16 predicted steps before the next query, so consecuti
 \emph{(4) Light-WAM is the outlier.} Its consistency error is reversed: failing rollouts stall and produce small, self-consistent chunks, so STAC-Single scores 36.4. Trained on its own rollouts, ActProbe works (68.1). Cosmos3-Edge, which generates video at every query, does not show this, so joint video-action training is not the cause.
 \emph{(5) A property of the metric.} Because the early window uses the longest test episode, a pure timer scores 76--78 pooled AUROC on two policies, and 57 with a window fixed from the training split.
 
-\begin{figure}[t]
+\begin{figure}[h]
   \centering
-  \includegraphics[width=0.80\linewidth]{fig/F8_transfer_left.png}
+  \includegraphics[width=0.70\linewidth]{fig/F8_transfer_left.png}
   \caption{Cross-policy transfer of ActProbe (same-task AUROC; rows: trained on, columns: applied to). Transfer to Light-WAM is below chance.}
   \label{fig:transfer}
 \end{figure}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Limitations}
-\label{sec:limits}
-
-All own experiments are in simulation, on LIBERO, with scenes that can be reset exactly; no real robot was used.
-The audit covers one preprint and one setting of SAFE.
-Failure anomalies are labelled by rules from simulator state, without human validation.
-The weak \pio{} checkpoint runs at 42\,\% success where 85\,\% is published, so it is not a policy at published level.
-The WAM study has one qualifying model, 32 failures, and an arm that is not the released setting; a second seed of the official setting and Cosmos Policy on RoboCasa were prepared but not finished.
-One GPU of our server was found faulty during the project; every rollout and training that had run on it was re-run on a healthy GPU before the numbers in this report were computed.
-LEVELS is not established above the training-free baseline.
-The complementarity study (Sec.~\ref{sec:comp}) has one policy and one fusion partner, and its monitors see frozen pooled image features at policy calls only, for at most 25 calls, with 1{,}920 training episodes per fold. It predicts the final outcome, not the time of failure, and its vision verdict holds only for the pre-registered LSTM in the first quarter of an episode.
-Its follow-up (App.~\ref{app:vision}) is exploratory and re-uses the same rollouts; one control failed (the one-update comparison is not judged), and its second policy has only 141 failures.
+\paragraph{Limitations.} The WAM study has one qualifying model, 32 failures, and an arm that is not the released setting; a second seed of the official setting and Cosmos Policy on RoboCasa were prepared but not finished.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Conclusion}
-\label{sec:conclusion}
+\section{v3 analyses: populations, checks and sensitivities}
+\label{app:v3}
 
-The pooled early-detection AUROC of multi-task failure detectors mostly measures which tasks are hard. For ActProbe and for SAFE, a per-task lookup table explains most of the published score, and among rollouts of the same task neither is consistently above a training-free consistency score. A large part of what remains is the difficulty of the scene. A detector that keeps these levels apart is more even across tasks and slightly better, but not a new state of the art; and the same picture holds on a world-action model.
-Two further sources did not change this early in an episode. A hidden-state detector is right on other rollouts than the training-free score, yet neither fusing the two nor feeding the monitor continued vision gave a gain of 3 points or more within a scene in the first quarter; for vision this holds only for the pre-registered monitor (a stricter reading leaves it not judged), and the difference is as large as with shuffled labels. At mid-episode both questions stay open.
-In an exploratory follow-up on SmolVLA and \pioh, the first image did not improve a monitor that already reads actions and proprioception, and a one-update comparison is not judged because a control failed.
+All rows are exploratory, fixed in the v3 specification before their numbers, unless marked ``not pre-specified''; AUROC points with 95\,\% intervals unless noted.
 
-We recommend four items for future failure-detection evaluations: (1) a lookup-table baseline next to every pooled number; (2) a same-task metric on rollouts that are still running, with task-level intervals; (3) where rollouts can be generated, a few replicates per scene and the within-scene part of any same-task score; (4) when a modality is added to a monitor, a comparison with the same model that sees the modality only at the first step, and a shuffled-label control, scored exactly like the monitor; when tasks differ in failure rate, add a control whose labels never see the outcomes.
+\subsection{S: SAFE-LSTM against STAC-Single}
 
-\paragraph{Code.} Code, result tables and the experiment ledger: \url{https://github.com/gclinian/actprobe-revisited}.
-
-\paragraph{Statement on AI assistance.} The experiments, analyses and a first draft of this text were produced with AI research agents under the authors' direction. Predictions were registered before results, and the numbers in the underlying reports were audited against the result files; the analysis plan of Sec.~\ref{sec:comp} was fixed before its results, and each of its results was recomputed by an independent agent. One reading of its robustness check was recorded after the results; both readings are reported.
-The follow-up of App.~\ref{app:vision} was fixed in a dated addendum before its numbers (later additions are marked) and recomputed independently; its failed control is reported.
-
-{
-    \small
-    \bibliographystyle{ieeenat_fullname}
-    \bibliography{main}
-}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\appendix
-\small % the appendix is set one size smaller
-\section{Exploratory follow-up: what does vision add beyond actions?}
-\label{app:vision}
-
-\subsection{Status and rules}
-After the pre-registered results of Sec.~\ref{sec:comp} and before any of their numbers, we fixed further, \emph{exploratory} analyses in a dated addendum to the plan (16 December 2026): what do the first image (V$_0$, in M6) and later images (V$_t$, in M7) add to a monitor that reads actions and proprioception (M4)? Of its five dated change-log entries, 1 corrects a rounding; 2 and 4 (second-policy details and label controls) were recorded before any \pioh{} monitor was trained, except one pipeline-test model of which only the validation loss was recorded (entry 4); 3 and 5 were written after results and are marked so. Threshold $\delta=3$ points. Wording rule: a difference \emph{improves} only if its 95\,\% lower bound is above 0, is \emph{lower} if its upper bound is below 0, and otherwise \emph{cannot be distinguished from zero}, with a note on whether the upper bound excludes a gain of $\delta$. A.2--A.4 re-use the SmolVLA rollouts of Sec.~\ref{sec:comp}: not an independent validation. Defaults: AUROC $\times 100$, within-scene pairs, LSTM monitors (mean of three seeds), 95\,\% bootstrap intervals over scenes within task; one SmolVLA call is 10 environment steps. No multiple-comparison correction.
-
-\subsection{Vision by pairing}
-
-\begin{figure*}[t]
+\begin{table}[h]
   \centering
-  \includegraphics[width=0.95\textwidth]{fig/fig_p2_pairing.pdf}
-  \caption{Vision by pairing (exploratory). SmolVLA, LIBERO-10 (simulation). LSTM monitors M4 $=$ A+P, M6 $=$ A+P+V$_0$, M7 $=$ A+P+V$_0$+V$_t$; score: running maximum over calls $0..c{-}1$, mean of three training seeds. Left: $c=13$ calls (130 environment steps), within-scene 1{,}190 pairs / 188 scenes, cross-scene 26{,}062 / 480, same-task 27{,}252 / 480. Right: $c=25$ calls (250 steps), 815 / 151, 15{,}713 / 376, 16{,}528 / 376. Bars: 95\,\% bootstrap intervals over scenes within task; band: $\pm\delta=\pm3$ points.}
-  \label{fig:p2pairing}
-\end{figure*}
+  \footnotesize
+  \setlength{\tabcolsep}{2.5pt}
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{@{}llcccc@{}}
+    \toprule
+    Set & Split & $\Delta$ pooled & $\Delta$ same-task & $\Delta$ cross-task & $w$ \\
+    \midrule
+    Seen & 0 & \Vci{S-SEEN-POOL-S0} & \Vci{S-SEEN-SAME-S0} & \Vci{S-SEEN-CROSS-S0} & \V{S-SEEN-W-S0} \\
+    Seen & 1 & \Vci{S-SEEN-POOL-S1} & \Vci{S-SEEN-SAME-S1} & \Vci{S-SEEN-CROSS-S1} & \V{S-SEEN-W-S1} \\
+    Seen & 2 & \Vci{S-SEEN-POOL-S2} & \Vci{S-SEEN-SAME-S2} & \Vci{S-SEEN-CROSS-S2} & \V{S-SEEN-W-S2} \\
+    Seen & mean & \Vci{S-SEEN-POOL-MEAN} & \Vci{S-SEEN-SAME-MEAN} & \Vci{S-SEEN-CROSS-MEAN} & \V{S-SEEN-W-MEAN} \\
+    \midrule
+    Unseen & 0 & \Vci{S-UNS-POOL-S0} & \Vci{S-UNS-SAME-S0} & \Vci{S-UNS-CROSS-S0} & \V{S-UNS-W-S0} \\
+    Unseen & 1 & \Vci{S-UNS-POOL-S1} & \Vci{S-UNS-SAME-S1} & \Vci{S-UNS-CROSS-S1} & \V{S-UNS-W-S1} \\
+    Unseen & 2 & \Vci{S-UNS-POOL-S2} & \Vci{S-UNS-SAME-S2} & \Vci{S-UNS-CROSS-S2} & \V{S-UNS-W-S2} \\
+    Unseen & mean & \Vci{S-UNS-POOL-MEAN} & \Vci{S-UNS-SAME-MEAN} & \Vci{S-UNS-CROSS-MEAN} & \V{S-UNS-W-MEAN} \\
+    \bottomrule
+  \end{tabular}}
+  \caption{Analysis S per split: $\Delta=$ SAFE-LSTM $-$ STAC-Single; intervals with rollouts resampled within task and outcome, tasks fixed; $w$ is the same-task share of the pooled pairs (fixed for unseen tasks, whose rollouts are all evaluated).}
+  \label{tab:s-splits}
+\end{table}
 
-\begin{table*}[t]
+\paragraph{Task 5 and leave-one-task-out.} SAFE task 5 alone has same-task $\Delta$ \V{S-UNS-T5-S0} in split 0 (\V{S-UNS-T5-SHARE-S0} of that split's unseen same-task pairs) and \V{S-UNS-T5-S1} in split 1 (\V{S-UNS-T5-SHARE-S1}). Leaving task 5 out of every split gives \V{S-UNS-SAME-LOTO-T5}; leaving out any other unseen task gives \V{S-UNS-SAME-LOTO-MIN} to \V{S-UNS-SAME-LOTO-MAX}. On seen tasks leaving out one task gives \V{S-SEEN-SAME-LOTO-MIN} to \V{S-SEEN-SAME-LOTO-MAX}. Splits 0 and 2 only (not pre-specified): unseen same-task $\Delta$ \Vci{S-UNS-SAME-NOS1}.
+
+\paragraph{Sensitivities.} Task-equal macro: seen \Vci{S-SEEN-MACRO-MEAN}, unseen \Vci{S-UNS-MACRO-MEAN}. First 29 calls for every task: seen pooled \Vci{S-SEEN-F29-POOL-MEAN}, seen same-task \Vci{S-SEEN-F29-SAME-MEAN}, unseen pooled \Vci{S-UNS-F29-POOL-MEAN}, unseen same-task \Vci{S-UNS-F29-SAME-MEAN}. Reproduction of the stored earlier numbers: largest difference \V{P-S-REPRO-MAXDIFF}.
+
+\paragraph{Running-mean STAC-Single (not pre-specified, no conclusion).} With the running-mean variant that reproduces SAFE's published values, $\Delta$ is \Vci{S-RMEAN-SEEN-POOL-MEAN} pooled and \Vci{S-RMEAN-SEEN-SAME-MEAN} same-task on seen tasks, and \Vci{S-RMEAN-UNS-POOL-MEAN} pooled, \Vci{S-RMEAN-UNS-SAME-MEAN} same-task and \Vci{S-RMEAN-UNS-CROSS-MEAN} cross-task on unseen tasks.
+
+\subsection{A: score replacement}
+
+\paragraph{Coverage and attrition.} At $c=13$ all \V{A-c13-PAIRS-START} cross-scene pairs are kept. At $c=25$, of \V{A-c25-PAIRS-START} pairs, \V{A-c25-PAIRS-DROP-F} are dropped because the failure's initial state has fewer than two eligible runs, \V{A-c25-PAIRS-DROP-S} because the success's has, and \V{A-c25-PAIRS-DROP-FS} because both have, leaving \V{A-c25-PAIRS-POP}; \V{A-c25-PAIRS-1DONOR-FAIL} pairs have a single donor on the failure side and \V{A-c25-PAIRS-1DONOR-SUCCESS} on the success side. At $c=25$ only successes still running are eligible, so the donors of the two cutoffs differ.
+
+\paragraph{Checks.} Five unit tests on synthetic scores pass (scores constant within a scene give $R=0$; equal scores give Own $=$ Peer $=50$; scores equal to the labels in two one-failure-one-success scenes give Own $=100$, Peer $=0$; brute force equals the vectorised code; bootstrap weights equal the cross-scene weights of the earlier pairing code). On the full cross-scene pairs Own reproduces the phase-2 cross-scene AUROCs (largest difference \V{P-A-ANCHOR-MAXDIFF}).
+
+\begin{table}[h]
   \centering
-  \small
-  \setlength{\tabcolsep}{5pt}
+  \footnotesize
+  \setlength{\tabcolsep}{2.5pt}
+  \resizebox{\linewidth}{!}{%
   \begin{tabular}{@{}lcccc@{}}
     \toprule
-    & \multicolumn{2}{c}{$c=13$ calls (130 steps)} & \multicolumn{2}{c}{$c=25$ calls (250 steps)} \\
+    & \multicolumn{2}{c}{$c=13$} & \multicolumn{2}{c}{$c=25$} \\
     \cmidrule(lr){2-3}\cmidrule(lr){4-5}
-    Pairs / scenes & Within: 1{,}190 / 188 & Cross: 26{,}062 / 480 & Within: 815 / 151 & Cross: 15{,}713 / 376 \\
+    Monitor & Peer & $R$ & Peer & $R$ \\
     \midrule
-    M4 (A+P) & 58.8 \ci{54.9}{62.6} & 67.7 \ci{63.4}{71.7} & 69.6 \ci{64.9}{74.0} & 81.9 \ci{77.7}{85.6} \\
-    M6 (A+P+V$_0$) & 58.9 \ci{54.9}{62.7} & 60.8 \ci{55.6}{65.8} & 63.1 \ci{58.8}{67.6} & 71.2 \ci{65.9}{76.2} \\
-    M7 (A+P+V$_0$+V$_t$) & 57.1 \ci{53.2}{61.0} & 62.3 \ci{57.4}{67.2} & 66.4 \ci{61.6}{71.0} & 76.5 \ci{72.0}{81.0} \\
+    M4 & \Vci{A-c13-PEER-M4} & \Vci{A-c13-R-M4} & \Vci{A-c25-PEER-M4} & \Vci{A-c25-R-M4} \\
+    M6 & \Vci{A-c13-PEER-M6} & \Vci{A-c13-R-M6} & \Vci{A-c25-PEER-M6} & \Vci{A-c25-R-M6} \\
+    M7 & \Vci{A-c13-PEER-M7} & \Vci{A-c13-R-M7} & \Vci{A-c25-PEER-M7} & \Vci{A-c25-R-M7} \\
+    SAFE-LSTM (comparator) & \Vci{A-c13-PEER-SAFE} & \Vci{A-c13-R-SAFE} & \Vci{A-c25-PEER-SAFE} & \Vci{A-c25-R-SAFE} \\
+    STAC-Single (comparator) & \Vci{A-c13-PEER-STAC} & \Vci{A-c13-R-STAC} & \Vci{A-c25-PEER-STAC} & \Vci{A-c25-R-STAC} \\
     \midrule
-    M6 $-$ M4 (initial image) & $+0.1$ \ci{$-3.2$}{$+3.3$} & $-7.0$ \ci{$-12.3$}{$-1.6$} & $-6.4$ \ci{$-10.6$}{$-2.1$} & $-10.8$ \ci{$-16.3$}{$-5.2$} \\
-    M7 $-$ M6 (continued vision) & $-1.9$ \ci{$-5.8$}{$+1.9$} & $+1.6$ \ci{$-1.1$}{$+4.3$} & $+3.3$ \ci{$-1.1$}{$+7.5$} & $+5.3$ \ci{$+1.8$}{$+9.4$} \\
-    M7 $-$ M4 (total vision) & $-1.7$ \ci{$-5.4$}{$+2.1$} & $-5.4$ \ci{$-10.4$}{$-0.3$} & $-3.1$ \ci{$-7.7$}{$+1.3$} & $-5.5$ \ci{$-9.9$}{$-1.4$} \\
+    $R(\text{M7})-R(\text{M6})$ & & \Vci{A-c13-R7mR6} & & \Vci{A-c25-R7mR6} \\
+    $R(\text{M6})-R(\text{M4})$ & & \Vci{A-c13-R6mR4} & & \Vci{A-c25-R6mR4} \\
+    Own(M7) $-$ Own(M6) & & \Vci{A-c13-OWN7m6} & & \Vci{A-c25-OWN7m6} \\
+    \bottomrule
+  \end{tabular}}
+  \caption{Analysis A: Peer and $R$ for all monitors and comparators, and further contrasts. Start control $c=1$: $R$ is \Vci{A-c1-R-M4} (M4), \Vci{A-c1-R-M6} (M6), \Vci{A-c1-R-M7} (M7).}
+  \label{tab:a-more}
+\end{table}
+
+\begin{table}[h]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{2.5pt}
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    Population for $K=R(\text{M7})-R(\text{M4})$ & $c=13$ & $c=25$ \\
     \midrule
-    D, all same-task pairs & \multicolumn{2}{c}{$-7.1$ \ci{$-13.3$}{$-1.0$}; 27{,}252 / 480} & \multicolumn{2}{c}{$-4.4$ \ci{$-11.1$}{$+2.1$}; 16{,}528 / 376} \\
-    D, scenes with both outcomes & \multicolumn{2}{c}{$-6.6$ \ci{$-14.0$}{$+1.0$}; 7{,}828 / 188} & \multicolumn{2}{c}{$-2.1$ \ci{$-10.4$}{$+6.8$}; 4{,}316 / 151} \\
+    Main & \Vci{A-c13-K} & \Vci{A-c25-K} \\
+    Scenes whose replicate runs are all eligible & \Vci{A-c13-K-ALLELIG} & \Vci{A-c25-K-ALLELIG} \\
+    Noise seeds 0, 2, 3, 4, 5 only & \Vci{A-c13-K-NS02345} & \Vci{A-c25-K-NS02345} \\
+    $i$ and $j$ with the same noise seed & \Vci{A-c13-K-SAMENS} & \Vci{A-c25-K-SAMENS} \\
+    $i$ and $j$ with different noise seeds & \Vci{A-c13-K-DIFFNS} & \Vci{A-c25-K-DIFFNS} \\
+    Training seed 0 & \Vci{A-c13-K-TS0} & \Vci{A-c25-K-TS0} \\
+    Training seed 1 & \Vci{A-c13-K-TS1} & \Vci{A-c25-K-TS1} \\
+    Training seed 2 & \Vci{A-c13-K-TS2} & \Vci{A-c25-K-TS2} \\
+    Scene-combination-equal (not pre-specified) & \Vci{A-c13-K-SCENEEQ} & \Vci{A-c25-K-SCENEEQ} \\
+    Task-equal (not pre-specified) & \Vci{A-c13-K-TASKEQ} & \Vci{A-c25-K-TASKEQ} \\
+    Leave one task out, point range & \V{A-c13-K-LOTO-MIN} to \V{A-c13-K-LOTO-MAX} & \V{A-c25-K-LOTO-MIN} to \V{A-c25-K-LOTO-MAX} \\
+    \bottomrule
+  \end{tabular}}
+  \caption{Sensitivity of $K$ (descriptive). In every population listed, $R$ of M4, M6 and M7 has a lower bound above zero.}
+  \label{tab:a-sens}
+\end{table}
+
+\paragraph{Common noise seeds (not pre-specified).} Peer from donor pairs with the same noise seed minus Peer from donor pairs with different noise seeds is \Vci{A-c13-PEERSEED-M4} (M4), \Vci{A-c13-PEERSEED-M6} (M6) and \Vci{A-c13-PEERSEED-M7} (M7) at $c=13$, and \Vci{A-c25-PEERSEED-M4}, \Vci{A-c25-PEERSEED-M6}, \Vci{A-c25-PEERSEED-M7} at $c=25$. Noise seed, collection batch and task are tied, so this is not a causal test of the noise seed.
+
+\paragraph{Cutoff difference (not pre-specified, no conclusion).} On the \Vnp{A-CUT-K-DIFF} pairs present at both cutoffs, $c=25$ minus $c=13$ is \Vci{A-CUT-R-M4-DIFF} for $R$(M4), \Vci{A-CUT-R-M6-DIFF} for $R$(M6), \Vci{A-CUT-R-M7-DIFF} for $R$(M7) and \Vci{A-CUT-K-DIFF} for $K$.
+
+\subsection{B: outcome-controlled swap}
+
+\paragraph{Coverage.} At $c=25$: \V{B-c25-POP-SCENES} of the \V{B-c25-POP-WI-SCENES} scenes with a within-scene pair, \V{B-c25-POP-PAIRS} of \V{B-c25-POP-WI-PAIRS} pairs, \V{B-c25-POP-TASKS} tasks (\V{B-c25-POP-EXCLTASKS} excluded: KITCHEN\_SCENE4, no scene with two failures and two successes), \V{B-c25-POP-QUADS} four-run combinations, \V{B-c25-POP-ORDERED} ordered receiver--donor combinations, \V{B-c25-POP-RUNS} eligible runs. At $c=13$: \V{B-c13-POP-SCENES} of \V{B-c13-POP-WI-SCENES} scenes, \V{B-c13-POP-PAIRS} of \V{B-c13-POP-WI-PAIRS} pairs, \V{B-c13-POP-TASKS} tasks (\V{B-c13-POP-EXCLTASKS} excluded, the same), \V{B-c13-POP-QUADS} combinations, \V{B-c13-POP-ORDERED} ordered combinations, \V{B-c13-POP-RUNS} runs. The subset favours scenes with both outcomes, so whole-population numbers do not carry over.
+
+\paragraph{Checks.} The recomputed natural scores reproduce the stored ones (largest difference \V{P-B-REPRO-MAXDIFF}); the re-scored phase-1 random swap reproduces the official values (largest difference \V{P-B-WIRING-MAXDIFF}); M6 gives $D=$ \V{B-c13-M6-D} at $c=13$ and \V{B-c25-M6-D} at $c=25$ for every pair; exchanging $F'$ and $S'$ flips the sign of $D$ for every pair; a synthetic scorer that reads only the receiver's actions gives $D=0$, and one that outputs the donor's outcome gives $D=100$ points. Each check also fails on a deliberately broken version.
+
+\paragraph{Mismatch and the low-mismatch half.} Distances (standardised by the training-fold statistics of the scoring model; squared differences averaged over dimensions, then calls $1..c{-}1$): actions, Matched \Vci{B-c25-MIS-A-MATCH} and Reversed \Vci{B-c25-MIS-A-REV}; proprioception \Vci{B-c25-MIS-P-MATCH} and \Vci{B-c25-MIS-P-REV} at $c=25$; at $c=13$ \Vci{B-c13-MIS-A-MATCH}, \Vci{B-c13-MIS-A-REV}, \Vci{B-c13-MIS-P-MATCH}, \Vci{B-c13-MIS-P-REV}. The low-mismatch half keeps \V{B-c25-LOWMIS-QUADS} combinations at $c=25$ and loses \V{B-c25-LOWMIS-LOST-PAIRS} pairs and \V{B-c25-LOWMIS-LOST-SCENES} scenes (at $c=13$: \V{B-c13-LOWMIS-QUADS}, \V{B-c13-LOWMIS-LOST-PAIRS}, \V{B-c13-LOWMIS-LOST-SCENES}). In that half at $c=25$, Original is \Vci{B-c25-LOWMIS-ORIG}, Matched \Vci{B-c25-LOWMIS-MATCH} and Reversed \Vci{B-c25-LOWMIS-REV}, so the selection also changes which pairs are compared; the remaining distance differences are \Vci{B-c25-LOWMIS-MIS-A-DIFF} (A) and \Vci{B-c25-LOWMIS-MIS-P-DIFF} (P). The check cannot rule out other out-of-distribution mismatch, task progress or object positions.
+
+\begin{table}[h]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{2.5pt}
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    Version of $D$ & $c=25$ & $c=13$ \\
+    \midrule
+    Main (pairs equal) & \Vci{B-c25-D} & \Vci{B-c13-D} \\
+    Scene-equal & \Vci{B-c25-D-SCENEEQ} & \Vci{B-c13-D-SCENEEQ} \\
+    Task-equal & \Vci{B-c25-D-TASKEQ} & \Vci{B-c13-D-TASKEQ} \\
+    Training seed 0 & \Vci{B-c25-D-TS0} & \Vci{B-c13-D-TS0} \\
+    Training seed 1 & \Vci{B-c25-D-TS1} & \Vci{B-c13-D-TS1} \\
+    Training seed 2 & \Vci{B-c25-D-TS2} & \Vci{B-c13-D-TS2} \\
+    Leave one task out, point range & \V{B-c25-D-LOTO-MIN} to \V{B-c25-D-LOTO-MAX} & \V{B-c13-D-LOTO-MIN} to \V{B-c13-D-LOTO-MAX} \\
+    Per pair: positive / zero / negative (not pre-specified) & \V{B-c25-D-NPAIRS-POS} / \V{B-c25-D-NPAIRS-ZERO} / \V{B-c25-D-NPAIRS-NEG} & \V{B-c13-D-NPAIRS-POS} / \V{B-c13-D-NPAIRS-ZERO} / \V{B-c13-D-NPAIRS-NEG} \\
+    Original $-$ Matched & \Vci{B-c25-OmM} & \Vci{B-c13-OmM} \\
+    Original $-$ Reversed & \Vci{B-c25-OmR} & \Vci{B-c13-OmR} \\
+    Natural M7 $-$ M6, same pairs & \Vci{B-c25-NAT-M7m6} & \Vci{B-c13-NAT-M7m6} \\
+    Natural M6 $-$ M4, same pairs & \Vci{B-c25-NAT-M6m4} & \Vci{B-c13-NAT-M6m4} \\
+    \bottomrule
+  \end{tabular}}
+  \caption{Analysis B: sensitivities of $D=$ Matched $-$ Reversed (descriptive; built with the true outcomes, not deployable) and further contrasts.}
+  \label{tab:b-sens}
+\end{table}
+
+\begin{table}[h]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{2.5pt}
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    Task (pairs / scenes at $c=25$) & $D$, $c=25$ & $D$, $c=13$ \\
+    \midrule
+    KITCHEN\_SCENE3 (\Vnp{B-c25-D-TASK-KITCHENSCENE3turnonthestoveandputthemoka} / \Vns{B-c25-D-TASK-KITCHENSCENE3turnonthestoveandputthemoka}) & \V{B-c25-D-TASK-KITCHENSCENE3turnonthestoveandputthemoka} & \V{B-c13-D-TASK-KITCHENSCENE3turnonthestoveandputthemoka} \\
+    KITCHEN\_SCENE6 (\Vnp{B-c25-D-TASK-KITCHENSCENE6puttheyellowandwhitemuginth} / \Vns{B-c25-D-TASK-KITCHENSCENE6puttheyellowandwhitemuginth}) & \V{B-c25-D-TASK-KITCHENSCENE6puttheyellowandwhitemuginth} & \V{B-c13-D-TASK-KITCHENSCENE6puttheyellowandwhitemuginth} \\
+    KITCHEN\_SCENE8 (\Vnp{B-c25-D-TASK-KITCHENSCENE8putbothmokapotsonthestove} / \Vns{B-c25-D-TASK-KITCHENSCENE8putbothmokapotsonthestove}) & \V{B-c25-D-TASK-KITCHENSCENE8putbothmokapotsonthestove} & \V{B-c13-D-TASK-KITCHENSCENE8putbothmokapotsonthestove} \\
+    LIVING\_ROOM\_SCENE1 (\Vnp{B-c25-D-TASK-LIVINGROOMSCENE1putboththealphabetsoupan} / \Vns{B-c25-D-TASK-LIVINGROOMSCENE1putboththealphabetsoupan}) & \V{B-c25-D-TASK-LIVINGROOMSCENE1putboththealphabetsoupan} & \V{B-c13-D-TASK-LIVINGROOMSCENE1putboththealphabetsoupan} \\
+    LIVING\_ROOM\_SCENE2, soup (\Vnp{B-c25-D-TASK-LIVINGROOMSCENE2putboththealphabetsoupan} / \Vns{B-c25-D-TASK-LIVINGROOMSCENE2putboththealphabetsoupan}) & \V{B-c25-D-TASK-LIVINGROOMSCENE2putboththealphabetsoupan} & \V{B-c13-D-TASK-LIVINGROOMSCENE2putboththealphabetsoupan} \\
+    LIVING\_ROOM\_SCENE2, cheese (\Vnp{B-c25-D-TASK-LIVINGROOMSCENE2putboththecreamcheesebox} / \Vns{B-c25-D-TASK-LIVINGROOMSCENE2putboththecreamcheesebox}) & \V{B-c25-D-TASK-LIVINGROOMSCENE2putboththecreamcheesebox} & \V{B-c13-D-TASK-LIVINGROOMSCENE2putboththecreamcheesebox} \\
+    LIVING\_ROOM\_SCENE5 (\Vnp{B-c25-D-TASK-LIVINGROOMSCENE5putthewhitemugontheleftp} / \Vns{B-c25-D-TASK-LIVINGROOMSCENE5putthewhitemugontheleftp}) & \V{B-c25-D-TASK-LIVINGROOMSCENE5putthewhitemugontheleftp} & \V{B-c13-D-TASK-LIVINGROOMSCENE5putthewhitemugontheleftp} \\
+    LIVING\_ROOM\_SCENE6 (\Vnp{B-c25-D-TASK-LIVINGROOMSCENE6putthewhitemugontheplate} / \Vns{B-c25-D-TASK-LIVINGROOMSCENE6putthewhitemugontheplate}) & \V{B-c25-D-TASK-LIVINGROOMSCENE6putthewhitemugontheplate} & \V{B-c13-D-TASK-LIVINGROOMSCENE6putthewhitemugontheplate} \\
+    STUDY\_SCENE1 (\Vnp{B-c25-D-TASK-STUDYSCENE1pickupthebookandplaceitintheb} / \Vns{B-c25-D-TASK-STUDYSCENE1pickupthebookandplaceitintheb}) & \V{B-c25-D-TASK-STUDYSCENE1pickupthebookandplaceitintheb} & \V{B-c13-D-TASK-STUDYSCENE1pickupthebookandplaceitintheb} \\
     \bottomrule
   \end{tabular}
-  \caption{Levels and differences by pairing (exploratory). SmolVLA, LIBERO-10; LSTM monitors with the inputs given; score: running maximum over calls $0..c{-}1$, mean of three training seeds; AUROC $\times 100$, 95\,\% bootstrap intervals over scenes within task. Within: failing and successful repeat of one scene; cross: same task and test fold, different scenes. D $=$ (M6 $-$ M4)$_\mathrm{cross}$ $-$ (M6 $-$ M4)$_\mathrm{within}$; last row: cross pairs restricted to scenes that both have a within-scene pair.}
-  \label{tab:p2pairing}
-\end{table*}
+  \caption{Analysis B: $D$ per task (point estimates; descriptive, unstable for tasks with few pairs).}
+  \label{tab:b-task}
+\end{table}
 
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\linewidth]{fig/fig_p2_update.pdf}
-  \caption{One-update monitor U (exploratory). SmolVLA, LIBERO-10. LSTM with inputs A+P+V$_0$; image slot V$_0$ (stale, $u_R$) or, at the scoring call $c{-}1$, V$_t$ (fresh, $u_F$); score: output at call $c{-}1$; within-scene pairs. Top four rows (seeds 0--2): $\Delta$Update at $c=25$ calls (250 steps; 815 pairs / 151 scenes), not judged because a control failed; $c=13$ (130 steps; 1{,}190 / 188); U-last at $c=25$; $u_F$ minus same-scoring M4 at $c=25$. Bottom rows: $u_F-u_R$ at $c=25$ with U retrained on control labels (seeds 3--12; diagnosis, not pre-specified). Bars: 95\,\% bootstrap over scenes within task; band: $\pm\delta$. No row is a conclusion.}
-  \label{fig:p2update}
-\end{figure}
-
-
-The initial image (M6 $-$ M4; Fig.~\ref{fig:p2pairing}, Table~\ref{tab:p2pairing}) does not improve the monitor under any pairing: within a scene it cannot be distinguished from zero at $c=13$ (a gain of $\delta$ is not excluded) and is lower at $c=25$; across scenes it is lower at both cutoffs. No D, restricted or not, is clearly positive, so the plan's case ``helps across scenes'' did not occur. Continued vision (M7 $-$ M6) improves on cross-scene pairs at $c=25$ (and on the same-task set that contains them); total vision (M7 $-$ M4) is lower across scenes and cannot be distinguished from zero within a scene, with upper bounds that exclude a gain of $\delta$. With logistic regression (a direction check) every difference, including D, has an interval containing zero.
-
-\paragraph{Initial risk.} Nested L2 logistic regressions on call~0 only (task; $+$P$_0$; $+$V$_0$), 3{,}000 episodes of 500 scenes: adding V$_0$ makes the test log loss worse, $+0.034$ \ci{$+0.017$}{$+0.051$} nats.
-
-\paragraph{Mid-episode baseline (a description).} At $c=25$ the selected models (5 folds $\times$ 3 seeds) of M4, M6 and M7 have mean validation losses of 0.472, 0.524 and 0.489 and median best epochs of 7 (range 3--30), 1 (0--3) and 1 (0--4). This does not explain why adding V$_0$ lowers the AUROC.
-
-\subsection{One update}\label{app:update}
-
-\begin{figure*}[t]
-  \centering
-  \includegraphics[width=0.95\textwidth]{fig/fig_p2_policies.pdf}
-  \caption{Within-scene differences for two policies (exploratory). SmolVLA (circles) and \pioh{} (diamonds) on the same LIBERO-10 scenes; LSTM monitors M4 $=$ A+P, M6 $=$ A+P+V$_0$, M7 $=$ A+P+V$_0$+V$_t$, each trained on its own policy's rollouts; score: running maximum over the calls before the cutoff, mean of three training seeds. Left: 130 environment steps (SmolVLA $c=13$ calls, 1{,}190 pairs / 188 scenes; \pioh{} $c'=26$, 158 / 79). Right: 250 steps (SmolVLA $c=25$, 815 / 151; \pioh{} $c'=50$, 127 / 69). Bars: 95\,\% bootstrap over scenes within task; band: $\pm\delta$.}
-  \label{fig:p2policies}
-\end{figure*}
-
-\paragraph{Design.} One monitor U, with the architecture of M6/M7, reads the same history (A, P, V$_0$; V$_0$ also in the second image slot). At the scoring call $c{-}1$ that slot holds V$_0$ again (stale, $u_R$) or the current frame V$_t$ (fresh, $u_F$), from the same state with the same weights; no branch indicator. Training averages the cross-entropy of both branches with equal weights at every valid call. The score is the output at call $c{-}1$, not a running maximum. Primary comparison: $\Delta$Update $=$ AUROC($u_F$) $-$ AUROC($u_R$) at $c=25$.
-
-\paragraph{Checks fixed in advance.} (i) Time order, every input known at the scoring call: passed. (ii) With dropout off and V$_0$ in both slots the branches give identical scores (largest difference 0 over 240 models): passed. (iii) Shuffled labels (permuted within task): the paired part passed ($u_F-u_R=+0.3$ \ci{$-2.9$}{$+4.0$}), the level part failed, with AUROCs 59.6 \ci{55.5}{64.0} ($u_F$) and 59.3 \ci{55.4}{63.4} ($u_R$) whose lower bounds are above 50. (iv) Scene-disjoint folds, test labels never reach the fitting code: passed.
-
-\paragraph{Result.} $\Delta$Update is \emph{not judged (a control failed)}: $+0.3$ \ci{$-1.3$}{$+2.0$} ($u_F$ 72.6, $u_R$ 72.3; Fig.~\ref{fig:p2update}). The comparison is not used as evidence and is kept on record with the failed check. A side remark recorded after the result: with only the paired part of the control, which passed, the rule would read ``limited, below $\delta$''. Neither reading supports an improvement.
-
-\paragraph{Diagnosis.} Predictions and a reading rule were fixed before any diagnostic model. Truth-free labels (drawn from task failure rates) reproduce the elevated level (for the fresh branch not with the same top task, so prediction P1 did not hold; $u_R$ 56.7 \ci{53.4}{60.2}, $u_F$ 58.2 \ci{54.9}{61.6}; seeds 3--12). After a permutation across tasks the level is 52.5 for both branches, with scene-level intervals \ci{50.3}{54.8} ($u_R$) and \ci{50.3}{54.9} ($u_F$) and seed-level intervals \ci{48.2}{56.9} and \ci{48.6}{56.5}. $u_F-u_R$ contains zero under all three label schemes. By the rule fixed in advance, the hypothesis that the level comes from failure-rate differences between tasks is \emph{not established}; no leak of outcome labels is indicated. The elevated level needs no true outcome labels; its source is unknown. Not pre-specified; no conclusion rests on it.
-
-\paragraph{Same scoring, secondary rows, cost.} Listed, not interpreted (a check failed): under the same scoring, M4 reaches 74.4 \ci{69.7}{79.2} and fresh minus M4 is $-1.8$ \ci{$-5.1$}{$+1.4$}; across scenes $u_F-u_R=+1.8$ \ci{$+0.7$}{$+3.1$}; log-loss difference, stale minus fresh, $+0.018$ \ci{$+0.013$}{$+0.022$} nats. Monitor time per episode up to $c=25$, cached / live image encoding: M4 5.6 / 5.6\,ms (0 encodings), M6 7.8 / 16.7\,ms (1), U 8.1 / 26.0\,ms (2), M7 7.8 / 241.6\,ms (25); measured differently from Table~\ref{tab:comp}.
-
-\subsection{Label-free motion statistics (descriptive, not pre-specified)}
-
-
-Two statistics need no labels and no training; they are fixed functions of the end-effector position in P, defined after seeing the data. On SmolVLA's within-scene pairs, at $c=13$ (130 steps; 1{,}190 pairs / 188 scenes) and $c=25$ (250 steps; 815 / 151), minus the end-effector path over calls $0..c{-}1$ scores 55.9 \ci{51.0}{60.6} and 71.3 \ci{66.0}{76.5}, and minus the motion over the last five call intervals 55.7 \ci{50.8}{60.4} and 73.4 \ci{68.3}{78.4}; for reference, STAC-Single scores 60.7 and 75.5 (Table~\ref{tab:comp}) and M4 58.8 and 69.6 (Table~\ref{tab:p2pairing}), both as running maxima. Within a scene, the repeat that ends in failure tends to have moved less by mid-episode, so they separate failures from successes to some degree without outcome labels, by an amount that depends on statistic and cutoff. They do not show when a failure happens, they use the proprioception up to the cutoff, and we did not test whether U or the shuffled-label models use this signal.
-
-\subsection{Second policy}
-
-
-\paragraph{Data and alignment.} \pioh{} has 1{,}500 rollouts of the same 500 scenes (three exact repeats each; 141 failures). M4, M6, M7 were retrained on them with identical settings: a cross-policy replication, not zero-shot transfer. \pioh{} replans every 5 environment steps, SmolVLA every 10; cutoffs are aligned by steps, $c'=2c$: 26 calls (130 steps; 158 pairs / 79 scenes) and 50 calls (250 steps; 127 / 69); $c'=2c-1$ is a sensitivity check.
-
-\paragraph{Label controls.} The pre-specified within-task check passed: with labels permuted within task, M4, M6, M7 score 45.8, 52.6, 53.3 at $c'=26$ with lower bounds not above 50 (39.6, 47.2, 48.4), and M7 $-$ M6 is $+0.6$ \ci{$-4.9$}{$+6.2$}. The other two schemes (truth-free labels, permutation across tasks) are only reported; their rules apply only after a failed within-task check. By the rule fixed in advance the M6 $-$ M4 difference is readable: with labels permuted within task it is $+6.9$ \ci{$-0.2$}{$+14.2$}, containing zero. Not pre-specified: this is about as large as the real-label $+7.6$ at 130 steps; both intervals contain zero.
-
-\paragraph{Six differences} (Fig.~\ref{fig:p2policies})\textbf{.} At 130 steps M6 $-$ M4 $=+7.6$ \ci{$-0.3$}{$+15.5$}, M7 $-$ M6 $=-4.0$ \ci{$-10.0$}{$+2.0$}, M7 $-$ M4 $=+3.6$ \ci{$-4.8$}{$+12.0$}: none can be distinguished from zero. At 250 steps M6 $-$ M4 $=-18.8$ \ci{$-26.8$}{$-10.5$} and M7 $-$ M4 $=-11.0$ \ci{$-19.2$}{$-2.3$} are lower; M7 $-$ M6 $=+7.7$ \ci{$-1.4$}{$+16.9$} cannot be distinguished from zero. Five of six have the SmolVLA direction and all intervals overlap, so five \emph{replicate} by the definition fixed in advance; the exception is M7 $-$ M4 at 130 steps, indistinguishable from zero for both policies.
-
-\paragraph{Robustness and power.} The largest task holds 54 of 158 pairs at $c'=26$ and 54 of 127 at $c'=50$. Leaving out one task at a time, M6 $-$ M4 at 250 steps has an upper bound below zero in all 9 versions (points $-20.9$ to $-14.7$), M7 $-$ M4 in 8 of 9; at 130 steps M6 $-$ M4 has a lower bound above zero in 4 of 10. Continued vision is not stable: at the sensitivity cutoff $c'=49$ (245 steps) M7 $-$ M6 changes direction ($-3.0$ \ci{$-10.8$}{$+5.2$}), and logistic regression (direction check) at $c'=26$ gives $-7.6$ \ci{$-14.5$}{$-0.7$}. At $c'=49$ the total-vision difference M7 $-$ M4 ($-17.7$ \ci{$-25.9$}{$-9.2$}) no longer overlaps SmolVLA's interval. With intervals 1.6--2.4 times wider than SmolVLA's, power is low: ``replicates'' means only that no contradiction was seen, not that the two policies give equal results.
-
-\subsection{What can and cannot be said}
-For these monitors, features and cutoffs: the first image did not improve a monitor that reads actions and proprioception under any pairing on SmolVLA and within a scene on \pioh, and lowered it at mid-episode on both. The mid-episode difference M7 $-$ M6 is measured against this lowered monitor; no monitor with image features was established above the no-vision M4 within a scene. Whether one fresh frame helps is not judged (a control failed); neither reading supports an improvement. Nothing here shows that vision is useless or that it works, or localises the time of a failure: the label is the final outcome.
+\paragraph{Limits of B.} The four-run combinations share runs and are not independent trials; intervals come from resampling whole scenes. All runs of a scene share the frame of call 0, so donors differ only from call 1 on. For some receiver--donor combinations the swap leaves the score unchanged (descriptive). $c=25$ was chosen as the diagnostic focus after the phase-1 swap result had been seen.
 
 \end{document}
