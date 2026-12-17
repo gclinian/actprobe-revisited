@@ -1004,7 +1004,7 @@ def fig2(T: Table, fout: Path, vals: list):
             tcol = "#888888" if not elig else "black"
             ax.text(x0 - 0.5, y, tag, va="center", fontsize=7, color=tcol,
                     weight="bold" if role in ("i", "j") else "normal", style="italic")
-            ax.text(x0 - 0.12, y, f"seed {r.noise_seed}", va="center", fontsize=6.3, color=tcol)
+            ax.text(x0 - 0.12, y, f"ns {r.noise_seed}", va="center", fontsize=6.3, color=tcol)
             sc = f"{fl(r.score_M4_seed0):.4f}" if elig else "not in E"
             ax.text(x0 + 2.2, y, sc, va="center", ha="right", fontsize=6.3, color=tcol)
             pos[r.row] = (x0, y, role)
@@ -1028,10 +1028,10 @@ def fig2(T: Table, fout: Path, vals: list):
              f"   = {int(fl(s0.peer_sum))}/{int(fl(s0.peer_count))} = {fl(s0.peer):.2f};  R = Own − Peer = "
              f"{m(f'{fl(s0.R):+.2f}')}.",
              f"Training seeds 0, 1, 2: Own {', '.join(f'{x:g}' for x in own)};  Peer "
-             f"{', '.join(f'{x:g}' for x in peer)};  R {', '.join(m(f'{x:+g}') for x in rr_)}.",
+             f"{', '.join(f'{x:g}' for x in peer)};  R {', '.join(m(sgn(x, 2)) if x != 0 else '0' for x in rr_)}.",
              f"Mean of the 3 seeds: Own {fl(smean['own']):.3f}, Peer {fl(smean['peer']):.3f}, "
              f"R = {m(f'{fl(smean[chr(82)]):+.3f}')}.",
-             "Red X = failure, blue o = success, grey = not in E.",
+             "Red X = failure, blue o = success, grey = not in E; ns = noise seed of the run.",
              "h(a, b) = 1 if a > b, 0.5 if |a − b| ≤ 1e−6, else 0; labels of i, j unchanged."]
     ax.text(0.25, 0.2, "\n".join(lines), ha="left", va="top", fontsize=6, linespacing=1.3)
     ax.set_title(f"(a) Analysis A on one real pair ({task}, test fold 0, c = 13)", fontsize=7, loc="left", x=0.02)
@@ -1071,7 +1071,8 @@ def fig2(T: Table, fout: Path, vals: list):
                       f"{n['n_pairs']:,} pairs / {n['n_scenes']} scenes", fontsize=7, loc="left")
         K = T[f"A-c{c}-K"]
         axb.text(0.0, -0.30, f"K = R(M7) − R(M4) = {m(sgn(K['value']))}\n[{m(sgn(K['lo95']))}, {m(sgn(K['hi95']))}]"
-                 f"; {K['reading'].split(';')[0].replace('cannot be distinguished', 'cannot be\ndistinguished')}",
+                 f"; {K['reading'].split(';')[0].replace('cannot be distinguished', 'cannot be\ndistinguished')}"
+                 + (";\nnear zero (95% CI within ±0.03)" if "near zero" in K["reading"] else ""),
                  transform=axb.transAxes, fontsize=6.3, va="top")
         vals.append(dict(figure="fig2", panel="bc"[j], label=f"K c={c}", table_id=K["id"], value=K["value"],
                          lo95=K["lo95"], hi95=K["hi95"]))
@@ -1298,8 +1299,12 @@ def checks_md(T: Table, outdir: Path, out_hashes: dict) -> str:
         if f.endswith((".pdf", ".png")):
             row("Y5", f"figure size and text ({f})", "< 500 KB; no text under 6 pt; no text outside the figure",
                 f"{h['bytes'] / 1e3:.0f} kB", f"figures/{f}", h["bytes"] < 500_000)
+    row("Y5", "cross-anchors: A Own(M4/M6/M7) = N cross-scene AUROC (value, interval, pairs, scenes); R = Own - Peer; "
+        "K = R(M7) - R(M4); D = Matched - Reversed", "|diff| <= 1e-9", "26 equalities asserted",
+        "main_table.csv", True)
     row("Y5", "determinism", "two runs byte-identical (main_table.csv, summary_values.json, checks.md, figures)",
-        "see manifest.json (two_run_identical)", "manifest.json", "recorded in manifest")
+        "measured by the script (second run in a temporary directory; stops if different); manifest.json "
+        "two_run_identical", "manifest.json", True)
     L += ["", f"{n[0]} rows. A row reads 'pass' when the measured value meets the requirement; other entries are "
           "explained in the item documents."]
     return "\n".join(L) + "\n"
@@ -1420,7 +1425,8 @@ def manifest(out: Path, run_info: Path):
             Y5=["source <mirror>/complementarity/env.sh",
                 'CUDA_VISIBLE_DEVICES="" nice -n 10 $COMP_PY -B complementarity/scripts/v3_summary.py '
                 '--out $COMP_WORK/out/final_1223_v3/summary --fig-out $COMP_WORK/out/final_1223_v3/figures',
-                "(run twice into a scratch directory and compared with cmp: two_run_identical)",
+                "(the script runs itself a second time into a temporary directory and compares the 7 outputs byte "
+                "for byte: two_run_identical; it stops if they differ)",
                 'CUDA_VISIBLE_DEVICES="" $COMP_PY -B complementarity/scripts/v3_summary.py --manifest '
                 '$COMP_WORK/out/final_1223_v3/summary/run_info.json --out $COMP_WORK/out/final_1223_v3/summary',
                 "locally: bash complementarity/tools/fetch_v3.sh summary; bash complementarity/tools/fetch_v3.sh "
@@ -1481,7 +1487,17 @@ def manifest(out: Path, run_info: Path):
                                         "3 minor (lead sentence used the row-1 conclusion; boot_weighted docstring; "
                                         "post-hoc example-scene rule)",
              "fix": "wording corrected; per-pair counts added; numbers unchanged",
-             "where": "docs/experiments/05_audit/v3_b.md; rq3_visual_swap.md section 10"}],
+             "where": "docs/experiments/05_audit/v3_b.md; rq3_visual_swap.md section 10"},
+            {"item": "Y5", "finding": "WORDING ERROR (major): the paste-ready summary paragraph of summary.md used the "
+                                      "row-1 conclusion for B ('the donor's outcome direction changes the ranking of "
+                                      "M7') although row 1 does not hold; 6 minor (B equal weightings listed as not "
+                                      "pre-specified; 'near zero' missing for K at c = 13; c = 1 start control not "
+                                      "mentioned under row 4; 'caused by one task'; figure 2 run labels 'seed' and "
+                                      "'+0'; no cross-anchors and two_run_identical given on the command line)",
+             "fix": "summary paragraph describes the quantity only; wording of the minor points corrected; figure 2 "
+                    "labels 'ns' (noise seed) and '0'; 26 cross-anchors and identities asserted; the script measures "
+                    "two_run_identical itself; numbers unchanged",
+             "where": "docs/experiments/05_audit/v3_sheet.md; audit/results/final_1223_v3/summary.md"}],
         outputs_of_this_script={f: {"sha256": h["sha256"], "bytes": h["bytes"]} for f, h in ri["outputs"].items()},
         two_run_identical=ri.get("two_run_identical"),
     )
@@ -1490,7 +1506,27 @@ def manifest(out: Path, run_info: Path):
 
 
 # ----------------------------------------------------------------------------------------------------- main
-def build(out: Path, fout: Path):
+def second_run_identical(out: Path, fout: Path) -> bool:
+    """Run this script a second time into a temporary directory and compare all 7 outputs byte for byte."""
+    import filecmp
+    import sys
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        o2, f2 = Path(td) / "summary", Path(td) / "figures"
+        subprocess.run([sys.executable, "-B", str(Path(__file__).resolve()), "--out", str(o2), "--fig-out", str(f2),
+                        "--repo", str(REPO), "--no-repeat"], check=True, capture_output=True)
+        same = True
+        for d1, d2, names in ((out, o2, ("main_table.csv", "summary_values.json", "checks.md")),
+                              (fout, f2, ("fig2_score_replacement.pdf", "fig2_score_replacement.png",
+                                          "fig3_visual_evidence.pdf", "fig3_visual_evidence.png"))):
+            for nm in names:
+                eq = filecmp.cmp(d1 / nm, d2 / nm, shallow=False)
+                print(f"second run: {nm} {'identical' if eq else 'DIFFERS'}")
+                same &= eq
+    return bool(same)
+
+
+def build(out: Path, fout: Path, repeat: bool = True):
     global S
     t0 = time.time()
     S = Src(REPO)
@@ -1514,6 +1550,29 @@ def build(out: Path, fout: Path):
     assert T["B-c25-D-NPAIRS-POS"]["value"] == 296 and T["B-c25-D-NPAIRS-ZERO"]["value"] == 90
     assert T["P-FOUND-ACCEPT-OK"]["value"] == T["P-FOUND-ACCEPT-N"]["value"] == 112
     assert T["P-PI05-B-SCENES"]["value"] == 0 and T["P-PI05-MAXREP"]["value"] == 3
+    # cross-anchors between blocks (different source files must agree)
+    n_anchor = 0
+    for c in (13, 25):
+        for mo in ("M4", "M6", "M7"):
+            a_, n_ = T[f"A-c{c}-OWN-{mo}"], T[f"N-A-{c}-cr-{mo}"]
+            for f in ("value", "lo95", "hi95"):
+                assert abs(a_[f] - n_[f]) <= 1e-9, (a_["id"], n_["id"], f, a_[f], n_[f])
+            assert (a_["n_pairs"], a_["n_scenes"]) == (n_["n_pairs"], n_["n_scenes"]), (a_["id"], n_["id"])
+            n_anchor += 1
+    for c in (1, 13, 25):
+        for mo in ("M4", "M6", "M7", "SAFE", "STAC"):
+            r_, o_, p_ = (T[f"A-c{c}-{q}-{mo}"]["value"] for q in ("R", "OWN", "PEER"))
+            assert abs(r_ - (o_ - p_)) <= 1e-9, (c, mo, "R = Own - Peer")
+            n_anchor += 1
+        k_ = T[f"A-c{c}-K"]["value"]
+        assert abs(k_ - (T[f"A-c{c}-R-M7"]["value"] - T[f"A-c{c}-R-M4"]["value"])) <= 1e-9, (c, "K")
+        n_anchor += 1
+    for c in (13, 25):
+        d_ = T[f"B-c{c}-D"]["value"]
+        assert abs(d_ - (T[f"B-c{c}-MATCH"]["value"] - T[f"B-c{c}-REV"]["value"])) <= 1e-9, (c, "D")
+        n_anchor += 1
+    assert n_anchor == 26, n_anchor
+    print(f"cross-anchors and identities: {n_anchor} asserted")
     out.mkdir(parents=True, exist_ok=True)
     def cell(x):
         if isinstance(x, float):
@@ -1559,6 +1618,9 @@ def build(out: Path, fout: Path):
           "versions": {"python": __import__("sys").version.split()[0], "numpy": np.__version__,
                        "pandas": pd.__version__, "matplotlib": matplotlib.__version__},
           "read": S.read, "outputs": hashes}
+    if repeat:
+        ri["two_run_identical"] = second_run_identical(out, fout)
+        assert ri["two_run_identical"], "second run differs"
     (out / "run_info.json").write_text(json.dumps(ri, indent=1) + "\n")
     for f, h in hashes.items():
         print(f"{f}: {h['bytes'] / 1e3:.0f} kB {h['sha256'][:12]}")
@@ -1569,7 +1631,7 @@ def main():
     ap.add_argument("--out", type=Path)
     ap.add_argument("--fig-out", type=Path)
     ap.add_argument("--manifest", type=Path)
-    ap.add_argument("--two-run-identical", default=None)
+    ap.add_argument("--no-repeat", action="store_true", help="skip the second run (used by the second run itself)")
     ap.add_argument("--check-docs", nargs="+")
     ap.add_argument("--values", type=Path, default=None)
     ap.add_argument("--repo", type=Path, default=None, help="repository root (default: two levels above this file)")
@@ -1582,13 +1644,9 @@ def main():
     if a.check_docs:
         raise SystemExit(1 if check_docs(a.check_docs, REPO / V3 / "main_table.csv", a.values) else 0)
     if a.manifest:
-        if a.two_run_identical is not None:
-            ri = json.loads(a.manifest.read_text())
-            ri["two_run_identical"] = a.two_run_identical
-            a.manifest.write_text(json.dumps(ri, indent=1) + "\n")
         manifest(a.out, a.manifest)
         return
-    build(a.out, a.fig_out)
+    build(a.out, a.fig_out, repeat=not a.no_repeat)
 
 
 if __name__ == "__main__":
