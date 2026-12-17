@@ -862,8 +862,8 @@ def block_p(T: Table):
 
 # ----------------------------------------------------------------------------------------------------- formatting
 def sgn(x, d=3):
-    s = f"{x:+.{d}f}"
-    return s.replace("+0.000", "0.000").replace("-0.000", "0.000") if d == 3 and abs(x) < 5e-4 else s
+    """Signed text; the sign is kept for values that round to zero (so it agrees with the reading)."""
+    return "0." + "0" * d if x == 0 else f"{x:+.{d}f}"
 
 
 def fmt_row(r) -> dict:
@@ -879,10 +879,11 @@ def fmt_row(r) -> dict:
         out["text"] = f"{v:.3f}" + (f" [{lo:.3f}, {hi:.3f}]" if has else "")
         dec = r["_dec"]
         out["pts"] = f"{100 * v:.{dec}f}" + (f" [{100 * lo:.{dec}f}, {100 * hi:.{dec}f}]" if has else "")
-    elif k == "diff":
+    elif k in ("diff", "distdiff"):
         out["text"] = sgn(v) + (f" [{sgn(lo)}, {sgn(hi)}]" if has else "")
         dec = r["_dec"]
-        out["pts"] = f"{100 * v:+.{dec}f}" + (f" [{100 * lo:+.{dec}f}, {100 * hi:+.{dec}f}]" if has else "")
+        if k == "diff":
+            out["pts"] = sgn(100 * v, dec) + (f" [{sgn(100 * lo, dec)}, {sgn(100 * hi, dec)}]" if has else "")
     elif k in ("dist", "share"):
         out["text"] = f"{v:.3f}" + (f" [{lo:.3f}, {hi:.3f}]" if has else "")
         if k == "dist" and "DIFF" in r["id"]:
