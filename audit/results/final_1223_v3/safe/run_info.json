@@ -1,0 +1,134 @@
+{
+ "config": "lstm_encoded_mean",
+ "stac_variant": "raw",
+ "nboot": 2000,
+ "rng_seed": 20261118,
+ "window": 29,
+ "min_n_calls_all_rollouts": 29,
+ "task_min_step": {
+  "0": 49,
+  "1": 47,
+  "2": 45,
+  "3": 41,
+  "4": 42,
+  "5": 29,
+  "6": 39,
+  "7": 45,
+  "8": 104,
+  "9": 48
+ },
+ "min_task_min_step": 29,
+ "bootstrap_cells": [
+  [
+   0,
+   0,
+   42
+  ],
+  [
+   0,
+   1,
+   8
+  ],
+  [
+   1,
+   0,
+   47
+  ],
+  [
+   1,
+   1,
+   3
+  ],
+  [
+   2,
+   0,
+   18
+  ],
+  [
+   2,
+   1,
+   32
+  ],
+  [
+   3,
+   0,
+   19
+  ],
+  [
+   3,
+   1,
+   31
+  ],
+  [
+   4,
+   0,
+   45
+  ],
+  [
+   4,
+   1,
+   5
+  ],
+  [
+   5,
+   0,
+   24
+  ],
+  [
+   5,
+   1,
+   26
+  ],
+  [
+   6,
+   0,
+   39
+  ],
+  [
+   6,
+   1,
+   11
+  ],
+  [
+   7,
+   0,
+   49
+  ],
+  [
+   7,
+   1,
+   1
+  ],
+  [
+   8,
+   1,
+   50
+  ],
+  [
+   9,
+   0,
+   15
+  ],
+  [
+   9,
+   1,
+   35
+  ]
+ ],
+ "n_rollouts_actions_hashed": 500,
+ "actions_sha256_of_concat": "10f1e2c0ae191008e207ceeeaee0e36ea797740b84e3225ce0ec7f61501c8bc4",
+ "inputs_sha256": {
+  "meta.jsonl": "6bfbe87957a84a0b51a2a369350784b2928eef4fdd07afe0f7606faaf868d3b3",
+  "g4_per_seed.csv": "4812ea8c1c8f61daa25d0f3a5d769c775b349d548c0cc948ab7fa0e9f9fe2513",
+  "scores_seed0.npz": "e03c11422cfe58da3c6a15336684e1004eefb2396effa0abfdf9792c8896331e",
+  "scores_seed1.npz": "1d0aaf9316481cb37b2e4a01c0d948fe44e304458112dc87171524d5d907ea21",
+  "scores_seed2.npz": "2d41678a88b4442f2320775e9534d1942eac337c4017a0a2a5bfad51a97f908e"
+ },
+ "timing_s": {
+  "main_table_s": 0.044179677963256836,
+  "bootstrap_s": 4.089681148529053,
+  "total_s": 6.325965642929077
+ },
+ "task5_stac_identical": true,
+ "task5_n_common": 50
+}

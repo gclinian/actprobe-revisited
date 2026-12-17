@@ -1,0 +1,13 @@
+split,eval_set,method,exact_ties,ties_within_1e6_nonzero
+0,val_seen,safe_lstm,0,0
+0,val_seen,stac_single,0,0
+0,val_unseen,safe_lstm,0,0
+0,val_unseen,stac_single,0,0
+1,val_seen,safe_lstm,0,0
+1,val_seen,stac_single,0,0
+1,val_unseen,safe_lstm,0,0
+1,val_unseen,stac_single,0,0
+2,val_seen,safe_lstm,0,0
+2,val_seen,stac_single,0,0
+2,val_unseen,safe_lstm,0,0
+2,val_unseen,stac_single,0,0

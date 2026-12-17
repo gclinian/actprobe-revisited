@@ -1,0 +1,73 @@
+{
+ "item": "v3 S (Y2): SAFE-LSTM vs STAC-Single by split and task",
+ "specification": "docs/plan/PLAN_1223_V3.md section 4",
+ "status": "exploratory",
+ "repo_commit_of_code": "0dc3d3e",
+ "paths_relative_to": {
+  "audit_root": "the read-only run directory of parts 1-3 (ACTPROBE_AUDIT_ROOT on the servers)",
+  "repo": "this repository"
+ },
+ "inputs": [
+  {"root": "audit_root", "path": "data/safe/pi0fast_libero10/meta.jsonl", "sha256": "6bfbe87957a84a0b51a2a369350784b2928eef4fdd07afe0f7606faaf868d3b3"},
+  {"root": "audit_root", "path": "data/safe/pi0fast_libero10/rollouts/r0000.npz ... r0499.npz (actions)", "sha256_of_concatenated_file_sha256s": "10f1e2c0ae191008e207ceeeaee0e36ea797740b84e3225ce0ec7f61501c8bc4", "per_file_list": "data/safe/pi0fast_libero10/SHA256SUMS and results/safe_own/pi0fast_reduced.sha256"},
+  {"root": "audit_root", "path": "results/safe_own/train/lstm_encoded_mean/scores_seed0.npz", "sha256": "e03c11422cfe58da3c6a15336684e1004eefb2396effa0abfdf9792c8896331e"},
+  {"root": "audit_root", "path": "results/safe_own/train/lstm_encoded_mean/scores_seed1.npz", "sha256": "1d0aaf9316481cb37b2e4a01c0d948fe44e304458112dc87171524d5d907ea21"},
+  {"root": "audit_root", "path": "results/safe_own/train/lstm_encoded_mean/scores_seed2.npz", "sha256": "2d41678a88b4442f2320775e9534d1942eac337c4017a0a2a5bfad51a97f908e"},
+  {"root": "audit_root", "path": "results/safe_own/train/lstm_encoded_mean/logs.json", "sha256": "7de53b4ae82b3435c37b9f80e58aa52c27d1f774b12019504bca317104bb1fb1"},
+  {"root": "audit_root", "path": "results/safe_own/g4_lstm/g4_per_seed.csv", "sha256": "4812ea8c1c8f61daa25d0f3a5d769c775b349d548c0cc948ab7fa0e9f9fe2513"},
+  {"root": "audit_root", "path": "src/safe_patched/conf.py", "sha256": "4fe7ea0b842a33e1371fb8a032f6952924956d467614cb2a7214c304414e0053"},
+  {"root": "audit_root", "path": "third_party/SAFE (commit b8e31df) failure_prob/utils/failure_metrics.py", "sha256": "3ad499f168f1815dc648d9ea933ca318b818055c5000918b1c126696c90d20a6"},
+  {"root": "audit_root", "path": "third_party/SAFE failure_prob/utils/metrics.py", "sha256": "ada6b854618e34f2cbde7078d3e78207265fce66acf2c0b21f6e754518da4373"},
+  {"root": "audit_root", "path": "third_party/SAFE failure_prob/data/pizero_fast.py", "sha256": "5a9f2e6208de6362e18b30f068768a329531f6cfb348212695899b4c2cdeb85a"},
+  {"root": "audit_root", "path": "third_party/SAFE scripts/get_wandb_metrics.py", "sha256": "db48b48dd09bc1aa19904353bfee52eb7c6668e1440e3508210df2a467c3f054"},
+  {"root": "repo", "path": "audit/scripts/safeown_safeimport.py", "sha256": "f9d1a0c6727fa62852cde9a956ae98ea2827674ce27c2754d8b26eb80b437fae"},
+  {"root": "repo", "path": "audit/results/safe_own/g4_lstm/g4_bootstrap_diff.csv", "sha256": "73c1cc0d1fbd7c8e821597867f2c06c1905498ccfda1531272e2e4e6e610ffa6"},
+  {"root": "repo", "path": "audit/results/review_tables/T4c_safe_own.csv", "sha256": "2f23dc2b6b3e3f9df15b04ffbf116799edc5315324cdeced07265e4c8869c4fd"}
+ ],
+ "code": [
+  {"path": "audit/scripts/v3_safe_by_task.py", "sha256": "72efa6e66980ecfdbfda5d24a49325f220dfff3a5f1f47bd7eac8e97ee4a75ac"},
+  {"path": "audit/scripts/v3_safe_stac_check.py", "sha256": "007f8798ba2c8ce9edde19ecab67cde124372f42eba4755f7938f71df511cd6a"},
+  {"path": "audit/scripts/v3_safe_fig.py", "sha256": "16bb881fc29133fa6f9fa822306b4ec270fff55eb757b155d6b3fc78afe4335d"}
+ ],
+ "environment": "the analysis Python of parts 1-3 (COMP_PY_ANALYSIS: Python 3.11, torch 2.11.0, scikit-learn 1.7.2, pandas 3.0.5, numpy 2.1.3, matplotlib 3.11.1); CPU only (CUDA_VISIBLE_DEVICES=\"\"), 4 BLAS threads, nice 10; server A",
+ "commands": [
+  "source <mirror>/complementarity/env.sh; export CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4",
+  "A=\"--data-dir $ACTPROBE_AUDIT_ROOT/data/safe/pi0fast_libero10 --cfg-dir $ACTPROBE_AUDIT_ROOT/results/safe_own/train/lstm_encoded_mean --g4-csv $ACTPROBE_AUDIT_ROOT/results/safe_own/g4_lstm/g4_per_seed.csv\"",
+  "nice -n 10 $COMP_PY_ANALYSIS -I -B $COMP_REPO/audit/scripts/v3_safe_by_task.py $A --out-dir $COMP_WORK/v3/safe/slice --nboot 100   # small slice, timing",
+  "nice -n 10 $COMP_PY_ANALYSIS -I -B $COMP_REPO/audit/scripts/v3_safe_by_task.py $A --nboot 2000 --out-dir $COMP_WORK/out/final_1223_v3/safe",
+  "nice -n 10 $COMP_PY_ANALYSIS -I -B $COMP_REPO/audit/scripts/v3_safe_by_task.py $A --nboot 2000 --stac-variant rmean --out-dir $COMP_WORK/out/final_1223_v3/safe/stac_rmean   # not pre-specified",
+  "nice -n 10 $COMP_PY_ANALYSIS -I -B $COMP_REPO/audit/scripts/v3_safe_stac_check.py $ACTPROBE_AUDIT_ROOT/data/safe/pi0fast_libero10 $COMP_WORK/out/final_1223_v3/safe/stac_variants.csv",
+  "nice -n 10 $COMP_PY_ANALYSIS -I -B $COMP_REPO/audit/scripts/v3_safe_fig.py $COMP_WORK/out/final_1223_v3/safe $COMP_WORK/out/final_1223_v3/figures/fig1_safe_pairing",
+  "locally: bash complementarity/tools/fetch_v3.sh safe; bash complementarity/tools/fetch_v3.sh figures; cp audit/results/final_1223_v3/safe/safe_by_task.csv audit/results/final_1223_v3/safe_by_task.csv"
+ ],
+ "random_seed": {"bootstrap": "numpy default_rng(20261118), 2,000 resamples; cells = (task, outcome) over all 500 rollouts in sorted order; one draw of n_c ids with replacement per cell"},
+ "run_times_asia_taipei": {
+  "item_start": "2026-12-17 15:57:55",
+  "slice_100_resamples": "about 16:03; wall 47 s (mostly imports and reading 500 action files); bootstrap part 0.15 s",
+  "full_run": "16:05:16 to 16:05:43 (wall 27 s; script-internal 6.3 s, of which bootstrap 4.1 s)",
+  "stac_check": "16:05:43 to 16:05:51; investigation 16:04:32 to 16:15",
+  "figure": "16:08 to 16:09 (seconds)",
+  "item_end": "2026-12-17 16:30"
+ },
+ "outputs": {
+  "audit/results/final_1223_v3/safe_by_task.csv": "deliverable (identical copy of safe/safe_by_task.csv)",
+  "safe/safe_decomposition.csv": "identity per split x set; mean rows",
+  "safe/task5_check.csv": "task 5 in splits 0 and 1",
+  "safe/sensitivity.csv": "window of the first 29 calls, task-equal macro, leave-one-task-out (all labelled sensitivity)",
+  "safe/bootstrap.csv": "2,000-resample intervals (sensitivity)",
+  "safe/repro_check.csv": "v3 vs stored G4 values",
+  "safe/ties.csv": "exact and near ties",
+  "safe/stac_variants.csv": "STAC-Single variants (implementation check)",
+  "safe/stac_check.md": "step 5 write-up",
+  "safe/stac_rmean/": "not pre-specified: whole analysis with the running-mean STAC-Single",
+  "safe/run_info.json": "parameters, sha256, timings written by the script",
+  "figures/fig1_safe_pairing.pdf, .png": "figure 1"
+ },
+ "deviations": [
+  "Tie rule: exact equality counts 0.5 (as SAFE's sklearn metric and the stored within_auc), not the 1e-6 tolerance of the SmolVLA definitions in section 3; there are no exact or near (<= 1e-6) ties, so the choice changes nothing (ties.csv).",
+  "Bootstrap cells are formed over all 500 rollouts (train rollouts included) so that one id has one weight in every split; for val_unseen every task is complete, so the class counts per task and w are fixed in every resample.",
+  "Leave-one-task-out drops the task in every split where it is in the set and then averages over all three splits (a split that does not contain the task contributes its unchanged value).",
+  "Added, not pre-specified: stac_rmean/ (running-mean STAC-Single) after the step-5 check found that SAFE's table uses that variant; not used for any conclusion.",
+  "safe_by_task.csv is stored twice (top level as required, and in safe/ as fetched); the two files are identical."
+ ]
+}
