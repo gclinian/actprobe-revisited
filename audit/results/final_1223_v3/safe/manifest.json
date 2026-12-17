@@ -45,9 +45,9 @@
   "item_start": "2026-12-17 15:57:55",
   "slice_100_resamples": "about 16:03; wall 47 s (mostly imports and reading 500 action files); bootstrap part 0.15 s",
   "full_run": "16:05:16 to 16:05:43 (wall 27 s; script-internal 6.3 s, of which bootstrap 4.1 s)",
-  "stac_check": "16:05:43 to 16:05:51; investigation 16:04:32 to 16:15",
+  "stac_check": "16:05:43 to 16:05:51; investigation 16:04:32 to about 16:12",
   "figure": "16:08 to 16:09 (seconds)",
-  "item_end": "2026-12-17 16:30"
+  "item_end": "2026-12-17 16:13"
  },
  "outputs": {
   "audit/results/final_1223_v3/safe_by_task.csv": "deliverable (identical copy of safe/safe_by_task.csv)",

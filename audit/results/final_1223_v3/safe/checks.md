@@ -28,4 +28,4 @@ directory unless stated otherwise). Splits are SAFE seeds 0, 1, 2. The configura
 | 20 | Read-only inputs, no training, no GPU | – | only reads under the audit root; outputs only in `work/v3/safe`, `work/out/final_1223_v3/{safe,figures}`, `work/logs/v3_safe_*`; CPU only | – | pass |
 | 21 | No private identifiers in tracked files | – | no host names or absolute paths in the outputs (grep) and leak check of `tools/sync.sh` | – | pass |
 
-Start 2026-12-17 15:57:55, end 2026-12-17 16:30 (Asia/Taipei).
+Start 2026-12-17 15:57:55, end 2026-12-17 16:13 (Asia/Taipei).

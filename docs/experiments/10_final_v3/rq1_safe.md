@@ -103,7 +103,7 @@ Policy π0-FAST；監控器 SAFE-LSTM（讀 π0-FAST 的 hidden state）與 STAC
 - 函數、replan steps = 5、第 0 次呼叫記 0、相鄰 chunk 的 5 步重疊、L2 norm 後對重疊步平均、running max、每個任務的最短時間窗，本專案的版本都與 SAFE 的程式（commit b8e31df）相同。
 - 差異在時間上的彙整。SAFE 的資料載入程式同時存了每個指標的 running mean（`stac_single_rmean`）。整理論文表格的程式用子字串比對指標名稱，所以 `stac_single_rmean` 也算成 "stac_single"；接著保留三個 seed 平均 val_seen 最高的那一個。running mean 版本在 Seen / Unseen 得到 0.8546 / 0.8116（85.46 / 81.16），與論文相同；本專案的原始版本是 0.8371 / 0.7749（83.71 / 77.49）。
 - 已排除的原因：split 的組成、時間窗、分數方向、第 0 次呼叫的 0、replan steps 不是 5、用整段 rollout 的最大值、只取單一時點。論文正文只提到「當下分數」與「累加（cumsum）」兩種版本，沒有提到 running mean；論文的描述與程式不一致。
-- 核對時間：16:04 到 16:15（台北時間），在兩小時的限制內。
+- 核對時間：16:04 到約 16:12（台北時間），在兩小時的限制內。
 - **未預先指定**：用 running mean 版本重做整個分解（[`stac_rmean/`](../../../audit/results/final_1223_v3/safe/stac_rmean/safe_decomposition.csv)），三個 split 的平均 Δ：Seen Pooled +7.21、同任務 −1.55；Unseen Pooled +2.52、同任務 −17.77、跨任務 +6.93 points。這組數字只供參照，不用於任何結論。
 
 ## 圖 1

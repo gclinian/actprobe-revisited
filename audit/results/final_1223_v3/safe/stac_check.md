@@ -9,7 +9,7 @@ from the paper +0.004 / −0.001 points, which is rounding). The project's earli
 is a faithful use of `compute_stac_metrics_single`. It is simply not the variant that SAFE's table reports.
 
 - Time spent: start 2026-12-17 16:04:32, cause confirmed 16:05:57, paper text compared and table written by
-  16:15 (Asia/Taipei): about 11 minutes, well inside the two-hour limit.
+  about 16:12 (Asia/Taipei): under 10 minutes, well inside the two-hour limit.
 - Source of every number: `stac_variants.csv` (this directory), written by `audit/scripts/v3_safe_stac_check.py`. Metric
   values come from SAFE's own `eval_scores_roc_prc` (`falert_early_roc_auc`: max of the score over the task's first
   `task_min_step` calls, pooled over the tasks of one split, `sklearn` ROC-AUC), averaged over SAFE splits 0, 1, 2.
