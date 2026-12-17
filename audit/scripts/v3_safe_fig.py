@@ -38,7 +38,7 @@ for ax, st, ttl in [(axs[0], "val_seen", "(a) Seen (val_seen)"), (axs[1], "val_u
     ax.set_ylim(-45, 25)
     ax.set_title(ttl, loc="left")
     ax.spines[["top", "right"]].set_visible(False)
-axs[0].set_ylabel("SAFE-LSTM − STAC-Single (AUROC points)")
+axs[0].set_ylabel("Δ = SAFE-LSTM − STAC-Single\n(AUROC points)")
 axs[0].legend(loc="lower left", frameon=False)
 # (c) share of same-task pairs per task, val_unseen
 ax = axs[2]
