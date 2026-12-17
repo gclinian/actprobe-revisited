@@ -156,9 +156,26 @@ def rows_of(E: dict, c: int, population: str, label: str, status: str, note: str
                         task_lo95=tlo, task_hi95=thi,
                         seed0=ps[0] if len(ps) > 0 else np.nan, seed1=ps[1] if len(ps) > 1 else np.nan,
                         seed2=ps[2] if len(ps) > 2 else np.nan, pairs=e.n_pairs, scenes=e.n_scenes, tasks=e.n_tasks,
-                        direction=VP.direction(lo, hi), near_zero_003=VP.near_zero(lo, hi), status=status,
-                        note=note))
+                        ref=ref_of(q), direction=direction_of(q, lo, hi), near_zero_003=near_of(q, lo, hi),
+                        status=status, note=note))
     return out
+
+
+def ref_of(q: str) -> float:
+    """Reference of the direction column: 0.5 for an AUROC-type level (Own, Peer, PeerIncl, official AUROC), 0 for
+    R, K and every difference."""
+    return 0.0 if (" - " in q or q.startswith("R(") or q.startswith("K")) else 0.5
+
+
+def direction_of(q: str, lo: float, hi: float) -> str:
+    r = ref_of(q)
+    d = VP.direction(lo - r, hi - r)
+    return d if r == 0.0 else {"positive": "above 0.5", "negative": "below 0.5"}.get(d, d)
+
+
+def near_of(q: str, lo: float, hi: float):
+    """'close to 0' (whole 95% interval inside +-0.03); only defined for R, K and differences."""
+    return VP.near_zero(lo, hi) if ref_of(q) == 0.0 else np.nan
 
 
 # ----------------------------------------------------------------------------------------------------------------
@@ -407,8 +424,10 @@ def analysis(ctx: Ctx, timing: dict):
                                      " within-scene" if "-wi-" in oid else " cross-scene (full set)"),
                                  value=o.point, lo95=o.lo95, hi95=o.hi95, value_pts=100 * o.point,
                                  lo95_pts=100 * o.lo95, hi95_pts=100 * o.hi95, pairs=o.n_pairs, scenes=o.n_scenes,
-                                 tasks=o.n_tasks, direction=VP.direction(o.lo95, o.hi95),
-                                 near_zero_003=VP.near_zero(o.lo95, o.hi95), status=STATUS["official"], note=oid))
+                                 tasks=o.n_tasks, status=STATUS["official"], note=oid))
+                q = rows[-1]["quantity"]
+                rows[-1].update(ref=ref_of(q), direction=direction_of(q, o.lo95, o.hi95),
+                                near_zero_003=near_of(q, o.lo95, o.hi95))
         timing[f"analysis_c{c}_s"] = round(time.time() - t0, 2)
         log(f"c={c}: {timing[f'analysis_c{c}_s']} s")
     return pd.DataFrame(rows), pops
