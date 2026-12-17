@@ -242,3 +242,19 @@ local machine. The order is:
     `manifest.json` from `audit/results/final_1223_v3/summary/` to `audit/results/final_1223_v3/`.
     `v3_summary.py --check-docs <file.md> [...]` checks that every decimal number in the given documents equals a
     formatted value of `main_table.csv` and that every quoted id exists.
+19. Additions after v3 (plan section 10; not pre-specified, added after the v3 results were seen, descriptive only):
+    progress-matched pairs, the donor-motion split of B, the motion-score row of A and the gains the intervals
+    exclude. CPU only, a few seconds each; code in `src/comp/v3_progress.py` and `scripts/v3_progress*.py`:
+    ```bash
+    CUDA_VISIBLE_DEVICES="" nice -n 10 $COMP_PY -B complementarity/scripts/v3_progress_tests.py --out $COMP_WORK/v3/progress_check/tests   # unit tests (without --out they overwrite unit_tests.json in the output folder)
+    CUDA_VISIBLE_DEVICES="" nice -n 10 $COMP_PY -B complementarity/scripts/v3_progress.py --small   # trial: 100 resamples, in $COMP_WORK/v3/progress_pg_impl/small/
+    CUDA_VISIBLE_DEVICES="" nice -n 10 $COMP_PY -B complementarity/scripts/v3_progress.py           # all; to $COMP_WORK/out/final_1223_v3/progress/
+    ```
+    Fetch `progress`. The report macros of these rows are then regenerated on the local machine (standard library
+    only; reads only `audit/results/final_1223_v3/progress/progress_table.csv`, writes
+    `docs/report/v3_progress_numbers.tex`; `v3_numbers.tex` and the poster are not touched):
+    ```bash
+    python3 -B complementarity/scripts/v3_progress_numbers.py
+    python3 -B complementarity/scripts/v3_progress_numbers.py --check   # second code path, no id shared with v3_numbers.tex, every PG- id of main.tex defined
+    ```
+    Document: `docs/experiments/10_final_v3/progress.md`.

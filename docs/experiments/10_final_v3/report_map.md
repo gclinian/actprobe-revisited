@@ -195,3 +195,30 @@
 第 4 部分的補充：第 7 節在 §4 新增兩個 id，`A-c25-OWN7m4` 與 `A-c25-PEER7m4`（已由 `v3_y6_final.md` 重算）。目前 `main.tex` 共 643 處巨集呼叫、379 個 id。
 
 目前版本的頁面位置：全文 19 頁；§1 在第 1 頁、§2 第 2 頁、§3 第 3 頁、§4 第 4 頁、§5 第 5 頁（5.3 在第 6 頁，5.4 與 5.5 在第 7 頁）、§6 第 8 頁。AI 聲明從第 8 頁左欄開始，在右欄上方結束；References 接在其後，從第 8 頁右欄開始。附錄起始頁：A 9、B 9、C 10、D 12、E 13、F 13、G 15、H 17、I 17。log 沒有 overfull 與未定義的引用。
+
+## 9. 第 10 節補充分析放進附錄（2026-12-18 01:28，報告步驟 pg_report）
+
+**地位：四項都是 not pre-specified、看過 v3 結果之後才提出、只作描述；不改變任何已寫定的判讀。** 規則見 `docs/plan/PLAN_1223_V3.md` 第 10 節，結果與讀法見 [`progress.md`](progress.md)。只改附錄；摘要與第 1–6 節的原始碼一字未改（`git diff` 中 `\appendix` 之前只多了導言區的一行 `\input{v3_progress_numbers}` 與其註解）。海報、`docs/poster/`、`docs/report/v3_numbers.tex` 都沒有改。
+
+**巨集。** 新程式 `complementarity/scripts/v3_progress_numbers.py`（只用標準函式庫，import `v3_report_numbers.py` 的格式、進位與 `macros()`，不修改它）只讀 `audit/results/final_1223_v3/progress/progress_table.csv`，寫出 `docs/report/v3_progress_numbers.tex`：293 個 `PG-` id、1,284 個 `\VthreeDef`，欄位與格式和 `v3_numbers.tex` 給 `main_table.csv` 的列相同；檔頭記錄來源表的 sha256。`--check` 在記憶體中重新產生並比對、用第二條程式路徑（`csv.reader`、`'%.nf'`）重推每一個巨集、確認沒有 id 與 `v3_numbers.tex`（723 個 id）重複、確認 `main.tex` 用到的每個 `PG-` 欄位都有定義，並確認兩份 `v3_numbers.tex` 相同。`main.tex` 在 `\input{v3_numbers}` 之後加 `\input{v3_progress_numbers}`；用到未定義的 id 仍由 `\VthreeGet` 的 `\PackageError` 讓編譯失敗（已用一個假 id 測過）。`docs/report/v3_numbers.tex` 與 `docs/poster/v3_numbers.tex` 的 sha256 在改動前後都是 `3673aa58574d9ae29386bd0591674d21568a261257cce8c56c5f49dfa89334c3`。
+
+**新增的段落與表（頁碼是新的 PDF）。** 每一段與每一張表都標明「not pre-specified; added after the v3 results were seen; descriptive」。
+
+| 位置 | 內容 | 用到的 `PG-` id |
+|---|---|---|
+| 附錄 A，段落「Additions after v3」（第 9–10 頁） | 地位、規格（第 10 節，數字之前 commit）、讀法用詞；(b) 的步驟 0–7 與 (a) 的順序規則（門檻 50、20 個場景、5 points、一半）；(d) 的列入規則 | 無（只有定義） |
+| 附錄 A，表 7 `tab:exclude`「What the intervals exclude」（第 10 頁）與其後一段 | 六個列入的比較：c、值與 95% 區間、X₉₅、兩個預先約定主要結果的 X₉₇.₅、是否達到 δ；圖說列配對 / 場景數；段落是第 10.6 節的措辭（含全部限定詞、δ = 3 points 不能排除的兩列、任務層級區間不涵蓋），以及規則不列入的 c = 25 M6 − M4（lower） | `PG-d-{G-dfusion,G-dvision,A-13-wi-M6mM4,A-13-wi-M7mM4,A-25-wi-M7mM6,A-25-wi-M7mM4}-{VALUE,X}`、`PG-d-G-{dfusion,dvision}-X975`、`PG-d-G-dfusion-{NPAIRS,NSCENES}`、`PG-d-A-25-wi-M7mM4-{NPAIRS,NSCENES}`、`PG-d-A-25-wi-M6mM4-VALUE` |
+| 附錄 B，表 8（時間線，第 11 頁） | 加一列：18 Dec, 00:41，四項描述性補充的規格在數字之前 commit；同一天計算並獨立重算 | 無 |
+| 附錄 G.4，段落「Progress-matched pairs」（第 17 頁）與表 16 `tab:progress`（table*，第 18 頁） | 第 10.2 節的定義（m_path、m_last5、σ 用折外場景、g、NEAR / NEAR3 / NEAR-L5 / FAR、門檻只在全樣本算一次）；表 16 上半是 c = 25 的八個分數 × ALL、NEAR、NEAR − ALL、NEAR3、NEAR-L5、FAR，加上 ALL 與 NEAR 上的三個監控器差值與各集合的配對 / 場景 / 任務數；下半是 c = 13 的 ALL、NEAR、NEAR − ALL（只並列）；之後是讀法（依步驟 0–7，逐字照綁定措辭）、Caution（−m_last5 在 NEAR 上仍高於 50）與 Limits | `PG-b-c25-*`（八個分數 × 六個集合、`NEAR-M7mM4` 等、各集合計數）、`PG-b-c13-*`（ALL、NEAR、NEAR − ALL、監控器差值、ALL / NEAR 計數） |
+| 附錄 G.4，段落「Motion score under score replacement」（第 17 頁）與表 17 `tab:motion-a`（table*，第 19 頁） | 兩個動作量分數在兩個時點的 Own、Peer、R，並列 M4、M7（用 `main_table` 的 A 巨集）；R(M4) − R(動作量)、R(M7) − R(動作量)（兩個動作量分數）；讀法與限制 | `PG-c-c{13,25}-{OWN,PEER,R}-{MOTION,MOTIONL5}`、`PG-c-c{13,25}-RM{4,7}mRMOTION{,L5}`、`PG-c-c{13,25}-{NPAIRS,NSCENES}`、`PG-c-c25-NTASKS`；M4、M7 用 `A-c{13,25}-{OWN,PEER,R}-M{4,7}` |
+| 附錄 I.3（B），段落「Donor motion difference」（第 21 頁）與表 24 `tab:donor`（第 22 頁） | 開頭是「依事先寫定的規則 c = 25 的機制暫不判定，這項分箱不改變它」；分箱定義；檢查（合併列重現表 3 的 D 與逐對 Matched、Reversed；M6 每一箱 D 恰好為 0）；唯一的讀法句；T1 的小 D 不歸給任何一種解釋；限制（沒有區間、每箱配對數少於低錯配的一半、動作量差只是代理、動得相近的 donor 成敗相關內容也相近、人為對照不能部署）；表 24 是兩個時點的 T1、T2、T3 與合併列：D、平均 g、組合、配對、場景、任務 | `PG-a-c{13,25}-{T1,T2,T3,ALL}-{D,MEANG,NQUADS,NPAIRS,NSCENES,NTASKS}`、`PG-a-c{13,25}-M6-MAXABSD`；另用 `B-c25-LOWMIS-D` 的配對數 |
+
+另外只加了兩個不印出文字的標籤：G.4 的 `\label{app:motion}` 與 I.3 的 `\label{app:v3b}`。
+
+**正文的一句指標：沒有保留。** 在 §5.3「... such as task progress or object positions.」之後試加「A descriptive split of D by the motion difference of the two donors, added after these results, is in App. I.」。加上後第 1–6 頁的文字不變，但第 7 頁多出一行，表 4（Reading A and B together）被擠到第 8 頁，第 8 頁的結論與 AI 聲明也跟著往後移，違反「表 4 留在原來的頁面、浮動體位置不能變差」的條件，所以拿掉。拿掉後第 1–7 頁的文字（pdftotext）與改動前的建置逐字相同；第 8 頁只有參考文獻的反向頁碼（backref，例如「2, 10」變成「2, 11」）因為附錄變長而不同。
+
+**頁數與版面。** 全文 22 頁（原 19 頁）。正文仍在第 8 頁結束：「Statement on AI assistance」從第 8 頁左欄開始，在右欄上方結束，References 接在其後；表 4 仍在第 7 頁。附錄起始頁：A 9、B 10、C 11、D 12、E 13、F 14、G 15（G.4 在 17）、H 19、I 20。新表都在欄內或跨兩欄（兩張 table*），沒有縮放；數字區間沿用 `\ci` 的 `\scriptsize`（7 pt），與其他附錄表相同。log 沒有未定義的引用或參照，沒有 overfull；另把 `\hfuzz` 設為 0.1 pt 建一份副本，也沒有 overfull。第 9–11、16–22 頁以 100 dpi 逐頁看過。附錄的表號因新增四張表而往後移；正文的表 1–4 不變。
+
+**巨集數量。** `main.tex` 的巨集呼叫：舊 643 處、379 個 id；新 896 處、580 個 id。新增的 253 處中，240 處是 `PG-` 巨集（199 個 id），13 處是 `main_table` 的 A 巨集（表 17 的 M4、M7 列；其中 `A-c13-OWN-M7`、`A-c25-OWN-M7` 之前沒有用過）。
+
+這一步之後沒有另請 agent 複核報告的新段落。

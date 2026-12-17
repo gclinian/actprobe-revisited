@@ -38,12 +38,15 @@ A 與 B 的母體不同（A：同任務、不同起點，保留全成或全敗�
 | Y6 報告（依 RQ1–RQ3 改寫） | [`docs/report.pdf`](../../report.pdf)；舊內容的去向與數字來源見 [`report_map.md`](report_map.md) | [`v3_report_numbers.md`](../05_audit/v3_report_numbers.md)：兩輪都通過；[`v3_report_exam.md`](../05_audit/v3_report_exam.md)：第一輪 4 個 major（措辭），修正後通過 |
 | Y6 海報 | [`docs/poster.pdf`](../../poster.pdf)；[`poster_map.md`](poster_map.md) | [`v3_poster.md`](../05_audit/v3_poster.md)：第一輪 2 個 major，修正後通過 |
 | Y6 最後一輪檢查 | 查核通過後的手動修改、三份 README、進度表；自第二階段結束以來的完整性 | [`v3_y6_final.md`](../05_audit/v3_y6_final.md)：兩部分都通過；9 個 minor 的處理見 [`report_map.md`](report_map.md) 與 [`poster_map.md`](poster_map.md) 的第 8 節 |
+| 第 10 節補充分析（**not pre-specified；看過 v3 結果之後才提出；只作描述**）：(b) 進度相近配對、(a) B 的 donor 動作量分箱、(c) A 的動作量分數、(d) 可排除的效果量 | [`progress.md`](progress.md)；規則在 [`PLAN_1223_V3.md`](../../plan/PLAN_1223_V3.md) 第 10 節（2026-12-18 00:41 寫定，早於任何數字） | [`v3_progress_bc.md`](../05_audit/v3_progress_bc.md)（(b)、(c) 獨立重算）：通過，2 個 minor；[`v3_progress_ad.md`](../05_audit/v3_progress_ad.md)（(a)、(d)、正式結果表與文件）：通過，3 個 minor、3 個 nit；都已在 `progress.md` 第 9 節更正 |
+| 第 10 節補充分析放進報告附錄（A、B、G.4、I.3） | [`docs/report.pdf`](../../report.pdf)；巨集 `docs/report/v3_progress_numbers.tex`；位置與巨集 id 見 [`report_map.md`](report_map.md) 第 9 節 | 尚未另請 agent 複核 |
 
 ## 結果檔與圖
 
 - [`main_table.csv`](../../../audit/results/final_1223_v3/main_table.csv)：唯一的正式結果表，S、A、B、N（第一、二階段的自然輸入對照）、P（驗收）五個區塊。
 - [`summary_values.json`](../../../audit/results/final_1223_v3/summary_values.json)、[`checks.md`](../../../audit/results/final_1223_v3/checks.md)、[`manifest.json`](../../../audit/results/final_1223_v3/manifest.json)。
 - 各項目的結果：[`foundation/`](../../../audit/results/final_1223_v3/foundation/)、[`safe/`](../../../audit/results/final_1223_v3/safe/)、[`safe_by_task.csv`](../../../audit/results/final_1223_v3/safe_by_task.csv)、[`A/`](../../../audit/results/final_1223_v3/A/)、[`B/`](../../../audit/results/final_1223_v3/B/)。
+- 第 10 節補充分析（not pre-specified，只作描述）：[`progress/`](../../../audit/results/final_1223_v3/progress/)，正式結果表 `progress_table.csv`（id 以 `PG-` 開頭），另有 `progress_matched.csv`、`b_donor_progress.csv`、`a_motion_row.csv`、`bounds.csv`、`checks.md`、`manifest.json`。
 - 圖 1 [`fig1_safe_pairing.pdf`](../../../audit/results/final_1223_v3/figures/fig1_safe_pairing.pdf)（RQ1 的配對分解）、圖 2 [`fig2_score_replacement.pdf`](../../../audit/results/final_1223_v3/figures/fig2_score_replacement.pdf)（RQ2 的分數替換）、圖 3 [`fig3_visual_evidence.pdf`](../../../audit/results/final_1223_v3/figures/fig3_visual_evidence.pdf)（RQ3 的自然輸入與 B）；PNG 版在同一個資料夾，圖說在 `summary.md` 第 5 節。
 
 ## 還沒有回答的事

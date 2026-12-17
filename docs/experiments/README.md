@@ -182,6 +182,10 @@
 8. Visual Swap（第一階段，`G-swap-*`）：c = 25 的 Swap 顯示 M7 用到當下影像，但 Swap 製造不自然的組合，只作輔助證據。
 9. 兩組成本（`D-cost-*` 與 `G-cost-*`）量法不同，不能逐一對比。
 
+### v3 之後的補充分析（第 10 節）
+
+**地位：not pre-specified；在看過 v3 結果之後才提出；只作描述；不改變任何已寫定的判讀。** 規則寫在 [`../plan/PLAN_1223_V3.md`](../plan/PLAN_1223_V3.md) 第 10 節（2026-12-18 00:41 寫定並 commit，早於任何數字）。四項：(b) 動作量相近的同場景配對上還剩多少辨識力；(a) B 的 D 依兩段 donor 的動作量差分三箱；(c) A 補一個不需訓練的動作量分數的 Own、Peer、R；(d) 「無法區分」的比較，區間能排除多大的增益。B 的「機制暫不判定」、A 唯一的主要對比 K、以及「加影像是否更好只由自然輸入的 M7 − M4 回答（沒有確立）」都不變。文件 [`10_final_v3/progress.md`](10_final_v3/progress.md)；結果 [`progress/`](../../audit/results/final_1223_v3/progress/)（正式結果表 `progress_table.csv`，id 以 `PG-` 開頭）；查核 `v3_progress_bc.md`、`v3_progress_ad.md`（見下表）。報告只在附錄 A、G.4、I.3 加入這四項（數字由 `docs/report/v3_progress_numbers.tex` 的巨集印出），正文與海報不變；位置見 [`10_final_v3/report_map.md`](10_final_v3/report_map.md) 第 9 節。
+
 ### 查核紀錄
 
 每個工作項目都由另一個 agent 用自己的程式重算（[`05_audit/`](05_audit/)）：
@@ -340,6 +344,8 @@
 | [`v3_report_exam.md`](05_audit/v3_report_exam.md) | Y6 報告的措辭、結構與版面 | 第一輪 4 個 major（措辭），修正後通過 |
 | [`v3_poster.md`](05_audit/v3_poster.md) | Y6 海報的數字、措辭與版面 | 第一輪 2 個 major，修正後通過 |
 | [`v3_y6_final.md`](05_audit/v3_y6_final.md) | Y6 查核通過後的手動修改，以及自第二階段結束以來的完整性 | 兩部分都通過；9 個 minor，處理方式見 [`10_final_v3/report_map.md`](10_final_v3/report_map.md) 與 [`10_final_v3/poster_map.md`](10_final_v3/poster_map.md) 的第 8 節 |
+| [`v3_progress_bc.md`](05_audit/v3_progress_bc.md) | 第 10 節補充分析的 (b) 進度相近配對與 (c) A 的動作量分數（獨立重算） | 通過；2 個 minor，已在 `10_final_v3/progress.md` 第 9 節更正 |
+| [`v3_progress_ad.md`](05_audit/v3_progress_ad.md) | 第 10 節補充分析的 (a) B 的 donor 動作量分箱、(d) 可排除的效果量、正式結果表 `progress_table.csv` 與文件 | 通過；3 個 minor、3 個 nit，已更正 |
 
 重跑方式（每個步驟的指令）見 [`../../complementarity/README.md`](../../complementarity/README.md)〈Phase 3 (v3, exploratory)〉與每份 v3 文件最後的重跑一節。
 
