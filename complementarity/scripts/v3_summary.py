@@ -1552,6 +1552,7 @@ def build(out: Path, fout: Path, repeat: bool = True):
     assert T["P-PI05-B-SCENES"]["value"] == 0 and T["P-PI05-MAXREP"]["value"] == 3
     # cross-anchors between blocks (different source files must agree)
     # at c = 13 population A equals the full cross-scene pairs (no attrition); at c = 25 it does not (15,466 of 15,713)
+    assert T["A-c13-PAIRS-START"]["value"] == T["A-c13-PAIRS-POP"]["value"] == 26062
     n_anchor = 0
     for c in (13,):
         for mo in ("M4", "M6", "M7"):
