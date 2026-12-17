@@ -1,6 +1,8 @@
 # 查核：v3_index（第三階段的結果索引與三份 README）
 
-**結論（2026-12-17 18:10–18:25 台北時間，查核對象 commit `5c70eca`）：不通過，有 2 個 major，都在 `README.md` 的第三階段標題項目（headline），不在數字。** 三份檔案中新增的每個數字、區間、配對數 / 場景數 / 任務數、讀法與地位，都與 `audit/results/final_1223_v3/main_table.csv` 同一 `id` 的列相同。62 個新增的相對連結都指向存在的檔案或目錄。重跑步驟 14–18 的每個指令都與腳本的 argparse 相符。先前的文字只改了過時的指標。`docs/experiments/README.md` 的第三階段一節與 `complementarity/README.md` 沒有 major 問題。
+**結論（第二輪，2026-12-17 18:14 台北時間，查核對象 commit `de48f3b`）：通過。第一輪的 2 個 major 都已修正，沒有新的 major；第一輪 minor 1–4 已修正，minor 5 不屬於這一項，另有 1 個新的 minor。** 第二輪的內容見第 8 節。下面第 1–7 節是第一輪的紀錄，保留原文。
+
+**第一輪結論（2026-12-17 18:10–18:25 台北時間，查核對象 commit `5c70eca`）：不通過，有 2 個 major，都在 `README.md` 的第三階段標題項目（headline），不在數字。** 三份檔案中新增的每個數字、區間、配對數 / 場景數 / 任務數、讀法與地位，都與 `audit/results/final_1223_v3/main_table.csv` 同一 `id` 的列相同。62 個新增的相對連結都指向存在的檔案或目錄。重跑步驟 14–18 的每個指令都與腳本的 argparse 相符。先前的文字只改了過時的指標。`docs/experiments/README.md` 的第三階段一節與 `complementarity/README.md` 沒有 major 問題。
 
 我沒有修改查核對象的任何檔案，只寫了這份筆記。所有比較都用我自己的程式（Python 標準函式庫，放在本次 session 的暫存目錄，不在 repo 中）。
 
@@ -101,3 +103,28 @@
 - 在 server 的 mirror 上執行 `--check-docs` 與各腳本的 `--help`，只用 CPU，沒有寫入 `$COMP_WORK`。
 - 用 `git diff --numstat` 檢查先前的文字，並逐行看刪除的行。
 - 對照規格第 4–7 節、團隊計畫第 6 節，以及 `v3_b.md`、`v3_sheet.md` 先前的判定。
+
+## 8. 第二輪複核（commit `059fc17`、`de48f3b`）
+
+修正只動了三份檔案中第三階段的行：`README.md` 15 行、`docs/experiments/README.md` 3 行、`complementarity/README.md` 1 行（`git diff 49216ed de48f3b`）。從 `13462c7` 到 `de48f3b`，三份檔案被刪除的行仍是第一輪列出的 6 行過時指標，沒有其他先前的文字被改動。
+
+- **Major 1（D 的句子）：已修正。** 新的句子是「D = Matched − Reversed (pooled over all pairs; an artificial contrast built with the true outcomes, not a deployable score) is +22.6 [+12.3, +32.7] at mid-episode」。它只描述量，不再說外來畫面的成敗方向「改變了」AUROC。後面仍保留這幾件事：錯配是替代解釋；低錯配的一半區間包含 0（`B-c25-LOWMIS-D` +9.3 [−3.5, +20.5]）；機制暫不判定；不做因果主張；圖像是否有幫助只看自然輸入的 M7 − M4，而它沒有成立。這與規則 5 和規格第 6 節第 4 列相符。
+- **Major 2（看不見的標示）：已修正。** 「not pre-specified, descriptive」現在是可見文字，放在兩個地方：
+  - [−24.81, +6.42] 之後，並說明它是既有的任務層級區間，不是第三階段的數字。這與 `main_table.csv` 中 `S-UNS-SAME-MEAN-TASKBOOT` 的 `note` 相同（「interval copied from the earlier SAFE reproduction audit (G4), not a v3 number」）。
+  - 296 / 90 / 124 之前。
+- **Minor 1–4：已修正。**
+  1. 欄名改為「c，呼叫數（環境步）」，〈單位與讀法〉也加了說明。
+  2. `A-c25-K` 加註「上界進位前略大於 0」。原始的 `hi95` = 0.00035948971784106984 > 0，所以加註正確。顯示的值仍是 −0.015 [−0.031, +0.000] / −1.5 [−3.1, +0.0]，讀法仍是「無法區分」。
+  3. HTML 註解寫出完整的 id：`B-c25-D-NPAIRS-POS`、`B-c25-D-NPAIRS-ZERO`、`B-c25-D-NPAIRS-NEG`。
+  4. 步驟 15 加了 `export CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4`，與 `manifest.json` 的 `commands` 及 `rq1_safe.md` 第 154 行逐字相同。後面幾行仍有 `CUDA_VISIBLE_DEVICES=""`，與 export 重複，但無害。
+- **數字重新核對（用我自己的 stdlib 程式，以 `Decimal` 四捨五入）。**
+  - `README.md`：12 個 HTML 註解 id 的 points 值與區間全部符合 `main_table.csv`。
+  - `docs/experiments/README.md` 第三階段結果表：19 列中有 17 列有區間，它們的 0–1 值與 points 值、配對 / 場景 / 任務數、讀法、地位全部相符。另外 2 列是 `S-UNS-SAME-LOTO-T5`（只有點估計：+0.056 / +5.62）和 `B-c25-MIS-A-DIFF`（+0.145 [+0.080, +0.222]，是距離，不是 AUROC），也都相符。
+  - 「costs every monitor some cross-scene AUROC」這句：`A-c13-R-M4`、`-M6`、`-M7`、`-SAFE`、`-STAC` 的下界都大於 0，所以成立。
+- **`--check-docs`（在 server 的 mirror 上，mirror 在 `de48f3b`）。** 結果是 53 個 problem，與 worker 的回報相同。全部在第一、二階段原有的行。`README.md` 第 187、294 行就是第一輪的第 186、293 行，因為新增了一行而往下移。
+- **連結。** `13462c7..de48f3b` 新增的行中有 62 個相對連結，全部指向存在的檔案或目錄。修正本身沒有新增連結。
+
+### 新的 minor
+
+1. `docs/experiments/README.md` 的〈查核紀錄〉一表（第 334 行附近）沒有列出這份筆記 `v3_index.md`。這份筆記是在 worker 第一次提交之後才建立的，但修正這一輪可以補上。
+2. 第一輪的 minor 5 仍未解決：`docs/experiments/10_final_v3/README.md` 第 33 行的 Y5 列仍寫「待複核」，但 `v3_sheet.md` 第二輪已經通過。這不是這一項的檔案。
