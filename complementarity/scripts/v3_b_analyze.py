@@ -589,8 +589,8 @@ def write_checks(out, checks, readings):
                  f"{k['call0_frame_maxabs_within_B_scenes']:.3g} (0 = receiver and donor share the call-0 frame).")
         se_ = k["share_swapped_equal_natural_M7"]
         L.append(f"- Descriptive (not pre-specified): M7 swapped scores s(i, j), j != i, equal to s(i, i) within 1e-6: "
-                 f"{se_['equal']} of {se_['total']} ({se_['share']:.3f}); such a swap cannot change any condition "
-                 f"(typically the running maximum is reached at call 0, which stays the receiver's own).")
+                 f"{se_['equal']} of {se_['total']} ({se_['share']:.3f}); for these receiver-donor combinations the "
+                 f"swap leaves the score unchanged.")
         if "example_scene" in k:
             L.append(f"- Worked example (example_scene.csv): scene g = {k['example_scene']['g']}; rule: "
                      f"{k['example_scene']['rule']}.")
