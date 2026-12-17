@@ -211,6 +211,7 @@ local machine. The order is:
     (`--no-hash-vis` skips the sha256 of the image-feature file); fetch `foundation`.
 15. S (analysis environment of parts 1-3, `$COMP_PY_ANALYSIS`):
     ```bash
+    export CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4
     R=$ACTPROBE_AUDIT_ROOT; O=$COMP_WORK/out/final_1223_v3
     A="--data-dir $R/data/safe/pi0fast_libero10 --cfg-dir $R/results/safe_own/train/lstm_encoded_mean --g4-csv $R/results/safe_own/g4_lstm/g4_per_seed.csv"
     CUDA_VISIBLE_DEVICES="" nice -n 10 $COMP_PY_ANALYSIS -I -B $COMP_REPO/audit/scripts/v3_safe_by_task.py $A --nboot 2000 --out-dir $O/safe

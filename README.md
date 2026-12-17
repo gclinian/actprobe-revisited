@@ -78,17 +78,18 @@ All numbers are AUROC × 100 (50 = chance). Details, intervals and caveats are i
   sensitive to the pairing: on unseen tasks SAFE-LSTM minus STAC-Single is +6.19 [+2.67, +10.43]<!-- S-UNS-POOL-MEAN -->
   on pooled pairs and −14.09 [−23.45, −3.01]<!-- S-UNS-SAME-MEAN --> on same-task pairs with the tasks held fixed, mostly
   from one task (SAFE task 5); when the tasks are resampled as well, the same-task interval is
-  [−24.81, +6.42]<!-- S-UNS-SAME-MEAN-TASKBOOT, not pre-specified --> and includes zero. The split
+  [−24.81, +6.42]<!-- S-UNS-SAME-MEAN-TASKBOOT, not pre-specified --> and includes zero (not pre-specified,
+  descriptive: an existing task-level interval, not a phase-3 number). The split
   into pooled, same-task and cross-task pairs is an accounting identity, not a causal share of a task prior.
   (RQ2) Replacing a run's score by the scores of other runs from the same initial state costs every monitor some
   cross-scene AUROC in the first quarter (loss R = Own − Peer; M4 +3.4 [+2.1, +4.9]<!-- A-c13-R-M4 -->). The contrast
   K = R(M7) − R(M4) is −1.5 [−2.5, −0.6]<!-- A-c13-K -->, negative and near zero, and cannot be distinguished from zero at
-  mid-episode (−1.5 [−3.1, +0.0]<!-- A-c25-K -->). K is not a visual gain. (RQ3) The frozen monitor with continued vision
-  (M7) was re-scored with the later frames of another run of the same scene. Giving each run frames from a run with
-  the same outcome rather than the opposite one (D = Matched − Reversed, pooled over all pairs; an artificial
-  contrast built with the true outcomes, not a deployable score) changes the same-scene AUROC by
-  +22.6 [+12.3, +32.7]<!-- B-c25-D --> at mid-episode (per pair: 296 positive, 90 zero,
-  124 negative<!-- B-c25-D-NPAIRS-POS, -ZERO, -NEG; not pre-specified -->). The opposite-outcome frames
+  mid-episode (−1.5 [−3.1, +0.0]<!-- A-c25-K -->; the upper bound is +0.04 points before rounding to one decimal,
+  just above zero). K is not a visual gain. (RQ3) The frozen monitor with continued vision
+  (M7) was re-scored with the later frames of another run of the same scene. D = Matched − Reversed (pooled over
+  all pairs; an artificial contrast built with the true outcomes, not a deployable score) is
+  +22.6 [+12.3, +32.7]<!-- B-c25-D --> at mid-episode (per pair, not pre-specified, descriptive: 296 positive,
+  90 zero, 124 negative<!-- B-c25-D-NPAIRS-POS, B-c25-D-NPAIRS-ZERO, B-c25-D-NPAIRS-NEG; not pre-specified -->). The opposite-outcome frames
   also mismatch the run's actions and proprioception more, which is listed as an alternative explanation, and in the
   low-mismatch half the interval includes zero (+9.3 [−3.5, +20.5]<!-- B-c25-LOWMIS-D -->), so by the rule fixed in
   advance the mechanism is not judged. No causal claim is made. Whether
