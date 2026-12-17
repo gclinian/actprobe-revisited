@@ -48,3 +48,38 @@
 6. 第 104 行：「92.7%」沒有細空格，其他地方都是「95 %」。這是 macro 輸出的格式，可以只在海報中加一個 `\,`；不能改 macro。
 7. RQ2 圖說沒有寫出 i／j、Own 箭頭與 Peer = 12/16。這些圖中都有印，而 Own 框也有定義 i、j，所以可以接受。
 8. Status 區塊沒有提到「not pre-specified, descriptive」這一類；出現的地方都在行內標了，只是缺一句總說明。
+
+## 2026-12-17 19:37（台北時間，`TZ=Asia/Taipei date`）：複查修正後的版本
+
+受稽核的 commit：`12472cc`（海報、PDF、預覽、對照表）；報告比對 HEAD 的 `docs/report/main.tex`（`49845b0`）。
+
+結論：**通過**（沒有 blocker、沒有 major；3 個 minor）。
+
+### 1. 建置與輸出
+
+- 自己用 tectonic（`build_docs.sh` 的 cache 與指令）編到新的暫存目錄：成功，一頁 A0（2383.94 × 3370.39 pt），沒有缺字；唯一警告仍是 `\end{tcbposter}` 的 15 pt overfull hbox，頁面上看不到。
+- 我的建置與 `docs/poster.pdf` 的 `pdftotext` 逐字相同；用 `pdftoppm -r 36 -png -singlefile` 從兩者重產生的預覽都與 `docs/poster_preview.png` 逐位元相同。
+- PDF metadata：Creator = tectonic、Producer = xdvipdfmx；`strings` 找不到本機路徑、主機名、使用者名或 e-mail。tex 與對照表中只有 GitHub repo 連結（7d653bc 的海報與報告已有）。
+
+### 2. 數字
+
+- 自己寫的格式化程式（依 unit 欄：點數 × 100 一位小數、差值帶號、比例百分比、距離三位小數、計數千分位）重算海報上 53 個 id、64 次 macro 呼叫的每個欄位（`\V`、`\Vt`、`\Vci`、`\Vlo`、`\Vhi`、`\Vnp`、`\Vns`），全部在 `pdftotext` 中找到；`\Vci` 也以「值 [下, 上]」的樣式比對。不符 0。
+- 新增的 `P2:G-stac-13` = 60.7（STAC-Single、within-scene、c = 13、pre-registered secondary）就是舊海報「70.9 → 60.7」的 60.7；報告第 211、600 行同樣寫法。
+- 讀法用詞與區間相符（R 全正、K c = 13 negative / near zero、c = 25 無法區分、S 同任務 Δ rollout 區間 negative、任務層級區間含 0、B c = 13 兩個區間含 0、Original − Matched 無法區分）。
+- 直接寫出的數字：2,750 / 500 / 902 / 5 or 6 對 `foundation/acceptance.csv` 第 2–6 列；+9.2 → −0.0、70.9、46–59 %、38.6 %、29.4 %、0.9、65–98 %、69–83、≤ 3.6、4 of 5、8 steps、70.2 vs 69.9、5 of 6 都在 7d653bc 海報找到（第 69–71、86、98–99、143、172–176、208、227、264 行），意思不變；「errors positively correlated」「all intervals overlap」也是原句。沒有推導出的數字。
+
+### 3. 措辭與地位
+
+- 上次的 2 個 major 與 8 個 minor 都已修正（Recommendations 與報告第 345 行三項一致；running-mean 標 not pre-specified；問題條兩個數字都標地位；π0.5 加 overlap 與 no contradiction；Status 加 not pre-specified 一句）。
+- 規則 5：RQ1 只用允許的句子與會計恆等式說法；A 的定義、R 全正、第 1 列讀法只給 M6 c = 13、K 不是視覺增益；B 的「mechanism not judged」框在表與任何 D 值之前，圖說 (d) 也先寫；† 標真實結局、不能部署、無監控器達到、無因果；A 與 B 不相加減。沒有誇大用詞（grep novel / significant / clearly / recogni / equal 等均無）。
+- 與報告一致：A+B 四列表、M7 − M4 not established、K 的限制（M7 較低的 Peer）、資料計數都與報告相同。
+
+### 4. 版面
+
+- 50 dpi 全頁與 RQ1 底部、RQ2 底部、RQ3 右欄底部、A+B、底部三格、問題條的 110 dpi 裁切：沒有溢出，沒有文字壓圖，三個中文名字都在，兩欄平衡。
+
+### 5. Minor
+
+1. RQ1 最後一句「In this project's reproduction, …」的字母下緣離方框下緣只有約 1 mm（110 dpi 裁切可見，仍在框內）。可把 RQ1 的 `\vspace{2mm}`（第 109 行）改為 1 mm。
+2. 第 118 行「in one scene STAC-Single drops 70.9 → 60.7」可能被讀成某一個特定場景；舊海報是「Inside one scene」，報告是「inside one scene」（指同一場景內的配對）。建議改為「within a scene STAC-Single drops …」。
+3. 第 129 行「only M6 at c = 13 retains most of this cross-scene ordering」少了規格中「when the run's score is replaced」；建議補上。另外 RQ1、RQ2 圖中文字在 A0 上約 14–16 pt（上次已記）。
