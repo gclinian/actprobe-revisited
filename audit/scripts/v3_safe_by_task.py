@@ -18,6 +18,7 @@ Outputs (all in --out-dir):
   repro_check.csv           comparison with results/safe_own/g4_lstm/g4_per_seed.csv
   run_info.json             inputs (sha256), parameters, timings
 Usage: python -I -B v3_safe_by_task.py --data-dir D --cfg-dir C --g4-csv G --out-dir O [--nboot 2000] [--window 29]
+       [--stac-variant raw|rmean]   (rmean: not pre-specified; repro_check.csv then compares against the raw values)
 """
 import argparse, hashlib, json, os, sys, time
 import numpy as np
@@ -35,6 +36,8 @@ ap.add_argument("--out-dir", required=True)
 ap.add_argument("--nboot", type=int, default=2000)
 ap.add_argument("--rng-seed", type=int, default=20261118)
 ap.add_argument("--window", type=int, default=29)
+ap.add_argument("--stac-variant", choices=["raw", "rmean"], default="raw",
+                help="raw = the project's STAC-Single (pre-specified); rmean = its running mean, the variant that\n                     reproduces SAFE's published numbers (step-5 check; NOT pre-specified)")
 args = ap.parse_args()
 os.makedirs(args.out_dir, exist_ok=True)
 T0 = time.time()
@@ -59,7 +62,10 @@ TMS = {r.task_id: r.task_min_step for r in rolls}
 
 def stac_series(idx):
     a = torch.from_numpy(np.load(os.path.join(args.data_dir, "rollouts", f"r{idx:04d}.npz"))["actions"].astype(np.float32))
-    return compute_stac_metrics_single(a, mby[idx]["replan_steps"]).numpy()
+    v = compute_stac_metrics_single(a, mby[idx]["replan_steps"]).numpy()
+    if args.stac_variant == "rmean":  # SAFE loader's <metric>_rmean (failure_prob/data/pizero_fast.py:85)
+        v = np.cumsum(v) / (np.arange(len(v)) + 1)
+    return v
 
 
 STAC = {m["idx"]: stac_series(m["idx"]) for m in meta}
@@ -386,7 +392,7 @@ timing["total_s"] = time.time() - T0
 inputs = {"meta.jsonl": os.path.join(args.data_dir, "meta.jsonl"), "g4_per_seed.csv": args.g4_csv}
 for s in SPLITS:
     inputs[f"scores_seed{s}.npz"] = os.path.join(args.cfg_dir, f"scores_seed{s}.npz")
-info = dict(config=CFG, nboot=NB, rng_seed=args.rng_seed, window=W, min_n_calls_all_rollouts=int(min_calls),
+info = dict(config=CFG, stac_variant=args.stac_variant, nboot=NB, rng_seed=args.rng_seed, window=W, min_n_calls_all_rollouts=int(min_calls),
             task_min_step={int(k): int(v) for k, v in sorted(TMS.items())},
             min_task_min_step=int(min(TMS.values())),
             bootstrap_cells=[[int(a), int(b), len(cells[(a, b)])] for a, b in cell_keys],
