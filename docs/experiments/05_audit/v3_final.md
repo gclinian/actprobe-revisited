@@ -146,3 +146,142 @@
   - `raw6.py`：從原始分數重算 6 列，在 server 上執行。
 - server 上的輸出在 `$COMP_WORK/audit_tmp/v3_final/`：`clone/`、`run1.log`、`run2.log`、`tests.log`、`raw6.log`。
 - 時間（台北時間）：2026-12-17 18:05–18:23。
+
+---
+
+# 第二輪（複核與重新檢查）
+
+**結論（2026-12-17 18:35 台北時間，查核對象 commit `3646a15`）：不通過，有 1 個 major、4 個 minor。上一輪的 major 1、3 與 minor 2–7 都已修正。還沒修正的是進度表那一個 major，以及 minor 1 的進度表部分、minor 8 和 minor 9；這些檔案不歸 worker 修改。數字、重現與完整性都通過。另有 1 個新的 minor。**
+
+- 數字：從全新 clone 重跑 `v3_summary.py`，`main_table.csv`、`summary_values.json`、`checks.md` 與圖 2、圖 3 的 PDF / PNG 都與 repo 中的檔案逐位元相同。圖 1 用產圖程式重畫，也逐位元相同。用 seed 抽出的 30 列都能從來源檔重選出完全相同的值；其中 6 列我用自己的程式從原始分數重算，點估計與區間都相同（最大差 2.0e-15）。
+- 措辭：B 文件的兩個 major 已修正。所有 v3 文件中，B 的「機制暫不判定」都寫在 D 的描述之前；例外是兩個表格，它們把兩者寫在同一格（新的 minor 10）。
+- 仍是 major：`docs/progress/STATUS.md` 第 156 行沒有改（上一輪的 M2）。
+
+這一輪我只修改這份筆記。server 上的工作都在 `$COMP_WORK/audit_tmp/v3_final/r2/`，那裡有一份新的全新 clone；mirror 沒有動到。我的比對程式放在本次 session 的暫存目錄，不在 repo 中。
+
+## R2-1. 上一輪發現的複核
+
+| 上一輪 | 這一輪看到的（`3646a15`） | 判定 |
+|---|---|---|
+| M1：`rq3_visual_swap.md` 說 Matched 與 Original「幾乎相同」 | 結果第 3 點（第 15 行）現在是「Original − Matched = −0.017 [−0.043, +0.006]，無法區分；區間不在 ±0.03 內，不能說兩者相同」。第 8 節第 261 行寫 Original − Matched 無法區分、Original − Reversed 為正（+0.209 [+0.108, +0.310]，`B-c25-OmR`），並說「這只描述 Reversed 較低，不表示 Matched 與 Original 相同，也不是因果」。兩個值都與表相同，讀法也相同。全部 v3 文件中已經找不到「幾乎相同」用在 Matched / Original 上 | 已修正 |
+| M2：`STATUS.md` 第 156 行把解讀表第 1 列套到全部監控器，負的 K 也沒有限定時點 | 第 156 行沒有改：「跨場景的排序大部分保留」「有影像的監控器沒有更依賴當次執行」仍在 | **未修正（major，見 R2-6）** |
+| M3：`rq3_visual_swap.md` 先寫 D，後寫機制暫不判定 | 結果之前（第 11 行）新增〈先說讀法〉一段：依規格第 6 節第 4 列，機制暫不判定；寫明替代解釋，也說明這是人為對照、不能部署。第 1 點改成「合併所有配對的 D」。第 8 節〈可以說〉的第一點也先寫暫不判定 | 已修正 |
+| minor 1：其他文件也先寫 D | `summary.md` 的摘要段與第 3 節（表前加了〈讀法先說〉）、`10_final_v3/README.md` 第 11 行、`README.md` 第 89–95 行、`docs/experiments/README.md` 的 RQ3 條目都已改成先寫暫不判定。`STATUS.md` 第 157 行沒有改 | 部分修正；`STATUS.md` 仍未改（R2-6 minor） |
+| minor 2：`10_final_v3/README.md` 的查核狀態過時 | 第 33 行寫 v3_sheet 第二輪通過；新增 v3_index 與 v3_final 兩列；第 50 行列出 v3_final 的複核與 Y6。這份筆記完成後，第 35 行的「待複核」要依本輪結果更新 | 已修正 |
+| minor 3：任務層級區間沒有標 not pre-specified | `summary.md` 第 9 行與第 11 行都加上「not pre-specified，描述」 | 已修正 |
+| minor 4：summary 第 2、3 節的表沒有 points | 每個 AUROC 格都在括號內附上 points。我逐格比對了 `value_pts`、`lo95`、`hi95` 乘 100 後進位的結果：`--check-docs` 回報 0 個問題，idcheck 也沒有找到配錯 id 的數字。錯配那兩列是距離，表前寫明不給 points | 已修正 |
+| minor 5：圖 3 缺環境步，也沒有寫 B 的讀法 | 我看了 PNG：底註寫「c = policy calls (c = 13: 130, c = 25: 250 environment steps)」，(d) 的標題加了「c = 25: mechanism not judged (rule fixed in advance: low-mismatch 95% CI includes 0)」；`summary.md` 的中、英文圖說也加了同樣的內容。沒有文字被裁切或重疊。`manifest.json` 中圖 3 的 sha256 與檔案相同 | 已修正 |
+| minor 6：20 列 S 沒有配對數；S-RMEAN 的 selector 不完整 | 全表 482 列中，有區間的列都有 `n_pairs`，例如 `S-UNS-MACRO-MEAN` = `1549;673;954 (splits 0;1;2)…`。`S-RMEAN-SEEN-POOL-MEAN` 的 selector 現在有 `\|\|` 後面那一段（bootstrap）。與 `07f9ba2` 的表逐欄比較，只有 `n_pairs`（25 列）、`n_scenes`（21 列）、`n_tasks`（17 列）、`source_selector`（6 列）不同，值、區間、points、讀法、status 都沒有變 | 已修正 |
+| minor 7：`safe_by_task.csv` 的空白格沒有說明 | `rq1_safe.md` 第 49 行與 `docs/experiments/README.md` 第 274 行都寫「空白就是 NA」，並列出 4 列。CSV 沒有改，所以 S 的 sha256 不變；這是上一輪提出的兩個做法之一 | 已修正 |
+| minor 8：`STATUS.md` 第 155 行「跨任務配對占 80.5%」 | 沒有改；`--check-docs` 仍然回報 80.5 不在表中 | 未修正（R2-6 minor） |
+| minor 9：規格第 9 節的變更紀錄是空的 | `docs/plan/PLAN_1223_V3.md` 第 165–167 行仍然只有說明文字 | 未修正（R2-6 minor） |
+
+## R2-2. 交付是否齊全（再查一次）
+
+第一節的表仍然成立，以下是有變動的部分：
+- `main_table.csv` 每一列有區間的 S 列都有配對數（minor 6 已補）。
+- `manifest.json` 的 `errors_found_and_fixed` 多了一筆 `final examination`。它記錄 3 個 major、9 個 minor，以及修正內容與「values unchanged」。`outputs_of_this_script` 的 7 個 sha256 我在本機重算，全部相同。
+- 〈摘要〉段有 225 個中文字（`--check-docs` 量到）。這仍算約 200 字。
+- `A/peer_by_pair.csv.gz` 壓縮的說明仍在原處。
+- 規格本身在 `fa20f39` 之後沒有再改過，所以第 9 節的變更紀錄仍是空的（minor 9）。
+
+## R2-3. 可重現性
+
+- **全新 clone。** 我把公開 repo clone 到 `$COMP_WORK/audit_tmp/v3_final/r2/clone`，HEAD 是 `3646a15`。私人的 `local/paths.env` 從 mirror 複製過來；`work/rq3` 用 symlink 唯讀指向 mirror。重跑照 `summary.md` 第 8 節的兩行指令，時間是 18:32:46–18:33:02（台北時間），兩個結束碼都是 0。
+- **逐位元比較。** `main_table.csv`、`summary_values.json`、`checks.md`、`fig2_score_replacement.{pdf,png}`、`fig3_visual_evidence.{pdf,png}` 都與 repo 中的檔案逐位元相同。`manifest.json` 只有執行紀錄不同：時間（3.6 秒對 4.8 秒）、執行時刻、commit 清單多了 `3646a15`，以及 `head_at_this_manifest` 與 `Y5 summary`（我這次是 `3646a15`，repo 中是 `610e5fd`）。數值與 sha256 都沒有差別。
+- **圖 1。** 用 `audit/scripts/v3_safe_fig.py audit/results/final_1223_v3/safe <out>` 重畫，PDF 與 PNG 都逐位元相同。
+- **A 的單元測試。** `v3_a_tests.py` 結束碼 0；5 項都 `passed=True` 而且 `fails_on_bad_input=True`。去掉時間欄位之後，輸出與 repo 中的 `A/unit_tests.json` 相同。
+- **`--check-docs`。** `summary.md` 與 `10_final_v3/README.md` 回報 0 個問題。我也對其他文件執行了一次，列出的數字只有四類：
+  - 第一、二階段段落中的數字。
+  - 項目文件從各自結果檔取的 4 位小數。
+  - `rq3_visual_swap.md` 第 280 行的 11.4% 與 16.7%。這是 `v3_b` 已查過的描述量，標為不是事先規定的統計量。
+  - `STATUS.md` 第 155 行的 80.5（minor 8）。
+- 我沒有重跑任何推論，也沒有使用 GPU。
+
+## R2-4. 30 列的追溯（seed 20261217）
+
+我換了 seed，好抽到和上一輪不同的列。抽樣方法與第 3 節相同：用 `random.Random(20261217)`，依 S、A、B 的順序，從每個區塊各抽 10 列。
+
+- S：`S-SEEN-CROSS-S1`、`S-RMEAN-SEEN-SAME-MEAN`、`S-SEEN-SAME-LOTO-MIN`、`S-UNS-T5-SHARE-S1`、`S-SEEN-SAME-S1`、`S-UNS-RESID-S1`、`S-UNS-T5-SHARE-S0`、`S-UNS-POOL-S2`、`S-SEEN-SAME-MEAN`、`S-UNS-SAME-MEAN-TASKBOOT`。
+- A：`A-c13-PEERINCL-M7`、`A-c25-PAIRS-POP`、`A-CUT-K-C13`、`A-CUT-R-M6-C25`、`A-c13-PEER7m4`、`A-c13-K-TS0`、`A-c13-PAIRS-DROP-F`、`A-c13-R-M6-LOTO-NNEG`、`A-c13-R-M4-TS1`、`A-c13-R-M7-LOTO-MIN`。
+- B：`B-c13-NAT-M7`、`B-c25-D-TS2`、`B-c13-OmR`、`B-c13-D-TASK-LIVINGROOMSCENE1putboththealphabetsoupan`、`B-c25-D-SCENEEQ`、`B-c13-D-TS1`、`B-c13-D-LOTO-MIN`、`B-c25-P1SWAP`、`B-c13-D-TASK-LIVINGROOMSCENE2putboththecreamcheesebox`、`B-c25-POP-PAIRS`。
+
+結果是 30 / 30 相等（容許 1e-12 的相對差）。其中 3 列的 selector 是「對逐一排除任務的各列取最小值」：`S-SEEN-SAME-LOTO-MIN`、`A-c13-R-M7-LOTO-MIN` 與 `B-c13-D-LOTO-MIN`。我的通用讀取器不處理這種 selector，所以另外寫程式取最小值：分別是 10、10、9 列，得到 −0.03196336487、0.013032567223837055、0.02136752136752129，都與表相同。
+
+`S-RMEAN-SEEN-SAME-MEAN` 與 `S-UNS-SAME-MEAN-TASKBOOT` 的區間，都由 selector 中 `||` 後面那一段從第二個來源檔選出（minor 6 修正後）。全表 482 列的 points 都是由原始值只進位一次得到的。
+
+**6 列追到原始分數。** 方法與第 3 節相同：自己的讀取器、母體、h 函數與加權重抽，沒有 import `comp`。這次加了兩個逐 training seed 的量，其中 3 列是本輪抽到的。
+
+| id | 我的值 [95% CI] | 表中的值 | 最大差 | 配對 / 場景 |
+|---|---|---|---|---|
+| `A-c13-R-M7` | 0.018911 [0.009545, 0.030420] | 相同 | 9.7e-17 | 26,062 / 480 |
+| `A-c13-K-TS0`（本輪抽到） | −0.018879 [−0.032851, −0.006863] | 相同 | 2.5e-16 | 26,062 / 480 |
+| `A-c13-PEERINCL-M7`（本輪抽到） | 0.607721 [0.558203, 0.657332] | 相同 | 2.0e-15 | 26,062 / 480 |
+| `B-c13-NAT-M7`（本輪抽到） | 0.574755 [0.524470, 0.623154] | 相同 | 1.1e-16 | 816 / 106（9 個任務） |
+| `B-c25-D` | 0.226144 [0.123315, 0.327298] | 相同 | 1.7e-16 | 510 / 73 |
+| `B-c25-D-TS2` | 0.191993 [0.084108, 0.299029] | 相同 | 1.7e-16 | 510 / 73 |
+
+c = 25 的逐對 D 是 296 對為正、90 對為 0、124 對為負，與 `B-c25-D-NPAIRS-*` 相同。
+
+## R2-5. 文件中的數字、圖與措辭
+
+- **id 與數字。** 我用 idcheck 檢查 `summary.md`、`10_final_v3/README.md`、`docs/experiments/README.md`、`README.md`、`rq1_safe.md`、`rq2_score_replacement.md` 與 `rq3_visual_swap.md`。沒有一處數字配錯 id。沒有對上的情況有三種：只引用 id 而不寫數字的列（例如 `summary.md` 第 97–100、126–130 行的對照表）、第一、二階段的 id（在 `official_table.csv`），以及用百分比寫出的值。
+- **新增的數字。** `B-c25-OmR` +0.209 [+0.108, +0.310]（`rq3_visual_swap.md` 第 261 行），讀法「為正」與表相同。`summary.md` 第 2、3 節的 points 全部與 `value_pts` 及區間乘 100 後進位的結果相同。
+- **圖。** 圖 1、圖 2 與上一輪逐位元相同，上一輪的檢查仍然成立。圖 3 我重新看了 PNG：
+  - (a)–(d) 的值與表相同，包括 (d) 的 +22.6、+9.3、+4.6、−1.9。
+  - 樣本數、環境步、「Exploratory」、人為對照的警語，以及 (d) 的「mechanism not judged」都有。
+  - 畫布加高到 5.8 吋之後，沒有文字被裁切或重疊。
+- **措辭掃描。** 我在所有 v3 文件、`STATUS.md`、`README.md` 與兩份 README 中搜尋「幾乎相同、等效、推翻、看見、認出、視覺增益、造成、導致、隨時間」等字。
+  - 找到的地方都屬於下列情形之一：否定的句子（「不可以說…」「不是視覺增益」）、規格原文的引用、第一、二階段的段落，或 R 的定義句（`rq2_score_replacement.md` 第 30 行「換掉當次分數造成的損失」，只描述算術上的差）。
+  - 每份 v3 文件都標明探索性；93 列 not pre-specified 都有標示，也沒有被拿來下結論。
+  - K 都寫明不是視覺增益。A 與 B 沒有相加減；也沒有從 Matched / Reversed 推出可部署的 AUROC。
+  - 時點差只在共同配對上直接估計，而且標為 not pre-specified。
+
+## R2-6. 發現（本輪）
+
+### Major
+
+**R2-M1（上一輪 M2，未修正）。位置：`docs/progress/STATUS.md` 第 156 行。問題：這一行把解讀表第 1 列套到全部監控器，負的 K 也沒有限定時點。**
+- 原文：「把一次執行的分數換成同起點其他執行的分數，跨場景的排序大部分保留。」以及「有影像的監控器沒有更依賴當次執行。」
+- 表中的值：
+  - 第 1 列只有 `A-c13-R-M6` 成立：+0.015 [+0.008, +0.024]，接近 0。
+  - `A-c13-R-M4` 是 +0.034 [+0.021, +0.049]。`A-c13-R-M7` 的上界 0.0304 超出 ±0.03。c = 25 的三個 R 是 +0.044 到 +0.075。
+  - `A-c25-K` 是 −0.015 [−0.031, +0.000]，無法區分。
+- 建議改成：「把一次執行的分數換成同起點其他執行的分數時，三個監控器都有損失（R 為正）；只有 c = 13 的 M6 符合解讀表第 1 列（排序保留了大部分，區間排除大於 0.024 的損失）。……在 c = 13，M7 換掉當次分數時損失的比 M4 少（K 為負）；c = 25 的 K 無法區分，不下結論。」
+- `docs/progress/` 不歸 worker 修改，需要由負責進度表的人更正。
+
+### Minor
+
+1. **（上一輪 minor 1 的 `STATUS.md` 部分，未修正）`STATUS.md` 第 157 行先寫 D，後寫機制暫不判定。**
+   - 原文：「D = Matched − Reversed = +0.226 [+0.123, +0.327]；……所以依事先寫定的規則，機制暫不判定」。
+   - 建議：句首先寫「依事先寫定的規則，c = 25 的機制暫不判定（低錯配一半的區間包含 0）」，再寫合併所有配對的 D，並註明這是用真實結局建立的人為對照。
+2. **（上一輪 minor 8，未修正）`STATUS.md` 第 155 行的「跨任務配對占 80.5%」不是 `main_table.csv` 的值。** 建議改成「同任務配對占 19.47%（`S-UNS-W-MEAN`）」。
+3. **（上一輪 minor 9，未修正）`docs/plan/PLAN_1223_V3.md` 第 9 節的變更紀錄仍是空的。** 建議由負責人加一行，附日期，指向 `audit/results/final_1223_v3/manifest.json` 的 `deviations_from_specification`。
+4. **（新）有兩個表格把 D 為正寫在「機制暫不判定」之前，兩者在同一格。**
+   - `audit/results/final_1223_v3/summary.md` 第 99 行（第 7 節的對照表）：「c = 25 合併值為正，低錯配一半無法區分，機制暫不判定」。
+   - `docs/experiments/README.md` 第 249 行（`B-c25-D` 的讀法欄）：「合併值為正；依事先寫定的規則，機制暫不判定（人為對照）」。
+   - 表中的值：`B-c25-D` 的讀法是 `positive`，`B-c25-LOWMIS-D` 是 `cannot be distinguished`。數字本身沒有錯；問題在順序，因為規則 5 要求 B 的「暫不判定」寫在任何描述之前。
+   - 這兩格前後的段落都已先寫暫不判定，所以列為 minor。
+   - 建議改成「機制暫不判定（低錯配一半無法區分）；合併值為正（人為對照）」與「依事先寫定的規則，機制暫不判定；合併值為正（人為對照）」。
+
+## R2-7. 完整性
+
+- `git diff --name-status 7d653bc..HEAD`：共 108 個檔案。
+  - 新增 104 個，都在下列位置：`audit/results/final_1223_v3/`（77 個）、`audit/scripts/v3_safe_*.py`（3 個）、`complementarity/scripts/v3_*.py`（6 個）、`complementarity/src/comp/v3*.py`（3 個）、`complementarity/tools/fetch_v3.sh`、`docs/experiments/05_audit/`（8 個）、`docs/experiments/10_final_v3/`（5 個）與 `docs/plan/PLAN_1223_V3.md`。
+  - 修改 4 個，只有允許修改的 `README.md`、`complementarity/README.md`、`docs/experiments/README.md` 與 `docs/progress/STATUS.md`，刪除的行數合計 7 行。
+  - 沒有改到先前的結果檔、報告、海報或其他文件。
+- 洩漏檢查：
+  - 用私人的樣式檔掃描這 108 個檔案（9 個樣式，這裡不列出）。gzip 檔先解壓，PDF / PNG 用 strings 取出文字。沒有任何符合的項目。
+  - 另外以通用樣式檢查絕對路徑、e-mail 與 GPU UUID。符合的只有 `<audit root>/data/safe/…` 這類相對於占位符的路徑，以及程式註解中的套件內路徑，都不是私人資訊。
+  - 沒有檔案超過 3 MB。
+- 本機 HEAD 與 `origin/main` 都是 `3646a15`，工作目錄乾淨。mirror 的 HEAD 也是 `3646a15`，而且乾淨。
+
+## R2-8. 依據
+
+- 我寫的程式（都在 session 暫存目錄）：
+  - `final_r2/run.sh`、`final_r2/run2.sh`：全新 clone、重跑、逐位元比較、單元測試、圖 1、`--check-docs`。
+  - `final_r2/trace2.py`：30 列的追溯。
+  - `final_r2/raw6b.py`：從原始分數重算 6 列。
+  - `idcheck.py`：檢查 id 與數字是否對應。
+- server 上的輸出在 `$COMP_WORK/audit_tmp/v3_final/r2/`：`clone/`、`run1.log`、`run2.log`、`tests.log`、`fig1/`、`cd1.log`、`cd2.log`、`raw6b.log`。
+- 時間（台北時間）：2026-12-17 18:29–18:40。
