@@ -1,0 +1,48 @@
+# 第三階段（v3）結果索引
+
+**地位：探索性（exploratory）。** v3 的分析在看過第一、二階段的結果之後才提出，重用同一批 rollout 與已儲存的分數；規則寫在 [`docs/plan/PLAN_1223_V3.md`](../../plan/PLAN_1223_V3.md)（2026-12-17 15:54 寫定，早於任何 v3 數字）。第一階段兩個預先約定的主要結果與先前所有的結果檔都沒有更動。唯一的正式結果表是 [`main_table.csv`](../../../audit/results/final_1223_v3/main_table.csv)；下文的數字都由 [`v3_summary.py`](../../../complementarity/scripts/v3_summary.py) 從該表的列寫出（反引號中是列的 id），格式是 0–1 尺度的值 [95% CI]。完整的繁中摘要、圖說與「可以說／不可以說」在 [`summary.md`](../../../audit/results/final_1223_v3/summary.md)。
+
+## 三個問題與結果
+
+**RQ1：評估方式如何影響方法排名？**（項目 S；π0-FAST，SAFE 公開的 LIBERO-10 rollout，三個 SAFE split 平均，Δ = SAFE-LSTM − STAC-Single）在本專案的重現中，兩個方法的名次對配對方式敏感。Unseen 任務的 Pooled Δ 是 +0.062 [+0.027, +0.104]（`S-UNS-POOL-MEAN`），同任務 Δ 是 −0.141 [−0.234, −0.030]（`S-UNS-SAME-MEAN`，rollout 重抽、任務固定）；把任務也當成樣本的既有區間是 [−0.248, +0.064]，無法區分（`S-UNS-SAME-MEAN-TASKBOOT`）。負值主要來自 SAFE task 5：它占 split 1 的 Unseen 同任務配對的 92.72%（`S-UNS-T5-SHARE-S1`），每個 split 拿掉它之後同任務 Δ 是 +0.056（`S-UNS-SAME-LOTO-T5`）。Seen 的同任務 Δ 是 +0.010 [−0.090, +0.109]，無法區分（`S-SEEN-SAME-MEAN`）。Pooled 與同任務之間是會計恆等式，不是 Task Prior 的因果占比。STAC-Single 與 SAFE 論文的差距（Unseen 0.775 對 0.812）已找到原因：論文用逐次分數的 running mean（`S-STAC-RAW-UNS`、`S-STAC-RMEAN-UNS`、`S-STAC-PAPER-UNS`）。
+
+**RQ2：換掉當次的分數，排序還剩多少？**（項目 A；SmolVLA × LIBERO-10，LSTM 監控器 M4 = A + P、M6 = + V₀、M7 = + V₀ + Vₜ；同任務、同測試折、不同起點的失敗 × 成功；c = 13 是 26,062 對 / 480 個場景 / 10 個任務）R = Own − Peer 是把一次執行的分數換成同一起點其他執行的分數時的損失。c = 13 時三個監控器的 R 都為正：M4 +0.034 [+0.021, +0.049]、M6 +0.015 [+0.008, +0.024]、M7 +0.019 [+0.010, +0.030]（`A-c13-R-M4`、`A-c13-R-M6`、`A-c13-R-M7`）；c = 25（15,466 對）也都為正。主要對比 K = R(M7) − R(M4) 在 c = 13 是 −0.015 [−0.025, −0.006]，為負（`A-c13-K`），c = 25 是 −0.015 [−0.031, +0.000]，無法區分（`A-c25-K`）。K 不是視覺增益；負的 K 只描述，不轉成機制。c = 25 符合規格解讀表第 2 列：「當次執行的分數有價值，但不能把它歸因於額外的影像」。時點差（R(M4) 的 c25 − c13 是 +0.040 [+0.021, +0.060]，`A-CUT-R-M4-DIFF`）不是事先指定的分析。
+
+**RQ3：外來畫面的成敗方向會改變排序嗎？**（項目 B；SmolVLA 的 M7，只換第 1 到 c − 1 次呼叫的當前影像；至少兩成兩敗的起點，c = 25 是 510 對 / 73 個場景 / 9 個任務）D = Matched − Reversed 是合併所有配對後的值：c = 25 是 +0.226 [+0.123, +0.327]（`B-c25-D`）；逐對則是 296 對為正、90 對為 0、124 對為負（`B-c25-D-NPAIRS-POS`、`B-c25-D-NPAIRS-ZERO`、`B-c25-D-NPAIRS-NEG`）。Reversed 的錯配也比較大（動作距離差 +0.145 [+0.080, +0.222]，`B-c25-MIS-A-DIFF`）；只保留低錯配的一半時，D 是 +0.093 [−0.035, +0.205]，區間包含 0（`B-c25-LOWMIS-D`）。依事先寫定的規則，c = 25 的機制**暫不判定**，「動作與本體狀態錯配程度不同」列為替代解釋；c = 13 的 D 是 +0.046 [−0.023, +0.115]，無法區分（`B-c13-D`）。Matched 與 Reversed 用真實結局建立，不能部署，不作因果說法。加影像是否更好只由自然輸入的 M7 − M4 回答：within-scene 在 c = 13 是 −0.017 [−0.054, +0.021]、c = 25 是 −0.031 [−0.077, +0.013]，都沒有確立（`N-A-13-wi-M7mM4`、`N-A-25-wi-M7mM4`）。
+
+## 該用哪個比較（規格第 7 節）
+
+| 問題 | 正確的比較 | 解讀界線 |
+|---|---|---|
+| 換掉當次的分數有損失嗎？ | A：R = Own − Peer | 排序對當次執行的依賴，可能來自多種輸入 |
+| 有影像的監控器更依賴當次執行嗎？ | A：K = R(M7) − R(M4) | 也可能是 M7 的 Peer 較低，要看絕對值 |
+| 外來畫面的成敗方向會改變排序嗎？ | B：D = Matched − Reversed | 診斷模型行為，要與錯配檢查一起看 |
+| 實際使用時加影像更好嗎？ | 自然輸入的 M7 − M4；M7 − M6 作補充 | 最重要的實用對照，不能用 K、D 或換圖後的降幅代替 |
+
+A 與 B 的母體不同（A：同任務、不同起點，保留全成或全敗的場景；B：至少兩成兩敗的同一起點內），兩者不相減、不相加，也不解讀成幾種資訊的百分比。
+
+## 文件
+
+| 項目 | 文件 | 獨立查核 |
+|---|---|---|
+| Y1 鎖定資料與基準 | [`foundation.md`](foundation.md) | [`v3_foundation.md`](../05_audit/v3_foundation.md)：通過 |
+| Y2 S：SAFE 與 STAC-Single | [`rq1_safe.md`](rq1_safe.md) | [`v3_safe.md`](../05_audit/v3_safe.md)：通過（4 個 minor 已修正） |
+| Y3 A：Cross-seed Score Replacement | [`rq2_score_replacement.md`](rq2_score_replacement.md) | [`v3_a.md`](../05_audit/v3_a.md)：第一輪 1 個 major（時點差的說法），修正後通過 |
+| Y4 B：Outcome-controlled Visual Swap | [`rq3_visual_swap.md`](rq3_visual_swap.md) | [`v3_b.md`](../05_audit/v3_b.md)：第一輪 1 個 major（「510 對的 D 都為正」的說法），修正後通過 |
+| Y1–Y4 的 minor 修正 | — | [`v3_fixes.md`](../05_audit/v3_fixes.md)：通過 |
+| Y5 整合 | [`summary.md`](../../../audit/results/final_1223_v3/summary.md) | 待查核 |
+
+## 結果檔與圖
+
+- [`main_table.csv`](../../../audit/results/final_1223_v3/main_table.csv)：唯一的正式結果表，S、A、B、N（第一、二階段的自然輸入對照）、P（驗收）五個區塊。
+- [`summary_values.json`](../../../audit/results/final_1223_v3/summary_values.json)、[`checks.md`](../../../audit/results/final_1223_v3/checks.md)、[`manifest.json`](../../../audit/results/final_1223_v3/manifest.json)。
+- 各項目的結果：[`foundation/`](../../../audit/results/final_1223_v3/foundation/)、[`safe/`](../../../audit/results/final_1223_v3/safe/)、[`safe_by_task.csv`](../../../audit/results/final_1223_v3/safe_by_task.csv)、[`A/`](../../../audit/results/final_1223_v3/A/)、[`B/`](../../../audit/results/final_1223_v3/B/)。
+- 圖 1 [`fig1_safe_pairing.pdf`](../../../audit/results/final_1223_v3/figures/fig1_safe_pairing.pdf)（RQ1 的配對分解）、圖 2 [`fig2_score_replacement.pdf`](../../../audit/results/final_1223_v3/figures/fig2_score_replacement.pdf)（RQ2 的分數替換）、圖 3 [`fig3_visual_evidence.pdf`](../../../audit/results/final_1223_v3/figures/fig3_visual_evidence.pdf)（RQ3 的自然輸入與 B）；PNG 版在同一個資料夾，圖說在 `summary.md` 第 5 節。
+
+## 還沒有回答的事
+
+- 加影像是否讓監控器更好：自然輸入的 M7 − M4 在 SmolVLA 的兩個時點都無法區分，π0.5 在 c = 50 為負（−0.110 [−0.192, −0.023]，`N-F-50-M7mM4`）。v3 沒有新的證據改變這一點。
+- B 的機制：c = 25 的 D 能否在錯配相當的情況下仍為正，目前的低錯配一半樣本（327 對 / 56 個場景）不足以判定；B 也無法在 π0.5 上做，因為每個起點只有 3 次重複（`P-PI05-B-SCENES` = 0）。
+- RQ1 是否推廣到其他任務組合：任務層級的區間包含 0，結果依賴 SAFE task 5。
+- 第二階段的 One-Update 仍是「暫不判定」（`N-D-main`）。
+- Y5 的獨立查核，以及報告與海報的更新（Y6）。
