@@ -57,7 +57,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{abstract}
 A robot failure monitor's score can be high because the task often fails, because the initial scene is hard, or because this run goes wrong. We ask what multimodal monitors add for the last, using SmolVLA rollouts on LIBERO with each initial scene repeated five or six times (AUROC in points; 50 is chance).
-RQ1: over nine published cells, ActProbe's mean lead over a training-free score is $+9.2$ on pooled pairs, which are mostly cross-task, and $-0.0$ among same-task rollouts still running; on SAFE's unseen tasks SAFE-LSTM minus STAC-Single is \V{S-UNS-POOL-MEAN} pooled and \V{S-UNS-SAME-MEAN} same-task (negative with the tasks fixed; the task-level interval contains zero), mostly from one task. In this reproduction the ranking of SAFE-LSTM and STAC-Single is sensitive to the pairing.
+RQ1: over nine published cells, ActProbe's mean lead over a training-free score is $+9.2$ on pooled pairs, which are mostly cross-task, and $-0.0$ among same-task rollouts still running; on SAFE's unseen tasks SAFE-LSTM minus STAC-Single is \V{S-UNS-POOL-MEAN} pooled and \V{S-UNS-SAME-MEAN} same-task (negative with the tasks fixed; the task-level interval, not pre-specified, contains zero), mostly from one task. In this reproduction the ranking of SAFE-LSTM and STAC-Single is sensitive to the pairing.
 RQ2: two detectors err on different rollouts within a scene, yet in the first quarter the fusion gain is limited (below 3 points; pre-registered, \V{N-G-dfusion}). Replacing a run's score by those of other runs of its initial state costs a monitor without images \V{A-c13-R-M4} and \V{A-c25-R-M4} (first quarter, mid-episode); one with images is not shown to lose more.
 RQ3: with natural inputs the full multimodal monitor is not established above the one without images (\V{N-A-13-wi-M7mM4}, \V{N-A-25-wi-M7mM4}), yet swapping its frames changes it by \V{N-G-swap-25} at mid-episode. Whether the donor run's outcome matters is not judged (rule fixed in advance): $D$, same- minus opposite-outcome donor frames, is \Vci{B-c25-LOWMIS-D} in the low-mismatch half, and opposite-outcome donors mismatch more; pooled, $D$ is \V{B-c25-D}, an artificial contrast built with the true outcomes and not a deployable score.
 The first-quarter fusion and vision tests and the random swap were pre-registered; the rest is exploratory, on the same rollouts. Sensitivity to images is not the same as predictive gain from images.
@@ -231,6 +231,9 @@ We apply the reading table of the specification (App.~\ref{app:rules}) mechanica
 Three limits apply. Other runs of an initial state share the scene and the structure of common noise seeds, so a positive $R$ does not mean that the monitor sees the failure; it may also come from the random actions of the first calls. $K$ is never a visual gain or loss. A difference between the cutoffs was not pre-specified (App.~\ref{app:v3}).
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Column break: the heading of Sec. 5 does not fit under the end of Sec. 4, and without the break
+% LaTeX stretches the white space into the middle of the column. Remove it if the text above changes.
+\newpage
 \section{RQ3: outcome cues in images and predictive value}
 \label{sec:rq3}
 
@@ -595,7 +598,7 @@ A rule with no detector is a strong decision baseline. Refusing the hardest task
 Published rollouts contain every initial scene once. Then run-level evidence and scene difficulty cannot be told apart. We separated them by rolling out policies several times from the same simulator state with different noise seeds.
 
 \paragraph{Data.}
-12{,}500 rollouts of SmolVLA~\cite{smolvla} on LIBERO: two noise seeds per initial state on 40 tasks; five to six on the 500 scenes of the ten long-horizon tasks; 2{,}500 with every object displaced by a set distance and 1{,}000 replicates of scenes displaced by 3\,mm; 1{,}500 with image noise; 1{,}500 with a shorter re-planning interval. In addition, 1{,}500 rollouts each of \pioh{} and of a weak \pio{} checkpoint on the same 500 scenes.
+12{,}500 rollouts of SmolVLA~\cite{smolvla} on LIBERO: two noise seeds per initial state on 40 tasks; five to six on the 500 scenes of the ten long-horizon tasks; 2{,}500 with every object displaced by a set distance and 1{,}000 replicates of scenes displaced by 3\,mm; 1{,}500 with image noise; 1{,}500 with a shorter re-planning interval. In addition, 1{,}500 rollouts each of \pioh{} and of a weak \pio{} checkpoint on the same 500 scenes: 15{,}500 own rollouts in total.
 
 \paragraph{The scene inflates the same-task metric.}
 Table~\ref{tab:scene} compares all same-task pairs with pairs from one scene. For STAC-Single the AUROC falls from 70.9 to \V{P2:G-stac-13} in the first quarter of the episode and from 84.3 to \V{P2:G-stac-25} at its middle. Over five detectors, 46--59\,\% of the above-chance part disappears in the first quarter and 19--26\,\% at mid-episode. Failures of scenes that always fail are separated at 80, failures of scenes with both outcomes at 65: the scores partly read how hard the scene is. Inside a scene, no learned probe is above the training-free score (ActProbe $-1.5$ / $-1.5$; SAFE-LSTM $-2.9$ / $-6.1$, the latter with an interval that excludes zero).

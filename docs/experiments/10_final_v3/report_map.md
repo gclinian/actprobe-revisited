@@ -26,7 +26,7 @@
 ## 2. 刪除或實質改寫的舊句子
 
 1. 舊 205 行：「One caveat: our STAC-Single is 83.7 / 77.5 where SAFE publishes 85.46 / 81.16; we could not find the cause.」→ 改為說明 v3 找到原因（SAFE 程式的表格選用每次呼叫分數的 running mean，可重現 85.5 / 81.2），並標明「Found in v3」。理由：任務規定；依據 `rq1_safe.md` 第 11 行與巨集 `S-STAC-RMEAN-*`。數字 83.7 / 77.5 改由巨集 `S-STAC-RAW-SEEN/UNS` 輸出，值不變。
-2. 舊摘要 (3)：「With 15{,}500 own rollouts in replicated scenes, we show that about half of the remaining same-task signal early in an episode is the difficulty of the scene, which is fixed before the robot moves.」→ 刪除。理由：新摘要改以 RQ 為主軸；內容由 App. D 的「46--59 % ... in the first quarter」承接（數字未改）。
+2. 舊摘要 (3)：「With 15{,}500 own rollouts in replicated scenes, we show that about half of the remaining same-task signal early in an episode is the difficulty of the scene, which is fixed before the robot moves.」→ 刪除。理由：新摘要改以 RQ 為主軸；內容由 App. D 的「46--59 % ... in the first quarter」承接（數字未改）。總數 15,500 原本只出現在舊摘要；最後一輪檢查後補回 App. D 的 Data 段（見第 8 節）。
 3. 舊摘要 (4)、(5)（LEVELS、WAM）→ 刪除於摘要。理由：這兩項不屬於 v3 的三個研究問題，完整內容在 App. E、H。
 4. 舊摘要 (7)：「(within a scene: SmolVLA $-6.4$ points, \pioh{} $-18.8$)」→ 摘要中刪除。理由：篇幅；同樣的量在新 §5.1、§5.4 以巨集輸出（`N-A-25-wi-M6mM4`、`N-F-50-M6mM4`）。
 5. 舊引言「The paper reports state-of-the-art early-detection ROC-AUC on four policies.」→ 移到 App. C 開頭，句子不變（描述論文自己的說法）。
@@ -111,7 +111,7 @@
 | References | 8 | 1 頁 | — |
 | 附錄 A–I | 9–19 | 約 10.5 頁 | 目標 ≤ 9 |
 
-AI 聲明在第 8 頁左欄結束；References 從第 8 頁右欄開始；全文 19 頁。主文各節起始頁：§1 1、§2 2、§3 3（右欄）、§4 4（左欄）、§5 5（5.3 在 6、5.4 與 5.5 在 7）、§6 7。附錄起始頁：A 9、B 10、C 10、D 11、E 13、F 13、G 15、H 17、I 17。附錄約 10.5 頁，仍高於「目標 ≤ 9」；縮減需刪去舊報告的表格，與「舊內容不遺失」衝突，故保留。
+（以下是第一次建置時的位置。目前版本的位置見第 8 節。）AI 聲明在第 8 頁左欄結束；References 從第 8 頁右欄開始；全文 19 頁。主文各節起始頁：§1 1、§2 2、§3 3（右欄）、§4 4（左欄）、§5 5（5.3 在 6、5.4 與 5.5 在 7）、§6 7。附錄起始頁：A 9、B 10、C 10、D 11、E 13、F 13、G 15、H 17、I 17。附錄約 10.5 頁，仍高於「目標 ≤ 9」；縮減需刪去舊報告的表格，與「舊內容不遺失」衝突，故保留。
 
 
 ## 6. 驗證後修正紀錄（2026-12-17）
@@ -152,7 +152,7 @@ AI 聲明在第 8 頁左欄結束；References 從第 8 頁右欄開始；全文
 
 ## 7. 第二輪查核後的潤飾（2026-12-17 19:54，主流程）
 
-兩位查核者在第二輪都判定通過，只留下小問題。以下是對 `docs/report/main.tex` 的處理；沒有任何數字改變，新出現的數字都由巨集印出。
+兩位查核者在第二輪都判定通過，只留下小問題。以下是對 `docs/report/main.tex` 的處理；沒有任何數字改變；新出現的表格數字都由巨集印出，§3 補回的 −3.6 照抄舊報告第 191 行。
 
 | 位置 | 改動 | 原因 |
 |---|---|---|
@@ -177,3 +177,21 @@ AI 聲明在第 8 頁左欄結束；References 從第 8 頁右欄開始；全文
 
 重建後共 19 頁；「Statement on AI assistance」在第 8 頁結束，References 從第 8 頁開始；log 沒有 overfull 與未定義的引用。
 
+## 8. 最後一輪檢查後的修正（2026-12-17 20:04，主流程）
+
+`docs/experiments/05_audit/v3_y6_final.md` 檢查了第 7 節的修改與完整性，兩部分都通過，共 9 個小問題。處理如下。這些修正之後沒有再請另一個 agent 複核；我自己重建、比對了各頁文字並看過改動的頁面。
+
+| 位置 | 改動 | 原因 |
+|---|---|---|
+| 摘要 RQ1 | 「the task-level interval contains zero」改為「the task-level interval, not pre-specified, contains zero」 | 任務層級的區間不是事先指定的，摘要也要標明 |
+| 第 5 節標題前 | 加一個強制換欄（`\newpage`，附註解） | 第 4 節結尾下方放不下第 5 節的標題，LaTeX 把空白撐在第 5 頁左欄中間。換欄後空白在欄底；其餘 18 頁的文字不變 |
+| 附錄 D 的 Data 段 | 句尾加「15,500 own rollouts in total」 | 舊摘要的這個總數在改寫後消失；12,500 + 1,500 + 1,500 = 15,500 |
+
+第 2 部分的補充（舊附錄文字中沒有逐條列出的改動）：
+
+- 表 `tab:p2pairing` 的表說加了「(not the $D$ of analysis B)」，避免與分析 B 的 D 混淆。
+- 附錄各節的標題依新結構改寫（見第 1 部分）；部分浮動體的位置參數由 `[t]` 改為 `[h]`。
+
+第 4 部分的補充：第 7 節在 §4 新增兩個 id，`A-c25-OWN7m4` 與 `A-c25-PEER7m4`（已由 `v3_y6_final.md` 重算）。目前 `main.tex` 共 643 處巨集呼叫、379 個 id。
+
+目前版本的頁面位置：全文 19 頁；§1 在第 1 頁、§2 第 2 頁、§3 第 3 頁、§4 第 4 頁、§5 第 5 頁（5.3 在第 6 頁，5.4 與 5.5 在第 7 頁）、§6 第 8 頁。AI 聲明從第 8 頁左欄開始，在右欄上方結束；References 接在其後，從第 8 頁右欄開始。附錄起始頁：A 9、B 9、C 10、D 12、E 13、F 13、G 15、H 17、I 17。log 沒有 overfull 與未定義的引用。

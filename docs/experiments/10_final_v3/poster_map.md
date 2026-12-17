@@ -95,3 +95,10 @@ RQ3：N-A-13-wi-M7mM4、N-A-25-wi-M7mM4、N-G-dvision、N-G-swap-25、N-G-swap-1
 
 沒有處理：RQ1、RQ2 的圖內文字在 A0 上約 14–16 pt，近看可讀但偏小。
 
+## 8. 最後一輪檢查後的修正（2026-12-17 20:04，主流程）
+
+依 `docs/experiments/05_audit/v3_y6_final.md` 的兩個小問題修正；數字沒有改變。這些修正之後沒有再請另一個 agent 複核；我自己重建並看過 RQ1、RQ2 兩個區塊。
+
+- RQ2 第一點：改為「STAC-Single drops from 70.9 over all same-task pairs to 60.7 within a scene (first quarter)」。70.9 是全部同任務配對的值，不是同場景內的值；第 7 節的寫法把兩個數字都說成同場景內。
+- RQ1 左邊的大數字說明：改為「ActProbe's mean lead over a training-free score, nine cells: pooled → same task, still running (earlier audit)」，與報告摘要的限定語一致。
+- RQ1 第一點縮短（「of split 1's same-task pairs; without task 5, Δ is ...」），讓多出的一行說明不會使區塊溢出。

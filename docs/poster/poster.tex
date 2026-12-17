@@ -96,12 +96,12 @@
 \posterbox[title={RQ1\quad Which pairs are compared changes the ranking}]
   {name=rq1,column=1,span=3,row=9,rowspan=16.5}{\body\raggedright
   \piof, SAFE's released LIBERO-10 rollouts and 3 splits. \textbf{Pooled}: all failure--success pairs; \textbf{same-task}: both runs of one task.\par\vspace{2mm}
-  \begin{minipage}[t]{0.47\linewidth}\stat{+9.2 → −0.0}{ActProbe's lead over a training-free score: pooled → same task (earlier audit)}\end{minipage}\hfill
+  \begin{minipage}[t]{0.47\linewidth}\stat{+9.2 → −0.0}{ActProbe's mean lead over a training-free score, nine cells: pooled → same task, still running (earlier audit)}\end{minipage}\hfill
   \begin{minipage}[t]{0.47\linewidth}\stat{\Vt{S-UNS-POOL-MEAN} → \Vt{S-UNS-SAME-MEAN}}{Δ = SAFE-LSTM − STAC-Single, unseen tasks: pooled → same task}\end{minipage}\par\vspace{3mm}
   \centering\includegraphics[width=\linewidth]{fig/fig_v3_safe.pdf}\par\vspace{1mm}
   \raggedright\figcap{(a) seen, (b) unseen tasks: Δ per SAFE split and mean, 95\,\% intervals (rollouts resampled, tasks fixed). Pooled / same-task pairs of splits 0, 1, 2: seen \Vnp{S-SEEN-POOL-S0} / \Vnp{S-SEEN-SAME-S0}, \Vnp{S-SEEN-POOL-S1} / \Vnp{S-SEEN-SAME-S1}, \Vnp{S-SEEN-POOL-S2} / \Vnp{S-SEEN-SAME-S2}; unseen \Vnp{S-UNS-POOL-S0} / \Vnp{S-UNS-SAME-S0}, \Vnp{S-UNS-POOL-S1} / \Vnp{S-UNS-SAME-S1}, \Vnp{S-UNS-POOL-S2} / \Vnp{S-UNS-SAME-S2}. (c) tasks behind the unseen same-task pairs.}
   \begin{itemize}[itemsep=1mm]
-    \item The negative unseen same-task Δ comes mostly from \textbf{one task}: SAFE task 5 is \V{S-UNS-T5-SHARE-S1} of the same-task pairs of split 1; left out of every split, Δ is \V{S-UNS-SAME-LOTO-T5} (point estimate only). The data cannot say why.
+    \item The negative unseen same-task Δ comes mostly from \textbf{one task}: SAFE task 5 is \V{S-UNS-T5-SHARE-S1} of split 1's same-task pairs; without task 5, Δ is \V{S-UNS-SAME-LOTO-T5} (point estimate only). The data cannot say why.
     \item \textbf{Two intervals, two questions.} Rollouts resampled, tasks fixed: \Vci{S-UNS-SAME-MEAN}, negative. Tasks resampled too (not pre-specified, descriptive): \Vci{S-UNS-SAME-MEAN-TASKBOOT}, contains zero.
     \item Δ\textsubscript{pool} = $w$\,Δ\textsubscript{same} + (1 − $w$)\,Δ\textsubscript{cross} ($w$: share of same-task pairs) is an accounting identity, not a causal share of a task prior.
   \end{itemize}
@@ -115,7 +115,7 @@
 \posterbox[title={RQ2\quad What carries over to another run of the same start?}]
   {name=rq2,column=4,span=3,row=9,rowspan=16.5}{\body\raggedright
   \begin{itemize}[topsep=0mm,itemsep=1mm]
-    \item \textbf{The scene inflates the same-task metric:} within a scene, STAC-Single drops 70.9 → \V{P2:G-stac-13} (first quarter); about half of the early same-task signal is the difficulty of the scene (46--59\,\%).
+    \item \textbf{The scene inflates the same-task metric:} STAC-Single drops from 70.9 over all same-task pairs to \V{P2:G-stac-13} within a scene (first quarter); about half of the early same-task signal is scene difficulty (46--59\,\%).
     \item \textbf{STAC-Single and SAFE-LSTM disagree on 38.6\,\% of pairs} (two seeds of SAFE-LSTM: 29.4\,\%), but their errors are positively correlated. Pre-registered ΔFusion = \Vci{N-G-dfusion}: \verdict{gain is limited (below δ)}, first quarter, δ = 3 points.
   \end{itemize}\vspace{1mm}
   {\fontsize{30}{36}\selectfont\bfseries\color{accent}Analysis A: replace the score of a run\quad}\status{exploratory}\par\vspace{2mm}
