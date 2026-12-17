@@ -37,6 +37,11 @@
 10. 舊 App. A.1 中「G.2--G.4」原為「A.2--A.4」，「Sec. 7」改為 App. F：只是交叉引用。
 11. 新版主文 §3 的 ActProbe 段把舊 58 行「a lookup table of per-task failure rates is within 3.6 points of ActProbe in four of five settings」與舊 181、191 行的句子合併；數字與限定詞未改。
 
+12. 舊 §7 的「Follow-up: vision beyond actions (exploratory).」整段（舊 381–386 行）與 Reading 段末句「The follow-up does not change this reading: ...」（舊 390 行）：上一版 v3 草稿在 App. F 漏掉；**本次修正已恢復**於 App. F，文字不變，數字改由與舊值相同的巨集輸出（`P2:A-25-wi-M6mM4` −6.4、`P2:A-25-wi-M7mM6` +3.3、`P2:D-main` +0.3、`P2:F-50-M6mM4` −18.8、`P2:A-13-wi-M7mM4` −1.7、`P2:A-25-wi-M7mM4` −3.1）。同一內容也摘要於新 §5.1、§5.4 與 App. G。
+13. 舊引言第一段「Vision-language-action (VLA) policies fail in ways that are hard to foresee. A runtime failure detector watches a rollout and raises an alarm before the failure, so that a supervisor can stop, retry or ask for help.」（舊 72 行）→ 刪除。理由：新引言以抓杯子的例子開頭；監測器的用途由新 §1 第二段與 App. C 承接。
+14. 舊引言「A pooled ROC-AUC compares every failed rollout with every successful one. Most of these pairs come from different tasks, and tasks differ widely in failure rate (Fig.~\ref{fig:levels}). A score that only encodes ``this task is hard'' ranks most pairs correctly without looking at the rollout.」（舊 77 行前三句）→ 刪除。理由：同一論點由新 §2 Pairings（eq. identity）、新 §3 ActProbe 段（84–97 %）與 App. C 開頭的圖 fig15 承接。
+15. 舊建議 (2)「a same-task metric on rollouts that are still running, with task-level intervals」：上一版 v3 草稿把限定詞「on rollouts that are still running, with task-level intervals」刪掉；**本次修正已恢復**於新建議 (1)。
+
 舊版的其餘句子都在附錄中逐字保留，只改交叉引用、段首與時態（例如 App. D 的「We separate them」改為「We separated them」）。
 
 ## 3. 主文（摘要與第 1–6 節）中不經巨集輸出的數字
@@ -64,13 +69,18 @@
 | +1.6 [−0.2, +3.3]（§4） | 舊 349、367 行 |
 | 25 calls、RTX 3090（§5.1、§6） | 舊 359、454 行 |
 | Sec. 7（表 4 圖說：規格章節） | `docs/plan/PLAN_1223_V3.md` §7 |
+| task 8（圖 1 圖說：「task 8 fails in all rollouts」） | `rq1_safe.md` 第 58、60、64 行 |
+| 7 seen、3 unseen、29 to 104 calls（圖 1 圖說，修正時加入） | `rq1_safe.md` 第 16、19 行；main_table.csv `S-*` 列的 scoring 欄「per-task window T_task (29 to 104 calls)」 |
+| 130 / 250 environment steps（圖 2、圖 3 圖說，修正時加入） | 規格定義（同上 c = 13 / 25 列） |
+| 2,000 resamples（表 3 圖說，修正時加入） | 規格定義（同上） |
+| below 3 points（摘要，ΔFusion 的判讀） | 預註冊的 δ = 3（舊 335 行） |
 | 1, 2, 3（建議編號）、phase 1/2（各處） | 編號，不是結果 |
 
 主文其他所有結果數字都由 `v3_numbers.tex` 的巨集輸出。
 
 ## 4. 各節使用的巨集 id
 
-- **Abstract**（11 個）：`S-UNS-POOL-MEAN`, `S-UNS-SAME-MEAN`, `N-G-dfusion`, `A-c13-R-M4`, `A-c25-R-M4`, `A-c13-K`, `N-A-13-wi-M7mM4`, `N-A-25-wi-M7mM4`, `N-G-swap-25`, `B-c25-LOWMIS-D`, `B-c25-D`
+- **Abstract**（10 個）：`S-UNS-POOL-MEAN`, `S-UNS-SAME-MEAN`, `N-G-dfusion`, `A-c13-R-M4`, `A-c25-R-M4`, `N-A-13-wi-M7mM4`, `N-A-25-wi-M7mM4`, `N-G-swap-25`, `B-c25-LOWMIS-D`, `B-c25-D`
 - **Introduction**（2 個）：`N-A-25-wi-M7mM4`, `N-G-swap-25`
 - **Study design**（0 個）：
 - **RQ1: the evaluation changes the ranking**（35 個）：`S-SEEN-POOL-S0`, `S-SEEN-POOL-S1`, `S-SEEN-POOL-S2`, `S-SEEN-SAME-S0`, `S-SEEN-SAME-S1`, `S-SEEN-SAME-S2`, `S-UNS-POOL-S0`, `S-UNS-POOL-S1`, `S-UNS-POOL-S2`, `S-UNS-SAME-S0`, `S-UNS-SAME-S1`, `S-UNS-SAME-S2`, `S-SEEN-POOL-MEAN`, `S-SEEN-SAME-MEAN`, `S-SEEN-CROSS-MEAN`, `S-SEEN-W-MEAN`, `S-UNS-POOL-MEAN`, `S-UNS-SAME-MEAN`, `S-UNS-CROSS-MEAN`, `S-UNS-W-MEAN`, `P-S-IDENTITY-MAXRESID`, `S-UNS-T5-SHARE-S1`, `S-UNS-SAME-LOTO-T5`, `S-UNS-SAME-LOTO-MIN`, `S-UNS-SAME-LOTO-MAX`, `S-UNS-SAME-MEAN-TASKBOOT`, `S-UNS-MACRO-MEAN`, `S-UNS-F29-POOL-MEAN`, `S-UNS-F29-SAME-MEAN`, `S-STAC-RAW-SEEN`, `S-STAC-RAW-UNS`, `S-STAC-PAPER-SEEN`, `S-STAC-PAPER-UNS`, `S-STAC-RMEAN-SEEN`, `S-STAC-RMEAN-UNS`
@@ -82,7 +92,7 @@
 - **Evaluation audit: details**（4 個）：`S-STAC-RAW-SEEN`, `S-STAC-RAW-UNS`, `S-STAC-RMEAN-SEEN`, `S-STAC-RMEAN-UNS`
 - **Replicated scenes: details**（2 個）：`P2:G-stac-13`, `P2:G-stac-25`
 - **LEVELS: a factorised detector**（0 個）：
-- **Complementarity within a scene (pre-registered): details**（17 個）：`P2:G-dfusion`, `P2:G-swap-25`, `P2:G-stac-13`, `P2:G-stac-25`, `P2:A-13-wi-M4`, `P2:A-25-wi-M4`, `P2:A-13-wi-M6`, `P2:A-25-wi-M6`, `P2:A-13-wi-M7`, `P2:A-25-wi-M7`, `P2:G-dvision`, `P2:A-25-wi-M7mM6`, `P2:G-negctl`, `P2:G-swap-13`, `P2:G-cost-M4`, `P2:G-cost-M6`, `P2:G-cost-M7`
+- **Complementarity within a scene (pre-registered): details**（22 個；修正後加入 `P2:A-25-wi-M6mM4`, `P2:D-main`, `P2:F-50-M6mM4`, `P2:A-13-wi-M7mM4`, `P2:A-25-wi-M7mM4`，用於恢復的兩段舊文）：`P2:G-dfusion`, `P2:G-swap-25`, `P2:G-stac-13`, `P2:G-stac-25`, `P2:A-13-wi-M4`, `P2:A-25-wi-M4`, `P2:A-13-wi-M6`, `P2:A-25-wi-M6`, `P2:A-13-wi-M7`, `P2:A-25-wi-M7`, `P2:G-dvision`, `P2:A-25-wi-M7mM6`, `P2:G-negctl`, `P2:G-swap-13`, `P2:G-cost-M4`, `P2:G-cost-M6`, `P2:G-cost-M7`
 - **Vision beyond actions (exploratory follow-up)**（97 個）：`P2:A-13-wi-M4`, `P2:A-13-cr-M4`, `P2:A-13-st-M4`, `P2:A-25-wi-M4`, `P2:A-25-cr-M4`, `P2:A-25-st-M4`, `P2:A-13-wi-M6`, `P2:A-13-cr-M6`, `P2:A-25-wi-M6`, `P2:A-25-cr-M6`, `P2:A-13-wi-M7`, `P2:A-13-cr-M7`, `P2:A-25-wi-M7`, `P2:A-25-cr-M7`, `P2:A-13-wi-M6mM4`, `P2:A-13-cr-M6mM4`, `P2:A-25-wi-M6mM4`, `P2:A-25-cr-M6mM4`, `P2:A-13-wi-M7mM6`, `P2:A-13-cr-M7mM6`, `P2:A-25-wi-M7mM6`, `P2:A-25-cr-M7mM6`, `P2:A-13-wi-M7mM4`, `P2:A-13-cr-M7mM4`, `P2:A-25-wi-M7mM4`, `P2:A-25-cr-M7mM4`, `P2:A-13-D`, `P2:A-25-D`, `P2:A-13-Dr`, `P2:A-25-Dr`, `P2:B-log-3m2`, `P2:C-25-M4-valloss`, `P2:C-25-M6-valloss`, `P2:C-25-M7-valloss`, `P2:C-25-M4-bestepoch`, `P2:C-25-M6-bestepoch`, `P2:C-25-M7-bestepoch`, `P2:D-main`, `P2:D-13-main`, `P2:D-B7-ii`, `P2:D-B7-iii-diff`, `P2:D-B7-iii-uF`, `P2:D-B7-iii-uR`, `P2:D-25-uF`, `P2:D-25-uR`, `P2:D-diag-bern-uR-scene`, `P2:D-diag-bern-uF-scene`, `P2:D-diag-glob-uR-scene`, `P2:D-diag-glob-uF-scene`, `P2:D-diag-glob-uR-seed`, `P2:D-diag-glob-uF-seed`, `P2:D-25-M4cur`, `P2:D-25-uFmM4`, `P2:D-25-cr`, `P2:D-25-logloss`, `P2:D-cost-M4-cache`, `P2:D-cost-M4-live`, `P2:D-cost-M4-nenc`, `P2:D-cost-M6-cache`, `P2:D-cost-M6-live`, `P2:D-cost-M6-nenc`, `P2:D-cost-U-cache`, `P2:D-cost-U-live`, `P2:D-cost-U-nenc`, `P2:D-cost-M7-cache`, `P2:D-cost-M7-live`, `P2:D-cost-M7-nenc`, `P2:E-13-path`, `P2:E-25-path`, `P2:E-13-last5`, `P2:E-25-last5`, `P2:E-13-stac`, `P2:E-25-stac`, `P2:E-13-m4-rmax`, `P2:E-25-m4-rmax`, `P2:F-26-M4`, `P2:F-50-M4`, `P2:F-ctl-wt-M4`, `P2:F-ctl-wt-M6`, `P2:F-ctl-wt-M7`, `P2:F-ctl-wt-M7mM6`, `P2:F-ctl-wt-M6mM4`, `P2:F-26-M6mM4`, `P2:F-26-M7mM6`, `P2:F-26-M7mM4`, `P2:F-50-M6mM4`, `P2:F-50-M7mM4`, `P2:F-50-M7mM6`, `P2:F-share-26`, `P2:F-share-50`, `P2:F-loto-50-M6mM4-hi`, `P2:F-loto-50-M6mM4-range`, `P2:F-loto-50-M7mM4-hi`, `P2:F-loto-26-M6mM4-lo`, `P2:F-49-M7mM6`, `P2:F-LR-26-M7mM6`, `P2:F-49-M7mM4`
 - **ActProbe on world-action models**（0 個）：
 - **v3 analyses: populations, checks and sensitivities**（215 個）：`S-SEEN-POOL-S0`, `S-SEEN-SAME-S0`, `S-SEEN-CROSS-S0`, `S-SEEN-W-S0`, `S-SEEN-POOL-S1`, `S-SEEN-SAME-S1`, `S-SEEN-CROSS-S1`, `S-SEEN-W-S1`, `S-SEEN-POOL-S2`, `S-SEEN-SAME-S2`, `S-SEEN-CROSS-S2`, `S-SEEN-W-S2`, `S-SEEN-POOL-MEAN`, `S-SEEN-SAME-MEAN`, `S-SEEN-CROSS-MEAN`, `S-SEEN-W-MEAN`, `S-UNS-POOL-S0`, `S-UNS-SAME-S0`, `S-UNS-CROSS-S0`, `S-UNS-W-S0`, `S-UNS-POOL-S1`, `S-UNS-SAME-S1`, `S-UNS-CROSS-S1`, `S-UNS-W-S1`, `S-UNS-POOL-S2`, `S-UNS-SAME-S2`, `S-UNS-CROSS-S2`, `S-UNS-W-S2`, `S-UNS-POOL-MEAN`, `S-UNS-SAME-MEAN`, `S-UNS-CROSS-MEAN`, `S-UNS-W-MEAN`, `S-UNS-T5-S0`, `S-UNS-T5-SHARE-S0`, `S-UNS-T5-S1`, `S-UNS-T5-SHARE-S1`, `S-UNS-SAME-LOTO-T5`, `S-UNS-SAME-LOTO-MIN`, `S-UNS-SAME-LOTO-MAX`, `S-SEEN-SAME-LOTO-MIN`, `S-SEEN-SAME-LOTO-MAX`, `S-UNS-SAME-NOS1`, `S-SEEN-MACRO-MEAN`, `S-UNS-MACRO-MEAN`, `S-SEEN-F29-POOL-MEAN`, `S-SEEN-F29-SAME-MEAN`, `S-UNS-F29-POOL-MEAN`, `S-UNS-F29-SAME-MEAN`, `P-S-REPRO-MAXDIFF`, `S-RMEAN-SEEN-POOL-MEAN`, `S-RMEAN-SEEN-SAME-MEAN`, `S-RMEAN-UNS-POOL-MEAN`, `S-RMEAN-UNS-SAME-MEAN`, `S-RMEAN-UNS-CROSS-MEAN`, `A-c13-PAIRS-START`, `A-c25-PAIRS-START`, `A-c25-PAIRS-DROP-F`, `A-c25-PAIRS-DROP-S`, `A-c25-PAIRS-DROP-FS`, `A-c25-PAIRS-POP`, `A-c25-PAIRS-1DONOR-FAIL`, `A-c25-PAIRS-1DONOR-SUCCESS`, `P-A-ANCHOR-MAXDIFF`, `A-c13-PEER-M4`, `A-c13-R-M4`, `A-c25-PEER-M4`, `A-c25-R-M4`, `A-c13-PEER-M6`, `A-c13-R-M6`, `A-c25-PEER-M6`, `A-c25-R-M6`, `A-c13-PEER-M7`, `A-c13-R-M7`, `A-c25-PEER-M7`, `A-c25-R-M7`, `A-c13-PEER-SAFE`, `A-c13-R-SAFE`, `A-c25-PEER-SAFE`, `A-c25-R-SAFE`, `A-c13-PEER-STAC`, `A-c13-R-STAC`, `A-c25-PEER-STAC`, `A-c25-R-STAC`, `A-c13-R7mR6`, `A-c25-R7mR6`, `A-c13-R6mR4`, `A-c25-R6mR4`, `A-c13-OWN7m6`, `A-c25-OWN7m6`, `A-c1-R-M4`, `A-c1-R-M6`, `A-c1-R-M7`, `A-c13-K`, `A-c25-K`, `A-c13-K-ALLELIG`, `A-c25-K-ALLELIG`, `A-c13-K-NS02345`, `A-c25-K-NS02345`, `A-c13-K-SAMENS`, `A-c25-K-SAMENS`, `A-c13-K-DIFFNS`, `A-c25-K-DIFFNS`, `A-c13-K-TS0`, `A-c25-K-TS0`, `A-c13-K-TS1`, `A-c25-K-TS1`, `A-c13-K-TS2`, `A-c25-K-TS2`, `A-c13-K-SCENEEQ`, `A-c25-K-SCENEEQ`, `A-c13-K-TASKEQ`, `A-c25-K-TASKEQ`, `A-c13-K-LOTO-MIN`, `A-c13-K-LOTO-MAX`, `A-c25-K-LOTO-MIN`, `A-c25-K-LOTO-MAX`, `A-c13-PEERSEED-M4`, `A-c13-PEERSEED-M6`, `A-c13-PEERSEED-M7`, `A-c25-PEERSEED-M4`, `A-c25-PEERSEED-M6`, `A-c25-PEERSEED-M7`, `A-CUT-K-DIFF`, `A-CUT-R-M4-DIFF`, `A-CUT-R-M6-DIFF`, `A-CUT-R-M7-DIFF`, `B-c25-POP-SCENES`, `B-c25-POP-WI-SCENES`, `B-c25-POP-PAIRS`, `B-c25-POP-WI-PAIRS`, `B-c25-POP-TASKS`, `B-c25-POP-EXCLTASKS`, `B-c25-POP-QUADS`, `B-c25-POP-ORDERED`, `B-c25-POP-RUNS`, `B-c13-POP-SCENES`, `B-c13-POP-WI-SCENES`, `B-c13-POP-PAIRS`, `B-c13-POP-WI-PAIRS`, `B-c13-POP-TASKS`, `B-c13-POP-EXCLTASKS`, `B-c13-POP-QUADS`, `B-c13-POP-ORDERED`, `B-c13-POP-RUNS`, `P-B-REPRO-MAXDIFF`, `P-B-WIRING-MAXDIFF`, `B-c13-M6-D`, `B-c25-M6-D`, `B-c25-MIS-A-MATCH`, `B-c25-MIS-A-REV`, `B-c25-MIS-P-MATCH`, `B-c25-MIS-P-REV`, `B-c13-MIS-A-MATCH`, `B-c13-MIS-A-REV`, `B-c13-MIS-P-MATCH`, `B-c13-MIS-P-REV`, `B-c25-LOWMIS-QUADS`, `B-c25-LOWMIS-LOST-PAIRS`, `B-c25-LOWMIS-LOST-SCENES`, `B-c13-LOWMIS-QUADS`, `B-c13-LOWMIS-LOST-PAIRS`, `B-c13-LOWMIS-LOST-SCENES`, `B-c25-LOWMIS-ORIG`, `B-c25-LOWMIS-MATCH`, `B-c25-LOWMIS-REV`, `B-c25-LOWMIS-MIS-A-DIFF`, `B-c25-LOWMIS-MIS-P-DIFF`, `B-c25-D`, `B-c13-D`, `B-c25-D-SCENEEQ`, `B-c13-D-SCENEEQ`, `B-c25-D-TASKEQ`, `B-c13-D-TASKEQ`, `B-c25-D-TS0`, `B-c13-D-TS0`, `B-c25-D-TS1`, `B-c13-D-TS1`, `B-c25-D-TS2`, `B-c13-D-TS2`, `B-c25-D-LOTO-MIN`, `B-c25-D-LOTO-MAX`, `B-c13-D-LOTO-MIN`, `B-c13-D-LOTO-MAX`, `B-c25-D-NPAIRS-POS`, `B-c25-D-NPAIRS-ZERO`, `B-c25-D-NPAIRS-NEG`, `B-c13-D-NPAIRS-POS`, `B-c13-D-NPAIRS-ZERO`, `B-c13-D-NPAIRS-NEG`, `B-c25-OmM`, `B-c13-OmM`, `B-c25-OmR`, `B-c13-OmR`, `B-c25-NAT-M7m6`, `B-c13-NAT-M7m6`, `B-c25-NAT-M6m4`, `B-c13-NAT-M6m4`, `B-c25-D-TASK-KITCHENSCENE3turnonthestoveandputthemoka`, `B-c13-D-TASK-KITCHENSCENE3turnonthestoveandputthemoka`, `B-c25-D-TASK-KITCHENSCENE6puttheyellowandwhitemuginth`, `B-c13-D-TASK-KITCHENSCENE6puttheyellowandwhitemuginth`, `B-c25-D-TASK-KITCHENSCENE8putbothmokapotsonthestove`, `B-c13-D-TASK-KITCHENSCENE8putbothmokapotsonthestove`, `B-c25-D-TASK-LIVINGROOMSCENE1putboththealphabetsoupan`, `B-c13-D-TASK-LIVINGROOMSCENE1putboththealphabetsoupan`, `B-c25-D-TASK-LIVINGROOMSCENE2putboththealphabetsoupan`, `B-c13-D-TASK-LIVINGROOMSCENE2putboththealphabetsoupan`, `B-c25-D-TASK-LIVINGROOMSCENE2putboththecreamcheesebox`, `B-c13-D-TASK-LIVINGROOMSCENE2putboththecreamcheesebox`, `B-c25-D-TASK-LIVINGROOMSCENE5putthewhitemugontheleftp`, `B-c13-D-TASK-LIVINGROOMSCENE5putthewhitemugontheleftp`, `B-c25-D-TASK-LIVINGROOMSCENE6putthewhitemugontheplate`, `B-c13-D-TASK-LIVINGROOMSCENE6putthewhitemugontheplate`, `B-c25-D-TASK-STUDYSCENE1pickupthebookandplaceitintheb`, `B-c13-D-TASK-STUDYSCENE1pickupthebookandplaceitintheb`
@@ -92,13 +102,50 @@
 
 | 部分 | 起始頁 | 實測篇幅（約） | 預算 |
 |---|---|---|---|
-| 摘要 + §1 引言（含前例） | 1 | 1.3 頁 | 1 |
-| §2 研究設計 | 2 | 1.0 頁 | 1.5 |
+| 摘要 + §1 引言（含前例） | 1 | 約 1.25 頁 | 1 |
+| §2 研究設計 | 2 | 約 1.1 頁 | 1.5 |
 | §3 RQ1（含圖 1） | 3 | 0.9 頁 | 1 |
-| §4 RQ2（含圖 2） | 3（右欄底） | 1.1 頁 | 1.25 |
+| §4 RQ2（含圖 2） | 4（左欄） | 1.1 頁 | 1.25 |
 | §5 RQ3（含圖 3、表 3、表 4） | 5 | 2.2 頁 | 2.5 |
 | §6 限制與結論（含 Code、AI 聲明） | 7 | 0.7 頁 | 0.75 |
 | References | 8 | 1 頁 | — |
 | 附錄 A–I | 9–19 | 約 10.5 頁 | 目標 ≤ 9 |
 
-AI 聲明在第 8 頁左欄結束；References 從第 8 頁開始；全文 19 頁。附錄起始頁：A 9、B 9、C 10、D 11、E 12、F 13、G 14、H 17、I 17。
+AI 聲明在第 8 頁左欄結束；References 從第 8 頁右欄開始；全文 19 頁。主文各節起始頁：§1 1、§2 2、§3 3（右欄）、§4 4（左欄）、§5 5（5.3 在 6、5.4 與 5.5 在 7）、§6 7。附錄起始頁：A 9、B 10、C 10、D 11、E 13、F 13、G 15、H 17、I 17。附錄約 10.5 頁，仍高於「目標 ≤ 9」；縮減需刪去舊報告的表格，與「舊內容不遺失」衝突，故保留。
+
+
+## 6. 驗證後修正紀錄（2026-12-17）
+
+依兩份驗證（`docs/experiments/05_audit/v3_report_numbers.md`、`v3_report_exam.md`）修正。每一項列出舊文與新文（巨集以 id 表示）。
+
+| # | 位置 | 舊文 | 新文 |
+|---|---|---|---|
+| 1 | 摘要 RQ2 | yet fusing them gave a limited gain (pre-registered; `N-G-dfusion`) | yet the fusion gain is limited (below 3 points; pre-registered, `N-G-dfusion`) |
+| 2 | 表 1 第 2 列 | but fusing them gave a limited gain | but the gain from fusing them is limited (below δ) |
+| 3 | 摘要 RQ2 | ... costs `A-c13-R-M4` (first quarter) and `A-c25-R-M4` (mid-episode) for a monitor without images, and the monitor with images does not lose more (K = `A-c13-K`; K is not a visual gain) | ... costs a monitor without images `A-c13-R-M4` and `A-c25-R-M4` (first quarter, mid-episode); one with images is not shown to lose more（刪去未定義的 K） |
+| 4 | 摘要 RQ3 | For an outcome-controlled swap the mechanism is not judged by a rule fixed in advance: in the low-mismatch half the difference D is ... | Whether the donor run's outcome matters is not judged (rule fixed in advance): D, same- minus opposite-outcome donor frames, is `B-c25-LOWMIS-D` [..] in the low-mismatch half ...（定義 D） |
+| 5 | 摘要狀態句 | The fusion and vision tests in the first quarter were pre-registered; the rest is exploratory ... | The first-quarter fusion and vision tests and the random swap were pre-registered; the rest is exploratory, on the same rollouts. |
+| 6 | 摘要 RQ1 | RQ1: pooled comparisons are mostly cross-task. ... In this reproduction the ranking is sensitive to the pairing. | RQ1: ActProbe leads ... on pooled pairs, mostly cross-task, but by −0.0 on same-task pairs; ... In this reproduction the ranking of SAFE-LSTM and STAC-Single is sensitive to the pairing.（摘要原始碼字數 286 → 約 249） |
+| 7 | §1 第 3 段 | is not above the monitor M4 ... lowers it by `N-G-swap-25` [..] | is not established above the monitor M4 ... (..., which cannot be distinguished from zero), yet ... changes its within-scene AUROC by `N-G-swap-25` [..] |
+| 8 | §3 | Two sensitivities keep the direction: task-equal weighting gives `S-UNS-MACRO-MEAN` ... | Two sensitivities keep the sign of the point estimate: task-equal weighting gives `S-UNS-MACRO-MEAN` ..., whose interval contains zero, ... |
+| 9 | §3 與 App. C.4 | reproduces the published values (`S-STAC-RMEAN-SEEN` / `S-STAC-RMEAN-UNS`) | 同句加「; not pre-specified, descriptive」 |
+| 10 | §4 | disagree on 38.6 % of the pairs against 29.4 % | disagree on 38.6 % of the pairs in the first quarter, against 29.4 %（恢復舊 367 行限定詞） |
+| 11 | §4 式 (2) | K_i, L_j | 𝒦_i, ℒ_j（避免與 K = R(M7) − R(M4) 同名） |
+| 12 | §5.1 | tell the same story at both cutoffs | establish no gain from images within a scene at either cutoff |
+| 13 | §5.3 | （M6 對照句在 Formal reading 之前）... and M6 ... gives D exactly `B-c25-M6-D` | 移到 Formal reading 段之後：「As a control, M6 ... gives D exactly `B-c25-M6-D` ... With the reading above, at c = 25 for M7 Matched is ...」 |
+| 14 | 表 3 | 圖說在表下：Analysis B (exploratory; mechanism not judged at c = 25 ...) | 圖說移到表上，開頭為「By the rule fixed in advance the mechanism is not judged at c = 25 (nor at c = 13)」，並加 SmolVLA、2,000 次場景重抽 |
+| 15 | §5.3 | At c = 13, D is `B-c13-D`. | ..., which cannot be distinguished from zero. |
+| 16 | §5.4 | ... so `P-PI05-B-SCENES` scenes have two failures and two successes. | 加「(counts not pre-specified, descriptive)」 |
+| 17 | §6 結論 RQ1 | Pooled comparisons of failure detectors are mostly cross-task | In the settings examined here, pooled comparisons ... |
+| 18 | §6 結論 RQ2 | Replacing a run's score ... costs every monitor something, so the score of the run itself has value. The monitor with images does not lose more, and this value cannot be attributed to the images. | R is positive for M4, M6 and M7 at both cutoffs. At mid-episode the formal reading is that the score of the run itself has value but cannot be attributed to the extra images; in the first quarter only M6 keeps most of its cross-scene ordering, and the negative K there is only described.（第 2 列只用於 c = 25） |
+| 19 | §6 建議 (1) | report a task-prior baseline and a same-task metric. | ... a same-task metric on rollouts that are still running, with task-level intervals. |
+| 20 | AI 聲明 | Every result was recomputed by an independent agent, and the numbers in this report are printed from the verified result tables. | Every result of the complementarity study, its follow-up and the v3 analyses was recomputed by an independent agent and is printed from the verified result tables; the numbers of the earlier audit, LEVELS and the world-action-model study are copied from the previous report, where they were audited against the result files. |
+| 21 | App. A 分析 B 段 | （先列 D 的下界，段末才寫）The fourth row applies at both cutoffs. | 段首：By the rule fixed in advance the mechanism is not judged at c = 25; the fourth row applies at both cutoffs. |
+| 22 | App. I.3 開頭 | （無） | By the rule fixed in advance the mechanism is not judged at c = 25 (App. A); D and the Matched, Reversed and Shared AUROCs are built with the true outcomes and are not deployable. |
+| 23 | 表 tab:b-sens 圖說 | Analysis B: sensitivities of D ... (descriptive; ...) | Mechanism not judged at c = 25 (rule fixed in advance). ... (exploratory, fixed in the v3 specification, unless marked; ...) |
+| 24 | 表 tab:b-task 圖說 | (point estimates; descriptive, unstable ...) | Mechanism not judged at c = 25 (rule fixed in advance). ... (point estimates; not pre-specified, descriptive; unstable ...) |
+| 25 | 表 tab:a-sens 圖說 | Sensitivity of K (descriptive). | Sensitivity of K (exploratory, fixed in the v3 specification, unless marked; K is not a visual gain). |
+| 26 | 圖 1、2、3 圖說 | 缺輸入、時間窗、環境步數 | 圖 1 加 7 seen / 3 unseen、兩方法的輸入、29 to 104 calls；圖 2、3 加 M4/M6/M7 的輸入與 130 / 250 environment steps |
+| 27 | 表 2 | 欄寬 0.37 / 0.40（overfull 7.2 pt） | 欄寬 0.36 / 0.38；最終 log 無 overfull |
+| 28 | §1 Precedents、貢獻 (i) | ActProbe 與 Sentinel 的訊號細節；貢獻 (i) 的「with both a rollout-level and a task-level interval」 | 縮短（細節仍在 §2 Monitors、§3 與 App. C）；為壓縮引言篇幅 |
+| 29 | App. F | 漏掉舊 §7 的兩段 | 恢復（見第 2 部分第 12 項） |
