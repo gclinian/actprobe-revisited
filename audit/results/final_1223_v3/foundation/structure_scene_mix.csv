@@ -1,0 +1,4 @@
+set,scenes,only_failures,only_successes,mixed,empty,ge2F_ge2S
+E,500,68,244,188,0,106
+eligible c=13,500,68,244,188,0,106
+eligible c=25,500,105,129,151,115,73

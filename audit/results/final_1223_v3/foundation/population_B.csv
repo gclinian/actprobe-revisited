@@ -1,0 +1,3 @@
+c,scenes,pairs,tasks,quads,ordered_receiver_donor,scenes_rule_pairsfile,pairs_rule_pairsfile,all_scenes,all_pairs,excluded_tasks,excluded_scenes_with_pairs,excluded_pairs,folds
+13,106,816,9,2508,2890,106,816,188,1190,KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,82,374,5
+25,73,510,9,1412,1760,73,510,151,815,KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,78,305,5

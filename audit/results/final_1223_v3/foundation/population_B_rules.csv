@@ -1,0 +1,23 @@
+c,rule,value
+13,"Q1 ordered (F,S,F',S'), F'!=F, S'!=S: sum nF nS (nF-1)(nS-1)",2508
+13,"Q2 unordered {F,F'} x {S,S'}: sum C(nF,2) C(nS,2)",627
+13,"Q3 (F,S) x unordered donors: sum nF nS (nF-1)(nS-1) / 2",1254
+13,"O1 ordered (receiver, donor), both eligible, B scenes: sum n_el (n_el-1)",2890
+13,"O2 ordered (receiver, donor) over all E members of B scenes: sum n_E (n_E-1)",2890
+13,"O3 ordered (receiver, donor), receivers and donors among the scene's eligible F and S of B pairs, donor of the other or same outcome: sum (nF+nS)(nF+nS-1)",2890
+13,"O4 receiver-donor combos used by Matched + Reversed: sum 2 nF nS (nF-1+nS-1)... per pair (F,S): F gets nF-1 + nS-1 donors, S gets nS-1 + nF-1: sum nF nS 2(nF+nS-2)",6180
+13,"O5 distinct (receiver, donor) of different outcome only: sum 2 nF nS",1632
+13,"O6 distinct (receiver, donor) needed (F<-F', F<-S', S<-S', S<-F'), = O1 when every eligible run is an F or S",2890
+13,"O7 ordered (receiver, donor) over eligible runs of ALL scenes with a within-scene pair",4990
+13,"O8 ordered (receiver, donor) over E members of ALL scenes with a within-scene pair",4990
+25,"Q1 ordered (F,S,F',S'), F'!=F, S'!=S: sum nF nS (nF-1)(nS-1)",1412
+25,"Q2 unordered {F,F'} x {S,S'}: sum C(nF,2) C(nS,2)",353
+25,"Q3 (F,S) x unordered donors: sum nF nS (nF-1)(nS-1) / 2",706
+25,"O1 ordered (receiver, donor), both eligible, B scenes: sum n_el (n_el-1)",1760
+25,"O2 ordered (receiver, donor) over all E members of B scenes: sum n_E (n_E-1)",1930
+25,"O3 ordered (receiver, donor), receivers and donors among the scene's eligible F and S of B pairs, donor of the other or same outcome: sum (nF+nS)(nF+nS-1)",1760
+25,"O4 receiver-donor combos used by Matched + Reversed: sum 2 nF nS (nF-1+nS-1)... per pair (F,S): F gets nF-1 + nS-1 donors, S gets nS-1 + nF-1: sum nF nS 2(nF+nS-2)",3592
+25,"O5 distinct (receiver, donor) of different outcome only: sum 2 nF nS",1020
+25,"O6 distinct (receiver, donor) needed (F<-F', F<-S', S<-S', S<-F'), = O1 when every eligible run is an F or S",1760
+25,"O7 ordered (receiver, donor) over eligible runs of ALL scenes with a within-scene pair",3352
+25,"O8 ordered (receiver, donor) over E members of ALL scenes with a within-scene pair",3950

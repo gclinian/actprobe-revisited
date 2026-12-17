@@ -1,0 +1,113 @@
+item,expected,measured,abs_diff,source,ok
+E episodes,2750.0,2750.0,0.0,PLAN_1223_V3 section 3,True
+E failures,902.0,902.0,0.0,PLAN_1223_V3 section 3,True
+E initial states (scenes),500.0,500.0,0.0,PLAN_1223_V3 section 3,True
+scenes with 5 E episodes,250.0,250.0,0.0,PLAN_1223_V3 section 3,True
+scenes with 6 E episodes,250.0,250.0,0.0,PLAN_1223_V3 section 3,True
+episodes excluded from E,250.0,250.0,0.0,PLAN_1223_V3 section 3,True
+excluded episodes with noise seed 1,250.0,250.0,0.0,PLAN_1223_V3 section 3,True
+"training seeds in every score file = 0,1,2 (1 = yes)",1.0,1.0,0.0,assertion in comp.v3,True
+A-13-wi-M4 point,0.5879551820728292,0.5879551820728292,0.0,official_table.csv id A-13-wi-M4,True
+A-13-wi-M4 lo95,0.5491064780127279,0.5491064780127279,0.0,official_table.csv id A-13-wi-M4,True
+A-13-wi-M4 hi95,0.6263381407558442,0.6263381407558442,0.0,official_table.csv id A-13-wi-M4,True
+A-13-wi-M4 n_pairs,1190.0,1190.0,0.0,official_table.csv id A-13-wi-M4,True
+A-13-wi-M4 n_scenes,188.0,188.0,0.0,official_table.csv id A-13-wi-M4,True
+A-13-wi-M4 n_tasks,10.0,10.0,0.0,official_table.csv id A-13-wi-M4,True
+A-13-wi-M6 point,0.5893557422969187,0.5893557422969187,0.0,official_table.csv id A-13-wi-M6,True
+A-13-wi-M6 lo95,0.5494955808307319,0.5494955808307319,0.0,official_table.csv id A-13-wi-M6,True
+A-13-wi-M6 hi95,0.6271697161592452,0.6271697161592452,0.0,official_table.csv id A-13-wi-M6,True
+A-13-wi-M7 point,0.5705882352941176,0.5705882352941176,0.0,official_table.csv id A-13-wi-M7,True
+A-13-wi-M7 lo95,0.5317308466865726,0.5317308466865726,0.0,official_table.csv id A-13-wi-M7,True
+A-13-wi-M7 hi95,0.6096132707410955,0.6096132707410955,0.0,official_table.csv id A-13-wi-M7,True
+A-13-wi-M6mM4 point,0.0014005602240895,0.0014005602240895199,1.9949319973733282e-17,official_table.csv id A-13-wi-M6mM4,True
+A-13-wi-M6mM4 lo95,-0.0322309778087639,-0.03223097780876391,1.3877787807814457e-17,official_table.csv id A-13-wi-M6mM4,True
+A-13-wi-M6mM4 hi95,0.0331718505040452,0.0331718505040452,0.0,official_table.csv id A-13-wi-M6mM4,True
+A-13-wi-M7mM6 point,-0.018767507002801,-0.018767507002801054,5.204170427930421e-17,official_table.csv id A-13-wi-M7mM6,True
+A-13-wi-M7mM6 lo95,-0.058153431197496,-0.05815343119749608,8.326672684688674e-17,official_table.csv id A-13-wi-M7mM6,True
+A-13-wi-M7mM6 hi95,0.019327243817134,0.019327243817134097,9.71445146547012e-17,official_table.csv id A-13-wi-M7mM6,True
+A-13-wi-M7mM4 point,-0.0173669467787115,-0.017366946778711534,3.469446951953614e-17,official_table.csv id A-13-wi-M7mM4,True
+A-13-wi-M7mM4 lo95,-0.053730627492554,-0.05373062749255403,2.7755575615628914e-17,official_table.csv id A-13-wi-M7mM4,True
+A-13-wi-M7mM4 hi95,0.0212288286193396,0.02122882861933966,6.245004513516506e-17,official_table.csv id A-13-wi-M7mM4,True
+A-13-cr-M4 point,0.6772376128718696,0.6772376128718696,0.0,official_table.csv id A-13-cr-M4,True
+A-13-cr-M4 lo95,0.6341752331064123,0.6341752331064123,0.0,official_table.csv id A-13-cr-M4,True
+A-13-cr-M4 hi95,0.7174207712081792,0.7174207712081792,0.0,official_table.csv id A-13-cr-M4,True
+A-13-cr-M4 n_pairs,26062.0,26062.0,0.0,official_table.csv id A-13-cr-M4,True
+A-13-cr-M4 n_scenes,480.0,480.0,0.0,official_table.csv id A-13-cr-M4,True
+A-13-cr-M4 n_tasks,10.0,10.0,0.0,official_table.csv id A-13-cr-M4,True
+A-13-cr-M6 point,0.6076279640856419,0.6076279640856419,0.0,official_table.csv id A-13-cr-M6,True
+A-13-cr-M6 lo95,0.5559550630139021,0.5559550630139021,0.0,official_table.csv id A-13-cr-M6,True
+A-13-cr-M6 hi95,0.6579044639329764,0.6579044639329764,0.0,official_table.csv id A-13-cr-M6,True
+A-13-cr-M7 point,0.6234939759036144,0.6234939759036144,0.0,official_table.csv id A-13-cr-M7,True
+A-13-cr-M7 lo95,0.5736626289137458,0.5736626289137458,0.0,official_table.csv id A-13-cr-M7,True
+A-13-cr-M7 hi95,0.6723012637874073,0.6723012637874073,0.0,official_table.csv id A-13-cr-M7,True
+A-13-cr-M6mM4 point,-0.0696096487862276,-0.06960964878622766,6.938893903907228e-17,official_table.csv id A-13-cr-M6mM4,True
+A-13-cr-M6mM4 lo95,-0.1234602682997666,-0.12346026829976667,6.938893903907228e-17,official_table.csv id A-13-cr-M6mM4,True
+A-13-cr-M6mM4 hi95,-0.0163026965126205,-0.01630269651262054,4.163336342344337e-17,official_table.csv id A-13-cr-M6mM4,True
+A-13-cr-M7mM6 point,0.0158660118179725,0.015866011817972536,3.469446951953614e-17,official_table.csv id A-13-cr-M7mM6,True
+A-13-cr-M7mM6 lo95,-0.0109035873133466,-0.010903587313346697,9.71445146547012e-17,official_table.csv id A-13-cr-M7mM6,True
+A-13-cr-M7mM6 hi95,0.0431423790747055,0.043142379074705584,8.326672684688674e-17,official_table.csv id A-13-cr-M7mM6,True
+A-13-cr-M7mM4 point,-0.0537436369682551,-0.053743636968255126,2.7755575615628914e-17,official_table.csv id A-13-cr-M7mM4,True
+A-13-cr-M7mM4 lo95,-0.1044538830109233,-0.1044538830109233,0.0,official_table.csv id A-13-cr-M7mM4,True
+A-13-cr-M7mM4 hi95,-0.003298499613116,-0.003298499613116045,4.466912950640278e-17,official_table.csv id A-13-cr-M7mM4,True
+A-25-wi-M4 point,0.6957055214723926,0.6957055214723926,0.0,official_table.csv id A-25-wi-M4,True
+A-25-wi-M4 lo95,0.6487923934015172,0.6487923934015172,0.0,official_table.csv id A-25-wi-M4,True
+A-25-wi-M4 hi95,0.7398213831944621,0.7398213831944621,0.0,official_table.csv id A-25-wi-M4,True
+A-25-wi-M4 n_pairs,815.0,815.0,0.0,official_table.csv id A-25-wi-M4,True
+A-25-wi-M4 n_scenes,151.0,151.0,0.0,official_table.csv id A-25-wi-M4,True
+A-25-wi-M4 n_tasks,10.0,10.0,0.0,official_table.csv id A-25-wi-M4,True
+A-25-wi-M6 point,0.6314928425357874,0.6314928425357874,0.0,official_table.csv id A-25-wi-M6,True
+A-25-wi-M6 lo95,0.5878996388269991,0.5878996388269991,0.0,official_table.csv id A-25-wi-M6,True
+A-25-wi-M6 hi95,0.6760388714058025,0.6760388714058025,0.0,official_table.csv id A-25-wi-M6,True
+A-25-wi-M7 point,0.6642126789366052,0.6642126789366052,0.0,official_table.csv id A-25-wi-M7,True
+A-25-wi-M7 lo95,0.6158867234312669,0.6158867234312669,0.0,official_table.csv id A-25-wi-M7,True
+A-25-wi-M7 hi95,0.7103086858844079,0.7103086858844079,0.0,official_table.csv id A-25-wi-M7,True
+A-25-wi-M6mM4 point,-0.0642126789366052,-0.0642126789366052,0.0,official_table.csv id A-25-wi-M6mM4,True
+A-25-wi-M6mM4 lo95,-0.1062762585139837,-0.10627625851398376,5.551115123125783e-17,official_table.csv id A-25-wi-M6mM4,True
+A-25-wi-M6mM4 hi95,-0.020675742528049,-0.020675742528049046,4.5102810375396984e-17,official_table.csv id A-25-wi-M6mM4,True
+A-25-wi-M7mM6 point,0.0327198364008177,0.03271983640081777,6.938893903907228e-17,official_table.csv id A-25-wi-M7mM6,True
+A-25-wi-M7mM6 lo95,-0.0110186229356407,-0.011018622935640723,2.2551405187698492e-17,official_table.csv id A-25-wi-M7mM6,True
+A-25-wi-M7mM6 hi95,0.074854992277013,0.07485499227701303,2.7755575615628914e-17,official_table.csv id A-25-wi-M7mM6,True
+A-25-wi-M7mM4 point,-0.0314928425357874,-0.031492842535787435,3.469446951953614e-17,official_table.csv id A-25-wi-M7mM4,True
+A-25-wi-M7mM4 lo95,-0.0774936982394656,-0.07749369823946561,1.3877787807814457e-17,official_table.csv id A-25-wi-M7mM4,True
+A-25-wi-M7mM4 hi95,0.0128973525148601,0.012897352514860138,3.8163916471489756e-17,official_table.csv id A-25-wi-M7mM4,True
+A-25-cr-M4 point,0.8192579392859416,0.8192579392859416,0.0,official_table.csv id A-25-cr-M4,True
+A-25-cr-M4 lo95,0.7771166789594915,0.7771166789594915,0.0,official_table.csv id A-25-cr-M4,True
+A-25-cr-M4 hi95,0.8555910480175611,0.8555910480175611,0.0,official_table.csv id A-25-cr-M4,True
+A-25-cr-M4 n_pairs,15713.0,15713.0,0.0,official_table.csv id A-25-cr-M4,True
+A-25-cr-M4 n_scenes,376.0,376.0,0.0,official_table.csv id A-25-cr-M4,True
+A-25-cr-M4 n_tasks,10.0,10.0,0.0,official_table.csv id A-25-cr-M4,True
+A-25-cr-M6 point,0.7115339739918114,0.7115339739918114,0.0,official_table.csv id A-25-cr-M6,True
+A-25-cr-M6 lo95,0.6592955554907001,0.6592955554907001,0.0,official_table.csv id A-25-cr-M6,True
+A-25-cr-M6 hi95,0.7622108728244356,0.7622108728244356,0.0,official_table.csv id A-25-cr-M6,True
+A-25-cr-M7 point,0.7647277201468,0.7647277201468,0.0,official_table.csv id A-25-cr-M7,True
+A-25-cr-M7 lo95,0.719735032134551,0.719735032134551,0.0,official_table.csv id A-25-cr-M7,True
+A-25-cr-M7 hi95,0.8096471854059955,0.8096471854059955,0.0,official_table.csv id A-25-cr-M7,True
+A-25-cr-M6mM4 point,-0.1077239652941302,-0.1077239652941302,0.0,official_table.csv id A-25-cr-M6mM4,True
+A-25-cr-M6mM4 lo95,-0.163079705921556,-0.163079705921556,0.0,official_table.csv id A-25-cr-M6mM4,True
+A-25-cr-M6mM4 hi95,-0.0521925211759428,-0.05219252117594288,7.632783294297951e-17,official_table.csv id A-25-cr-M6mM4,True
+A-25-cr-M7mM6 point,0.0531937461549886,0.05319374615498862,2.0816681711721685e-17,official_table.csv id A-25-cr-M7mM6,True
+A-25-cr-M7mM6 lo95,0.017761053499413,0.017761053499413034,3.469446951953614e-17,official_table.csv id A-25-cr-M7mM6,True
+A-25-cr-M7mM6 hi95,0.0939831193938561,0.09398311939385616,5.551115123125783e-17,official_table.csv id A-25-cr-M7mM6,True
+A-25-cr-M7mM4 point,-0.0545302191391415,-0.05453021913914158,7.632783294297951e-17,official_table.csv id A-25-cr-M7mM4,True
+A-25-cr-M7mM4 lo95,-0.0994533536008151,-0.09945335360081516,5.551115123125783e-17,official_table.csv id A-25-cr-M7mM4,True
+A-25-cr-M7mM4 hi95,-0.0142561796930135,-0.0142561796930135,0.0,official_table.csv id A-25-cr-M7mM4,True
+G-swap-13 point,-0.0206932773109243,-0.02069327731092437,6.938893903907228e-17,official_table.csv id G-swap-13,True
+G-swap-13 lo95,-0.0530680525772829,-0.05306805257728299,9.020562075079397e-17,official_table.csv id G-swap-13,True
+G-swap-13 hi95,0.0118497580777938,0.011849758077793838,3.8163916471489756e-17,official_table.csv id G-swap-13,True
+G-swap-25 point,-0.1183537832310838,-0.11835378323108385,5.551115123125783e-17,official_table.csv id G-swap-25,True
+G-swap-25 lo95,-0.1626958812079323,-0.16269588120793235,5.551115123125783e-17,official_table.csv id G-swap-25,True
+G-swap-25 hi95,-0.0729787107314972,-0.07297871073149725,5.551115123125783e-17,official_table.csv id G-swap-25,True
+B c=13 scenes (>=2 eligible F and >=2 eligible S),106.0,106.0,0.0,PLAN_1223_V3 section 6 (team count),True
+B c=13 pairs,816.0,816.0,0.0,PLAN_1223_V3 section 6,True
+B c=13 tasks,9.0,9.0,0.0,PLAN_1223_V3 section 6,True
+B c=13 four-run combinations (rule Q1),2508.0,2508.0,0.0,PLAN_1223_V3 section 6,True
+"B c=13 ordered (receiver, donor) of different eligible runs (rule O1)",2890.0,2890.0,0.0,"team plan section 6 (estimate, not in PLAN_1223_V3)",True
+B c=25 scenes (>=2 eligible F and >=2 eligible S),73.0,73.0,0.0,PLAN_1223_V3 section 6 (team count),True
+B c=25 pairs,510.0,510.0,0.0,PLAN_1223_V3 section 6,True
+B c=25 tasks,9.0,9.0,0.0,PLAN_1223_V3 section 6,True
+B c=25 four-run combinations (rule Q1),1412.0,1412.0,0.0,PLAN_1223_V3 section 6,True
+"B c=25 ordered (receiver, donor) of different eligible runs (rule O1)",1760.0,1760.0,0.0,"team plan section 6 (estimate, not in PLAN_1223_V3)",True
+cross-scene pairs c=13,26062.0,26062.0,0.0,official_table.csv id A-13-cr-M4,True
+cross-scene scenes c=13,480.0,480.0,0.0,official_table.csv id A-13-cr-M4,True
+cross-scene pairs c=25,15713.0,15713.0,0.0,official_table.csv id A-25-cr-M4,True
+cross-scene scenes c=25,376.0,376.0,0.0,official_table.csv id A-25-cr-M4,True

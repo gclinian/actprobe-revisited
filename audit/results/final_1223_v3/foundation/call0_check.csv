@@ -1,0 +1,4 @@
+group,c13_running_max_vs_score_maxabs,call0_le_score_c13,call0_c13_vs_c25_maxabs,call0_c13_vs_c25_corr,call0_c13_vs_c25_identical_frac,same_config_c13_c25_of_15
+M4,0.0,True,0.22823795676231384,0.8834175553959416,0.0,7
+M6,0.0,True,0.27369049191474915,0.9058698483648513,0.0,6
+M7,0.0,True,0.34615567326545715,0.8888912025086527,0.0,5

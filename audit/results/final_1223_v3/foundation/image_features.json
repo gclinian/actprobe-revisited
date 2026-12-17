@@ -1,0 +1,22 @@
+{
+ "file": "rq3/vis_dinov3_vitb16.npy",
+ "shape": [
+  3000,
+  25,
+  3072
+ ],
+ "dtype": "float16",
+ "episodes_with_L_lt_25": 1024,
+ "zero_beyond_L": true,
+ "nonzero_within_L_first200_short": true,
+ "run_json": {
+  "shuffle_labels": false,
+  "max_epochs": 100,
+  "split_seed": 20261215,
+  "dataset": "dataset.npz",
+  "vis_files": [
+   "vis_dinov3_vitb16.npy"
+  ]
+ },
+ "n_pt_files_in_models_dir": 570
+}
