@@ -31,6 +31,21 @@ same scenes; a low-power cross-policy replication). Start with
 number is in [`results/09_phase2_summary/official_table.csv`](results/09_phase2_summary/official_table.csv), and the
 index lists every deliverable, check and decision.
 
+**Phase 3 (v3, exploratory).** Three further analyses, proposed after the phase-1 and phase-2 results were seen and
+run on the same rollouts and stored scores; the work items and the rules were fixed in
+[`docs/plan/PLAN_1223_V3.md`](../docs/plan/PLAN_1223_V3.md) before any phase-3 number was computed (operational choices
+that the plan did not fix are marked "executor's decision" there). They change none of the earlier numbers. S (RQ1):
+SAFE-LSTM against STAC-Single on SAFE's own pi0-FAST rollouts, split by SAFE split, task and pairing. A (RQ2,
+cross-seed score replacement): how much of the cross-scene ranking of M4 / M6 / M7 survives when a run's score is
+replaced by the scores of other runs from the same initial state (stored test-fold scores only). B (RQ3,
+outcome-controlled visual swap): the frozen phase-1 M7 re-scored with the later frames of another run of the same
+scene, assigned by that run's outcome (inference only, nothing is trained). Start with
+[`docs/experiments/10_final_v3/README.md`](../docs/experiments/10_final_v3/README.md); every phase-3 number is in
+[`audit/results/final_1223_v3/main_table.csv`](../audit/results/final_1223_v3/main_table.csv), and the index
+[`docs/experiments/README.md`](../docs/experiments/README.md) lists every deliverable, check and decision. Unlike the
+earlier phases, the phase-3 results live under `audit/results/final_1223_v3/` (the folder the plan names), not under
+`results/`.
+
 ## Layout
 
 ```
@@ -59,6 +74,9 @@ local/            machine-specific settings (gitignored, never committed)
 | `pairing.py` | phase 2, batch 1: within-scene, cross-scene and same-task pairs (same test fold) and their weighted scene bootstrap |
 | `one_update.py` | phase 2, batch 2: the one-update monitor U (stale and fresh branch, shared weights), training and scoring |
 | `p5_data.py` | phase 2, second policy: pi0.5 episode table, paths, folds and same-scene pairs |
+| `v3.py` | phase 3: shared read-only loader for A and B (episodes, eligibility, test-fold scores, call-0 scores, the within- and cross-scene pair tables, estimates with the 2,000 shared resamples); wraps `data`, `pairs`, `pairing`, `rq3_data` and asserts its invariants |
+| `v3_peer.py` | phase 3, analysis A: Own, Peer, PeerIncl per cross-scene pair and training seed, weighted estimates on the shared resamples (pure functions) |
+| `v3_swap.py` | phase 3, analysis B: population, donor rounds, the four conditions (Original, Matched, Reversed, Shared), the mismatch distances and the weighted bootstrap (pure functions; the inference is in `scripts/v3_b_infer.py`) |
 
 The interface of `data` and `pairs` is documented in
 [`docs/experiments/00_foundation/api.md`](../docs/experiments/00_foundation/api.md).
@@ -80,6 +98,11 @@ The interface of `data` and `pairs` is documented in
 | X2c label-control diagnosis (phase 2, not pre-specified) | `ou_diag.py` (and `ou_run.py`, `ou_eval.py`) | `07_one_update/` (`predictions.json`, `diag_*`) | `07_one_update/` | `07_one_update/diagnosis.md` |
 | X3 second policy pi0.5 (phase 2) | `p5_inventory.py`, `p5_replay_pilot.py`, `p5_emb_check.py`, `p5_render.py`, `extract_features.py`, `p5_selftest.py`, `p5_build_dataset.py`, `p5_run.py`, `rq3_run.py`, `rq3_eval.py`, `p5_labels.py`, `p5_eval.py`, `p5_figures.py` | `08_second_policy/` | `08_second_policy/` | `08_second_policy/inventory.md`, `data.md`, `results.md` |
 | X4 phase-2 table and summary | `p2_summary.py` | `09_phase2_summary/` | `09_phase2_summary/` | `09_phase2_summary/summary.md` |
+| Y1 v3 foundation (phase 3) | `v3_foundation.py` | `audit/results/final_1223_v3/foundation/` | | `10_final_v3/foundation.md` |
+| Y2 S, SAFE by split and task (phase 3) | `audit/scripts/v3_safe_by_task.py`, `audit/scripts/v3_safe_stac_check.py`, `audit/scripts/v3_safe_fig.py` | `audit/results/final_1223_v3/safe/`, `safe_by_task.csv` | `audit/results/final_1223_v3/figures/` (figure 1) | `10_final_v3/rq1_safe.md` |
+| Y3 A, cross-seed score replacement (phase 3) | `v3_a_tests.py`, `v3_a_run.py` | `audit/results/final_1223_v3/A/` | | `10_final_v3/rq2_score_replacement.md` |
+| Y4 B, outcome-controlled visual swap (phase 3) | `v3_b_infer.py` (GPU), `v3_b_analyze.py` | `audit/results/final_1223_v3/B/` | | `10_final_v3/rq3_visual_swap.md` |
+| Y5 phase-3 table, figures and summary | `v3_summary.py` | `audit/results/final_1223_v3/` (`main_table.csv`, `summary.md`, `checks.md`, `manifest.json`, `summary_values.json`) | `audit/results/final_1223_v3/figures/` (figures 2 and 3) | `10_final_v3/README.md`, `audit/results/final_1223_v3/summary.md` |
 
 Independent audits of every item: `docs/experiments/05_audit/`.
 
@@ -90,6 +113,7 @@ Independent audits of every item: `docs/experiments/05_audit/`.
 | `gpu_status.sh <MiB>` | table of the GPUs of the servers and a PICK (least used GPU with enough free memory; faulty GPUs listed in `local/hosts.env` are EXCLUDED and never picked). Run it before every GPU job and export the variables it prints |
 | `sync.sh "<message>" <paths...>` | commit only the given paths, run `leak_check.sh`, push, and update the mirror checkout on the servers with `git pull --ff-only` (nobody edits or commits in the mirror) |
 | `fetch_results.sh <item>` | copy the small tables (and figures under 2 MB) from `work/out/<item>/` on the servers to `results/<item>/` |
+| `fetch_v3.sh [subdir]` | phase 3: copy the small tables and figures (text, `.csv.gz`, PNG, PDF, each under 3 MB) from `work/out/final_1223_v3/<subdir>/` in the mirror to `audit/results/final_1223_v3/<subdir>/` (subdir: `foundation`, `safe`, `A`, `B`, `figures`, `summary`); deletes nothing |
 | `leak_check.sh` | refuses staged changes that contain private identifiers, large files or data files (called by `sync.sh`) |
 
 ## Setup
@@ -173,3 +197,47 @@ command; the documents list each one. The order is:
 
 After each item: `tools/fetch_results.sh <item>` on the local machine; figures are copied from `results/<item>/figures/`
 to `figures/<item>/`.
+
+### Phase 3 (v3, exploratory)
+
+The exact commands are also in the rerun sections of the phase-3 documents (`docs/experiments/10_final_v3/foundation.md`
+section 9, `rq1_safe.md` "如何重跑", `rq2_score_replacement.md` section 9, `rq3_visual_swap.md` section 12) and in
+`audit/results/final_1223_v3/manifest.json` (`commands`). Every step except the B inference runs on the CPU in a few
+seconds to about a minute. On a server, in the mirror, after `source complementarity/env.sh`; outputs go to
+`$COMP_WORK/out/final_1223_v3/<subdir>/` and come back with `bash complementarity/tools/fetch_v3.sh <subdir>` on the
+local machine. The order is:
+
+14. Y1 foundation: `CUDA_VISIBLE_DEVICES="" nice -n 10 $COMP_PY -B complementarity/scripts/v3_foundation.py`
+    (`--no-hash-vis` skips the sha256 of the image-feature file); fetch `foundation`.
+15. S (analysis environment of parts 1-3, `$COMP_PY_ANALYSIS`):
+    ```bash
+    R=$ACTPROBE_AUDIT_ROOT; O=$COMP_WORK/out/final_1223_v3
+    A="--data-dir $R/data/safe/pi0fast_libero10 --cfg-dir $R/results/safe_own/train/lstm_encoded_mean --g4-csv $R/results/safe_own/g4_lstm/g4_per_seed.csv"
+    CUDA_VISIBLE_DEVICES="" nice -n 10 $COMP_PY_ANALYSIS -I -B $COMP_REPO/audit/scripts/v3_safe_by_task.py $A --nboot 2000 --out-dir $O/safe
+    CUDA_VISIBLE_DEVICES="" nice -n 10 $COMP_PY_ANALYSIS -I -B $COMP_REPO/audit/scripts/v3_safe_by_task.py $A --nboot 2000 --stac-variant rmean --out-dir $O/safe/stac_rmean   # not pre-specified
+    CUDA_VISIBLE_DEVICES="" nice -n 10 $COMP_PY_ANALYSIS -I -B $COMP_REPO/audit/scripts/v3_safe_stac_check.py $R/data/safe/pi0fast_libero10 $O/safe/stac_variants.csv
+    CUDA_VISIBLE_DEVICES="" nice -n 10 $COMP_PY_ANALYSIS -I -B $COMP_REPO/audit/scripts/v3_safe_fig.py $O/safe $O/figures/fig1_safe_pairing
+    ```
+    `v3_safe_by_task.py` also takes `--rng-seed` (default 20261118) and `--window` (common window in calls, default
+    29). Fetch `safe` and `figures`, then copy `audit/results/final_1223_v3/safe/safe_by_task.csv` to
+    `audit/results/final_1223_v3/safe_by_task.csv`.
+16. A: `v3_a_tests.py` (unit tests on synthetic scores; exit code 1 if one fails), `v3_a_run.py --small` (one task,
+    fold 0, training seed 0, 100 resamples; written to `$COMP_WORK/v3/v3_a/`), then `v3_a_run.py` (all), each as
+    `CUDA_VISIBLE_DEVICES="" nice -n 10 $COMP_PY -B complementarity/scripts/<script>`; fetch `A`.
+17. B: on the local machine `bash complementarity/tools/gpu_status.sh 3000` and use its PICK (never a GPU marked
+    EXCLUDED); on that server `export CUDA_VISIBLE_DEVICES=<picked gpu>` and
+    `nice -n 10 $COMP_PY -B complementarity/scripts/v3_b_infer.py` (frozen phase-1 checkpoints, inference only;
+    `--small`: fold 0, training seed 0, M7 only, for timing; `--threads` sets the CPU threads, default 4; caches in
+    `$COMP_WORK/v3/B/`), then `CUDA_VISIBLE_DEVICES="" nice -n 10 $COMP_PY -B complementarity/scripts/v3_b_analyze.py`
+    (`--no-hash-vis` as in step 14); fetch `B`.
+18. Y5: `v3_summary.py` reads only files tracked in the repository, so first commit the fetched results of steps 14-17
+    with `tools/sync.sh` (which also updates the mirror). Then
+    ```bash
+    CUDA_VISIBLE_DEVICES="" nice -n 10 $COMP_PY -B complementarity/scripts/v3_summary.py --out $COMP_WORK/out/final_1223_v3/summary --fig-out $COMP_WORK/out/final_1223_v3/figures
+    CUDA_VISIBLE_DEVICES="" $COMP_PY -B complementarity/scripts/v3_summary.py --manifest $COMP_WORK/out/final_1223_v3/summary/run_info.json --out $COMP_WORK/out/final_1223_v3/summary
+    ```
+    The first command runs itself a second time in a temporary directory and stops unless the outputs are
+    byte-identical. Fetch `summary` and `figures`, and move `main_table.csv`, `summary_values.json`, `checks.md` and
+    `manifest.json` from `audit/results/final_1223_v3/summary/` to `audit/results/final_1223_v3/`.
+    `v3_summary.py --check-docs <file.md> [...]` checks that every decimal number in the given documents equals a
+    formatted value of `main_table.csv` and that every quoted id exists.

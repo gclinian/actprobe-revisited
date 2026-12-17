@@ -1,8 +1,8 @@
-# 實驗結果索引（第五部分：監控器互補性與持續影像；第一、二階段）
+# 實驗結果索引（第五部分：監控器互補性與持續影像；第一、二、三階段）
 
 先讀這一頁。規則與判讀方式見 [`../plan/PREREGISTRATION.md`](../plan/PREREGISTRATION.md)（含文末兩條更動紀錄），進度見 [`../progress/STATUS.md`](../progress/STATUS.md)。
 
-本頁從開頭到〈與提案的偏離〉是**第一階段**（預先約定的 RQ2、RQ3 與各項檢查），下面的「一句話」與總結圖也只講第一階段。之後的〈第二階段（探索性）〉一節是看過第一階段結果之後才提出的追加分析，規則見 [`../plan/PREREGISTRATION_ADDENDUM.md`](../plan/PREREGISTRATION_ADDENDUM.md)；它不改變第一階段的任何數字或結論。
+本頁從開頭到〈與提案的偏離〉是**第一階段**（預先約定的 RQ2、RQ3 與各項檢查），下面的「一句話」與總結圖也只講第一階段。之後的〈第二階段（探索性）〉一節是看過第一階段結果之後才提出的追加分析，規則見 [`../plan/PREREGISTRATION_ADDENDUM.md`](../plan/PREREGISTRATION_ADDENDUM.md)；它不改變第一階段的任何數字或結論。最後的〈第三階段（v3，探索性）〉一節也是事後提出的探索性分析，規則見 [`../plan/PLAN_1223_V3.md`](../plan/PLAN_1223_V3.md)；它不改變第一、二階段的任何數字或結論。
 
 **單位**：本頁所有 AUROC 與差值都用 **0–1 尺度**（0.03 = 3 個百分點）。區間是 95% percentile bootstrap（2,000 次），在各任務內以場景為單位重抽（[init]）；學習式模型是三個 training seed 的平均。資料：SmolVLA 在 LIBERO-10，500 個場景 × 6 個 noise seed = 3,000 筆 episode。指標是同場景配對（同一場景的一次失敗與一次成功）的 Same-scene AUROC，分數取前 c 次 Policy Call 的 running max：主時點 c = 13（前四分之一，1,190 對、188 個場景、10 個任務），次要時點 c = 25（到 episode 中段，815 對、151 個場景）。實務門檻 δ = 0.03，判讀規則是預先約定第 7 節。
 
@@ -200,6 +200,141 @@
 
 重跑方式見 [`../../complementarity/README.md`](../../complementarity/README.md) 與每份文件最後的「重跑」一節。
 
+## 第三階段（v3，探索性）：評估方式、分數替換與外來畫面
+
+**地位：探索性（exploratory）。** 第三階段的分析在看過第一、二階段的結果之後才提出，重用同一批 rollout 與已儲存的分數。工作項目與事先寫定的規則在 [`../plan/PLAN_1223_V3.md`](../plan/PLAN_1223_V3.md)（2026-12-17 15:54 寫定，早於任何 v3 數字；它整理自組內 12/17 的整合計畫 v3，那份計畫不在這個 repo 中）。規格沒有寫死、由執行者決定的部分都標明「執行者的決定」。第一階段兩個預先約定的主要結果、第二階段的結論與先前所有的結果檔都沒有更動。
+
+**從這裡開始讀**：[`10_final_v3/README.md`](10_final_v3/README.md)（三個問題的結果與各項文件），以及 [`summary.md`](../../audit/results/final_1223_v3/summary.md)（繁中摘要、限制、圖說、可以說與不可以說）。本節的每個數字都由程式依 id 從唯一的正式結果表 [`main_table.csv`](../../audit/results/final_1223_v3/main_table.csv) 讀出（482 列，由 `complementarity/scripts/v3_summary.py` 從已查核的結果檔產生，每列有來源檔與選取條件），只在寫出時進位一次；id 寫在數字旁或表的最後一欄。
+
+**三個問題**（規格第 1 節）：
+
+- **RQ1，項目 S**：評估方式如何影響方法排名？在 SAFE 公開的 π0-FAST rollout 上，把 Δ = SAFE-LSTM − STAC-Single 的 AUROC 差依 SAFE split、任務與配對方式拆開。Pooled 配對 = 一個 split 中所有失敗 × 成功；同任務配對 = 只取同一任務的失敗 × 成功。
+- **RQ2，項目 A（Cross-seed Score Replacement）**：把一次執行的分數換成同一起點其他執行的分數，跨場景的排序還剩多少？
+- **RQ3，項目 B（Outcome-controlled Visual Swap）**：固定監控器 M7 與接受者自己的動作，只更換外來畫面的分配，外來畫面所屬執行的成敗方向會不會改變排序？
+
+**結果**（數字見下表）：
+
+- RQ1：在本專案的重現中，SAFE-LSTM 與 STAC-Single 的名次對配對方式敏感。Unseen 任務的 Pooled Δ 為正；同任務 Δ 在 rollout 重抽（任務固定）下為負，主要來自 SAFE task 5；把任務也當成樣本時無法區分。
+- RQ2：把一次執行的分數換成同一起點其他執行的分數時，M4、M6、M7 在 c = 13 都有損失（R 為正）。主要對比 K 在 c = 13 為負且接近 0，在 c = 25 無法區分。K 不是視覺增益。
+- RQ3：c = 25 時合併所有配對的 D 為正，但 Reversed 的錯配也比較大，只看低錯配的一半時區間包含 0；依事先寫定的規則，機制暫不判定，「動作與本體狀態錯配程度不同」列為替代解釋。
+- 加影像是否更好，只由自然輸入的 M7 − M4 回答，在兩個時點都沒有確立。
+
+### 結果表
+
+**單位與讀法。** 0–1 尺度的 AUROC 差；points = × 100，由原始值進位一次（S 區塊到兩位小數，其他到一位）。讀法依規格第 5、6 節「執行者的決定：門檻」機械套用：「為正」= 95% CI 下界 > 0，「為負」= 上界 < 0，其餘「無法區分」；「接近 0」只在整個 95% CI 落在 ±0.03 之內時使用。所有區間都是 95% percentile bootstrap，2,000 次重抽。
+
+**各區塊的設定。**
+
+- **S**：Policy π0-FAST（SAFE 公開的 LIBERO-10 rollout）。SAFE-LSTM（設定 `lstm_encoded_mean`）讀 π0-FAST 的內部特徵；STAC-Single 讀連續的預測 action chunk，不需要訓練。評分 = 每個任務最短時間窗內逐次分數的 running max（SAFE 原本的評估方式）。SAFE 的三個 split，每個 split 有 7 個 Seen 任務（評估未用於訓練的 40%）與 3 個 Unseen 任務（評估全部 rollout），先每個 split 計算再平均。沒有重複起點，所以沒有場景數。區間：在任務 × 成敗內重抽 rollout，任務固定；`S-UNS-SAME-MEAN-TASKBOOT` 例外，是既有分析的任務層級重抽。來源 `safe/safe_decomposition.csv`、`safe/bootstrap.csv`。
+- **A**：Policy SmolVLA × LIBERO-10。監控器都是 LSTM：M4 = A + P（A = 執行的 action chunk，P = Proprioception），M6 = A + P + V₀（第 0 次呼叫的影像特徵），M7 = A + P + V₀ + Vₜ（當前影像特徵）；影像特徵是 frozen DINOv3 ViT-B/16（agent 與 wrist 相機）。評分 = 第 0 到 c − 1 次 Policy Call 的 running max。只用測試折分數（每筆 episode 由測試折包含它的場景的模型給分），3 個 training seed 平均。母體 A = 同任務、同測試折、不同起點的失敗 i × 成功 j，兩者在 c 都合格，兩個起點各至少有兩次合格執行。區間：任務內以整個場景為單位重抽，跨場景配對的權重是兩個場景抽中次數的乘積，A 的所有量共用同一組重抽。來源 `A/contrasts.csv`。
+- **B**：Policy SmolVLA。監控器 M7，用第一階段凍結的、接受者測試折的 checkpoint（eval mode），不訓練新模型。接受者的 A、P、V₀ 與第 0 次呼叫的 Vₜ 不動，只把第 1 到 c − 1 次呼叫的 Vₜ 換成同一起點另一次執行（donor）的畫面。評分 = running max，3 個 training seed 平均。母體 B = 在 c 至少有兩次合格失敗與兩次合格成功的起點。區間同 A 的場景重抽，所有條件共用。c = 25 是診斷重點（看過第一階段 Random Visual Swap 在 c = 25 的降幅之後選的），c = 13 用同樣的程序完整呈現。來源 `B/contrasts.csv`。
+- **N**（自然輸入的對照）：第二階段正式表 `complementarity/results/09_phase2_summary/official_table.csv` 的 within-scene 列（同一場景的一次失敗 × 一次成功）。監控器、評分與測試折的用法同 A；區間是任務內以場景重抽。
+
+**符號。** h(a, b) = 1（a > b）、0.5（|a − b| ≤ 1e-6）、0（a < b）。Own = h(s_i, s_j)；Peer = 把 s_i、s_j 換成 i、j 起點的其他合格執行 k、l 的分數後，對所有 (k, l) 平均的 h；**R = Own − Peer**，也就是把一次執行的分數換成同一起點其他執行的分數時的損失；**K = R(M7) − R(M4)**。s(i, j) = 接受者 i 使用 donor j 的當前影像時的分數；F、S 是要評分的失敗與成功，F′、S′ 是同一起點的另一次失敗與成功；Matched = h(s(F,F′), s(S,S′))，Reversed = h(s(F,S′), s(S,F′))，**D = Matched − Reversed**（欄名 `delta_donor_outcome`，不是第二階段的場景差值 D）。
+
+| 問題 | 量 | c（環境步） | 配對 / 場景 / 任務 | 0–1 [95% CI] | points [95% CI] | 讀法 | 地位 | `id` |
+|---|---|---|---|---|---|---|---|---|
+| RQ1（S） | Unseen 任務，Pooled 配對的 Δ | 任務時間窗（29–104 次呼叫） | 5,525 / 5,621 / 5,184（split 0 / 1 / 2） / 沒有重複起點 / 每個 split 3 | +0.062 [+0.027, +0.104] | +6.19 [+2.67, +10.43] | 為正 | 探索性（v3 規格寫定） | `S-UNS-POOL-MEAN` |
+| RQ1（S） | Unseen 任務，同任務配對的 Δ（rollout 重抽，任務固定） | 任務時間窗（29–104 次呼叫） | 1,549 / 673 / 954（split 0 / 1 / 2） / 沒有重複起點 / 每個 split 3 | −0.141 [−0.234, −0.030] | −14.09 [−23.45, −3.01] | 為負 | 探索性（v3 規格寫定） | `S-UNS-SAME-MEAN` |
+| RQ1（S） | 同上一列的值，配上既有的任務層級區間（把任務也當成樣本；不是 v3 數字） | 任務時間窗（29–104 次呼叫） | 同 `S-UNS-SAME-MEAN` | −0.141 [−0.248, +0.064] | −14.09 [−24.81, +6.42] | 無法區分 | not pre-specified（描述） | `S-UNS-SAME-MEAN-TASKBOOT` |
+| RQ1（S） | Seen 任務，同任務配對的 Δ | 任務時間窗（29–104 次呼叫） | 270 / 403 / 384（split 0 / 1 / 2） / 沒有重複起點 / 每個 split 7 | +0.010 [−0.090, +0.109] | +1.05 [−8.96, +10.91] | 無法區分 | 探索性（v3 規格寫定） | `S-SEEN-SAME-MEAN` |
+| RQ1（S） | Unseen 任務，同任務配對的 Δ，每個 split 都拿掉 SAFE task 5 | 任務時間窗（29–104 次呼叫） | 每個 split 的 Unseen 任務去掉 task 5 | +0.056 | +5.62 | 只有點估計 | 探索性（v3 規格寫定） | `S-UNS-SAME-LOTO-T5` |
+| RQ2（A） | R(M4) = Own − Peer | 13（130） | 26,062 / 480 / 10 | +0.034 [+0.021, +0.049] | +3.4 [+2.1, +4.9] | 為正 | 探索性（v3 規格寫定） | `A-c13-R-M4` |
+| RQ2（A） | R(M6) | 13（130） | 26,062 / 480 / 10 | +0.015 [+0.008, +0.024] | +1.5 [+0.8, +2.4] | 為正，接近 0 | 探索性（v3 規格寫定） | `A-c13-R-M6` |
+| RQ2（A） | R(M7) | 13（130） | 26,062 / 480 / 10 | +0.019 [+0.010, +0.030] | +1.9 [+1.0, +3.0] | 為正 | 探索性（v3 規格寫定） | `A-c13-R-M7` |
+| RQ2（A） | K = R(M7) − R(M4)（主要對比） | 13（130） | 26,062 / 480 / 10 | −0.015 [−0.025, −0.006] | −1.5 [−2.5, −0.6] | 為負，接近 0 | 探索性（v3 規格寫定） | `A-c13-K` |
+| RQ2（A） | K（敏感度時點） | 25（250） | 15,466 / 340 / 10 | −0.015 [−0.031, +0.000] | −1.5 [−3.1, +0.0] | 無法區分 | 探索性（v3 規格寫定） | `A-c25-K` |
+| RQ2（A） | K，起始對照 c = 1（只用第 0 次呼叫的分數；不是主要時點） | 1（10） | 26,062 / 480 / 10 | +0.002 [−0.002, +0.007] | +0.2 [−0.2, +0.7] | 無法區分，接近 0 | 探索性（v3 規格寫定） | `A-c1-K` |
+| RQ2（A） | Own(M7) − Own(M4)，同一組配對（K 旁邊必須並列的絕對表現） | 13（130） | 26,062 / 480 / 10 | −0.054 [−0.104, −0.003] | −5.4 [−10.4, −0.3] | 為負 | 探索性（v3 規格寫定） | `A-c13-OWN7m4` |
+| RQ3（B） | D = Matched − Reversed，合併所有配對（M7） | 25（250） | 510 / 73 / 9 | +0.226 [+0.123, +0.327] | +22.6 [+12.3, +32.7] | 為正 | 探索性（v3 規格寫定） | `B-c25-D` |
+| RQ3（B） | 錯配檢查：動作距離，Reversed − Matched（標準化平方距離） | 25（250） | 510 / 73 / 9 | +0.145 [+0.080, +0.222] | —（距離，不是 AUROC） | 區間不含 0：「錯配程度不同」列為替代解釋 | 探索性（v3 規格寫定） | `B-c25-MIS-A-DIFF` |
+| RQ3（B） | 低錯配的一半中的 D | 25（250） | 327 / 56 / 9 | +0.093 [−0.035, +0.205] | +9.3 [−3.5, +20.5] | 無法區分 | 探索性（v3 規格寫定） | `B-c25-LOWMIS-D` |
+| RQ3（B） | D = Matched − Reversed（M7） | 13（130） | 816 / 106 / 9 | +0.046 [−0.023, +0.115] | +4.6 [−2.3, +11.5] | 無法區分 | 探索性（v3 規格寫定） | `B-c13-D` |
+| RQ3（B） | 同一子集上自然輸入的 M7 − M4 | 25（250） | 510 / 73 / 9 | −0.045 [−0.106, +0.011] | −4.5 [−10.6, +1.1] | 無法區分 | 探索性（v3 規格寫定） | `B-c25-NAT-M7m4` |
+| 加影像是否更好（N） | 自然輸入、within-scene 的 M7 − M4（第二階段） | 13（130） | 1,190 / 188 / 10 | −0.017 [−0.054, +0.021] | −1.7 [−5.4, +2.1] | 無法區分 | 探索性（第二階段追加約定寫定） | `N-A-13-wi-M7mM4` |
+| 加影像是否更好（N） | 自然輸入、within-scene 的 M7 − M4（第二階段） | 25（250） | 815 / 151 / 10 | −0.031 [−0.077, +0.013] | −3.1 [−7.7, +1.3] | 無法區分 | 探索性（第二階段追加約定寫定） | `N-A-25-wi-M7mM4` |
+
+怎麼讀這張表：
+
+- **RQ1**：可以寫的只有「在本專案的重現中，SAFE-LSTM 與 STAC-Single 的名次對配對方式敏感」。兩種區間分開讀：rollout 重抽（任務固定）下 Unseen 同任務 Δ 為負；任務層級重抽下無法區分，後者才回答「換一組任務是否仍然如此」。SAFE task 5 占 split 1 的 Unseen 同任務配對的 92.72%（`S-UNS-T5-SHARE-S1`）。Δpool = w × Δsame + (1 − w) × Δcross（w 是同任務配對的占比）是會計恆等式，不是 Task Prior 的因果占比。不寫「推翻 SAFE」。STAC-Single 與 SAFE 論文的差距已找到原因：論文的表用的是逐次分數的 running mean（Unseen Pooled 本專案 0.775，running mean 0.812，論文 0.812；`S-STAC-RAW-UNS`、`S-STAC-RMEAN-UNS`、`S-STAC-PAPER-UNS`）。
+- **RQ2**：c = 25 符合規格第 5 節解讀表第 2 列：「當次執行的分數有價值，但不能把它歸因於額外的影像」。c = 13 只有 M6 符合第 1 列：Peer 是 0.593 [0.541, 0.644]（`A-c13-PEER-M6`），R 的區間落在 ±0.03 內。c = 13 的 K 為負，表中沒有對應的列，只描述：在這組配對上，換掉當次分數時 M7 損失的比 M4 少，同時 M7 的 Own 比 M4 低（上表 `A-c13-OWN7m4`）。負的 K 不轉成機制。K 不是視覺增益。c = 1 只是起始對照，不用來改選時點。
+- **RQ3**：D 是合併所有配對的值。c = 25 逐對看（3 個 training seed 平均）是 296 對為正、90 對為 0、124 對為負（`B-c25-D-NPAIRS-POS`、`B-c25-D-NPAIRS-ZERO`、`B-c25-D-NPAIRS-NEG`；逐對的正負號不是事先指定的量）。規格第 6 節第 1 列要求低錯配的一半下界仍 > 0；它的區間包含 0，所以依事先寫定的規則，c = 25 的機制**暫不判定**（套用第 4 列）。動作與本體狀態的距離差區間都不含 0（本體狀態：+0.094 [+0.053, +0.142]，`B-c25-MIS-P-DIFF`），所以「動作與本體狀態錯配程度不同」列為替代解釋。Matched 與 Reversed 用真實結局建立人為對照，不是可以部署的分數，也不作因果說法。
+- **加影像是否更好**：只由自然輸入的 M7 − M4 回答（M7 − M6 作補充），兩個時點都無法區分，沒有確立；不能用 K、D 或換圖後的降幅代替。
+- **A 與 B 的母體不同**（A：同任務、不同起點，保留全成或全敗的場景；B：至少兩成兩敗的同一起點內）。兩者不相加、不相減，也不換算成幾種資訊各占多少百分比。
+
+三張主圖在 [`audit/results/final_1223_v3/figures/`](../../audit/results/final_1223_v3/figures/)（PDF 與 PNG）：圖 1 [`fig1_safe_pairing`](../../audit/results/final_1223_v3/figures/fig1_safe_pairing.png)（RQ1：每個 split 的 Pooled 與同任務 Δ，以及 Unseen 同任務配對的任務組成）、圖 2 [`fig2_score_replacement`](../../audit/results/final_1223_v3/figures/fig2_score_replacement.png)（RQ2：一個真實配對的 Own 與 Peer，以及 M4、M6、M7 的 Own、Peer、R、K）、圖 3 [`fig3_visual_evidence`](../../audit/results/final_1223_v3/figures/fig3_visual_evidence.png)（自然輸入的三個差值、B 的四個條件、錯配檢查、低錯配一半的 D）。每張圖的 Policy、輸入、cutoff、樣本、區間與地位寫在 [`summary.md`](../../audit/results/final_1223_v3/summary.md) 第 5 節的圖說。
+
+### 團隊計畫的交付項目在哪裡
+
+組內整合計畫第 6 節列出的交付規格（那份計畫不在 repo 中；規格第 2 節的 Y0–Y6 是它的整理）：
+
+| 交付項目（最低內容） | 位置 |
+|---|---|
+| `manifest.json`、`checks.md`：版本、輸入 hash、訓練折與測試折隔離、亂數種子、精確命令、計算成本、實際偏離與錯誤 | 整合版 [`manifest.json`](../../audit/results/final_1223_v3/manifest.json)（欄位 `versions`、`inputs`、`fold_isolation`、`random_seeds`、`commands`、`compute_cost`、`deviations_from_specification`、`errors_found_and_fixed`、`two_run_identical`）與 [`checks.md`](../../audit/results/final_1223_v3/checks.md)；各項目自己的 `foundation/manifest.json`、`safe/manifest.json`、`safe/checks.md`、`A/manifest.json`、`A/checks.md`、`B/manifest.json`、`B/checks.md` |
+| `safe_by_task.csv`：split、task、成敗數、有效配對、權重、兩模型分數與差值，取不到的欄位標 NA | [`safe_by_task.csv`](../../audit/results/final_1223_v3/safe_by_task.csv)（與 `safe/safe_by_task.csv` 相同）；分解、重抽、敏感度、task 5 與 STAC-Single 核對在 [`safe/`](../../audit/results/final_1223_v3/safe/)；文件 [`10_final_v3/rq1_safe.md`](10_final_v3/rq1_safe.md) |
+| `A/peer_by_pair.csv`、`A/contrasts.csv`：配對 ID、兩邊 donor 數、Own、Peer、R、K、時間與有效樣本 | [`A/peer_by_pair.csv.gz`](../../audit/results/final_1223_v3/A/peer_by_pair.csv.gz)（壓縮，見下面〈執行時才決定的事〉；列號對照 `A/episode_index.csv`）、[`A/contrasts.csv`](../../audit/results/final_1223_v3/A/contrasts.csv)、`A/coverage.csv`（有效樣本與流失）、`A/timing.json`（時間）；文件 [`10_final_v3/rq2_score_replacement.md`](10_final_v3/rq2_score_replacement.md) |
+| `B/coverage.csv`、`B/swap_by_pair.csv`、`B/contrasts.csv`：接受者與 donor 對應、四條件分數、D、A/P 距離與敏感度、剔除原因 | [`B/coverage.csv`](../../audit/results/final_1223_v3/B/coverage.csv) 與 `B/coverage_excluded.csv`（剔除原因）、[`B/swap_by_pair.csv`](../../audit/results/final_1223_v3/B/swap_by_pair.csv)（seed 平均；每個 seed 的 s(i, j) 在 `B/swap_scores.csv.gz`）、[`B/contrasts.csv`](../../audit/results/final_1223_v3/B/contrasts.csv)、`B/by_task.csv`；文件 [`10_final_v3/rq3_visual_swap.md`](10_final_v3/rq3_visual_swap.md) |
+| `main_table.csv`、`figures/`、`summary.md`：唯一正式結果表、圖與產圖命令、約 200 字繁中摘要及限制；註明 Policy、cutoff、fold、樣本、任務、配對、單位、CI 層級、來源與分析地位 | [`main_table.csv`](../../audit/results/final_1223_v3/main_table.csv)（每列都有這些欄位）、[`figures/`](../../audit/results/final_1223_v3/figures/)、[`summary.md`](../../audit/results/final_1223_v3/summary.md)（〈摘要〉與〈限制〉兩段、第 5 節圖說、第 8 節產表與產圖命令；圖 1 的命令在 [`10_final_v3/rq1_safe.md`](10_final_v3/rq1_safe.md)〈如何重跑〉） |
+| 規格 Y1：鎖定資料與基準 | [`foundation/`](../../audit/results/final_1223_v3/foundation/)；文件 [`10_final_v3/foundation.md`](10_final_v3/foundation.md) |
+| 規格 Y6：稽核與結果索引 | 稽核見下面〈查核紀錄〉；結果索引是本節與 [`10_final_v3/README.md`](10_final_v3/README.md)。報告與海報的 v3 更新是 Y6 的另一部分，不在本節 |
+
+### 檢查與證據
+
+| 檢查 | 狀態 | 依據 |
+|---|---|---|
+| Y1 驗收：用規格第 3 節的來源重現第二階段正式表的數字與第 6 節的場景數 | **通過**。112 / 112 項重現，最大差 9.7e-17（門檻 1e-9）（`P-FOUND-ACCEPT-OK`、`P-FOUND-ACCEPT-N`、`P-FOUND-ACCEPT-MAXDIFF`） | `foundation/acceptance.csv`；[`checks.md`](../../audit/results/final_1223_v3/checks.md) 第 1–35 列（另含 frozen checkpoint 齊全、第 0 次呼叫分數的檢查） |
+| S：重現既有的 SAFE 數字、恆等式殘差、同分、task 5、與論文 STAC-Single 的差距 | **通過**。重現最大差 1.3e-16（`P-S-REPRO-MAXDIFF`），恆等式最大殘差 1.3e-16（`P-S-IDENTITY-MAXRESID`）；task 5 的 STAC-Single 在兩個 split 相同是依構造必然的結果，不算一項檢驗；差距已找到原因（running mean） | `safe/checks.md`、`safe/repro_check.csv`、`safe/ties.csv`、`safe/task5_check.csv`、`safe/stac_check.md`；`checks.md` 第 36–41 列 |
+| A：規格的五項單元測試（只用合成分數，每一項也在必須失敗的輸入上確實失敗）；完整 cross-scene 配對上的 Own 等於第二階段的 cross-scene AUROC；SAFE-LSTM 的測試折與監控器相同；母體數與 Y1 相同 | **通過**。錨點最大差 9.5e-16（`P-A-ANCHOR-MAXDIFF`） | `A/unit_tests.json`、`A/anchors.csv`、`A/comparators_check.json`、`A/checks.md`；`checks.md` 第 42–49 列 |
+| B 的自我檢查（規格第 6 節）：(1) s(i, i) 重現儲存的分數；(2) M6 的 D 恰好是 0；(3) 對調 F′ 與 S′ 時 D 變號；(4) 合成的「只讀 action」打分器 D = 0、「只輸出 donor 成敗標籤」打分器 D = 1；接線驗收；母體數與規格相同 | **通過**。(1) 最大差 1.3e-07（門檻 1e-6，`P-B-REPRO-MAXDIFF`）；(2) `B-c25-M6-D`、`B-c13-M6-D`；重算第一階段 Random Swap 的最大差 1.3e-16（`P-B-WIRING-MAXDIFF`）。M6 的檢查只證明接線正確 | `B/repro.csv`、`B/wiring.csv`、`B/contrasts.csv`、`B/checks.md`；`checks.md` 第 50–65 列 |
+| B 的錯配檢查（規格第 6 節） | 兩個時點的動作與本體狀態距離差，區間都不含 0：「錯配程度不同」列為替代解釋；低錯配的一半見上表 | `B/contrasts.csv` 的 `mismatch_*` 列、`B/swap_by_pair.csv`；[`10_final_v3/rq3_visual_swap.md`](10_final_v3/rq3_visual_swap.md) 第 5 節 |
+| Y5 整合：正式表每一列用新的讀取器從來源重選並完全相等；每個選取條件恰好對到一列；跨區塊錨點與恆等式（c = 13 時 A 的 Own 等於第二階段 cross-scene AUROC；R = Own − Peer；K；D）；兩次執行逐位元相同；圖的大小與字級 | **通過** | `checks.md` 第 66–74 列；`manifest.json` 的 `two_run_identical` |
+| π0.5 能否做 B | 不能：至少兩成兩敗的起點數是 0，每個起點最多 3 次重複（`P-PI05-B-SCENES`、`P-PI05-MAXREP`） | `complementarity/results/08_second_policy/pi05_cells.csv`；[`summary.md`](../../audit/results/final_1223_v3/summary.md) 第 6 節 |
+| 獨立重算 | 每個項目都由另一個 agent 用自己的程式重算後才算完成 | 下面〈查核紀錄〉 |
+
+### 執行時才決定、規格沒有寫死的事
+
+| 決定 | 內容 | 記在哪裡 |
+|---|---|---|
+| 解讀門檻（規格第 5、6 節標明「執行者的決定：門檻」） | 「為正」= 95% CI 下界 > 0；「為負」= 上界 < 0；其餘寫「無法區分」；「接近 0」只在整個 95% CI 落在 ±0.03 之內時使用。B 的解讀表四列條件也寫在規格第 6 節，執行時機械套用 | 規格第 5、6 節；`main_table.csv` 的 `reading` 欄；`A/readings.csv`；[`10_final_v3/rq3_visual_swap.md`](10_final_v3/rq3_visual_swap.md) 第 7 節 |
+| c = 1 的分數 | 用 `comp.v3.call0()`：c = 13 那一輪訓練的測試折模型在第 0 次呼叫的分數。c = 25 那一輪的模型另外訓練，它在第 0 次呼叫的分數不同，沒有使用。母體與 c = 13 相同。c = 1 只作起始對照，不得用來改選主要時點。STAC-Single 在第 0 次呼叫全部是 0，沒有資訊 | [`10_final_v3/foundation.md`](10_final_v3/foundation.md) 第 7 節與 `foundation/call0_check.csv`；[`10_final_v3/rq2_score_replacement.md`](10_final_v3/rq2_score_replacement.md) 第 3 節 |
+| 錯配距離的尺度 | 接受者與 donor 在第 1 到 c − 1 次呼叫的 A（或 P）序列，除以評分模型訓練折的標準差（模型內存的 normalization buffer）；每次呼叫先對維度取平方差的平均，再對呼叫平均；A、P 分開報。用維度平均而不用加總，是為了讓 A 與 P 能在 g = (\|ΔA\| + \|ΔP\|) / 2 中相加（g 用來挑低錯配的一半） | [`10_final_v3/rq3_visual_swap.md`](10_final_v3/rq3_visual_swap.md) 第 5、10 節；`manifest.json` 的 `deviations_from_specification` |
+| 示範用的實例 | A（圖 2 (a)、`A/example_two_scenes.csv`）：c = 13 主母體在配對表順序中的第一對，不依結果挑選。B（`B/example_scene.csv`）：c = 25 時恰好兩成兩敗、而且 seed 平均 D 不為 0 的場景中編號最小的一個；「D 不為 0」是在看到第一個候選場景（所有交換都不改變分數）之後才加上的，只影響用哪個場景示範，不影響任何結果 | [`10_final_v3/rq2_score_replacement.md`](10_final_v3/rq2_score_replacement.md) 第 1 節；[`10_final_v3/rq3_visual_swap.md`](10_final_v3/rq3_visual_swap.md) 第 1、10 節 |
+| 逐對表的壓縮 | 公開 repo 的每個檔案不超過 3 MB。A 的逐對表存成 `A/peer_by_pair.csv.gz`（團隊計畫寫 `peer_by_pair.csv`），兩次執行以整數列號 `f_row`、`s_row` 表示，對照表是 `A/episode_index.csv`。B 的 `swap_by_pair.csv` 存 3 個 training seed 的平均（團隊計畫要求含 training seed），每個 seed 的 s(i, j) 在 `B/swap_scores.csv.gz`，列號對照 `B/episode_index.csv`。gzip 檔重跑後只有檔頭的時間不同，解壓後的內容相同 | [`10_final_v3/rq2_score_replacement.md`](10_final_v3/rq2_score_replacement.md) 第 9、10 節；[`10_final_v3/rq3_visual_swap.md`](10_final_v3/rq3_visual_swap.md) 第 10、11 節 |
+| 驗收門檻 | 規格寫「差異超過進位誤差」時先查；執行時採用較嚴的 1e-9 | [`10_final_v3/foundation.md`](10_final_v3/foundation.md) 第 8 節 |
+| S 的同分與重抽格子 | 同分只在完全相等時記 0.5（沿用 SAFE 的 sklearn 指標；實際上沒有同分）；重抽格子包含訓練用的 rollout，讓同一個 ID 在每個 split 的權重相同；逐一排除任務時對三個 split 都平均 | [`10_final_v3/rq1_safe.md`](10_final_v3/rq1_safe.md)〈規格與組內計畫的差異〉；`safe/manifest.json` |
+| A 的解讀表第 2 列 | 規格沒有說是哪一個模型的 R，所以對 M4、M6、M7 各判一次 | `A/checks.md` 第 5 節 |
+| B 的 donor 列舉 | 每個場景依循環位移分輪，每一個有序的（接受者, donor）組合恰好出現一次 | [`10_final_v3/rq3_visual_swap.md`](10_final_v3/rq3_visual_swap.md) 第 10 節 |
+| 正式表的錨點 | A 的 Own 等於第二階段 cross-scene AUROC 這件事只在 c = 13 斷言：c = 25 時母體 A 有流失，是完整配對的子集 | `checks.md`；`manifest.json` |
+
+### 不能當證據的比較
+
+可以列出數字，但不支持任何主張：
+
+1. `main_table.csv` 中地位是 `not pre-specified, descriptive` 的每一列（93 列），包括：時點差（`A-CUT-*`）、A 的場景等權與任務等權（`A-*-SCENEEQ`、`A-*-TASKEQ`）、依 donor noise seed 拆開的 Peer（`A-*-PEERSEED-*`）、B 逐對 D 的正負號數目與逐任務的 D（`B-*-D-NPAIRS-*`、`B-*-D-TASK-*`）、去掉 split 1 的 S（`S-UNS-*-NOS1`）、既有的任務層級區間（`S-UNS-SAME-MEAN-TASKBOOT`，只用來說明 rollout 重抽的區間不能推廣到其他任務）、running mean 版的 STAC-Single（`S-STAC-RMEAN-*`、`S-RMEAN-*`）與 π0.5 的起點計數（`P-PI05-*`）。
+2. K 當作視覺增益或損失；把負的 K 轉成機制，或說成「M7 比 M4 更不依賴當次執行，因為看了影像」。
+3. D，或 Matched、Reversed、Shared 的值，當作可以部署的 AUROC，或當作監控器「看見失敗」的證據。它們用真實結局建立人為對照。第一階段 Random Visual Swap 的降幅同樣不能證明模型認出了失敗。
+4. 時點差（`A-CUT-*`，兩個時點共同的配對上）：不是事先指定的分析，不用來說「效果隨時間增加」。
+5. running mean 版 STAC-Single 的旁表（`safe/stac_rmean/`）：只用來解釋與 SAFE 論文的差距，本文的主結果依規格使用原始分數。
+6. 依 noise seed 的分組（A 的「i、j 的 noise seed 相同或不同」、「只用 noise seed 0、2、3、4、5」，以及依 donor noise seed 拆開的 Peer）：noise seed 與任務、收集批次（campaign）綁在一起，所以這些分組混有任務與批次的差異，不是 noise seed 本身的檢驗。
+7. 用 c = 1 改選時點；把 c = 25 無法區分的 K 說成 M7 與 M4 相同；把任何不顯著的差說成等效。
+8. 把 A 與 B 的數字相加、相減，或換算成幾種資訊各占多少百分比。
+9. 把 S 的 rollout 重抽區間當成「換一組任務也成立」的證據；把恆等式當成 Task Prior 的因果占比。
+
+### 查核紀錄
+
+每個工作項目都由另一個 agent 用自己的程式重算（[`05_audit/`](05_audit/)）：
+
+| 檔案 | 對象 | 結果 |
+|---|---|---|
+| [`v3_foundation.md`](05_audit/v3_foundation.md) | Y1 鎖定資料與基準 | 通過；3 個 minor（在 `v3_fixes.md` 處理） |
+| [`v3_safe.md`](05_audit/v3_safe.md) | Y2，項目 S | 通過；4 個 minor 已修正 |
+| [`v3_a.md`](05_audit/v3_a.md) | Y3，項目 A | 第一輪 1 個 major（沒有直接估計時點差就說 c = 25 的 R 較大），修正後通過 |
+| [`v3_b.md`](05_audit/v3_b.md) | Y4，項目 B | 第一輪 1 個 major（把合併的 D 寫成每一對都為正），修正後通過 |
+| [`v3_fixes.md`](05_audit/v3_fixes.md) | Y1–Y4 第一輪查核後的 minor 修正 | 通過；1 個 minor |
+| [`v3_sheet.md`](05_audit/v3_sheet.md) | Y5 整合：正式結果表、圖 2、圖 3、摘要、manifest、checks | 第一輪 1 個 major（摘要段用了 B 解讀表第 1 列的結論句），第二輪複核通過；1 個新的 minor |
+
+重跑方式（每個步驟的指令）見 [`../../complementarity/README.md`](../../complementarity/README.md)〈Phase 3 (v3, exploratory)〉與每份 v3 文件最後的重跑一節。
+
 ## 目錄
 
 | 目錄 | 內容 |
@@ -214,3 +349,4 @@
 | `07_one_update/` | 第二批：時間順序與對照、One-Update 結果、打亂標籤未通過的診斷 |
 | `08_second_policy/` | 選做的一項：π0.5 盤點、資料準備、重現結果 |
 | `09_phase2_summary/` | 第二階段的正式結果表摘要、總結圖說、限制（從這裡開始讀） |
+| `10_final_v3/` | 第三階段（v3，探索性）：S、A、B 與基準的文件和索引（從 `10_final_v3/README.md` 開始讀；結果檔在 `audit/results/final_1223_v3/`） |

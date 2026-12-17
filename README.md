@@ -21,6 +21,8 @@ ActProbe ([arXiv:2606.08508](https://arxiv.org/abs/2606.08508)) and SAFE
    action score help, and does a monitor gain from seeing the current camera frames instead of only the first one
    ([`complementarity/`](complementarity/README.md); results index [`docs/experiments/README.md`](docs/experiments/README.md),
    plan and decision rules [`docs/plan/`](docs/plan/), progress log [`docs/progress/STATUS.md`](docs/progress/STATUS.md)).
+   Phase 3 (v3, exploratory) adds three analyses on SAFE's rollouts and the SmolVLA replicates; index
+   [`docs/experiments/10_final_v3/README.md`](docs/experiments/10_final_v3/README.md).
 
 ## Headline findings
 
@@ -68,6 +70,31 @@ All numbers are AUROC × 100 (50 = chance). Details, intervals and caveats are i
   π0.5, with monitors retrained on its own rollouts, five of six differences replicate SmolVLA (same direction,
   overlapping intervals; the first image is lower at 250 environment steps, −18.8 [−26.8, −10.5]), with low power: its
   intervals are 1.6 to 2.4 times wider.
+- **Evaluation, score replacement and foreign frames** (part 5, phase 3; exploratory: proposed after the earlier
+  results were seen, on the same rollouts, with rules fixed in [`docs/plan/PLAN_1223_V3.md`](docs/plan/PLAN_1223_V3.md)
+  before any phase-3 number; [index](docs/experiments/10_final_v3/README.md); every number below is read from
+  [`main_table.csv`](audit/results/final_1223_v3/main_table.csv) by the id in the HTML comment next to it).
+  (RQ1) On SAFE's own π0-FAST rollouts, in this project's reproduction the ranking of SAFE-LSTM and STAC-Single is
+  sensitive to the pairing: on unseen tasks SAFE-LSTM minus STAC-Single is +6.19 [+2.67, +10.43]<!-- S-UNS-POOL-MEAN -->
+  on pooled pairs and −14.09 [−23.45, −3.01]<!-- S-UNS-SAME-MEAN --> on same-task pairs with the tasks held fixed, mostly
+  from one task (SAFE task 5); when the tasks are resampled as well, the same-task interval is
+  [−24.81, +6.42]<!-- S-UNS-SAME-MEAN-TASKBOOT, not pre-specified --> and includes zero. The split
+  into pooled, same-task and cross-task pairs is an accounting identity, not a causal share of a task prior.
+  (RQ2) Replacing a run's score by the scores of other runs from the same initial state costs every monitor some
+  cross-scene AUROC in the first quarter (loss R = Own − Peer; M4 +3.4 [+2.1, +4.9]<!-- A-c13-R-M4 -->). The contrast
+  K = R(M7) − R(M4) is −1.5 [−2.5, −0.6]<!-- A-c13-K -->, negative and near zero, and cannot be distinguished from zero at
+  mid-episode (−1.5 [−3.1, +0.0]<!-- A-c25-K -->). K is not a visual gain. (RQ3) The frozen monitor with continued vision
+  (M7) was re-scored with the later frames of another run of the same scene. Giving each run frames from a run with
+  the same outcome rather than the opposite one (D = Matched − Reversed, pooled over all pairs; an artificial
+  contrast built with the true outcomes, not a deployable score) changes the same-scene AUROC by
+  +22.6 [+12.3, +32.7]<!-- B-c25-D --> at mid-episode (per pair: 296 positive, 90 zero,
+  124 negative<!-- B-c25-D-NPAIRS-POS, -ZERO, -NEG; not pre-specified -->). The opposite-outcome frames
+  also mismatch the run's actions and proprioception more, which is listed as an alternative explanation, and in the
+  low-mismatch half the interval includes zero (+9.3 [−3.5, +20.5]<!-- B-c25-LOWMIS-D -->), so by the rule fixed in
+  advance the mechanism is not judged. No causal claim is made. Whether
+  images help is answered only by the natural-input M7 − M4, which is not established (within a scene
+  −1.7 [−5.4, +2.1]<!-- N-A-13-wi-M7mM4 --> in the first quarter and −3.1 [−7.7, +1.3]<!-- N-A-25-wi-M7mM4 -->
+  at mid-episode). A and B use different populations and are not combined.
 
 Documents: [report (CVPR template, PDF)](docs/report.pdf) · [poster (A0, PDF)](docs/poster.pdf) · LaTeX sources in
 `docs/report/` and `docs/poster/`.
@@ -80,9 +107,11 @@ Documents: [report (CVPR template, PDF)](docs/report.pdf) · [poster (A0, PDF)](
 audit/                 parts 1-3 (one "run directory"; the code expects to be run from here)
   src/                 Python packages: apdata, aprollout (rollout harness), gpuguard, method, method_own,
                        method_safe (LEVELS and references), safe_patched (two patched SAFE files), vlafd
-  scripts/             experiment, analysis, audit and figure scripts (about 525 files)
+  scripts/             experiment, analysis, audit and figure scripts (about 525 files); v3_safe_*.py: part 5,
+                       phase 3, item S
   env.sh               analysis environment; env_rollout.sh: rollout environment
-  results/             small summary tables (*.md, *.csv, *.json under 300 KB) behind the reported numbers
+  results/             small summary tables (*.md, *.csv, *.json under 300 KB) behind the reported numbers;
+                       results/final_1223_v3/: part 5, phase 3 (main_table.csv, figures, per-item files)
   figures/             figures (png + pdf)
   results.tsv          ledger of experiments
   predictions.tsv      predictions registered before the results, with verdicts
@@ -95,9 +124,11 @@ wam/                   part 4: files to overlay on the ActProbe repository (see 
 complementarity/       part 5: library, scripts, small result tables and figures (see complementarity/README.md)
 docs/                  report (CVPR template) and poster (A0), PDFs and LaTeX sources
   plan/                part 5: plan and pre-registration (sample, primary comparisons, decision rules, change log);
-                       phase 2: PLAN_1223.md and PREREGISTRATION_ADDENDUM.md (exploratory analyses, change log 1-5)
+                       phase 2: PLAN_1223.md and PREREGISTRATION_ADDENDUM.md (exploratory analyses, change log 1-5);
+                       phase 3: PLAN_1223_V3.md (exploratory analyses S, A, B)
   experiments/         part 5: one result document per work item, audit notes, results index (Traditional Chinese);
-                       phase 2 in 06_pairing/, 07_one_update/, 08_second_policy/; start at 09_phase2_summary/summary.md
+                       phase 2 in 06_pairing/, 07_one_update/, 08_second_policy/; start at 09_phase2_summary/summary.md;
+                       phase 3 in 10_final_v3/ (start at 10_final_v3/README.md)
   progress/            part 5: progress log (STATUS.md)
   proposal/            part 5: the project proposal
 LICENSES/              full text of third-party licenses
@@ -226,6 +257,13 @@ steps of these pipelines, number audits (`audit*`, `lead_check*`) or one-off che
   (a control failed); the π0.5 replication has 127 to 158 pairs. Labels are the final outcome only, so no result says
   when a failure happens. See section (f) of
   [`docs/experiments/09_phase2_summary/summary.md`](docs/experiments/09_phase2_summary/summary.md).
+- Part 5, phase 3 (v3) is exploratory: proposed after the phase-1 and phase-2 results were seen, on the same rollouts,
+  with rules fixed in [`docs/plan/PLAN_1223_V3.md`](docs/plan/PLAN_1223_V3.md) before its numbers; analyses outside that
+  plan are marked as not pre-specified and support no conclusion. RQ1 uses SAFE's three splits with three unseen tasks
+  each and depends on one task. RQ2 and RQ3 use only SmolVLA; analysis B cannot be run on π0.5, which has at most
+  3<!-- P-PI05-MAXREP --> replicates per scene. The two analyses use different populations and are
+  never added, subtracted or turned into shares; Matched and Reversed use the true outcomes, are not deployable scores
+  and support no causal claim. See [`audit/results/final_1223_v3/summary.md`](audit/results/final_1223_v3/summary.md).
 - This is research code. It was produced largely by automated coding agents under human direction. Comments refer to
   the agents' working files (`JOURNAL.md`, `DECISIONS.md`, `rounds/`), which are not included.
 - For the release, absolute paths were replaced by environment variables with defaults relative to the checkout, and
