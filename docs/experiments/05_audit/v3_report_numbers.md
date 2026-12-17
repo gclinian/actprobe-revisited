@@ -73,3 +73,63 @@
 8. 第 297 行：「At c = 13, D is +4.6 [−2.3, +11.5]」沒有讀法用詞。修正：補上「, which cannot be distinguished from zero」。
 9. 第 1034–1045 行（表 B 逐任務）：`B-c*-D-TASK-*` 的地位是 not pre-specified，圖說只寫 "descriptive"。修正：「(point estimates; not pre-specified, descriptive; ...)」。第 306 行的 `P-PI05-*` 兩個計數也是 not pre-specified，可以加上同樣的標示。
 10. `report_map.md`：第 2 節漏列舊 §7 被刪的兩段（見第 5 點）；第 3 節漏列圖 1 圖說的「task 8」（來源：`rq1_safe.md` 第 64 行）。另外第 262 行 M6 控制的「D exactly 0.0」寫在 Formal reading 段之前；它不是 M7 的 D，所以我不算違規，但若要完全照字面，可以把這句移到 Formal reading 段之後。
+
+## 2026-12-17 19:49（台北時間，`TZ=Asia/Taipei date`）：第二輪，受稽核的 commit `c83809a`
+
+只看數字。結論：**通過**（沒有 blocker，沒有 major；4 個 minor）。
+
+### 1. 建置與 PDF
+
+- 用 tectonic（`build_docs.sh` 的 cache 與指令）只編 `main.tex` 到新的暫存目錄：成功，19 頁；log 沒有 overfull、沒有 undefined reference 或 citation。
+- 我的建置與 `docs/report.pdf` 的 `pdftotext -layout` 輸出完全相同。PDF metadata 只有 Creator、Producer、CreationDate。
+- 第 8 頁同時有「Statement on AI assistance」與「References」；第 1–7 頁都沒有。第 1、7、8 頁看過圖（60 dpi）：三位作者的中文名字在第 1 頁，表 3、表 4 在欄內。
+
+### 2. 巨集（自己的格式化程式）
+
+- `main.tex` 共有 641 個巨集呼叫、377 個不同的 id（主文 120 個）。我的程式直接讀 `main_table.csv` 的 value／lo95／hi95 與 `official_table.csv` 的 point／lo95／hi95、n_pairs／n_scenes／n_tasks，乘 100（AUROC、差值、比例）或不乘（計數、距離、ms），用 half-even 進位到巨集的位數再比較；科學記號的檢查值比較尾數與指數：**1,227 個欄位全部一致，不符 0**。AUROC 水準都沒有正負號；差值都有正負號，只有 6 個原始值恰為 0 的（`B-c*-M6-D`、`S-UNS-SAME-S2`、兩個逐任務 D）印成無號的 0.0，符合產生器的規則。
+- 293 個 `\Vci` 都組成「值 [下界, 上界]」，在我建置的 PDF 的 `pdftotext` 中全部找到；其餘 `\V` 除了 6 個科學記號（PDF 中為「1.3 × 10−16」等形式，也找到）之外都找到。
+- `report_map.md` 第 4 節列出的 id 與實際用到的 id 完全相同（377 個，兩邊都沒有多或少）。
+
+### 3. 主文每個巨集所指的量
+
+逐一對照 quantity、cutoff、population、n、status、reading 欄（摘要到 AI 聲明共 120 個 id）：
+- 摘要：`S-UNS-POOL-MEAN` +6.2、`S-UNS-SAME-MEAN` −14.1、`N-G-dfusion` −0.6（c = 13，pre-registered primary）、`A-c13-R-M4` +3.4、`A-c25-R-M4` +7.5、`N-A-13/25-wi-M7mM4` −1.7／−3.1（兩者都無法區分）、`N-G-swap-25` −11.8、「not judged」寫在 `B-c25-LOWMIS-D` +9.3 [−3.5, +20.5] 與 `B-c25-D` +22.6 之前。都對。
+- RQ1：S 的每個 split 與平均值、w、task 5 在 split 1 的比例 92.7 %、拿掉 task 5 的 +5.6、其他任務 −17.6 到 −14.0、任務層級區間 [−24.8, +6.4]（有標 not pre-specified）、task-equal −6.7 [−13.9, +1.2]（文字寫「interval contains zero」）、前 29 次呼叫的 +19.8／−12.8、STAC-Single 83.7／77.5、running mean 85.5／81.2（有標 not pre-specified）。都對。
+- RQ2：母體 26,062／480／10 與 15,466／340／10；R 三個監控器兩個時點的下界都 > 0；K 在 c = 13 是 −1.5 [−2.5, −0.6]（negative、near zero），c = 25 是 −1.5 [−3.1, +0.0]（無法區分）。第 1 列只給 c = 13 的 M6：我用原始值確認 M7 在 c = 13 的 R 上界是 0.0304，超過 0.03，所以 M7 不符合第 1 列（印出來是 3.0）。逐一排除任務 10／10、3／7 與表相同。
+- RQ3：within／cross 的方向、cutoff 與讀法用詞都對；π0.5 的 c′ = 26／50 對應 130／250 步（env_steps 欄）。表 3 的每一格都是對的 id 與 cutoff。B 的 c = 25 有 510／73／9，低錯配一半 327／56。
+- 表 4（A 與 B 合讀）的數字與讀法都對。
+
+### 4. 主文直接打的數字
+
+我用程式抽出摘要與第 1–6 節所有不經巨集的數字，逐一追到來源：
+- +9.2、−0.0、84–97 %、3.6、four of five、+3.4、+7.2、seven of nine、three of nine、+14.6、−5.8：7d653bc 第 58、59、181、191 行，意思相同。
+- 70.9、84.3：第 243、254 行；38.6 %、29.4 %：第 367 行；+1.6 [−0.2, +3.3]（mid-episode ΔFusion）：第 349、367 行。我搜尋了兩張表：沒有一列是這幾個量（`A-c25-OWN-STAC` 也是 84.3，但它是母體 A 的跨場景配對，不是「所有同任務配對」），所以直接打字是允許的。
+- 3,000／500、π0.5 1,500 三次、27 checkpoints、bcdd52d、25 calls、RTX 3090、GPU 故障句：舊第 99、335、359、452、454、564 行。2,750／902／500、250／250、68／244／188、105／129／151／115：`foundation/` 的檔案，見對照表第 3 節。圖 2 的 39、7、fold 0、seed 0、16、12：`A/example_two_scenes.csv` 的 summary 列（M4、seed 0：peer_sum 12、peer_count 16）與 `summary.md` 第 112 行。
+- 沒有發現推導出的數字或重新進位的數字。
+
+### 5. 附錄與 7d653bc 的逐段數字比對
+
+我寫程式把巨集展開成印出的值，比較各段的數字多重集合：
+
+| 舊段落 → 新附錄 | 舊 | 新 | 結果 |
+|---|---|---|---|
+| Setup + Reproduction + Audit → C | 200 | 201 | 少 27（移到主文 §2）與 10（「LIBERO-10」改寫到主文 §2）；多 85.5、81.2（STAC 落差的新解釋）與圖 fig15 的 level 2 |
+| Replicated Scenes → D | 69 | 71 | 沒有遺失；多 42、85（舊 Limitations 移入） |
+| LEVELS → E | 69 | 69 | 完全相同 |
+| Complementarity（舊 §7）→ F | 199 | 201 | 沒有遺失（上一輪少的 20 個數字已恢復）；多 25、1,920（舊 Limitations 移入） |
+| WAM → H | 91 | 92 | 多 32（舊 Limitations 移入） |
+| 舊附錄 A → G | 401 | 402 | 沒有遺失；多 141（舊 Limitations 移入） |
+
+整份舊稿與整份新稿比較：只有 15,500（舊摘要 (3)）與一個 6.3（舊摘要中 LEVELS 的 +6.3；App. E 仍有）不再出現，兩者都列在對照表第 2 節第 2、3 項。
+逐句比對（巨集展開、交叉引用正規化後）：除了時態、交叉引用、`=` 的排版、浮動位置與圖寬之外，實質改動只有：STAC 落差的句子（第 2 節第 1 項）、舊結論與建議（第 8、15 項）、AI 聲明（第 9 項）、Setup 的「For §§ we generate our own rollouts」（只是引導句）。對照表都有列。
+
+### 6. 圖檔
+
+三個 fig_v3_*.pdf 在 `docs/report/fig/`、`docs/poster/fig/` 與 `audit/results/final_1223_v3/report_figs/` 逐位元相同（`cmp`）。圖說的配對／場景／任務數都由巨集印出，其餘數字已在第 4 點追到來源。
+
+### 7. Minor
+
+1. `main.tex` 第 61 行（摘要）與第 89 行（表 1）：ΔFusion 的「gain is limited (below 3 points / δ)」沒有說只在 first quarter（mid-episode 是「not enough evidence」）。摘要後面的「The first-quarter fusion ... tests ... were pre-registered」部分限定了範圍。修正：「yet in the first quarter the fusion gain is limited (below 3 points; pre-registered, −0.6)」；表 1：「... is limited (below δ) in the first quarter」。
+2. 第 60 行（摘要）：−14.1 只寫「mostly from one task」，沒有說只在 tasks fixed 時為負、任務層級區間包含 0。修正：「... −14.1 same-task (negative with the tasks fixed; the task-level interval contains zero), mostly from one task」。
+3. `report_map.md` 第 3 節漏列幾個直接打的數字：§5.4 的「five of six」（舊 386 行）、§1 的「mid-November 2026」（`related_work.md` 時間表）、§2 的「five scene-disjoint folds」與「three training seeds」（舊 120、535 行）、§4 的「of 10 versions」（`A-c13-K-LOTO-NNEG` 的 quantity 欄）。都追得到來源，只是沒有列。
+4. 第 184 行：主文濃縮時省略了舊 191 行的「$-3.6$ without the two OpenVLA cells, where the consistency error carries no signal」；App. C 保留原句，所以沒有遺失，只是主文少了這個限定。可以不改。
