@@ -319,6 +319,10 @@ def main():
                    np.array_equal(stats[f"sd_{sl}_f{f}_s0"], stats6[f"sd_{sl}_f{f}_s{s}"])
                    for f in range(5) for s in range(3) for sl in ("A", "P"))
         chk["stats_identical_across_seeds_and_M6_M7"] = bool(same)
+        V0 = np.load(RD.vis_path("dinov3_vitb16"), mmap_mode="r")
+        chk["call0_frame_maxabs_within_B_scenes"] = float(max(
+            np.abs(np.asarray(V0[r, 0], np.float32) - np.asarray(V0[r[0], 0], np.float32)[None]).max()
+            for r in runs.values()))
         chk["sd_floor_dims"] = {sl: int(sum((stats[f"sd_{sl}_f{f}_s0"] <= 1e-6).sum() for f in range(5)))
                                 for sl in ("A", "P")}
         pos = {}
@@ -387,7 +391,8 @@ def main():
         br = dict(np.load(cache() / f"demo_m6broken_c{c}.npz", allow_pickle=False))
         act = br["active"]
         chk["check2_can_fail"] = dict(
-            description="M6 with a deliberately wrong wiring (donor V0 fed into the V0 slot), round-1 donors",
+            description="M6 with a deliberately wrong wiring (its second image slot fed with the swapped current-image "
+                        "sequence, as for M7), round-1 donors",
             max_abs_s_change=float(np.abs(br["score"][:, act] - br["natural"][:, act]).max()),
             n_scores_changed=int((np.abs(br["score"][:, act] - br["natural"][:, act]) > 0).sum()),
             n_scores=int(act.sum() * 3))
@@ -479,7 +484,7 @@ def main():
     write_checks(out, checks, readings)
     t_total = time.time() - t_start
     manifest(out, a, started, t_total)
-    log(f"done in {t_total:.1f} s")
+    log(f"analysis {t_total:.1f} s; with input hashing {time.time() - t_start:.1f} s")
 
 
 def example(out, g, r, M, fail, ep, c):
@@ -566,6 +571,8 @@ def write_checks(out, checks, readings):
         L.append(f"- Normalisation statistics identical over training seeds and between M6 and M7 (same training "
                  f"fold): {k['stats_identical_across_seeds_and_M6_M7']}; dimensions at the sd floor (1e-6), summed "
                  f"over folds: {k['sd_floor_dims']}.")
+        L.append(f"- Call-0 image features shared by all eligible runs of a B scene: max |V(i, 0) - V(j, 0)| = "
+                 f"{k['call0_frame_maxabs_within_B_scenes']:.3g} (0 = receiver and donor share the call-0 frame).")
         L.append(f"- Low-mismatch split: {k['low_mismatch_attrition']}.")
         L.append(f"- boot_weighted (equal weights) vs comp.pairing estimate: max |diff| = "
                  f"{k['boot_weighted_equals_estimate']:.3g}.")

@@ -100,16 +100,16 @@ def score_pass(models, dd, group, c, tests, seeds, folds, N, donor=None) -> np.n
 
 @torch.no_grad()
 def score_broken_m6(model, dd, te, c, donor) -> np.ndarray:
-    """DEMONSTRATION ONLY (shows that check 2 can fail): M6 with a deliberately WRONG wiring that also feeds the
-    donor's V0 into the V0 slot (and therefore into M6's Vt slot). Not used for any result."""
+    """DEMONSTRATION ONLY (shows that check 2 can fail): M6 with a deliberately WRONG wiring that fills M6's second
+    image slot with the swapped current-image sequence (receiver's call 0, donor's calls 1..c-1), i.e. M7's source.
+    (Feeding the donor's V0 would not do: all runs of one scene share the call-0 frame.) Not used for any result."""
     slots = RD.GROUPS["M6"]
     dn = torch.as_tensor(donor, device=dd.device)
     out = []
     for s0 in range(0, len(te), 512):
         ii = torch.as_tensor(te[s0:s0 + 512], device=dd.device)
         x, sh, m = dd.inputs(slots, ii, c, dn)
-        v0 = dd.V[dn[ii], 0:1].expand(-1, c, -1)
-        x["V0"], x["Vt"] = v0, v0
+        x["Vt"] = torch.cat([dd.V[ii, 0:1], dd.V[dn[ii], 1:c]], dim=1)
         p = torch.sigmoid(model(x, sh))
         p = torch.where(m > 0, p, torch.full_like(p, float("nan")))
         out.append(p.float().cpu().numpy())
