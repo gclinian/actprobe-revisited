@@ -84,8 +84,8 @@ All numbers are AUROC × 100 (50 = chance). Details, intervals and caveats are i
   (RQ2) Replacing a run's score by the scores of other runs from the same initial state costs every monitor some
   cross-scene AUROC in the first quarter (loss R = Own − Peer; M4 +3.4 [+2.1, +4.9]<!-- A-c13-R-M4 -->). The contrast
   K = R(M7) − R(M4) is −1.5 [−2.5, −0.6]<!-- A-c13-K -->, negative and near zero, and cannot be distinguished from zero at
-  mid-episode (−1.5 [−3.1, +0.0]<!-- A-c25-K -->; the upper bound is +0.04 points before rounding to one decimal,
-  just above zero). K is not a visual gain. (RQ3) The frozen monitor with continued vision
+  mid-episode (−1.5 [−3.1, +0.0]<!-- A-c25-K -->; before rounding the upper bound is slightly above zero,
+  column `hi95`). K is not a visual gain. (RQ3) The frozen monitor with continued vision
   (M7) was re-scored with the later frames of another run of the same scene. D = Matched − Reversed (pooled over
   all pairs; an artificial contrast built with the true outcomes, not a deployable score) is
   +22.6 [+12.3, +32.7]<!-- B-c25-D --> at mid-episode (per pair, not pre-specified, descriptive: 296 positive,
