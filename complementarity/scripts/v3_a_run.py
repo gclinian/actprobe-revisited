@@ -12,8 +12,8 @@ directly on every difference.
   CUDA_VISIBLE_DEVICES="" nice -n 10 $COMP_PY -B complementarity/scripts/v3_a_run.py --small   # one task, fold 0,
                                                                        # seed 0, 100 resamples -> $COMP_WORK/v3/v3_a/
   CUDA_VISIBLE_DEVICES="" nice -n 10 $COMP_PY -B complementarity/scripts/v3_a_run.py           # full run
-Outputs ($COMP_WORK/out/final_1223_v3/A/): contrasts.csv, readings.csv, anchors.csv, peer_by_pair.csv.gz,
-episode_index.csv, coverage.csv, example_two_scenes.csv, comparators_check.json, timing.json, manifest.json
+Outputs ($COMP_WORK/out/final_1223_v3/A/): contrasts.csv, readings.csv, cutoff_difference.csv (NOT pre-specified,
+added after verification), anchors.csv, peer_by_pair.csv.gz, episode_index.csv, coverage.csv, example_two_scenes.csv, comparators_check.json, timing.json, manifest.json
 (checks.md is written by hand from these files).
 """
 from __future__ import annotations
@@ -480,6 +480,43 @@ def readings(ct: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(out)
 
 
+def cutoff_difference(ctx: Ctx, pops: dict) -> pd.DataFrame:
+    """NOT pre-specified (added after the verification of Y3): direct estimate of the cutoff difference X(25) - X(13)
+    on the pairs present in population A at BOTH cutoffs (spec section 7: a change over time needs a direct estimate
+    on the sample eligible at both cutoffs). Per pair, the c = 13 values use the c = 13 scores and donor sets and the
+    c = 25 values the c = 25 scores and donor sets; both are averaged over the 3 training seeds, and every difference
+    is computed on the same 2,000 shared resamples (cross-scene pair weight w_i * w_j)."""
+    P13, P25 = pops[13], pops[25]
+    pos = {(int(f), int(s)): n for n, (f, s) in enumerate(zip(P13.T.f_idx, P13.T.s_idx))}
+    idx13 = np.array([pos[(int(f), int(s))] for f, s in zip(P25.T.f_idx, P25.T.s_idx)])  # KeyError = not common
+    T = P25.T
+    T13 = P13.T.subset(idx13)
+    for fld in ("f_idx", "s_idx", "gf", "gs", "task", "fold"):
+        assert np.array_equal(getattr(T13, fld), getattr(T, fld)), f"common pairs differ in {fld}"
+    V = {}
+    for m in MON:
+        for k, lab in (("own", "Own"), ("peer", "Peer")):
+            V[f"{lab}({m}) c13"] = P13.vals[m][k][:, idx13]
+            V[f"{lab}({m}) c25"] = P25.vals[m][k]
+    E = VP.estimate_many(V, T, ctx.W)
+    D = {}
+    for m in MON:
+        for c in (13, 25):
+            E[f"R({m}) c{c}"] = E[f"Own({m}) c{c}"] - E[f"Peer({m}) c{c}"]
+        for lab in ("Own", "Peer", "R"):
+            D[f"{lab}({m}) c25 - c13"] = E[f"{lab}({m}) c25"] - E[f"{lab}({m}) c13"]
+    for c in (13, 25):
+        E[f"K c{c}"] = E[f"R(M7) c{c}"] - E[f"R(M4) c{c}"]
+    D["K c25 - c13"] = E["K c25"] - E["K c13"]
+    st = ("exploratory; descriptive, NOT pre-specified (added after verification; spec section 7: direct estimate of "
+          "the cutoff difference on the pairs present at both cutoffs)")
+    lab = "pairs of population A present at both c = 13 and c = 25"
+    rows = rows_of({k: v for k, v in E.items()}, "13 and 25", "common_pairs_13_25", lab, st,
+                   "level at one cutoff on the common pairs")
+    rows += rows_of(D, "25 minus 13", "common_pairs_13_25", lab, st, "direct cutoff difference on the common pairs")
+    return pd.DataFrame(rows)  # ref_of(): 0.5 for the Own/Peer levels, 0 for R, K and every difference
+
+
 # ----------------------------------------------------------------------------------------------------------------
 def manifest(args, out: Path) -> dict:
     files = {}
@@ -559,6 +596,9 @@ def main():
     ct.to_csv(out / "contrasts.csv", index=False)
     rd = readings(ct)
     rd.to_csv(out / "readings.csv", index=False)
+    cdiff = cutoff_difference(ctx, pops)
+    cdiff.to_csv(out / "cutoff_difference.csv", index=False)
+    log(f"cutoff difference on {int(cdiff.pairs.iloc[0])} common pairs written")
     t0 = time.time()
     pb = peer_by_pair(ctx, pops)
     pb.to_csv(out / "peer_by_pair.csv.gz", index=False, float_format="%.10g", compression="gzip")
