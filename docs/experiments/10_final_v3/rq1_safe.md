@@ -46,7 +46,7 @@ Policy π0-FAST；監控器 SAFE-LSTM（讀 π0-FAST 的 hidden state）與 STAC
 
 ## 表 2：Unseen 任務，逐 split、逐任務
 
-設定同表 1。來源：[`safe_by_task.csv`](../../../audit/results/final_1223_v3/safe_by_task.csv)（`row_type = task`；Seen 任務的對應各列也在同一個檔案）。地位：探索性。
+設定同表 1。來源：[`safe_by_task.csv`](../../../audit/results/final_1223_v3/safe_by_task.csv)（`row_type = task`；Seen 任務的對應各列也在同一個檔案）。在這個 CSV 中，只有一種結局的任務（4 列：split 0 Seen task 8、split 1 Unseen task 8、split 2 Seen task 1、split 2 Unseen task 8）沒有同任務配對，`auroc_safe_lstm`、`auroc_stac_single`、`delta` 三欄是空白，**空白就是 NA**；本表寫成 NA。地位：探索性。
 
 | split | task | T_task | 失敗 / 成功 | 同任務配對 | 占同任務配對 | 占 Pooled 配對 | SAFE-LSTM | STAC-Single | Δ |
 |---|---:|---:|---|---:|---:|---:|---:|---:|---:|

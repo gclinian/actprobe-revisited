@@ -244,10 +244,19 @@ def block_s(T: Table):
     PAIRLAB = {"POOL": "pooled pairs (all failure x success of a split and set)", "SAME": "same-task pairs",
                "CROSS": "cross-task pairs"}
 
-    def npairs(es, m, a):
+    def npairs(es, m, a, f=F_DEC, splits="012"):
         if a == "MEAN":
-            return ";".join(S.pick(F_DEC, split=s, eval_set=ES[es])[NPC[m]] for s in "012") + " (splits 0;1;2)"
-        return S.pick(F_DEC, split=SPL[a], eval_set=ES[es])[NPC[m]]
+            return (";".join(S.pick(f, split=s, eval_set=ES[es])[NPC[m]] for s in splits)
+                    + f" (splits {';'.join(splits)})")
+        return S.pick(f, split=SPL[a], eval_set=ES[es])[NPC[m]]
+
+    def npairs_sens(es, win, metric, analysis="window", left_out_task=None):
+        """Per-split counts from safe/sensitivity.csv (pairs; for macro: number of tasks with both outcomes)."""
+        kw = dict(analysis=analysis, window=win, eval_set=ES[es], metric=metric)
+        if left_out_task is not None:
+            kw["left_out_task"] = left_out_task
+        return ";".join(str(int(fl(S.pick(F_SENS, split=s, **kw)["n_pairs_or_tasks"]))) for s in "012") + \
+            " (splits 0;1;2)"
 
     for es in ("SEEN", "UNS"):
         ntask = "7 per split" if es == "SEEN" else "3 per split"
@@ -298,7 +307,8 @@ def block_s(T: Table):
         T.add(f"S-UNS-{m}-NOS1", "S (RQ1)", f"Delta, unseen tasks, {PAIRLAB[m]}, mean of splits 0 and 2 (split 1 "
               f"left out)", "diff", g, f"{F_DEC}; {F_BOOT}",
               sel(split="mean_without_split1", eval_set="val_unseen", column=f"delta_{dm}"), ST_NPS,
-              dict(base, pairing_or_population=PAIRLAB[m]), n=(None, "n/a", "3 per split"), pts_dec=2,
+              dict(base, pairing_or_population=PAIRLAB[m]), n=(npairs("UNS", m, "MEAN", splits="02"), "n/a",
+                                                                 "3 per split"), pts_dec=2,
               note="number named in the team plan (section 2), not listed in the v3 specification")
     # existing task-level interval
     def g(S):
@@ -310,6 +320,7 @@ def block_s(T: Table):
           sel(split="mean", eval_set="val_unseen", column="delta_same") + " || " +
           sel(config="lstm_encoded_mean", split="val_unseen", bootstrap_over="task", metric="within"), ST_NPS,
           dict(base, pairing_or_population=PAIRLAB["SAME"]), interval=STASK, pts_dec=2,
+          n=(npairs("UNS", "SAME", "MEAN"), "n/a (no repeated initial states)", "3 per split"),
           note="interval copied from the earlier SAFE reproduction audit (G4), not a v3 number; answers whether the "
                "result would hold for another set of tasks; the rollout interval of S-UNS-SAME-MEAN keeps the tasks fixed")
     # leave one task out (spec 4.5), same-task, mean over splits
@@ -326,7 +337,8 @@ def block_s(T: Table):
                   "left out of every split", "diff", g, F_SENS,
                   sel(analysis="leave_one_task_out", split="mean", eval_set="val_unseen", left_out_task=5,
                       metric="same_task", column="delta"), ST_V3, dict(base, pairing_or_population=PAIRLAB["SAME"]),
-                  n=(None, "n/a", "3 per split, minus task 5"), pts_dec=2)
+                  n=(npairs_sens("UNS", "task_min_step", "same_task", "leave_one_task_out", "5"), "n/a",
+                     "3 per split, minus task 5"), pts_dec=2)
             others = [t for t in lo_tasks if t != "5"]
         else:
             others = lo_tasks
@@ -339,7 +351,8 @@ def block_s(T: Table):
                   f"{','.join(others)}) of Delta, {es.lower()} tasks, same-task pairs, mean of splits", "diff", g,
                   F_SENS, sel(analysis="leave_one_task_out", split="mean", eval_set=ES[es], metric="same_task",
                               left_out_task="{" + ",".join(others) + "}", column="delta", aggregate=lab.lower()),
-                  ST_V3, dict(base, pairing_or_population=PAIRLAB["SAME"]), pts_dec=2)
+                  ST_V3, dict(base, pairing_or_population=PAIRLAB["SAME"]), pts_dec=2,
+                  n=("per left-out task and split: safe/sensitivity.csv (n_pairs_or_tasks)", "n/a", None))
     # task 5 shares and Delta in splits 0 and 1
     for s in ("0", "1"):
         def g(S, s=s):
@@ -370,11 +383,18 @@ def block_s(T: Table):
                 mtxt = {"POOL": PAIRLAB["POOL"], "SAME": PAIRLAB["SAME"], "CROSS": PAIRLAB["CROSS"],
                         "MACRO": "task-equal macro of same-task AUROC (tasks with both outcomes)"}[m]
                 id_ = f"S-{es}-{'F29-' if wl == 'F29' else ''}{m}-MEAN"
+                if m == "MACRO":
+                    nn = (npairs_sens(es, win, "same_task") + " same-task pairs of tasks with both outcomes",
+                          "n/a (no repeated initial states)",
+                          npairs_sens(es, win, "macro", "macro_task_equal") + " tasks with both outcomes")
+                else:
+                    nn = (npairs_sens(es, win, bm), "n/a (no repeated initial states)",
+                          "7 per split" if es == "SEEN" else "3 per split")
                 T.add(id_, "S (RQ1)", f"Delta, {es.lower()} tasks, {mtxt}, {wtxt}, mean of splits (sensitivity)",
                       "diff", g, F_BOOT, sel(window=win, metric=bm, quantity="delta", eval_set=ES[es],
                                              aggregate="mean"), ST_V3,
                       dict(base, pairing_or_population=mtxt, cutoff_calls="29 calls" if wl == "F29" else SWIN),
-                      pts_dec=2, note=(f"Seen macro: the task set changes between resamples ("
+                      n=nn, pts_dec=2, note=(f"Seen macro: the task set changes between resamples ("
                                        f"{100 * S.js(f'{V3}/safe/run_info.json')['macro_task_set_by_draw']['val_seen']['share_draws_some_task_dropped_in_any_split']:.1f}"
                                        f"% of draws drop a task in some split; safe/run_info.json)")
                       if (m == "MACRO" and es == "SEEN" and wl == "TMS") else "")
@@ -416,8 +436,12 @@ def block_s(T: Table):
                 return fl(d[f"delta_{dm}"]), fl(b["ci_lo"]), fl(b["ci_hi"])
             T.add(f"S-RMEAN-{es}-{m}-MEAN", "S (RQ1)", f"Delta with the running-mean STAC-Single, {es.lower()} tasks, "
                   f"{PAIRLAB[m]}, mean of splits", "diff", g, f"{F_RD}; {F_RB}",
-                  sel(split="mean", eval_set=ES[es], column=f"delta_{dm}"), ST_NPS,
+                  sel(split="mean", eval_set=ES[es], column=f"delta_{dm}") + " || " +
+                  sel(window="task_min_step", metric=bm, quantity="delta", eval_set=ES[es], aggregate="mean",
+                      columns="ci_lo,ci_hi"), ST_NPS,
                   dict(base, pairing_or_population=PAIRLAB[m]), pts_dec=2,
+                  n=(npairs(es, m, "MEAN", f=F_RD), "n/a (no repeated initial states)",
+                     "7 per split" if es == "SEEN" else "3 per split"),
                   note="not pre-specified; supports no conclusion")
 
 
@@ -1090,12 +1114,12 @@ def fig2(T: Table, fout: Path, vals: list):
 
 def fig3(T: Table, fout: Path, vals: list):
     style()
-    fig = plt.figure(figsize=(7.0, 5.2))
-    W, H = 0.30, 0.235
-    axa = fig.add_axes([0.14, 0.585, W, H])
-    axb = fig.add_axes([0.67, 0.585, W, H])
-    axc = fig.add_axes([0.14, 0.135, W, 0.215])
-    axd = fig.add_axes([0.67, 0.135, W, 0.215])
+    fig = plt.figure(figsize=(7.0, 5.8))
+    W, H = 0.30, 0.210
+    axa = fig.add_axes([0.14, 0.628, W, H])
+    axb = fig.add_axes([0.67, 0.628, W, H])
+    axc = fig.add_axes([0.14, 0.140, W, 0.193])
+    axd = fig.add_axes([0.67, 0.140, W, 0.193])
     CC = {13: (OI["sky"], "s"), 25: (OI["blue"], "o")}
 
     def band(ax):
@@ -1175,15 +1199,19 @@ def fig3(T: Table, fout: Path, vals: list):
     tick_pts(axd)
     axd.set_xlabel("D = Matched − Reversed (points)")
     l25, l13 = T["B-c25-LOWMIS-D"], T["B-c13-LOWMIS-D"]
+    # reading of specification section 6, read from the table: row 1 needs the low-mismatch lower bound > 0
+    not_judged = not (l25["lo95"] > 0)
+    assert not_judged == (l25["lo95"] <= 0 <= l25["hi95"]), "fig3 (d): low-mismatch interval excludes 0 below"
     axd.set_title(f"(d) D: all B pairs and low-mismatch half\nlow half, c = 25: {l25['n_pairs']} pairs / "
-                  f"{l25['n_scenes']} scenes\nlow half, c = 13: {l13['n_pairs']} pairs / {l13['n_scenes']} scenes",
-                  loc="left")
+                  f"{l25['n_scenes']} scenes\nlow half, c = 13: {l13['n_pairs']} pairs / {l13['n_scenes']} scenes"
+                  + ("\nc = 25: mechanism not judged (rule fixed in\nadvance: low-mismatch 95% CI includes 0)"
+                     if not_judged else ""), loc="left")
     fig.text(0.005, 0.995, "Exploratory. (a) natural input; (b)-(d) analysis B. * Matched, Reversed and Shared are "
              "constructed with TRUE outcomes:\nan artificial contrast, not a deployable score; no causal claim. "
              "Whether images help is answered only by the natural-input M7 − M4 (a).", fontsize=6.5, va="top",
              weight="bold")
     fig.text(0.005, 0.005, "SmolVLA, LIBERO-10; LSTM monitors M4 = A+P, M6 = A+P+V₀, M7 = A+P+V₀+Vₜ; score = running "
-             "max over calls 0..c−1; mean of 3 training seeds;\ntest-fold scores (in B: frozen checkpoint of the "
+             "max over calls 0..c−1;\nc = policy calls (c = 13: 130, c = 25: 250 environment steps); mean of 3 training seeds; test-fold scores\n(in B: frozen checkpoint of the "
              "receiver's test fold). 95% CI: 2,000 scene resamples within task; grey band ±3 points.\nSources: "
              "complementarity/results/09_phase2_summary/official_table.csv (A-13/25-wi-*), "
              "audit/results/final_1223_v3/B/contrasts.csv.", fontsize=6, va="bottom")
@@ -1497,7 +1525,22 @@ def manifest(out: Path, run_info: Path):
              "fix": "summary paragraph describes the quantity only; wording of the minor points corrected; figure 2 "
                     "labels 'ns' (noise seed) and '0'; 23 cross-anchors and identities asserted; the script measures "
                     "two_run_identical itself; numbers unchanged",
-             "where": "docs/experiments/05_audit/v3_sheet.md; audit/results/final_1223_v3/summary.md"}],
+             "where": "docs/experiments/05_audit/v3_sheet.md; audit/results/final_1223_v3/summary.md"},
+            {"item": "final examination", "finding": "WORDING ERRORS (3 major): rq3_visual_swap.md called Matched and "
+                                                     "Original 'nearly the same' from a difference that cannot be "
+                                                     "distinguished (B-c25-OmM) and drew a conclusion from it; the B "
+                                                     "document stated D before 'mechanism not judged'; STATUS.md applied "
+                                                     "row 1 of the A table to all monitors (not this script's file); "
+                                                     "9 minor (ordering of D in other documents, stale audit status, "
+                                                     "unlabelled task-level interval, no points in summary tables 2 and "
+                                                     "3, figure 3 without environment steps and B reading, 20 S rows "
+                                                     "without pair counts, S-RMEAN selectors without the bootstrap part, "
+                                                     "empty cells of safe_by_task.csv, spec change log)",
+             "fix": "wording corrected and 'mechanism not judged' placed before D; points added to the summary "
+                    "tables; figure 3 states 130 / 250 environment steps and the B reading; n_pairs filled for the 20 S "
+                    "rows and the bootstrap part added to the S-RMEAN selectors; empty cell = NA stated in the "
+                    "documents; values unchanged",
+             "where": "docs/experiments/05_audit/v3_final.md; rq3_visual_swap.md section 10"}],
         outputs_of_this_script={f: {"sha256": h["sha256"], "bytes": h["bytes"]} for f, h in ri["outputs"].items()},
         two_run_identical=ri.get("two_run_identical"),
     )

@@ -6,9 +6,9 @@
 
 ## 摘要
 
-v3 全部是探索性分析，結果如下。RQ1：在本專案的重現中，SAFE-LSTM 與 STAC-Single 的名次對配對方式敏感；Unseen 任務的 Pooled 差值是 +0.062，同任務差值是 −0.141，後者主要來自一個任務（task 5），把任務也當成樣本時無法區分。RQ2：把一次執行的分數換成同一起點其他執行的分數，三個監控器都有損失 R（c = 13 時 M4 是 +0.034）；主要對比 K 在 c = 13 是 −0.015，為負且接近 0，在 c = 25 無法區分，K 不是視覺增益。RQ3：c = 25 時 Matched − Reversed 的差 D（用真實結局建立的人為對照，合併所有配對）是 +0.226，但 Reversed 的錯配也較大，只看低錯配的一半時區間包含 0，所以機制暫不判定；實際使用時加影像是否更好，要看自然輸入的 M7 − M4，目前在兩個時點都沒有確立。A 與 B 的母體不同，不相加減。
+v3 全部是探索性分析，結果如下。RQ1：在本專案的重現中，SAFE-LSTM 與 STAC-Single 的名次對配對方式敏感；Unseen 任務的 Pooled 差值是 +0.062，同任務差值是 −0.141，後者主要來自一個任務（task 5），把任務也當成樣本時無法區分（not pre-specified，描述）。RQ2：把一次執行的分數換成同一起點其他執行的分數，三個監控器都有損失 R（c = 13 時 M4 是 +0.034）；主要對比 K 在 c = 13 是 −0.015，為負且接近 0，在 c = 25 無法區分，K 不是視覺增益。RQ3：依事先寫定的規則，c = 25 的機制暫不判定，因為只看低錯配的一半時區間包含 0，而且 Reversed 的錯配較大；在此前提下，合併所有配對的 D = Matched − Reversed（用真實結局建立的人為對照）是 +0.226；實際使用時加影像是否更好，要看自然輸入的 M7 − M4，目前在兩個時點都沒有確立。A 與 B 的母體不同，不相加減。
 
-**限制。** 三項分析都在看過先前結果之後才提出，重用同一批 rollout，所以只能描述，不能當作確認。S 的 rollout 重抽固定了任務，回答的是「同一組任務換一批 rollout」；把任務也當成樣本時（既有的任務層級區間），Unseen 同任務差值的區間包含 0。A 的同起點其他執行保留了場景與 noise seed 的共同因素，R 為正不能說成「看見了失誤」。B 的 Matched 與 Reversed 用真實結局建立人為對照，不能部署，也不表示監控器達到這些 AUROC；Reversed 的動作與本體狀態錯配也比較大。A 與 B 的母體不同，不能相加、相減或換算成百分比。所有分析只有 SmolVLA（RQ2、RQ3）或 π0-FAST（RQ1）一個 policy；B 無法在 π0.5 上做（見第 6 節）。
+**限制。** 三項分析都在看過先前結果之後才提出，重用同一批 rollout，所以只能描述，不能當作確認。S 的 rollout 重抽固定了任務，回答的是「同一組任務換一批 rollout」；把任務也當成樣本時（既有的任務層級區間，not pre-specified，描述），Unseen 同任務差值的區間包含 0。A 的同起點其他執行保留了場景與 noise seed 的共同因素，R 為正不能說成「看見了失誤」。B 的 Matched 與 Reversed 用真實結局建立人為對照，不能部署，也不表示監控器達到這些 AUROC；Reversed 的動作與本體狀態錯配也比較大。A 與 B 的母體不同，不能相加、相減或換算成百分比。所有分析只有 SmolVLA（RQ2、RQ3）或 π0-FAST（RQ1）一個 policy；B 無法在 π0.5 上做（見第 6 節）。
 
 ## 1. RQ1：評估方式如何影響方法排名？（項目 S）
 
@@ -42,14 +42,14 @@ Policy SmolVLA × LIBERO-10；監控器 M4（A + P）、M6（+ V₀）、M7（+ 
 
 | id | 量 | c = 13 | c = 25 |
 |---|---|---|---|
-| `A-c13-R-M4` / `A-c25-R-M4` | R(M4) | +0.034 [+0.021, +0.049]，為正 | +0.075 [+0.050, +0.102]，為正 |
-| `A-c13-R-M6` / `A-c25-R-M6` | R(M6) | +0.015 [+0.008, +0.024]，為正，接近 0 | +0.044 [+0.026, +0.065]，為正 |
-| `A-c13-R-M7` / `A-c25-R-M7` | R(M7) | +0.019 [+0.010, +0.030]，為正 | +0.060 [+0.040, +0.082]，為正 |
-| `A-c13-K` / `A-c25-K` | K = R(M7) − R(M4) | −0.015 [−0.025, −0.006]，為負，接近 0 | −0.015 [−0.031, +0.000]，無法區分 |
-| `A-c13-OWN7m4` / `A-c25-OWN7m4` | Own(M7) − Own(M4)，同一組配對 | −0.054 [−0.104, −0.003]，為負 | −0.055 [−0.101, −0.015]，為負 |
-| `A-c13-PEER7m4` / `A-c25-PEER7m4` | Peer(M7) − Peer(M4) | −0.039 [−0.090, +0.010]，無法區分 | −0.040 [−0.084, +0.000]，無法區分 |
-| `A-c13-PEER-M4` / `A-c25-PEER-M4` | Peer(M4) 的水準 | 0.643 [0.598, 0.686] | 0.744 [0.696, 0.787] |
-| `N-A-13-wi-M7mM4` / `N-A-25-wi-M7mM4` | 自然輸入、within-scene 的 M7 − M4（第二階段） | −0.017 [−0.054, +0.021]，無法區分 | −0.031 [−0.077, +0.013]，無法區分 |
+| `A-c13-R-M4` / `A-c25-R-M4` | R(M4) | +0.034 [+0.021, +0.049]（+3.4 [+2.1, +4.9] points），為正 | +0.075 [+0.050, +0.102]（+7.5 [+5.0, +10.2] points），為正 |
+| `A-c13-R-M6` / `A-c25-R-M6` | R(M6) | +0.015 [+0.008, +0.024]（+1.5 [+0.8, +2.4] points），為正，接近 0 | +0.044 [+0.026, +0.065]（+4.4 [+2.6, +6.5] points），為正 |
+| `A-c13-R-M7` / `A-c25-R-M7` | R(M7) | +0.019 [+0.010, +0.030]（+1.9 [+1.0, +3.0] points），為正 | +0.060 [+0.040, +0.082]（+6.0 [+4.0, +8.2] points），為正 |
+| `A-c13-K` / `A-c25-K` | K = R(M7) − R(M4) | −0.015 [−0.025, −0.006]（−1.5 [−2.5, −0.6] points），為負，接近 0 | −0.015 [−0.031, +0.000]（−1.5 [−3.1, +0.0] points），無法區分 |
+| `A-c13-OWN7m4` / `A-c25-OWN7m4` | Own(M7) − Own(M4)，同一組配對 | −0.054 [−0.104, −0.003]（−5.4 [−10.4, −0.3] points），為負 | −0.055 [−0.101, −0.015]（−5.5 [−10.1, −1.5] points），為負 |
+| `A-c13-PEER7m4` / `A-c25-PEER7m4` | Peer(M7) − Peer(M4) | −0.039 [−0.090, +0.010]（−3.9 [−9.0, +1.0] points），無法區分 | −0.040 [−0.084, +0.000]（−4.0 [−8.4, +0.0] points），無法區分 |
+| `A-c13-PEER-M4` / `A-c25-PEER-M4` | Peer(M4) 的水準 | 0.643 [0.598, 0.686]（64.3 [59.8, 68.6] points） | 0.744 [0.696, 0.787]（74.4 [69.6, 78.7] points） |
+| `N-A-13-wi-M7mM4` / `N-A-25-wi-M7mM4` | 自然輸入、within-scene 的 M7 − M4（第二階段） | −0.017 [−0.054, +0.021]（−1.7 [−5.4, +2.1] points），無法區分 | −0.031 [−0.077, +0.013]（−3.1 [−7.7, +1.3] points），無法區分 |
 
 在 points：R(M4) 是 +3.4 / +7.5，K 是 −1.5 / −1.5。起始對照 c = 1（只用第 0 次呼叫）：K 是 +0.002 [−0.002, +0.007]（`A-c1-K`），三個 R 都接近 0。敏感度（只作描述）：c = 13 的 K 在 10 個逐一排除任務的版本中都為負，點估計在 −0.017 到 −0.010 之間（`A-c13-K-LOTO-NNEG`、`A-c13-K-LOTO-MIN`、`A-c13-K-LOTO-MAX`）；c = 25 是 3 個為負、7 個無法區分（`A-c25-K-LOTO-NNEG`、`A-c25-K-LOTO-NIND`）。同一組配對上的對照監控器也都有損失：c = 13 的 R(SAFE-LSTM) 是 +0.025 [+0.014, +0.039]，R(STAC-Single) 是 +0.038 [+0.019, +0.056]（`A-c13-R-SAFE`、`A-c13-R-STAC`）。時點差（兩個時點共同的 15,466 對，**not pre-specified**）：R(M4) 的 c25 − c13 是 +0.040 [+0.021, +0.060]（`A-CUT-R-M4-DIFF`），K 的時點差是 −0.003 [−0.021, +0.017]（`A-CUT-K-DIFF`）；這兩列不支持任何結論。
 
@@ -67,17 +67,19 @@ Policy SmolVLA；監控器 M7（M6 只作接線檢查）；接受者的 A、P、
 
 **符號。** s(i, j) = 第 i 筆使用第 j 筆動態畫面時的分數；F、S 是要評分的失敗與成功，F′、S′ 是同一起點的另一次失敗與成功。Matched = h(s(F,F′), s(S,S′))；Reversed = h(s(F,S′), s(S,F′))；**D = Matched − Reversed**（欄名 `delta_donor_outcome`，不是第二階段的場景差值 D）。**Matched 與 Reversed 用了真實結局來建立人為對照，不能部署。**
 
+**讀法先說。** 依事先寫定的規則（規格第 6 節解讀表第 4 列），c = 25 的機制暫不判定：低錯配一半的 D 區間包含 0，「動作與本體狀態錯配程度不同」列為替代解釋。下表的 D 是合併所有配對的值，不作因果說法。錯配檢查的兩列是標準化距離的差，不是 AUROC，所以沒有 points。
+
 | id | 量 | c = 25 | c = 13 |
 |---|---|---|---|
-| `B-c25-ORIG` / `B-c13-ORIG` | Original（自然輸入） | 0.652 [0.586, 0.712] | 0.575 [0.524, 0.623] |
-| `B-c25-MATCH` / `B-c13-MATCH` | Matched | 0.670 [0.604, 0.732] | 0.562 [0.512, 0.610] |
-| `B-c25-REV` / `B-c13-REV` | Reversed | 0.443 [0.386, 0.501] | 0.516 [0.476, 0.555] |
-| `B-c25-D` / `B-c13-D` | D = Matched − Reversed（對所有配對合併） | +0.226 [+0.123, +0.327]，為正 | +0.046 [−0.023, +0.115]，無法區分 |
+| `B-c25-ORIG` / `B-c13-ORIG` | Original（自然輸入） | 0.652 [0.586, 0.712]（65.2 [58.6, 71.2] points） | 0.575 [0.524, 0.623]（57.5 [52.4, 62.3] points） |
+| `B-c25-MATCH` / `B-c13-MATCH` | Matched | 0.670 [0.604, 0.732]（67.0 [60.4, 73.2] points） | 0.562 [0.512, 0.610]（56.2 [51.2, 61.0] points） |
+| `B-c25-REV` / `B-c13-REV` | Reversed | 0.443 [0.386, 0.501]（44.3 [38.6, 50.1] points） | 0.516 [0.476, 0.555]（51.6 [47.6, 55.5] points） |
+| `B-c25-D` / `B-c13-D` | D = Matched − Reversed（對所有配對合併） | +0.226 [+0.123, +0.327]（+22.6 [+12.3, +32.7] points），為正 | +0.046 [−0.023, +0.115]（+4.6 [−2.3, +11.5] points），無法區分 |
 | `B-c25-MIS-A-DIFF` / `B-c13-MIS-A-DIFF` | 錯配檢查：動作距離，Reversed − Matched | +0.145 [+0.080, +0.222]，區間不含 0 | +0.066 [+0.027, +0.109]，區間不含 0 |
 | `B-c25-MIS-P-DIFF` / `B-c13-MIS-P-DIFF` | 錯配檢查：本體狀態距離，Reversed − Matched | +0.094 [+0.053, +0.142]，區間不含 0 | +0.030 [+0.012, +0.051]，區間不含 0 |
-| `B-c25-LOWMIS-D` / `B-c13-LOWMIS-D` | 低錯配的一半中的 D | +0.093 [−0.035, +0.205]，無法區分（327 對 / 56 個場景） | −0.019 [−0.091, +0.051]，無法區分（542 對 / 87 個場景） |
-| `B-c25-NAT-M7m4` / `B-c13-NAT-M7m4` | 同一子集上自然輸入的 M7 − M4 | −0.045 [−0.106, +0.011]，無法區分 | −0.018 [−0.066, +0.031]，無法區分 |
-| `B-c25-P1SWAP` / `B-c13-P1SWAP` | 第一階段的 Random Visual Swap，同一子集 | −0.091 [−0.148, −0.032]，為負 | −0.023 [−0.062, +0.018]，無法區分 |
+| `B-c25-LOWMIS-D` / `B-c13-LOWMIS-D` | 低錯配的一半中的 D | +0.093 [−0.035, +0.205]（+9.3 [−3.5, +20.5] points），無法區分（327 對 / 56 個場景） | −0.019 [−0.091, +0.051]（−1.9 [−9.1, +5.1] points），無法區分（542 對 / 87 個場景） |
+| `B-c25-NAT-M7m4` / `B-c13-NAT-M7m4` | 同一子集上自然輸入的 M7 − M4 | −0.045 [−0.106, +0.011]（−4.5 [−10.6, +1.1] points），無法區分 | −0.018 [−0.066, +0.031]（−1.8 [−6.6, +3.1] points），無法區分 |
+| `B-c25-P1SWAP` / `B-c13-P1SWAP` | 第一階段的 Random Visual Swap，同一子集 | −0.091 [−0.148, −0.032]（−9.1 [−14.8, −3.2] points），為負 | −0.023 [−0.062, +0.018]（−2.3 [−6.2, +1.8] points），無法區分 |
 
 在 points：c = 25 的 D 是 +22.6 [+12.3, +32.7]，低錯配一半是 +9.3 [−3.5, +20.5]。D 是合併所有配對後的值；c = 25 時逐對（3 個 training seed 平均）的 D 有 296 對為正、90 對為 0、124 對為負（`B-c25-D-NPAIRS-POS`、`B-c25-D-NPAIRS-ZERO`、`B-c25-D-NPAIRS-NEG`，逐對的正負號不是事先指定的量）。c = 25 的敏感度：逐一排除任務的 D 點估計在 +0.158 到 +0.280 之間（`B-c25-D-LOTO-MIN`、`B-c25-D-LOTO-MAX`），三個 training seed 都為正（`B-c25-D-TS0` 到 `B-c25-D-TS2`），任務等權是 +0.144 [+0.072, +0.277]（`B-c25-D-TASKEQ`）。低錯配的一半保留 706 個四軌跡組合，退出 183 對、17 個場景（`B-c25-LOWMIS-QUADS`、`B-c25-LOWMIS-LOST-PAIRS`、`B-c25-LOWMIS-LOST-SCENES`）。接線與重現：M6 的 D 恰好是 0（`B-c25-M6-D`），s(i, i) 與儲存分數的最大差是 1.3e-07（`P-B-REPRO-MAXDIFF`）。
 
@@ -109,9 +111,9 @@ A 與 B 的母體不同：A 在同任務、不同起點之間，保留全成或�
 
 *Figure 2.* (a) One real pair of analysis A (KITCHEN_SCENE3, test fold 0, c = 13): failure i, success j and the other runs k, l of their initial states, labelled with M4 scores (training seed 0) and the noise seed of each run (ns); Own = 1, Peer = 12/16 = 0.75; over the 3 training seeds Own 0.333, Peer 0.250, R 0.083. (b) c = 13 and (c) c = 25: Own and Peer of M4, M6, M7 (point and 95% CI), with R = Own − Peer [95% CI] under each row and K = R(M7) − R(M4) below. Policy SmolVLA, LIBERO-10; inputs M4 = A + P, M6 = A + P + V₀, M7 = A + P + V₀ + Vₜ; score = running max over calls 0..c − 1 (130 and 250 environment steps); test-fold scores, mean of 3 training seeds; c = 13: 26,062 pairs / 480 scenes / 10 tasks, c = 25: 15,466 pairs / 340 scenes / 10 tasks; 95% CI from 2,000 resamples of whole scenes within task. K is not a visual gain. Status: exploratory, fixed in the v3 specification before its number.
 
-**圖 3**（[`figures/fig3_visual_evidence.pdf`](figures/fig3_visual_evidence.pdf)）。(a) 自然輸入、within-scene 的 M6 − M4、M7 − M6、M7 − M4（第二階段的正式數字；c = 13 是 1,190 對 / 188 個場景 / 10 個任務，c = 25 是 815 對 / 151 個場景 / 10 個任務），灰帶是 ±3 points。(b) 分析 B 的 M7：Original、Matched、Reversed、Shared，c = 25 與 c = 13（c = 25 是 510 對 / 73 個場景，c = 13 是 816 對 / 106 個場景，都是 9 個任務），D = Matched − Reversed 寫在橫軸下方。(c) 錯配檢查：接受者與 donor 的動作、本體狀態距離，Matched 與 Reversed（同 b 的配對）。(d) 所有 B 配對與低錯配一半的 D（低錯配一半：c = 25 是 327 對 / 56 個場景，c = 13 是 542 對 / 87 個場景）。Policy SmolVLA，LIBERO-10；評分 = running max；B 用接受者測試折的 frozen checkpoint，3 個 training seed 平均；95% CI 是 2,000 次在任務內以場景為單位的重抽。Matched、Reversed、Shared 用真實結局建立，是人為對照，不能部署，不作因果說法；加影像是否更好只看 (a)。地位：(a) 是第二階段附錄事先寫定的探索性數字，(b)–(d) 是 v3 規格寫定的探索性分析。
+**圖 3**（[`figures/fig3_visual_evidence.pdf`](figures/fig3_visual_evidence.pdf)）。(a) 自然輸入、within-scene 的 M6 − M4、M7 − M6、M7 − M4（第二階段的正式數字；c = 13 是 1,190 對 / 188 個場景 / 10 個任務，c = 25 是 815 對 / 151 個場景 / 10 個任務），灰帶是 ±3 points。(b) 分析 B 的 M7：Original、Matched、Reversed、Shared，c = 25 與 c = 13（c = 25 是 510 對 / 73 個場景，c = 13 是 816 對 / 106 個場景，都是 9 個任務），D = Matched − Reversed 寫在橫軸下方。(c) 錯配檢查：接受者與 donor 的動作、本體狀態距離，Matched 與 Reversed（同 b 的配對）。(d) 所有 B 配對與低錯配一半的 D（低錯配一半：c = 25 是 327 對 / 56 個場景，c = 13 是 542 對 / 87 個場景）；依事先寫定的規則，機制暫不判定（低錯配一半的區間包含 0）。Policy SmolVLA，LIBERO-10；c = Policy Call 數（c = 13 是 130 個 environment step，c = 25 是 250 步）；評分 = 第 0 到 c − 1 次呼叫的 running max；B 用接受者測試折的 frozen checkpoint，3 個 training seed 平均；95% CI 是 2,000 次在任務內以場景為單位的重抽。Matched、Reversed、Shared 用真實結局建立，是人為對照，不能部署，不作因果說法；加影像是否更好只看 (a)。地位：(a) 是第二階段附錄事先寫定的探索性數字，(b)–(d) 是 v3 規格寫定的探索性分析。
 
-*Figure 3.* (a) Natural input, within scene: M6 − M4, M7 − M6 and M7 − M4 (phase-2 official numbers; c = 13: 1,190 pairs / 188 scenes / 10 tasks, c = 25: 815 pairs / 151 scenes / 10 tasks), grey band ±3 points. (b) Analysis B, M7: Original, Matched, Reversed and Shared at c = 25 and c = 13 (c = 25: 510 pairs / 73 scenes, c = 13: 816 pairs / 106 scenes, 9 tasks each), D = Matched − Reversed under the axis. (c) Mismatch check: receiver-donor distance of actions and proprioception, Matched vs Reversed (the pairs of b). (d) D for all B pairs and for the low-mismatch half (low half: c = 25 327 pairs / 56 scenes, c = 13 542 pairs / 87 scenes). Policy SmolVLA, LIBERO-10; score = running max; B uses the frozen checkpoint of the receiver's test fold, mean of 3 training seeds; 95% CI from 2,000 resamples of whole scenes within task. Matched, Reversed and Shared are built with true outcomes: an artificial contrast, not deployable, no causal claim; whether images help is read only from (a). Status: (a) exploratory, fixed in the phase-2 addendum before its number; (b)–(d) exploratory, fixed in the v3 specification before its number.
+*Figure 3.* (a) Natural input, within scene: M6 − M4, M7 − M6 and M7 − M4 (phase-2 official numbers; c = 13: 1,190 pairs / 188 scenes / 10 tasks, c = 25: 815 pairs / 151 scenes / 10 tasks), grey band ±3 points. (b) Analysis B, M7: Original, Matched, Reversed and Shared at c = 25 and c = 13 (c = 25: 510 pairs / 73 scenes, c = 13: 816 pairs / 106 scenes, 9 tasks each), D = Matched − Reversed under the axis. (c) Mismatch check: receiver-donor distance of actions and proprioception, Matched vs Reversed (the pairs of b). (d) D for all B pairs and for the low-mismatch half (low half: c = 25 327 pairs / 56 scenes, c = 13 542 pairs / 87 scenes); by the rule fixed in advance the mechanism is not judged (the low-mismatch interval includes 0). Policy SmolVLA, LIBERO-10; c = policy calls (130 / 250 environment steps for c = 13 / 25); score = running max over calls 0..c − 1; B uses the frozen checkpoint of the receiver's test fold, mean of 3 training seeds; 95% CI from 2,000 resamples of whole scenes within task. Matched, Reversed and Shared are built with true outcomes: an artificial contrast, not deployable, no causal claim; whether images help is read only from (a). Status: (a) exploratory, fixed in the phase-2 addendum before its number; (b)–(d) exploratory, fixed in the v3 specification before its number.
 
 ## 6. π0.5 不能做分析 B
 

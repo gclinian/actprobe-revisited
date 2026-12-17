@@ -86,13 +86,14 @@ All numbers are AUROC × 100 (50 = chance). Details, intervals and caveats are i
   K = R(M7) − R(M4) is −1.5 [−2.5, −0.6]<!-- A-c13-K -->, negative and near zero, and cannot be distinguished from zero at
   mid-episode (−1.5 [−3.1, +0.0]<!-- A-c25-K -->; before rounding the upper bound is slightly above zero,
   column `hi95`). K is not a visual gain. (RQ3) The frozen monitor with continued vision
-  (M7) was re-scored with the later frames of another run of the same scene. D = Matched − Reversed (pooled over
-  all pairs; an artificial contrast built with the true outcomes, not a deployable score) is
-  +22.6 [+12.3, +32.7]<!-- B-c25-D --> at mid-episode (per pair, not pre-specified, descriptive: 296 positive,
-  90 zero, 124 negative<!-- B-c25-D-NPAIRS-POS, B-c25-D-NPAIRS-ZERO, B-c25-D-NPAIRS-NEG; not pre-specified -->). The opposite-outcome frames
-  also mismatch the run's actions and proprioception more, which is listed as an alternative explanation, and in the
-  low-mismatch half the interval includes zero (+9.3 [−3.5, +20.5]<!-- B-c25-LOWMIS-D -->), so by the rule fixed in
-  advance the mechanism is not judged. No causal claim is made. Whether
+  (M7) was re-scored with the later frames of another run of the same scene. By the rule fixed in advance the
+  mechanism is not judged at mid-episode: in the low-mismatch half the interval includes zero
+  (+9.3 [−3.5, +20.5]<!-- B-c25-LOWMIS-D -->), and the opposite-outcome frames also mismatch the run's actions and
+  proprioception more, which is listed as an alternative explanation. With that reading stated,
+  D = Matched − Reversed (pooled over all pairs; an artificial contrast built with the true outcomes, not a
+  deployable score) is +22.6 [+12.3, +32.7]<!-- B-c25-D --> at mid-episode (per pair, not pre-specified,
+  descriptive: 296 positive, 90 zero, 124 negative<!-- B-c25-D-NPAIRS-POS, B-c25-D-NPAIRS-ZERO, B-c25-D-NPAIRS-NEG; not pre-specified -->).
+  No causal claim is made. Whether
   images help is answered only by the natural-input M7 − M4, which is not established (within a scene
   −1.7 [−5.4, +2.1]<!-- N-A-13-wi-M7mM4 --> in the first quarter and −3.1 [−7.7, +1.3]<!-- N-A-25-wi-M7mM4 -->
   at mid-episode). A and B use different populations and are not combined.
