@@ -31,6 +31,8 @@
 \newcommand{\ci}[2]{{\scriptsize[#1,\,#2]}}
 % Number macros generated from the two verified result tables (do not edit v3_numbers.tex by hand).
 \input{v3_numbers}
+% Macros of the descriptive additions of the v3 plan, Sec. 10 (ids PG-; generated from progress_table.csv).
+\input{v3_progress_numbers}
 \renewcommand{\paragraph}[1]{\smallskip\noindent\textbf{#1}\hspace{0.4em}}
 % Tighter float spacing (to keep the main text within eight pages).
 \setlength{\textfloatsep}{10pt plus 2pt minus 3pt}
@@ -414,6 +416,33 @@ All own experiments are in simulation, on LIBERO, with scenes that can be reset 
 
 \paragraph{Analysis S (v3 specification, Sec.~4).} The only sentence fixed for writing: in this project's reproduction the ranking of the two methods is sensitive to the pairing. Not to be written: that SAFE is overturned, that cross-task performance must come from task identity, or anything about SAFE's real-robot or alarm-time results.
 
+\paragraph{Additions after v3 (not pre-specified; added after the v3 results were seen; descriptive).} Four descriptive additions were specified in Sec.~10 of the v3 plan, which was written and committed on 18 December before any of their numbers: progress-matched pairs and a motion-score row of analysis A (App.~\ref{app:motion}), a split of B by the motion difference of the two donors (App.~\ref{app:v3b}), and the gains that the intervals exclude (Table~\ref{tab:exclude}). No reading fixed earlier changes: the mechanism of B stays not judged, $K$ stays the only main contrast of A, and whether images help in use is answered only by the natural-input M7 $-$ M4, which is not established. The reading words are those of A: \emph{above} if the lower bound is above the reference (50 for an AUROC, 0 for a difference), \emph{below} if the upper bound is below it, otherwise \emph{cannot be distinguished}.
+\emph{Progress-matched pairs.} At $c=25$, for each of M4, M6, M7, STAC-Single, SAFE-LSTM and ActProbe in turn: if minus path length were above 50 on NEAR, every NEAR sentence would carry a note (step 0); a monitor above 50 on NEAR ``remains above chance on the progress-matched pairs'', with its ALL value and NEAR $-$ ALL next to it; one below 50 is only listed; otherwise it ``cannot be distinguished from chance''. A NEAR $-$ ALL with upper bound below 0 allows ``the value on NEAR is lower than on ALL''; a summary sentence is allowed only if all six cannot be distinguished; the three monitor differences on NEAR take only the reading words; a monitor whose class differs between NEAR, NEAR3 and NEAR-L5 gets ``the reading differs under other cuts''. $c=13$ is listed only.
+\emph{Donor split of B.} At $c=25$ the first row that holds applies: (1) a bin with fewer than 20 scenes: list only; (2) the three bin values of $D$ within 5 points of each other: no variation seen; (3) $D(T1)<D(T2)<D(T3)$, $D(T3)>0$ and $D(T1)$ at most one half of $D(T3)$: the sentence that the split cannot separate two accounts (App.~\ref{app:v3b}); (4) otherwise list the values and their direction. Rows 1 and 2 do not hold; row 3 applies.
+\emph{Gains the intervals exclude.} From the phase-2 official table, without new estimates: the within-scene comparisons of SmolVLA whose 95\,\% interval contains zero; $X$ is the upper bound of the interval, read from the 97.5\,\% interval for the two pre-registered primaries, as in their phase-1 decision.
+
+\begin{table}[h]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{2.5pt}
+  \begin{tabular}{@{}lccccc@{}}
+    \toprule
+    Comparison & $c$ & Value [95\,\% CI] & $X_{95}$ & $X_{97.5}$ & Reaches $\delta$ \\
+    \midrule
+    $\Delta$Fusion$^\ast$ & 13 & \Vci{PG-d-G-dfusion-VALUE} & \V{PG-d-G-dfusion-X} & \V{PG-d-G-dfusion-X975} & no \\
+    $\Delta$Vision$^\ast$ & 13 & \Vci{PG-d-G-dvision-VALUE} & \V{PG-d-G-dvision-X} & \V{PG-d-G-dvision-X975} & no \\
+    M6 $-$ M4 & 13 & \Vci{PG-d-A-13-wi-M6mM4-VALUE} & \V{PG-d-A-13-wi-M6mM4-X} & & yes \\
+    M7 $-$ M4 & 13 & \Vci{PG-d-A-13-wi-M7mM4-VALUE} & \V{PG-d-A-13-wi-M7mM4-X} & & no \\
+    M7 $-$ M6 & 25 & \Vci{PG-d-A-25-wi-M7mM6-VALUE} & \V{PG-d-A-25-wi-M7mM6-X} & & yes \\
+    M7 $-$ M4 & 25 & \Vci{PG-d-A-25-wi-M7mM4-VALUE} & \V{PG-d-A-25-wi-M7mM4-X} & & no \\
+    \bottomrule
+  \end{tabular}
+  \caption{What the intervals exclude (not pre-specified; added after the v3 results were seen; descriptive). SmolVLA, LIBERO-10, all within-scene pairs (\V{PG-d-G-dfusion-NPAIRS} pairs / \V{PG-d-G-dfusion-NSCENES} scenes at $c=13$, \V{PG-d-A-25-wi-M7mM4-NPAIRS} / \V{PG-d-A-25-wi-M7mM4-NSCENES} at $c=25$), running maxima; difference in AUROC points with the scene-level 95\,\% interval (2{,}000 resamples of scenes within task); $X_{95}$, $X_{97.5}$: upper bounds of the 95\,\% and 97.5\,\% intervals. $^\ast$Pre-registered primaries of phase 1 ($\Delta$Vision $=$ M7 $-$ M6); their wording uses $X_{97.5}$. ``Reaches $\delta$'': the bound used for the wording is at least $\delta=3$ points. $\Delta$Vision is the same number as M7 $-$ M6 at $c=13$ and is listed once. The readings of the source rows are unchanged.}
+  \label{tab:exclude}
+\end{table}
+
+In this population, with these trained models and these ten tasks, the scene-level 95\,\% interval (97.5\,\% for the two pre-registered primaries) is incompatible with a gain larger than $X$ points, where $X$ is the upper bound of the interval and not a separately tested threshold: \V{PG-d-G-dfusion-X975} points for $\Delta$Fusion and \V{PG-d-G-dvision-X975} for $\Delta$Vision (97.5\,\%), and \V{PG-d-A-13-wi-M7mM4-X} for M7 $-$ M4 at $c=13$, \V{PG-d-A-25-wi-M7mM4-X} for M7 $-$ M4 at $c=25$, \V{PG-d-A-13-wi-M6mM4-X} for M6 $-$ M4 at $c=13$ and \V{PG-d-A-25-wi-M7mM6-X} for M7 $-$ M6 at $c=25$ (95\,\%). For the last two the bound reaches 3 points: a gain of practical size ($\delta=3$ points) cannot be excluded. Task-level intervals, which treat the tasks as a sample, would be wider and are not covered. The rule leaves out M6 $-$ M4 at $c=25$, which is lower (\Vci{PG-d-A-25-wi-M6mM4-VALUE}). These bounds do not show an absence of effect, and they do not make two monitors interchangeable.
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Related work after mid-November 2026 and project timeline}
 \label{app:related}
@@ -447,6 +476,7 @@ Three preprints that overlap with this project appeared after mid-November 2026 
     17 Dec, 16:54 & S, A and B complete and independently recomputed \\
     17 Dec, 17:38 & v3 results table and summary committed \\
     17 Dec, 18:44 & v3 integration complete \\
+    18 Dec, 00:41 & Specification of four descriptive additions committed before their numbers; computed and independently recomputed the same day \\
     \bottomrule
   \end{tabular}
   \caption{Project timeline as supported by the repository.}
@@ -822,8 +852,93 @@ The initial image (M6 $-$ M4; Fig.~\ref{fig:p2pairing}, Table~\ref{tab:p2pairing
 \paragraph{Same scoring, secondary rows, cost.} Listed, not interpreted (a check failed): under the same scoring, M4 reaches \Vci{P2:D-25-M4cur} and fresh minus M4 is \Vci{P2:D-25-uFmM4}; across scenes $u_F-u_R=$ \Vci{P2:D-25-cr}; log-loss difference, stale minus fresh, \Vci{P2:D-25-logloss} nats. Monitor time per episode up to $c=25$, cached / live image encoding: M4 \V{P2:D-cost-M4-cache} / \V{P2:D-cost-M4-live}\,ms (\V{P2:D-cost-M4-nenc} encodings), M6 \V{P2:D-cost-M6-cache} / \V{P2:D-cost-M6-live}\,ms (\V{P2:D-cost-M6-nenc}), U \V{P2:D-cost-U-cache} / \V{P2:D-cost-U-live}\,ms (\V{P2:D-cost-U-nenc}), M7 \V{P2:D-cost-M7-cache} / \V{P2:D-cost-M7-live}\,ms (\V{P2:D-cost-M7-nenc}); measured differently from Table~\ref{tab:comp}.
 
 \subsection{Label-free motion statistics (descriptive, not pre-specified)}
+\label{app:motion}
 
 Two statistics need no labels and no training; they are fixed functions of the end-effector position in P, defined after seeing the data. On SmolVLA's within-scene pairs, at $c=13$ (130 steps; \Vnp{P2:E-13-path} pairs / \Vns{P2:E-13-path} scenes) and $c=25$ (250 steps; \Vnp{P2:E-25-path} / \Vns{P2:E-25-path}), minus the end-effector path over calls $0..c{-}1$ scores \Vci{P2:E-13-path} and \Vci{P2:E-25-path}, and minus the motion over the last five call intervals \Vci{P2:E-13-last5} and \Vci{P2:E-25-last5}; for reference, STAC-Single scores \V{P2:E-13-stac} and \V{P2:E-25-stac} (Table~\ref{tab:comp}) and M4 \V{P2:E-13-m4-rmax} and \V{P2:E-25-m4-rmax} (Table~\ref{tab:p2pairing}), both as running maxima. Within a scene, the repeat that ends in failure tends to have moved less by mid-episode, so they separate failures from successes to some degree without outcome labels, by an amount that depends on statistic and cutoff. They do not show when a failure happens, they use the proprioception up to the cutoff, and we did not test whether U or the shuffled-label models use this signal.
+
+\paragraph{Progress-matched pairs (not pre-specified; added after the v3 results were seen; descriptive).} How much within-scene discrimination remains on pairs whose two runs moved alike? Definitions (v3 plan, Sec.~10.2): $m_\text{path}$ is the end-effector path over calls $0..c{-}1$ (the sum of distances between consecutive positions, the first three dimensions of P) and $m_\text{last5}$ the same sum over the last five call intervals; the motion scores are $-m$ (less motion, higher risk; ties count one half). For a scene in test fold $f$, $\sigma$ is the sample standard deviation of $m$ over all eligible runs of the same task whose scenes are outside fold $f$; no label enters $m$ or $\sigma$. The motion gap of a failure--success pair is $g=|m(F)-m(S)|/\sigma$. NEAR keeps the within-scene pairs with $g_\text{path}$ at most its median over all pairs of the cutoff, NEAR3 those at most its one-third quantile, NEAR-L5 those with $g_\text{last5}$ at most its median; FAR is the complement of NEAR. The thresholds are fixed once on the full sample and are not recomputed in the resamples. M4, M6 and M7 are averaged over their three training seeds, STAC-Single, SAFE-LSTM and ActProbe are running maxima (SAFE-LSTM and ActProbe over seeds 0--2). Intervals use the same 2{,}000 scene resamples as before; NEAR $-$ ALL is computed resample by resample. The ALL column reproduces the earlier within-scene values (Tables~\ref{tab:comp} and~\ref{tab:p2pairing}).
+
+\begin{table*}[t]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    \multicolumn{7}{@{}l}{$c=25$ (250 environment steps)} \\
+    \midrule
+    Score & ALL & NEAR & NEAR $-$ ALL & NEAR3 & NEAR-L5 & FAR \\
+    \midrule
+    M4 & \Vci{PG-b-c25-M4-ALL} & \Vci{PG-b-c25-M4-NEAR} & \Vci{PG-b-c25-M4-NEARmALL} & \Vci{PG-b-c25-M4-NEAR3} & \Vci{PG-b-c25-M4-NEARL5} & \Vci{PG-b-c25-M4-FAR} \\
+    M6 & \Vci{PG-b-c25-M6-ALL} & \Vci{PG-b-c25-M6-NEAR} & \Vci{PG-b-c25-M6-NEARmALL} & \Vci{PG-b-c25-M6-NEAR3} & \Vci{PG-b-c25-M6-NEARL5} & \Vci{PG-b-c25-M6-FAR} \\
+    M7 & \Vci{PG-b-c25-M7-ALL} & \Vci{PG-b-c25-M7-NEAR} & \Vci{PG-b-c25-M7-NEARmALL} & \Vci{PG-b-c25-M7-NEAR3} & \Vci{PG-b-c25-M7-NEARL5} & \Vci{PG-b-c25-M7-FAR} \\
+    STAC-Single & \Vci{PG-b-c25-STAC-ALL} & \Vci{PG-b-c25-STAC-NEAR} & \Vci{PG-b-c25-STAC-NEARmALL} & \Vci{PG-b-c25-STAC-NEAR3} & \Vci{PG-b-c25-STAC-NEARL5} & \Vci{PG-b-c25-STAC-FAR} \\
+    SAFE-LSTM & \Vci{PG-b-c25-SAFE-ALL} & \Vci{PG-b-c25-SAFE-NEAR} & \Vci{PG-b-c25-SAFE-NEARmALL} & \Vci{PG-b-c25-SAFE-NEAR3} & \Vci{PG-b-c25-SAFE-NEARL5} & \Vci{PG-b-c25-SAFE-FAR} \\
+    ActProbe & \Vci{PG-b-c25-ACTPROBE-ALL} & \Vci{PG-b-c25-ACTPROBE-NEAR} & \Vci{PG-b-c25-ACTPROBE-NEARmALL} & \Vci{PG-b-c25-ACTPROBE-NEAR3} & \Vci{PG-b-c25-ACTPROBE-NEARL5} & \Vci{PG-b-c25-ACTPROBE-FAR} \\
+    \midrule
+    Minus path length & \Vci{PG-b-c25-MOTION-ALL} & \Vci{PG-b-c25-MOTION-NEAR} & \Vci{PG-b-c25-MOTION-NEARmALL} & \Vci{PG-b-c25-MOTION-NEAR3} & \Vci{PG-b-c25-MOTION-NEARL5} & \Vci{PG-b-c25-MOTION-FAR} \\
+    Minus last-five motion & \Vci{PG-b-c25-MOTIONL5-ALL} & \Vci{PG-b-c25-MOTIONL5-NEAR} & \Vci{PG-b-c25-MOTIONL5-NEARmALL} & \Vci{PG-b-c25-MOTIONL5-NEAR3} & \Vci{PG-b-c25-MOTIONL5-NEARL5} & \Vci{PG-b-c25-MOTIONL5-FAR} \\
+    \midrule
+    M7 $-$ M4 & \Vci{PG-b-c25-ALL-M7mM4} & \Vci{PG-b-c25-NEAR-M7mM4} & & & & \\
+    M7 $-$ M6 & \Vci{PG-b-c25-ALL-M7mM6} & \Vci{PG-b-c25-NEAR-M7mM6} & & & & \\
+    M6 $-$ M4 & \Vci{PG-b-c25-ALL-M6mM4} & \Vci{PG-b-c25-NEAR-M6mM4} & & & & \\
+    \midrule
+    Pairs / scenes / tasks & \V{PG-b-c25-ALL-NPAIRS} / \V{PG-b-c25-ALL-NSCENES} / \V{PG-b-c25-ALL-NTASKS} & \V{PG-b-c25-NEAR-NPAIRS} / \V{PG-b-c25-NEAR-NSCENES} / \V{PG-b-c25-NEAR-NTASKS} & & \V{PG-b-c25-NEAR3-NPAIRS} / \V{PG-b-c25-NEAR3-NSCENES} / \V{PG-b-c25-NEAR3-NTASKS} & \V{PG-b-c25-NEARL5-NPAIRS} / \V{PG-b-c25-NEARL5-NSCENES} / \V{PG-b-c25-NEARL5-NTASKS} & \V{PG-b-c25-FAR-NPAIRS} / \V{PG-b-c25-FAR-NSCENES} / \V{PG-b-c25-FAR-NTASKS} \\
+    \midrule
+    \multicolumn{7}{@{}l}{$c=13$ (130 environment steps): listed only, not part of the reading} \\
+    \midrule
+    M4 & \Vci{PG-b-c13-M4-ALL} & \Vci{PG-b-c13-M4-NEAR} & \Vci{PG-b-c13-M4-NEARmALL} & & & \\
+    M6 & \Vci{PG-b-c13-M6-ALL} & \Vci{PG-b-c13-M6-NEAR} & \Vci{PG-b-c13-M6-NEARmALL} & & & \\
+    M7 & \Vci{PG-b-c13-M7-ALL} & \Vci{PG-b-c13-M7-NEAR} & \Vci{PG-b-c13-M7-NEARmALL} & & & \\
+    STAC-Single & \Vci{PG-b-c13-STAC-ALL} & \Vci{PG-b-c13-STAC-NEAR} & \Vci{PG-b-c13-STAC-NEARmALL} & & & \\
+    SAFE-LSTM & \Vci{PG-b-c13-SAFE-ALL} & \Vci{PG-b-c13-SAFE-NEAR} & \Vci{PG-b-c13-SAFE-NEARmALL} & & & \\
+    ActProbe & \Vci{PG-b-c13-ACTPROBE-ALL} & \Vci{PG-b-c13-ACTPROBE-NEAR} & \Vci{PG-b-c13-ACTPROBE-NEARmALL} & & & \\
+    Minus path length & \Vci{PG-b-c13-MOTION-ALL} & \Vci{PG-b-c13-MOTION-NEAR} & \Vci{PG-b-c13-MOTION-NEARmALL} & & & \\
+    Minus last-five motion & \Vci{PG-b-c13-MOTIONL5-ALL} & \Vci{PG-b-c13-MOTIONL5-NEAR} & \Vci{PG-b-c13-MOTIONL5-NEARmALL} & & & \\
+    \midrule
+    M7 $-$ M4 & \Vci{PG-b-c13-ALL-M7mM4} & \Vci{PG-b-c13-NEAR-M7mM4} & & & & \\
+    M7 $-$ M6 & \Vci{PG-b-c13-ALL-M7mM6} & \Vci{PG-b-c13-NEAR-M7mM6} & & & & \\
+    M6 $-$ M4 & \Vci{PG-b-c13-ALL-M6mM4} & \Vci{PG-b-c13-NEAR-M6mM4} & & & & \\
+    \midrule
+    Pairs / scenes / tasks & \V{PG-b-c13-ALL-NPAIRS} / \V{PG-b-c13-ALL-NSCENES} / \V{PG-b-c13-ALL-NTASKS} & \V{PG-b-c13-NEAR-NPAIRS} / \V{PG-b-c13-NEAR-NSCENES} / \V{PG-b-c13-NEAR-NTASKS} & & & & \\
+    \bottomrule
+  \end{tabular}
+  \caption{Progress-matched pairs (not pre-specified; added after the v3 results were seen; descriptive). SmolVLA, LIBERO-10, within-scene failure--success pairs at $c=25$ (the reading) and $c=13$ (listed only); M4 reads actions and proprioception (A, P), M6 also the first image, M7 also the current frames; within-scene AUROC in points (50 is chance) and differences in points, with 95\,\% intervals from 2{,}000 resamples of scenes within task; the subsets NEAR, NEAR3, NEAR-L5 and FAR are fixed on the original sample, so the intervals do not include the uncertainty of their thresholds. NEAR $-$ ALL and the monitor differences are computed on the same resamples.}
+  \label{tab:progress}
+\end{table*}
+
+\emph{Reading} ($c=25$, steps of the plan's Sec.~10.3 applied in order; descriptive only). Minus path length cannot be distinguished from 50 on NEAR (\Vci{PG-b-c25-MOTION-NEAR}); this is a check of the construction, not a finding. M4, STAC-Single, SAFE-LSTM and ActProbe remain above chance on the progress-matched pairs: M4 \Vci{PG-b-c25-M4-NEAR} (ALL \V{PG-b-c25-M4-ALL}, NEAR $-$ ALL \Vci{PG-b-c25-M4-NEARmALL}), STAC-Single \Vci{PG-b-c25-STAC-NEAR} (ALL \V{PG-b-c25-STAC-ALL}, NEAR $-$ ALL \Vci{PG-b-c25-STAC-NEARmALL}), SAFE-LSTM \Vci{PG-b-c25-SAFE-NEAR} (ALL \V{PG-b-c25-SAFE-ALL}, NEAR $-$ ALL \Vci{PG-b-c25-SAFE-NEARmALL}) and ActProbe \Vci{PG-b-c25-ACTPROBE-NEAR} (ALL \V{PG-b-c25-ACTPROBE-ALL}, NEAR $-$ ALL \Vci{PG-b-c25-ACTPROBE-NEARmALL}). M6 (\Vci{PG-b-c25-M6-NEAR}) and M7 (\Vci{PG-b-c25-M7-NEAR}) cannot be distinguished from chance on the progress-matched pairs. For all six monitors the value on NEAR is lower than on ALL (for M6 NEAR $-$ ALL is \Vci{PG-b-c25-M6-NEARmALL}, for M7 \Vci{PG-b-c25-M7-NEARmALL}). For M7 the reading differs under other cuts: it cannot be distinguished from chance on NEAR3 (\Vci{PG-b-c25-M7-NEAR3}) and is above it on NEAR-L5 (\Vci{PG-b-c25-M7-NEARL5}). For STAC-Single the reading differs under other cuts: it cannot be distinguished from chance on NEAR3 (\Vci{PG-b-c25-STAC-NEAR3}) and is above it on NEAR-L5 (\Vci{PG-b-c25-STAC-NEARL5}). On NEAR the three monitor differences cannot be distinguished from zero: M7 $-$ M4 \Vci{PG-b-c25-NEAR-M7mM4}, M7 $-$ M6 \Vci{PG-b-c25-NEAR-M7mM6}, M6 $-$ M4 \Vci{PG-b-c25-NEAR-M6mM4}; on this post-hoc subset that does not mean that images are useless or that two monitors are the same. The values at $c=13$ (Table~\ref{tab:progress}, lower part) are listed only.
+\emph{Caution} (noted after seeing the numbers; it only narrows what may be said): NEAR is matched on path length, yet the other motion statistic, minus last-five motion, is still above 50 on NEAR (\Vci{PG-b-c25-MOTIONL5-NEAR}). ``Above chance on NEAR'' must therefore not be read as beyond any motion signal.
+\emph{Limits.} Moving little is often the failure itself, so comparing runs that moved alike also removes part of the real failure signal; the numbers say only what remains on these pairs, not that a monitor is wrong, and not that progress causes failure. The end-effector position is part of M4's input P, not a new source of information. NEAR is a post-hoc subset chosen from the motion difference of a failure--success pair, with a threshold fixed on the full sample, so its intervals do not include the threshold's uncertainty. It keeps half of the pairs (\V{PG-b-c25-NEAR-NPAIRS} of \V{PG-b-c25-ALL-NPAIRS} at $c=25$) and changes the task mix (per-task counts in the result files), so whole-population numbers do not carry over.
+
+\paragraph{Motion score under score replacement (not pre-specified; added after the v3 results were seen; descriptive).} On the cross-scene pairs of analysis A (Sec.~\ref{sec:rq2}; \V{PG-c-c13-NPAIRS} pairs / \V{PG-c-c13-NSCENES} scenes at $c=13$, \V{PG-c-c25-NPAIRS} / \V{PG-c-c25-NSCENES} at $c=25$, \V{PG-c-c25-NTASKS} tasks), Own, Peer and $R=$ Own $-$ Peer of the two motion scores are computed with the code and resamples of A (no training seed; ties count one half); M4 and M7 are the values of A. The two differences of $R$ are taken on the same resamples so that two intervals need not be compared by overlap; they are not contrasts of A.
+
+\begin{table*}[t]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    & \multicolumn{3}{c}{$c=13$} & \multicolumn{3}{c}{$c=25$} \\
+    \cmidrule(lr){2-4}\cmidrule(lr){5-7}
+    Score & Own & Peer & $R$ & Own & Peer & $R$ \\
+    \midrule
+    M4 (from A) & \Vci{A-c13-OWN-M4} & \Vci{A-c13-PEER-M4} & \Vci{A-c13-R-M4} & \Vci{A-c25-OWN-M4} & \Vci{A-c25-PEER-M4} & \Vci{A-c25-R-M4} \\
+    M7 (from A) & \Vci{A-c13-OWN-M7} & \Vci{A-c13-PEER-M7} & \Vci{A-c13-R-M7} & \Vci{A-c25-OWN-M7} & \Vci{A-c25-PEER-M7} & \Vci{A-c25-R-M7} \\
+    Minus path length & \Vci{PG-c-c13-OWN-MOTION} & \Vci{PG-c-c13-PEER-MOTION} & \Vci{PG-c-c13-R-MOTION} & \Vci{PG-c-c25-OWN-MOTION} & \Vci{PG-c-c25-PEER-MOTION} & \Vci{PG-c-c25-R-MOTION} \\
+    Minus last-five motion (sensitivity) & \Vci{PG-c-c13-OWN-MOTIONL5} & \Vci{PG-c-c13-PEER-MOTIONL5} & \Vci{PG-c-c13-R-MOTIONL5} & \Vci{PG-c-c25-OWN-MOTIONL5} & \Vci{PG-c-c25-PEER-MOTIONL5} & \Vci{PG-c-c25-R-MOTIONL5} \\
+    \midrule
+    $R(\text{M4})-R(\text{minus path length})$ & & & \Vci{PG-c-c13-RM4mRMOTION} & & & \Vci{PG-c-c25-RM4mRMOTION} \\
+    $R(\text{M7})-R(\text{minus path length})$ & & & \Vci{PG-c-c13-RM7mRMOTION} & & & \Vci{PG-c-c25-RM7mRMOTION} \\
+    $R(\text{M4})-R(\text{minus last-five motion})$ & & & \Vci{PG-c-c13-RM4mRMOTIONL5} & & & \Vci{PG-c-c25-RM4mRMOTIONL5} \\
+    $R(\text{M7})-R(\text{minus last-five motion})$ & & & \Vci{PG-c-c13-RM7mRMOTIONL5} & & & \Vci{PG-c-c25-RM7mRMOTIONL5} \\
+    \bottomrule
+  \end{tabular}
+  \caption{A motion score under score replacement (not pre-specified; added after the v3 results were seen; descriptive). SmolVLA, LIBERO-10, cross-scene pairs of analysis A (same task and test fold, different initial states; \V{PG-c-c13-NPAIRS} pairs at $c=13$, \V{PG-c-c25-NPAIRS} at $c=25$); AUROC points and differences with 95\,\% intervals from the scene resamples of A. M4 and M7 repeat Table~\ref{tab:a-more} and Fig.~\ref{fig:replacement}. $K=R(\text{M7})-R(\text{M4})$ stays the only main contrast of A.}
+  \label{tab:motion-a}
+\end{table*}
+
+\emph{Reading.} A training-free motion score also loses when its own value is replaced: $R$ of minus path length is \Vci{PG-c-c13-R-MOTION} at $c=13$ and \Vci{PG-c-c25-R-MOTION} at $c=25$. $R(\text{M4})-R(\text{minus path length})$ (\Vci{PG-c-c13-RM4mRMOTION}, \Vci{PG-c-c25-RM4mRMOTION}) and $R(\text{M7})-R(\text{minus path length})$ (\Vci{PG-c-c13-RM7mRMOTION}, \Vci{PG-c-c25-RM7mRMOTION}) cannot be distinguished from zero. The minus last-five motion rows are a listed sensitivity. $K=R(\text{M7})-R(\text{M4})$ stays the only main contrast of A and is never a visual gain; no reading of A changes.
+\emph{Limits.} As in A, other runs of the same initial state keep shared scene factors and possibly shared noise-seed patterns, collection batches and observation times; a Peer above 50 shows only ranking information that carries over between runs. A positive $R$ may also come from the random actions of the first calls, and it does not mean that the monitor sees the failure.
 
 \subsection{Second policy}
 
@@ -1001,6 +1116,7 @@ All rows are exploratory, fixed in the v3 specification before their numbers, un
 \paragraph{Cutoff difference (not pre-specified, no conclusion).} On the \Vnp{A-CUT-K-DIFF} pairs present at both cutoffs, $c=25$ minus $c=13$ is \Vci{A-CUT-R-M4-DIFF} for $R$(M4), \Vci{A-CUT-R-M6-DIFF} for $R$(M6), \Vci{A-CUT-R-M7-DIFF} for $R$(M7) and \Vci{A-CUT-K-DIFF} for $K$.
 
 \subsection{B: outcome-controlled swap}
+\label{app:v3b}
 
 By the rule fixed in advance the mechanism is not judged at $c=25$ (App.~\ref{app:rules}); $D$ and the Matched, Reversed and Shared AUROCs are built with the true outcomes and are not deployable.
 
@@ -1058,6 +1174,33 @@ By the rule fixed in advance the mechanism is not judged at $c=25$ (App.~\ref{ap
   \end{tabular}
   \caption{Mechanism not judged at $c=25$ (rule fixed in advance). Analysis B: $D$ per task (point estimates; not pre-specified, descriptive; unstable for tasks with few pairs).}
   \label{tab:b-task}
+\end{table}
+
+\paragraph{Donor motion difference (not pre-specified; added after the v3 results were seen; descriptive).} By the rule fixed in advance the mechanism of B is not judged at $c=25$, and this split does not change it. Each four-run combination gets the motion gap of its two donors, $g=|m_\text{path}(F')-m_\text{path}(S')|/\sigma$ (definitions in App.~\ref{app:motion}), and the combinations of a cutoff are split at the one-third and two-thirds quantiles of $g$ into bins T1 (donors that moved most alike), T2 and T3. In each bin $D$ is averaged first over the pair's combinations in the bin, then over the pairs with a combination in it; mean $g$ is averaged the same way. Table~\ref{tab:donor} gives point estimates with counts: no intervals and no test. Checks: the pooled rows reproduce $D$ of Table~\ref{tab:b} and the per-pair Matched and Reversed of B, and for M6 the largest $|D|$ over the three bins and the pooled row is exactly \V{PG-a-c25-M6-MAXABSD} at $c=25$ and \V{PG-a-c13-M6-MAXABSD} at $c=13$.
+\emph{Reading} ($c=25$, ordered rule of App.~\ref{app:rules}; row 3 applies). $D$ is larger in combinations whose two donor runs differ more in motion; this agrees with both accounts, a progress difference visible in the frames and outcome cues in the frames, and the split cannot separate them. The small $D$ in T1 is not attributed to either account. $c=13$ is listed only.
+\emph{Limits.} There are no intervals, and each bin has fewer pairs than the low-mismatch half (\Vnp{B-c25-LOWMIS-D} pairs at $c=25$). The motion difference is a proxy for progress visible in the frames, not the frame content, and donors that moved alike also tend to show alike outcome-related content. $D$, Matched and Reversed are built with the true outcomes: an artificial contrast, not deployable.
+
+\begin{table}[h]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}llcccccc@{}}
+    \toprule
+    $c$ & Bin & $D$ & Mean $g$ & Comb. & Pairs & Scenes & Tasks \\
+    \midrule
+    25 & T1 & \V{PG-a-c25-T1-D} & \V{PG-a-c25-T1-MEANG} & \V{PG-a-c25-T1-NQUADS} & \V{PG-a-c25-T1-NPAIRS} & \V{PG-a-c25-T1-NSCENES} & \V{PG-a-c25-T1-NTASKS} \\
+    25 & T2 & \V{PG-a-c25-T2-D} & \V{PG-a-c25-T2-MEANG} & \V{PG-a-c25-T2-NQUADS} & \V{PG-a-c25-T2-NPAIRS} & \V{PG-a-c25-T2-NSCENES} & \V{PG-a-c25-T2-NTASKS} \\
+    25 & T3 & \V{PG-a-c25-T3-D} & \V{PG-a-c25-T3-MEANG} & \V{PG-a-c25-T3-NQUADS} & \V{PG-a-c25-T3-NPAIRS} & \V{PG-a-c25-T3-NSCENES} & \V{PG-a-c25-T3-NTASKS} \\
+    25 & Pooled & \V{PG-a-c25-ALL-D} & \V{PG-a-c25-ALL-MEANG} & \V{PG-a-c25-ALL-NQUADS} & \V{PG-a-c25-ALL-NPAIRS} & \V{PG-a-c25-ALL-NSCENES} & \V{PG-a-c25-ALL-NTASKS} \\
+    \midrule
+    13 & T1 & \V{PG-a-c13-T1-D} & \V{PG-a-c13-T1-MEANG} & \V{PG-a-c13-T1-NQUADS} & \V{PG-a-c13-T1-NPAIRS} & \V{PG-a-c13-T1-NSCENES} & \V{PG-a-c13-T1-NTASKS} \\
+    13 & T2 & \V{PG-a-c13-T2-D} & \V{PG-a-c13-T2-MEANG} & \V{PG-a-c13-T2-NQUADS} & \V{PG-a-c13-T2-NPAIRS} & \V{PG-a-c13-T2-NSCENES} & \V{PG-a-c13-T2-NTASKS} \\
+    13 & T3 & \V{PG-a-c13-T3-D} & \V{PG-a-c13-T3-MEANG} & \V{PG-a-c13-T3-NQUADS} & \V{PG-a-c13-T3-NPAIRS} & \V{PG-a-c13-T3-NSCENES} & \V{PG-a-c13-T3-NTASKS} \\
+    13 & Pooled & \V{PG-a-c13-ALL-D} & \V{PG-a-c13-ALL-MEANG} & \V{PG-a-c13-ALL-NQUADS} & \V{PG-a-c13-ALL-NPAIRS} & \V{PG-a-c13-ALL-NSCENES} & \V{PG-a-c13-ALL-NTASKS} \\
+    \bottomrule
+  \end{tabular}
+  \caption{Mechanism not judged at $c=25$ (rule fixed in advance); this split does not change it. Analysis B by the motion difference of the two donors (not pre-specified; added after the v3 results were seen; descriptive). SmolVLA, M7, B population; $D=$ Matched $-$ Reversed in AUROC points, point estimates only (no intervals, no test), built with the true outcomes and not deployable; mean $g$: standardised motion gap of the donors (no unit); Comb.: four-run combinations.}
+  \label{tab:donor}
 \end{table}
 
 \paragraph{Limits of B.} The four-run combinations share runs and are not independent trials; intervals come from resampling whole scenes. All runs of a scene share the frame of call 0, so donors differ only from call 1 on. For some receiver--donor combinations the swap leaves the score unchanged (descriptive). $c=25$ was chosen as the diagnostic focus after the phase-1 swap result had been seen.

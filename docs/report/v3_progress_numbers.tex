@@ -1,0 +1,1295 @@
+% v3_progress_numbers.tex -- MACHINE-WRITTEN by complementarity/scripts/v3_progress_numbers.py; do not edit by hand.
+% Regenerate: python3 -B complementarity/scripts/v3_progress_numbers.py   (self-test: add --check)
+% Source: audit/results/final_1223_v3/progress/progress_table.csv (sha256 5456de589abfbc9c4930b6a0cff9425a8036c3d0da27e8bd4a2c48d0c0813eb7)
+% Status of every row: not pre-specified; proposed after the v3 results were seen; descriptive (v3 plan, Sec. 10).
+% Same fields, formats and rounding as v3_numbers.tex (functions imported from v3_report_numbers.py).
+% Input after v3_numbers.tex, which defines \VthreeDef, \V, \Vci, \Vlo, \Vhi, \Vnp, \Vns, \Vnt.
+\ifcsname VthreeProgressNumbersLoaded\endcsname\endinput\fi
+\ifcsname VthreeNumbersLoaded\endcsname\else
+  \errmessage{v3_progress_numbers.tex: input v3_numbers.tex first}\fi
+\expandafter\def\csname VthreeProgressNumbersLoaded\endcsname{}
+\VthreeDef{PG-b-c13-ALL-NPAIRS}{v}{1{,}190} % pairs in set ALL (all same-scene pairs) [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-ALL-NSCENES}{v}{188} % scenes in set ALL (all same-scene pairs) [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-ALL-NTASKS}{v}{10} % tasks in set ALL (all same-scene pairs) [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-NEAR-NPAIRS}{v}{595} % pairs in set NEAR (NEAR: g_path <= median(g_path)) [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-NEAR-NSCENES}{v}{149} % scenes in set NEAR (NEAR: g_path <= median(g_path)) [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-NEAR-NTASKS}{v}{10} % tasks in set NEAR (NEAR: g_path <= median(g_path)) [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-FAR-NPAIRS}{v}{595} % pairs in set FAR (FAR: not NEAR) [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-FAR-NSCENES}{v}{145} % scenes in set FAR (FAR: not NEAR) [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-FAR-NTASKS}{v}{10} % tasks in set FAR (FAR: not NEAR) [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-NEAR3-NPAIRS}{v}{397} % pairs in set NEAR3 (NEAR3: g_path <= quantile(g_path, 1/3)) [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-NEAR3-NSCENES}{v}{126} % scenes in set NEAR3 (NEAR3: g_path <= quantile(g_path, 1/3)) [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-NEAR3-NTASKS}{v}{10} % tasks in set NEAR3 (NEAR3: g_path <= quantile(g_path, 1/3)) [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-NEARL5-NPAIRS}{v}{595} % pairs in set NEARL5 (NEAR-L5: g_last5 <= median(g_last5)) [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-NEARL5-NSCENES}{v}{149} % scenes in set NEARL5 (NEAR-L5: g_last5 <= median(g_last5)) [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-NEARL5-NTASKS}{v}{10} % tasks in set NEARL5 (NEAR-L5: g_last5 <= median(g_last5)) [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-M4-ALL}{v}{58.8} % same-scene AUROC of M4 (LSTM, A + P) on all same-scene pairs [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-M4-ALL}{lo}{54.9}
+\VthreeDef{PG-b-c13-M4-ALL}{hi}{62.6}
+\VthreeDef{PG-b-c13-M4-ALL}{np}{1{,}190}
+\VthreeDef{PG-b-c13-M4-ALL}{ns}{188}
+\VthreeDef{PG-b-c13-M4-ALL}{nt}{10}
+\VthreeDef{PG-b-c13-M4-NEAR}{v}{54.3} % same-scene AUROC of M4 (LSTM, A + P) on NEAR: g_path <= median(g_path) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-M4-NEAR}{lo}{49.8}
+\VthreeDef{PG-b-c13-M4-NEAR}{hi}{58.5}
+\VthreeDef{PG-b-c13-M4-NEAR}{np}{595}
+\VthreeDef{PG-b-c13-M4-NEAR}{ns}{149}
+\VthreeDef{PG-b-c13-M4-NEAR}{nt}{10}
+\VthreeDef{PG-b-c13-M4-FAR}{v}{63.3} % same-scene AUROC of M4 (LSTM, A + P) on FAR: not NEAR [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-M4-FAR}{lo}{57.5}
+\VthreeDef{PG-b-c13-M4-FAR}{hi}{68.8}
+\VthreeDef{PG-b-c13-M4-FAR}{np}{595}
+\VthreeDef{PG-b-c13-M4-FAR}{ns}{145}
+\VthreeDef{PG-b-c13-M4-FAR}{nt}{10}
+\VthreeDef{PG-b-c13-M4-NEAR3}{v}{57.3} % same-scene AUROC of M4 (LSTM, A + P) on NEAR3: g_path <= quantile(g_path, 1/3) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-M4-NEAR3}{lo}{51.7}
+\VthreeDef{PG-b-c13-M4-NEAR3}{hi}{62.5}
+\VthreeDef{PG-b-c13-M4-NEAR3}{np}{397}
+\VthreeDef{PG-b-c13-M4-NEAR3}{ns}{126}
+\VthreeDef{PG-b-c13-M4-NEAR3}{nt}{10}
+\VthreeDef{PG-b-c13-M4-NEARL5}{v}{52.8} % same-scene AUROC of M4 (LSTM, A + P) on NEAR-L5: g_last5 <= median(g_last5) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-M4-NEARL5}{lo}{48.1}
+\VthreeDef{PG-b-c13-M4-NEARL5}{hi}{57.4}
+\VthreeDef{PG-b-c13-M4-NEARL5}{np}{595}
+\VthreeDef{PG-b-c13-M4-NEARL5}{ns}{149}
+\VthreeDef{PG-b-c13-M4-NEARL5}{nt}{10}
+\VthreeDef{PG-b-c13-M4-NEARmALL}{v}{$-4.5$} % AUROC on NEAR minus AUROC on ALL, M4 (LSTM, A + P) (per resample, same weights) [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-M4-NEARmALL}{lo}{$-7.9$}
+\VthreeDef{PG-b-c13-M4-NEARmALL}{hi}{$-1.2$}
+\VthreeDef{PG-b-c13-M4-NEARmALL}{np}{595}
+\VthreeDef{PG-b-c13-M4-NEARmALL}{ns}{149}
+\VthreeDef{PG-b-c13-M4-NEARmALL}{nt}{10}
+\VthreeDef{PG-b-c13-M6-ALL}{v}{58.9} % same-scene AUROC of M6 (LSTM, A + P + V0) on all same-scene pairs [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-M6-ALL}{lo}{54.9}
+\VthreeDef{PG-b-c13-M6-ALL}{hi}{62.7}
+\VthreeDef{PG-b-c13-M6-ALL}{np}{1{,}190}
+\VthreeDef{PG-b-c13-M6-ALL}{ns}{188}
+\VthreeDef{PG-b-c13-M6-ALL}{nt}{10}
+\VthreeDef{PG-b-c13-M6-NEAR}{v}{56.4} % same-scene AUROC of M6 (LSTM, A + P + V0) on NEAR: g_path <= median(g_path) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-M6-NEAR}{lo}{51.4}
+\VthreeDef{PG-b-c13-M6-NEAR}{hi}{61.3}
+\VthreeDef{PG-b-c13-M6-NEAR}{np}{595}
+\VthreeDef{PG-b-c13-M6-NEAR}{ns}{149}
+\VthreeDef{PG-b-c13-M6-NEAR}{nt}{10}
+\VthreeDef{PG-b-c13-M6-FAR}{v}{61.4} % same-scene AUROC of M6 (LSTM, A + P + V0) on FAR: not NEAR [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-M6-FAR}{lo}{55.8}
+\VthreeDef{PG-b-c13-M6-FAR}{hi}{66.6}
+\VthreeDef{PG-b-c13-M6-FAR}{np}{595}
+\VthreeDef{PG-b-c13-M6-FAR}{ns}{145}
+\VthreeDef{PG-b-c13-M6-FAR}{nt}{10}
+\VthreeDef{PG-b-c13-M6-NEAR3}{v}{59.7} % same-scene AUROC of M6 (LSTM, A + P + V0) on NEAR3: g_path <= quantile(g_path, 1/3) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-M6-NEAR3}{lo}{54.0}
+\VthreeDef{PG-b-c13-M6-NEAR3}{hi}{65.3}
+\VthreeDef{PG-b-c13-M6-NEAR3}{np}{397}
+\VthreeDef{PG-b-c13-M6-NEAR3}{ns}{126}
+\VthreeDef{PG-b-c13-M6-NEAR3}{nt}{10}
+\VthreeDef{PG-b-c13-M6-NEARL5}{v}{57.4} % same-scene AUROC of M6 (LSTM, A + P + V0) on NEAR-L5: g_last5 <= median(g_last5) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-M6-NEARL5}{lo}{52.1}
+\VthreeDef{PG-b-c13-M6-NEARL5}{hi}{62.3}
+\VthreeDef{PG-b-c13-M6-NEARL5}{np}{595}
+\VthreeDef{PG-b-c13-M6-NEARL5}{ns}{149}
+\VthreeDef{PG-b-c13-M6-NEARL5}{nt}{10}
+\VthreeDef{PG-b-c13-M6-NEARmALL}{v}{$-2.5$} % AUROC on NEAR minus AUROC on ALL, M6 (LSTM, A + P + V0) (per resample, same weights) [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-M6-NEARmALL}{lo}{$-6.0$}
+\VthreeDef{PG-b-c13-M6-NEARmALL}{hi}{$+1.1$}
+\VthreeDef{PG-b-c13-M6-NEARmALL}{np}{595}
+\VthreeDef{PG-b-c13-M6-NEARmALL}{ns}{149}
+\VthreeDef{PG-b-c13-M6-NEARmALL}{nt}{10}
+\VthreeDef{PG-b-c13-M7-ALL}{v}{57.1} % same-scene AUROC of M7 (LSTM, A + P + V0 + Vt) on all same-scene pairs [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-M7-ALL}{lo}{53.2}
+\VthreeDef{PG-b-c13-M7-ALL}{hi}{61.0}
+\VthreeDef{PG-b-c13-M7-ALL}{np}{1{,}190}
+\VthreeDef{PG-b-c13-M7-ALL}{ns}{188}
+\VthreeDef{PG-b-c13-M7-ALL}{nt}{10}
+\VthreeDef{PG-b-c13-M7-NEAR}{v}{53.9} % same-scene AUROC of M7 (LSTM, A + P + V0 + Vt) on NEAR: g_path <= median(g_path) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-M7-NEAR}{lo}{49.3}
+\VthreeDef{PG-b-c13-M7-NEAR}{hi}{58.4}
+\VthreeDef{PG-b-c13-M7-NEAR}{np}{595}
+\VthreeDef{PG-b-c13-M7-NEAR}{ns}{149}
+\VthreeDef{PG-b-c13-M7-NEAR}{nt}{10}
+\VthreeDef{PG-b-c13-M7-FAR}{v}{60.2} % same-scene AUROC of M7 (LSTM, A + P + V0 + Vt) on FAR: not NEAR [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-M7-FAR}{lo}{54.4}
+\VthreeDef{PG-b-c13-M7-FAR}{hi}{65.7}
+\VthreeDef{PG-b-c13-M7-FAR}{np}{595}
+\VthreeDef{PG-b-c13-M7-FAR}{ns}{145}
+\VthreeDef{PG-b-c13-M7-FAR}{nt}{10}
+\VthreeDef{PG-b-c13-M7-NEAR3}{v}{54.9} % same-scene AUROC of M7 (LSTM, A + P + V0 + Vt) on NEAR3: g_path <= quantile(g_path, 1/3) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-M7-NEAR3}{lo}{49.5}
+\VthreeDef{PG-b-c13-M7-NEAR3}{hi}{60.2}
+\VthreeDef{PG-b-c13-M7-NEAR3}{np}{397}
+\VthreeDef{PG-b-c13-M7-NEAR3}{ns}{126}
+\VthreeDef{PG-b-c13-M7-NEAR3}{nt}{10}
+\VthreeDef{PG-b-c13-M7-NEARL5}{v}{53.0} % same-scene AUROC of M7 (LSTM, A + P + V0 + Vt) on NEAR-L5: g_last5 <= median(g_last5) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-M7-NEARL5}{lo}{48.4}
+\VthreeDef{PG-b-c13-M7-NEARL5}{hi}{57.5}
+\VthreeDef{PG-b-c13-M7-NEARL5}{np}{595}
+\VthreeDef{PG-b-c13-M7-NEARL5}{ns}{149}
+\VthreeDef{PG-b-c13-M7-NEARL5}{nt}{10}
+\VthreeDef{PG-b-c13-M7-NEARmALL}{v}{$-3.1$} % AUROC on NEAR minus AUROC on ALL, M7 (LSTM, A + P + V0 + Vt) (per resample, same weights) [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-M7-NEARmALL}{lo}{$-6.6$}
+\VthreeDef{PG-b-c13-M7-NEARmALL}{hi}{$+0.1$}
+\VthreeDef{PG-b-c13-M7-NEARmALL}{np}{595}
+\VthreeDef{PG-b-c13-M7-NEARmALL}{ns}{149}
+\VthreeDef{PG-b-c13-M7-NEARmALL}{nt}{10}
+\VthreeDef{PG-b-c13-STAC-ALL}{v}{60.7} % same-scene AUROC of STAC-Single on all same-scene pairs [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-STAC-ALL}{lo}{56.1}
+\VthreeDef{PG-b-c13-STAC-ALL}{hi}{65.0}
+\VthreeDef{PG-b-c13-STAC-ALL}{np}{1{,}190}
+\VthreeDef{PG-b-c13-STAC-ALL}{ns}{188}
+\VthreeDef{PG-b-c13-STAC-ALL}{nt}{10}
+\VthreeDef{PG-b-c13-STAC-NEAR}{v}{53.4} % same-scene AUROC of STAC-Single on NEAR: g_path <= median(g_path) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-STAC-NEAR}{lo}{47.6}
+\VthreeDef{PG-b-c13-STAC-NEAR}{hi}{59.1}
+\VthreeDef{PG-b-c13-STAC-NEAR}{np}{595}
+\VthreeDef{PG-b-c13-STAC-NEAR}{ns}{149}
+\VthreeDef{PG-b-c13-STAC-NEAR}{nt}{10}
+\VthreeDef{PG-b-c13-STAC-FAR}{v}{67.9} % same-scene AUROC of STAC-Single on FAR: not NEAR [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-STAC-FAR}{lo}{61.6}
+\VthreeDef{PG-b-c13-STAC-FAR}{hi}{74.2}
+\VthreeDef{PG-b-c13-STAC-FAR}{np}{595}
+\VthreeDef{PG-b-c13-STAC-FAR}{ns}{145}
+\VthreeDef{PG-b-c13-STAC-FAR}{nt}{10}
+\VthreeDef{PG-b-c13-STAC-NEAR3}{v}{56.2} % same-scene AUROC of STAC-Single on NEAR3: g_path <= quantile(g_path, 1/3) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-STAC-NEAR3}{lo}{49.9}
+\VthreeDef{PG-b-c13-STAC-NEAR3}{hi}{62.5}
+\VthreeDef{PG-b-c13-STAC-NEAR3}{np}{397}
+\VthreeDef{PG-b-c13-STAC-NEAR3}{ns}{126}
+\VthreeDef{PG-b-c13-STAC-NEAR3}{nt}{10}
+\VthreeDef{PG-b-c13-STAC-NEARL5}{v}{52.6} % same-scene AUROC of STAC-Single on NEAR-L5: g_last5 <= median(g_last5) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-STAC-NEARL5}{lo}{46.8}
+\VthreeDef{PG-b-c13-STAC-NEARL5}{hi}{58.0}
+\VthreeDef{PG-b-c13-STAC-NEARL5}{np}{595}
+\VthreeDef{PG-b-c13-STAC-NEARL5}{ns}{149}
+\VthreeDef{PG-b-c13-STAC-NEARL5}{nt}{10}
+\VthreeDef{PG-b-c13-STAC-NEARmALL}{v}{$-7.2$} % AUROC on NEAR minus AUROC on ALL, STAC-Single (per resample, same weights) [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-STAC-NEARmALL}{lo}{$-11.4$}
+\VthreeDef{PG-b-c13-STAC-NEARmALL}{hi}{$-3.1$}
+\VthreeDef{PG-b-c13-STAC-NEARmALL}{np}{595}
+\VthreeDef{PG-b-c13-STAC-NEARmALL}{ns}{149}
+\VthreeDef{PG-b-c13-STAC-NEARmALL}{nt}{10}
+\VthreeDef{PG-b-c13-SAFE-ALL}{v}{57.8} % same-scene AUROC of SAFE-LSTM on all same-scene pairs [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-SAFE-ALL}{lo}{54.0}
+\VthreeDef{PG-b-c13-SAFE-ALL}{hi}{61.5}
+\VthreeDef{PG-b-c13-SAFE-ALL}{np}{1{,}190}
+\VthreeDef{PG-b-c13-SAFE-ALL}{ns}{188}
+\VthreeDef{PG-b-c13-SAFE-ALL}{nt}{10}
+\VthreeDef{PG-b-c13-SAFE-NEAR}{v}{51.7} % same-scene AUROC of SAFE-LSTM on NEAR: g_path <= median(g_path) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-SAFE-NEAR}{lo}{47.6}
+\VthreeDef{PG-b-c13-SAFE-NEAR}{hi}{55.6}
+\VthreeDef{PG-b-c13-SAFE-NEAR}{np}{595}
+\VthreeDef{PG-b-c13-SAFE-NEAR}{ns}{149}
+\VthreeDef{PG-b-c13-SAFE-NEAR}{nt}{10}
+\VthreeDef{PG-b-c13-SAFE-FAR}{v}{63.9} % same-scene AUROC of SAFE-LSTM on FAR: not NEAR [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-SAFE-FAR}{lo}{58.4}
+\VthreeDef{PG-b-c13-SAFE-FAR}{hi}{69.1}
+\VthreeDef{PG-b-c13-SAFE-FAR}{np}{595}
+\VthreeDef{PG-b-c13-SAFE-FAR}{ns}{145}
+\VthreeDef{PG-b-c13-SAFE-FAR}{nt}{10}
+\VthreeDef{PG-b-c13-SAFE-NEAR3}{v}{51.3} % same-scene AUROC of SAFE-LSTM on NEAR3: g_path <= quantile(g_path, 1/3) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-SAFE-NEAR3}{lo}{46.1}
+\VthreeDef{PG-b-c13-SAFE-NEAR3}{hi}{56.3}
+\VthreeDef{PG-b-c13-SAFE-NEAR3}{np}{397}
+\VthreeDef{PG-b-c13-SAFE-NEAR3}{ns}{126}
+\VthreeDef{PG-b-c13-SAFE-NEAR3}{nt}{10}
+\VthreeDef{PG-b-c13-SAFE-NEARL5}{v}{50.4} % same-scene AUROC of SAFE-LSTM on NEAR-L5: g_last5 <= median(g_last5) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-SAFE-NEARL5}{lo}{46.4}
+\VthreeDef{PG-b-c13-SAFE-NEARL5}{hi}{54.0}
+\VthreeDef{PG-b-c13-SAFE-NEARL5}{np}{595}
+\VthreeDef{PG-b-c13-SAFE-NEARL5}{ns}{149}
+\VthreeDef{PG-b-c13-SAFE-NEARL5}{nt}{10}
+\VthreeDef{PG-b-c13-SAFE-NEARmALL}{v}{$-6.1$} % AUROC on NEAR minus AUROC on ALL, SAFE-LSTM (per resample, same weights) [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-SAFE-NEARmALL}{lo}{$-9.2$}
+\VthreeDef{PG-b-c13-SAFE-NEARmALL}{hi}{$-3.0$}
+\VthreeDef{PG-b-c13-SAFE-NEARmALL}{np}{595}
+\VthreeDef{PG-b-c13-SAFE-NEARmALL}{ns}{149}
+\VthreeDef{PG-b-c13-SAFE-NEARmALL}{nt}{10}
+\VthreeDef{PG-b-c13-ACTPROBE-ALL}{v}{59.2} % same-scene AUROC of ActProbe (full) on all same-scene pairs [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-ACTPROBE-ALL}{lo}{55.3}
+\VthreeDef{PG-b-c13-ACTPROBE-ALL}{hi}{63.0}
+\VthreeDef{PG-b-c13-ACTPROBE-ALL}{np}{1{,}190}
+\VthreeDef{PG-b-c13-ACTPROBE-ALL}{ns}{188}
+\VthreeDef{PG-b-c13-ACTPROBE-ALL}{nt}{10}
+\VthreeDef{PG-b-c13-ACTPROBE-NEAR}{v}{50.5} % same-scene AUROC of ActProbe (full) on NEAR: g_path <= median(g_path) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-ACTPROBE-NEAR}{lo}{45.9}
+\VthreeDef{PG-b-c13-ACTPROBE-NEAR}{hi}{55.0}
+\VthreeDef{PG-b-c13-ACTPROBE-NEAR}{np}{595}
+\VthreeDef{PG-b-c13-ACTPROBE-NEAR}{ns}{149}
+\VthreeDef{PG-b-c13-ACTPROBE-NEAR}{nt}{10}
+\VthreeDef{PG-b-c13-ACTPROBE-FAR}{v}{67.9} % same-scene AUROC of ActProbe (full) on FAR: not NEAR [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-ACTPROBE-FAR}{lo}{62.6}
+\VthreeDef{PG-b-c13-ACTPROBE-FAR}{hi}{73.1}
+\VthreeDef{PG-b-c13-ACTPROBE-FAR}{np}{595}
+\VthreeDef{PG-b-c13-ACTPROBE-FAR}{ns}{145}
+\VthreeDef{PG-b-c13-ACTPROBE-FAR}{nt}{10}
+\VthreeDef{PG-b-c13-ACTPROBE-NEAR3}{v}{49.9} % same-scene AUROC of ActProbe (full) on NEAR3: g_path <= quantile(g_path, 1/3) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-ACTPROBE-NEAR3}{lo}{44.5}
+\VthreeDef{PG-b-c13-ACTPROBE-NEAR3}{hi}{55.1}
+\VthreeDef{PG-b-c13-ACTPROBE-NEAR3}{np}{397}
+\VthreeDef{PG-b-c13-ACTPROBE-NEAR3}{ns}{126}
+\VthreeDef{PG-b-c13-ACTPROBE-NEAR3}{nt}{10}
+\VthreeDef{PG-b-c13-ACTPROBE-NEARL5}{v}{49.9} % same-scene AUROC of ActProbe (full) on NEAR-L5: g_last5 <= median(g_last5) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-ACTPROBE-NEARL5}{lo}{45.2}
+\VthreeDef{PG-b-c13-ACTPROBE-NEARL5}{hi}{54.2}
+\VthreeDef{PG-b-c13-ACTPROBE-NEARL5}{np}{595}
+\VthreeDef{PG-b-c13-ACTPROBE-NEARL5}{ns}{149}
+\VthreeDef{PG-b-c13-ACTPROBE-NEARL5}{nt}{10}
+\VthreeDef{PG-b-c13-ACTPROBE-NEARmALL}{v}{$-8.7$} % AUROC on NEAR minus AUROC on ALL, ActProbe (full) (per resample, same weights) [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-ACTPROBE-NEARmALL}{lo}{$-12.4$}
+\VthreeDef{PG-b-c13-ACTPROBE-NEARmALL}{hi}{$-5.3$}
+\VthreeDef{PG-b-c13-ACTPROBE-NEARmALL}{np}{595}
+\VthreeDef{PG-b-c13-ACTPROBE-NEARmALL}{ns}{149}
+\VthreeDef{PG-b-c13-ACTPROBE-NEARmALL}{nt}{10}
+\VthreeDef{PG-b-c13-MOTION-ALL}{v}{55.9} % same-scene AUROC of motion score -m_path on all same-scene pairs [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-MOTION-ALL}{lo}{51.0}
+\VthreeDef{PG-b-c13-MOTION-ALL}{hi}{60.6}
+\VthreeDef{PG-b-c13-MOTION-ALL}{np}{1{,}190}
+\VthreeDef{PG-b-c13-MOTION-ALL}{ns}{188}
+\VthreeDef{PG-b-c13-MOTION-ALL}{nt}{10}
+\VthreeDef{PG-b-c13-MOTION-NEAR}{v}{46.7} % same-scene AUROC of motion score -m_path on NEAR: g_path <= median(g_path) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-MOTION-NEAR}{lo}{41.5}
+\VthreeDef{PG-b-c13-MOTION-NEAR}{hi}{52.0}
+\VthreeDef{PG-b-c13-MOTION-NEAR}{np}{595}
+\VthreeDef{PG-b-c13-MOTION-NEAR}{ns}{149}
+\VthreeDef{PG-b-c13-MOTION-NEAR}{nt}{10}
+\VthreeDef{PG-b-c13-MOTION-FAR}{v}{65.0} % same-scene AUROC of motion score -m_path on FAR: not NEAR [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-MOTION-FAR}{lo}{58.1}
+\VthreeDef{PG-b-c13-MOTION-FAR}{hi}{71.6}
+\VthreeDef{PG-b-c13-MOTION-FAR}{np}{595}
+\VthreeDef{PG-b-c13-MOTION-FAR}{ns}{145}
+\VthreeDef{PG-b-c13-MOTION-FAR}{nt}{10}
+\VthreeDef{PG-b-c13-MOTION-NEAR3}{v}{48.4} % same-scene AUROC of motion score -m_path on NEAR3: g_path <= quantile(g_path, 1/3) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-MOTION-NEAR3}{lo}{42.7}
+\VthreeDef{PG-b-c13-MOTION-NEAR3}{hi}{54.1}
+\VthreeDef{PG-b-c13-MOTION-NEAR3}{np}{397}
+\VthreeDef{PG-b-c13-MOTION-NEAR3}{ns}{126}
+\VthreeDef{PG-b-c13-MOTION-NEAR3}{nt}{10}
+\VthreeDef{PG-b-c13-MOTION-NEARL5}{v}{46.2} % same-scene AUROC of motion score -m_path on NEAR-L5: g_last5 <= median(g_last5) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-MOTION-NEARL5}{lo}{40.8}
+\VthreeDef{PG-b-c13-MOTION-NEARL5}{hi}{51.7}
+\VthreeDef{PG-b-c13-MOTION-NEARL5}{np}{595}
+\VthreeDef{PG-b-c13-MOTION-NEARL5}{ns}{149}
+\VthreeDef{PG-b-c13-MOTION-NEARL5}{nt}{10}
+\VthreeDef{PG-b-c13-MOTION-NEARmALL}{v}{$-9.2$} % AUROC on NEAR minus AUROC on ALL, motion score -m_path (per resample, same weights) [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-MOTION-NEARmALL}{lo}{$-13.3$}
+\VthreeDef{PG-b-c13-MOTION-NEARmALL}{hi}{$-4.9$}
+\VthreeDef{PG-b-c13-MOTION-NEARmALL}{np}{595}
+\VthreeDef{PG-b-c13-MOTION-NEARmALL}{ns}{149}
+\VthreeDef{PG-b-c13-MOTION-NEARmALL}{nt}{10}
+\VthreeDef{PG-b-c13-MOTIONL5-ALL}{v}{55.7} % same-scene AUROC of motion score -m_last5 on all same-scene pairs [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-MOTIONL5-ALL}{lo}{50.8}
+\VthreeDef{PG-b-c13-MOTIONL5-ALL}{hi}{60.4}
+\VthreeDef{PG-b-c13-MOTIONL5-ALL}{np}{1{,}190}
+\VthreeDef{PG-b-c13-MOTIONL5-ALL}{ns}{188}
+\VthreeDef{PG-b-c13-MOTIONL5-ALL}{nt}{10}
+\VthreeDef{PG-b-c13-MOTIONL5-NEAR}{v}{46.1} % same-scene AUROC of motion score -m_last5 on NEAR: g_path <= median(g_path) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-MOTIONL5-NEAR}{lo}{41.0}
+\VthreeDef{PG-b-c13-MOTIONL5-NEAR}{hi}{51.3}
+\VthreeDef{PG-b-c13-MOTIONL5-NEAR}{np}{595}
+\VthreeDef{PG-b-c13-MOTIONL5-NEAR}{ns}{149}
+\VthreeDef{PG-b-c13-MOTIONL5-NEAR}{nt}{10}
+\VthreeDef{PG-b-c13-MOTIONL5-FAR}{v}{65.4} % same-scene AUROC of motion score -m_last5 on FAR: not NEAR [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-MOTIONL5-FAR}{lo}{58.6}
+\VthreeDef{PG-b-c13-MOTIONL5-FAR}{hi}{71.6}
+\VthreeDef{PG-b-c13-MOTIONL5-FAR}{np}{595}
+\VthreeDef{PG-b-c13-MOTIONL5-FAR}{ns}{145}
+\VthreeDef{PG-b-c13-MOTIONL5-FAR}{nt}{10}
+\VthreeDef{PG-b-c13-MOTIONL5-NEAR3}{v}{46.6} % same-scene AUROC of motion score -m_last5 on NEAR3: g_path <= quantile(g_path, 1/3) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-MOTIONL5-NEAR3}{lo}{40.7}
+\VthreeDef{PG-b-c13-MOTIONL5-NEAR3}{hi}{53.2}
+\VthreeDef{PG-b-c13-MOTIONL5-NEAR3}{np}{397}
+\VthreeDef{PG-b-c13-MOTIONL5-NEAR3}{ns}{126}
+\VthreeDef{PG-b-c13-MOTIONL5-NEAR3}{nt}{10}
+\VthreeDef{PG-b-c13-MOTIONL5-NEARL5}{v}{45.7} % same-scene AUROC of motion score -m_last5 on NEAR-L5: g_last5 <= median(g_last5) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-MOTIONL5-NEARL5}{lo}{40.8}
+\VthreeDef{PG-b-c13-MOTIONL5-NEARL5}{hi}{50.8}
+\VthreeDef{PG-b-c13-MOTIONL5-NEARL5}{np}{595}
+\VthreeDef{PG-b-c13-MOTIONL5-NEARL5}{ns}{149}
+\VthreeDef{PG-b-c13-MOTIONL5-NEARL5}{nt}{10}
+\VthreeDef{PG-b-c13-MOTIONL5-NEARmALL}{v}{$-9.7$} % AUROC on NEAR minus AUROC on ALL, motion score -m_last5 (per resample, same weights) [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-MOTIONL5-NEARmALL}{lo}{$-13.9$}
+\VthreeDef{PG-b-c13-MOTIONL5-NEARmALL}{hi}{$-5.5$}
+\VthreeDef{PG-b-c13-MOTIONL5-NEARmALL}{np}{595}
+\VthreeDef{PG-b-c13-MOTIONL5-NEARmALL}{ns}{149}
+\VthreeDef{PG-b-c13-MOTIONL5-NEARmALL}{nt}{10}
+\VthreeDef{PG-b-c13-ALL-M7mM4}{v}{$-1.7$} % M7 - M4 same-scene AUROC on all same-scene pairs [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-ALL-M7mM4}{lo}{$-5.4$}
+\VthreeDef{PG-b-c13-ALL-M7mM4}{hi}{$+2.1$}
+\VthreeDef{PG-b-c13-ALL-M7mM4}{np}{1{,}190}
+\VthreeDef{PG-b-c13-ALL-M7mM4}{ns}{188}
+\VthreeDef{PG-b-c13-ALL-M7mM4}{nt}{10}
+\VthreeDef{PG-b-c13-ALL-M7mM6}{v}{$-1.9$} % M7 - M6 same-scene AUROC on all same-scene pairs [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-ALL-M7mM6}{lo}{$-5.8$}
+\VthreeDef{PG-b-c13-ALL-M7mM6}{hi}{$+1.9$}
+\VthreeDef{PG-b-c13-ALL-M7mM6}{np}{1{,}190}
+\VthreeDef{PG-b-c13-ALL-M7mM6}{ns}{188}
+\VthreeDef{PG-b-c13-ALL-M7mM6}{nt}{10}
+\VthreeDef{PG-b-c13-ALL-M6mM4}{v}{$+0.1$} % M6 - M4 same-scene AUROC on all same-scene pairs [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-ALL-M6mM4}{lo}{$-3.2$}
+\VthreeDef{PG-b-c13-ALL-M6mM4}{hi}{$+3.3$}
+\VthreeDef{PG-b-c13-ALL-M6mM4}{np}{1{,}190}
+\VthreeDef{PG-b-c13-ALL-M6mM4}{ns}{188}
+\VthreeDef{PG-b-c13-ALL-M6mM4}{nt}{10}
+\VthreeDef{PG-b-c13-NEAR-M7mM4}{v}{$-0.4$} % M7 - M4 same-scene AUROC on NEAR: g_path <= median(g_path) [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-NEAR-M7mM4}{lo}{$-5.0$}
+\VthreeDef{PG-b-c13-NEAR-M7mM4}{hi}{$+4.7$}
+\VthreeDef{PG-b-c13-NEAR-M7mM4}{np}{595}
+\VthreeDef{PG-b-c13-NEAR-M7mM4}{ns}{149}
+\VthreeDef{PG-b-c13-NEAR-M7mM4}{nt}{10}
+\VthreeDef{PG-b-c13-NEAR-M7mM6}{v}{$-2.5$} % M7 - M6 same-scene AUROC on NEAR: g_path <= median(g_path) [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-NEAR-M7mM6}{lo}{$-7.3$}
+\VthreeDef{PG-b-c13-NEAR-M7mM6}{hi}{$+2.7$}
+\VthreeDef{PG-b-c13-NEAR-M7mM6}{np}{595}
+\VthreeDef{PG-b-c13-NEAR-M7mM6}{ns}{149}
+\VthreeDef{PG-b-c13-NEAR-M7mM6}{nt}{10}
+\VthreeDef{PG-b-c13-NEAR-M6mM4}{v}{$+2.2$} % M6 - M4 same-scene AUROC on NEAR: g_path <= median(g_path) [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c13-NEAR-M6mM4}{lo}{$-2.2$}
+\VthreeDef{PG-b-c13-NEAR-M6mM4}{hi}{$+6.7$}
+\VthreeDef{PG-b-c13-NEAR-M6mM4}{np}{595}
+\VthreeDef{PG-b-c13-NEAR-M6mM4}{ns}{149}
+\VthreeDef{PG-b-c13-NEAR-M6mM4}{nt}{10}
+\VthreeDef{PG-b-c25-ALL-NPAIRS}{v}{815} % pairs in set ALL (all same-scene pairs) [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-ALL-NSCENES}{v}{151} % scenes in set ALL (all same-scene pairs) [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-ALL-NTASKS}{v}{10} % tasks in set ALL (all same-scene pairs) [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-NEAR-NPAIRS}{v}{408} % pairs in set NEAR (NEAR: g_path <= median(g_path)) [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-NEAR-NSCENES}{v}{110} % scenes in set NEAR (NEAR: g_path <= median(g_path)) [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-NEAR-NTASKS}{v}{10} % tasks in set NEAR (NEAR: g_path <= median(g_path)) [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-FAR-NPAIRS}{v}{407} % pairs in set FAR (FAR: not NEAR) [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-FAR-NSCENES}{v}{103} % scenes in set FAR (FAR: not NEAR) [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-FAR-NTASKS}{v}{9} % tasks in set FAR (FAR: not NEAR) [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-NEAR3-NPAIRS}{v}{272} % pairs in set NEAR3 (NEAR3: g_path <= quantile(g_path, 1/3)) [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-NEAR3-NSCENES}{v}{93} % scenes in set NEAR3 (NEAR3: g_path <= quantile(g_path, 1/3)) [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-NEAR3-NTASKS}{v}{10} % tasks in set NEAR3 (NEAR3: g_path <= quantile(g_path, 1/3)) [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-NEARL5-NPAIRS}{v}{408} % pairs in set NEARL5 (NEAR-L5: g_last5 <= median(g_last5)) [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-NEARL5-NSCENES}{v}{111} % scenes in set NEARL5 (NEAR-L5: g_last5 <= median(g_last5)) [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-NEARL5-NTASKS}{v}{10} % tasks in set NEARL5 (NEAR-L5: g_last5 <= median(g_last5)) [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-M4-ALL}{v}{69.6} % same-scene AUROC of M4 (LSTM, A + P) on all same-scene pairs [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-M4-ALL}{lo}{64.9}
+\VthreeDef{PG-b-c25-M4-ALL}{hi}{74.0}
+\VthreeDef{PG-b-c25-M4-ALL}{np}{815}
+\VthreeDef{PG-b-c25-M4-ALL}{ns}{151}
+\VthreeDef{PG-b-c25-M4-ALL}{nt}{10}
+\VthreeDef{PG-b-c25-M4-NEAR}{v}{56.5} % same-scene AUROC of M4 (LSTM, A + P) on NEAR: g_path <= median(g_path) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-M4-NEAR}{lo}{51.0}
+\VthreeDef{PG-b-c25-M4-NEAR}{hi}{62.0}
+\VthreeDef{PG-b-c25-M4-NEAR}{np}{408}
+\VthreeDef{PG-b-c25-M4-NEAR}{ns}{110}
+\VthreeDef{PG-b-c25-M4-NEAR}{nt}{10}
+\VthreeDef{PG-b-c25-M4-FAR}{v}{82.7} % same-scene AUROC of M4 (LSTM, A + P) on FAR: not NEAR [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-M4-FAR}{lo}{76.8}
+\VthreeDef{PG-b-c25-M4-FAR}{hi}{87.7}
+\VthreeDef{PG-b-c25-M4-FAR}{np}{407}
+\VthreeDef{PG-b-c25-M4-FAR}{ns}{103}
+\VthreeDef{PG-b-c25-M4-FAR}{nt}{9}
+\VthreeDef{PG-b-c25-M4-NEAR3}{v}{56.2} % same-scene AUROC of M4 (LSTM, A + P) on NEAR3: g_path <= quantile(g_path, 1/3) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-M4-NEAR3}{lo}{50.2}
+\VthreeDef{PG-b-c25-M4-NEAR3}{hi}{62.4}
+\VthreeDef{PG-b-c25-M4-NEAR3}{np}{272}
+\VthreeDef{PG-b-c25-M4-NEAR3}{ns}{93}
+\VthreeDef{PG-b-c25-M4-NEAR3}{nt}{10}
+\VthreeDef{PG-b-c25-M4-NEARL5}{v}{56.5} % same-scene AUROC of M4 (LSTM, A + P) on NEAR-L5: g_last5 <= median(g_last5) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-M4-NEARL5}{lo}{51.3}
+\VthreeDef{PG-b-c25-M4-NEARL5}{hi}{61.6}
+\VthreeDef{PG-b-c25-M4-NEARL5}{np}{408}
+\VthreeDef{PG-b-c25-M4-NEARL5}{ns}{111}
+\VthreeDef{PG-b-c25-M4-NEARL5}{nt}{10}
+\VthreeDef{PG-b-c25-M4-NEARmALL}{v}{$-13.1$} % AUROC on NEAR minus AUROC on ALL, M4 (LSTM, A + P) (per resample, same weights) [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-M4-NEARmALL}{lo}{$-17.6$}
+\VthreeDef{PG-b-c25-M4-NEARmALL}{hi}{$-8.8$}
+\VthreeDef{PG-b-c25-M4-NEARmALL}{np}{408}
+\VthreeDef{PG-b-c25-M4-NEARmALL}{ns}{110}
+\VthreeDef{PG-b-c25-M4-NEARmALL}{nt}{10}
+\VthreeDef{PG-b-c25-M6-ALL}{v}{63.1} % same-scene AUROC of M6 (LSTM, A + P + V0) on all same-scene pairs [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-M6-ALL}{lo}{58.8}
+\VthreeDef{PG-b-c25-M6-ALL}{hi}{67.6}
+\VthreeDef{PG-b-c25-M6-ALL}{np}{815}
+\VthreeDef{PG-b-c25-M6-ALL}{ns}{151}
+\VthreeDef{PG-b-c25-M6-ALL}{nt}{10}
+\VthreeDef{PG-b-c25-M6-NEAR}{v}{52.0} % same-scene AUROC of M6 (LSTM, A + P + V0) on NEAR: g_path <= median(g_path) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-M6-NEAR}{lo}{46.5}
+\VthreeDef{PG-b-c25-M6-NEAR}{hi}{57.6}
+\VthreeDef{PG-b-c25-M6-NEAR}{np}{408}
+\VthreeDef{PG-b-c25-M6-NEAR}{ns}{110}
+\VthreeDef{PG-b-c25-M6-NEAR}{nt}{10}
+\VthreeDef{PG-b-c25-M6-FAR}{v}{74.3} % same-scene AUROC of M6 (LSTM, A + P + V0) on FAR: not NEAR [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-M6-FAR}{lo}{68.2}
+\VthreeDef{PG-b-c25-M6-FAR}{hi}{79.7}
+\VthreeDef{PG-b-c25-M6-FAR}{np}{407}
+\VthreeDef{PG-b-c25-M6-FAR}{ns}{103}
+\VthreeDef{PG-b-c25-M6-FAR}{nt}{9}
+\VthreeDef{PG-b-c25-M6-NEAR3}{v}{52.7} % same-scene AUROC of M6 (LSTM, A + P + V0) on NEAR3: g_path <= quantile(g_path, 1/3) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-M6-NEAR3}{lo}{46.0}
+\VthreeDef{PG-b-c25-M6-NEAR3}{hi}{59.0}
+\VthreeDef{PG-b-c25-M6-NEAR3}{np}{272}
+\VthreeDef{PG-b-c25-M6-NEAR3}{ns}{93}
+\VthreeDef{PG-b-c25-M6-NEAR3}{nt}{10}
+\VthreeDef{PG-b-c25-M6-NEARL5}{v}{53.0} % same-scene AUROC of M6 (LSTM, A + P + V0) on NEAR-L5: g_last5 <= median(g_last5) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-M6-NEARL5}{lo}{47.5}
+\VthreeDef{PG-b-c25-M6-NEARL5}{hi}{58.7}
+\VthreeDef{PG-b-c25-M6-NEARL5}{np}{408}
+\VthreeDef{PG-b-c25-M6-NEARL5}{ns}{111}
+\VthreeDef{PG-b-c25-M6-NEARL5}{nt}{10}
+\VthreeDef{PG-b-c25-M6-NEARmALL}{v}{$-11.1$} % AUROC on NEAR minus AUROC on ALL, M6 (LSTM, A + P + V0) (per resample, same weights) [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-M6-NEARmALL}{lo}{$-15.6$}
+\VthreeDef{PG-b-c25-M6-NEARmALL}{hi}{$-6.9$}
+\VthreeDef{PG-b-c25-M6-NEARmALL}{np}{408}
+\VthreeDef{PG-b-c25-M6-NEARmALL}{ns}{110}
+\VthreeDef{PG-b-c25-M6-NEARmALL}{nt}{10}
+\VthreeDef{PG-b-c25-M7-ALL}{v}{66.4} % same-scene AUROC of M7 (LSTM, A + P + V0 + Vt) on all same-scene pairs [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-M7-ALL}{lo}{61.6}
+\VthreeDef{PG-b-c25-M7-ALL}{hi}{71.0}
+\VthreeDef{PG-b-c25-M7-ALL}{np}{815}
+\VthreeDef{PG-b-c25-M7-ALL}{ns}{151}
+\VthreeDef{PG-b-c25-M7-ALL}{nt}{10}
+\VthreeDef{PG-b-c25-M7-NEAR}{v}{54.0} % same-scene AUROC of M7 (LSTM, A + P + V0 + Vt) on NEAR: g_path <= median(g_path) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-M7-NEAR}{lo}{48.1}
+\VthreeDef{PG-b-c25-M7-NEAR}{hi}{59.9}
+\VthreeDef{PG-b-c25-M7-NEAR}{np}{408}
+\VthreeDef{PG-b-c25-M7-NEAR}{ns}{110}
+\VthreeDef{PG-b-c25-M7-NEAR}{nt}{10}
+\VthreeDef{PG-b-c25-M7-FAR}{v}{78.9} % same-scene AUROC of M7 (LSTM, A + P + V0 + Vt) on FAR: not NEAR [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-M7-FAR}{lo}{72.6}
+\VthreeDef{PG-b-c25-M7-FAR}{hi}{84.4}
+\VthreeDef{PG-b-c25-M7-FAR}{np}{407}
+\VthreeDef{PG-b-c25-M7-FAR}{ns}{103}
+\VthreeDef{PG-b-c25-M7-FAR}{nt}{9}
+\VthreeDef{PG-b-c25-M7-NEAR3}{v}{52.7} % same-scene AUROC of M7 (LSTM, A + P + V0 + Vt) on NEAR3: g_path <= quantile(g_path, 1/3) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-M7-NEAR3}{lo}{45.8}
+\VthreeDef{PG-b-c25-M7-NEAR3}{hi}{59.2}
+\VthreeDef{PG-b-c25-M7-NEAR3}{np}{272}
+\VthreeDef{PG-b-c25-M7-NEAR3}{ns}{93}
+\VthreeDef{PG-b-c25-M7-NEAR3}{nt}{10}
+\VthreeDef{PG-b-c25-M7-NEARL5}{v}{56.9} % same-scene AUROC of M7 (LSTM, A + P + V0 + Vt) on NEAR-L5: g_last5 <= median(g_last5) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-M7-NEARL5}{lo}{50.8}
+\VthreeDef{PG-b-c25-M7-NEARL5}{hi}{62.7}
+\VthreeDef{PG-b-c25-M7-NEARL5}{np}{408}
+\VthreeDef{PG-b-c25-M7-NEARL5}{ns}{111}
+\VthreeDef{PG-b-c25-M7-NEARL5}{nt}{10}
+\VthreeDef{PG-b-c25-M7-NEARmALL}{v}{$-12.4$} % AUROC on NEAR minus AUROC on ALL, M7 (LSTM, A + P + V0 + Vt) (per resample, same weights) [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-M7-NEARmALL}{lo}{$-17.0$}
+\VthreeDef{PG-b-c25-M7-NEARmALL}{hi}{$-7.9$}
+\VthreeDef{PG-b-c25-M7-NEARmALL}{np}{408}
+\VthreeDef{PG-b-c25-M7-NEARmALL}{ns}{110}
+\VthreeDef{PG-b-c25-M7-NEARmALL}{nt}{10}
+\VthreeDef{PG-b-c25-STAC-ALL}{v}{75.5} % same-scene AUROC of STAC-Single on all same-scene pairs [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-STAC-ALL}{lo}{70.8}
+\VthreeDef{PG-b-c25-STAC-ALL}{hi}{80.0}
+\VthreeDef{PG-b-c25-STAC-ALL}{np}{815}
+\VthreeDef{PG-b-c25-STAC-ALL}{ns}{151}
+\VthreeDef{PG-b-c25-STAC-ALL}{nt}{10}
+\VthreeDef{PG-b-c25-STAC-NEAR}{v}{60.5} % same-scene AUROC of STAC-Single on NEAR: g_path <= median(g_path) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-STAC-NEAR}{lo}{54.1}
+\VthreeDef{PG-b-c25-STAC-NEAR}{hi}{67.3}
+\VthreeDef{PG-b-c25-STAC-NEAR}{np}{408}
+\VthreeDef{PG-b-c25-STAC-NEAR}{ns}{110}
+\VthreeDef{PG-b-c25-STAC-NEAR}{nt}{10}
+\VthreeDef{PG-b-c25-STAC-FAR}{v}{90.4} % same-scene AUROC of STAC-Single on FAR: not NEAR [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-STAC-FAR}{lo}{86.3}
+\VthreeDef{PG-b-c25-STAC-FAR}{hi}{94.2}
+\VthreeDef{PG-b-c25-STAC-FAR}{np}{407}
+\VthreeDef{PG-b-c25-STAC-FAR}{ns}{103}
+\VthreeDef{PG-b-c25-STAC-FAR}{nt}{9}
+\VthreeDef{PG-b-c25-STAC-NEAR3}{v}{57.0} % same-scene AUROC of STAC-Single on NEAR3: g_path <= quantile(g_path, 1/3) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-STAC-NEAR3}{lo}{49.2}
+\VthreeDef{PG-b-c25-STAC-NEAR3}{hi}{64.9}
+\VthreeDef{PG-b-c25-STAC-NEAR3}{np}{272}
+\VthreeDef{PG-b-c25-STAC-NEAR3}{ns}{93}
+\VthreeDef{PG-b-c25-STAC-NEAR3}{nt}{10}
+\VthreeDef{PG-b-c25-STAC-NEARL5}{v}{61.0} % same-scene AUROC of STAC-Single on NEAR-L5: g_last5 <= median(g_last5) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-STAC-NEARL5}{lo}{54.8}
+\VthreeDef{PG-b-c25-STAC-NEARL5}{hi}{67.5}
+\VthreeDef{PG-b-c25-STAC-NEARL5}{np}{408}
+\VthreeDef{PG-b-c25-STAC-NEARL5}{ns}{111}
+\VthreeDef{PG-b-c25-STAC-NEARL5}{nt}{10}
+\VthreeDef{PG-b-c25-STAC-NEARmALL}{v}{$-14.9$} % AUROC on NEAR minus AUROC on ALL, STAC-Single (per resample, same weights) [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-STAC-NEARmALL}{lo}{$-19.3$}
+\VthreeDef{PG-b-c25-STAC-NEARmALL}{hi}{$-10.7$}
+\VthreeDef{PG-b-c25-STAC-NEARmALL}{np}{408}
+\VthreeDef{PG-b-c25-STAC-NEARmALL}{ns}{110}
+\VthreeDef{PG-b-c25-STAC-NEARmALL}{nt}{10}
+\VthreeDef{PG-b-c25-SAFE-ALL}{v}{69.4} % same-scene AUROC of SAFE-LSTM on all same-scene pairs [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-SAFE-ALL}{lo}{64.9}
+\VthreeDef{PG-b-c25-SAFE-ALL}{hi}{73.5}
+\VthreeDef{PG-b-c25-SAFE-ALL}{np}{815}
+\VthreeDef{PG-b-c25-SAFE-ALL}{ns}{151}
+\VthreeDef{PG-b-c25-SAFE-ALL}{nt}{10}
+\VthreeDef{PG-b-c25-SAFE-NEAR}{v}{58.5} % same-scene AUROC of SAFE-LSTM on NEAR: g_path <= median(g_path) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-SAFE-NEAR}{lo}{53.6}
+\VthreeDef{PG-b-c25-SAFE-NEAR}{hi}{63.7}
+\VthreeDef{PG-b-c25-SAFE-NEAR}{np}{408}
+\VthreeDef{PG-b-c25-SAFE-NEAR}{ns}{110}
+\VthreeDef{PG-b-c25-SAFE-NEAR}{nt}{10}
+\VthreeDef{PG-b-c25-SAFE-FAR}{v}{80.2} % same-scene AUROC of SAFE-LSTM on FAR: not NEAR [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-SAFE-FAR}{lo}{75.0}
+\VthreeDef{PG-b-c25-SAFE-FAR}{hi}{85.0}
+\VthreeDef{PG-b-c25-SAFE-FAR}{np}{407}
+\VthreeDef{PG-b-c25-SAFE-FAR}{ns}{103}
+\VthreeDef{PG-b-c25-SAFE-FAR}{nt}{9}
+\VthreeDef{PG-b-c25-SAFE-NEAR3}{v}{56.8} % same-scene AUROC of SAFE-LSTM on NEAR3: g_path <= quantile(g_path, 1/3) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-SAFE-NEAR3}{lo}{52.0}
+\VthreeDef{PG-b-c25-SAFE-NEAR3}{hi}{61.6}
+\VthreeDef{PG-b-c25-SAFE-NEAR3}{np}{272}
+\VthreeDef{PG-b-c25-SAFE-NEAR3}{ns}{93}
+\VthreeDef{PG-b-c25-SAFE-NEAR3}{nt}{10}
+\VthreeDef{PG-b-c25-SAFE-NEARL5}{v}{62.1} % same-scene AUROC of SAFE-LSTM on NEAR-L5: g_last5 <= median(g_last5) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-SAFE-NEARL5}{lo}{57.0}
+\VthreeDef{PG-b-c25-SAFE-NEARL5}{hi}{67.0}
+\VthreeDef{PG-b-c25-SAFE-NEARL5}{np}{408}
+\VthreeDef{PG-b-c25-SAFE-NEARL5}{ns}{111}
+\VthreeDef{PG-b-c25-SAFE-NEARL5}{nt}{10}
+\VthreeDef{PG-b-c25-SAFE-NEARmALL}{v}{$-10.8$} % AUROC on NEAR minus AUROC on ALL, SAFE-LSTM (per resample, same weights) [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-SAFE-NEARmALL}{lo}{$-14.4$}
+\VthreeDef{PG-b-c25-SAFE-NEARmALL}{hi}{$-7.3$}
+\VthreeDef{PG-b-c25-SAFE-NEARmALL}{np}{408}
+\VthreeDef{PG-b-c25-SAFE-NEARmALL}{ns}{110}
+\VthreeDef{PG-b-c25-SAFE-NEARmALL}{nt}{10}
+\VthreeDef{PG-b-c25-ACTPROBE-ALL}{v}{74.0} % same-scene AUROC of ActProbe (full) on all same-scene pairs [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-ACTPROBE-ALL}{lo}{70.1}
+\VthreeDef{PG-b-c25-ACTPROBE-ALL}{hi}{77.7}
+\VthreeDef{PG-b-c25-ACTPROBE-ALL}{np}{815}
+\VthreeDef{PG-b-c25-ACTPROBE-ALL}{ns}{151}
+\VthreeDef{PG-b-c25-ACTPROBE-ALL}{nt}{10}
+\VthreeDef{PG-b-c25-ACTPROBE-NEAR}{v}{59.1} % same-scene AUROC of ActProbe (full) on NEAR: g_path <= median(g_path) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-ACTPROBE-NEAR}{lo}{54.7}
+\VthreeDef{PG-b-c25-ACTPROBE-NEAR}{hi}{63.6}
+\VthreeDef{PG-b-c25-ACTPROBE-NEAR}{np}{408}
+\VthreeDef{PG-b-c25-ACTPROBE-NEAR}{ns}{110}
+\VthreeDef{PG-b-c25-ACTPROBE-NEAR}{nt}{10}
+\VthreeDef{PG-b-c25-ACTPROBE-FAR}{v}{88.9} % same-scene AUROC of ActProbe (full) on FAR: not NEAR [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-ACTPROBE-FAR}{lo}{85.0}
+\VthreeDef{PG-b-c25-ACTPROBE-FAR}{hi}{92.5}
+\VthreeDef{PG-b-c25-ACTPROBE-FAR}{np}{407}
+\VthreeDef{PG-b-c25-ACTPROBE-FAR}{ns}{103}
+\VthreeDef{PG-b-c25-ACTPROBE-FAR}{nt}{9}
+\VthreeDef{PG-b-c25-ACTPROBE-NEAR3}{v}{57.5} % same-scene AUROC of ActProbe (full) on NEAR3: g_path <= quantile(g_path, 1/3) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-ACTPROBE-NEAR3}{lo}{52.4}
+\VthreeDef{PG-b-c25-ACTPROBE-NEAR3}{hi}{62.5}
+\VthreeDef{PG-b-c25-ACTPROBE-NEAR3}{np}{272}
+\VthreeDef{PG-b-c25-ACTPROBE-NEAR3}{ns}{93}
+\VthreeDef{PG-b-c25-ACTPROBE-NEAR3}{nt}{10}
+\VthreeDef{PG-b-c25-ACTPROBE-NEARL5}{v}{60.3} % same-scene AUROC of ActProbe (full) on NEAR-L5: g_last5 <= median(g_last5) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-ACTPROBE-NEARL5}{lo}{56.2}
+\VthreeDef{PG-b-c25-ACTPROBE-NEARL5}{hi}{64.6}
+\VthreeDef{PG-b-c25-ACTPROBE-NEARL5}{np}{408}
+\VthreeDef{PG-b-c25-ACTPROBE-NEARL5}{ns}{111}
+\VthreeDef{PG-b-c25-ACTPROBE-NEARL5}{nt}{10}
+\VthreeDef{PG-b-c25-ACTPROBE-NEARmALL}{v}{$-14.9$} % AUROC on NEAR minus AUROC on ALL, ActProbe (full) (per resample, same weights) [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-ACTPROBE-NEARmALL}{lo}{$-18.4$}
+\VthreeDef{PG-b-c25-ACTPROBE-NEARmALL}{hi}{$-11.5$}
+\VthreeDef{PG-b-c25-ACTPROBE-NEARmALL}{np}{408}
+\VthreeDef{PG-b-c25-ACTPROBE-NEARmALL}{ns}{110}
+\VthreeDef{PG-b-c25-ACTPROBE-NEARmALL}{nt}{10}
+\VthreeDef{PG-b-c25-MOTION-ALL}{v}{71.3} % same-scene AUROC of motion score -m_path on all same-scene pairs [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-MOTION-ALL}{lo}{66.0}
+\VthreeDef{PG-b-c25-MOTION-ALL}{hi}{76.5}
+\VthreeDef{PG-b-c25-MOTION-ALL}{np}{815}
+\VthreeDef{PG-b-c25-MOTION-ALL}{ns}{151}
+\VthreeDef{PG-b-c25-MOTION-ALL}{nt}{10}
+\VthreeDef{PG-b-c25-MOTION-NEAR}{v}{53.7} % same-scene AUROC of motion score -m_path on NEAR: g_path <= median(g_path) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-MOTION-NEAR}{lo}{47.3}
+\VthreeDef{PG-b-c25-MOTION-NEAR}{hi}{60.5}
+\VthreeDef{PG-b-c25-MOTION-NEAR}{np}{408}
+\VthreeDef{PG-b-c25-MOTION-NEAR}{ns}{110}
+\VthreeDef{PG-b-c25-MOTION-NEAR}{nt}{10}
+\VthreeDef{PG-b-c25-MOTION-FAR}{v}{88.9} % same-scene AUROC of motion score -m_path on FAR: not NEAR [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-MOTION-FAR}{lo}{83.6}
+\VthreeDef{PG-b-c25-MOTION-FAR}{hi}{93.5}
+\VthreeDef{PG-b-c25-MOTION-FAR}{np}{407}
+\VthreeDef{PG-b-c25-MOTION-FAR}{ns}{103}
+\VthreeDef{PG-b-c25-MOTION-FAR}{nt}{9}
+\VthreeDef{PG-b-c25-MOTION-NEAR3}{v}{50.0} % same-scene AUROC of motion score -m_path on NEAR3: g_path <= quantile(g_path, 1/3) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-MOTION-NEAR3}{lo}{42.9}
+\VthreeDef{PG-b-c25-MOTION-NEAR3}{hi}{57.0}
+\VthreeDef{PG-b-c25-MOTION-NEAR3}{np}{272}
+\VthreeDef{PG-b-c25-MOTION-NEAR3}{ns}{93}
+\VthreeDef{PG-b-c25-MOTION-NEAR3}{nt}{10}
+\VthreeDef{PG-b-c25-MOTION-NEARL5}{v}{53.4} % same-scene AUROC of motion score -m_path on NEAR-L5: g_last5 <= median(g_last5) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-MOTION-NEARL5}{lo}{46.7}
+\VthreeDef{PG-b-c25-MOTION-NEARL5}{hi}{60.0}
+\VthreeDef{PG-b-c25-MOTION-NEARL5}{np}{408}
+\VthreeDef{PG-b-c25-MOTION-NEARL5}{ns}{111}
+\VthreeDef{PG-b-c25-MOTION-NEARL5}{nt}{10}
+\VthreeDef{PG-b-c25-MOTION-NEARmALL}{v}{$-17.6$} % AUROC on NEAR minus AUROC on ALL, motion score -m_path (per resample, same weights) [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-MOTION-NEARmALL}{lo}{$-22.0$}
+\VthreeDef{PG-b-c25-MOTION-NEARmALL}{hi}{$-13.3$}
+\VthreeDef{PG-b-c25-MOTION-NEARmALL}{np}{408}
+\VthreeDef{PG-b-c25-MOTION-NEARmALL}{ns}{110}
+\VthreeDef{PG-b-c25-MOTION-NEARmALL}{nt}{10}
+\VthreeDef{PG-b-c25-MOTIONL5-ALL}{v}{73.4} % same-scene AUROC of motion score -m_last5 on all same-scene pairs [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-MOTIONL5-ALL}{lo}{68.3}
+\VthreeDef{PG-b-c25-MOTIONL5-ALL}{hi}{78.4}
+\VthreeDef{PG-b-c25-MOTIONL5-ALL}{np}{815}
+\VthreeDef{PG-b-c25-MOTIONL5-ALL}{ns}{151}
+\VthreeDef{PG-b-c25-MOTIONL5-ALL}{nt}{10}
+\VthreeDef{PG-b-c25-MOTIONL5-NEAR}{v}{64.7} % same-scene AUROC of motion score -m_last5 on NEAR: g_path <= median(g_path) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-MOTIONL5-NEAR}{lo}{58.6}
+\VthreeDef{PG-b-c25-MOTIONL5-NEAR}{hi}{71.1}
+\VthreeDef{PG-b-c25-MOTIONL5-NEAR}{np}{408}
+\VthreeDef{PG-b-c25-MOTIONL5-NEAR}{ns}{110}
+\VthreeDef{PG-b-c25-MOTIONL5-NEAR}{nt}{10}
+\VthreeDef{PG-b-c25-MOTIONL5-FAR}{v}{82.1} % same-scene AUROC of motion score -m_last5 on FAR: not NEAR [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-MOTIONL5-FAR}{lo}{75.2}
+\VthreeDef{PG-b-c25-MOTIONL5-FAR}{hi}{88.1}
+\VthreeDef{PG-b-c25-MOTIONL5-FAR}{np}{407}
+\VthreeDef{PG-b-c25-MOTIONL5-FAR}{ns}{103}
+\VthreeDef{PG-b-c25-MOTIONL5-FAR}{nt}{9}
+\VthreeDef{PG-b-c25-MOTIONL5-NEAR3}{v}{62.9} % same-scene AUROC of motion score -m_last5 on NEAR3: g_path <= quantile(g_path, 1/3) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-MOTIONL5-NEAR3}{lo}{55.9}
+\VthreeDef{PG-b-c25-MOTIONL5-NEAR3}{hi}{70.0}
+\VthreeDef{PG-b-c25-MOTIONL5-NEAR3}{np}{272}
+\VthreeDef{PG-b-c25-MOTIONL5-NEAR3}{ns}{93}
+\VthreeDef{PG-b-c25-MOTIONL5-NEAR3}{nt}{10}
+\VthreeDef{PG-b-c25-MOTIONL5-NEARL5}{v}{60.3} % same-scene AUROC of motion score -m_last5 on NEAR-L5: g_last5 <= median(g_last5) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-MOTIONL5-NEARL5}{lo}{54.3}
+\VthreeDef{PG-b-c25-MOTIONL5-NEARL5}{hi}{66.5}
+\VthreeDef{PG-b-c25-MOTIONL5-NEARL5}{np}{408}
+\VthreeDef{PG-b-c25-MOTIONL5-NEARL5}{ns}{111}
+\VthreeDef{PG-b-c25-MOTIONL5-NEARL5}{nt}{10}
+\VthreeDef{PG-b-c25-MOTIONL5-NEARmALL}{v}{$-8.7$} % AUROC on NEAR minus AUROC on ALL, motion score -m_last5 (per resample, same weights) [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-MOTIONL5-NEARmALL}{lo}{$-12.9$}
+\VthreeDef{PG-b-c25-MOTIONL5-NEARmALL}{hi}{$-4.4$}
+\VthreeDef{PG-b-c25-MOTIONL5-NEARmALL}{np}{408}
+\VthreeDef{PG-b-c25-MOTIONL5-NEARmALL}{ns}{110}
+\VthreeDef{PG-b-c25-MOTIONL5-NEARmALL}{nt}{10}
+\VthreeDef{PG-b-c25-ALL-M7mM4}{v}{$-3.1$} % M7 - M4 same-scene AUROC on all same-scene pairs [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-ALL-M7mM4}{lo}{$-7.7$}
+\VthreeDef{PG-b-c25-ALL-M7mM4}{hi}{$+1.3$}
+\VthreeDef{PG-b-c25-ALL-M7mM4}{np}{815}
+\VthreeDef{PG-b-c25-ALL-M7mM4}{ns}{151}
+\VthreeDef{PG-b-c25-ALL-M7mM4}{nt}{10}
+\VthreeDef{PG-b-c25-ALL-M7mM6}{v}{$+3.3$} % M7 - M6 same-scene AUROC on all same-scene pairs [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-ALL-M7mM6}{lo}{$-1.1$}
+\VthreeDef{PG-b-c25-ALL-M7mM6}{hi}{$+7.5$}
+\VthreeDef{PG-b-c25-ALL-M7mM6}{np}{815}
+\VthreeDef{PG-b-c25-ALL-M7mM6}{ns}{151}
+\VthreeDef{PG-b-c25-ALL-M7mM6}{nt}{10}
+\VthreeDef{PG-b-c25-ALL-M6mM4}{v}{$-6.4$} % M6 - M4 same-scene AUROC on all same-scene pairs [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-ALL-M6mM4}{lo}{$-10.6$}
+\VthreeDef{PG-b-c25-ALL-M6mM4}{hi}{$-2.1$}
+\VthreeDef{PG-b-c25-ALL-M6mM4}{np}{815}
+\VthreeDef{PG-b-c25-ALL-M6mM4}{ns}{151}
+\VthreeDef{PG-b-c25-ALL-M6mM4}{nt}{10}
+\VthreeDef{PG-b-c25-NEAR-M7mM4}{v}{$-2.5$} % M7 - M4 same-scene AUROC on NEAR: g_path <= median(g_path) [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-NEAR-M7mM4}{lo}{$-9.6$}
+\VthreeDef{PG-b-c25-NEAR-M7mM4}{hi}{$+4.2$}
+\VthreeDef{PG-b-c25-NEAR-M7mM4}{np}{408}
+\VthreeDef{PG-b-c25-NEAR-M7mM4}{ns}{110}
+\VthreeDef{PG-b-c25-NEAR-M7mM4}{nt}{10}
+\VthreeDef{PG-b-c25-NEAR-M7mM6}{v}{$+2.0$} % M7 - M6 same-scene AUROC on NEAR: g_path <= median(g_path) [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-NEAR-M7mM6}{lo}{$-5.0$}
+\VthreeDef{PG-b-c25-NEAR-M7mM6}{hi}{$+8.4$}
+\VthreeDef{PG-b-c25-NEAR-M7mM6}{np}{408}
+\VthreeDef{PG-b-c25-NEAR-M7mM6}{ns}{110}
+\VthreeDef{PG-b-c25-NEAR-M7mM6}{nt}{10}
+\VthreeDef{PG-b-c25-NEAR-M6mM4}{v}{$-4.4$} % M6 - M4 same-scene AUROC on NEAR: g_path <= median(g_path) [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-b-c25-NEAR-M6mM4}{lo}{$-10.6$}
+\VthreeDef{PG-b-c25-NEAR-M6mM4}{hi}{$+2.0$}
+\VthreeDef{PG-b-c25-NEAR-M6mM4}{np}{408}
+\VthreeDef{PG-b-c25-NEAR-M6mM4}{ns}{110}
+\VthreeDef{PG-b-c25-NEAR-M6mM4}{nt}{10}
+\VthreeDef{PG-a-c13-T1-D}{v}{$+1.9$} % D = Matched - Reversed (M7), donor-gap bin T1; mean over pairs of the mean over the pair's combinations [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c13-T1-D}{np}{437}
+\VthreeDef{PG-a-c13-T1-D}{ns}{73}
+\VthreeDef{PG-a-c13-T1-D}{nt}{8}
+\VthreeDef{PG-a-c13-T1-MEANG}{v}{0.038} % mean donor gap g = |m(F') - m(S')| / sigma, donor-gap bin T1 (two-level mean) [standardised distance; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c13-T1-MEANG}{np}{437}
+\VthreeDef{PG-a-c13-T1-MEANG}{ns}{73}
+\VthreeDef{PG-a-c13-T1-MEANG}{nt}{8}
+\VthreeDef{PG-a-c13-T1-MEANSIGNED}{v}{$-0.001$} % mean signed donor gap (m(S') - m(F')) / sigma, donor-gap bin T1 (two-level mean) [difference in standardised distance; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c13-T1-MEANSIGNED}{np}{437}
+\VthreeDef{PG-a-c13-T1-MEANSIGNED}{ns}{73}
+\VthreeDef{PG-a-c13-T1-MEANSIGNED}{nt}{8}
+\VthreeDef{PG-a-c13-T1-NQUADS}{v}{836} % quads in donor-gap bin T1 [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c13-T1-NPAIRS}{v}{437} % pairs in donor-gap bin T1 [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c13-T1-NSCENES}{v}{73} % scenes in donor-gap bin T1 [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c13-T1-NTASKS}{v}{8} % tasks in donor-gap bin T1 [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c13-T2-D}{v}{$-1.8$} % D = Matched - Reversed (M7), donor-gap bin T2; mean over pairs of the mean over the pair's combinations [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c13-T2-D}{np}{507}
+\VthreeDef{PG-a-c13-T2-D}{ns}{87}
+\VthreeDef{PG-a-c13-T2-D}{nt}{9}
+\VthreeDef{PG-a-c13-T2-MEANG}{v}{0.199} % mean donor gap g = |m(F') - m(S')| / sigma, donor-gap bin T2 (two-level mean) [standardised distance; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c13-T2-MEANG}{np}{507}
+\VthreeDef{PG-a-c13-T2-MEANG}{ns}{87}
+\VthreeDef{PG-a-c13-T2-MEANG}{nt}{9}
+\VthreeDef{PG-a-c13-T2-MEANSIGNED}{v}{$+0.004$} % mean signed donor gap (m(S') - m(F')) / sigma, donor-gap bin T2 (two-level mean) [difference in standardised distance; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c13-T2-MEANSIGNED}{np}{507}
+\VthreeDef{PG-a-c13-T2-MEANSIGNED}{ns}{87}
+\VthreeDef{PG-a-c13-T2-MEANSIGNED}{nt}{9}
+\VthreeDef{PG-a-c13-T2-NQUADS}{v}{838} % quads in donor-gap bin T2 [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c13-T2-NPAIRS}{v}{507} % pairs in donor-gap bin T2 [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c13-T2-NSCENES}{v}{87} % scenes in donor-gap bin T2 [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c13-T2-NTASKS}{v}{9} % tasks in donor-gap bin T2 [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c13-T3-D}{v}{$+11.0$} % D = Matched - Reversed (M7), donor-gap bin T3; mean over pairs of the mean over the pair's combinations [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c13-T3-D}{np}{392}
+\VthreeDef{PG-a-c13-T3-D}{ns}{63}
+\VthreeDef{PG-a-c13-T3-D}{nt}{9}
+\VthreeDef{PG-a-c13-T3-MEANG}{v}{1.324} % mean donor gap g = |m(F') - m(S')| / sigma, donor-gap bin T3 (two-level mean) [standardised distance; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c13-T3-MEANG}{np}{392}
+\VthreeDef{PG-a-c13-T3-MEANG}{ns}{63}
+\VthreeDef{PG-a-c13-T3-MEANG}{nt}{9}
+\VthreeDef{PG-a-c13-T3-MEANSIGNED}{v}{$+0.762$} % mean signed donor gap (m(S') - m(F')) / sigma, donor-gap bin T3 (two-level mean) [difference in standardised distance; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c13-T3-MEANSIGNED}{np}{392}
+\VthreeDef{PG-a-c13-T3-MEANSIGNED}{ns}{63}
+\VthreeDef{PG-a-c13-T3-MEANSIGNED}{nt}{9}
+\VthreeDef{PG-a-c13-T3-NQUADS}{v}{834} % quads in donor-gap bin T3 [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c13-T3-NPAIRS}{v}{392} % pairs in donor-gap bin T3 [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c13-T3-NSCENES}{v}{63} % scenes in donor-gap bin T3 [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c13-T3-NTASKS}{v}{9} % tasks in donor-gap bin T3 [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c13-ALL-D}{v}{$+4.6$} % D = Matched - Reversed (M7), all combinations (pooled; reproduces B); mean over pairs of the mean over the pair's combinations [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c13-ALL-D}{np}{816}
+\VthreeDef{PG-a-c13-ALL-D}{ns}{106}
+\VthreeDef{PG-a-c13-ALL-D}{nt}{9}
+\VthreeDef{PG-a-c13-ALL-MEANG}{v}{0.547} % mean donor gap g = |m(F') - m(S')| / sigma, all combinations (pooled; reproduces B) (two-level mean) [standardised distance; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c13-ALL-MEANG}{np}{816}
+\VthreeDef{PG-a-c13-ALL-MEANG}{ns}{106}
+\VthreeDef{PG-a-c13-ALL-MEANG}{nt}{9}
+\VthreeDef{PG-a-c13-ALL-MEANSIGNED}{v}{$+0.294$} % mean signed donor gap (m(S') - m(F')) / sigma, all combinations (pooled; reproduces B) (two-level mean) [difference in standardised distance; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c13-ALL-MEANSIGNED}{np}{816}
+\VthreeDef{PG-a-c13-ALL-MEANSIGNED}{ns}{106}
+\VthreeDef{PG-a-c13-ALL-MEANSIGNED}{nt}{9}
+\VthreeDef{PG-a-c13-ALL-NQUADS}{v}{2{,}508} % quads in all combinations (pooled; reproduces B) [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c13-ALL-NPAIRS}{v}{816} % pairs in all combinations (pooled; reproduces B) [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c13-ALL-NSCENES}{v}{106} % scenes in all combinations (pooled; reproduces B) [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c13-ALL-NTASKS}{v}{9} % tasks in all combinations (pooled; reproduces B) [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c13-M6-MAXABSD}{v}{$0$} % M6 wiring control: largest |D| over T1, T2, T3 and pooled (must be exactly 0) [absolute difference; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c25-T1-D}{v}{$-2.4$} % D = Matched - Reversed (M7), donor-gap bin T1; mean over pairs of the mean over the pair's combinations [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c25-T1-D}{np}{271}
+\VthreeDef{PG-a-c25-T1-D}{ns}{50}
+\VthreeDef{PG-a-c25-T1-D}{nt}{9}
+\VthreeDef{PG-a-c25-T1-MEANG}{v}{0.083} % mean donor gap g = |m(F') - m(S')| / sigma, donor-gap bin T1 (two-level mean) [standardised distance; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c25-T1-MEANG}{np}{271}
+\VthreeDef{PG-a-c25-T1-MEANG}{ns}{50}
+\VthreeDef{PG-a-c25-T1-MEANG}{nt}{9}
+\VthreeDef{PG-a-c25-T1-MEANSIGNED}{v}{$-0.001$} % mean signed donor gap (m(S') - m(F')) / sigma, donor-gap bin T1 (two-level mean) [difference in standardised distance; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c25-T1-MEANSIGNED}{np}{271}
+\VthreeDef{PG-a-c25-T1-MEANSIGNED}{ns}{50}
+\VthreeDef{PG-a-c25-T1-MEANSIGNED}{nt}{9}
+\VthreeDef{PG-a-c25-T1-NQUADS}{v}{473} % quads in donor-gap bin T1 [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c25-T1-NPAIRS}{v}{271} % pairs in donor-gap bin T1 [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c25-T1-NSCENES}{v}{50} % scenes in donor-gap bin T1 [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c25-T1-NTASKS}{v}{9} % tasks in donor-gap bin T1 [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c25-T2-D}{v}{$+12.5$} % D = Matched - Reversed (M7), donor-gap bin T2; mean over pairs of the mean over the pair's combinations [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c25-T2-D}{np}{286}
+\VthreeDef{PG-a-c25-T2-D}{ns}{53}
+\VthreeDef{PG-a-c25-T2-D}{nt}{9}
+\VthreeDef{PG-a-c25-T2-MEANG}{v}{0.432} % mean donor gap g = |m(F') - m(S')| / sigma, donor-gap bin T2 (two-level mean) [standardised distance; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c25-T2-MEANG}{np}{286}
+\VthreeDef{PG-a-c25-T2-MEANG}{ns}{53}
+\VthreeDef{PG-a-c25-T2-MEANG}{nt}{9}
+\VthreeDef{PG-a-c25-T2-MEANSIGNED}{v}{$+0.150$} % mean signed donor gap (m(S') - m(F')) / sigma, donor-gap bin T2 (two-level mean) [difference in standardised distance; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c25-T2-MEANSIGNED}{np}{286}
+\VthreeDef{PG-a-c25-T2-MEANSIGNED}{ns}{53}
+\VthreeDef{PG-a-c25-T2-MEANSIGNED}{nt}{9}
+\VthreeDef{PG-a-c25-T2-NQUADS}{v}{470} % quads in donor-gap bin T2 [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c25-T2-NPAIRS}{v}{286} % pairs in donor-gap bin T2 [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c25-T2-NSCENES}{v}{53} % scenes in donor-gap bin T2 [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c25-T2-NTASKS}{v}{9} % tasks in donor-gap bin T2 [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c25-T3-D}{v}{$+56.8$} % D = Matched - Reversed (M7), donor-gap bin T3; mean over pairs of the mean over the pair's combinations [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c25-T3-D}{np}{227}
+\VthreeDef{PG-a-c25-T3-D}{ns}{36}
+\VthreeDef{PG-a-c25-T3-D}{nt}{8}
+\VthreeDef{PG-a-c25-T3-MEANG}{v}{1.607} % mean donor gap g = |m(F') - m(S')| / sigma, donor-gap bin T3 (two-level mean) [standardised distance; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c25-T3-MEANG}{np}{227}
+\VthreeDef{PG-a-c25-T3-MEANG}{ns}{36}
+\VthreeDef{PG-a-c25-T3-MEANG}{nt}{8}
+\VthreeDef{PG-a-c25-T3-MEANSIGNED}{v}{$+1.432$} % mean signed donor gap (m(S') - m(F')) / sigma, donor-gap bin T3 (two-level mean) [difference in standardised distance; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c25-T3-MEANSIGNED}{np}{227}
+\VthreeDef{PG-a-c25-T3-MEANSIGNED}{ns}{36}
+\VthreeDef{PG-a-c25-T3-MEANSIGNED}{nt}{8}
+\VthreeDef{PG-a-c25-T3-NQUADS}{v}{469} % quads in donor-gap bin T3 [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c25-T3-NPAIRS}{v}{227} % pairs in donor-gap bin T3 [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c25-T3-NSCENES}{v}{36} % scenes in donor-gap bin T3 [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c25-T3-NTASKS}{v}{8} % tasks in donor-gap bin T3 [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c25-ALL-D}{v}{$+22.6$} % D = Matched - Reversed (M7), all combinations (pooled; reproduces B); mean over pairs of the mean over the pair's combinations [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c25-ALL-D}{np}{510}
+\VthreeDef{PG-a-c25-ALL-D}{ns}{73}
+\VthreeDef{PG-a-c25-ALL-D}{nt}{9}
+\VthreeDef{PG-a-c25-ALL-MEANG}{v}{0.692} % mean donor gap g = |m(F') - m(S')| / sigma, all combinations (pooled; reproduces B) (two-level mean) [standardised distance; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c25-ALL-MEANG}{np}{510}
+\VthreeDef{PG-a-c25-ALL-MEANG}{ns}{73}
+\VthreeDef{PG-a-c25-ALL-MEANG}{nt}{9}
+\VthreeDef{PG-a-c25-ALL-MEANSIGNED}{v}{$+0.520$} % mean signed donor gap (m(S') - m(F')) / sigma, all combinations (pooled; reproduces B) (two-level mean) [difference in standardised distance; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c25-ALL-MEANSIGNED}{np}{510}
+\VthreeDef{PG-a-c25-ALL-MEANSIGNED}{ns}{73}
+\VthreeDef{PG-a-c25-ALL-MEANSIGNED}{nt}{9}
+\VthreeDef{PG-a-c25-ALL-NQUADS}{v}{1{,}412} % quads in all combinations (pooled; reproduces B) [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c25-ALL-NPAIRS}{v}{510} % pairs in all combinations (pooled; reproduces B) [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c25-ALL-NSCENES}{v}{73} % scenes in all combinations (pooled; reproduces B) [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c25-ALL-NTASKS}{v}{9} % tasks in all combinations (pooled; reproduces B) [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-a-c25-M6-MAXABSD}{v}{$0$} % M6 wiring control: largest |D| over T1, T2, T3 and pooled (must be exactly 0) [absolute difference; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c13-NPAIRS}{v}{26{,}062} % pairs of population A [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c13-NSCENES}{v}{480} % scenes of population A [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c13-NTASKS}{v}{10} % tasks of population A [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c13-OWN-M4}{v}{67.7} % Own of M4 (LSTM, A + P) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c13-OWN-M4}{lo}{63.4}
+\VthreeDef{PG-c-c13-OWN-M4}{hi}{71.7}
+\VthreeDef{PG-c-c13-OWN-M4}{np}{26{,}062}
+\VthreeDef{PG-c-c13-OWN-M4}{ns}{480}
+\VthreeDef{PG-c-c13-OWN-M4}{nt}{10}
+\VthreeDef{PG-c-c13-PEER-M4}{v}{64.3} % Peer of M4 (LSTM, A + P) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c13-PEER-M4}{lo}{59.8}
+\VthreeDef{PG-c-c13-PEER-M4}{hi}{68.6}
+\VthreeDef{PG-c-c13-PEER-M4}{np}{26{,}062}
+\VthreeDef{PG-c-c13-PEER-M4}{ns}{480}
+\VthreeDef{PG-c-c13-PEER-M4}{nt}{10}
+\VthreeDef{PG-c-c13-PEERINCL-M4}{v}{64.9} % PeerIncl of M4 (LSTM, A + P) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c13-PEERINCL-M4}{lo}{60.4}
+\VthreeDef{PG-c-c13-PEERINCL-M4}{hi}{69.1}
+\VthreeDef{PG-c-c13-PEERINCL-M4}{np}{26{,}062}
+\VthreeDef{PG-c-c13-PEERINCL-M4}{ns}{480}
+\VthreeDef{PG-c-c13-PEERINCL-M4}{nt}{10}
+\VthreeDef{PG-c-c13-R-M4}{v}{$+3.4$} % R of M4 (LSTM, A + P) (R = Own - Peer) [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c13-R-M4}{lo}{$+2.1$}
+\VthreeDef{PG-c-c13-R-M4}{hi}{$+4.9$}
+\VthreeDef{PG-c-c13-R-M4}{np}{26{,}062}
+\VthreeDef{PG-c-c13-R-M4}{ns}{480}
+\VthreeDef{PG-c-c13-R-M4}{nt}{10}
+\VthreeDef{PG-c-c13-OWN-M6}{v}{60.8} % Own of M6 (LSTM, A + P + V0) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c13-OWN-M6}{lo}{55.6}
+\VthreeDef{PG-c-c13-OWN-M6}{hi}{65.8}
+\VthreeDef{PG-c-c13-OWN-M6}{np}{26{,}062}
+\VthreeDef{PG-c-c13-OWN-M6}{ns}{480}
+\VthreeDef{PG-c-c13-OWN-M6}{nt}{10}
+\VthreeDef{PG-c-c13-PEER-M6}{v}{59.3} % Peer of M6 (LSTM, A + P + V0) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c13-PEER-M6}{lo}{54.1}
+\VthreeDef{PG-c-c13-PEER-M6}{hi}{64.4}
+\VthreeDef{PG-c-c13-PEER-M6}{np}{26{,}062}
+\VthreeDef{PG-c-c13-PEER-M6}{ns}{480}
+\VthreeDef{PG-c-c13-PEER-M6}{nt}{10}
+\VthreeDef{PG-c-c13-PEERINCL-M6}{v}{59.5} % PeerIncl of M6 (LSTM, A + P + V0) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c13-PEERINCL-M6}{lo}{54.4}
+\VthreeDef{PG-c-c13-PEERINCL-M6}{hi}{64.6}
+\VthreeDef{PG-c-c13-PEERINCL-M6}{np}{26{,}062}
+\VthreeDef{PG-c-c13-PEERINCL-M6}{ns}{480}
+\VthreeDef{PG-c-c13-PEERINCL-M6}{nt}{10}
+\VthreeDef{PG-c-c13-R-M6}{v}{$+1.5$} % R of M6 (LSTM, A + P + V0) (R = Own - Peer) [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c13-R-M6}{lo}{$+0.8$}
+\VthreeDef{PG-c-c13-R-M6}{hi}{$+2.4$}
+\VthreeDef{PG-c-c13-R-M6}{np}{26{,}062}
+\VthreeDef{PG-c-c13-R-M6}{ns}{480}
+\VthreeDef{PG-c-c13-R-M6}{nt}{10}
+\VthreeDef{PG-c-c13-OWN-M7}{v}{62.3} % Own of M7 (LSTM, A + P + V0 + Vt) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c13-OWN-M7}{lo}{57.4}
+\VthreeDef{PG-c-c13-OWN-M7}{hi}{67.2}
+\VthreeDef{PG-c-c13-OWN-M7}{np}{26{,}062}
+\VthreeDef{PG-c-c13-OWN-M7}{ns}{480}
+\VthreeDef{PG-c-c13-OWN-M7}{nt}{10}
+\VthreeDef{PG-c-c13-PEER-M7}{v}{60.5} % Peer of M7 (LSTM, A + P + V0 + Vt) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c13-PEER-M7}{lo}{55.5}
+\VthreeDef{PG-c-c13-PEER-M7}{hi}{65.5}
+\VthreeDef{PG-c-c13-PEER-M7}{np}{26{,}062}
+\VthreeDef{PG-c-c13-PEER-M7}{ns}{480}
+\VthreeDef{PG-c-c13-PEER-M7}{nt}{10}
+\VthreeDef{PG-c-c13-PEERINCL-M7}{v}{60.8} % PeerIncl of M7 (LSTM, A + P + V0 + Vt) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c13-PEERINCL-M7}{lo}{55.8}
+\VthreeDef{PG-c-c13-PEERINCL-M7}{hi}{65.7}
+\VthreeDef{PG-c-c13-PEERINCL-M7}{np}{26{,}062}
+\VthreeDef{PG-c-c13-PEERINCL-M7}{ns}{480}
+\VthreeDef{PG-c-c13-PEERINCL-M7}{nt}{10}
+\VthreeDef{PG-c-c13-R-M7}{v}{$+1.9$} % R of M7 (LSTM, A + P + V0 + Vt) (R = Own - Peer) [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c13-R-M7}{lo}{$+1.0$}
+\VthreeDef{PG-c-c13-R-M7}{hi}{$+3.0$}
+\VthreeDef{PG-c-c13-R-M7}{np}{26{,}062}
+\VthreeDef{PG-c-c13-R-M7}{ns}{480}
+\VthreeDef{PG-c-c13-R-M7}{nt}{10}
+\VthreeDef{PG-c-c13-OWN-STAC}{v}{70.8} % Own of STAC-Single [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c13-OWN-STAC}{lo}{66.2}
+\VthreeDef{PG-c-c13-OWN-STAC}{hi}{75.4}
+\VthreeDef{PG-c-c13-OWN-STAC}{np}{26{,}062}
+\VthreeDef{PG-c-c13-OWN-STAC}{ns}{480}
+\VthreeDef{PG-c-c13-OWN-STAC}{nt}{10}
+\VthreeDef{PG-c-c13-PEER-STAC}{v}{67.1} % Peer of STAC-Single [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c13-PEER-STAC}{lo}{62.4}
+\VthreeDef{PG-c-c13-PEER-STAC}{hi}{71.6}
+\VthreeDef{PG-c-c13-PEER-STAC}{np}{26{,}062}
+\VthreeDef{PG-c-c13-PEER-STAC}{ns}{480}
+\VthreeDef{PG-c-c13-PEER-STAC}{nt}{10}
+\VthreeDef{PG-c-c13-PEERINCL-STAC}{v}{67.7} % PeerIncl of STAC-Single [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c13-PEERINCL-STAC}{lo}{63.0}
+\VthreeDef{PG-c-c13-PEERINCL-STAC}{hi}{72.1}
+\VthreeDef{PG-c-c13-PEERINCL-STAC}{np}{26{,}062}
+\VthreeDef{PG-c-c13-PEERINCL-STAC}{ns}{480}
+\VthreeDef{PG-c-c13-PEERINCL-STAC}{nt}{10}
+\VthreeDef{PG-c-c13-R-STAC}{v}{$+3.8$} % R of STAC-Single (R = Own - Peer) [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c13-R-STAC}{lo}{$+1.9$}
+\VthreeDef{PG-c-c13-R-STAC}{hi}{$+5.6$}
+\VthreeDef{PG-c-c13-R-STAC}{np}{26{,}062}
+\VthreeDef{PG-c-c13-R-STAC}{ns}{480}
+\VthreeDef{PG-c-c13-R-STAC}{nt}{10}
+\VthreeDef{PG-c-c13-OWN-SAFE}{v}{68.5} % Own of SAFE-LSTM [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c13-OWN-SAFE}{lo}{63.9}
+\VthreeDef{PG-c-c13-OWN-SAFE}{hi}{73.2}
+\VthreeDef{PG-c-c13-OWN-SAFE}{np}{26{,}062}
+\VthreeDef{PG-c-c13-OWN-SAFE}{ns}{480}
+\VthreeDef{PG-c-c13-OWN-SAFE}{nt}{10}
+\VthreeDef{PG-c-c13-PEER-SAFE}{v}{66.0} % Peer of SAFE-LSTM [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c13-PEER-SAFE}{lo}{61.3}
+\VthreeDef{PG-c-c13-PEER-SAFE}{hi}{70.7}
+\VthreeDef{PG-c-c13-PEER-SAFE}{np}{26{,}062}
+\VthreeDef{PG-c-c13-PEER-SAFE}{ns}{480}
+\VthreeDef{PG-c-c13-PEER-SAFE}{nt}{10}
+\VthreeDef{PG-c-c13-PEERINCL-SAFE}{v}{66.4} % PeerIncl of SAFE-LSTM [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c13-PEERINCL-SAFE}{lo}{61.8}
+\VthreeDef{PG-c-c13-PEERINCL-SAFE}{hi}{71.1}
+\VthreeDef{PG-c-c13-PEERINCL-SAFE}{np}{26{,}062}
+\VthreeDef{PG-c-c13-PEERINCL-SAFE}{ns}{480}
+\VthreeDef{PG-c-c13-PEERINCL-SAFE}{nt}{10}
+\VthreeDef{PG-c-c13-R-SAFE}{v}{$+2.5$} % R of SAFE-LSTM (R = Own - Peer) [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c13-R-SAFE}{lo}{$+1.4$}
+\VthreeDef{PG-c-c13-R-SAFE}{hi}{$+3.9$}
+\VthreeDef{PG-c-c13-R-SAFE}{np}{26{,}062}
+\VthreeDef{PG-c-c13-R-SAFE}{ns}{480}
+\VthreeDef{PG-c-c13-R-SAFE}{nt}{10}
+\VthreeDef{PG-c-c13-OWN-MOTION}{v}{69.2} % Own of motion score -m_path [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c13-OWN-MOTION}{lo}{64.5}
+\VthreeDef{PG-c-c13-OWN-MOTION}{hi}{73.8}
+\VthreeDef{PG-c-c13-OWN-MOTION}{np}{26{,}062}
+\VthreeDef{PG-c-c13-OWN-MOTION}{ns}{480}
+\VthreeDef{PG-c-c13-OWN-MOTION}{nt}{10}
+\VthreeDef{PG-c-c13-PEER-MOTION}{v}{66.9} % Peer of motion score -m_path [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c13-PEER-MOTION}{lo}{62.2}
+\VthreeDef{PG-c-c13-PEER-MOTION}{hi}{71.5}
+\VthreeDef{PG-c-c13-PEER-MOTION}{np}{26{,}062}
+\VthreeDef{PG-c-c13-PEER-MOTION}{ns}{480}
+\VthreeDef{PG-c-c13-PEER-MOTION}{nt}{10}
+\VthreeDef{PG-c-c13-PEERINCL-MOTION}{v}{67.3} % PeerIncl of motion score -m_path [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c13-PEERINCL-MOTION}{lo}{62.6}
+\VthreeDef{PG-c-c13-PEERINCL-MOTION}{hi}{71.9}
+\VthreeDef{PG-c-c13-PEERINCL-MOTION}{np}{26{,}062}
+\VthreeDef{PG-c-c13-PEERINCL-MOTION}{ns}{480}
+\VthreeDef{PG-c-c13-PEERINCL-MOTION}{nt}{10}
+\VthreeDef{PG-c-c13-R-MOTION}{v}{$+2.4$} % R of motion score -m_path (R = Own - Peer) [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c13-R-MOTION}{lo}{$+0.8$}
+\VthreeDef{PG-c-c13-R-MOTION}{hi}{$+3.9$}
+\VthreeDef{PG-c-c13-R-MOTION}{np}{26{,}062}
+\VthreeDef{PG-c-c13-R-MOTION}{ns}{480}
+\VthreeDef{PG-c-c13-R-MOTION}{nt}{10}
+\VthreeDef{PG-c-c13-OWN-MOTIONL5}{v}{68.2} % Own of motion score -m_last5 [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c13-OWN-MOTIONL5}{lo}{63.1}
+\VthreeDef{PG-c-c13-OWN-MOTIONL5}{hi}{73.0}
+\VthreeDef{PG-c-c13-OWN-MOTIONL5}{np}{26{,}062}
+\VthreeDef{PG-c-c13-OWN-MOTIONL5}{ns}{480}
+\VthreeDef{PG-c-c13-OWN-MOTIONL5}{nt}{10}
+\VthreeDef{PG-c-c13-PEER-MOTIONL5}{v}{65.3} % Peer of motion score -m_last5 [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c13-PEER-MOTIONL5}{lo}{60.5}
+\VthreeDef{PG-c-c13-PEER-MOTIONL5}{hi}{70.2}
+\VthreeDef{PG-c-c13-PEER-MOTIONL5}{np}{26{,}062}
+\VthreeDef{PG-c-c13-PEER-MOTIONL5}{ns}{480}
+\VthreeDef{PG-c-c13-PEER-MOTIONL5}{nt}{10}
+\VthreeDef{PG-c-c13-PEERINCL-MOTIONL5}{v}{65.8} % PeerIncl of motion score -m_last5 [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c13-PEERINCL-MOTIONL5}{lo}{61.1}
+\VthreeDef{PG-c-c13-PEERINCL-MOTIONL5}{hi}{70.6}
+\VthreeDef{PG-c-c13-PEERINCL-MOTIONL5}{np}{26{,}062}
+\VthreeDef{PG-c-c13-PEERINCL-MOTIONL5}{ns}{480}
+\VthreeDef{PG-c-c13-PEERINCL-MOTIONL5}{nt}{10}
+\VthreeDef{PG-c-c13-R-MOTIONL5}{v}{$+2.9$} % R of motion score -m_last5 (R = Own - Peer) [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c13-R-MOTIONL5}{lo}{$+1.1$}
+\VthreeDef{PG-c-c13-R-MOTIONL5}{hi}{$+4.7$}
+\VthreeDef{PG-c-c13-R-MOTIONL5}{np}{26{,}062}
+\VthreeDef{PG-c-c13-R-MOTIONL5}{ns}{480}
+\VthreeDef{PG-c-c13-R-MOTIONL5}{nt}{10}
+\VthreeDef{PG-c-c13-RM4mRMOTION}{v}{$+1.0$} % R(M4) - R(motion score -m_path) on the same resamples [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c13-RM4mRMOTION}{lo}{$-0.4$}
+\VthreeDef{PG-c-c13-RM4mRMOTION}{hi}{$+2.6$}
+\VthreeDef{PG-c-c13-RM4mRMOTION}{np}{26{,}062}
+\VthreeDef{PG-c-c13-RM4mRMOTION}{ns}{480}
+\VthreeDef{PG-c-c13-RM4mRMOTION}{nt}{10}
+\VthreeDef{PG-c-c13-RM7mRMOTION}{v}{$-0.5$} % R(M7) - R(motion score -m_path) on the same resamples [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c13-RM7mRMOTION}{lo}{$-1.9$}
+\VthreeDef{PG-c-c13-RM7mRMOTION}{hi}{$+1.0$}
+\VthreeDef{PG-c-c13-RM7mRMOTION}{np}{26{,}062}
+\VthreeDef{PG-c-c13-RM7mRMOTION}{ns}{480}
+\VthreeDef{PG-c-c13-RM7mRMOTION}{nt}{10}
+\VthreeDef{PG-c-c13-RM4mRMOTIONL5}{v}{$+0.5$} % R(M4) - R(motion score -m_last5) on the same resamples [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c13-RM4mRMOTIONL5}{lo}{$-1.1$}
+\VthreeDef{PG-c-c13-RM4mRMOTIONL5}{hi}{$+2.1$}
+\VthreeDef{PG-c-c13-RM4mRMOTIONL5}{np}{26{,}062}
+\VthreeDef{PG-c-c13-RM4mRMOTIONL5}{ns}{480}
+\VthreeDef{PG-c-c13-RM4mRMOTIONL5}{nt}{10}
+\VthreeDef{PG-c-c13-RM7mRMOTIONL5}{v}{$-1.0$} % R(M7) - R(motion score -m_last5) on the same resamples [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c13-RM7mRMOTIONL5}{lo}{$-2.7$}
+\VthreeDef{PG-c-c13-RM7mRMOTIONL5}{hi}{$+0.6$}
+\VthreeDef{PG-c-c13-RM7mRMOTIONL5}{np}{26{,}062}
+\VthreeDef{PG-c-c13-RM7mRMOTIONL5}{ns}{480}
+\VthreeDef{PG-c-c13-RM7mRMOTIONL5}{nt}{10}
+\VthreeDef{PG-c-c25-NPAIRS}{v}{15{,}466} % pairs of population A [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c25-NSCENES}{v}{340} % scenes of population A [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c25-NTASKS}{v}{10} % tasks of population A [count; not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c25-OWN-M4}{v}{81.9} % Own of M4 (LSTM, A + P) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c25-OWN-M4}{lo}{77.6}
+\VthreeDef{PG-c-c25-OWN-M4}{hi}{85.6}
+\VthreeDef{PG-c-c25-OWN-M4}{np}{15{,}466}
+\VthreeDef{PG-c-c25-OWN-M4}{ns}{340}
+\VthreeDef{PG-c-c25-OWN-M4}{nt}{10}
+\VthreeDef{PG-c-c25-PEER-M4}{v}{74.4} % Peer of M4 (LSTM, A + P) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c25-PEER-M4}{lo}{69.6}
+\VthreeDef{PG-c-c25-PEER-M4}{hi}{78.7}
+\VthreeDef{PG-c-c25-PEER-M4}{np}{15{,}466}
+\VthreeDef{PG-c-c25-PEER-M4}{ns}{340}
+\VthreeDef{PG-c-c25-PEER-M4}{nt}{10}
+\VthreeDef{PG-c-c25-PEERINCL-M4}{v}{75.8} % PeerIncl of M4 (LSTM, A + P) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c25-PEERINCL-M4}{lo}{71.3}
+\VthreeDef{PG-c-c25-PEERINCL-M4}{hi}{80.0}
+\VthreeDef{PG-c-c25-PEERINCL-M4}{np}{15{,}466}
+\VthreeDef{PG-c-c25-PEERINCL-M4}{ns}{340}
+\VthreeDef{PG-c-c25-PEERINCL-M4}{nt}{10}
+\VthreeDef{PG-c-c25-R-M4}{v}{$+7.5$} % R of M4 (LSTM, A + P) (R = Own - Peer) [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c25-R-M4}{lo}{$+5.0$}
+\VthreeDef{PG-c-c25-R-M4}{hi}{$+10.2$}
+\VthreeDef{PG-c-c25-R-M4}{np}{15{,}466}
+\VthreeDef{PG-c-c25-R-M4}{ns}{340}
+\VthreeDef{PG-c-c25-R-M4}{nt}{10}
+\VthreeDef{PG-c-c25-OWN-M6}{v}{71.1} % Own of M6 (LSTM, A + P + V0) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c25-OWN-M6}{lo}{65.7}
+\VthreeDef{PG-c-c25-OWN-M6}{hi}{76.2}
+\VthreeDef{PG-c-c25-OWN-M6}{np}{15{,}466}
+\VthreeDef{PG-c-c25-OWN-M6}{ns}{340}
+\VthreeDef{PG-c-c25-OWN-M6}{nt}{10}
+\VthreeDef{PG-c-c25-PEER-M6}{v}{66.7} % Peer of M6 (LSTM, A + P + V0) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c25-PEER-M6}{lo}{61.2}
+\VthreeDef{PG-c-c25-PEER-M6}{hi}{72.2}
+\VthreeDef{PG-c-c25-PEER-M6}{np}{15{,}466}
+\VthreeDef{PG-c-c25-PEER-M6}{ns}{340}
+\VthreeDef{PG-c-c25-PEER-M6}{nt}{10}
+\VthreeDef{PG-c-c25-PEERINCL-M6}{v}{67.5} % PeerIncl of M6 (LSTM, A + P + V0) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c25-PEERINCL-M6}{lo}{62.1}
+\VthreeDef{PG-c-c25-PEERINCL-M6}{hi}{72.9}
+\VthreeDef{PG-c-c25-PEERINCL-M6}{np}{15{,}466}
+\VthreeDef{PG-c-c25-PEERINCL-M6}{ns}{340}
+\VthreeDef{PG-c-c25-PEERINCL-M6}{nt}{10}
+\VthreeDef{PG-c-c25-R-M6}{v}{$+4.4$} % R of M6 (LSTM, A + P + V0) (R = Own - Peer) [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c25-R-M6}{lo}{$+2.6$}
+\VthreeDef{PG-c-c25-R-M6}{hi}{$+6.5$}
+\VthreeDef{PG-c-c25-R-M6}{np}{15{,}466}
+\VthreeDef{PG-c-c25-R-M6}{ns}{340}
+\VthreeDef{PG-c-c25-R-M6}{nt}{10}
+\VthreeDef{PG-c-c25-OWN-M7}{v}{76.3} % Own of M7 (LSTM, A + P + V0 + Vt) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c25-OWN-M7}{lo}{71.8}
+\VthreeDef{PG-c-c25-OWN-M7}{hi}{80.9}
+\VthreeDef{PG-c-c25-OWN-M7}{np}{15{,}466}
+\VthreeDef{PG-c-c25-OWN-M7}{ns}{340}
+\VthreeDef{PG-c-c25-OWN-M7}{nt}{10}
+\VthreeDef{PG-c-c25-PEER-M7}{v}{70.4} % Peer of M7 (LSTM, A + P + V0 + Vt) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c25-PEER-M7}{lo}{65.4}
+\VthreeDef{PG-c-c25-PEER-M7}{hi}{75.4}
+\VthreeDef{PG-c-c25-PEER-M7}{np}{15{,}466}
+\VthreeDef{PG-c-c25-PEER-M7}{ns}{340}
+\VthreeDef{PG-c-c25-PEER-M7}{nt}{10}
+\VthreeDef{PG-c-c25-PEERINCL-M7}{v}{71.5} % PeerIncl of M7 (LSTM, A + P + V0 + Vt) [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c25-PEERINCL-M7}{lo}{66.8}
+\VthreeDef{PG-c-c25-PEERINCL-M7}{hi}{76.4}
+\VthreeDef{PG-c-c25-PEERINCL-M7}{np}{15{,}466}
+\VthreeDef{PG-c-c25-PEERINCL-M7}{ns}{340}
+\VthreeDef{PG-c-c25-PEERINCL-M7}{nt}{10}
+\VthreeDef{PG-c-c25-R-M7}{v}{$+6.0$} % R of M7 (LSTM, A + P + V0 + Vt) (R = Own - Peer) [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c25-R-M7}{lo}{$+4.0$}
+\VthreeDef{PG-c-c25-R-M7}{hi}{$+8.2$}
+\VthreeDef{PG-c-c25-R-M7}{np}{15{,}466}
+\VthreeDef{PG-c-c25-R-M7}{ns}{340}
+\VthreeDef{PG-c-c25-R-M7}{nt}{10}
+\VthreeDef{PG-c-c25-OWN-STAC}{v}{84.3} % Own of STAC-Single [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c25-OWN-STAC}{lo}{80.4}
+\VthreeDef{PG-c-c25-OWN-STAC}{hi}{87.9}
+\VthreeDef{PG-c-c25-OWN-STAC}{np}{15{,}466}
+\VthreeDef{PG-c-c25-OWN-STAC}{ns}{340}
+\VthreeDef{PG-c-c25-OWN-STAC}{nt}{10}
+\VthreeDef{PG-c-c25-PEER-STAC}{v}{76.1} % Peer of STAC-Single [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c25-PEER-STAC}{lo}{71.7}
+\VthreeDef{PG-c-c25-PEER-STAC}{hi}{80.6}
+\VthreeDef{PG-c-c25-PEER-STAC}{np}{15{,}466}
+\VthreeDef{PG-c-c25-PEER-STAC}{ns}{340}
+\VthreeDef{PG-c-c25-PEER-STAC}{nt}{10}
+\VthreeDef{PG-c-c25-PEERINCL-STAC}{v}{77.7} % PeerIncl of STAC-Single [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c25-PEERINCL-STAC}{lo}{73.5}
+\VthreeDef{PG-c-c25-PEERINCL-STAC}{hi}{81.9}
+\VthreeDef{PG-c-c25-PEERINCL-STAC}{np}{15{,}466}
+\VthreeDef{PG-c-c25-PEERINCL-STAC}{ns}{340}
+\VthreeDef{PG-c-c25-PEERINCL-STAC}{nt}{10}
+\VthreeDef{PG-c-c25-R-STAC}{v}{$+8.2$} % R of STAC-Single (R = Own - Peer) [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c25-R-STAC}{lo}{$+5.8$}
+\VthreeDef{PG-c-c25-R-STAC}{hi}{$+10.7$}
+\VthreeDef{PG-c-c25-R-STAC}{np}{15{,}466}
+\VthreeDef{PG-c-c25-R-STAC}{ns}{340}
+\VthreeDef{PG-c-c25-R-STAC}{nt}{10}
+\VthreeDef{PG-c-c25-OWN-SAFE}{v}{76.4} % Own of SAFE-LSTM [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c25-OWN-SAFE}{lo}{71.6}
+\VthreeDef{PG-c-c25-OWN-SAFE}{hi}{81.0}
+\VthreeDef{PG-c-c25-OWN-SAFE}{np}{15{,}466}
+\VthreeDef{PG-c-c25-OWN-SAFE}{ns}{340}
+\VthreeDef{PG-c-c25-OWN-SAFE}{nt}{10}
+\VthreeDef{PG-c-c25-PEER-SAFE}{v}{70.3} % Peer of SAFE-LSTM [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c25-PEER-SAFE}{lo}{65.2}
+\VthreeDef{PG-c-c25-PEER-SAFE}{hi}{75.1}
+\VthreeDef{PG-c-c25-PEER-SAFE}{np}{15{,}466}
+\VthreeDef{PG-c-c25-PEER-SAFE}{ns}{340}
+\VthreeDef{PG-c-c25-PEER-SAFE}{nt}{10}
+\VthreeDef{PG-c-c25-PEERINCL-SAFE}{v}{71.5} % PeerIncl of SAFE-LSTM [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c25-PEERINCL-SAFE}{lo}{66.4}
+\VthreeDef{PG-c-c25-PEERINCL-SAFE}{hi}{76.2}
+\VthreeDef{PG-c-c25-PEERINCL-SAFE}{np}{15{,}466}
+\VthreeDef{PG-c-c25-PEERINCL-SAFE}{ns}{340}
+\VthreeDef{PG-c-c25-PEERINCL-SAFE}{nt}{10}
+\VthreeDef{PG-c-c25-R-SAFE}{v}{$+6.1$} % R of SAFE-LSTM (R = Own - Peer) [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c25-R-SAFE}{lo}{$+4.1$}
+\VthreeDef{PG-c-c25-R-SAFE}{hi}{$+8.5$}
+\VthreeDef{PG-c-c25-R-SAFE}{np}{15{,}466}
+\VthreeDef{PG-c-c25-R-SAFE}{ns}{340}
+\VthreeDef{PG-c-c25-R-SAFE}{nt}{10}
+\VthreeDef{PG-c-c25-OWN-MOTION}{v}{82.0} % Own of motion score -m_path [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c25-OWN-MOTION}{lo}{77.8}
+\VthreeDef{PG-c-c25-OWN-MOTION}{hi}{86.2}
+\VthreeDef{PG-c-c25-OWN-MOTION}{np}{15{,}466}
+\VthreeDef{PG-c-c25-OWN-MOTION}{ns}{340}
+\VthreeDef{PG-c-c25-OWN-MOTION}{nt}{10}
+\VthreeDef{PG-c-c25-PEER-MOTION}{v}{75.7} % Peer of motion score -m_path [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c25-PEER-MOTION}{lo}{70.9}
+\VthreeDef{PG-c-c25-PEER-MOTION}{hi}{80.4}
+\VthreeDef{PG-c-c25-PEER-MOTION}{np}{15{,}466}
+\VthreeDef{PG-c-c25-PEER-MOTION}{ns}{340}
+\VthreeDef{PG-c-c25-PEER-MOTION}{nt}{10}
+\VthreeDef{PG-c-c25-PEERINCL-MOTION}{v}{76.9} % PeerIncl of motion score -m_path [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c25-PEERINCL-MOTION}{lo}{72.3}
+\VthreeDef{PG-c-c25-PEERINCL-MOTION}{hi}{81.5}
+\VthreeDef{PG-c-c25-PEERINCL-MOTION}{np}{15{,}466}
+\VthreeDef{PG-c-c25-PEERINCL-MOTION}{ns}{340}
+\VthreeDef{PG-c-c25-PEERINCL-MOTION}{nt}{10}
+\VthreeDef{PG-c-c25-R-MOTION}{v}{$+6.3$} % R of motion score -m_path (R = Own - Peer) [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c25-R-MOTION}{lo}{$+4.2$}
+\VthreeDef{PG-c-c25-R-MOTION}{hi}{$+8.7$}
+\VthreeDef{PG-c-c25-R-MOTION}{np}{15{,}466}
+\VthreeDef{PG-c-c25-R-MOTION}{ns}{340}
+\VthreeDef{PG-c-c25-R-MOTION}{nt}{10}
+\VthreeDef{PG-c-c25-OWN-MOTIONL5}{v}{80.1} % Own of motion score -m_last5 [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c25-OWN-MOTIONL5}{lo}{75.5}
+\VthreeDef{PG-c-c25-OWN-MOTIONL5}{hi}{84.6}
+\VthreeDef{PG-c-c25-OWN-MOTIONL5}{np}{15{,}466}
+\VthreeDef{PG-c-c25-OWN-MOTIONL5}{ns}{340}
+\VthreeDef{PG-c-c25-OWN-MOTIONL5}{nt}{10}
+\VthreeDef{PG-c-c25-PEER-MOTIONL5}{v}{71.2} % Peer of motion score -m_last5 [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c25-PEER-MOTIONL5}{lo}{66.1}
+\VthreeDef{PG-c-c25-PEER-MOTIONL5}{hi}{76.2}
+\VthreeDef{PG-c-c25-PEER-MOTIONL5}{np}{15{,}466}
+\VthreeDef{PG-c-c25-PEER-MOTIONL5}{ns}{340}
+\VthreeDef{PG-c-c25-PEER-MOTIONL5}{nt}{10}
+\VthreeDef{PG-c-c25-PEERINCL-MOTIONL5}{v}{72.9} % PeerIncl of motion score -m_last5 [AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c25-PEERINCL-MOTIONL5}{lo}{68.1}
+\VthreeDef{PG-c-c25-PEERINCL-MOTIONL5}{hi}{77.8}
+\VthreeDef{PG-c-c25-PEERINCL-MOTIONL5}{np}{15{,}466}
+\VthreeDef{PG-c-c25-PEERINCL-MOTIONL5}{ns}{340}
+\VthreeDef{PG-c-c25-PEERINCL-MOTIONL5}{nt}{10}
+\VthreeDef{PG-c-c25-R-MOTIONL5}{v}{$+8.9$} % R of motion score -m_last5 (R = Own - Peer) [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c25-R-MOTIONL5}{lo}{$+6.4$}
+\VthreeDef{PG-c-c25-R-MOTIONL5}{hi}{$+11.5$}
+\VthreeDef{PG-c-c25-R-MOTIONL5}{np}{15{,}466}
+\VthreeDef{PG-c-c25-R-MOTIONL5}{ns}{340}
+\VthreeDef{PG-c-c25-R-MOTIONL5}{nt}{10}
+\VthreeDef{PG-c-c25-RM4mRMOTION}{v}{$+1.2$} % R(M4) - R(motion score -m_path) on the same resamples [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c25-RM4mRMOTION}{lo}{$-0.5$}
+\VthreeDef{PG-c-c25-RM4mRMOTION}{hi}{$+3.0$}
+\VthreeDef{PG-c-c25-RM4mRMOTION}{np}{15{,}466}
+\VthreeDef{PG-c-c25-RM4mRMOTION}{ns}{340}
+\VthreeDef{PG-c-c25-RM4mRMOTION}{nt}{10}
+\VthreeDef{PG-c-c25-RM7mRMOTION}{v}{$-0.3$} % R(M7) - R(motion score -m_path) on the same resamples [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c25-RM7mRMOTION}{lo}{$-2.2$}
+\VthreeDef{PG-c-c25-RM7mRMOTION}{hi}{$+1.6$}
+\VthreeDef{PG-c-c25-RM7mRMOTION}{np}{15{,}466}
+\VthreeDef{PG-c-c25-RM7mRMOTION}{ns}{340}
+\VthreeDef{PG-c-c25-RM7mRMOTION}{nt}{10}
+\VthreeDef{PG-c-c25-RM4mRMOTIONL5}{v}{$-1.4$} % R(M4) - R(motion score -m_last5) on the same resamples [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c25-RM4mRMOTIONL5}{lo}{$-3.6$}
+\VthreeDef{PG-c-c25-RM4mRMOTIONL5}{hi}{$+0.9$}
+\VthreeDef{PG-c-c25-RM4mRMOTIONL5}{np}{15{,}466}
+\VthreeDef{PG-c-c25-RM4mRMOTIONL5}{ns}{340}
+\VthreeDef{PG-c-c25-RM4mRMOTIONL5}{nt}{10}
+\VthreeDef{PG-c-c25-RM7mRMOTIONL5}{v}{$-2.9$} % R(M7) - R(motion score -m_last5) on the same resamples [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive]
+\VthreeDef{PG-c-c25-RM7mRMOTIONL5}{lo}{$-5.3$}
+\VthreeDef{PG-c-c25-RM7mRMOTIONL5}{hi}{$-0.5$}
+\VthreeDef{PG-c-c25-RM7mRMOTIONL5}{np}{15{,}466}
+\VthreeDef{PG-c-c25-RM7mRMOTIONL5}{ns}{340}
+\VthreeDef{PG-c-c25-RM7mRMOTIONL5}{nt}{10}
+\VthreeDef{PG-d-G-dfusion-VALUE}{v}{$-0.6$} % Delta-Fusion: percentile fusion (STAC-Single + SAFE-LSTM) minus STAC-Single: value and 95% CI (copied) [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive; source status: pre-registered primary (phase 1)]
+\VthreeDef{PG-d-G-dfusion-VALUE}{lo}{$-2.6$}
+\VthreeDef{PG-d-G-dfusion-VALUE}{hi}{$+1.2$}
+\VthreeDef{PG-d-G-dfusion-VALUE}{np}{1{,}190}
+\VthreeDef{PG-d-G-dfusion-VALUE}{ns}{188}
+\VthreeDef{PG-d-G-dfusion-VALUE}{nt}{10}
+\VthreeDef{PG-d-G-dfusion-X}{v}{$+1.2$} % X = upper bound of the 95% CI of the source row [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive; source status: pre-registered primary (phase 1)]
+\VthreeDef{PG-d-G-dfusion-X}{np}{1{,}190}
+\VthreeDef{PG-d-G-dfusion-X}{ns}{188}
+\VthreeDef{PG-d-G-dfusion-X}{nt}{10}
+\VthreeDef{PG-d-G-dfusion-X975}{v}{$+1.4$} % upper bound of the 97.5% CI (phase-1 primary; used for the wording) [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive; source status: pre-registered primary (phase 1)]
+\VthreeDef{PG-d-G-dfusion-X975}{np}{1{,}190}
+\VthreeDef{PG-d-G-dfusion-X975}{ns}{188}
+\VthreeDef{PG-d-G-dfusion-X975}{nt}{10}
+\VthreeDef{PG-d-G-dfusion-NPAIRS}{v}{1{,}190} % pairs of the source row [count; not pre-specified; proposed after the v3 results were seen; descriptive; source status: pre-registered primary (phase 1)]
+\VthreeDef{PG-d-G-dfusion-NSCENES}{v}{188} % scenes of the source row [count; not pre-specified; proposed after the v3 results were seen; descriptive; source status: pre-registered primary (phase 1)]
+\VthreeDef{PG-d-G-dvision-VALUE}{v}{$-1.9$} % Delta-Vision: M7 - M6 (continued vision): (A + P + V0 + Vt) minus (A + P + V0): value and 95% CI (copied) [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive; source status: pre-registered primary (phase 1)]
+\VthreeDef{PG-d-G-dvision-VALUE}{lo}{$-5.8$}
+\VthreeDef{PG-d-G-dvision-VALUE}{hi}{$+1.9$}
+\VthreeDef{PG-d-G-dvision-VALUE}{np}{1{,}190}
+\VthreeDef{PG-d-G-dvision-VALUE}{ns}{188}
+\VthreeDef{PG-d-G-dvision-VALUE}{nt}{10}
+\VthreeDef{PG-d-G-dvision-X}{v}{$+1.9$} % X = upper bound of the 95% CI of the source row [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive; source status: pre-registered primary (phase 1)]
+\VthreeDef{PG-d-G-dvision-X}{np}{1{,}190}
+\VthreeDef{PG-d-G-dvision-X}{ns}{188}
+\VthreeDef{PG-d-G-dvision-X}{nt}{10}
+\VthreeDef{PG-d-G-dvision-X975}{v}{$+2.5$} % upper bound of the 97.5% CI (phase-1 primary; used for the wording) [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive; source status: pre-registered primary (phase 1)]
+\VthreeDef{PG-d-G-dvision-X975}{np}{1{,}190}
+\VthreeDef{PG-d-G-dvision-X975}{ns}{188}
+\VthreeDef{PG-d-G-dvision-X975}{nt}{10}
+\VthreeDef{PG-d-G-dvision-NPAIRS}{v}{1{,}190} % pairs of the source row [count; not pre-specified; proposed after the v3 results were seen; descriptive; source status: pre-registered primary (phase 1)]
+\VthreeDef{PG-d-G-dvision-NSCENES}{v}{188} % scenes of the source row [count; not pre-specified; proposed after the v3 results were seen; descriptive; source status: pre-registered primary (phase 1)]
+\VthreeDef{PG-d-A-13-wi-M6mM4-VALUE}{v}{$+0.1$} % M6 - M4 (initial image): (A + P + V0) minus (A + P): value and 95% CI (copied) [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive; source status: exploratory, fixed in the addendum before its number]
+\VthreeDef{PG-d-A-13-wi-M6mM4-VALUE}{lo}{$-3.2$}
+\VthreeDef{PG-d-A-13-wi-M6mM4-VALUE}{hi}{$+3.3$}
+\VthreeDef{PG-d-A-13-wi-M6mM4-VALUE}{np}{1{,}190}
+\VthreeDef{PG-d-A-13-wi-M6mM4-VALUE}{ns}{188}
+\VthreeDef{PG-d-A-13-wi-M6mM4-VALUE}{nt}{10}
+\VthreeDef{PG-d-A-13-wi-M6mM4-X}{v}{$+3.3$} % X = upper bound of the 95% CI of the source row [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive; source status: exploratory, fixed in the addendum before its number]
+\VthreeDef{PG-d-A-13-wi-M6mM4-X}{np}{1{,}190}
+\VthreeDef{PG-d-A-13-wi-M6mM4-X}{ns}{188}
+\VthreeDef{PG-d-A-13-wi-M6mM4-X}{nt}{10}
+\VthreeDef{PG-d-A-13-wi-M6mM4-NPAIRS}{v}{1{,}190} % pairs of the source row [count; not pre-specified; proposed after the v3 results were seen; descriptive; source status: exploratory, fixed in the addendum before its number]
+\VthreeDef{PG-d-A-13-wi-M6mM4-NSCENES}{v}{188} % scenes of the source row [count; not pre-specified; proposed after the v3 results were seen; descriptive; source status: exploratory, fixed in the addendum before its number]
+\VthreeDef{PG-d-A-13-wi-M7mM4-VALUE}{v}{$-1.7$} % M7 - M4 (total vision): (A + P + V0 + Vt) minus (A + P): value and 95% CI (copied) [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive; source status: exploratory, fixed in the addendum before its number]
+\VthreeDef{PG-d-A-13-wi-M7mM4-VALUE}{lo}{$-5.4$}
+\VthreeDef{PG-d-A-13-wi-M7mM4-VALUE}{hi}{$+2.1$}
+\VthreeDef{PG-d-A-13-wi-M7mM4-VALUE}{np}{1{,}190}
+\VthreeDef{PG-d-A-13-wi-M7mM4-VALUE}{ns}{188}
+\VthreeDef{PG-d-A-13-wi-M7mM4-VALUE}{nt}{10}
+\VthreeDef{PG-d-A-13-wi-M7mM4-X}{v}{$+2.1$} % X = upper bound of the 95% CI of the source row [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive; source status: exploratory, fixed in the addendum before its number]
+\VthreeDef{PG-d-A-13-wi-M7mM4-X}{np}{1{,}190}
+\VthreeDef{PG-d-A-13-wi-M7mM4-X}{ns}{188}
+\VthreeDef{PG-d-A-13-wi-M7mM4-X}{nt}{10}
+\VthreeDef{PG-d-A-13-wi-M7mM4-NPAIRS}{v}{1{,}190} % pairs of the source row [count; not pre-specified; proposed after the v3 results were seen; descriptive; source status: exploratory, fixed in the addendum before its number]
+\VthreeDef{PG-d-A-13-wi-M7mM4-NSCENES}{v}{188} % scenes of the source row [count; not pre-specified; proposed after the v3 results were seen; descriptive; source status: exploratory, fixed in the addendum before its number]
+\VthreeDef{PG-d-A-25-wi-M6mM4-VALUE}{v}{$-6.4$} % M6 - M4 (initial image): (A + P + V0) minus (A + P): value and 95% CI (copied) [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive; source status: exploratory, fixed in the addendum before its number]
+\VthreeDef{PG-d-A-25-wi-M6mM4-VALUE}{lo}{$-10.6$}
+\VthreeDef{PG-d-A-25-wi-M6mM4-VALUE}{hi}{$-2.1$}
+\VthreeDef{PG-d-A-25-wi-M6mM4-VALUE}{np}{815}
+\VthreeDef{PG-d-A-25-wi-M6mM4-VALUE}{ns}{151}
+\VthreeDef{PG-d-A-25-wi-M6mM4-VALUE}{nt}{10}
+\VthreeDef{PG-d-A-25-wi-M7mM6-VALUE}{v}{$+3.3$} % M7 - M6 (continued vision): (A + P + V0 + Vt) minus (A + P + V0): value and 95% CI (copied) [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive; source status: exploratory, fixed in the addendum before its number]
+\VthreeDef{PG-d-A-25-wi-M7mM6-VALUE}{lo}{$-1.1$}
+\VthreeDef{PG-d-A-25-wi-M7mM6-VALUE}{hi}{$+7.5$}
+\VthreeDef{PG-d-A-25-wi-M7mM6-VALUE}{np}{815}
+\VthreeDef{PG-d-A-25-wi-M7mM6-VALUE}{ns}{151}
+\VthreeDef{PG-d-A-25-wi-M7mM6-VALUE}{nt}{10}
+\VthreeDef{PG-d-A-25-wi-M7mM6-X}{v}{$+7.5$} % X = upper bound of the 95% CI of the source row [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive; source status: exploratory, fixed in the addendum before its number]
+\VthreeDef{PG-d-A-25-wi-M7mM6-X}{np}{815}
+\VthreeDef{PG-d-A-25-wi-M7mM6-X}{ns}{151}
+\VthreeDef{PG-d-A-25-wi-M7mM6-X}{nt}{10}
+\VthreeDef{PG-d-A-25-wi-M7mM6-NPAIRS}{v}{815} % pairs of the source row [count; not pre-specified; proposed after the v3 results were seen; descriptive; source status: exploratory, fixed in the addendum before its number]
+\VthreeDef{PG-d-A-25-wi-M7mM6-NSCENES}{v}{151} % scenes of the source row [count; not pre-specified; proposed after the v3 results were seen; descriptive; source status: exploratory, fixed in the addendum before its number]
+\VthreeDef{PG-d-A-25-wi-M7mM4-VALUE}{v}{$-3.1$} % M7 - M4 (total vision): (A + P + V0 + Vt) minus (A + P): value and 95% CI (copied) [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive; source status: exploratory, fixed in the addendum before its number]
+\VthreeDef{PG-d-A-25-wi-M7mM4-VALUE}{lo}{$-7.7$}
+\VthreeDef{PG-d-A-25-wi-M7mM4-VALUE}{hi}{$+1.3$}
+\VthreeDef{PG-d-A-25-wi-M7mM4-VALUE}{np}{815}
+\VthreeDef{PG-d-A-25-wi-M7mM4-VALUE}{ns}{151}
+\VthreeDef{PG-d-A-25-wi-M7mM4-VALUE}{nt}{10}
+\VthreeDef{PG-d-A-25-wi-M7mM4-X}{v}{$+1.3$} % X = upper bound of the 95% CI of the source row [difference in AUROC (0-1); not pre-specified; proposed after the v3 results were seen; descriptive; source status: exploratory, fixed in the addendum before its number]
+\VthreeDef{PG-d-A-25-wi-M7mM4-X}{np}{815}
+\VthreeDef{PG-d-A-25-wi-M7mM4-X}{ns}{151}
+\VthreeDef{PG-d-A-25-wi-M7mM4-X}{nt}{10}
+\VthreeDef{PG-d-A-25-wi-M7mM4-NPAIRS}{v}{815} % pairs of the source row [count; not pre-specified; proposed after the v3 results were seen; descriptive; source status: exploratory, fixed in the addendum before its number]
+\VthreeDef{PG-d-A-25-wi-M7mM4-NSCENES}{v}{151} % scenes of the source row [count; not pre-specified; proposed after the v3 results were seen; descriptive; source status: exploratory, fixed in the addendum before its number]
+\endinput
