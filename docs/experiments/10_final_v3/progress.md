@@ -3,7 +3,7 @@
 **地位：not pre-specified；在看過 v3 結果之後才提出；只作描述；不改變任何已寫定的判讀。** 規則寫在 [`PLAN_1223_V3.md`](../../plan/PLAN_1223_V3.md) 第 10 節（2026-12-18 00:41 寫定，早於本節任何數字）。第 4–7 節的判讀、B 的「機制暫不判定」、A 唯一的主要對比 K = R(M7) − R(M4) 都不變。加影像在實際使用時是否更好，唯一的回答仍是自然輸入的 M7 − M4；(a)–(d) 都不能取代它。
 
 - 執行：2026-12-18 00:52–01:01（台北時間；單元測試、`--small` 試跑、完整計算），一台 server，只用 CPU（沒有可見的 GPU）；單元測試之後的完整計算約 2 秒。沒有訓練、沒有 rollout、沒有讀影像、沒有推論：只用已存的分數、本體狀態（Proprioception）與已存的 B 分數檔。
-- 程式（都是新檔，既有程式沒有修改）：[`comp/v3_progress.py`](../../../complementarity/src/comp/v3_progress.py)（定義與純函式）、[`v3_progress.py`](../../../complementarity/scripts/v3_progress.py)（一個指令寫出全部結果檔）、[`v3_progress_tests.py`](../../../complementarity/scripts/v3_progress_tests.py)（單元測試）。結果由 commit `dde1f60` 的程式產生。
+- 程式（都是新檔，既有程式沒有修改）：[`comp/v3_progress.py`](../../../complementarity/src/comp/v3_progress.py)（定義與純函式）、[`v3_progress.py`](../../../complementarity/scripts/v3_progress.py)（一個指令寫出全部結果檔）、[`v3_progress_tests.py`](../../../complementarity/scripts/v3_progress_tests.py)（單元測試）。結果最初由 commit `dde1f60` 的程式產生；現在的結果檔由 commit `b13d064` 的程式重跑產生（只改了表的兩種描述欄，數值不變，見文末）。
 - 結果檔：[`audit/results/final_1223_v3/progress/`](../../../audit/results/final_1223_v3/progress/)，下文簡稱 `progress/`。正式結果表是 `progress/progress_table.csv`（欄位與 `main_table.csv` 相同，id 一律以 `PG-` 開頭）；本文的每個數字都是那張表的一列，id 寫在數字旁邊。檢查紀錄在 `progress/checks.md`，版本、輸入檔雜湊與偏離紀錄在 `progress/manifest.json`。
 - 數字格式：points（0–1 的值 × 100）與 95% percentile CI。AUROC 對 0.5 判讀，差值對 0 判讀，用第 10.2 節的用詞：下界高於參考值寫「高於」，上界低於參考值寫「低於」，其餘寫「無法區分」（不寫成「相同」）。
 
@@ -167,23 +167,23 @@ M4、M6、M7、STAC-Single、SAFE-LSTM 的列由同一段程式（`comp.v3_peer.
 - 敏感度（−m_last5，只列出）：R(M7) − R(−m_last5) 在 c = 25 低於 0（−2.9 [−5.3, −0.5] `PG-c-c25-RM7mRMOTIONL5`），其餘三個差值無法區分。
 - **A 唯一的主要對比仍是 K = R(M7) − R(M4)**；這一列不改變第 5 節解讀表的任何判讀。無法區分的差值不表示兩個分數的 R 相同。
 
-**限制（沿用第 5 節）。** 同起點的其他執行保留了共同的場景因素，也可能共享 noise seed 的規律、資料批次與觀察時間的選擇；Peer 高於 0.5 只表示有可以跨執行轉用的排序資訊。R 為正不能說成「看見失誤」。R(M4) − R(動作量) 與 R(M7) − R(動作量) 是執行者為了不用「兩個區間是否重疊」來比較而加的差值，不是 A 的對比。
+**限制（沿用第 5 節）。** 同起點的其他執行保留了共同的場景因素，也可能共享 noise seed 的規律、資料批次與觀察時間的選擇；Peer 高於 0.5 只表示有可以跨執行轉用的排序資訊。R 為正也可能來自第一段的隨機 action（對動作量分數的 R 也一樣），不能說成「看見失誤」。R(M4) − R(動作量) 與 R(M7) − R(動作量) 是執行者為了不用「兩個區間是否重疊」來比較而加的差值，不是 A 的對比。
 
 ## 4. (d) 資料能排除多大的效果
 
 **做法。** 只讀 `complementarity/results/09_phase2_summary/official_table.csv`（兩個第一階段主要結果的 97.5% 上界另讀第一階段結果檔），不產生新的估計值。列入規則：來源列的 lo95 ≤ 0 ≤ hi95 列入；hi95 < 0 的列不列入。X = 來源列的 95% 上界；G-dfusion 與 G-dvision 是第一階段預先約定的主要結果，措辭用較寬的 97.5% 上界。是否達到 δ：措辭所用的上界 ≥ 3 points。`bounds.csv` 由 `comp.v3_progress.bounds_rows()`（只用標準函式庫的 `csv`）產生；兩個 97.5% 上界與 `official_table.csv` note 欄印出的值一致。
 
-全部是 SmolVLA、全部同場景配對、running max、場景層級的區間；來源的讀法原文照抄，這張表不改變它。
+全部同場景配對、running max、場景層級的區間；來源的讀法原文照抄，這張表不改變它。Policy 與分析地位（來源列的 status，照抄）列在表的前兩欄。
 
-| 來源 id | 比較 | c | 配對 / 場景 | 值 [95% CI] | 來源的讀法（原文） | X（95% 上界） | 97.5% 上界 | 措辭用的上界是否達到 δ = 3 points |
-|---|---|---|---|---|---|---|---|---|
-| G-dfusion | Delta-Fusion | 13 | 1,190 `PG-d-G-dfusion-NPAIRS` / 188 `PG-d-G-dfusion-NSCENES` | −0.6 [−2.6, +1.2] `PG-d-G-dfusion-VALUE` | gain is limited (< delta): checks passed and upper end < delta | +1.2 `PG-d-G-dfusion-X` | +1.4 `PG-d-G-dfusion-X975` | 否 |
-| G-dvision | Delta-Vision | 13 | 1,190 `PG-d-G-dvision-NPAIRS` / 188 `PG-d-G-dvision-NSCENES` | −1.9 [−5.8, +1.9] `PG-d-G-dvision-VALUE` | limited gain (< delta); applies only to LSTM, c = 13 (pre-registration change-log entry 2); the stricter reading (a) would be 'not judged'; cite together with the shuffled-label M7 - M6 | +1.9 `PG-d-G-dvision-X` | +2.5 `PG-d-G-dvision-X975` | 否 |
-| A-13-wi-M6mM4 | M6 - M4 (initial image) | 13 | 1,190 `PG-d-A-13-wi-M6mM4-NPAIRS` / 188 `PG-d-A-13-wi-M6mM4-NSCENES` | +0.1 [−3.2, +3.3] `PG-d-A-13-wi-M6mM4-VALUE` | cannot be distinguished; upper bound >= 0.03, a gain of 0.03 is not excluded | +3.3 `PG-d-A-13-wi-M6mM4-X` |  | 是 |
-| A-13-wi-M7mM4 | M7 - M4 (total vision) | 13 | 1,190 `PG-d-A-13-wi-M7mM4-NPAIRS` / 188 `PG-d-A-13-wi-M7mM4-NSCENES` | −1.7 [−5.4, +2.1] `PG-d-A-13-wi-M7mM4-VALUE` | cannot be distinguished; upper bound < 0.03 excludes a gain of 0.03 or more | +2.1 `PG-d-A-13-wi-M7mM4-X` |  | 否 |
-| A-25-wi-M6mM4 | M6 - M4 (initial image) | 25 | 815 / 151（見 `PG-d-A-25-wi-M6mM4-VALUE` 的 n_pairs、n_scenes 欄） | −6.4 [−10.6, −2.1] `PG-d-A-25-wi-M6mM4-VALUE` | lower (95% upper bound < 0) | （不列入） |  |  |
-| A-25-wi-M7mM6 | M7 - M6 (continued vision) | 25 | 815 `PG-d-A-25-wi-M7mM6-NPAIRS` / 151 `PG-d-A-25-wi-M7mM6-NSCENES` | +3.3 [−1.1, +7.5] `PG-d-A-25-wi-M7mM6-VALUE` | cannot be distinguished; upper bound >= 0.03, a gain of 0.03 is not excluded | +7.5 `PG-d-A-25-wi-M7mM6-X` |  | 是 |
-| A-25-wi-M7mM4 | M7 - M4 (total vision) | 25 | 815 `PG-d-A-25-wi-M7mM4-NPAIRS` / 151 `PG-d-A-25-wi-M7mM4-NSCENES` | −3.1 [−7.7, +1.3] `PG-d-A-25-wi-M7mM4-VALUE` | cannot be distinguished; upper bound < 0.03 excludes a gain of 0.03 or more | +1.3 `PG-d-A-25-wi-M7mM4-X` |  | 否 |
+| Policy | 分析地位（來源列） | 來源 id | 比較 | c | 配對 / 場景 | 值 [95% CI] | 來源的讀法（原文） | X（95% 上界） | 97.5% 上界 | 措辭用的上界是否達到 δ = 3 points |
+|---|---|---|---|---|---|---|---|---|---|---|
+| SmolVLA | pre-registered primary (phase 1) | G-dfusion | Delta-Fusion | 13 | 1,190 `PG-d-G-dfusion-NPAIRS` / 188 `PG-d-G-dfusion-NSCENES` | −0.6 [−2.6, +1.2] `PG-d-G-dfusion-VALUE` | gain is limited (< delta): checks passed and upper end < delta | +1.2 `PG-d-G-dfusion-X` | +1.4 `PG-d-G-dfusion-X975` | 否 |
+| SmolVLA | pre-registered primary (phase 1) | G-dvision | Delta-Vision | 13 | 1,190 `PG-d-G-dvision-NPAIRS` / 188 `PG-d-G-dvision-NSCENES` | −1.9 [−5.8, +1.9] `PG-d-G-dvision-VALUE` | limited gain (< delta); applies only to LSTM, c = 13 (pre-registration change-log entry 2); the stricter reading (a) would be 'not judged'; cite together with the shuffled-label M7 - M6 | +1.9 `PG-d-G-dvision-X` | +2.5 `PG-d-G-dvision-X975` | 否 |
+| SmolVLA | exploratory, fixed in the addendum before its number | A-13-wi-M6mM4 | M6 - M4 (initial image) | 13 | 1,190 `PG-d-A-13-wi-M6mM4-NPAIRS` / 188 `PG-d-A-13-wi-M6mM4-NSCENES` | +0.1 [−3.2, +3.3] `PG-d-A-13-wi-M6mM4-VALUE` | cannot be distinguished; upper bound >= 0.03, a gain of 0.03 is not excluded | +3.3 `PG-d-A-13-wi-M6mM4-X` |  | 是 |
+| SmolVLA | exploratory, fixed in the addendum before its number | A-13-wi-M7mM4 | M7 - M4 (total vision) | 13 | 1,190 `PG-d-A-13-wi-M7mM4-NPAIRS` / 188 `PG-d-A-13-wi-M7mM4-NSCENES` | −1.7 [−5.4, +2.1] `PG-d-A-13-wi-M7mM4-VALUE` | cannot be distinguished; upper bound < 0.03 excludes a gain of 0.03 or more | +2.1 `PG-d-A-13-wi-M7mM4-X` |  | 否 |
+| SmolVLA | exploratory, fixed in the addendum before its number | A-25-wi-M6mM4 | M6 - M4 (initial image) | 25 | 815 / 151（見 `PG-d-A-25-wi-M6mM4-VALUE` 的 n_pairs、n_scenes 欄） | −6.4 [−10.6, −2.1] `PG-d-A-25-wi-M6mM4-VALUE` | lower (95% upper bound < 0) | （不列入） |  |  |
+| SmolVLA | exploratory, fixed in the addendum before its number | A-25-wi-M7mM6 | M7 - M6 (continued vision) | 25 | 815 `PG-d-A-25-wi-M7mM6-NPAIRS` / 151 `PG-d-A-25-wi-M7mM6-NSCENES` | +3.3 [−1.1, +7.5] `PG-d-A-25-wi-M7mM6-VALUE` | cannot be distinguished; upper bound >= 0.03, a gain of 0.03 is not excluded | +7.5 `PG-d-A-25-wi-M7mM6-X` |  | 是 |
+| SmolVLA | exploratory, fixed in the addendum before its number | A-25-wi-M7mM4 | M7 - M4 (total vision) | 25 | 815 `PG-d-A-25-wi-M7mM4-NPAIRS` / 151 `PG-d-A-25-wi-M7mM4-NSCENES` | −3.1 [−7.7, +1.3] `PG-d-A-25-wi-M7mM4-VALUE` | cannot be distinguished; upper bound < 0.03 excludes a gain of 0.03 or more | +1.3 `PG-d-A-25-wi-M7mM4-X` |  | 否 |
 
 **不列入的候選。** A-25-wi-M6mM4（c = 25 的 M6 − M4）：來源列的 95% 上界低於 0（來源讀法「lower」），不是「無法區分」，依規則不列入（值見 `PG-d-A-25-wi-M6mM4-VALUE`）。A-13-wi-M7mM6 與 G-dvision 是同一個數字，只列一次（列在 G-dvision）。
 
@@ -211,6 +211,8 @@ M4、M6、M7、STAC-Single、SAFE-LSTM 的列由同一段程式（`comp.v3_peer.
 7. (c) 錨點檢查了 M4、M6、M7、STAC-Single、SAFE-LSTM 的 Own、Peer、PeerIncl、R（第 10.5 節只要求 M4、STAC-Single 與 R(M7)）；M6、M7、SAFE-LSTM 的列是與 `A/contrasts.csv` 相同的重算值。
 8. (d) X 用其他區間的進位（points，一位小數）印出；兩個主要結果的 97.5% 上界與 `official_table.csv` note 欄印出的三位小數比對。
 9. 流程：完整計算之前的 `--small` 試跑（100 次重抽、錨點只計算不強制、輸出在 server 的暫存資料夾）把它的 (b) 讀法摘要印到了 server 的 log，也就是在完整的錨點檢查之前看到了一部分新統計量（100 次重抽的版本）。那次試跑中所有錨點的點估計都已一致（只有區間上下界因為只有 100 次重抽而不同）。之後沒有改動任何定義、門檻、集合或規則；印出的程式碼已刪除（commit `a45d4ec`），完整計算在算任何新統計量之前先檢查了全部錨點。
+10. 第 10.7 節的報告巨集檔（`docs/report/v3_progress_numbers.tex`）不由本步驟產生：它在接下來的報告步驟中由 `progress_table.csv` 產生（本步驟不改 `docs/report/`）。
+11. (d) `comp.v3_progress.bounds_rows()` 對來源列 lo95 > 0 的情況另有一個分支（判為不列入：區間不含 0），第 10.6 節沒有規定這種情況；七個候選都沒有觸發它。
 
 ## 6. 檢查（摘要）
 
@@ -224,10 +226,12 @@ M4、M6、M7、STAC-Single、SAFE-LSTM 的列由同一段程式（`comp.v3_peer.
 
 ```bash
 source complementarity/env.sh
-CUDA_VISIBLE_DEVICES="" nice -n 10 $COMP_PY -B complementarity/scripts/v3_progress_tests.py    # 單元測試，寫 unit_tests.json
+CUDA_VISIBLE_DEVICES="" nice -n 10 $COMP_PY -B complementarity/scripts/v3_progress_tests.py    # 單元測試，寫 unit_tests.json（覆寫輸出資料夾中的檔）
 CUDA_VISIBLE_DEVICES="" nice -n 10 $COMP_PY -B complementarity/scripts/v3_progress.py --small  # 試跑：100 次重抽，輸出在 $COMP_WORK/v3/progress_pg_impl/small/
 CUDA_VISIBLE_DEVICES="" nice -n 10 $COMP_PY -B complementarity/scripts/v3_progress.py          # 完整計算，輸出在 $COMP_WORK/out/final_1223_v3/progress/
 ```
+
+注意：第一行照原樣執行會覆寫 server 輸出資料夾 `$COMP_WORK/out/final_1223_v3/progress/` 中的 `unit_tests.json`（時間與 commit 會變），之後抓回本機時也會蓋掉已 commit 的版本。只想核對而不改輸出時，加 `--out` 指到暫存資料夾，例如 `CUDA_VISIBLE_DEVICES="" nice -n 10 $COMP_PY -B complementarity/scripts/v3_progress_tests.py --out $COMP_WORK/v3/progress_check/tests`。
 
 在本機：`bash complementarity/tools/fetch_v3.sh progress`。重跑時，除了 `manifest.json`、`unit_tests.json` 中的時間與 commit、以及 `.csv.gz` 檔頭的時間戳，其餘檔案應逐位元相同（兩次完整計算的 CSV 結果檔已逐位元比對相同，壓縮檔解壓後也相同）。
 
@@ -268,7 +272,7 @@ d = pd.read_csv('audit/results/final_1223_v3/progress/progress_by_pair.csv.gz');
 print(len(v), float(np.abs(d.v_M7.to_numpy() - v).max()), v[d.in_NEAR.to_numpy() == 1].mean())"
 ```
 
-應印出 815、約 1e-13 以下的差，以及 0.5400326797385621。
+應印出 815、約 1e-12 以下的差（實際約 3e-13，來自 `progress_by_pair.csv.gz` 只存 12 位有效數字），以及 0.5400326797385621。
 
 **(d) 每一列。**
 
@@ -296,3 +300,7 @@ EOF
 ```
 
 - 比對：每一列的 included、X_pts 與 `progress/bounds.csv` 的 `included`、`X_pts` 以及 `progress_table.csv` 中 id 為 PG-d-（來源 id）-X 的列相同；兩個主要結果的 97.5% 上界（1.4、2.5 points）與 `PG-d-G-dfusion-X975`、`PG-d-G-dvision-X975` 相同，也與 `official_table.csv` note 欄的「97.5% [..., +0.014]」「97.5% [..., +0.025]」一致；措辭所用的上界（主要結果用 97.5%，其餘用 95%）≥ 3 points 的只有 A-13-wi-M6mM4 與 A-25-wi-M7mM6。
+
+## 9. 更正紀錄
+
+- 2026-12-18 01:30（台北時間）：依兩份查核紀錄（`docs/experiments/05_audit/v3_progress_bc.md`、`v3_progress_ad.md`）的 minor 與 nit 更正。(1) `progress_table.csv`：`PG-c-c{13,25}-RM{4,7}mRMOTION` 與 `…RMOTIONL5` 共 8 列的 scoring 欄改為同時描述兩邊（監控器用 running max，動作量分數用 −m、容差 0）；`PG-a-c{13,25}-M6-MAXABSD` 的 source_selector 寫明對到 T1、T2、T3、ALL 四列、值是四列 |D| 的最大值。這兩處由程式（`complementarity/scripts/v3_progress.py`，commit `b13d064`）修正後在 server 上只用 CPU 重跑完整計算；與先前 commit 的檔逐格比對，只有這 10 格不同，其餘 CSV 與 `checks.md` 逐位元相同，兩個 `.csv.gz` 只有 gzip 檔頭的時間戳不同（解壓後相同），`manifest.json` 只有 commit、程式雜湊、時間、輸出雜湊與兩項新增的偏離紀錄不同；`unit_tests.json` 沒有重寫（單元測試另在暫存資料夾重跑，13 項通過）。(2) 第 3 節的限制補上「R 為正也可能來自第一段的隨機 action」。(3) 第 8 節的差改寫為「約 1e-12 以下」。(4) 第 4 節的 (d) 表加上 Policy 與各列的分析地位。(5) 第 7 節註明單元測試指令會覆寫輸出資料夾中的 `unit_tests.json`，並給出加 `--out` 的寫法。(6) 第 5 節與 `manifest.json` 的偏離紀錄加上第 10、11 項。現在的結果檔來自 commit `b13d064` 的程式。

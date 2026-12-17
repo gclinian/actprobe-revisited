@@ -2,10 +2,10 @@
  "item": "v3 section 10 follow-up: (b) progress-matched pairs, (a) donor-progress bins of B, (c) motion-score row of A, (d) excludable gains",
  "status": "not pre-specified; proposed after the v3 results were seen; descriptive",
  "spec": "docs/plan/PLAN_1223_V3.md section 10",
- "git_commit_of_code": "dde1f60f2987c3d620cfa6b9616d31919e0e6d84",
+ "git_commit_of_code": "b13d0640d2319ebb28c7699145a35e96407889e6",
  "code_sha256": {
   "complementarity/src/comp/v3_progress.py": "bce4d59b94b67d6f387dbb6a1ff1ca4c48723af6183abcf6f5ccc5cd0a47db00",
-  "complementarity/scripts/v3_progress.py": "af7ac19a610fe7f7e1b711f27a1a3d1171a7b4423c1fc6937b00aef34ef3bb64",
+  "complementarity/scripts/v3_progress.py": "7767a26df54339d613b217db9d3086708fd10b50708834f2ad64ece8ef9825c6",
   "complementarity/scripts/v3_progress_tests.py": "a21f8219ed4b13d3c116de7b49bd91eeef2d782c7e1864c62c22e5fd8caf3eb7"
  },
  "python": "3.12.16",
@@ -124,7 +124,7 @@
    "bytes": 4159
   },
   "b_donor_progress_by_quad.csv.gz": {
-   "sha256": "05217c1bd6f435af0045285bfd7853ba509d3dcb7893ceca21977e5692804622",
+   "sha256": "d7d8e7a19beed60f6c12459e6e0ccab1e130116e3c055bb906cb87418e4025f6",
    "bytes": 89141
   },
   "bounds.csv": {
@@ -136,7 +136,7 @@
    "bytes": 36410
   },
   "progress_by_pair.csv.gz": {
-   "sha256": "a39e3d79642cbbda46fc2043c9df4cac9b7b4d87534ae3669b6c0d93feb44ab7",
+   "sha256": "449307e5658c72c237b20292fbe8780913d130dd6442176487d3325a692ce225",
    "bytes": 106987
   },
   "progress_matched.csv": {
@@ -144,8 +144,8 @@
    "bytes": 47463
   },
   "progress_table.csv": {
-   "sha256": "8de2710888a6f0ce0481b681269c9d32d5db7406a8f05efefcc487d17de01f37",
-   "bytes": 247972
+   "sha256": "5456de589abfbc9c4930b6a0cff9425a8036c3d0da27e8bd4a2c48d0c0813eb7",
+   "bytes": 248934
   },
   "unit_tests.json": {
    "sha256": "4b54d5841ca705c57e77f267e6bba721339e67bc44ebd8a72e860580d797ecf6",
@@ -158,13 +158,13 @@
   "n": 2000
  },
  "timing": {
-  "start_taipei": "2026-12-18 01:00:56 CST",
+  "start_taipei": "2026-12-18 01:19:24 CST",
   "load_s": 0.26,
-  "b_s": 0.74,
-  "a_s": 0.32,
-  "c_s": 0.39,
-  "total_s": 1.95,
-  "end_taipei": "2026-12-18 01:00:58 CST"
+  "b_s": 0.69,
+  "a_s": 0.29,
+  "c_s": 0.36,
+  "total_s": 1.84,
+  "end_taipei": "2026-12-18 01:19:26 CST"
  },
  "readings_applied": {
   "b": {
@@ -491,7 +491,9 @@
   "(c) the differences R(M4) - R(motion) and R(M7) - R(motion) are listed for both motion scores (-m_path main, -m_last5 sensitivity); 10.5 names them for 'the motion score' without saying which.",
   "(c) the anchors were checked for Own, Peer, PeerIncl and R of M4, M6, M7, STAC-Single and SAFE-LSTM (10.5 requires M4, STAC-Single and R(M7)); the rows of M6, M7 and SAFE-LSTM are recomputed values equal to A/contrasts.csv.",
   "(d) X is printed with the rounding of the other intervals (points with one decimal); for the two phase-1 primaries the 97.5% bound is checked against the note column of the official table at its three printed decimals.",
-  "Process: before the full run, the --small trial (100 resamples; anchors computed but not enforced; scratch output) printed the (b) reading summary of its 100-resample statistics to the server log, i.e. some new statistics were seen before the full anchor check. In that trial every anchor point estimate already matched (only interval bounds differed, as expected with 100 resamples). No definition, threshold, set or rule was changed afterwards; the print was removed (commit a45d4ec) and the full run checked every anchor before computing the new statistics."
+  "Process: before the full run, the --small trial (100 resamples; anchors computed but not enforced; scratch output) printed the (b) reading summary of its 100-resample statistics to the server log, i.e. some new statistics were seen before the full anchor check. In that trial every anchor point estimate already matched (only interval bounds differed, as expected with 100 resamples). No definition, threshold, set or rule was changed afterwards; the print was removed (commit a45d4ec) and the full run checked every anchor before computing the new statistics.",
+  "Report macros: the macro file of 10.7 (docs/report/v3_progress_numbers.tex) is not produced by this script; it is generated from progress_table.csv in the report step that follows (this step does not change docs/report/).",
+  "(d) bounds_rows also has a branch for a source row with lo95 > 0 (marked not included: the interval excludes 0), a case 10.6 does not mention; none of the seven candidates triggers it."
  ],
  "commands": [
   "source <mirror>/complementarity/env.sh",
