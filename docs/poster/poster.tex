@@ -1,4 +1,5 @@
 % Conference-style poster, A0 portrait. Build: tectonic poster.tex
+% Numbers of the v3 tables are printed through the macros of v3_numbers.tex (machine-written; do not edit).
 \documentclass{article}
 \usepackage[paperwidth=841mm,paperheight=1189mm,margin=22mm]{geometry}
 \usepackage{fontspec}
@@ -7,6 +8,8 @@
 \usepackage{xcolor,graphicx,booktabs,array,enumitem,pifont}
 \usepackage{unicode-math}
 \setmathfont{latinmodern-math.otf}
+% digits, signs and the decimal point of the number macros (math mode) in the text font
+\setmathfont{texgyreheros-regular.otf}[range={up/num,"2B,"2212,"2E,"2C}]
 \usepackage[most]{tcolorbox}
 % authors' names: subset of Noto Sans CJK TC (SIL OFL 1.1), see fonts/README.md
 \newfontfamily\cjk{NotoSansCJKtc-Regular-subset.otf}[Path=fonts/]
@@ -25,6 +28,7 @@
 \renewcommand{\small}{\fontsize{22}{28}\selectfont}
 \newcommand{\pio}{$\pi_0$}
 \newcommand{\pioh}{$\pi_{0.5}$}
+\newcommand{\piof}{$\pi_0$-FAST}
 \newcommand{\hl}[1]{\textbf{\color{accent}#1}}
 \newcommand{\stat}[2]{%
   \begin{minipage}[t]{\linewidth}\centering
@@ -35,7 +39,14 @@
 \renewcommand{\arraystretch}{1.15}
 \newcommand{\subhead}[1]{{\fontsize{30}{36}\selectfont\bfseries\color{accent}#1\par}\vspace{2mm}}
 \newcommand{\verdict}[1]{\tcbox[on line,colback=warm,colframe=warm,coltext=white,boxrule=0mm,arc=2mm,left=2mm,right=2mm,top=0.5mm,bottom=0.5mm]{\bfseries #1}}
+\newcommand{\status}[1]{\tcbox[on line,colback=muted,colframe=muted,coltext=white,boxrule=0mm,arc=2mm,left=2mm,right=2mm,top=0.5mm,bottom=0.5mm]{\bfseries #1}}
 \newcommand{\ci}[2]{{\small[#1, #2]}}
+\newcommand{\figcap}[1]{{\fontsize{22}{27}\selectfont\color{muted}#1\par}}
+\input{v3_numbers}
+% \Vt{id}: the value of \V{id} set as text (for the bold \stat numbers): the $ of the macro are dropped and a leading - becomes a minus sign
+\def\VstripA#1$#2$#3\relax{#1#2}
+\def\Vsign#1#2\relax{\ifx-#1−#2\else#1#2\fi}
+\def\Vt#1{\edef\Vtmp{\V{#1}}\edef\Vtmp{\expandafter\VstripA\Vtmp$$\relax}\expandafter\Vsign\Vtmp\relax}
 
 \tcbset{
   sec/.style={enhanced,colback=white,colframe=rule,boxrule=0.8mm,arc=4mm,
@@ -45,6 +56,8 @@
   newsec/.style={sec,colframe=accent,boxrule=1.6mm},
   sub/.style={enhanced,colback=accentsoft,colframe=accentsoft,arc=3mm,boxrule=0mm,
     left=6mm,right=6mm,top=4mm,bottom=4mm,before skip=2mm,after skip=2mm},
+  warnbox/.style={enhanced,colback=warm!8,colframe=warm,arc=3mm,boxrule=0.8mm,
+    left=6mm,right=6mm,top=3mm,bottom=3mm,before skip=2mm,after skip=2mm},
   plain/.style={enhanced,colback=accentsoft,colframe=accentsoft,arc=4mm,boxrule=0mm,
     left=9mm,right=9mm,top=7mm,bottom=7mm}
 }
@@ -56,238 +69,158 @@
 ]
 
 %---------------------------------------------------------------- title
-\posterbox[enhanced,colback=accent,colframe=accent,arc=4mm,boxrule=0mm,left=14mm,right=14mm,top=8mm,bottom=8mm,valign=center]
+\posterbox[enhanced,colback=accent,colframe=accent,arc=4mm,boxrule=0mm,left=14mm,right=14mm,top=7mm,bottom=7mm,valign=center]
   {name=title,column=1,span=6,row=1,rowspan=4}{%
-  {\fontsize{80}{92}\selectfont\bfseries\color{white}Revisiting ActProbe: What Do Early Failure\\[2mm] Detectors for Robot Policies Actually Measure?\par}
-  \vspace{9mm}
+  {\fontsize{64}{74}\selectfont\bfseries\color{white}What Do Multimodal Robot Failure Detectors Actually Learn?\par}
+  \vspace{4mm}
+  {\fontsize{44}{52}\selectfont\color{white}Disentangling Task Priors, Scene Difficulty, and Visual Evidence\par}
+  \vspace{6mm}
   {\fontsize{34}{40}\selectfont\color{white}{\cjk 林冠辰}\quad·\quad{\cjk 邱品諺}\quad·\quad{\cjk 蔡承恩}\quad·\quad Course Final Project, 2026\par}
 }
 
-%---------------------------------------------------------------- stat tiles
-\posterbox[plain,valign=center]{name=tiles,column=1,span=6,row=5,rowspan=3}{%
-  \begin{minipage}[t]{0.185\linewidth}\stat{84–97\,\%}{of the failure--success pairs in the pooled metric compare \textbf{different tasks}}\end{minipage}\hfill
-  \begin{minipage}[t]{0.185\linewidth}\stat{≤\,3.6 pts}{gap between a \textbf{per-task lookup table} and ActProbe in 4 of 5 settings}\end{minipage}\hfill
-  \begin{minipage}[t]{0.20\linewidth}\stat{+9.2 → −0.0}{ActProbe's lead over a training-free score: pooled → \textbf{same task}}\end{minipage}\hfill
-  \begin{minipage}[t]{0.185\linewidth}\stat{≈ half}{of the early same-task signal is the \textbf{difficulty of the scene} (46--59\,\%)}\end{minipage}\hfill
-  \begin{minipage}[t]{0.20\linewidth}\stat{+1.2 / +1.9}{upper 95\,\% bounds of the first-quarter gain from \textbf{fusion} / \textbf{continued vision} (LSTM)}\end{minipage}
-}
-
-%---------------------------------------------------------------- 1 background
-\posterbox[title={1\quad Problem: one pooled number mixes three things}]
-  {name=bg,column=1,span=3,row=8,rowspan=10}{\body
-  \textbf{ActProbe} (arXiv:2606.08508) detects failures of a robot policy from its action chunks: the consistency error between consecutive chunks and the chunk magnitude, fed to a task-conditioned LSTM-MLP. Like SAFE and later work, it reports \textbf{one ROC-AUC pooled over all tasks}.
-  \vspace{2mm}
-
-  \centering\includegraphics[width=0.66\linewidth]{fig/fig15_levels_schematic.pdf}\par
-  \raggedright\vspace{1mm}
-  \begin{itemize}
-    \item Tasks differ widely in failure rate (0--94\,\%). A score that only knows ``this task is hard'' ranks most pairs correctly.
-    \item Only \hl{level 2} needs a runtime monitor. We measure it with a \hl{same-task metric}: same-task pairs, rollouts still running.
-    \item \textbf{Reproduction:} released checkpoints match the published table within 0.9 points.
-  \end{itemize}
-}
-
-%---------------------------------------------------------------- 2 audit
-\posterbox[top=5mm,bottom=5mm,title={2\quad Audit: the pooled metric is mostly the task prior}]
-  {name=audit,column=4,span=3,row=8,rowspan=6}{\body
-  \begin{minipage}[t]{0.44\linewidth}\vspace{0pt}\centering
-  \includegraphics[width=\linewidth]{fig/fig2_pooled_vs_runlevel.pdf}
+%---------------------------------------------------------------- the question
+\posterbox[plain,valign=center,top=5mm,bottom=5mm]{name=question,column=1,span=6,row=5,rowspan=4}{\body
+  \begin{minipage}[c]{0.50\linewidth}\raggedright
+  {\fontsize{34}{40}\selectfont\bfseries\color{accent}The question\par}\vspace{2mm}
+  A failure monitor gives a robot run a high risk score. Three things can be behind it: the \textbf{task} (some tasks fail often), the \textbf{initial scene} (this start is hard), or \textbf{this run} (what happens while it executes). \textbf{Replicated scenes} separate the last two: the same simulator start, run several times with different noise seeds. SmolVLA on LIBERO-10: 2{,}750 runs from 500 initial states (5 or 6 each), 902 failures. AUROC in points (× 100; 50 = chance).\par
   \end{minipage}\hfill
-  \begin{minipage}[t]{0.543\linewidth}\vspace{0pt}\raggedright
-  \begin{itemize}[topsep=0mm]
-    \item A \hl{lookup table} of per-task failure rates never sees a rollout, yet scores 69--83.
-    \item At its \textbf{first policy call}, before any action is executed, ActProbe already has 65--98\,\% of its above-chance pooled score.
-    \item Same task: ActProbe scores 58--70 and is ahead of training-free \textbf{STAC-Single} in only 3 of 9 cells.
-  \end{itemize}
-  \vspace{2mm}
-  {\small\color{muted}Left, filled: paper metric (pooled). Open: same-task metric. ActProbe's released data.\par}
+  \begin{minipage}[c]{0.47\linewidth}\raggedright
+  {\fontsize{26}{31}\selectfont\bfseries\color{accent}Observation to explain (SmolVLA, mid-episode, within a scene)\par}\vspace{3mm}
+  \begin{minipage}[t]{0.48\linewidth}\stat{\Vt{N-A-25-wi-M7mM4}}{full multimodal \textbf{M7 − M4} with natural input \ci{\Vlo{N-A-25-wi-M7mM4}}{\Vhi{N-A-25-wi-M7mM4}}: M7 is not above M4}\end{minipage}\hfill
+  \begin{minipage}[t]{0.48\linewidth}\stat{\Vt{N-G-swap-25}}{M7 given the frames of \textbf{another run} of the same start \ci{\Vlo{N-G-swap-25}}{\Vhi{N-G-swap-25}}}\end{minipage}\par\vspace{3mm}
+  \textbf{A monitor that is sensitive to images is not thereby a better judge because of images.}\par
   \end{minipage}
 }
 
-%---------------------------------------------------------------- 3 SAFE + alarms
-\posterbox[title={3\quad The same holds for SAFE, and alarms flag hard tasks}]
-  {name=safe,column=1,span=3,row=18,rowspan=6}{\body
-  \begin{minipage}[t]{0.483\linewidth}\vspace{0pt}
-  {\fontsize{22}{27}\selectfont
-  \begin{tabular}{@{}l@{\hspace{3mm}}c@{\hspace{3mm}}c@{}}
-    \toprule
-    Detector & SAFE's metric & Same-task \\
-    \midrule
-    Lookup table & 84.6 & 50 \\
-    STAC-Single (no training) & 83.7 & 81.6 \\
-    \textbf{Lookup + STAC-Single} & \textbf{91.3} & 81.6 \\
-    SAFE-LSTM & 92.7 & 82.6 \\
-    SAFE-MLP & 90.1 & 72.2 \\
-    \bottomrule
-  \end{tabular}\par\vspace{2mm}
-  \raggedright\color{muted}SAFE's own rollouts, splits and metric code (seen tasks, AUROC $\times$ 100).\par}
-  \end{minipage}\hfill
-  \begin{minipage}[t]{0.505\linewidth}\vspace{0pt}\raggedright
-  \begin{itemize}[topsep=0mm,itemsep=1mm]
-    \item SAFE-LSTM leads STAC-Single by 9.0 pooled, \hl{1.0 same-task}.
-    \item One conformal threshold stops \hl{40--61\,\% of the successes} in the hardest third of tasks (92--100\,\% for the hardest task).
-    \item No detector at all (refuse hard tasks + timer) saves 26--61\,\% of failing-attempt time; a detector adds 0--10 points.
-  \end{itemize}
-  \end{minipage}
-}
-
-%---------------------------------------------------------------- 4 scenes
-\posterbox[title={4\quad Replicated scenes: the scene decides a lot}]
-  {name=scene,column=4,span=3,row=14,rowspan=8}{\body
-  15{,}500 own rollouts (SmolVLA, \pioh, \pio{} on LIBERO), several noise seeds from the \textbf{same simulator state}.
-  \vspace{1mm}
-
-  \centering\includegraphics[width=0.575\linewidth]{fig/fig18_scene_sensitivity.pdf}\par
-  \raggedright
-  \begin{itemize}[topsep=1mm,itemsep=1mm]
-    \item Inside one scene, STAC-Single drops \hl{70.9 → 60.7} (first quarter); no learned probe beats it there.
-    \item Outcomes of one scene correlate at 0.48; 1--4 earlier rollouts predict at 74--85, above every detector.
-    \item Moving objects by 0.1\,mm flips 16\,\% of single outcomes.
-  \end{itemize}
-}
-
-%---------------------------------------------------------------- 5 LEVELS
-\posterbox[title={5\quad LEVELS: keep prior, evidence and alarm apart}]
-  {name=levels,column=1,span=3,row=24,rowspan=7}{\body
-  \begin{minipage}[t]{0.405\linewidth}\vspace{0pt}\raggedright
-  \begin{itemize}[topsep=0mm,itemsep=1mm]
-    \item \textbf{Prior:} shrunk per-task failure rate; unseen tasks: neighbours in instruction space.
-    \item \textbf{Evidence:} training-free chunk error + boosted trees on integrated statistics, shrunk to the training-free score.
-    \item \textbf{Alarm:} per-task thresholds; gate + timer + alarm chosen jointly.
-  \end{itemize}
-  \end{minipage}\hfill
-  \begin{minipage}[t]{0.575\linewidth}\vspace{0pt}
-  {\fontsize{22}{27}\selectfont
-  \begin{tabular}{@{}l@{\hspace{3mm}}c@{\hspace{3mm}}c@{\hspace{3mm}}l@{}}
-    \toprule
-    ActProbe's data & LEVELS & ActProbe & Diff.\ [tasks] \\
-    \midrule
-    Pooled, paper's partitions & 76.6 & 74.7 & +1.9 [−1.0, +5.0] \\
-    Pooled, 5-fold CV (seen) & 82.4 & 79.0 & +3.3 [+2.3, +5.1] \\
-    Same-task, CV (seen) & 70.7 & 64.4 & +6.3 [+3.2, +9.9] \\
-    False-alarm spread & 12.9 & 30.3 & ratio 0.42 \\
-    \bottomrule
-  \end{tabular}}
-  \begin{itemize}[topsep=2mm]
-    \item \textcolor{good}{\textbf{More even, slightly better}} than ActProbe.
-  \end{itemize}
-  \end{minipage}
+%---------------------------------------------------------------- RQ1
+\posterbox[title={RQ1\quad Which pairs are compared changes the ranking}]
+  {name=rq1,column=1,span=3,row=9,rowspan=16.5}{\body\raggedright
+  \piof, SAFE's released LIBERO-10 rollouts and 3 splits. \textbf{Pooled}: all failure--success pairs; \textbf{same-task}: both runs of one task.\par\vspace{2mm}
+  \begin{minipage}[t]{0.47\linewidth}\stat{+9.2 → −0.0}{ActProbe's lead over a training-free score: pooled → same task (earlier audit)}\end{minipage}\hfill
+  \begin{minipage}[t]{0.47\linewidth}\stat{\Vt{S-UNS-POOL-MEAN} → \Vt{S-UNS-SAME-MEAN}}{Δ = SAFE-LSTM − STAC-Single, unseen tasks: pooled → same task}\end{minipage}\par\vspace{3mm}
+  \centering\includegraphics[width=\linewidth]{fig/fig_v3_safe.pdf}\par\vspace{1mm}
+  \raggedright\figcap{(a) seen, (b) unseen tasks: Δ per SAFE split and mean, 95\,\% intervals (rollouts resampled, tasks fixed). Pooled / same-task pairs of splits 0, 1, 2: seen \Vnp{S-SEEN-POOL-S0} / \Vnp{S-SEEN-SAME-S0}, \Vnp{S-SEEN-POOL-S1} / \Vnp{S-SEEN-SAME-S1}, \Vnp{S-SEEN-POOL-S2} / \Vnp{S-SEEN-SAME-S2}; unseen \Vnp{S-UNS-POOL-S0} / \Vnp{S-UNS-SAME-S0}, \Vnp{S-UNS-POOL-S1} / \Vnp{S-UNS-SAME-S1}, \Vnp{S-UNS-POOL-S2} / \Vnp{S-UNS-SAME-S2}. (c) tasks behind the unseen same-task pairs.}
   \begin{itemize}[itemsep=1mm]
-    \item \textcolor{warm}{\textbf{Not established above the training-free score}} (+0.5 on own rollouts); 15 directions tried.
-    \item On SAFE's benchmark: tie on seen tasks; +5.3 {\small[−2.7, +18.0]} on unseen tasks.
-    \item ``Rehearsal'' in a simulator twin: +9.2 in an exact twin, −1.5 at 3\,mm. Fails its registered test.
+    \item The negative unseen same-task Δ comes mostly from \textbf{one task}: SAFE task 5 is \V{S-UNS-T5-SHARE-S1} of the same-task pairs of split 1; left out of every split, Δ is \V{S-UNS-SAME-LOTO-T5} (point estimate only). The data cannot say why.
+    \item \textbf{Two intervals, two questions.} Rollouts resampled, tasks fixed: \Vci{S-UNS-SAME-MEAN}, negative. Tasks resampled too (not pre-specified, descriptive): \Vci{S-UNS-SAME-MEAN-TASKBOOT}, contains zero.
+    \item Δ\textsubscript{pool} = $w$\,Δ\textsubscript{same} + (1 − $w$)\,Δ\textsubscript{cross} ($w$: share of same-task pairs) is an accounting identity, not a causal share of a task prior.
   \end{itemize}
+  \figcap{Our STAC-Single \V{S-STAC-RAW-UNS} vs SAFE's published \V{S-STAC-PAPER-UNS} (unseen, pooled): SAFE's table reports the running-mean variant (\V{S-STAC-RMEAN-UNS}). Nothing here concerns SAFE's real-robot or alarm-time results.}
+  \vspace{2mm}
+  \verdict{ranking is sensitive to the pairing}\ \status{exploratory}\par\vspace{1mm}
+  In this project's reproduction, the ranking of SAFE-LSTM and STAC-Single is sensitive to the pairing.
 }
 
-%---------------------------------------------------------------- 6 WAM
-\posterbox[title={6\quad ActProbe on world-action models}]
-  {name=wam,column=4,span=3,row=22,rowspan=9}{\body
-  \begin{minipage}[t]{0.70\linewidth}\vspace{0pt}
-  {\fontsize{22}{26}\selectfont
-  \begin{tabular}{@{}l@{\hspace{4mm}}c@{\hspace{4mm}}c@{\hspace{4mm}}c@{\hspace{4mm}}c@{}}
-    \toprule
-    & \pio & SmolVLA & \textbf{Cosmos3-} & Light- \\
-    & (VLA) & (VLA) & \textbf{Edge (WAM)} & WAM \\
-    \midrule
-    Failures / 500 & 134 & 152 & \textbf{32} & 50 \\
-    ActProbe, pooled & 84.1 & 81.9 & \textbf{79.0} & 82.8 \\
-    Lookup table & 80.4 & 73.8 & \textbf{65.7} & 70.5 \\
-    ActProbe, same-task & 65.1 & 72.9 & \textbf{70.2} & 68.1 \\
-    STAC, same-task & 66.1 & 72.0 & \textbf{69.9} & 36.4 \\
-    Shipped \pio{} probe & -- & 62.1 & \textbf{50.9} & 48.4 \\
-    \bottomrule
-  \end{tabular}\par\vspace{2mm}
-  {\raggedright\color{muted}LIBERO-10, 500 scenes per arm, same pipeline; AUROC $\times$ 100. Right: transfer between policies (same-task AUROC).\par}}
-  \end{minipage}\hfill
-  \begin{minipage}[t]{0.28\linewidth}\vspace{0pt}
-  \includegraphics[width=\linewidth]{fig/F8_transfer_left.png}
-  \end{minipage}
-  \vspace{1mm}
-  \begin{itemize}
-    \item \textbf{Released setting:} no chunk overlap, 14 failures in 500. Nothing to measure.
-    \item \textbf{Re-planned every 8 steps:} Cosmos3-Edge looks like a VLA (70.2 vs STAC 69.9).
-    \item The \hl{detector shipped with the paper does not transfer}: chance on other policies; its pooled score is \pio's task prior.
-    \item Light-WAM: consistency signal \textbf{reversed} (failures stall).
-  \end{itemize}
-}
-
-%---------------------------------------------------------------- 7 complementarity
-\posterbox[newsec,title={7\quad Do other signals complement the action stream?}]
-  {name=comp,column=1,span=3,row=31,rowspan=14}{\body
-  \raggedright\textbf{Question:} does a second detector, or a monitor that keeps looking at the images, add \hl{δ = 3 points} or more of same-scene AUROC? SmolVLA, LIBERO-10, 6 seeds per scene; failing vs successful replicate of a scene; \textbf{first quarter} ($c = 13$ calls; 1{,}190 pairs, 188 scenes), mid-episode ($c = 25$; 815 pairs).
-  \vspace{3mm}
-
-  \begin{minipage}[t]{0.32\linewidth}\vspace{0pt}\centering
-  \includegraphics[width=\linewidth]{fig/fig_deltas.pdf}\par\vspace{1mm}
-  {\small\color{muted}\raggedright Points; 95\,\% intervals over scenes within task; band: ±δ; {\color{accent}\ding{72}} primary.\par}
-  \end{minipage}\hfill
-  \begin{minipage}[t]{0.645\linewidth}\vspace{0pt}\raggedright
-  \subhead{Fusion: STAC-Single + SAFE-LSTM}
-  \begin{itemize}[topsep=0mm]
-    \item They \hl{disagree on 38.6\,\%} of pairs (two SAFE-LSTM seeds: 29.4\,\%), but their errors are positively correlated (φ = 0.20 \ci{0.14}{0.26}).
-    \item \textbf{ΔFusion} (percentile mean − STAC-Single) = −0.6 \ci{−2.6}{+1.2}: \verdict{gain is limited (below δ)}. Mid-episode: +1.6 \ci{−0.2}{+3.3}, not enough evidence.
-  \end{itemize}
-  \vspace{2mm}
-  \subhead{Continued vision: M6 vs M7}
-  \begin{itemize}[topsep=0mm]
-    \item LSTM on actions, proprioception and frozen DINOv3 features of the first frame (\textbf{M6}) or also the current one (\textbf{M7}).
-  \end{itemize}
-  \end{minipage}
-  \begin{itemize}
-    \item \textbf{ΔVision} (M7 − M6) = −1.9 \ci{−5.8}{+1.9}: \verdict{gain is limited (below δ)}, for the pre-registered LSTM in the first quarter only; a stricter reading gives ``not judged''. Neither reading supports an improvement.
-    \item With \textbf{shuffled labels}, M7 − M6 = −1.8 \ci{−5.3}{+1.7}, as large as ΔVision: possibly a label-free offset of the running max (seen after the results).
-    \item Swapping M7's images for another replicate's: −11.8 \ci{−16.3}{−7.3} at mid-episode, −2.1 \ci{−5.3}{+1.2} in the first quarter. Per 25 calls (RTX 3090): M6 \hl{14.1\,ms}, M7 \hl{233.7\,ms}.
-  \end{itemize}
-  \vspace{2mm}
-
-  \begin{tcolorbox}[sub,halign=center]
-  {\fontsize{26}{31}\selectfont\bfseries\color{accent}Detectors do err on different rollouts, but neither fusing a hidden-state detector with the training-free action score nor feeding the monitor continued vision gave a gain of 3 points or more within a scene in the first quarter of an episode; at mid-episode both questions stay open.\par}
-  \end{tcolorbox}
-}
-
-%---------------------------------------------------------------- 8 phase-2 follow-up (exploratory)
-\posterbox[newsec,top=5mm,bottom=5mm,title={8\quad Exploratory follow-up: what does vision add?}]
-  {name=vis,column=4,span=3,row=31,rowspan=14}{\body\raggedright
-  \begin{minipage}[t]{0.52\linewidth}\vspace{0pt}\raggedright
-  \textbf{Question:} a monitor already reads actions and proprioception (\textbf{M4}): what does the first image add (\textbf{M6}), and what do later images add (\textbf{M7})? Rules fixed in a dated addendum before the numbers; same rollouts as section 7 (\textbf{not an independent validation}).\par\vspace{2mm}
-  {\small\color{muted}SmolVLA, LIBERO-10; M4 = actions + proprioception, M6 = + first image, M7 = + current images; running max over calls, mean of 3 training seeds. Cutoffs and within- and cross-scene pairs~/ scenes as in the panel titles; same-task pairs (within + cross) 27{,}252~/~480 at $c = 13$, 16{,}528~/~376 at $c = 25$. 95\,\% bootstrap over scenes within task; band ±δ.\par}
-  \end{minipage}\hfill
-  \begin{minipage}[t]{0.465\linewidth}\vspace{0pt}
-  \includegraphics[width=\linewidth]{fig/fig_p2_pairing_poster.pdf}
-  \end{minipage}
-  \vspace{2mm}
-
+%---------------------------------------------------------------- RQ2
+\posterbox[title={RQ2\quad What carries over to another run of the same start?}]
+  {name=rq2,column=4,span=3,row=9,rowspan=16.5}{\body\raggedright
   \begin{itemize}[topsep=0mm,itemsep=1mm]
-    \item \textbf{First image}, M6 − M4, within a scene: +0.1 \ci{−3.2}{+3.3} ($c = 13$), −6.4 \ci{−10.6}{−2.1} ($c = 25$); across scenes −7.0 \ci{−12.3}{−1.6}, −10.8 \ci{−16.3}{−5.2}. It \hl{does not improve under any pairing}.
-    \item \textbf{Continued vision}, M7 − M6 at mid-episode (against the first-image monitor): +3.3 \ci{−1.1}{+7.5} within, +5.3 \ci{+1.8}{+9.4} across; M7 − M4: −3.1 \ci{−7.7}{+1.3} within, −5.5 \ci{−9.9}{−1.4} across.
-    \item \textbf{One fresh frame} at $c = 25$ (same weights): \textbf{ΔUpdate} \verdict{not judged: a control failed} +0.3 \ci{−1.3}{+2.0}. Shuffled labels still scored 59.6 \ci{55.5}{64.0} against 50; a post-hoc diagnosis (not pre-specified) found this excess needs no true labels. No reading supports an improvement.
-    \item \textbf{\pioh} (retrained on its own rollouts; 158 and 127 within-scene pairs at 130 and 250 steps): 5 of 6 differences in the SmolVLA direction, all intervals overlap, 1.6--2.4$\times$ wider (low power). First image at 250 steps: −18.8 \ci{−26.8}{−10.5}.
-    \item \textit{Descriptive, not pre-specified:} within a scene the failing replicate tends to have moved less by mid-episode: −(end-effector path length) 71.3, M4 69.6, STAC-Single 75.5.
-  \end{itemize}
-
-  \begin{tcolorbox}[sub,halign=center]
-  {\fontsize{26}{31}\selectfont\bfseries\color{accent}SmolVLA: the first image did not improve a monitor on actions and proprioception under any pairing; no image monitor was established above it (exploratory).\par}
+    \item \textbf{The scene inflates the same-task metric:} in one scene STAC-Single drops 70.9 → 60.7 (first quarter); about half of the early same-task signal is the difficulty of the scene (46--59\,\%).
+    \item \textbf{Monitors err on different runs} (STAC-Single and SAFE-LSTM disagree on 38.6\,\% of pairs), yet the pre-registered ΔFusion = \Vci{N-G-dfusion}: \verdict{gain is limited (below δ)}, first quarter, δ = 3 points.
+  \end{itemize}\vspace{2mm}
+  {\fontsize{30}{36}\selectfont\bfseries\color{accent}Analysis A: replace the score of a run\quad}\status{exploratory}\par\vspace{2mm}
+  SmolVLA; LSTM monitors \textbf{M4} = actions + proprioception, \textbf{M6} = + first image, \textbf{M7} = + current images; running max over the first $c$ policy calls ($c$ = 13: first quarter; 25: mid-episode).\par\vspace{1mm}
+  \centering\includegraphics[width=\linewidth]{fig/fig_v3_replacement.pdf}\par\vspace{1mm}
+  \raggedright\figcap{(a) one real pair (KITCHEN\_SCENE3, M4 seed 0, $c$ = 13); runs labelled by noise seed (ns); $\times$ failure, $\circ$ success, grey: excluded; $k$, $l$: other eligible runs of the two starts. (b, c) 95\,\% intervals.}
+  \begin{tcolorbox}[sub]
+  \textbf{Own}: AUROC of failure $i$ against success $j$ of one task from different initial states. \textbf{Peer}: the same with the scores of $i$ and $j$ replaced by those of other eligible runs of their initial states (mean over donor pairs). \textbf{R} = Own − Peer: the loss. \textbf{K} = R(M7) − R(M4).
   \end{tcolorbox}
+  \begin{itemize}[itemsep=1mm]
+    \item R(M4), R(M6), R(M7): \V{A-c13-R-M4}, \V{A-c13-R-M6}, \V{A-c13-R-M7} at $c$ = 13; \V{A-c25-R-M4}, \V{A-c25-R-M6}, \V{A-c25-R-M7} at $c$ = 25: all \textbf{positive}. Formal reading: only M6 at $c$ = 13 retains most of this cross-scene ordering; at $c$ = 25 the score of the run itself has value, but this \textbf{cannot be attributed to the extra images}.
+    \item \textbf{K is not a visual gain or loss.} K = \Vci{A-c13-K} at $c$ = 13, negative and near zero (described only; not ``M7 depends less on the run''); \Vci{A-c25-K} at $c$ = 25, cannot be distinguished from zero.
+    \item Other runs of a start share the scene and noise-seed structure: a positive R does not mean the monitor sees the failure.
+  \end{itemize}
 }
 
-%---------------------------------------------------------------- takeaways
-\posterbox[plain,valign=center]{name=take,column=1,span=3.6,row=45,rowspan=4}{\body
-  {\fontsize{36}{42}\selectfont\bfseries\color{accent}Recommendations for failure-detection evaluations\par}
-  \vspace{3mm}
-  \begin{enumerate}[leftmargin=1.3em,itemsep=1mm,topsep=0mm,label={\bfseries\color{accent}\arabic*.}]
-    \item Report a \textbf{per-task lookup table} next to every pooled number.
-    \item Report a \textbf{same-task metric} on rollouts still running, with task-level intervals.
-    \item Where rollouts can be generated, add \textbf{a few replicates per scene} and the within-scene part of the score.
-    \item When a modality is added to a monitor, a comparison with \textbf{the same model that sees the modality only at the first step}, and a \textbf{shuffled-label control}, scored exactly like the monitor; when tasks differ in failure rate, add a control whose labels never see the outcomes.
-  \end{enumerate}
+%---------------------------------------------------------------- RQ3
+\posterbox[newsec,title={RQ3\quad Can outcome cues in images become extra predictive value?}]
+  {name=rq3,column=1,span=6,below=rq1,rowspan=14}{\body\raggedright
+  \begin{minipage}[t]{0.565\linewidth}\vspace{0pt}\raggedright
+  \includegraphics[width=\linewidth]{fig/fig_v3_visual.pdf}\par\vspace{1mm}
+  \figcap{SmolVLA, LIBERO-10, within one initial state; $x$ / $y$ = pairs / scenes. (a) natural input: M6 − M4 = \textbf{first image}, M7 − M6 = \textbf{continued vision}, M7 − M4 = \textbf{total vision}; 10 tasks; grey band ±δ. (b) analysis B on M7, 9 tasks; † built with true outcomes, not deployable. (c) receiver--donor distance of actions and proprioception, pairs of (b). (d) D = Matched − Reversed; mechanism not judged at $c$ = 25 (see right); the ``all'' rows use the pairs of (b).}
+  \vspace{2mm}
+  \subhead{Natural input: do images help in use?}
+  \begin{itemize}[topsep=0mm,itemsep=1mm]
+    \item \textbf{Total vision}, M7 − M4 within a scene: \Vci{N-A-13-wi-M7mM4} at $c$ = 13, \Vci{N-A-25-wi-M7mM4} at $c$ = 25: \hl{not established at either cutoff}.
+    \item \textbf{Pre-registered} ΔVision (M7 − M6, first quarter, LSTM) = \Vci{N-G-dvision}: \verdict{gain is limited (below δ)}; a stricter reading: ``not judged''.
+    \item \textbf{Random swap} (pre-registered secondary), M7's current images from another run of the same start: \Vci{N-G-swap-25} at $c$ = 25, \Vci{N-G-swap-13} at $c$ = 13. After this result, $c$ = 25 was chosen as the focus of B.
+  \end{itemize}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.41\linewidth}\vspace{0pt}\raggedright
+  \subhead{Analysis B: outcome-controlled swap}
+  Starts with ≥\,2 failures and ≥\,2 successes. $F$, $S$: failure and success scored; $F'$, $S'$: another failure and success of the same start, the donors of the current images (calls 1 to $c$ − 1). \textbf{Matched}: $F$ sees $F'$, $S$ sees $S'$; \textbf{Reversed}: $F$ sees $S'$, $S$ sees $F'$; \textbf{Shared}: both see one donor. \textbf{D} = Matched − Reversed, pooled over pairs.\par
+  \begin{tcolorbox}[warnbox]
+  \verdict{mechanism not judged}\ \status{exploratory}\par\vspace{1mm}
+  By the rule fixed in advance the mechanism at $c$ = 25 is \textbf{not judged}: in the low-mismatch half the interval of D contains zero, and Reversed donors also mismatch more in actions and proprioception.
+  \end{tcolorbox}
+  {\fontsize{22}{26.5}\selectfont
+  \begin{tabular}{@{}l@{\hspace{4mm}}l@{}}
+    \toprule
+    $c$ = 25 (\Vnp{B-c25-D} pairs / \Vns{B-c25-D} scenes) & M7 \\
+    \midrule
+    Original (natural input) & \Vci{B-c25-ORIG} \\
+    Matched† & \Vci{B-c25-MATCH} \\
+    Reversed† & \Vci{B-c25-REV} \\
+    Shared† & \Vci{B-c25-SHARED} \\
+    D, all pairs & \Vci{B-c25-D} \\
+    D, low-mismatch half (\Vnp{B-c25-LOWMIS-D} / \Vns{B-c25-LOWMIS-D}) & \Vci{B-c25-LOWMIS-D} \\
+    Action distance, Rev.\ − Matched & \Vci{B-c25-MIS-A-DIFF} \\
+    Propriocep.\ distance, Rev.\ − Matched & \Vci{B-c25-MIS-P-DIFF} \\
+    \bottomrule
+  \end{tabular}\par}
+  \vspace{2mm}
+  $c$ = 13: D = \Vci{B-c13-D}, low half \Vci{B-c13-LOWMIS-D} (both intervals contain zero).
+  \begin{itemize}[itemsep=1mm]
+    \item † Built with the \textbf{true outcomes}: an artificial contrast, not deployable; no monitor reaches these AUROCs; no causal claim. Original − Matched \Vci{B-c25-OmM}: indistinguishable from zero.
+    \item Per pair at $c$ = 25 (not pre-specified): \V{B-c25-D-NPAIRS-POS} positive, \V{B-c25-D-NPAIRS-ZERO} zero, \V{B-c25-D-NPAIRS-NEG} negative.
+    \item \textbf{\pioh} (\Vnp{N-F-26-M7mM4} / \Vnp{N-F-50-M7mM4} pairs): 5 of 6 natural-input differences in the SmolVLA direction, low power. B is impossible (\V{P-PI05-MAXREP} runs per start).
+  \end{itemize}
+  \end{minipage}
 }
 
-\posterbox[plain,valign=center,top=5mm,bottom=5mm]{name=code,column*=6,span=2.4,row=45,rowspan=4}{\body
-  {\fontsize{36}{42}\selectfont\bfseries\color{accent}Code and limits\par}
-  \vspace{1mm}
-  {\fontsize{22}{27}\selectfont
-  \textbf{Code:} \texttt{github.com/gclinian/actprobe-revisited}\par\vspace{2mm}
-  Simulation only (LIBERO); one audited preprint + one SAFE setting; one world-action model with 32 failures. Experiments were run with AI research agents under the authors' direction; predictions were registered before results. The analysis plan of section 7 was fixed before its results; one reading of its robustness check was recorded afterwards, and both readings are shown. Section 8 is exploratory (planned analyses fixed before its numbers; later additions marked); one control failed and is reported.\par}
+%---------------------------------------------------------------- A and B together
+\posterbox[top=5mm,bottom=4mm,title={Reading A and B together}]
+  {name=ab,column=1,span=6,below=rq3,rowspan=4.5}{\body\raggedright
+  {\fontsize{22}{26.5}\selectfont
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}@{\hspace{4mm}}>{\raggedright\arraybackslash}p{0.17\linewidth}@{\hspace{4mm}}>{\raggedright\arraybackslash}p{0.33\linewidth}@{\hspace{4mm}}>{\raggedright\arraybackslash}p{0.2\linewidth}@{}}
+    \toprule
+    \textbf{Question} & \textbf{Right comparison} & \textbf{Result} & \textbf{Limit} \\
+    \midrule
+    Does replacing a run's score lose ordering? & A: R = Own − Peer & positive for M4, M6, M7 at both cutoffs & may come from any input \\
+    Does the image monitor depend more on the run? & A: K = R(M7) − R(M4) & $c$ = 13 negative, near zero; $c$ = 25 indistinguishable from zero & may reflect a lower Peer of M7 \\
+    Does the donor frames' outcome change the ordering? & B: D = Matched − Reversed & $c$ = 25: mechanism not judged; pooled D positive (artificial) & read with the mismatch check \\
+    Do images help in use? & natural-input M7 − M4 & not established at either cutoff & not replaced by K, D or a swap \\
+    \bottomrule
+  \end{tabular}\par}
+  \vspace{2mm}
+  \textbf{Different populations:} A, cross-scene pairs of one task (one-outcome scenes included); B, starts with ≥\,2 failures and ≥\,2 successes. \hl{Never add or subtract them} or turn them into percentages of information.
+}
+
+%---------------------------------------------------------------- bottom band
+\posterbox[plain,top=6mm,bottom=6mm]{name=status,column=1,span=2,below=ab,rowspan=5}{\fontsize{22}{26.5}\selectfont\color{ink}\raggedright
+  {\fontsize{32}{38}\selectfont\bfseries\color{accent}Status and limits\par}\vspace{1mm}
+  \textbf{Pre-registered} (phase 1): ΔFusion, ΔVision (first quarter, δ = 3 points); random swap as secondary. \textbf{Exploratory}, fixed before their numbers in a dated addendum (vision by pairing; one-update comparison, not judged as a control failed; \pioh, low power) or in the v3 specification (RQ1 decomposition, A, B). v3 re-uses the same rollouts and came after the earlier results: \textbf{not an independent validation}. Simulation only; one policy for RQ2 and RQ3; the label is the final outcome, so nothing is said about when a failure happens. Run with AI research agents under the authors' direction.\par
+}
+
+\posterbox[plain,top=6mm,bottom=6mm]{name=also,column=3,span=2,below=ab,rowspan=5}{\fontsize{22}{26.5}\selectfont\color{ink}\raggedright
+  {\fontsize{32}{38}\selectfont\bfseries\color{accent}Also in this project\par}\vspace{1mm}
+  \begin{itemize}[topsep=0mm,itemsep=0.5mm]
+    \item \textbf{ActProbe reproduced} within 0.9 points; at its first policy call it already has 65--98\,\% of its above-chance pooled score.
+    \item \textbf{Lookup table} of per-task failure rates: 69--83, ≤\,3.6 points from ActProbe in 4 of 5 settings.
+    \item \textbf{LEVELS}: more even and slightly better than ActProbe; not established above the training-free score.
+    \item \textbf{World-action models}: re-planned every 8 steps, Cosmos3-Edge looks like a VLA (70.2 vs STAC 69.9); ActProbe's shipped detector does not transfer.
+  \end{itemize}
+}
+
+\posterbox[plain,top=6mm,bottom=6mm]{name=take,column=5,span=2,below=ab,rowspan=5}{\fontsize{22}{26.5}\selectfont\color{ink}\raggedright
+  {\fontsize{32}{38}\selectfont\bfseries\color{accent}Recommendations\par}\vspace{1mm}
+  \begin{enumerate}[leftmargin=1.3em,itemsep=0mm,topsep=0mm,label={\bfseries\color{accent}\arabic*.}]
+    \item A \textbf{per-task lookup table} next to every pooled number.
+    \item A \textbf{same-task metric} on running rollouts, task-level intervals.
+    \item Where possible, \textbf{a few replicates per scene} and the within-scene part of the score.
+    \item For an added modality, \textbf{the same model seeing it only at the first step} and a \textbf{shuffled-label control}.
+  \end{enumerate}\vspace{1mm}
+  \textbf{Code:} \texttt{github.com/gclinian/actprobe-revisited}\par
 }
 
 \end{tcbposter}
