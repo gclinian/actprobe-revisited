@@ -726,7 +726,7 @@ def build_table(pm: pd.DataFrame, bins: pd.DataFrame, cm: pd.DataFrame, bounds: 
 
 # ----------------------------------------------------------------------------------------------------------------
 def checks_md(out: Path, an: pd.DataFrame, sigc: list, cnts: dict, pm: pd.DataFrame, bins: pd.DataFrame,
-              ut: dict | None, small: bool) -> str:
+              ut: dict | None, small: bool, cm: pd.DataFrame | None = None) -> str:
     L = ["# v3 補充分析（第 10 節）的檢查紀錄", "",
          "地位：not pre-specified；在看過 v3 結果之後才提出；只作描述。本檔由 `complementarity/scripts/v3_progress.py` "
          "產生（單元測試由 `v3_progress_tests.py` 產生 `unit_tests.json`）。", ""]
@@ -761,7 +761,7 @@ def checks_md(out: Path, an: pd.DataFrame, sigc: list, cnts: dict, pm: pd.DataFr
             r = pm[(pm.c == c) & (pm.row_type == "auroc") & (pm.score == "M7") & (pm.set == st)].iloc[0]
             th = "" if not np.isfinite(r.threshold) else f"{r.threshold:.6g}"
             L.append(f"| {c} | {st} | {int(r.pairs)} | {int(r.scenes)} | {int(r.tasks)} | {th} |")
-    L += ["", "每個任務在各集合的配對數與場景數：", ""]
+    L += ["", "每個任務在各集合的配對數（各任務的場景數見 `progress_matched.csv` 中 row_type = task_count 的列）：", ""]
     for c in PR.CUTOFFS:
         t = pm[(pm.c == c) & (pm.row_type == "task_count")]
         piv = t.pivot(index="task", columns="set", values="pairs")[list(PR.SETS)]
@@ -772,7 +772,9 @@ def checks_md(out: Path, an: pd.DataFrame, sigc: list, cnts: dict, pm: pd.DataFr
     nd = pm[pm.row_type != "task_count"].n_drop
     L += ["## 5. 剔除的重抽", "",
           f"(b) 所有子集統計量中，子集在某次重抽沒有權重而剔除的次數：最多 {int(nd.max())} 次（共 {len(nd)} 列，"
-          f"{int((nd > 0).sum())} 列有剔除）。(c) 的剔除次數見 `a_motion_row.csv` 的 `n_drop`。", "",
+          f"{int((nd > 0).sum())} 列有剔除）。"
+          + ("" if cm is None else f"(c) 的 {len(cm)} 列中，剔除次數最多 {int(cm.n_drop.max())} 次（`a_motion_row.csv` 的 `n_drop`）。"),
+          "",
           "## 6. (a) 的 M6 對照與合併重現", ""]
     for c in PR.CUTOFFS:
         m6 = bins[(bins.c == c) & (bins.monitor == "M6")]
@@ -835,6 +837,11 @@ DEVIATIONS = [
     "M4, STAC-Single and R(M7)); the rows of M6, M7 and SAFE-LSTM are recomputed values equal to A/contrasts.csv.",
     "(d) X is printed with the rounding of the other intervals (points with one decimal); for the two phase-1 primaries "
     "the 97.5% bound is checked against the note column of the official table at its three printed decimals.",
+    "Process: before the full run, the --small trial (100 resamples; anchors computed but not enforced; scratch output) "
+    "printed the (b) reading summary of its 100-resample statistics to the server log, i.e. some new statistics were "
+    "seen before the full anchor check. In that trial every anchor point estimate already matched (only interval "
+    "bounds differed, as expected with 100 resamples). No definition, threshold, set or rule was changed afterwards; "
+    "the print was removed (commit a45d4ec) and the full run checked every anchor before computing the new statistics.",
 ]
 
 
@@ -904,7 +911,7 @@ def main():
     sig_tab.to_csv(cw / "v3" / f"progress_{LABEL_TMP}_sigma.csv", index=False) if not args.small else None
     utp = out / "unit_tests.json"
     ut = json.loads(utp.read_text()) if utp.exists() else None
-    (out / "checks.md").write_text(checks_md(out, an, sigc, cnts, pm, bins, ut, args.small))
+    (out / "checks.md").write_text(checks_md(out, an, sigc, cnts, pm, bins, ut, args.small, cm))
     timing["total_s"] = round(time.time() - t_all, 2)
     timing["end_taipei"] = taipei()
     (out / "manifest.json").write_text(json.dumps(manifest(out, args, timing, readings, DEVIATIONS), indent=1,
