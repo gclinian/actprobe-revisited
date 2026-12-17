@@ -4,13 +4,13 @@
  "spec": "docs/plan/PLAN_1223_V3.md sections 2 and 7",
  "versions": {
   "base_commit": "7d653bc",
-  "head_at_this_manifest": "610e5fdadff042a2dddf2f8e48897cdad3f94303",
+  "head_at_this_manifest": "37127de3d10706cd8ea205e28ec708909a69704d",
   "item_code_commits": {
    "Y1 foundation": "680ba83",
    "Y2 S": "680ba83 (first run: 0dc3d3e)",
    "Y3 A": "c392977",
    "Y4 B": "29e6ccf",
-   "Y5 summary": "610e5fd"
+   "Y5 summary": "37127de"
   },
   "commits_since_base": [
    {
@@ -228,6 +228,18 @@
    {
     "commit": "610e5fd",
     "subject": "v3 final-exam fixes (wording): B mechanism-not-judged before D, no Matched ~ Original equivalence; summary tables with points; figure 3 steps and B reading; S n_pairs and RMEAN selectors; NA note; audit status in the v3 index"
+   },
+   {
+    "commit": "3646a15",
+    "subject": "v3 summary rerun after final-exam fixes: S n_pairs and RMEAN selectors filled (values unchanged), figure 3 with environment steps and the B reading, manifest records the fixes"
+   },
+   {
+    "commit": "b98c165",
+    "subject": "Audit: v3 final examination round 2 (majors 1 and 3 and minors 2-7 fixed; numbers, fresh-clone rerun, 30-row trace and integrity pass; still open: STATUS.md row-1 overreach for A (major), STATUS ordering and 80.5, spec change log; 1 new minor on table-cell ordering)"
+   },
+   {
+    "commit": "37127de",
+    "subject": "v3 final-exam round-2 fix: 'mechanism not judged' before the pooled D in two table cells and the RQ3 index line; manifest entry"
    }
   ],
   "python": {
@@ -969,7 +981,7 @@
   "Y3 A (CPU)": "11.5 s",
   "Y4 B inference (the one GPU job)": "9.5 s on one GPU, peak GPU memory 960 MiB, float32, TF32 off (rq3_train.setup_torch), eval mode, score_lstm chunk 512, all test episodes of a fold per pass",
   "Y4 B analysis (CPU)": "3.0 s",
-  "Y5 this script (CPU)": "4.8 s wall, peak resident memory 198 MiB",
+  "Y5 this script (CPU)": "3.6 s wall, peak resident memory 196 MiB",
   "peak CPU memory of Y1-Y4": "not recorded by those items"
  },
  "run_times_asia_taipei": {
@@ -985,7 +997,7 @@
   },
   "Y3 A": "2026-12-17 16:43:41 to 2026-12-17 16:43:53",
   "Y4 B": "inference 2026-12-17 16:18:29 CST to 2026-12-17 16:18:39 CST; analysis 2026-12-17 16:32:47 CST to 2026-12-17 16:32:59 CST",
-  "Y5": "2026-12-17 18:29:51"
+  "Y5": "2026-12-17 18:37:54"
  },
  "deviations_from_specification": {
   "Y1": "acceptance threshold 1e-9 (stricter than 'rounding error'); comp.pairing does not check the failure's n_calls (no effect: all failures run 50 calls); see foundation.md section 8",
@@ -1045,6 +1057,12 @@
    "finding": "WORDING ERRORS (3 major): rq3_visual_swap.md called Matched and Original 'nearly the same' from a difference that cannot be distinguished (B-c25-OmM) and drew a conclusion from it; the B document stated D before 'mechanism not judged'; STATUS.md applied row 1 of the A table to all monitors (not this script's file); 9 minor (ordering of D in other documents, stale audit status, unlabelled task-level interval, no points in summary tables 2 and 3, figure 3 without environment steps and B reading, 20 S rows without pair counts, S-RMEAN selectors without the bootstrap part, empty cells of safe_by_task.csv, spec change log)",
    "fix": "wording corrected and 'mechanism not judged' placed before D; points added to the summary tables; figure 3 states 130 / 250 environment steps and the B reading; n_pairs filled for the 20 S rows and the bootstrap part added to the S-RMEAN selectors; empty cell = NA stated in the documents; values unchanged",
    "where": "docs/experiments/05_audit/v3_final.md; rq3_visual_swap.md section 10"
+  },
+  {
+   "item": "final examination, round 2",
+   "finding": "WORDING ORDER (1 new minor in these files): two table cells (summary.md table 4, B row; docs/experiments/README.md, reading of B-c25-D) gave the positive pooled D before 'mechanism not judged'; the remaining round-2 findings concern STATUS.md and the specification's change log (not this script's files)",
+   "fix": "'mechanism not judged' placed first in both cells and in the RQ3 line of docs/experiments/README.md; values unchanged",
+   "where": "docs/experiments/05_audit/v3_final.md (round 2)"
   }
  ],
  "outputs_of_this_script": {
