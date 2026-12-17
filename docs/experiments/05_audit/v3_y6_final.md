@@ -1,85 +1,98 @@
-# v3 Y6 最終查核
+# v3 Y6 最後檢查
 
-## 完整性
+## 文件
 
-查核者：獨立查核（v3_y6_final_integrity）。查核時間：2026-12-17 19:45–20:01（台北時間，`TZ=Asia/Taipei date`）。查核對象：HEAD `5332378`，與 phase 2 結束時的 commit `7d653bc` 比較。本節只讀檔案、在暫存目錄建置；除本檔外沒有修改任何追蹤中的檔案。
+查核時間：2026-12-17 19:40–20:00（台北時間）。查核對象：HEAD `5332378`。查的是第二輪查核之後的手動修改：`d289767`（報告 `c83809a` → `d289767`、海報 `12472cc` → `d289767`）與 `5332378`（README.md、`docs/experiments/README.md`、`docs/experiments/10_final_v3/README.md`、`docs/progress/STATUS.md`）。
 
-**結論：通過（無 blocker、無 major；2 個 minor）。**
+**結論：通過。沒有 blocker，沒有 major；有 7 個 minor。**
 
-### 1. 自 7d653bc 以來變更的既有檔案
+### 1. 逐行檢查改動（報告 19 處、海報 4 處）
 
-`git diff --name-status 7d653bc HEAD`：143 個檔案，其中 133 個新增（A）、10 個修改（M），沒有刪除或改名。
+- **新的數字。** 新增的巨集只有 `\Vci{A-c25-OWN7m4}` 與 `\Vci{A-c25-PEER7m4}`，放在 §4 Results 的「at c = 25 they are …」。兩個 id 的 quantity 欄就是「Own(M7) − Own(M4)」與「Peer(M7) − Peer(M4)」，population A，c = 25，和句子說的一致。印出的值是 −5.5 [−10.1, −1.5] 與 −4.0 [−8.4, +0.0]，與表格相符。句子只列數值，沒有讀法。
+- **新的手寫數字。** 只有 §3 的「−3.6 without the two OpenVLA cells, where the consistency error carries no signal」。這句話和舊報告（7d653bc）第 191 行逐字相同：「(mean −0.0; −3.6 without the two OpenVLA cells, where the consistency error carries no signal)」，意思沒有變。摘要的「over nine published cells」對應舊報告第 189、191 行的「nine cells」。表 1 的「below 3 points」就是 δ。
+- **措辭。**
+  - 摘要 RQ1：同任務差值後加上「negative with the tasks fixed; the task-level interval contains zero」，`S-UNS-SAME-MEAN` 的上界是 −3.0，`S-UNS-SAME-MEAN-TASKBOOT` 是 [−24.8, +6.4]，兩者相符。但少了「not pre-specified」，見 minor 1。
+  - 摘要 RQ2、表 1：ΔFusion 的讀法限定在第一個四分之一，符合規則。
+  - 摘要 RQ3：先寫「not judged (rule fixed in advance)」與低錯配一半的區間，再寫合併的 D，並加上「an artificial contrast built with the true outcomes and not a deployable score」。符合規則 5（B）。
+  - 表 1 RQ3 列：「a frame swap at mid-episode lowers M7」，`N-G-swap-25` 是 −11.8 [−16.3, −7.3]，上界小於 0。
+  - 表 3：表說在表的上方，先寫「mechanism is not judged」。縮寫（dist.、Rev. − Mat.、random swap = 第一階段的分析）都在表說中說明。列標籤和 id 對得上（Original (natural) = `B-c*-ORIG`，D, all pairs = `B-c*-D`，Natural M7 − M4 = `B-c*-NAT-M7m4`，Random swap = `B-c*-P1SWAP`）。
+  - 附錄 A 兩張解讀表：「do not call an indistinguishable difference equivalent」符合「indistinguishable 不說成 equal」。
+  - 附錄 F：補上漏掉的空格，現在是「stay open. The vision」。
+  - 海報：問題條改成「M7 is not established above M4」。RQ2 的正式讀法改成「after the replacement only M6 at c = 13 retains most …; at c = 25 … cannot be attributed to the extra images」，和 A 解讀表第 1、2 列一致。RQ1 只改了間距。RQ2 第一點的「within a scene,」見 minor 2。
+- 新改的地方沒有重複、互相矛盾或文法錯誤。
 
-修改的 10 個檔案全部在允許清單內：`README.md`、`complementarity/README.md`、`docs/experiments/README.md`、`docs/progress/STATUS.md`、`docs/report/main.tex`、`docs/report/main.bib`、`docs/report.pdf`、`docs/poster/poster.tex`、`docs/poster.pdf`、`docs/poster_preview.png`。
+### 2. 建置
 
-- `docs/report/main.bib`：+60 / −0，只有新增（末尾 7 個 entry 與一段註解），沒有刪除或改動既有行。
-- `complementarity/README.md`：+69 / −0。`docs/progress/STATUS.md`：只刪去舊的「最後更新」一行。`README.md` 與 `docs/experiments/README.md` 的刪除行只是目錄說明、引用區塊標題與索引頁開頭的改寫，不涉及數字。
-- `docs/experiments/09_phase2_summary/`：未變更。
-- 受保護路徑：`git diff --name-status 7d653bc HEAD -- audit/results complementarity/results docs/plan`，排除 `audit/results/final_1223_v3/` 後只剩 `A docs/plan/PLAN_1223_V3.md`。`audit/results/` 其他目錄、`complementarity/results/`、`docs/plan/` 其餘檔案都與 7d653bc 相同。
-- `docs/archive/report_v2_7d653bc.pdf`、`poster_v2_7d653bc.pdf` 與 `git show 7d653bc:docs/report.pdf`、`:docs/poster.pdf` 的 sha256 相同（逐位元組一致）。
+- 在本 item 自己的 scratchpad 目錄，用 `build_docs.sh` 從 HEAD 重建。報告 19 頁（letter），海報 1 頁（A0）。
+- **log。** 沒有 undefined reference 或 undefined citation。BibTeX 只有一個警告：dinov3 條目的 year 是空的，這個條目本來就沒有年份。海報只有一個 overfull：`poster.tex:226` 的 15.0 pt，位在 tcbposter 環境結尾，看不到。
+- **報告的 overfull。** `cvpr.sty` 設了 `\hfuzz=30pt`，所以 log 不會列出小於 30 pt 的 overfull。我把副本改成 `\hfuzz=0.1pt` 再建一次，log 仍然沒有任何 overfull。式 (2) 現在在欄內。
+- **硬性條件。** 第 8 頁左欄在 AI 聲明的「… and the v3 specification;」結束，聲明的其餘部分在第 8 頁右欄上方，到「(S, A, B) are exploratory.」結束。References 緊接著從第 8 頁右欄開始，第 9 頁沒有聲明的文字。條件成立。
+- **與 repo 中的檔案比較。** `docs/report.pdf`、`docs/poster.pdf` 的 pdftotext（-layout）與我的建置逐位元相同。`docs/poster_preview.png` 與我用 36 dpi single-file 產生的圖都是 1192×1686，解壓後的像素資料完全相同。
+- **metadata。** 兩份 PDF 都沒有 Author 欄位，也沒有路徑或使用者名稱。唯一的帳號字串出現在 GitHub repo 網址的連結中；把網址留在文件裡是作者已經列為待決的事項。
 
-### 2. 舊報告內容是否保留
+### 3. 目視檢查
 
-寫了一支只用標準函式庫的程式（放在暫存目錄，不入庫）：
+我看了報告每一頁（75 dpi；第 1、4、6、7、8 頁用 110 dpi）、海報整頁（45 dpi），以及海報問題條、RQ1、RQ2 三塊 110 dpi 的裁切。
 
-1. 從 `git show 7d653bc:docs/report/main.tex` 取 `\begin{document}` 之後的全文（章節、表格、圖說、舊附錄），去掉註解、`\label`/`\ref`/`\cite`/`\includegraphics`、尺寸參數與欄寬設定，把 `{,}` 換成千分位逗號。
-2. 新的 `docs/report/main.tex` 先用 `docs/report/v3_numbers.tex` 的定義展開 `\V`、`\Vci`、`\Vlo`、`\Vhi`、`\Vnp`、`\Vns`、`\Vnt`，再做同樣的清理。
-3. 抽出所有數字 token，比較兩邊的出現次數（multiset）；再把舊文切成句子，正規化後在新文中找原句，找不到的列出最相近的新句與 word diff，並逐句比對帶正負號的數字。
+- 式 (2) 分成三行，在左欄內。
+- 表 3 在第 7 頁左欄內，可以讀，表說在表的上方。
+- 沒有文字互相重疊。海報各區塊的內容都沒有超出框線；RQ1 最後一行與 RQ2 最後一點都在框內。
+- 三位作者的中文姓名在報告第 1 頁與海報標題列都有。
 
-結果：
+### 4. 數字重算
 
-- 舊文 1,042 個數字 token（460 種），新文 2,254 個。新文出現次數少於舊文的只有兩個：`15,500`（舊摘要第 (3) 點）與 `6.3`（舊摘要第 (4) 點的 "+6.3 same-task"；App. E 的 "$+6.3$ same-task" 原句仍保留）。兩者都是 `report_map.md` 第 2 部分第 2、3 項宣告刪除的舊摘要句子。**沒有任何舊數字被改值**：逐句比對中，凡能在新文找到對應句者，數字（含正負號、區間端點）全部一致；巨集輸出的值（例如 `P2:G-stac-13/25` 的 60.7 [56.1, 65.0]、75.5 [70.8, 80.0]，以及 App. F 恢復段落的 −6.4、+3.3、+0.3、−18.8、−1.7、−3.1）與舊文字面值相同。
-- 舊文 357 句中有 79 句找不到逐字原句。逐一核對：
-  - 相似度 < 0.85 的句子都屬於舊摘要 (1)–(7)、舊引言、舊貢獻列表、舊結論、舊建議 (1)–(4)、舊 AI 聲明與舊 §2 Data/Baselines 段，分別對應 `report_map.md` 第 2 部分第 2–9、11、13、14 項及第 1 部分的節次對照（Data、Baselines 併入新 §2，內容與數字仍在：commit `bcdd52d`、27 checkpoints、五個設定、lookup table 與 STAC-Single 的定義）。
-  - 相似度 ≥ 0.85 的句子只差交叉引用（Sec.→App.）、時態（separate→separated、roll→rolled、ask→asked、test→tested）、浮動體位置 `[t]`→`[h]`、段首（加 `\paragraph{Limitations.}`、"Its"→"This"）、"It"→"ActProbe"，以及節標題（例如 "Audit of the Evaluation"→"Evaluation audit: details"、"Replicated Scenes"→"Replicated scenes: details"、"Exploratory follow-up: what does vision add beyond actions?"→"Vision beyond actions (exploratory follow-up)"）。
-- 未宣告的變動只找到一處（見 minor 1）；沒有未宣告的內容遺失。
+我寫了一個程式，從兩張正式表格的 value/point、lo95、hi95 欄計算：乘以 100，以 Decimal half-even 進位到一位小數，差值加上正負號，再到 pdftotext 的輸出中找值與區間。範圍是報告的摘要與 §3–§6（含式與表）以及海報。共比對 120 個（id，文件）組合，其中 116 個的值與區間都找到。另外 4 個沒有自動找到，逐一確認後都是比對程式的格式問題，文件印的值正確：
 
-### 3. 產生的檔案是否最新、未被手改
+- `P2:G-negctl`：unit 欄沒有標成 difference，程式沒有加正負號；文件印的是 −1.8 [−5.3, +1.7]。
+- `B-c25-M6-D`：原始值恰好是 0，印成無號的「0.0」。
+- 海報的 `S-UNS-POOL-MEAN` 與 `P2:G-stac-13`：只印值、不印區間，值 +6.2 與 60.7 都找到。
 
-- `python3 -B complementarity/scripts/v3_report_numbers.py --check`：「3319 macros re-derived on a second code path, all equal; both copies identical and current」，exit 0。
-- `docs/report/v3_numbers.tex` 與 `docs/poster/v3_numbers.tex` 完全相同（`cmp`）。
-- `fig_v3_safe.pdf`、`fig_v3_replacement.pdf`、`fig_v3_visual.pdf` 在 `docs/report/fig/` 與 `docs/poster/fig/` 的兩份都與 `audit/results/final_1223_v3/report_figs/` 逐位元組相同。
-- `audit/results/final_1223_v3/main_table.csv` 與 `git show cf1bea2:` 的版本相同；`complementarity/results/09_phase2_summary/official_table.csv` 與 `git show 7d653bc:` 的版本相同。
-- 另外在暫存目錄以 `build_docs.sh` 的同一命令列重建報告與海報：`pdftotext -layout` 的輸出與 repository 中的 `docs/report.pdf`（19 頁）、`docs/poster.pdf`（1 頁 A0）完全相同，表示已提交的 PDF 對應目前的原始碼。
+新增的 `A-c25-OWN7m4`、`A-c25-PEER7m4` 都相符。
 
-### 4. 私人識別資訊
+### 5. README 與進度表
 
-用私人樣式檔（`grep -f`，樣式不在此引用）掃描：
+- 頁數 19、正文 8 頁、References 從第 8 頁開始、附錄 A–I 的內容、新舊標題、各查核紀錄的 major 數與通過狀態（v3_related 3 個 minor、v3_assets 6 個 minor、v3_report_numbers 兩輪通過、v3_report_exam 第一輪 4 個 major、v3_poster 第一輪 2 個 major），都與檔案、PDF 及查核紀錄相符。
+- 四份檔案以及兩份 map 中的相對連結共 204 個，全部指向存在的檔案或目錄。
+- STATUS 最後一筆的三點結論：RQ2、RQ3 符合規則；RQ1 少了「not pre-specified」，見 minor 1。
+- 「641 處、377 個 id」已經過時，見 minor 3。
 
-| 對象 | 命中 |
-|---|---|
-| 自 7d653bc 起新增或修改的 143 個檔案（文字檔直接掃；兩個 `.csv.gz` 解壓後掃） | 0 |
-| `docs/report.pdf`、`docs/poster.pdf`、兩份 archive PDF：pdftotext、pdfinfo、pdfinfo -meta（XMP）、strings | 0 |
-| 同四份 PDF 解壓所有 FlateDecode stream 後再掃 | 0 |
-| 報告與海報 `fig/` 下所有 figure PDF（含三張 v3 圖）：同上四種方式；三張 v3 圖另解壓 stream 後掃 | 0 |
-| `docs/poster_preview.png`（strings） | 0 |
+### 6. 兩份 map 的最後一節
 
-以下只列位置，不作判斷（前幾輪稽核已接受，由作者決定）：
+- `poster_map.md` 第 7 節列的 4 處改動，與 `git diff 12472cc d289767` 完全一致。
+- `report_map.md` 第 7 節列了全部改動（表 3 表說新增的「random swap: the phase-1 analysis」包含在「縮寫寫進表說」中）。有兩處不準確，見 minor 4、5。
 
-- 公開 repository 網址：`docs/report/main.tex` 第 348 行（Code 段，`\url`，PDF 中出現 2 次文字片段，因斷行）；`docs/poster/poster.tex` 第 222 行（Code 欄）。`main.bib` 中另有 `extendsafe` 的第三方 GitHub 網址（第 136 行），不是本專案的網址。
-- GPU 型號：`docs/report/main.tex` 第 246 行（§5.1 成本句）、第 719 行（表 tab:comp 下方成本列）、第 739 行（App. F 成本句）；三處都沿用舊報告已有的寫法（舊版共 3 處）。海報沒有出現 GPU 型號。
+### 7. 發現（全部是 minor）
 
-### 5. Repository 狀態
-
-- 工作目錄乾淨（`git status --porcelain` 為空，包括未追蹤檔）。
-- `git fetch` 後 HEAD 與 `origin/main` 都是 `5332378`。
-- 伺服器共享磁碟上的 mirror checkout：經由 hosts 設定中的主機 ssh 查詢，`git log --oneline -1` 為 `5332378`，`git status --porcelain` 為空。
-- 自 7d653bc 起沒有新增或修改超過 3 MB 的檔案；最大的三個約 0.79 MB、0.73 MB、0.65 MB。
-
-### 6. 參考文獻
-
-- `main.tex` 的 24 個 `\cite` key 全部在 `main.bib` 中，`main.bib` 也沒有未被引用的 entry。
-- v3 新增的 7 個 key（`extendsafe`、`calvla`、`streaming`、`frozenvla`、`egooddball`、`introspective`、`smokefire`）在 `docs/experiments/10_final_v3/related_work.md` 中都標為「已驗證」。
-- 引用句與 related_work.md「可寫」句的比較：
-  - 第 103 行 `extendsafe`：省去 "MLP and LSTM"，其餘相同，不更強。
-  - 第 103 行 `streaming`：與可寫句相同（英式拼字）。
-  - 第 103 行 `frozenvla`：省去 "to rule out task-identity and elapsed-time shortcuts"，較弱。
-  - 第 103 行 `calvla`：加 "in its training objective"，與 related_work.md 的描述（訓練配對）一致，不更強。
-  - 第 419 行 `egooddball`：與可寫句逐字相同；後接本專案做法的描述，沒有評比。
-  - 第 420 行 `introspective`、第 421 行 `smokefire`：與可寫句逐字相同；後接本專案做法的描述。
-  - 第 417 行 "appeared after mid-November 2026 (arXiv v1 dates)" 與三篇 v1 日期（11-28、12-03、12-15）相符，沒有用日期論證誰先做，也沒有 "first"、"novel"。
-
-### Minor
-
-1. **`docs/report/main.tex` 第 792 行（表 tab:p2pairing 圖說）**：舊圖說 "D $=$ (M6 $-$ M4)$_\mathrm{cross}$ $-$ (M6 $-$ M4)$_\mathrm{within}$; last row: ..." 新版加了 "(not the $D$ of analysis B)"。這是澄清，不改意義，但 `report_map.md` 第 2 部分說「其餘句子都在附錄中逐字保留，只改交叉引用、段首與時態」，沒有列出這一處；浮動體 `[t]`→`[h]` 與節標題改寫也未逐一列出。建議：在 `report_map.md` 第 2 部分末句後補一句「另：表 tab:p2pairing 圖說加 "(not the $D$ of analysis B)" 以免與分析 B 的 D 混淆；附錄的節標題改為新格式（見第 1 部分）；浮動體位置 [t] 改為 [h]。」
-2. **`docs/experiments/10_final_v3/report_map.md` 第 2 部分第 2 項**：說舊摘要 (3) 的內容由 App. D 承接，「數字未改」；但 "15,500 own rollouts" 這個數字在新報告中完全不再出現（App. D 只承接 46–59 % 的結論）。刪除本身已宣告，不是內容遺失；建議把該項改為「……內容由 App. D 承接；15,500 這個 rollout 總數不再出現」，讓對照表精確。
+1. **RQ1 的任務層級區間沒有標「not pre-specified」。**
+   - 位置：`docs/report/main.tex` 第 60 行（摘要）與 `docs/progress/STATUS.md` 第 184 行。
+   - 原文：「(negative with the tasks fixed; the task-level interval contains zero)」；STATUS：「把任務也當成樣本的區間包含 0」。
+   - 規則：「the task-level interval (not pre-specified) contains zero」。§3（第 190 行）有寫 not pre-specified。
+   - 建議：摘要改成「the task-level interval, not pre-specified, contains zero」；STATUS 改成「把任務也當成樣本的區間（非事先指定）包含 0」。
+2. **海報 RQ2 第一點把兩個數字都說成同場景內。**
+   - 位置：`docs/poster/poster.tex` 第 118 行。
+   - 原文：「within a scene, STAC-Single drops 70.9 → 60.7 (first quarter)」。
+   - 來源：70.9 是全部同任務配對，60.7 才是同場景配對（舊報告第 243 行；本報告 §4 寫「from 70.9 over all same-task pairs to 60.7 inside one scene」）。
+   - 建議：「STAC-Single drops from 70.9 (all same-task pairs) to 60.7 within a scene (first quarter)」。
+3. **巨集數量過時。**
+   - 位置：`docs/progress/STATUS.md` 第 179 行。
+   - 原文：「報告 641 處、377 個 id」。
+   - 實際：`d289767` 新增 2 次呼叫、2 個新的 id，所以 HEAD 的 main.tex 是 643 處、379 個 id（用同一種計數方法，`c83809a` 是 641 / 377）。
+   - 建議：改成「報告 643 處、379 個 id（查核時是 641 / 377；之後新增的 `A-c25-OWN7m4`、`A-c25-PEER7m4` 在 v3_y6_final.md 重算相符）」，並把這兩個 id 補進 `report_map.md` 第 4 節的 id 清單。
+4. **report_map 說新數字都由巨集印出，但有一個手寫數字。**
+   - 位置：`docs/experiments/10_final_v3/report_map.md` 第 155 行。
+   - 原文：「新出現的數字都由巨集印出」。
+   - 實際：§3 新加的 −3.6 是從舊報告第 191 行照抄的手寫數字，同一節的表格也這樣記。
+   - 建議：「新出現的表格數字都由巨集印出；−3.6 照抄舊報告第 191 行」。
+5. **report_map 第 5 節的頁面位置已經過時。**
+   - 位置：`docs/experiments/10_final_v3/report_map.md` 第 114 行。
+   - 原文：「AI 聲明在第 8 頁左欄結束；References 從第 8 頁右欄開始 … §6 7 … B 10 … D 11」。
+   - 實際（HEAD）：聲明在第 8 頁右欄結束；§6 從第 8 頁開始；附錄 B 從第 9 頁開始；附錄 D 從第 12 頁開始。
+   - 建議：照實際頁面更新，或註明這一節記錄的是 `c83809a` 之前的建置。
+6. **兩處狀態說得比查核結果多。**
+   - `docs/experiments/README.md` 第 336 行寫「措辭問題全部修正」。但 v3_final 第三輪的結論是不通過（1 個 major 在 STATUS），18:44 的修正之後沒有再複核。建議改成「第三輪留下的 STATUS 措辭問題已於 18:44 修正（未再複核）」。
+   - STATUS 第 34 行與第 180 行寫 Y6「完成，已獨立驗證」、「第二輪留下的小問題…已處理」。但 `d289767` 的手動修改在寫這兩行時還沒有人查過，而且 report_map 列出了沒處理的項目（表 16、17 的字仍偏小，附錄 G 的舊句）。建議改成「已處理大部分（未處理的見 report_map 第 7 節）」，並在第 34 行加上本檢查。
+7. **海報的 ActProbe 數字少了限定語（不是這次改動造成的）。**
+   - 位置：`docs/poster/poster.tex` 第 99 行。
+   - 原文：「+9.2 → −0.0」「ActProbe's lead over a training-free score: pooled → same task (earlier audit)」。
+   - 問題：摘要已經補上「mean over nine published cells」與「still running」，海報還沒有。
+   - 建議：「ActProbe's mean lead over a training-free score in nine published cells: pooled → same task, still running (earlier audit)」。
