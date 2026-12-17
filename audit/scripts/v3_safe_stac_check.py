@@ -7,7 +7,8 @@ variants of the STAC-Single score on SAFE's own pi0-FAST x LIBERO-10 rollouts, S
                   (failure_prob/data/pizero_fast.py:83-85) and its table script matches metric names by substring
                   ('stac_single' in 'stac_single_rmean', scripts/get_wandb_metrics.py:322-329), then keeps the run
                   with the best seed-mean val_seen (:340-341)
-  neg_raw         -raw (score direction)
+  neg_raw         -raw (score direction). DEGENERATE: raw >= 0 and call 0 is a prepended 0, so max(-raw[:T]) = 0
+                  for every rollout; the score is constant (AUROC 0.5) and does not test the direction
   raw_end         raw, max over the whole rollout (falert_end) instead of max(s[:task_min_step])
   raw_tq1         raw at the single index task_min_step - 1 (SAFE's roc_auc_tq1.0, no max)
   raw_h1          compute_stac_metrics_single(actions, exec_horizon = 1)

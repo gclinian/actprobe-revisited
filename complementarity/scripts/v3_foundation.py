@@ -320,7 +320,14 @@ def structure(acc: list) -> dict:
     acc_row(acc, "episodes excluded from E", 250, len(X), "PLAN_1223_V3 section 3", 0)
     acc_row(acc, "excluded episodes with noise seed 1", 250, int((X.noise_seed == 1).sum()),
             "PLAN_1223_V3 section 3", 0)
-    acc_row(acc, "training seeds in every score file = 0,1,2 (1 = yes)", 1, 1, "assertion in comp.v3", 0)
+    # measured from the files themselves (np.load of field 'seeds'), not through the asserting loader comp.v3
+    n_seed_ok = 0
+    for grp in v3.GROUPS:
+        for c in v3.CUTOFFS:
+            with np.load(v3.score_path(grp, c), allow_pickle=False) as z:
+                n_seed_ok += int(np.asarray(z["seeds"]).tolist() == list(v3.SEEDS))
+    acc_row(acc, "score files (of 6) whose training seeds are 0,1,2", 6, n_seed_ok,
+            "field 'seeds' of the six score files lstm-{M4,M6,M7}-c{13,25}.npz", 0)
     # seeds per scene
     pat = E.groupby("g").noise_seed.apply(lambda s: ",".join(map(str, sorted(s)))).value_counts()
     out["structure_seeds_per_scene"] = pat.rename_axis("noise_seeds_in_E").reset_index(name="n_scenes")

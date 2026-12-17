@@ -191,7 +191,12 @@ def h(a, b, tol: float = TOL) -> np.ndarray:
 @lru_cache(maxsize=4)
 def pair_table(c: int) -> PG.PairTable:
     """comp.pairing.eligible_pairs(c): within-scene pairs (asserted identical to comp.pairs.build_pairs(c)) followed
-    by cross-scene pairs (same task, same test fold, different scene). .pairing('within' | 'cross')."""
+    by cross-scene pairs (same task, same test fold, different scene). .pairing('within' | 'cross').
+
+    The result is cached (lru_cache): every call with the same c returns the SAME shared PairTable object, not a
+    copy. Do not modify it or its arrays in place (a later call would see the change); derive new tables with
+    .pairing('within' | 'cross') or .subset(mask), which copy the arrays (boolean indexing). Note that
+    .pairing('same_task') returns the shared object itself and the .info dict is shared by every derived table."""
     return PG.eligible_pairs(int(c))
 
 

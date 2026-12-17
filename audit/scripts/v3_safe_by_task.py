@@ -12,11 +12,14 @@ the existing within_auc), 0 otherwise. AUROC = mean of h over the pairs.
 Outputs (all in --out-dir):
   safe_by_task.csv          rows per split x set x task + summary rows (pooled, same_task, cross_task, macro)
   safe_decomposition.csv    Delta_pool = w * Delta_same + (1 - w) * Delta_cross per split x set, means over splits
-  task5_check.csv           task 5 rollouts in splits 0 and 1: STAC-Single (recomputed per split) and SAFE-LSTM
+  task5_check.csv           task 5 rollouts in splits 0 and 1: STAC-Single and SAFE-LSTM. The STAC-Single columns are
+                            identical by construction (the score needs no training and task_min_step is computed over
+                            all 500 rollouts, so it does not depend on the split); they are not an independent check
   sensitivity.csv           (a) common window of the first W calls, (b) task-equal macro, (c) leave-one-task-out
   bootstrap.csv             2,000 resamples of rollout ids within task x outcome (same id = same weight in all splits)
   repro_check.csv           comparison with results/safe_own/g4_lstm/g4_per_seed.csv
-  run_info.json             inputs (sha256), parameters, timings
+  run_info.json             inputs (sha256), parameters, timings, and how often the task-equal macro of a resample
+                            averages over fewer tasks than the point estimate (macro_task_set_by_draw)
 Usage: python -I -B v3_safe_by_task.py --data-dir D --cfg-dir C --g4-csv G --out-dir O [--nboot 2000] [--window 29]
        [--stac-variant raw|rmean]   (rmean: not pre-specified; repro_check.csv then compares against the raw values)
 """
@@ -258,7 +261,8 @@ def where(s, i):
 for i in sorted(ids0 & ids1):
     st0, j0 = where(0, i); st1, j1 = where(1, i)
     e = TMS[5]
-    # STAC-Single recomputed independently for each split from the stored actions
+    # STAC-Single does not depend on the split (no training; T_task over all 500 rollouts): s0 and s1 are the same
+    # computation repeated, so the STAC columns of task5_check.csv are identical by construction, not a test
     s0 = stac_series(i); s1 = stac_series(i)
     l0 = D[(0, st0)]["lstm"][j0]; l1 = D[(1, st1)]["lstm"][j1]
     t5.append(dict(rollout_id=int(i), success=int(mby[i]["episode_success"]), set_split0=st0, set_split1=st1,
@@ -326,6 +330,9 @@ for b in range(NB):
     for ck in cell_keys:  # cells in sorted (task, failure) order; draw n_c ids with replacement
         c = np.asarray(cells[ck])
         np.add.at(Wt[b], c[rng.integers(0, len(c), len(c))], 1.0)
+MACRO_DROP = {}  # (tag, split, set) -> (NB, n_tasks_with_pairs) bool: task has pairs at the point but none in the draw
+
+
 def bstats(PP, tag):
     out = {}
     for (s, st), p in PP.items():
@@ -341,15 +348,17 @@ def bstats(PP, tag):
             if nm == "same_task":
                 out[(tag, "w_same_task", "w", s, st)] = den / (Wb.sum((1, 2)))
         # macro over tasks with both classes present in the draw
-        ml, ms = [], []
+        ml, ms, drop = [], [], []
         for t in p.tasks:
             M = (p.tf[:, None] == t) & (p.ts[None, :] == t)
             if not M.any():
                 continue
             den = (Wb * M).sum((1, 2))
+            drop.append(den == 0)
             with np.errstate(invalid="ignore", divide="ignore"):
                 ml.append((Wb * (M * p.Hl)).sum((1, 2)) / den); ms.append((Wb * (M * p.Hs)).sum((1, 2)) / den)
         ml, ms = np.array(ml), np.array(ms)
+        MACRO_DROP[(tag, s, st)] = np.array(drop).T
         out[(tag, "macro", "delta", s, st)] = np.nanmean(ml, 0) - np.nanmean(ms, 0)
     return out
 
@@ -389,6 +398,26 @@ pd.DataFrame(brow).to_csv(os.path.join(args.out_dir, "bootstrap.csv"), index=Fal
 timing["bootstrap_s"] = time.time() - t2
 timing["total_s"] = time.time() - T0
 
+def macro_drop_summary(tag="task_min_step"):
+    """Share of the resamples in which the task-equal macro averages over fewer tasks than at the point estimate
+    (a task with same-task pairs loses all its failures or all its successes in the draw)."""
+    res = {}
+    for st in SETS:
+        anyd = np.zeros(NB, bool)
+        per = {}
+        for s in SPLITS:
+            dm = MACRO_DROP[(tag, s, st)]
+            p = P[(s, st)]
+            tw = [int(t) for t in p.tasks if ((p.tf[:, None] == t) & (p.ts[None, :] == t)).any()]
+            anyd |= dm.any(1)
+            per[str(s)] = dict(n_tasks_with_pairs=len(tw), share_draws_some_task_dropped=float(dm.any(1).mean()),
+                               max_tasks_dropped=int(dm.sum(1).max()),
+                               share_draws_dropped_by_task={str(t): float(dm[:, k].mean()) for k, t in enumerate(tw)})
+        res[st] = dict(window=tag, n_boot=NB, share_draws_some_task_dropped_in_any_split=float(anyd.mean()),
+                       per_split=per)
+    return res
+
+
 inputs = {"meta.jsonl": os.path.join(args.data_dir, "meta.jsonl"), "g4_per_seed.csv": args.g4_csv}
 for s in SPLITS:
     inputs[f"scores_seed{s}.npz"] = os.path.join(args.cfg_dir, f"scores_seed{s}.npz")
@@ -401,7 +430,10 @@ info = dict(config=CFG, stac_variant=args.stac_variant, nboot=NB, rng_seed=args.
                 bytes.fromhex(sha256(os.path.join(args.data_dir, "rollouts", f"r{m['idx']:04d}.npz"))) for m in meta)).hexdigest(),
             inputs_sha256={k: sha256(v) for k, v in inputs.items()}, timing_s=timing,
             task5_stac_identical=bool((t5.stac_single_diff == 0).all()) if len(t5) else None,
-            task5_n_common=int(len(t5)))
+            task5_n_common=int(len(t5)),
+            task5_stac_note="identical by construction: STAC-Single needs no training and task_min_step uses all 500 "
+                            "rollouts, so the split does not enter; not an independent check",
+            macro_task_set_by_draw=macro_drop_summary())
 json.dump(info, open(os.path.join(args.out_dir, "run_info.json"), "w"), indent=1)
 print(json.dumps({k: info[k] for k in ["timing_s", "task5_n_common", "task5_stac_identical", "min_task_min_step", "min_n_calls_all_rollouts"]}))
 print(dec.round(4).to_string())
