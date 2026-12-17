@@ -100,6 +100,12 @@ All numbers are AUROC × 100 (50 = chance). Details, intervals and caveats are i
 
 Documents: [report (CVPR template, PDF)](docs/report.pdf) · [poster (A0, PDF)](docs/poster.pdf) · LaTeX sources in
 `docs/report/` and `docs/poster/`.
+The report, *What Do Multimodal Robot Failure Detectors Actually Learn? Disentangling Task Priors, Scene Difficulty,
+and Visual Evidence*, is organised around three research questions (which pairs are compared; what carries over to
+another run from the same initial state; whether outcome cues in images become extra predictive value). Its main text
+has eight pages; the earlier studies (reproduction and audit, replicated scenes, LEVELS, world-action models, the
+pre-registered complementarity study and its follow-up) are kept in its appendices with their numbers unchanged. The
+previous report and poster, *Revisiting ActProbe*, are in [`docs/archive/`](docs/archive/README.md).
 
 ![Poster preview](docs/poster_preview.png)
 
@@ -285,7 +291,7 @@ steps of these pipelines, number audits (`audit*`, `lead_check*`) or one-off che
 
 ```bibtex
 @misc{actprobe_revisited_2026,
-  title  = {Revisiting ActProbe: What Do Early Failure Detectors for Robot Policies Actually Measure?},
+  title  = {What Do Multimodal Robot Failure Detectors Actually Learn? Disentangling Task Priors, Scene Difficulty, and Visual Evidence},
   author = {林冠辰 and 邱品諺 and 蔡承恩},
   year   = {2026},
   note   = {Course project report. \url{https://github.com/gclinian/actprobe-revisited}}

@@ -3,7 +3,7 @@
 第一階段：計畫 [`../plan/PLAN.md`](../plan/PLAN.md)，判讀規則 [`../plan/PREREGISTRATION.md`](../plan/PREREGISTRATION.md)。
 第二階段（12/16 起，What Does Vision Add Beyond Actions?）：計畫 [`../plan/PLAN_1223.md`](../plan/PLAN_1223.md)，事前約定 [`../plan/PREREGISTRATION_ADDENDUM.md`](../plan/PREREGISTRATION_ADDENDUM.md)。
 
-最後更新：2026-12-17 19:17
+最後更新：2026-12-17 19:55
 
 | 編號 | 工作 | 狀態 | 結果文件 |
 |---|---|---|---|
@@ -31,7 +31,7 @@
 | Y3 | A：Cross-seed Score Replacement | 完成，已獨立驗證 | `audit/results/final_1223_v3/A/` |
 | Y4 | B：Outcome-controlled Visual Swap | 完成，已獨立驗證 | `audit/results/final_1223_v3/B/` |
 | Y5 | 整合：正式結果表、三張主圖、繁中摘要、結果索引、總檢查 | 完成，已獨立驗證 | `audit/results/final_1223_v3/` |
-| Y6 | 報告與海報依 v3 的三個研究問題改寫 | 進行中 | `docs/experiments/10_final_v3/` |
+| Y6 | 報告與海報依 v3 的三個研究問題改寫 | 完成，已獨立驗證 | `docs/experiments/10_final_v3/` |
 
 ## 紀錄
 
@@ -172,3 +172,23 @@
   - **數字巨集**（`complementarity/scripts/v3_report_numbers.py` 產生 `docs/report/v3_numbers.tex` 與 `docs/poster/v3_numbers.tex`）：由 v3 的正式結果表與第一、二階段的正式結果表自動產生，報告與海報用 id 取值（例如 `\Vci{A-c13-K}`），不手打；id 打錯時編譯會停下。3,319 個巨集由另一個 agent 用自己的程式全部重算相符。
   - **報告版的三張圖**（`docs/report/fig/fig_v3_*.pdf`，來源 `audit/results/final_1223_v3/report_figs/`）：內容與已驗證的圖相同，改成雙欄版面的全寬、單位統一為 points、圖內長說明移到圖說。畫出的每個數都與正式結果表相符；在全新的 clone 重畫，逐位元相同。
   - 報告依三個研究問題改寫：正文 8 頁（引言與前例、研究設計、RQ1、RQ2、RQ3、限制與結論）；舊版的 ActProbe 重現、評估稽核細節、重複場景、LEVELS、World-Action Model 與第二階段的附錄移到新報告的附錄，數字不動。
+- 2026-12-17 19:55：Y6 完成，第三階段（v3）全部工作項目結束。
+  - **報告** `docs/report.pdf`（19 頁）：標題改為 *What Do Multimodal Robot Failure Detectors Actually Learn? Disentangling Task Priors, Scene Difficulty, and Visual Evidence*。正文 8 頁，依組內計畫的配置：引言與前例、研究設計、RQ1（評估方式如何影響排名）、RQ2（分數有多少能轉用到同起點的另一次執行）、RQ3（影像裡的成敗線索能否變成額外的預測價值）、限制與結論；三張主圖各在一個 RQ。正文在第 8 頁結束，References 從第 8 頁開始。
+  - **舊內容都保留在附錄**：A 分析地位與解讀規則、B 11 月中旬之後的相關工作與專案時間線、C 評估稽核細節（ActProbe 重現、Pooled 與 Same-task、SAFE 資料、警報）、D 重複場景、E LEVELS、F 第一階段預先約定的互補性研究、G 第二階段的探索性延伸、H World-Action Model、I v3 的母體、檢查與敏感度。附錄的數字與舊報告逐段比對，沒有更動；舊報告中「找不到 STAC-Single 落差的原因」一句，改為 v3 找到的解釋（原論文的表列的是 running mean 版本）。
+  - **海報** `docs/poster.pdf`：改成三個研究問題的版面，RQ3 佔最大區塊；另有「A 與 B 合起來怎麼讀」「地位與限制」「本專案的其他部分」「建議」。
+  - **數字**：報告與海報中來自兩張正式結果表的數字全部由巨集印出（報告 641 處、377 個 id）；沿用舊報告的數字逐一對回舊報告的原句。
+  - **查核**：報告由兩個 agent 分別查數字（`docs/experiments/05_audit/v3_report_numbers.md`，兩輪都通過）與措辭、結構、版面（`v3_report_exam.md`，第一輪 4 個措辭上的 major：把 ΔFusion 的正式讀法寫成「融合帶來有限的增益」、附錄兩處在「機制暫不判定」之前先列 D、RQ2 結論把 c = 25 的讀法套到兩個時點、AI 協助聲明說得比紀錄多；修正後通過）。海報由一個 agent 查（`v3_poster.md`，第一輪 2 個 major：一個數字手打、建議與報告不一致；修正後通過）。第二輪留下的小問題（摘要的限定語、公式超出欄寬、表格字太小等）已處理，記錄在 `docs/experiments/10_final_v3/report_map.md` 與 `poster_map.md` 的最後一節。
+  - **舊版**：第二階段結束時的報告與海報在 `docs/archive/`。
+  - **結果索引與 README**：`docs/experiments/README.md`、`docs/experiments/10_final_v3/README.md`、`README.md` 都指向新的報告與海報，並列出 Y6 的查核紀錄。
+  - **第三階段的結論（全部是探索性）**：
+    - RQ1：在本專案的重現中，SAFE-LSTM 與 STAC-Single 的名次對配對方式敏感。Unseen 任務上 Pooled 差值為正、同任務差值在任務固定時為負，後者大部分來自一個任務；把任務也當成樣本的區間包含 0。
+    - RQ2：把一次執行的分數換成同起點其他執行的分數，三個監控器在兩個時點都有損失（R 為正）。c = 25 的正式讀法是「當次執行的分數有價值，但不能歸因於額外的影像」；c = 13 只有 M6 符合「排序保留了大部分」。K 不是視覺增益。
+    - RQ3：自然輸入下，有影像的 M7 沒有確立高於不看影像的 M4；但 M7 在中段對畫面敏感。外來畫面的成敗方向是否改變排序，依事先寫定的規則暫不判定（低錯配的一半區間包含 0，結果相反的 donor 錯配也比較大）。對影像敏感不等於影像帶來預測增益。
+  - **留給作者決定的事**：
+    - 課程的頁數上限：目前正文 8 頁、附錄約 10.5 頁（共 19 頁）。附錄若也有上限，需要刪減舊內容。
+    - 摘要約 270 字，比一般 CVPR 摘要長；為了保留每個數字的限定語而沒有再刪。
+    - 報告的 Code 一段與 README 都列出 GitHub repo 的網址（含帳號名稱），報告沿用舊版的 GPU 型號（不是硬體識別碼）。
+    - git 歷史中仍有 GPU 硬體識別碼（較早的 commit）；要清除需要改寫歷史並強制推送。
+    - server 上 `complementarity/work/` 約 36 GB，是否清理由作者決定。
+    - 原始的計畫檔（第二階段與 v3）沒有放進這個公開 repo，只放了由它們整理出的 `docs/plan/PLAN_1223.md` 與 `PLAN_1223_V3.md`。
+    - 海報 RQ1、RQ2 的圖內文字在 A0 上約 14–16 pt，近看可讀但偏小。

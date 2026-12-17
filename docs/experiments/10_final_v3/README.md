@@ -33,6 +33,10 @@ A 與 B 的母體不同（A：同任務、不同起點，保留全成或全敗�
 | Y5 整合 | [`summary.md`](../../../audit/results/final_1223_v3/summary.md) | [`v3_sheet.md`](../05_audit/v3_sheet.md)：第一輪 1 個 major（摘要段落用了 B 解讀表第 1 列的結論），已修正；第二輪複核通過，1 個新的 minor |
 | 結果索引與三份 README | [`docs/experiments/README.md`](../README.md) 第三階段一節、本頁、`README.md`、`complementarity/README.md` | [`v3_index.md`](../05_audit/v3_index.md)：第一輪 2 個 major（`README.md` 第三階段標題項目的措辭），修正後第二輪通過 |
 | 第三階段交付的總檢查 | 以上全部 | [`v3_final.md`](../05_audit/v3_final.md)：第一輪 3 個 major（B 文件把無法區分的 Original − Matched 說成「幾乎相同」；進度表把 A 解讀表第 1 列套到全部監控器；B 文件在「機制暫不判定」之前先寫 D），數字、重現與完整性三輪都通過；措辭問題在第二、三輪之後全部修正（最後幾項在進度表與規則文件的變更紀錄，2026-12-17 18:44 修正） |
+| Y6 相關文獻查證 | [`related_work.md`](related_work.md)：11 篇逐篇核對，附報告可以寫的一句話與專案時間線 | [`v3_related.md`](../05_audit/v3_related.md)：通過 |
+| Y6 數字巨集與報告版的圖 | [`report_assets.md`](report_assets.md)；圖在 [`report_figs/`](../../../audit/results/final_1223_v3/report_figs/) | [`v3_assets.md`](../05_audit/v3_assets.md)：通過 |
+| Y6 報告（依 RQ1–RQ3 改寫） | [`docs/report.pdf`](../../report.pdf)；舊內容的去向與數字來源見 [`report_map.md`](report_map.md) | [`v3_report_numbers.md`](../05_audit/v3_report_numbers.md)：兩輪都通過；[`v3_report_exam.md`](../05_audit/v3_report_exam.md)：第一輪 4 個 major（措辭），修正後通過 |
+| Y6 海報 | [`docs/poster.pdf`](../../poster.pdf)；[`poster_map.md`](poster_map.md) | [`v3_poster.md`](../05_audit/v3_poster.md)：第一輪 2 個 major，修正後通過 |
 
 ## 結果檔與圖
 
@@ -47,4 +51,3 @@ A 與 B 的母體不同（A：同任務、不同起點，保留全成或全敗�
 - B 的機制：c = 25 的 D 能否在錯配相當的情況下仍為正，目前的低錯配一半樣本（327 對 / 56 個場景）不足以判定；B 也無法在 π0.5 上做，因為每個起點只有 3 次重複（`P-PI05-B-SCENES` = 0）。
 - RQ1 是否推廣到其他任務組合：任務層級的區間包含 0，結果依賴 SAFE task 5。
 - 第二階段的 One-Update 仍是「暫不判定」（`N-D-main`）。
-- 報告與海報的更新（Y6）。

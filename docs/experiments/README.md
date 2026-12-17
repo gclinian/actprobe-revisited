@@ -276,7 +276,7 @@
 | `B/coverage.csv`、`B/swap_by_pair.csv`、`B/contrasts.csv`：接受者與 donor 對應、四條件分數、D、A/P 距離與敏感度、剔除原因 | [`B/coverage.csv`](../../audit/results/final_1223_v3/B/coverage.csv) 與 `B/coverage_excluded.csv`（剔除原因）、[`B/swap_by_pair.csv`](../../audit/results/final_1223_v3/B/swap_by_pair.csv)（seed 平均；每個 seed 的 s(i, j) 在 `B/swap_scores.csv.gz`）、[`B/contrasts.csv`](../../audit/results/final_1223_v3/B/contrasts.csv)、`B/by_task.csv`；文件 [`10_final_v3/rq3_visual_swap.md`](10_final_v3/rq3_visual_swap.md) |
 | `main_table.csv`、`figures/`、`summary.md`：唯一正式結果表、圖與產圖命令、約 200 字繁中摘要及限制；註明 Policy、cutoff、fold、樣本、任務、配對、單位、CI 層級、來源與分析地位 | [`main_table.csv`](../../audit/results/final_1223_v3/main_table.csv)（每列都有這些欄位）、[`figures/`](../../audit/results/final_1223_v3/figures/)、[`summary.md`](../../audit/results/final_1223_v3/summary.md)（〈摘要〉與〈限制〉兩段、第 5 節圖說、第 8 節產表與產圖命令；圖 1 的命令在 [`10_final_v3/rq1_safe.md`](10_final_v3/rq1_safe.md)〈如何重跑〉） |
 | 規格 Y1：鎖定資料與基準 | [`foundation/`](../../audit/results/final_1223_v3/foundation/)；文件 [`10_final_v3/foundation.md`](10_final_v3/foundation.md) |
-| 規格 Y6：稽核與結果索引 | 稽核見下面〈查核紀錄〉；結果索引是本節與 [`10_final_v3/README.md`](10_final_v3/README.md)。報告與海報的 v3 更新是 Y6 的另一部分，不在本節 |
+| 規格 Y6：稽核與結果索引 | 稽核見下面〈查核紀錄〉；結果索引是本節與 [`10_final_v3/README.md`](10_final_v3/README.md)。報告與海報已依三個研究問題改寫（[`../report.pdf`](../report.pdf)、[`../poster.pdf`](../poster.pdf)；舊版在 [`../archive/`](../archive/README.md)），對照見 [`10_final_v3/report_map.md`](10_final_v3/report_map.md) 與 [`10_final_v3/poster_map.md`](10_final_v3/poster_map.md) |
 
 ### 檢查與證據
 
@@ -332,6 +332,13 @@
 | [`v3_b.md`](05_audit/v3_b.md) | Y4，項目 B | 第一輪 1 個 major（把合併的 D 寫成每一對都為正），修正後通過 |
 | [`v3_fixes.md`](05_audit/v3_fixes.md) | Y1–Y4 第一輪查核後的 minor 修正 | 通過；1 個 minor |
 | [`v3_sheet.md`](05_audit/v3_sheet.md) | Y5 整合：正式結果表、圖 2、圖 3、摘要、manifest、checks | 第一輪 1 個 major（摘要段用了 B 解讀表第 1 列的結論句），第二輪複核通過；1 個新的 minor |
+| [`v3_index.md`](05_audit/v3_index.md) | 結果索引與三份 README 的第三階段部分 | 第一輪 2 個 major（`README.md` 標題項目的措辭），修正後通過 |
+| [`v3_final.md`](05_audit/v3_final.md) | 第三階段交付的總檢查（三輪） | 數字、重現與完整性三輪都通過；措辭問題全部修正 |
+| [`v3_related.md`](05_audit/v3_related.md) | Y6 相關文獻查證（11 篇重新抓取、逐字比對） | 通過；3 個 minor |
+| [`v3_assets.md`](05_audit/v3_assets.md) | Y6 數字巨集（3,319 個全部重算）與報告版的三張圖 | 通過；6 個 minor |
+| [`v3_report_numbers.md`](05_audit/v3_report_numbers.md) | Y6 報告的數字：巨集、正文手寫數字的來源、附錄與舊版逐段比對 | 兩輪都通過 |
+| [`v3_report_exam.md`](05_audit/v3_report_exam.md) | Y6 報告的措辭、結構與版面 | 第一輪 4 個 major（措辭），修正後通過 |
+| [`v3_poster.md`](05_audit/v3_poster.md) | Y6 海報的數字、措辭與版面 | 第一輪 2 個 major，修正後通過 |
 
 重跑方式（每個步驟的指令）見 [`../../complementarity/README.md`](../../complementarity/README.md)〈Phase 3 (v3, exploratory)〉與每份 v3 文件最後的重跑一節。
 
