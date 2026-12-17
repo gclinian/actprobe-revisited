@@ -900,6 +900,9 @@ def tokens(fr: dict) -> set:
         if key in fr:
             for x in re.findall(r"[+\-−]?\d[\d,]*\.?\d*(?:e[+\-]\d+)?%?", fr[key]):
                 t.add(x.replace("−", "-").lstrip("+").rstrip("%"))
+    for key in ("n_pairs", "n_scenes", "n_tasks"):
+        for x in re.findall(r"\d+", str(fr.get(key, ""))):
+            t.add(f"{int(x):,}")
     return t
 
 
@@ -1035,6 +1038,9 @@ def fig2(T: Table, fout: Path, vals: list):
     for i, (own_, peer_, r_) in enumerate(zip(own, peer, rr_)):
         vals.append(dict(figure="fig2", panel="a", label=f"M4 training seed {i}", own=own_, peer=peer_, R=r_,
                          source=f"{V3}/A/example_two_scenes.csv", selector="row_type=summary; monitor=M4"))
+    vals.append(dict(figure="fig2", panel="a", label="M4 mean of 3 training seeds", own=fl(smean["own"]),
+                     peer=fl(smean["peer"]), R=fl(smean["R"]), source=f"{V3}/A/example_two_scenes.csv",
+                     selector="row_type=summary; monitor=M4; seed=mean"))
     # (b), (c): Own / Peer per monitor
     for j, c in enumerate((13, 25)):
         axb = fig.add_axes([0.535 + j * 0.235, 0.36, 0.215, 0.40])
@@ -1300,7 +1306,7 @@ def checks_md(T: Table, outdir: Path, out_hashes: dict) -> str:
 
 
 # ----------------------------------------------------------------------------------------------------- doc check
-WHITELIST = {"0.03", "0.5", "1e-6", "1e-9", "3.11", "0.118", "0.03,", "2.0", "1.0", "0.0"}
+WHITELIST = {"0.03", "0.5", "1e-6", "1e-9", "2,000", "0.0"}  # threshold, AUROC reference, tie tolerance, resamples
 
 
 def check_docs(paths, table_csv: Path, values_json: Path):
@@ -1308,6 +1314,10 @@ def check_docs(paths, table_csv: Path, values_json: Path):
     allowed = set(WHITELIST)
     for fr in vj["rows"].values():
         allowed |= tokens(fr)
+    for fv in vj["figures"]:
+        for k in ("own", "peer", "R"):
+            if k in fv:
+                allowed |= {f"{fv[k]:.3f}", f"{fv[k]:.2f}", f"{fv[k]:g}"}
     ids = set(vj["rows"])
     bad = 0
     for p in paths:
@@ -1323,7 +1333,8 @@ def check_docs(paths, table_csv: Path, values_json: Path):
             clean = re.sub(r"\]\([^)]*\)", "]", clean)
             for tok in re.findall(r"(?<![\w.])[+\-−]?\d+\.\d+(?![\w.])|(?<![\w.])\d{1,3}(?:,\d{3})+(?![\w.])", clean):
                 t = tok.replace("−", "-").lstrip("+")
-                if t not in allowed and t.lstrip("-") not in allowed:
+                ok = t in allowed if t.startswith("-") else (t in allowed or "-" + t in allowed)
+                if not ok:
                     print(f"{p}:{ln}: number {tok} not in main_table values")
                     bad += 1
         mm = re.search(r"## 摘要\s*\n+(.+?)\n\n", txt, re.S)
