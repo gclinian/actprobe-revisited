@@ -221,4 +221,26 @@
 
 **巨集數量。** `main.tex` 的巨集呼叫：舊 643 處、379 個 id；新 896 處、580 個 id。新增的 253 處中，240 處是 `PG-` 巨集（199 個 id），13 處是 `main_table` 的 A 巨集（表 17 的 M4、M7 列；其中 `A-c13-OWN-M7`、`A-c25-OWN-M7` 之前沒有用過）。
 
-這一步之後沒有另請 agent 複核報告的新段落。
+### 9.1 兩份獨立查核與其後的修正（2026-12-18 01:39，主流程）
+
+這一節的新段落由兩個 agent 各自獨立查核（查核的 commit 是 `becf9ec`），兩份都通過，沒有 blocker 或 major：
+
+- [`../05_audit/v3_progress_report_numbers.md`](../05_audit/v3_progress_report_numbers.md)：數字、建置與完整性。自寫的格式化程式重算 `v3_progress_numbers.tex` 的 1,284 個巨集，全部一致；`main.tex` 的 7 個改動區塊都在允許範圍內；新增段落的 253 處巨集呼叫逐一核對；重建的 PDF 與 `docs/report.pdf` 文字相同；第 1–7 頁文字與 `9c1b141` 相同，第 8 頁只有參考文獻後面的頁碼不同；海報與既有結果的數值沒有變動。1 個 minor、3 個 nit。
+- [`../05_audit/v3_progress_report_exam.md`](../05_audit/v3_progress_report_exam.md)：措辭、規則與版面。依 `progress_table.csv` 的區間重新套用 (b) 的步驟 0–7、(a) 的順序規則與 (d) 的列入規則，結果都與報告相同；地位標示、限制與版面都符合。6 個 minor。
+
+依這些小問題，主流程改了附錄的六處文字（沒有新增或更動任何巨集呼叫，數字不變）：
+
+| 位置 | 修改 | 來源 |
+|---|---|---|
+| G.4「Progress-matched pairs」第一句之後 | 加一句：No reading fixed earlier changes; whether images help in use is answered only by the natural-input M7 − M4, which is not established. | numbers 的 minor |
+| G.4 同一段，分數的說明 | 原句讀起來像 M4、M6、M7 不是 running max、SAFE-LSTM 與 ActProbe 沒有對 seed 平均。改為：監控器分數都是 calls 0..c−1 的 running max；學習式監控器的配對值對三個 training seed 平均（M4、M6、M7 用各自的三個 seed，SAFE-LSTM 與 ActProbe 用 seed 0–2）；STAC-Single 與動作量分數沒有 seed。 | exam 的 minor |
+| G.4 同一段，ALL 欄的出處 | 原句只指向表 `tab:comp` 與 `tab:p2pairing`，但 ActProbe 與動作量的值不在那兩張表。改為：那兩張表與上一段的動作量數值；ActProbe 的值在第一階段的結果檔。 | exam 的 minor |
+| 表 16 `tab:progress` 的圖說 | 加：c = 13 的其他子集在結果檔中。 | numbers 的 nit |
+| 表 17 `tab:motion-a` 的圖說 | 加：M6、SAFE-LSTM、STAC-Single 的 R 在表 `tab:a-more`。 | exam 的 minor |
+| 附錄 A，(d) 的段落 | 「which is lower」改為「whose difference is below zero」（補充分析的用詞只有 above、below、cannot be distinguished）。 | exam 的 minor |
+
+沒有採用的一項：`tab:donor` 沒有列帶正負號的平均動作量差（`PG-a-*-MEANSIGNED`），平均 g 印三位小數而 `progress.md` 印兩位。兩者進位一致，查核者也註明不需要改。
+
+修改後重建：22 頁；log 沒有未定義的引用；把 `\hfuzz` 調到 0.1 pt 的副本沒有 overfull。第 1–8 頁的文字與修改前相同，「Statement on AI assistance」仍在第 8 頁結束，References 接在其後。附錄各節的起始頁不變（A 9、B 10、C 11、D 12、E 13、F 14、G 15、G.4 在 17、H 19、I 20）；G.4 的文字變長，「Motion score under score replacement」這一段由第 17 頁移到第 18 頁，表 16、17、24 仍在第 18、19、22 頁。巨集數量不變（896 處、580 個 id）；`v3_progress_numbers.py --check` 與 `v3_report_numbers.py --check` 都通過，兩份 `v3_numbers.tex` 的 sha256 仍是 `3673aa58…`。
+
+**這六處修改之後沒有再請另一個 agent 複核**；主流程自己重建，並逐頁看過第 10、17–19、22 頁。

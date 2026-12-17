@@ -113,7 +113,7 @@ Independent audits of every item: `docs/experiments/05_audit/`.
 | `gpu_status.sh <MiB>` | table of the GPUs of the servers and a PICK (least used GPU with enough free memory; faulty GPUs listed in `local/hosts.env` are EXCLUDED and never picked). Run it before every GPU job and export the variables it prints |
 | `sync.sh "<message>" <paths...>` | commit only the given paths, run `leak_check.sh`, push, and update the mirror checkout on the servers with `git pull --ff-only` (nobody edits or commits in the mirror) |
 | `fetch_results.sh <item>` | copy the small tables (and figures under 2 MB) from `work/out/<item>/` on the servers to `results/<item>/` |
-| `fetch_v3.sh [subdir]` | phase 3: copy the small tables and figures (text, `.csv.gz`, PNG, PDF, each under 3 MB) from `work/out/final_1223_v3/<subdir>/` in the mirror to `audit/results/final_1223_v3/<subdir>/` (subdir: `foundation`, `safe`, `A`, `B`, `figures`, `summary`); deletes nothing |
+| `fetch_v3.sh [subdir]` | phase 3: copy the small tables and figures (text, `.csv.gz`, PNG, PDF, each under 3 MB) from `work/out/final_1223_v3/<subdir>/` in the mirror to `audit/results/final_1223_v3/<subdir>/` (subdir: `foundation`, `safe`, `A`, `B`, `figures`, `summary`, `progress`); deletes nothing |
 | `leak_check.sh` | refuses staged changes that contain private identifiers, large files or data files (called by `sync.sh`) |
 
 ## Setup

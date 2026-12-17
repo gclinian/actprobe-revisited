@@ -39,7 +39,7 @@ A 與 B 的母體不同（A：同任務、不同起點，保留全成或全敗�
 | Y6 海報 | [`docs/poster.pdf`](../../poster.pdf)；[`poster_map.md`](poster_map.md) | [`v3_poster.md`](../05_audit/v3_poster.md)：第一輪 2 個 major，修正後通過 |
 | Y6 最後一輪檢查 | 查核通過後的手動修改、三份 README、進度表；自第二階段結束以來的完整性 | [`v3_y6_final.md`](../05_audit/v3_y6_final.md)：兩部分都通過；9 個 minor 的處理見 [`report_map.md`](report_map.md) 與 [`poster_map.md`](poster_map.md) 的第 8 節 |
 | 第 10 節補充分析（**not pre-specified；看過 v3 結果之後才提出；只作描述**）：(b) 進度相近配對、(a) B 的 donor 動作量分箱、(c) A 的動作量分數、(d) 可排除的效果量 | [`progress.md`](progress.md)；規則在 [`PLAN_1223_V3.md`](../../plan/PLAN_1223_V3.md) 第 10 節（2026-12-18 00:41 寫定，早於任何數字） | [`v3_progress_bc.md`](../05_audit/v3_progress_bc.md)（(b)、(c) 獨立重算）：通過，2 個 minor；[`v3_progress_ad.md`](../05_audit/v3_progress_ad.md)（(a)、(d)、正式結果表與文件）：通過，3 個 minor、3 個 nit；都已在 `progress.md` 第 9 節更正 |
-| 第 10 節補充分析放進報告附錄（A、B、G.4、I.3） | [`docs/report.pdf`](../../report.pdf)；巨集 `docs/report/v3_progress_numbers.tex`；位置與巨集 id 見 [`report_map.md`](report_map.md) 第 9 節 | 尚未另請 agent 複核 |
+| 第 10 節補充分析放進報告附錄（A、B、G.4、I.3） | [`docs/report.pdf`](../../report.pdf)；巨集 `docs/report/v3_progress_numbers.tex`；位置與巨集 id 見 [`report_map.md`](report_map.md) 第 9 節 | [`v3_progress_report_numbers.md`](../05_audit/v3_progress_report_numbers.md)（數字、建置、完整性）與 [`v3_progress_report_exam.md`](../05_audit/v3_progress_report_exam.md)（措辭、規則、版面）：都通過，沒有 blocker 或 major；小問題的處理見 [`report_map.md`](report_map.md) 第 9.1 節（那六處文字修改之後未再複核） |
 
 ## 結果檔與圖
 

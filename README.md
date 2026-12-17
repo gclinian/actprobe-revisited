@@ -104,7 +104,10 @@ The report, *What Do Multimodal Robot Failure Detectors Actually Learn? Disentan
 and Visual Evidence*, is organised around three research questions (which pairs are compared; what carries over to
 another run from the same initial state; whether outcome cues in images become extra predictive value). Its main text
 has eight pages; the earlier studies (reproduction and audit, replicated scenes, LEVELS, world-action models, the
-pre-registered complementarity study and its follow-up) are kept in its appendices with their numbers unchanged. The
+pre-registered complementarity study and its follow-up) are kept in its appendices with their numbers unchanged.
+Four descriptive additions made after the v3 results (not pre-specified: progress-matched pairs, a split of the
+swap contrast by donor motion, a motion score under score replacement, and the gains the intervals exclude) are in
+Appendices A, G.4 and I.3 only; see [`docs/experiments/10_final_v3/progress.md`](docs/experiments/10_final_v3/progress.md). The
 previous report and poster, *Revisiting ActProbe*, are in [`docs/archive/`](docs/archive/README.md).
 
 ![Poster preview](docs/poster_preview.png)

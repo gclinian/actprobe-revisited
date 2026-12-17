@@ -346,6 +346,8 @@
 | [`v3_y6_final.md`](05_audit/v3_y6_final.md) | Y6 查核通過後的手動修改，以及自第二階段結束以來的完整性 | 兩部分都通過；9 個 minor，處理方式見 [`10_final_v3/report_map.md`](10_final_v3/report_map.md) 與 [`10_final_v3/poster_map.md`](10_final_v3/poster_map.md) 的第 8 節 |
 | [`v3_progress_bc.md`](05_audit/v3_progress_bc.md) | 第 10 節補充分析的 (b) 進度相近配對與 (c) A 的動作量分數（獨立重算） | 通過；2 個 minor，已在 `10_final_v3/progress.md` 第 9 節更正 |
 | [`v3_progress_ad.md`](05_audit/v3_progress_ad.md) | 第 10 節補充分析的 (a) B 的 donor 動作量分箱、(d) 可排除的效果量、正式結果表 `progress_table.csv` 與文件 | 通過；3 個 minor、3 個 nit，已更正 |
+| [`v3_progress_report_numbers.md`](05_audit/v3_progress_report_numbers.md) | 第 10 節補充分析放進報告附錄：數字（自寫程式重算 1,284 個巨集）、建置、完整性 | 通過；1 個 minor、3 個 nit，處理方式見 [`10_final_v3/report_map.md`](10_final_v3/report_map.md) 第 9.1 節 |
+| [`v3_progress_report_exam.md`](05_audit/v3_progress_report_exam.md) | 第 10 節補充分析放進報告附錄：措辭、規則與版面 | 通過；6 個 minor，處理方式同上（那六處文字修改之後未再複核） |
 
 重跑方式（每個步驟的指令）見 [`../../complementarity/README.md`](../../complementarity/README.md)〈Phase 3 (v3, exploratory)〉與每份 v3 文件最後的重跑一節。
 
