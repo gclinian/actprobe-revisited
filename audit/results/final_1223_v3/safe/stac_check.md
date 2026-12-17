@@ -37,7 +37,7 @@ is a faithful use of `compute_stac_metrics_single`. It is simply not the variant
 |---|---:|---:|---:|
 | `raw` (this project's STAC-Single) | 0.8371 (83.71) | 0.7749 (77.49) | −1.75 / −3.67 |
 | **`rmean`** (running mean; picked by SAFE's rule: it has the higher seed-mean val_seen) | **0.8546 (85.46)** | **0.8116 (81.16)** | +0.004 / −0.001 |
-| `neg_raw` (reversed direction) | 0.5000 | 0.5000 | constant score: the prepended 0 is the maximum of −raw |
+| `neg_raw` (reversed direction) | 0.5000 | 0.5000 | degenerate, **not a test of the direction**: raw ≥ 0 and call 0 is a prepended 0, so max(−raw) = 0 for every rollout and the score is constant |
 | `raw_end` (max over the full rollout) | 0.9466 | 0.9592 | +9.20 / +14.76 |
 | `raw_tq1` (value at call T−1, no max) | 0.8734 | 0.8400 | +1.88 / +2.84 |
 | `raw_h1` (exec_horizon 1) | 0.7647 | 0.7096 | −8.99 / −10.20 |
@@ -51,8 +51,10 @@ Per split, `rmean`: val_seen 0.9171 / 0.8826 / 0.7643, val_unseen 0.7106 / 0.802
 ## Ruled out
 
 The following were checked and ruled out: split composition (SAFE's own split code, same membership), the per-task
-window (SAFE's own function), score direction, the first-step zero, exec_horizon ≠ 5, the full-rollout window, and the
-single-index window. The rollout set was not ruled out by a test, but it is unlikely to matter: the running-mean variant
+window (SAFE's own function), the first-step zero, exec_horizon ≠ 5, the full-rollout window, and the
+single-index window. The score direction was not ruled out by a test: the `neg_raw` variant is degenerate (constant score,
+see above). It rests on reading SAFE's code (higher = failure, table above) and on the fact that `rmean` with that
+direction reproduces both published numbers. The rollout set was not ruled out by a test, but it is unlikely to matter: the running-mean variant
 reproduces both published numbers to rounding on these 500 rollouts.
 
 ## Consequence for v3 (not pre-specified)

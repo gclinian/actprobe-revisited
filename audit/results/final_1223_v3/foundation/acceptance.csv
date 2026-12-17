@@ -6,7 +6,7 @@ scenes with 5 E episodes,250.0,250.0,0.0,PLAN_1223_V3 section 3,True
 scenes with 6 E episodes,250.0,250.0,0.0,PLAN_1223_V3 section 3,True
 episodes excluded from E,250.0,250.0,0.0,PLAN_1223_V3 section 3,True
 excluded episodes with noise seed 1,250.0,250.0,0.0,PLAN_1223_V3 section 3,True
-"training seeds in every score file = 0,1,2 (1 = yes)",1.0,1.0,0.0,assertion in comp.v3,True
+"score files (of 6) whose training seeds are 0,1,2",6.0,6.0,0.0,"field 'seeds' of the six score files lstm-{M4,M6,M7}-c{13,25}.npz",True
 A-13-wi-M4 point,0.5879551820728292,0.5879551820728292,0.0,official_table.csv id A-13-wi-M4,True
 A-13-wi-M4 lo95,0.5491064780127279,0.5491064780127279,0.0,official_table.csv id A-13-wi-M4,True
 A-13-wi-M4 hi95,0.6263381407558442,0.6263381407558442,0.0,official_table.csv id A-13-wi-M4,True

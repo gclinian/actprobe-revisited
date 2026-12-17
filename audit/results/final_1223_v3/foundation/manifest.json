@@ -2,9 +2,313 @@
  "item": "Y1 v3_foundation",
  "status": "exploratory (phase 3)",
  "spec": "docs/plan/PLAN_1223_V3.md",
- "git_head": "8b1e3c5f23c5c764b3a526e1384bf88204db6503",
+ "git_head": "680ba83b579a2fc899078c86ac8fd72beb4dd339",
  "base_commit": "7d653bc",
  "commits_since_base": [
+  {
+   "commit": "680ba83b579a",
+   "subject": "v3 fixes: computed seed acceptance row, pair_table cache docstring, SAFE task-5 note, macro task-set share, figure 1 layout, STAC direction note (code)",
+   "files": [
+    "M\taudit/scripts/v3_safe_by_task.py",
+    "M\taudit/scripts/v3_safe_fig.py",
+    "M\taudit/scripts/v3_safe_stac_check.py",
+    "M\tcomplementarity/scripts/v3_foundation.py",
+    "M\tcomplementarity/src/comp/v3.py"
+   ]
+  },
+  {
+   "commit": "84d7f0883c99",
+   "subject": "Progress board: v3 Y1-Y4 done and independently verified (foundation, SAFE by task, score replacement, outcome-controlled visual swap)",
+   "files": [
+    "M\tdocs/progress/STATUS.md"
+   ]
+  },
+  {
+   "commit": "4ebe5d2caf0b",
+   "subject": "Audit: v3 A re-verification after fixes (cutoff difference recomputed independently, all three findings fixed, pass)",
+   "files": [
+    "M\tdocs/experiments/05_audit/v3_a.md"
+   ]
+  },
+  {
+   "commit": "3c0fe15b65ba",
+   "subject": "v3 A fix: cutoff difference on common pairs (not pre-specified), wording of lead and section 6",
+   "files": [
+    "M\taudit/results/final_1223_v3/A/checks.md",
+    "A\taudit/results/final_1223_v3/A/cutoff_difference.csv",
+    "M\taudit/results/final_1223_v3/A/manifest.json",
+    "M\taudit/results/final_1223_v3/A/peer_by_pair.csv.gz",
+    "M\taudit/results/final_1223_v3/A/timing.json",
+    "M\tdocs/experiments/10_final_v3/rq2_score_replacement.md"
+   ]
+  },
+  {
+   "commit": "c3929775015c",
+   "subject": "v3 A fix: direct cutoff difference on common pairs (not pre-specified)",
+   "files": [
+    "M\tcomplementarity/scripts/v3_a_run.py"
+   ]
+  },
+  {
+   "commit": "cc6b52985825",
+   "subject": "Audit: v3 Y3 analysis A independently recomputed (1 major wording issue, 2 minor)",
+   "files": [
+    "A\tdocs/experiments/05_audit/v3_a.md"
+   ]
+  },
+  {
+   "commit": "631a056ec4d0",
+   "subject": "Audit: v3 B re-verification after fixes (all four findings fixed, results unchanged, pass)",
+   "files": [
+    "M\tdocs/experiments/05_audit/v3_b.md"
+   ]
+  },
+  {
+   "commit": "4e72c9549e9c",
+   "subject": "v3 B doc: correct fix time",
+   "files": [
+    "M\tdocs/experiments/10_final_v3/rq3_visual_swap.md"
+   ]
+  },
+  {
+   "commit": "8b807056c9db",
+   "subject": "v3 B fix: per-pair sign wording, result sentence, task-equal note, worked-example rule (results unchanged)",
+   "files": [
+    "M\taudit/results/final_1223_v3/B/checks.md",
+    "M\taudit/results/final_1223_v3/B/manifest.json",
+    "M\taudit/results/final_1223_v3/B/swap_scores.csv.gz",
+    "M\tdocs/experiments/10_final_v3/rq3_visual_swap.md"
+   ]
+  },
+  {
+   "commit": "29e6ccf9dab2",
+   "subject": "v3 B fix: per-pair D sign counts, task-equal zero-weight count, worked-example rule and docstring wording",
+   "files": [
+    "M\tcomplementarity/scripts/v3_b_analyze.py",
+    "M\tcomplementarity/src/comp/v3_swap.py"
+   ]
+  },
+  {
+   "commit": "ab2a690852f9",
+   "subject": "Audit: v3 Y4 outcome-controlled visual swap independently recomputed (1 major wording issue, 3 minor)",
+   "files": [
+    "A\tdocs/experiments/05_audit/v3_b.md"
+   ]
+  },
+  {
+   "commit": "2565cb8ed8a2",
+   "subject": "v3 B: results (coverage, scores, conditions, contrasts, checks, mismatch) and document (exploratory)",
+   "files": [
+    "A\taudit/results/final_1223_v3/B/by_task.csv",
+    "A\taudit/results/final_1223_v3/B/checks.md",
+    "A\taudit/results/final_1223_v3/B/contrasts.csv",
+    "A\taudit/results/final_1223_v3/B/coverage.csv",
+    "A\taudit/results/final_1223_v3/B/coverage_excluded.csv",
+    "A\taudit/results/final_1223_v3/B/episode_index.csv",
+    "A\taudit/results/final_1223_v3/B/example_scene.csv",
+    "A\taudit/results/final_1223_v3/B/manifest.json",
+    "A\taudit/results/final_1223_v3/B/repro.csv",
+    "A\taudit/results/final_1223_v3/B/swap_by_pair.csv",
+    "A\taudit/results/final_1223_v3/B/swap_scores.csv.gz",
+    "A\taudit/results/final_1223_v3/B/wiring.csv",
+    "A\tdocs/experiments/10_final_v3/rq3_visual_swap.md"
+   ]
+  },
+  {
+   "commit": "96792de017fc",
+   "subject": "v3 B: wording of a descriptive check",
+   "files": [
+    "M\tcomplementarity/scripts/v3_b_analyze.py"
+   ]
+  },
+  {
+   "commit": "c21a5fe391e0",
+   "subject": "v3 A: cross-seed score replacement results, checks and document (exploratory)",
+   "files": [
+    "A\taudit/results/final_1223_v3/A/anchors.csv",
+    "A\taudit/results/final_1223_v3/A/checks.md",
+    "A\taudit/results/final_1223_v3/A/comparators_check.json",
+    "A\taudit/results/final_1223_v3/A/contrasts.csv",
+    "A\taudit/results/final_1223_v3/A/coverage.csv",
+    "A\taudit/results/final_1223_v3/A/episode_index.csv",
+    "A\taudit/results/final_1223_v3/A/example_two_scenes.csv",
+    "A\taudit/results/final_1223_v3/A/manifest.json",
+    "A\taudit/results/final_1223_v3/A/peer_by_pair.csv.gz",
+    "A\taudit/results/final_1223_v3/A/readings.csv",
+    "A\taudit/results/final_1223_v3/A/timing.json",
+    "A\taudit/results/final_1223_v3/A/unit_tests.json",
+    "A\tdocs/experiments/10_final_v3/rq2_score_replacement.md"
+   ]
+  },
+  {
+   "commit": "305dda7b39bc",
+   "subject": "v3 B: worked-example rule, share of unchanged swapped scores",
+   "files": [
+    "M\tcomplementarity/scripts/v3_b_analyze.py"
+   ]
+  },
+  {
+   "commit": "f4bc0e694699",
+   "subject": "Audit: v3 Y2 SAFE by split and task independently recomputed (pass, 4 minor issues)",
+   "files": [
+    "A\tdocs/experiments/05_audit/v3_safe.md"
+   ]
+  },
+  {
+   "commit": "3243de6f388a",
+   "subject": "v3 B: check-2 failure demonstration feeds the swapped sequence into M6; call-0 frame check",
+   "files": [
+    "M\tcomplementarity/scripts/v3_b_analyze.py",
+    "M\tcomplementarity/scripts/v3_b_infer.py"
+   ]
+  },
+  {
+   "commit": "61338a8566c8",
+   "subject": "v3 B: analysis script (conditions, contrasts, checks, mismatch; exploratory)",
+   "files": [
+    "A\tcomplementarity/scripts/v3_b_analyze.py",
+    "M\tcomplementarity/src/comp/v3_swap.py"
+   ]
+  },
+  {
+   "commit": "6189b963c0f7",
+   "subject": "v3 A: direction relative to 0.5 for AUROC levels",
+   "files": [
+    "M\tcomplementarity/scripts/v3_a_run.py"
+   ]
+  },
+  {
+   "commit": "3b0b67c410ee",
+   "subject": "v3 A: analysis script (exploratory)",
+   "files": [
+    "A\tcomplementarity/scripts/v3_a_run.py"
+   ]
+  },
+  {
+   "commit": "d1251448b780",
+   "subject": "Audit: v3 Y1 foundation independently recomputed (pass, 3 minor issues)",
+   "files": [
+    "A\tdocs/experiments/05_audit/v3_foundation.md"
+   ]
+  },
+  {
+   "commit": "a2cbace8a532",
+   "subject": "v3 S: record actual end times",
+   "files": [
+    "M\taudit/results/final_1223_v3/safe/checks.md",
+    "M\taudit/results/final_1223_v3/safe/manifest.json",
+    "M\taudit/results/final_1223_v3/safe/stac_check.md",
+    "M\tdocs/experiments/10_final_v3/rq1_safe.md"
+   ]
+  },
+  {
+   "commit": "69871f27191d",
+   "subject": "v3 S: SAFE-LSTM vs STAC-Single by split and task - tables, STAC check, figure 1, document (exploratory)",
+   "files": [
+    "A\taudit/results/final_1223_v3/figures/fig1_safe_pairing.pdf",
+    "A\taudit/results/final_1223_v3/figures/fig1_safe_pairing.png",
+    "A\taudit/results/final_1223_v3/safe/bootstrap.csv",
+    "A\taudit/results/final_1223_v3/safe/checks.md",
+    "A\taudit/results/final_1223_v3/safe/manifest.json",
+    "A\taudit/results/final_1223_v3/safe/repro_check.csv",
+    "A\taudit/results/final_1223_v3/safe/run_info.json",
+    "A\taudit/results/final_1223_v3/safe/safe_by_task.csv",
+    "A\taudit/results/final_1223_v3/safe/safe_decomposition.csv",
+    "A\taudit/results/final_1223_v3/safe/sensitivity.csv",
+    "A\taudit/results/final_1223_v3/safe/stac_check.md",
+    "A\taudit/results/final_1223_v3/safe/stac_rmean/bootstrap.csv",
+    "A\taudit/results/final_1223_v3/safe/stac_rmean/repro_check.csv",
+    "A\taudit/results/final_1223_v3/safe/stac_rmean/run_info.json",
+    "A\taudit/results/final_1223_v3/safe/stac_rmean/safe_by_task.csv",
+    "A\taudit/results/final_1223_v3/safe/stac_rmean/safe_decomposition.csv",
+    "A\taudit/results/final_1223_v3/safe/stac_rmean/sensitivity.csv",
+    "A\taudit/results/final_1223_v3/safe/stac_rmean/task5_check.csv",
+    "A\taudit/results/final_1223_v3/safe/stac_rmean/ties.csv",
+    "A\taudit/results/final_1223_v3/safe/stac_variants.csv",
+    "A\taudit/results/final_1223_v3/safe/task5_check.csv",
+    "A\taudit/results/final_1223_v3/safe/ties.csv",
+    "A\taudit/results/final_1223_v3/safe_by_task.csv",
+    "A\tdocs/experiments/10_final_v3/rq1_safe.md"
+   ]
+  },
+  {
+   "commit": "315e5694b7dc",
+   "subject": "v3 A: peer-score module and unit tests (exploratory)",
+   "files": [
+    "A\tcomplementarity/scripts/v3_a_tests.py",
+    "A\tcomplementarity/src/comp/v3_peer.py"
+   ]
+  },
+  {
+   "commit": "cafc9d82cc31",
+   "subject": "v3 B: outcome-controlled visual swap library and inference script (exploratory)",
+   "files": [
+    "A\tcomplementarity/scripts/v3_b_infer.py",
+    "A\tcomplementarity/src/comp/v3_swap.py"
+   ]
+  },
+  {
+   "commit": "0dc3d3e18390",
+   "subject": "v3 S: figure 1 label",
+   "files": [
+    "M\taudit/scripts/v3_safe_fig.py"
+   ]
+  },
+  {
+   "commit": "a20c5af5119a",
+   "subject": "v3 S: figure 1 layout",
+   "files": [
+    "M\taudit/scripts/v3_safe_fig.py"
+   ]
+  },
+  {
+   "commit": "543441cf2617",
+   "subject": "v3 S: figure 1 script (exploratory)",
+   "files": [
+    "A\taudit/scripts/v3_safe_fig.py"
+   ]
+  },
+  {
+   "commit": "9fbcedb4567d",
+   "subject": "v3 Y1 foundation: acceptance (112/112 reproduced), populations of A and B, data structure, checkpoint inventory; document (exploratory)",
+   "files": [
+    "A\taudit/results/final_1223_v3/foundation/acceptance.csv",
+    "A\taudit/results/final_1223_v3/foundation/baselines.csv",
+    "A\taudit/results/final_1223_v3/foundation/call0_check.csv",
+    "A\taudit/results/final_1223_v3/foundation/checkpoints.csv",
+    "A\taudit/results/final_1223_v3/foundation/image_features.json",
+    "A\taudit/results/final_1223_v3/foundation/manifest.json",
+    "A\taudit/results/final_1223_v3/foundation/population_A.csv",
+    "A\taudit/results/final_1223_v3/foundation/population_A_donors.csv",
+    "A\taudit/results/final_1223_v3/foundation/population_B.csv",
+    "A\taudit/results/final_1223_v3/foundation/population_B_by_task.csv",
+    "A\taudit/results/final_1223_v3/foundation/population_B_rules.csv",
+    "A\taudit/results/final_1223_v3/foundation/population_B_scenes.csv",
+    "A\taudit/results/final_1223_v3/foundation/structure_campaign_by_seed.csv",
+    "A\taudit/results/final_1223_v3/foundation/structure_failrate_by_seed.csv",
+    "A\taudit/results/final_1223_v3/foundation/structure_ncalls.csv",
+    "A\taudit/results/final_1223_v3/foundation/structure_scene_mix.csv",
+    "A\taudit/results/final_1223_v3/foundation/structure_seeds_per_scene.csv",
+    "A\taudit/results/final_1223_v3/foundation/structure_task.csv",
+    "A\taudit/results/final_1223_v3/foundation/swap_repro.csv",
+    "A\taudit/results/final_1223_v3/foundation/timing.json",
+    "A\tdocs/experiments/10_final_v3/foundation.md"
+   ]
+  },
+  {
+   "commit": "23c66bd0c4da",
+   "subject": "v3 S: optional running-mean STAC-Single variant (not pre-specified)",
+   "files": [
+    "M\taudit/scripts/v3_safe_by_task.py"
+   ]
+  },
+  {
+   "commit": "630c214ff287",
+   "subject": "v3 S: STAC-Single implementation check script (exploratory)",
+   "files": [
+    "A\taudit/scripts/v3_safe_stac_check.py"
+   ]
+  },
   {
    "commit": "8b1e3c5f23c5",
    "subject": "v3 Y1: B coverage by task, excluded scenes, A population at c = 1",
@@ -38,10 +342,94 @@
   }
  ],
  "files_changed_since_base": [
+  "A\taudit/results/final_1223_v3/A/anchors.csv",
+  "A\taudit/results/final_1223_v3/A/checks.md",
+  "A\taudit/results/final_1223_v3/A/comparators_check.json",
+  "A\taudit/results/final_1223_v3/A/contrasts.csv",
+  "A\taudit/results/final_1223_v3/A/coverage.csv",
+  "A\taudit/results/final_1223_v3/A/cutoff_difference.csv",
+  "A\taudit/results/final_1223_v3/A/episode_index.csv",
+  "A\taudit/results/final_1223_v3/A/example_two_scenes.csv",
+  "A\taudit/results/final_1223_v3/A/manifest.json",
+  "A\taudit/results/final_1223_v3/A/peer_by_pair.csv.gz",
+  "A\taudit/results/final_1223_v3/A/readings.csv",
+  "A\taudit/results/final_1223_v3/A/timing.json",
+  "A\taudit/results/final_1223_v3/A/unit_tests.json",
+  "A\taudit/results/final_1223_v3/B/by_task.csv",
+  "A\taudit/results/final_1223_v3/B/checks.md",
+  "A\taudit/results/final_1223_v3/B/contrasts.csv",
+  "A\taudit/results/final_1223_v3/B/coverage.csv",
+  "A\taudit/results/final_1223_v3/B/coverage_excluded.csv",
+  "A\taudit/results/final_1223_v3/B/episode_index.csv",
+  "A\taudit/results/final_1223_v3/B/example_scene.csv",
+  "A\taudit/results/final_1223_v3/B/manifest.json",
+  "A\taudit/results/final_1223_v3/B/repro.csv",
+  "A\taudit/results/final_1223_v3/B/swap_by_pair.csv",
+  "A\taudit/results/final_1223_v3/B/swap_scores.csv.gz",
+  "A\taudit/results/final_1223_v3/B/wiring.csv",
+  "A\taudit/results/final_1223_v3/figures/fig1_safe_pairing.pdf",
+  "A\taudit/results/final_1223_v3/figures/fig1_safe_pairing.png",
+  "A\taudit/results/final_1223_v3/foundation/acceptance.csv",
+  "A\taudit/results/final_1223_v3/foundation/baselines.csv",
+  "A\taudit/results/final_1223_v3/foundation/call0_check.csv",
+  "A\taudit/results/final_1223_v3/foundation/checkpoints.csv",
+  "A\taudit/results/final_1223_v3/foundation/image_features.json",
+  "A\taudit/results/final_1223_v3/foundation/manifest.json",
+  "A\taudit/results/final_1223_v3/foundation/population_A.csv",
+  "A\taudit/results/final_1223_v3/foundation/population_A_donors.csv",
+  "A\taudit/results/final_1223_v3/foundation/population_B.csv",
+  "A\taudit/results/final_1223_v3/foundation/population_B_by_task.csv",
+  "A\taudit/results/final_1223_v3/foundation/population_B_rules.csv",
+  "A\taudit/results/final_1223_v3/foundation/population_B_scenes.csv",
+  "A\taudit/results/final_1223_v3/foundation/structure_campaign_by_seed.csv",
+  "A\taudit/results/final_1223_v3/foundation/structure_failrate_by_seed.csv",
+  "A\taudit/results/final_1223_v3/foundation/structure_ncalls.csv",
+  "A\taudit/results/final_1223_v3/foundation/structure_scene_mix.csv",
+  "A\taudit/results/final_1223_v3/foundation/structure_seeds_per_scene.csv",
+  "A\taudit/results/final_1223_v3/foundation/structure_task.csv",
+  "A\taudit/results/final_1223_v3/foundation/swap_repro.csv",
+  "A\taudit/results/final_1223_v3/foundation/timing.json",
+  "A\taudit/results/final_1223_v3/safe/bootstrap.csv",
+  "A\taudit/results/final_1223_v3/safe/checks.md",
+  "A\taudit/results/final_1223_v3/safe/manifest.json",
+  "A\taudit/results/final_1223_v3/safe/repro_check.csv",
+  "A\taudit/results/final_1223_v3/safe/run_info.json",
+  "A\taudit/results/final_1223_v3/safe/safe_by_task.csv",
+  "A\taudit/results/final_1223_v3/safe/safe_decomposition.csv",
+  "A\taudit/results/final_1223_v3/safe/sensitivity.csv",
+  "A\taudit/results/final_1223_v3/safe/stac_check.md",
+  "A\taudit/results/final_1223_v3/safe/stac_rmean/bootstrap.csv",
+  "A\taudit/results/final_1223_v3/safe/stac_rmean/repro_check.csv",
+  "A\taudit/results/final_1223_v3/safe/stac_rmean/run_info.json",
+  "A\taudit/results/final_1223_v3/safe/stac_rmean/safe_by_task.csv",
+  "A\taudit/results/final_1223_v3/safe/stac_rmean/safe_decomposition.csv",
+  "A\taudit/results/final_1223_v3/safe/stac_rmean/sensitivity.csv",
+  "A\taudit/results/final_1223_v3/safe/stac_rmean/task5_check.csv",
+  "A\taudit/results/final_1223_v3/safe/stac_rmean/ties.csv",
+  "A\taudit/results/final_1223_v3/safe/stac_variants.csv",
+  "A\taudit/results/final_1223_v3/safe/task5_check.csv",
+  "A\taudit/results/final_1223_v3/safe/ties.csv",
+  "A\taudit/results/final_1223_v3/safe_by_task.csv",
   "A\taudit/scripts/v3_safe_by_task.py",
+  "A\taudit/scripts/v3_safe_fig.py",
+  "A\taudit/scripts/v3_safe_stac_check.py",
+  "A\tcomplementarity/scripts/v3_a_run.py",
+  "A\tcomplementarity/scripts/v3_a_tests.py",
+  "A\tcomplementarity/scripts/v3_b_analyze.py",
+  "A\tcomplementarity/scripts/v3_b_infer.py",
   "A\tcomplementarity/scripts/v3_foundation.py",
   "A\tcomplementarity/src/comp/v3.py",
+  "A\tcomplementarity/src/comp/v3_peer.py",
+  "A\tcomplementarity/src/comp/v3_swap.py",
   "A\tcomplementarity/tools/fetch_v3.sh",
+  "A\tdocs/experiments/05_audit/v3_a.md",
+  "A\tdocs/experiments/05_audit/v3_b.md",
+  "A\tdocs/experiments/05_audit/v3_foundation.md",
+  "A\tdocs/experiments/05_audit/v3_safe.md",
+  "A\tdocs/experiments/10_final_v3/foundation.md",
+  "A\tdocs/experiments/10_final_v3/rq1_safe.md",
+  "A\tdocs/experiments/10_final_v3/rq2_score_replacement.md",
+  "A\tdocs/experiments/10_final_v3/rq3_visual_swap.md",
   "A\tdocs/plan/PLAN_1223_V3.md",
   "M\tdocs/progress/STATUS.md"
  ],
@@ -263,5 +651,5 @@
  "boot_seed": 20261118,
  "n_boot": 2000,
  "tol": 1e-06,
- "created_taipei": "2026-12-17 16:03:53 CST"
+ "created_taipei": "2026-12-17 17:07:51 CST"
 }

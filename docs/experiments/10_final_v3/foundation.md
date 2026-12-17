@@ -2,13 +2,13 @@
 
 **地位：探索性（exploratory）。** 第三階段（v3）的所有分析都在看過第一、二階段的結果之後才提出，而且重用同一批 rollout（規則：[`PLAN_1223_V3.md`](../../plan/PLAN_1223_V3.md) 第 3、5、6 節）。這一項不產生新的結果數字，只確認 A、B 兩項分析要用的資料、分數、配對、重抽與 checkpoint 和先前已查核的數字完全一致。第一階段的主要結果與既有的結果檔、文件、報告、海報都沒有更動。
 
-- 執行：2026-12-17 16:03（台北時間），一台 server，只用 CPU（`CUDA_VISIBLE_DEVICES=""`），全程 7.9 秒（`timing.json`）。沒有做任何推論，也沒有訓練任何模型。
+- 執行：第一次在 2026-12-17 16:03（台北時間）。為了修正驗收表的一列（見第 2 節末），2026-12-17 17:07 重跑一次：一台 server，只用 CPU（`CUDA_VISIBLE_DEVICES=""`），全程 25.5 秒（`timing.json`）。重跑後，除了 `acceptance.csv` 的那一列，所有結果 CSV 與重跑前逐位元相同；`manifest.json`、`timing.json` 只更新了 git HEAD、commit 清單與時間。沒有做任何推論，也沒有訓練任何模型。
 - 程式：[`complementarity/src/comp/v3.py`](../../../complementarity/src/comp/v3.py)（共用的讀取函式庫）、[`complementarity/scripts/v3_foundation.py`](../../../complementarity/scripts/v3_foundation.py)。
 - 結果檔：[`audit/results/final_1223_v3/foundation/`](../../../audit/results/final_1223_v3/foundation/)，下文簡稱 `foundation/`。
 
 ## 結果
 
-**驗收通過。** `foundation/acceptance.csv` 的 112 項都與預期相符，沒有任何一項未重現：
+**驗收通過。** `foundation/acceptance.csv` 的 112 項都與預期相符，沒有任何一項未重現；112 項的測得值都是從檔案實際算出的（一列在查核後修正，見第 2 節末）。重點如下：
 
 - 精確重複集合 E 的 7 個數字全部相同。
 - Within-scene 與 cross-scene 的 AUROC 和差值（M4、M6、M7，c = 13、25，點估計與 95% 區間的上下界，共 72 個數）與 `official_table.csv` 相比，最大差異是 9.7e-17，遠低於 1e-9 的門檻。配對數、場景數、任務數完全相同。
@@ -83,6 +83,9 @@
 | B 的有序 (receiver, donor) 組合，c = 13 / 25（團隊估計） | 2,890 / 1,760 | 2,890 / 1,760 |
 | Cross-scene 配對 / 場景，c = 13 | 26,062 / 480 | 26,062 / 480 |
 | Cross-scene 配對 / 場景，c = 25 | 15,713 / 376 | 15,713 / 376 |
+| training seed 為 0、1、2 的分數檔（直接讀六個檔的 `seeds` 欄） | 6 / 6 | 6 / 6 |
+
+**驗收表的修正（2026-12-17）。** 第一版的「training seeds in every score file = 0,1,2」列，測得值是程式中寫死的 1，所以不可能失敗；真正的保護是 `comp.v3._score_file` 的 assertion。獨立查核（`docs/experiments/05_audit/v3_foundation.md`）指出這一點。現在這一列改為直接用 numpy 讀六個分數檔的 `seeds` 欄（不經過 `comp.v3` 的讀取函式），計算其中有幾個檔是 0、1、2：預期 6，測得 6。項目總數仍是 112，全部是實測。
 
 **兩條獨立的重算路徑。**
 
@@ -130,6 +133,8 @@ c = 1 這一列的母體與 c = 13 相同，因為 c = 13 時 E 的每一次執�
 | 25 | 只留 E 全員合格的場景 | 15,713 / 376 | 11,902 / 239 / 10 | 3,811（92；151；4；3,564） | 4.54 / 4.54 | 248,266 |
 
 來源：`foundation/population_A.csv`。
+
+「只留 E 全員合格的場景」那一列的流失拆法，依兩個條件的套用順序而定：程式先判斷每一側的場景是否「合格執行少於 2 次」，只有兩側都不是的配對才歸入「只因非全員合格」。若改變套用順序（例如先套用「全員合格」，或把兩個條件合併後逐側判斷），各類的數目會不同，但流失總數 3,811 不變。
 
 **流失的原因。** c = 25 時有 142 個場景的合格執行少於兩次，其中 27 個剛好一次，其他是零次。只有一次合格執行的場景，自己這一側沒有 donor，所以退出；c = 13 時沒有這種場景。
 
@@ -194,7 +199,7 @@ c = 1 這一列的母體與 c = 13 相同，因為 c = 13 時 E 的每一次執�
 | `call0(group)` | (3, N)：c = 13 那次訓練的測試折模型在第 0 次呼叫的分數（即 c = 1 的分數） | `s1 = v3.call0("M4")` |
 | `call0_check(group)` | dict：call0 與 c = 13 分數、c = 25 那次訓練的 call 0 的比較 | `v3.call0_check("M7")` |
 | `h(a, b, tol=1e-6)` | 逐元素 1 / 0.5 / 0（`comp.pairs.compare_scores`） | `v3.h([0.3, 0.2], [0.2, 0.2])  # [1, 0.5]` |
-| `pair_table(c)` | `comp.pairing.PairTable`：within-scene 在前（已確認等於 `comp.pairs.build_pairs(c)`），cross-scene 在後；`.pairing("within" \| "cross")`、`.subset(mask)`、`f_idx`、`s_idx`、`gf`、`gs` | `Tx = v3.pair_table(13).pairing("cross")` |
+| `pair_table(c)` | `comp.pairing.PairTable`：within-scene 在前（已確認等於 `comp.pairs.build_pairs(c)`），cross-scene 在後；`.pairing("within" \| "cross")`、`.subset(mask)`、`f_idx`、`s_idx`、`gf`、`gs`。**回傳的是快取中共用的同一個物件，不是副本**：不要就地修改它或它的陣列（之後的呼叫會拿到改過的配對），要用 `.pairing("within" \| "cross")` 或 `.subset(mask)` 產生新表（這兩者會複製陣列；`.pairing("same_task")` 回傳物件本身，`.info` 由所有衍生的表共用） | `Tx = v3.pair_table(13).pairing("cross")` |
 | `pair_table_from(mask, c)` | 同上，但 mask 為 False 的 episode 視為不在 E | `v3.pair_table_from(ep.noise_seed.to_numpy() != 1, 13)` |
 | `boot_weights()` | `{"init": (2000, 500), "task": (2000, 500)}` 抽中次數，欄 = 場景編號 g | `W = v3.boot_weights()["init"]` |
 | `pair_values(score, T, tol=1e-6)` | (S, n_pairs) 的 h(score[f], score[s]) | `v = v3.pair_values(v3.oof("M4", 13), Tx)` |

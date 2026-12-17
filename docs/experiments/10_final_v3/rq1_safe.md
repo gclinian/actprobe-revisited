@@ -60,7 +60,7 @@ Policy π0-FAST；監控器 SAFE-LSTM（讀 π0-FAST 的 hidden state）與 STAC
 | 2 | 8 | 104 | 50 / 0 | 0 | 0% | 0% | NA | NA | NA |
 | 2 | 9 | 48 | 35 / 15 | 525 | 55.0% | 10.1% | 0.8286 (82.86) | 0.8248 (82.48) | +0.0038 (+0.38) |
 
-- task 5 的 50 次 rollout 在 split 0 與 split 1 都在 val_unseen。STAC-Single 在兩個 split 分別重算，50 次 rollout 的分數完全相同（最大差 0，[`task5_check.csv`](../../../audit/results/final_1223_v3/safe/task5_check.csv)）。SAFE-LSTM 的分數不同，因為兩個 split 的模型不同：split 0 減 split 1 平均 +0.098，範圍 −0.183 到 +0.377。兩個 split 的 task 5 同任務 AUROC 都遠低於 STAC-Single（0.389 與 0.345，STAC-Single 是 0.752）。task 5 在 split 2 是 Seen 任務，那裡 SAFE-LSTM 是 0.635、STAC-Single 是 0.896（同一個檔案）。
+- task 5 的 50 次 rollout 在 split 0 與 split 1 都在 val_unseen。兩個 split 的 STAC-Single 分數**依構造必然相同**：STAC-Single 不需訓練，時間窗 T_task 又是用全部 500 次 rollout 算的，所以 split 完全不進入計算；[`task5_check.csv`](../../../audit/results/final_1223_v3/safe/task5_check.csv) 中兩個 split 的 STAC-Single 欄是同一個計算做兩次（差 0），不是一項獨立的檢驗。SAFE-LSTM 的分數不同，因為兩個 split 的模型不同：split 0 減 split 1 平均 +0.098，範圍 −0.183 到 +0.377。兩個 split 的 task 5 同任務 AUROC 都遠低於 STAC-Single（0.389 與 0.345，STAC-Single 是 0.752）。task 5 在 split 2 是 Seen 任務，那裡 SAFE-LSTM 是 0.635、STAC-Single 是 0.896（同一個檔案）。
 - task 8 在整批資料中 50 次全部失敗，所以沒有同任務配對；它的 rollout 只出現在 Pooled 與跨任務配對中。
 
 ## 表 3：敏感度（全部標為 sensitivity，只作描述）
@@ -83,6 +83,7 @@ Policy π0-FAST；監控器 SAFE-LSTM（讀 π0-FAST 的 hidden state）與 STAC
 | (a) 前 29 次呼叫，Pooled | Unseen | 0.1983 [0.1364, 0.2655] | +19.83 [+13.64, +26.55] |
 | (a) 前 29 次呼叫，同任務 | Unseen | −0.1276 [−0.2267, −0.0123] | −12.76 [−22.67, −1.23] |
 
+- (b) Macro 的區間要注意：每次重抽只對「該次重抽中兩類都還在」的任務平均。重抽的格子包含訓練用的 rollout，所以一個 Seen 任務少數幾次的評估失敗（或成功）可能一次都沒被抽中，這個任務就在該次重抽中退出 Macro。在 2,000 次重抽中，有 75.6% 至少有一個 Seen 任務在至少一個 split 中退出（三個 split 依序 42.3%、53.3%、10.8%；例如 task 1 在 split 0 與 split 1 都只有 1 次評估失敗，分別在 29.4% 與 28.8% 的重抽中退出）。所以 Seen Macro 的區間 [−6.59, +12.11] 是在一個每次重抽都可能不同的任務集合上算的。Unseen 任務的 rollout 全部用於評估，類別數固定，沒有任何任務退出（0%）。同樣的原因，Seen 的同任務占比 w 也隨重抽變動（三個 split 平均 0.081，95% 區間 [0.069, 0.093]），Unseen 的 w 則固定。來源：[`run_info.json`](../../../audit/results/final_1223_v3/safe/run_info.json) 的 `macro_task_set_by_draw`、`bootstrap.csv` 的 `w_same_task` 列。
 - (a) 29 是全部 rollout 最少的呼叫次數，也是最短的任務時間窗（task 5）；每次 rollout 都至少有 29 次呼叫。在前 29 次呼叫，STAC-Single 的 Pooled AUROC 只有 0.621（Seen）與 0.580（Unseen），所以 Pooled Δ 變大。
 - 既有的、以任務為單位重抽的區間：Unseen 同任務 Δ 是 [−0.2481, +0.0642]，即 [−24.81, +6.42] points（來源 `audit/results/safe_own/g4_lstm/g4_bootstrap_diff.csv`，列 `lstm_encoded_mean,val_unseen,task,within`）。它包含 0；上表以 rollout 重抽的區間 [−23.45, −3.01] 不包含 0。兩者回答不同的問題：前者把任務當成抽樣單位，後者把這幾個任務固定。
 - (c) 逐一排除任務（在每個含有該任務的 split 都拿掉，再對三個 split 平均）的 Unseen 同任務 Δ：
@@ -102,7 +103,7 @@ Policy π0-FAST；監控器 SAFE-LSTM（讀 π0-FAST 的 hidden state）與 STAC
 
 - 函數、replan steps = 5、第 0 次呼叫記 0、相鄰 chunk 的 5 步重疊、L2 norm 後對重疊步平均、running max、每個任務的最短時間窗，本專案的版本都與 SAFE 的程式（commit b8e31df）相同。
 - 差異在時間上的彙整。SAFE 的資料載入程式同時存了每個指標的 running mean（`stac_single_rmean`）。整理論文表格的程式用子字串比對指標名稱，所以 `stac_single_rmean` 也算成 "stac_single"；接著保留三個 seed 平均 val_seen 最高的那一個。running mean 版本在 Seen / Unseen 得到 0.8546 / 0.8116（85.46 / 81.16），與論文相同；本專案的原始版本是 0.8371 / 0.7749（83.71 / 77.49）。
-- 已排除的原因：split 的組成、時間窗、分數方向、第 0 次呼叫的 0、replan steps 不是 5、用整段 rollout 的最大值、只取單一時點。論文正文只提到「當下分數」與「累加（cumsum）」兩種版本，沒有提到 running mean；論文的描述與程式不一致。
+- 已排除的原因：split 的組成、時間窗、第 0 次呼叫的 0、replan steps 不是 5、用整段 rollout 的最大值、只取單一時點。分數方向沒有用檢驗排除：反向變體 `neg_raw` 是退化的（−raw 的最大值永遠是第 0 次呼叫補上的 0，分數是常數，AUROC 0.5），所以它不能檢驗方向；方向（越高越可能失敗）依據的是 SAFE 的程式碼，以及用這個方向的 running mean 重現了論文的兩個數字。論文正文只提到「當下分數」與「累加（cumsum）」兩種版本，沒有提到 running mean；論文的描述與程式不一致。
 - 核對時間：16:04 到約 16:12（台北時間），在兩小時的限制內。
 - **未預先指定**：用 running mean 版本重做整個分解（[`stac_rmean/`](../../../audit/results/final_1223_v3/safe/stac_rmean/safe_decomposition.csv)），三個 split 的平均 Δ：Seen Pooled +7.21、同任務 −1.55；Unseen Pooled +2.52、同任務 −17.77、跨任務 +6.93 points。這組數字只供參照，不用於任何結論。
 
@@ -110,7 +111,7 @@ Policy π0-FAST；監控器 SAFE-LSTM（讀 π0-FAST 的 hidden state）與 STAC
 
 ![fig1](../../../audit/results/final_1223_v3/figures/fig1_safe_pairing.png)
 
-[`fig1_safe_pairing.pdf`](../../../audit/results/final_1223_v3/figures/fig1_safe_pairing.pdf)。(a) Seen、(b) Unseen：每個 SAFE split 與三個 split 的平均，Pooled 配對（藍）與同任務配對（橘色斜線）的 Δ = SAFE-LSTM − STAC-Single（points）。(c) Unseen：每個 split 的同任務配對由哪些任務組成（T5 = SAFE task id 5，黑色；格內數字是配對數；T8 全部失敗，沒有同任務配對）。Policy π0-FAST，LIBERO-10，500 次 rollout；評分 = 任務最短時間窗內的 running max；點估計，沒有區間；Pooled 配對數 4,000 到 5,621、同任務配對數 270 到 1,549（每個 split 的數字見表 1）；每個 split 7 個 Seen、3 個 Unseen 任務。來源 `safe_decomposition.csv`、`safe_by_task.csv`；產圖程式 `audit/scripts/v3_safe_fig.py`。地位：探索性。
+[`fig1_safe_pairing.pdf`](../../../audit/results/final_1223_v3/figures/fig1_safe_pairing.pdf)。(a) Seen、(b) Unseen：每個 SAFE split 與三個 split 的平均，Pooled 配對（藍）與同任務配對（橘色斜線）的 Δ = SAFE-LSTM − STAC-Single（points）。(c) Unseen：每個 split 的同任務配對由哪些任務組成（T5 = SAFE task id 5，黑色；格內數字是配對數，太窄的 T7 標在長條右側；每列左側是該 split 的同任務配對總數；"one class" = T8 全部失敗，沒有同任務配對）。Policy π0-FAST，LIBERO-10，500 次 rollout；評分 = 任務最短時間窗內的 running max；點估計，沒有區間；Pooled 配對數 4,000 到 5,621、同任務配對數 270 到 1,549（每個 split 的數字見表 1）；每個 split 7 個 Seen、3 個 Unseen 任務。來源 `safe_decomposition.csv`、`safe_by_task.csv`；產圖程式 `audit/scripts/v3_safe_fig.py`。地位：探索性。
 
 ## 可以說與不可以說
 
@@ -140,7 +141,9 @@ Policy π0-FAST；監控器 SAFE-LSTM（讀 π0-FAST 的 hidden state）與 STAC
 
 ## 檢查
 
-21 項檢查與量測值在 [`checks.md`](../../../audit/results/final_1223_v3/safe/checks.md)：重現既有數字（最大差 1.3e-16）、恆等式殘差（< 1e-9）、task 5 的 STAC-Single 完全相同、沒有同分、重跑結果逐位元相同、圖的大小與配色。
+21 項檢查與量測值在 [`checks.md`](../../../audit/results/final_1223_v3/safe/checks.md)：重現既有數字（最大差 1.3e-16）、恆等式殘差（< 1e-9）、沒有同分、重跑結果逐位元相同、圖的大小與配色。task 5 的 STAC-Single 在兩個 split 相同，是依構造必然的結果，不算一項通過的檢驗（第 10 項）。
+
+**驗證後的修正（2026-12-17 17:07–17:09 台北時間）。** 獨立查核（[`docs/experiments/05_audit/v3_safe.md`](../05_audit/v3_safe.md)）提出 4 個 minor 問題，已處理：(1) task 5 的 STAC-Single 比較改寫為「依構造必然相同」（本文表 2 下方、`checks.md` 第 10 項、程式註解）；(2) Seen Macro 的任務集合隨重抽變動，補上比例（表 3 下方、`manifest.json` 的 `deviations`）；(3) 圖 1 重新排版：(a)(b) 的數字改為直寫，避免重疊與壓到 y 軸，(c) 的窄格標在長條外、配對總數移到列標籤，底部說明字放大並分兩行；(4) `stac_check.md` 中反向分數的說法改為「退化、沒有檢驗方向」。所有分析重跑一次，所有結果 CSV 與重跑前逐位元相同（sha256），只有 `run_info.json` 多了上述兩項說明，圖的數值不變。
 
 ## 如何重跑
 
