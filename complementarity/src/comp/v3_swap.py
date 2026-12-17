@@ -194,8 +194,9 @@ def boot_weighted(values: np.ndarray, T, base_w: np.ndarray | None = None, schem
                   task_equal: bool = False) -> tuple:
     """(point, (B,) distribution) of sum_p W_b[g_p] a_p v_p / sum_p W_b[g_p] a_p over within-scene pairs, where W_b are
     the resample multiplicities of comp.pairs.boot_weights() and a_p = base_w (default 1 = equal weight per pair).
-    task_equal: the ratio is formed per task and the tasks are averaged with equal weight (tasks with zero weight in
-    a resample are skipped, which happens only under scheme 'task')."""
+    task_equal: the ratio is formed per task and the tasks are averaged with equal weight. A task with zero weight in
+    a resample is skipped in that resample (nanmean). This happens under scheme 'task' and also under scheme 'init',
+    because the resample matrix draws from all scenes of a task, not only the scenes of the pair set T."""
     W = v3.boot_weights()[scheme]                                   # (B, G)
     v = np.asarray(values, float)
     a = np.ones(len(v)) if base_w is None else np.asarray(base_w, float)

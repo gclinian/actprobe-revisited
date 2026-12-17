@@ -295,6 +295,24 @@ def main():
             rows_c.append(custom_row(pt, dist, T, c, "M7", "B scene-equal", q, src))
             pt, dist = VS.boot_weighted(V7m[q], T, None, task_equal=True)
             rows_c.append(custom_row(pt, dist, T, c, "M7", "B task-equal", q, src))
+        # descriptive: resamples in which a task has no B scene (the resample matrix draws from all scenes of a task,
+        # not only the B scenes); boot_weighted(task_equal=True) skips such a task in that resample
+        Wi = v3.boot_weights()["init"]
+        gB = T.gf.astype(int)
+        zero = np.stack([Wi[:, np.unique(gB[T.task.astype(str) == t])].sum(1) == 0
+                         for t in sorted(set(T.task.astype(str)))], axis=1)       # (B, n_tasks)
+        chk["task_equal_zero_weight"] = dict(resamples_with_a_skipped_task=int(zero.any(1).sum()),
+                                             n_resamples=int(zero.shape[0]),
+                                             max_tasks_skipped=int(zero.sum(1).max()),
+                                             mean_tasks_skipped=float(zero.sum(1).mean()))
+        # descriptive (not pre-specified): sign of the per-pair D (seed mean, and per training seed)
+        dpp = V7m["delta_donor_outcome"]
+        sg = dict(seed_mean=dict(positive=int((dpp > 0).sum()), zero=int((dpp == 0).sum()),
+                                 negative=int((dpp < 0).sum())))
+        for s in range(3):
+            ds = V7["matched"][s] - V7["reversed"][s]
+            sg[f"seed{s}"] = dict(positive=int((ds > 0).sum()), zero=int((ds == 0).sum()), negative=int((ds < 0).sum()))
+        chk["D_pair_sign"] = sg
         tasks = sorted(set(T.task.astype(str)))
         for t in tasks:
             m = T.task.astype(str) != t
@@ -476,13 +494,16 @@ def main():
         # ---------------- worked example (c = 25: one scene with two failures and two successes)
         if c == 25:
             cand = Bsc[(Bsc.n_F == 2) & (Bsc.n_S == 2)].sort_values("g")
-            # rule (fixed before looking at the values of any one scene): the lowest scene index among the scenes with
-            # exactly two eligible failures and two eligible successes whose seed-mean D is not 0 (a scene in which
-            # no swap changes any score would not illustrate the conditions)
+            # rule: the lowest scene index among the scenes with exactly two eligible failures and two eligible
+            # successes whose seed-mean D is not 0. The condition "seed-mean D != 0" was added AFTER the first
+            # candidate (g = 37) had been seen: no swap changed its scores, so it would not illustrate the conditions.
+            # This affects only which scene illustrates the method, not any result.
             Dg = pd.Series(V7m["delta_donor_outcome"]).groupby(T.gf).mean()
             cand = cand[cand.g.map(lambda x: abs(Dg.loc[x]) > 0)]
             gx = int(cand.g.iloc[0])
-            chk["example_scene"] = dict(g=gx, rule="lowest g with n_F = n_S = 2 at c = 25 and seed-mean D != 0")
+            chk["example_scene"] = dict(g=gx, rule="lowest g with n_F = n_S = 2 at c = 25 and seed-mean D != 0 "
+                                                   "(the condition D != 0 was added after the first candidate, "
+                                                   "g = 37, had been seen to have no score change under any swap)")
             example(out, gx, runs[gx], mats["M7"][gx], fail, ep, c)
     # ---------------- write
     pd.DataFrame(coverage).to_csv(out / "coverage.csv", index=False)
@@ -594,6 +615,16 @@ def write_checks(out, checks, readings):
         if "example_scene" in k:
             L.append(f"- Worked example (example_scene.csv): scene g = {k['example_scene']['g']}; rule: "
                      f"{k['example_scene']['rule']}.")
+        sg = k["D_pair_sign"]
+        L.append("- Descriptive (not pre-specified): sign of the per-pair D = Matched - Reversed, pairs positive / zero "
+                 "/ negative: seed mean " + "{positive} / {zero} / {negative}".format(**sg["seed_mean"]) + "; " +
+                 "; ".join(f"training seed {s} " + "{positive} / {zero} / {negative}".format(**sg[f"seed{s}"])
+                           for s in range(3)) + ". Only the pooled D is the pre-specified quantity.")
+        tz = k["task_equal_zero_weight"]
+        L.append(f"- Task-equal sensitivity (descriptive): in {tz['resamples_with_a_skipped_task']} of "
+                 f"{tz['n_resamples']} resamples (scheme 'init') at least one task has no B scene and is skipped in "
+                 f"that resample (at most {tz['max_tasks_skipped']} tasks, mean {tz['mean_tasks_skipped']:.3f}); the "
+                 f"resample matrix draws from all scenes of a task, not only the B scenes.")
         L.append(f"- Low-mismatch split: {k['low_mismatch_attrition']}.")
         L.append(f"- boot_weighted (equal weights) vs comp.pairing estimate: max |diff| = "
                  f"{k['boot_weighted_equals_estimate']:.3g}.")
