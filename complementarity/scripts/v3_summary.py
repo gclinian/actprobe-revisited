@@ -1540,7 +1540,16 @@ def manifest(out: Path, run_info: Path):
                     "tables; figure 3 states 130 / 250 environment steps and the B reading; n_pairs filled for the 20 S "
                     "rows and the bootstrap part added to the S-RMEAN selectors; empty cell = NA stated in the "
                     "documents; values unchanged",
-             "where": "docs/experiments/05_audit/v3_final.md; rq3_visual_swap.md section 10"}],
+             "where": "docs/experiments/05_audit/v3_final.md; rq3_visual_swap.md section 10"},
+            {"item": "final examination, round 2", "finding": "WORDING ORDER (1 new minor in these files): two table "
+                                                              "cells (summary.md table 4, B row; docs/experiments/"
+                                                              "README.md, reading of B-c25-D) gave the positive pooled "
+                                                              "D before 'mechanism not judged'; the remaining round-2 "
+                                                              "findings concern STATUS.md and the specification's "
+                                                              "change log (not this script's files)",
+             "fix": "'mechanism not judged' placed first in both cells and in the RQ3 line of docs/experiments/"
+                    "README.md; values unchanged",
+             "where": "docs/experiments/05_audit/v3_final.md (round 2)"}],
         outputs_of_this_script={f: {"sha256": h["sha256"], "bytes": h["bytes"]} for f, h in ri["outputs"].items()},
         two_run_identical=ri.get("two_run_identical"),
     )
