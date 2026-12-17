@@ -1,0 +1,74 @@
+{
+ "script": "complementarity/scripts/v3_progress_tests.py",
+ "git_commit": "dde1f60f2987c3d620cfa6b9616d31919e0e6d84",
+ "run_taipei": "2026-12-18 01:00:53 CST",
+ "numpy": "2.2.6",
+ "all_passed": true,
+ "tests": [
+  {
+   "name": "path_stats_identity",
+   "passed": true,
+   "detail": "c=13: path, last5, k identical on 3000 episodes; c=25: path, last5, k identical on 3000 episodes"
+  },
+  {
+   "name": "subset_dist_vectorised_equals_bruteforce",
+   "passed": true,
+   "detail": "max abs diff 1.7e-16 (random and synthetic, including resamples with empty subsets)"
+  },
+  {
+   "name": "subset_dist_ALL_equals_comp_pairs_bootstrap_real_pairs",
+   "passed": true,
+   "detail": "c=13: 1190 pairs, max abs 0.0e+00; c=25: 815 pairs, max abs 0.0e+00"
+  },
+  {
+   "name": "synthetic_minus_m_NEAR_closer_to_half",
+   "passed": true,
+   "detail": "ALL 0.887, NEAR 0.793, NEAR3 0.732, FAR 0.981"
+  },
+  {
+   "name": "synthetic_label_score_is_1_on_every_subset",
+   "passed": true,
+   "detail": "point and every resample = 1 on ALL, NEAR, FAR, NEAR3, NEARL5"
+  },
+  {
+   "name": "synthetic_random_score_about_half",
+   "passed": true,
+   "detail": "max |AUROC - 0.5| = 0.021 over the five sets (1762 pairs)"
+  },
+  {
+   "name": "sigma_uses_only_other_folds",
+   "passed": true,
+   "detail": "sigma of fold-f scenes unchanged when fold-f motion is altered; folds_used never contains f"
+  },
+  {
+   "name": "NEAR_has_at_least_half_of_the_pairs",
+   "passed": true,
+   "detail": "synthetic 224/448; real c=13: NEAR 595, NEARL5 595 of 1190; real c=25: NEAR 408, NEARL5 408 of 815"
+  },
+  {
+   "name": "quads_vectorised_equals_bruteforce",
+   "passed": true,
+   "detail": "272 combinations identical (order and values), with near-ties at 5e-7"
+  },
+  {
+   "name": "synthetic_scorers_D_action_only_0_donor_label_1",
+   "passed": true,
+   "detail": "action_only: D = 0 in T1, T2, T3; donor_label: D = 1 in T1, T2, T3"
+  },
+  {
+   "name": "tertile_bins_and_two_level_mean",
+   "passed": true,
+   "detail": "bins T1/T2/T3 with numpy.quantile edges; pair-then-pair mean"
+  },
+  {
+   "name": "motion_peer_values_vectorised_equals_bruteforce_real_slice",
+   "passed": true,
+   "detail": "45 pairs of one task and fold at c = 13, motion score, tolerance 0: identical"
+  },
+  {
+   "name": "bounds_inclusion_rule_synthetic",
+   "passed": true,
+   "detail": "lo95 <= 0 <= hi95 included (boundary 0 included); hi95 < 0 and lo95 > 0 excluded; delta reached with the 97.5% bound for the primaries"
+  }
+ ]
+}

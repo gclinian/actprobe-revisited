@@ -1,0 +1,504 @@
+{
+ "item": "v3 section 10 follow-up: (b) progress-matched pairs, (a) donor-progress bins of B, (c) motion-score row of A, (d) excludable gains",
+ "status": "not pre-specified; proposed after the v3 results were seen; descriptive",
+ "spec": "docs/plan/PLAN_1223_V3.md section 10",
+ "git_commit_of_code": "dde1f60f2987c3d620cfa6b9616d31919e0e6d84",
+ "code_sha256": {
+  "complementarity/src/comp/v3_progress.py": "bce4d59b94b67d6f387dbb6a1ff1ca4c48723af6183abcf6f5ccc5cd0a47db00",
+  "complementarity/scripts/v3_progress.py": "af7ac19a610fe7f7e1b711f27a1a3d1171a7b4423c1fc6937b00aef34ef3bb64",
+  "complementarity/scripts/v3_progress_tests.py": "a21f8219ed4b13d3c116de7b49bd91eeef2d782c7e1864c62c22e5fd8caf3eb7"
+ },
+ "python": "3.12.16",
+ "numpy": "2.2.6",
+ "pandas": "2.3.3",
+ "host_role": "one lab server, CPU only (no GPU visible)",
+ "inputs": {
+  "rq3/scores/main/lstm-M4-c13.npz": {
+   "sha256": "38d9f8d84532d4d2384b774a6f881e023cdfd5e03651fe6003f8c24caa780374",
+   "bytes": 4350416
+  },
+  "rq3/scores/main/lstm-M6-c13.npz": {
+   "sha256": "040d54762fd8266a181c7dbe1c748a1c95e682e912ae1156f4d0c267c15a0c45",
+   "bytes": 4350416
+  },
+  "rq3/scores/main/lstm-M7-c13.npz": {
+   "sha256": "19117bea6cc84f7f211c8feb0be18e862b66c8d3b258e5c4fc9e2a82dcc04cdd",
+   "bytes": 4350416
+  },
+  "rq3/scores/main/lstm-M4-c25.npz": {
+   "sha256": "529054ea6441216c0d231343d0d2f5e3f0e9cb3b640ea72fcdf1007c727a20f5",
+   "bytes": 6510416
+  },
+  "rq3/scores/main/lstm-M6-c25.npz": {
+   "sha256": "4a7cbb37485f57ca76247caab57ddfb71cc2a9ae3e734489f18650f27780e886",
+   "bytes": 6510416
+  },
+  "rq3/scores/main/lstm-M7-c25.npz": {
+   "sha256": "67fd65afaf9383b8a86335cc2204553f8a4432185912cbbaabb6a36e89cd49b6",
+   "bytes": 6510416
+  },
+  "rq3/dataset.npz": {
+   "sha256": "e523d020a5c75580852c745255458bc7229832369b135b96f894088f26802204",
+   "bytes": 58231986
+  },
+  "rq3/splits.json": {
+   "sha256": "1c40152e5bf7619d64dccf5b4f3f18065f2eab04f4009bcb633159c0d19bd71c",
+   "bytes": 12634
+  },
+  "<audit root>/results/rep/episodes.csv": {
+   "sha256": "8745a5e6a50044569150bda6e3538db46ff2db966f01afb23c967d11cd0a080d",
+   "bytes": 965768
+  },
+  "<audit root>/results/rep/calls.npz": {
+   "sha256": "5fede7e6cda7a5e1c49c9b748655dadec4310f99293e0bbf37bfbd961b3055d5",
+   "bytes": 6397700
+  },
+  "<audit root>/results/rep_probes/cache/scores_safe_lstm_tf32emu.npz": {
+   "sha256": "34a0bbb939fcc44f432a91e2828e2f6cc0f898c1d9746344719c67939044d99f",
+   "bytes": 1241075
+  },
+  "<audit root>/results/rep_probes/cache/scores_full.npz": {
+   "sha256": "0c23610d925adf81747194f2ed8a4e98db5472513945e1ffdf6c8738f1d93f65",
+   "bytes": 1220767
+  },
+  "complementarity/results/09_phase2_summary/official_table.csv": {
+   "sha256": "7ea54532611041648a130ad1b6a833111f66e7515789e2e69e2724b5c76e4acd",
+   "bytes": 146516
+  },
+  "complementarity/results/03_rq3_novision/auroc_main.csv": {
+   "sha256": "c989231dee901ab2d7e8943433ff44faeae7d7979eb65079502dd1a7e997d6ce",
+   "bytes": 4872
+  },
+  "complementarity/results/00_foundation/pair_values_c13.csv": {
+   "sha256": "223723aae031e0c0b6190e2a637243a9364d563b0b0c0201501cc02580e2404d",
+   "bytes": 829288
+  },
+  "complementarity/results/00_foundation/pair_values_c25.csv": {
+   "sha256": "303ca776bee06b6caab2c23a521917f872b5df2b0f44d0a8595621e4c80c38dc",
+   "bytes": 539823
+  },
+  "complementarity/results/02_rq2/fusion_diff.csv": {
+   "sha256": "6a99a56cf4b46598f12caf42dac14f1b3797b9de6de71c324c24f1238dd9f583",
+   "bytes": 9925
+  },
+  "complementarity/results/03_rq3_vision/delta_vision_main.csv": {
+   "sha256": "d7011d9e0eb86fc2fc4f210407e1dd43c94c11adeed5d3f0adca9f7dc6040c98",
+   "bytes": 5601
+  },
+  "audit/results/final_1223_v3/A/contrasts.csv": {
+   "sha256": "01237dd80ab56ef97652f7d43cd7bc03391d110ced3a0ed68f29ac04cc2c6fbb",
+   "bytes": 475761
+  },
+  "audit/results/final_1223_v3/B/swap_scores.csv.gz": {
+   "sha256": "b5e69b81869f7a4645c0e41d2cdc2c80ea6afc368366aef4638c242e1f4f458e",
+   "bytes": 424313
+  },
+  "audit/results/final_1223_v3/B/episode_index.csv": {
+   "sha256": "bc3383f5790ea37849a21b6dde02fd81c5d848028119299e128ed57b681c75cc",
+   "bytes": 633673
+  },
+  "audit/results/final_1223_v3/B/swap_by_pair.csv": {
+   "sha256": "4e6bb8b3b1e3eb52a6bacf205e16e38721c6fe7fa0dfad23373d79d8981b24ca",
+   "bytes": 477911
+  },
+  "audit/results/final_1223_v3/B/contrasts.csv": {
+   "sha256": "3123e0cae85f16bbdbc5c88af9643b9b77b89bbdeef10b6bfe21cb6d2c115a92",
+   "bytes": 122055
+  },
+  "audit/results/final_1223_v3/B/coverage.csv": {
+   "sha256": "08f8de296896e6ffce1dd23573ea2838cc9a70fff868bec3c3b01ed2ac9db02b",
+   "bytes": 2956
+  },
+  "complementarity/scripts/ou_diag.py": {
+   "sha256": "741f93486774a03473e6340d568eaa101338c28e9e146f7309733f3f7c382540",
+   "bytes": 33843
+  }
+ },
+ "outputs": {
+  "a_motion_row.csv": {
+   "sha256": "c906347c255d11f5ac1c1e96f27d3ed6d9d02f719ed54f962656d7e3557e12da",
+   "bytes": 11605
+  },
+  "b_donor_progress.csv": {
+   "sha256": "26fc367333c0fcda87e47f438ef136c1be127c4dad036b2ac510c1c92116c95b",
+   "bytes": 4159
+  },
+  "b_donor_progress_by_quad.csv.gz": {
+   "sha256": "05217c1bd6f435af0045285bfd7853ba509d3dcb7893ceca21977e5692804622",
+   "bytes": 89141
+  },
+  "bounds.csv": {
+   "sha256": "4f0dec4d323d76da6e21af9705d1f450029feeec10cce88e6f989bb9419d9390",
+   "bytes": 4291
+  },
+  "checks.md": {
+   "sha256": "3c1fddc2c7510f9529e87681cade163c47866550bf113d14d135f69d30520fb4",
+   "bytes": 36410
+  },
+  "progress_by_pair.csv.gz": {
+   "sha256": "a39e3d79642cbbda46fc2043c9df4cac9b7b4d87534ae3669b6c0d93feb44ab7",
+   "bytes": 106987
+  },
+  "progress_matched.csv": {
+   "sha256": "821088308465627720f2a5d2a3adcb43320ab49ee840aa59f773b6e9bdd9db84",
+   "bytes": 47463
+  },
+  "progress_table.csv": {
+   "sha256": "8de2710888a6f0ce0481b681269c9d32d5db7406a8f05efefcc487d17de01f37",
+   "bytes": 247972
+  },
+  "unit_tests.json": {
+   "sha256": "4b54d5841ca705c57e77f267e6bba721339e67bc44ebd8a72e860580d797ecf6",
+   "bytes": 2476
+  }
+ },
+ "bootstrap": {
+  "source": "comp.pairs.boot_weights()['init']",
+  "seed": 20261118,
+  "n": 2000
+ },
+ "timing": {
+  "start_taipei": "2026-12-18 01:00:56 CST",
+  "load_s": 0.26,
+  "b_s": 0.74,
+  "a_s": 0.32,
+  "c_s": 0.39,
+  "total_s": 1.95,
+  "end_taipei": "2026-12-18 01:00:58 CST"
+ },
+ "readings_applied": {
+  "b": {
+   "cutoff": 25,
+   "steps": {},
+   "step0": {
+    "applies": false,
+    "evidence": "-m_path on NEAR: 0.5368 [0.4734, 0.6053]",
+    "sentence": "not triggered"
+   },
+   "monitors": {
+    "M4": {
+     "step": 1,
+     "near": [
+      0.5645424836601307,
+      0.5098485251129418,
+      0.6201571980738917
+     ],
+     "all": [
+      0.6957055214723926,
+      0.6487923934015173,
+      0.7398213831944621
+     ],
+     "near_minus_all": [
+      -0.1311630378122619,
+      -0.17586789409375855,
+      -0.08832855554724482
+     ],
+     "step4": true,
+     "class_near3": 1,
+     "class_nearl5": 1,
+     "step7": false,
+     "c13_class_near": 3
+    },
+    "M6": {
+     "step": 3,
+     "near": [
+      0.5204248366013071,
+      0.46493048726730185,
+      0.5755410091885762
+     ],
+     "all": [
+      0.6314928425357874,
+      0.5878996388269992,
+      0.6760388714058027
+     ],
+     "near_minus_all": [
+      -0.1110680059344803,
+      -0.15594057515314247,
+      -0.06927932408572587
+     ],
+     "step4": true,
+     "class_near3": 3,
+     "class_nearl5": 3,
+     "step7": false,
+     "c13_class_near": 1
+    },
+    "M7": {
+     "step": 3,
+     "near": [
+      0.5400326797385621,
+      0.48114602643790966,
+      0.5986611065549762
+     ],
+     "all": [
+      0.6642126789366052,
+      0.6158867234312669,
+      0.7103086858844079
+     ],
+     "near_minus_all": [
+      -0.12417999919804312,
+      -0.169677537612841,
+      -0.07915714268992394
+     ],
+     "step4": true,
+     "class_near3": 3,
+     "class_nearl5": 1,
+     "step7": true,
+     "c13_class_near": 3
+    },
+    "STAC": {
+     "step": 1,
+     "near": [
+      0.6053921568627451,
+      0.5406693702104486,
+      0.673195479673848
+     ],
+     "all": [
+      0.754601226993865,
+      0.7075043327147115,
+      0.8004929218291287
+     ],
+     "near_minus_all": [
+      -0.14920907013111995,
+      -0.19324794690537717,
+      -0.10718095313942128
+     ],
+     "step4": true,
+     "class_near3": 3,
+     "class_nearl5": 1,
+     "step7": true,
+     "c13_class_near": 3
+    },
+    "SAFE": {
+     "step": 1,
+     "near": [
+      0.585375816993464,
+      0.5360970250169034,
+      0.6368694465127822
+     ],
+     "all": [
+      0.6936605316973414,
+      0.648822006355481,
+      0.7353139000027217
+     ],
+     "near_minus_all": [
+      -0.10828471470387746,
+      -0.1439777249176666,
+      -0.07285666409753838
+     ],
+     "step4": true,
+     "class_near3": 1,
+     "class_nearl5": 1,
+     "step7": false,
+     "c13_class_near": 3
+    },
+    "ACTPROBE": {
+     "step": 1,
+     "near": [
+      0.5906862745098039,
+      0.5474965639568359,
+      0.6355953691709842
+     ],
+     "all": [
+      0.7398773006134969,
+      0.7008481057989923,
+      0.7773397850166452
+     ],
+     "near_minus_all": [
+      -0.14919102610369295,
+      -0.1844416073442719,
+      -0.11494695353363454
+     ],
+     "step4": true,
+     "class_near3": 1,
+     "class_nearl5": 1,
+     "step7": false,
+     "c13_class_near": 3
+    }
+   },
+   "step5": false,
+   "step6": {
+    "M7mM4": {
+     "value": [
+      -0.02450980392156865,
+      -0.0957312440645775,
+      0.041570482439832454
+     ],
+     "word": "cannot be distinguished from 0"
+    },
+    "M7mM6": {
+     "value": [
+      0.019607843137254943,
+      -0.049807515020504255,
+      0.08405524203104632
+     ],
+     "word": "cannot be distinguished from 0"
+    },
+    "M6mM4": {
+     "value": [
+      -0.044117647058823595,
+      -0.105962773429661,
+      0.019557922934432096
+     ],
+     "word": "cannot be distinguished from 0"
+    }
+   }
+  },
+  "a": {
+   "cutoff": 25,
+   "row": 3,
+   "sentence": "D is larger in the combinations whose two donor runs differ more in motion. This agrees with both 'progress difference in the frames' and 'outcome cues in the frames'; the binning cannot separate the two",
+   "D": [
+    -0.024292742927429282,
+    0.1253885003885004,
+    0.5679148311306901
+   ],
+   "scenes": [
+    50,
+    53,
+    36
+   ],
+   "range": 0.5922075740581194,
+   "direction": "increasing"
+  },
+  "c": {
+   "13": {
+    "R(MOTION)": {
+     "value": [
+      0.02357455298902611,
+      0.008224816101895974,
+      0.03920731848250017
+     ],
+     "word": "above 0"
+    },
+    "R(MOTIONL5)": {
+     "value": [
+      0.029042283784820877,
+      0.011028453330346692,
+      0.04739114154601751
+     ],
+     "word": "above 0"
+    },
+    "R(M4) - R(MOTION)": {
+     "value": [
+      0.010365346737267522,
+      -0.00425793915527409,
+      0.026072026292033954
+     ],
+     "word": "cannot be distinguished from 0"
+    },
+    "R(M7) - R(MOTION)": {
+     "value": [
+      -0.004663558693372205,
+      -0.019188456301254063,
+      0.009743758809705419
+     ],
+     "word": "cannot be distinguished from 0"
+    }
+   },
+   "25": {
+    "R(MOTION)": {
+     "value": [
+      0.06288094314410109,
+      0.04242327360587374,
+      0.08653239987292959
+     ],
+     "word": "above 0"
+    },
+    "R(MOTIONL5)": {
+     "value": [
+      0.0887020992284151,
+      0.06409570069137994,
+      0.11542960025972504
+     ],
+     "word": "above 0"
+    },
+    "R(M4) - R(MOTION)": {
+     "value": [
+      0.012185510869721417,
+      -0.005283350107873619,
+      0.030050215931344403
+     ],
+     "word": "cannot be distinguished from 0"
+    },
+    "R(M7) - R(MOTION)": {
+     "value": [
+      -0.003295221058378983,
+      -0.022417309476050175,
+      0.016391046511686786
+     ],
+     "word": "cannot be distinguished from 0"
+    }
+   }
+  },
+  "d": [
+   {
+    "source_id": "G-dfusion",
+    "included": true,
+    "X": 0.0117445810666908,
+    "X975": 0.013803826811252562,
+    "reaches_delta": false
+   },
+   {
+    "source_id": "G-dvision",
+    "included": true,
+    "X": 0.019327243817134,
+    "X975": 0.024803597816717246,
+    "reaches_delta": false
+   },
+   {
+    "source_id": "A-13-wi-M6mM4",
+    "included": true,
+    "X": 0.0331718505040452,
+    "X975": null,
+    "reaches_delta": true
+   },
+   {
+    "source_id": "A-13-wi-M7mM4",
+    "included": true,
+    "X": 0.0212288286193396,
+    "X975": null,
+    "reaches_delta": false
+   },
+   {
+    "source_id": "A-25-wi-M6mM4",
+    "included": false,
+    "X": -0.020675742528049,
+    "X975": null,
+    "reaches_delta": false
+   },
+   {
+    "source_id": "A-25-wi-M7mM6",
+    "included": true,
+    "X": 0.074854992277013,
+    "X975": null,
+    "reaches_delta": true
+   },
+   {
+    "source_id": "A-25-wi-M7mM4",
+    "included": true,
+    "X": 0.0128973525148601,
+    "X975": null,
+    "reaches_delta": false
+   }
+  ]
+ },
+ "deviations_from_specification": [
+  "(b) step 6 and the tables: the differences M7 - M4, M7 - M6, M6 - M4 are also listed on ALL (they reproduce the official within-scene rows and serve as anchors); the reading rules are applied only to NEAR as written.",
+  "(b) reading words: AUROC levels are written 'above 0.5' / 'below 0.5' / 'cannot be distinguished from 0.5', differences 'above 0' / 'below 0' / 'cannot be distinguished from 0' (the words of 10.2 in English).",
+  "(b) the sets NEAR3 and NEAR-L5 get AUROC rows for every score but no NEAR3 - ALL or NEAR-L5 - ALL rows (10.3 asks for NEAR - ALL only); FAR is listed next to NEAR only.",
+  "(b) progress_table.csv rows without an interval (counts) carry the reading 'point estimate only' (instruction of the task; main_table.csv leaves it blank for counts).",
+  "(a) besides D, the bin rows also list the two-level means of Matched and Reversed (same averaging as D) and the smallest and largest g of the bin; the pooled row (bin ALL) reproduces B. M6 rows are the wiring control.",
+  "(c) the differences R(M4) - R(motion) and R(M7) - R(motion) are listed for both motion scores (-m_path main, -m_last5 sensitivity); 10.5 names them for 'the motion score' without saying which.",
+  "(c) the anchors were checked for Own, Peer, PeerIncl and R of M4, M6, M7, STAC-Single and SAFE-LSTM (10.5 requires M4, STAC-Single and R(M7)); the rows of M6, M7 and SAFE-LSTM are recomputed values equal to A/contrasts.csv.",
+  "(d) X is printed with the rounding of the other intervals (points with one decimal); for the two phase-1 primaries the 97.5% bound is checked against the note column of the official table at its three printed decimals.",
+  "Process: before the full run, the --small trial (100 resamples; anchors computed but not enforced; scratch output) printed the (b) reading summary of its 100-resample statistics to the server log, i.e. some new statistics were seen before the full anchor check. In that trial every anchor point estimate already matched (only interval bounds differed, as expected with 100 resamples). No definition, threshold, set or rule was changed afterwards; the print was removed (commit a45d4ec) and the full run checked every anchor before computing the new statistics."
+ ],
+ "commands": [
+  "source <mirror>/complementarity/env.sh",
+  "CUDA_VISIBLE_DEVICES=\"\" nice -n 10 $COMP_PY -B complementarity/scripts/v3_progress_tests.py",
+  "CUDA_VISIBLE_DEVICES=\"\" nice -n 10 $COMP_PY -B complementarity/scripts/v3_progress.py --small",
+  "CUDA_VISIBLE_DEVICES=\"\" nice -n 10 $COMP_PY -B complementarity/scripts/v3_progress.py",
+  "locally: bash complementarity/tools/fetch_v3.sh progress"
+ ],
+ "argv": []
+}
