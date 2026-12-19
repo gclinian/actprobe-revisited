@@ -1,5 +1,5 @@
 {
- "note": "machine-written by complementarity/scripts/v4_figure.py; every number drawn in the figures written by this run (fig_v4_e1, fig_v4_main). fig_v4_pairing is a schematic with design constants only (c = 13 and c = 25 policy calls, 10 environment steps per call, five runs of one scene). fig_v4_main: table_id = row of audit/results/final_1223_v3/main_table.csv (equal to the row A-<c>-wi-<x> of complementarity/results/09_phase2_summary/official_table.csv). fig_v4_e1: table_id = row of audit/results/final_1223_v4/v4_table.csv; formal_reading = its reading column (a dagger on the figure marks 'not judged'). Drawn x 100 = AUROC points. 'printed' = text on the figure; 'printed_checked_against' = macro file it equals (null: not checked).",
+ "note": "machine-written by complementarity/scripts/v4_figure.py; every number drawn in the figures written by this run (fig_v4_added, fig_v4_e1, fig_v4_main). fig_v4_pairing is a schematic with design constants only (c = 13 and c = 25 policy calls, 10 environment steps per call, five runs of one scene). fig_v4_main: table_id = row of audit/results/final_1223_v3/main_table.csv (equal to the row A-<c>-wi-<x> of complementarity/results/09_phase2_summary/official_table.csv). fig_v4_e1: table_id = row of audit/results/final_1223_v4/v4_table.csv; formal_reading = its reading column (a dagger on the figure marks 'not judged'). Drawn x 100 = AUROC points. 'printed' = text on the figure; 'printed_checked_against' = macro file it equals (null: not checked). fig_v4_added: levels only at Mid (c = 25) on the same within-scene pairs, M4, M6, M7 under BCE (stored), M4, M6, M7 under Hybrid (E1) and ReAP (adapted, E2); table_id = row of audit/results/final_1223_v4/v4_table.csv; formal_reading = its reading column; no difference is drawn.",
  "inputs": [
   "audit/results/final_1223_v3/main_table.csv",
   "complementarity/results/09_phase2_summary/official_table.csv",
@@ -8,6 +8,7 @@
   "docs/report/v4_numbers.tex"
  ],
  "figures": [
+  "fig_v4_added",
   "fig_v4_e1",
   "fig_v4_main"
  ],
@@ -375,6 +376,111 @@
    "drawn_scale": 100,
    "formal_reading": "not judged (label-permutation control, section 3.5: condition not met) [failed: (b), (c)]",
    "printed": "+1.0 [−2.8, +5.2]",
+   "printed_checked_against": "docs/report/v4_numbers.tex"
+  },
+  {
+   "figure": "fig_v4_added",
+   "panel": "a",
+   "label": "BCE c = 25 M4",
+   "table_id": "V4-E1-BCE-M4",
+   "value": 0.6957055214723926,
+   "lo95": 0.6487923934015173,
+   "hi95": 0.7398213831944621,
+   "n_pairs": "815.0",
+   "n_scenes": "151.0",
+   "drawn_scale": 100,
+   "formal_reading": "higher",
+   "printed": "69.6 [64.9, 74.0]",
+   "printed_checked_against": "docs/report/v4_numbers.tex"
+  },
+  {
+   "figure": "fig_v4_added",
+   "panel": "a",
+   "label": "BCE c = 25 M6",
+   "table_id": "V4-E1-BCE-M6",
+   "value": 0.6314928425357874,
+   "lo95": 0.5878996388269992,
+   "hi95": 0.6760388714058027,
+   "n_pairs": "815.0",
+   "n_scenes": "151.0",
+   "drawn_scale": 100,
+   "formal_reading": "higher",
+   "printed": "63.1 [58.8, 67.6]",
+   "printed_checked_against": "docs/report/v4_numbers.tex"
+  },
+  {
+   "figure": "fig_v4_added",
+   "panel": "a",
+   "label": "BCE c = 25 M7",
+   "table_id": "V4-E1-BCE-M7",
+   "value": 0.6642126789366052,
+   "lo95": 0.6158867234312669,
+   "hi95": 0.7103086858844079,
+   "n_pairs": "815.0",
+   "n_scenes": "151.0",
+   "drawn_scale": 100,
+   "formal_reading": "higher",
+   "printed": "66.4 [61.6, 71.0]",
+   "printed_checked_against": "docs/report/v4_numbers.tex"
+  },
+  {
+   "figure": "fig_v4_added",
+   "panel": "a",
+   "label": "Hybrid c = 25 M4",
+   "table_id": "V4-E1-HYB-M4",
+   "value": 0.7042944785276074,
+   "lo95": 0.6583233884429435,
+   "hi95": 0.7483110753048956,
+   "n_pairs": "815.0",
+   "n_scenes": "151.0",
+   "drawn_scale": 100,
+   "formal_reading": "higher",
+   "printed": "70.4 [65.8, 74.8]",
+   "printed_checked_against": "docs/report/v4_numbers.tex"
+  },
+  {
+   "figure": "fig_v4_added",
+   "panel": "a",
+   "label": "Hybrid c = 25 M6",
+   "table_id": "V4-E1-HYB-M6",
+   "value": 0.640081799591002,
+   "lo95": 0.5965339768788044,
+   "hi95": 0.6819324934015729,
+   "n_pairs": "815.0",
+   "n_scenes": "151.0",
+   "drawn_scale": 100,
+   "formal_reading": "higher",
+   "printed": "64.0 [59.7, 68.2]",
+   "printed_checked_against": "docs/report/v4_numbers.tex"
+  },
+  {
+   "figure": "fig_v4_added",
+   "panel": "a",
+   "label": "Hybrid c = 25 M7",
+   "table_id": "V4-E1-HYB-M7",
+   "value": 0.6830265848670756,
+   "lo95": 0.6394555810489876,
+   "hi95": 0.7259585928590686,
+   "n_pairs": "815.0",
+   "n_scenes": "151.0",
+   "drawn_scale": 100,
+   "formal_reading": "higher",
+   "printed": "68.3 [63.9, 72.6]",
+   "printed_checked_against": "docs/report/v4_numbers.tex"
+  },
+  {
+   "figure": "fig_v4_added",
+   "panel": "a",
+   "label": "ReAP c = 25 ReAP",
+   "table_id": "V4-E2-REAP",
+   "value": 0.7112474437627812,
+   "lo95": 0.667941268049971,
+   "hi95": 0.7509698791939086,
+   "n_pairs": "815",
+   "n_scenes": "151",
+   "drawn_scale": 100,
+   "formal_reading": "higher",
+   "printed": "71.1 [66.8, 75.1]",
    "printed_checked_against": "docs/report/v4_numbers.tex"
   }
  ]
