@@ -5,7 +5,7 @@
 
 第四階段（V4，12/19 起，訓練目標與模型架構的兩項追加實驗）：計畫 [`../plan/PLAN_1223_V4.md`](../plan/PLAN_1223_V4.md)。
 
-最後更新：2026-12-19 15:48
+最後更新：2026-12-20 00:07
 
 | 編號 | 工作 | 狀態 | 結果文件 |
 |---|---|---|---|
@@ -37,9 +37,9 @@
 | Y7 | v3 之後的補充分析（計畫第 10 節；not pre-specified，只作描述）：進度相近配對、B 的 donor 動作量分箱、A 的動作量分數、可排除的增益；放進報告附錄 | 完成，已獨立驗證（計算與報告各兩份查核）；組員的人工核對尚未做 | `docs/experiments/10_final_v3/progress.md`、`audit/results/final_1223_v3/progress/` |
 | Z0 | 第四階段（V4）：計畫與規則寫定 | 完成（早於任何新數字；兩個 agent 審查後修正） | `docs/plan/PLAN_1223_V4.md` |
 | Z1 | E1：BCE 加同起點 Ranking Loss（c = 25；M4、M6、M7；同任務對照；置換標籤） | 完成，兩份獨立查核通過。主要量 I = +1.0 [−2.8, +5.2]，依事先寫定的規則「暫不判定」（置換標籤的差值條件未成立） | [`exp1_ranking.md`](../experiments/11_final_v4/exp1_ranking.md)、`audit/results/final_1223_v4/e1/` |
-| Z2 | E2：外部方法（ReAP 限時試跑；不可行則做備案 Gated Fusion） | 進行中（可行性紀錄已完成） | `docs/experiments/11_final_v4/external_method.md` |
-| Z3 | V4 整合：正式結果表、主圖、繁中摘要 | 未開始 | `audit/results/final_1223_v4/` |
-| Z4 | 報告與海報依 V4 的三段講法更新 | 草稿進行中（先寫在 `docs/report/main_v4.tex`，只用既有數字；`docs/report/main.tex` 與 `docs/report.pdf` 在 V4 的數字查核完成前維持 V3 版本） | `docs/report.pdf`、`docs/poster.pdf` |
+| Z2 | E2：外部方法（ReAP 限時試跑；不可行則做備案 Gated Fusion） | 完成，獨立查核通過。依計畫第 4.2 節選定 ReAP（官方程式的改寫，5 折 × 3 個 seed）；ReAP − M4 = +1.6 [−2.6, +5.6]，無法區分；ReAP − M7 = +4.7 [+0.3, +9.2]，高於 0；只能比較整套方法，差額不能歸因於影像。備案沒有做 | [`exp2.md`](../experiments/11_final_v4/exp2.md)、[`external_method.md`](../experiments/11_final_v4/external_method.md)、`audit/results/final_1223_v4/e2/` |
+| Z3 | V4 整合：正式結果表、主圖、繁中摘要 | 進行中（E1 已進正式結果表與主圖；E2 正在併入；繁中摘要未寫） | `audit/results/final_1223_v4/` |
+| Z4 | 報告與海報依 V4 的三段講法更新 | 草稿進行中（報告 `docs/report/main_v4.tex`、海報 `docs/poster/poster_v4.tex`，E1 已寫入並通過查核，E2 正在寫入；`docs/report.pdf` 與 `docs/poster.pdf` 在最後查核完成前維持 V3 版本） | `docs/report.pdf`、`docs/poster.pdf` |
 
 ## 紀錄
 
@@ -241,3 +241,13 @@
   - 不能說的話：E1 既不支持、也不排除「訓練目標限制了影像的價值」；不能寫「Vision 無用」。置換控制每折、每個 seed 只用一次置換，它的區間只反映場景的重抽，不含置換本身的變異。先前各階段的判讀不變。
   - 獨立查核：一個 agent 用自己的程式從 908 個模型檔重算所有數字（全部相同）；另一個逐行檢查訓練程式，自行重建配對抽樣與標籤，並在同一張 GPU 上重訓兩組模型（逐位元相同）。兩份都沒有 blocker 或 major。
   - 進行中：E1 的結果正寫進報告草稿（`docs/report/main_v4.tex`）；E2 的 ReAP 試跑仍在進行。
+
+- 2026-12-20 00:07：**E2 完成並通過獨立查核**（[`exp2.md`](../experiments/11_final_v4/exp2.md)；查核紀錄 [`v4_e2.md`](../experiments/05_audit/v4_e2.md)）。E1 的十二次計時訓練也已在正常的那張 RTX 3090 上重訓並逐位元重現（[`v4_e1_timing_gpu.md`](../experiments/05_audit/v4_e1_timing_gpu.md)）。
+  - 選定：ReAP 的試跑（fold 0、seed 0）在 12/19 16:34 完成、程式檢查通過，全量估計可在期限內完成，依計畫第 4.2 節選為唯一的外部方法；備案 Gated Fusion 沒有做，Foresight 因沒有公開程式而排除。Validation 數值不影響選定。
+  - 做了什麼：官方程式的改寫（不是原樣重跑，也不是重作）。每次 Policy 呼叫一個樣本、只用前 25 次呼叫、我們的 5 折 × 3 個 seed；test 場景不參與訓練、選模與 calibration。15 次訓練在 12/19 23:17 完成，test 分數在全部訓練完成之後才計算。全部在 server A、C、D 的 GPU 上執行，沒有用到被排除的那張 GPU。
+  - 結果（c = 25，同一組 815 對，AUROC × 100）：ReAP 71.1 [66.8, 75.1]，高於 0.5；ReAP − M4 = +1.6 [−2.6, +5.6]，無法區分；ReAP − M7 = +4.7 [+0.3, +9.2]，高於 0（下界只比 0 高 0.3，三個量沒有多重比較校正）。
+  - 判讀：只能比較整套方法。ReAP 沒有不含影像的內部對照，與 M7 在影像編碼器、讀取的欄位、訓練目標與選模上都不同，所以差額不能歸因於影像或任何單一因素；E2 不能說明架構是否限制了影像的價值，也不更動先前的判讀。不與 E1 合併下結論。
+  - 外洩檢查（一折、一個 seed、任務內置換標籤，只作描述）：30.0 [16.5, 43.4]，低於 0.5。沒有看到 test 成敗外洩使分數偏高的跡象，但也不在隨機水準；可能的原因（訓練目標用了沒有置換的 episode 長度）沒有以重訓檢驗，正在用既有的分數補一項不需重訓的描述。
+  - 獨立查核：另一個 agent 用自己的程式從逐次分數重算全部十列（完全相同）、重建五折的切分、以已存的畫面重新評分兩個模型（同型號 GPU 上逐位元相同）。沒有 blocker 或 major。
+  - 海報草稿（`docs/poster/poster_v4.tex`）已依三段講法完成並通過兩輪查核，E2 的位置待填。
+  - 進行中：E2 併入正式結果表、報告草稿與海報草稿；之後才替換 `docs/report/main.tex`、`docs/report.pdf` 與海報。
