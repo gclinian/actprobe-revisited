@@ -233,7 +233,7 @@ def main():
                            scene=P.gi, task=P.task, f_row=f_rows, s_row=s_rows, **bcols))
     bp.to_csv(out / "by_pair.csv.gz", index=False)
     # round trip
-    o2 = pd.read_csv(out / "oof_scores.csv.gz")
+    o2 = pd.read_csv(out / "oof_scores.csv.gz", float_precision="round_trip")
     assert all(np.array_equal(o2[c].to_numpy(), oof[c].to_numpy()) for c in cols), "oof csv round trip"
 
     # ---------------------------------------------------------------- estimands
