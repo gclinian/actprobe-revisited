@@ -1,0 +1,266 @@
+{
+ "all_passed": true,
+ "seconds": 53.1,
+ "device": "cpu",
+ "torch": "2.10.0+cu128",
+ "tests": {
+  "1_ranknet_equal_log2": {
+   "expected": "R = log 2 per pair when both scores are equal",
+   "value": 0.6931471805599453,
+   "log2": 0.6931471805599453,
+   "passed": true,
+   "bad_input": "success score + 0.5",
+   "bad_value": 0.9740769841801068,
+   "fails_on_bad_input": true
+  },
+  "2_ranknet_direction": {
+   "expected": "raising the failure score lowers R, lowering it raises R; dR/ds_f < 0",
+   "base": 0.6287059562367618,
+   "failure_up": 0.5006624591335248,
+   "failure_down": 0.7787059562367618,
+   "grad": [
+    -0.26248959373947,
+    -0.200656169943774
+   ],
+   "passed": true,
+   "bad_input": "arguments swapped",
+   "bad_value_after_raise": 0.9506624591335249,
+   "fails_on_bad_input": true
+  },
+  "3_padding_never_max": {
+   "expected": "padded calls (mask 0) never give the maximum",
+   "value": [
+    0.20000000298023224,
+    0.5
+   ],
+   "passed": true,
+   "bad_input": "unmasked max",
+   "bad_value": [
+    9.0,
+    0.5
+   ],
+   "fails_on_bad_input": true
+  },
+  "4_pairs_valid": {
+   "expected": "0 invalid pairs",
+   "n_pairs_checked": 864000,
+   "n_invalid": 0,
+   "passed": true,
+   "bad_input": "pool built from flipped labels",
+   "bad_n_invalid": 480,
+   "fails_on_bad_input": true
+  },
+  "5_chisq_scenes": {
+   "expected": "chi-square of draws per scene (fold 0, seed 0, 100 epochs) p >= 0.001",
+   "n_scenes": 98,
+   "n_draws": 48000,
+   "min_count": 432,
+   "max_count": 541,
+   "p": 0.06789978978294518,
+   "passed": true,
+   "bad_input": "draws proportional to pairs per scene",
+   "bad_p": 0.0,
+   "fails_on_bad_input": true
+  },
+  "6_schedule_depends_only_on_fold_seed_epoch": {
+   "expected": "draws are a function of (fold, seed, epoch) and the pool only (no group / configuration argument exists); identical on recomputation; another epoch, seed or fold gives other draws",
+   "recomputed_equal": true,
+   "sha_equal": true,
+   "other_inputs_differ": true,
+   "passed": true
+  },
+  "7a_repair_synthetic": {
+   "expected": "drop = [F, F, T, T], s_new = [70, 50, 51, 52]",
+   "drop": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "s_new": [
+    70,
+    50,
+    51,
+    52
+   ],
+   "passed": true
+  },
+  "7b_repair_real": {
+   "expected": "0 pairs across tasks, 0 pairs in the same scene, success-end counts unchanged",
+   "n_epochs": 1500,
+   "n_draws": 720000,
+   "n_dropped": 9806,
+   "dropped_share": 0.013619444444444444,
+   "pairs_other_task": 0,
+   "pairs_same_scene": 0,
+   "epochs_count_changed": 0,
+   "passed": true,
+   "bad_input": "cyclic shift by 1 instead of b_t",
+   "bad_pairs_same_scene": 384,
+   "fails_on_bad_input": true
+  },
+  "8_ssc_nodrop_equals_hybrid": {
+   "expected": "SS-c with the 'unpairable' marks forced empty = Hybrid bit for bit (fold 0, seed 0, M4, CPU, 3 epochs, lr0.001_wd0.0001)",
+   "history_hybrid": [
+    [
+     0.5583312526166104,
+     0.511610078807521
+    ],
+    [
+     0.4921104413007333,
+     0.48502652033236743
+    ],
+    [
+     0.4818470197403231,
+     0.4899174419924747
+    ]
+   ],
+   "history_ssc_nodrop": [
+    [
+     0.5583312526166104,
+     0.511610078807521
+    ],
+    [
+     0.4921104413007333,
+     0.48502652033236743
+    ],
+    [
+     0.4818470197403231,
+     0.4899174419924747
+    ]
+   ],
+   "percall_bitwise": true,
+   "passed": true,
+   "bad_input": "SS-c with the real marks",
+   "ssc_dropped": 14,
+   "history_ssc": [
+    [
+     0.5562629570694337,
+     0.5082627273267883
+    ],
+    [
+     0.49418838533271353,
+     0.486568147692133
+    ],
+    [
+     0.47575460553275895,
+     0.49282415353883746
+    ]
+   ],
+   "fails_on_bad_input": true
+  },
+  "9_labels": {
+   "expected": "perm keeps the failures per part and task; test NaN; no group argument (same labels for every group); deterministic; bern labels in {0, 1}",
+   "folds_seeds": {
+    "f0s0": {
+     "perm_counts_per_part_task_equal": true,
+     "test_nan": true,
+     "deterministic": true,
+     "bern_binary": true,
+     "perm_labels_changed": 834
+    },
+    "f0s1": {
+     "perm_counts_per_part_task_equal": true,
+     "test_nan": true,
+     "deterministic": true,
+     "bern_binary": true,
+     "perm_labels_changed": 846
+    },
+    "f0s2": {
+     "perm_counts_per_part_task_equal": true,
+     "test_nan": true,
+     "deterministic": true,
+     "bern_binary": true,
+     "perm_labels_changed": 846
+    },
+    "f1s0": {
+     "perm_counts_per_part_task_equal": true,
+     "test_nan": true,
+     "deterministic": true,
+     "bern_binary": true,
+     "perm_labels_changed": 820
+    },
+    "f1s1": {
+     "perm_counts_per_part_task_equal": true,
+     "test_nan": true,
+     "deterministic": true,
+     "bern_binary": true,
+     "perm_labels_changed": 790
+    },
+    "f1s2": {
+     "perm_counts_per_part_task_equal": true,
+     "test_nan": true,
+     "deterministic": true,
+     "bern_binary": true,
+     "perm_labels_changed": 804
+    },
+    "f2s0": {
+     "perm_counts_per_part_task_equal": true,
+     "test_nan": true,
+     "deterministic": true,
+     "bern_binary": true,
+     "perm_labels_changed": 804
+    },
+    "f2s1": {
+     "perm_counts_per_part_task_equal": true,
+     "test_nan": true,
+     "deterministic": true,
+     "bern_binary": true,
+     "perm_labels_changed": 822
+    },
+    "f2s2": {
+     "perm_counts_per_part_task_equal": true,
+     "test_nan": true,
+     "deterministic": true,
+     "bern_binary": true,
+     "perm_labels_changed": 824
+    },
+    "f3s0": {
+     "perm_counts_per_part_task_equal": true,
+     "test_nan": true,
+     "deterministic": true,
+     "bern_binary": true,
+     "perm_labels_changed": 820
+    },
+    "f3s1": {
+     "perm_counts_per_part_task_equal": true,
+     "test_nan": true,
+     "deterministic": true,
+     "bern_binary": true,
+     "perm_labels_changed": 834
+    },
+    "f3s2": {
+     "perm_counts_per_part_task_equal": true,
+     "test_nan": true,
+     "deterministic": true,
+     "bern_binary": true,
+     "perm_labels_changed": 788
+    },
+    "f4s0": {
+     "perm_counts_per_part_task_equal": true,
+     "test_nan": true,
+     "deterministic": true,
+     "bern_binary": true,
+     "perm_labels_changed": 782
+    },
+    "f4s1": {
+     "perm_counts_per_part_task_equal": true,
+     "test_nan": true,
+     "deterministic": true,
+     "bern_binary": true,
+     "perm_labels_changed": 822
+    },
+    "f4s2": {
+     "perm_counts_per_part_task_equal": true,
+     "test_nan": true,
+     "deterministic": true,
+     "bern_binary": true,
+     "perm_labels_changed": 790
+    }
+   },
+   "passed": true,
+   "bad_input": "phase-1 joint train+validation shuffle (seeds 0-19)",
+   "fails_on_bad_input": true
+  }
+ }
+}

@@ -1,0 +1,144 @@
+{
+ "groups": {
+  "M4": {
+   "configs": {
+    "lr0.001_wd0.0001": {
+     "max_abs_test_score": 0.0,
+     "max_abs_percall_all": 0.0,
+     "nan_pattern_equal": true,
+     "bitwise_percall": true,
+     "val_loss_new": 0.4445819153565868,
+     "val_loss_stored": 0.4445819153565868,
+     "epochs_new": 18,
+     "epochs_stored": 18,
+     "history_equal": true,
+     "y_fit_sha_equal": null,
+     "gpu_new": "NVIDIA GeForce RTX 3090",
+     "gpu_stored": "NVIDIA GeForce RTX 3090",
+     "n_test": 600
+    },
+    "lr0.001_wd0.01": {
+     "max_abs_test_score": 0.0,
+     "max_abs_percall_all": 0.0,
+     "nan_pattern_equal": true,
+     "bitwise_percall": true,
+     "val_loss_new": 0.4724817763520673,
+     "val_loss_stored": 0.4724817763520673,
+     "epochs_new": 26,
+     "epochs_stored": 26,
+     "history_equal": true,
+     "y_fit_sha_equal": null,
+     "gpu_new": "NVIDIA GeForce RTX 3090",
+     "gpu_stored": "NVIDIA GeForce RTX 3090",
+     "n_test": 600
+    },
+    "lr0.0003_wd0.0001": {
+     "max_abs_test_score": 0.0,
+     "max_abs_percall_all": 0.0,
+     "nan_pattern_equal": true,
+     "bitwise_percall": true,
+     "val_loss_new": 0.44662829569782025,
+     "val_loss_stored": 0.44662829569782025,
+     "epochs_new": 19,
+     "epochs_stored": 19,
+     "history_equal": true,
+     "y_fit_sha_equal": null,
+     "gpu_new": "NVIDIA GeForce RTX 3090",
+     "gpu_stored": "NVIDIA GeForce RTX 3090",
+     "n_test": 600
+    },
+    "lr0.0003_wd0.01": {
+     "max_abs_test_score": 0.0,
+     "max_abs_percall_all": 0.0,
+     "nan_pattern_equal": true,
+     "bitwise_percall": true,
+     "val_loss_new": 0.47565469642007613,
+     "val_loss_stored": 0.47565469642007613,
+     "epochs_new": 20,
+     "epochs_stored": 20,
+     "history_equal": true,
+     "y_fit_sha_equal": null,
+     "gpu_new": "NVIDIA GeForce RTX 3090",
+     "gpu_stored": "NVIDIA GeForce RTX 3090",
+     "n_test": 600
+    }
+   },
+   "chosen_new": "lr0.001_wd0.0001",
+   "chosen_stored": "lr0.001_wd0.0001",
+   "chosen_equal": true
+  },
+  "M7": {
+   "configs": {
+    "lr0.001_wd0.0001": {
+     "max_abs_test_score": 0.0,
+     "max_abs_percall_all": 0.0,
+     "nan_pattern_equal": true,
+     "bitwise_percall": true,
+     "val_loss_new": 0.487895389131563,
+     "val_loss_stored": 0.487895389131563,
+     "epochs_new": 12,
+     "epochs_stored": 12,
+     "history_equal": true,
+     "y_fit_sha_equal": true,
+     "gpu_new": "NVIDIA GeForce RTX 3090",
+     "gpu_stored": "NVIDIA GeForce RTX 3090",
+     "n_test": 600
+    },
+    "lr0.001_wd0.01": {
+     "max_abs_test_score": 0.0,
+     "max_abs_percall_all": 0.0,
+     "nan_pattern_equal": true,
+     "bitwise_percall": true,
+     "val_loss_new": 0.5323782713703399,
+     "val_loss_stored": 0.5323782713703399,
+     "epochs_new": 11,
+     "epochs_stored": 11,
+     "history_equal": true,
+     "y_fit_sha_equal": true,
+     "gpu_new": "NVIDIA GeForce RTX 3090",
+     "gpu_stored": "NVIDIA GeForce RTX 3090",
+     "n_test": 600
+    },
+    "lr0.0003_wd0.0001": {
+     "max_abs_test_score": 0.0,
+     "max_abs_percall_all": 0.0,
+     "nan_pattern_equal": true,
+     "bitwise_percall": true,
+     "val_loss_new": 0.5028914646359528,
+     "val_loss_stored": 0.5028914646359528,
+     "epochs_new": 12,
+     "epochs_stored": 12,
+     "history_equal": true,
+     "y_fit_sha_equal": true,
+     "gpu_new": "NVIDIA GeForce RTX 3090",
+     "gpu_stored": "NVIDIA GeForce RTX 3090",
+     "n_test": 600
+    },
+    "lr0.0003_wd0.01": {
+     "max_abs_test_score": 0.0,
+     "max_abs_percall_all": 0.0,
+     "nan_pattern_equal": true,
+     "bitwise_percall": true,
+     "val_loss_new": 0.5197283194846899,
+     "val_loss_stored": 0.5197283194846899,
+     "epochs_new": 13,
+     "epochs_stored": 13,
+     "history_equal": true,
+     "y_fit_sha_equal": true,
+     "gpu_new": "NVIDIA GeForce RTX 3090",
+     "gpu_stored": "NVIDIA GeForce RTX 3090",
+     "n_test": 600
+    }
+   },
+   "chosen_new": "lr0.001_wd0.0001",
+   "chosen_stored": "lr0.001_wd0.0001",
+   "chosen_equal": true
+  }
+ },
+ "gpu": "NVIDIA GeForce RTX 3090",
+ "max_abs_test_score_diff": 0.0,
+ "max_abs_percall_diff_all_episodes": 0.0,
+ "reproduced_le_1e-6": true,
+ "decision_rule": "PLAN_1223_V4 section 2: reproduced (<= 1e-6, same chosen configuration) -> BCE column from the stored OOF scores; otherwise -> same-device lambda = 0 retrain of M4, M6, M7 (180 fits) is the BCE column of the main Delta and I; I against the stored OOF is a sensitivity",
+ "bce_source": "stored"
+}
