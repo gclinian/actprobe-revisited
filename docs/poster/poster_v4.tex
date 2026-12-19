@@ -96,7 +96,7 @@
   {\fontsize{34}{40}\selectfont\bfseries\color{accent}The question\par}\vspace{2mm}
   {\fontsize{30}{37}\selectfont Once we know which commands the robot issued and where its arm went, does continuing to look at the camera help predict whether this attempt will fail?\par}\vspace{3mm}
   A monitor's risk score can reflect the \textbf{task} (some tasks fail often), the \textbf{initial scene} (this start is hard) or \textbf{this run}. Only the last differs between repeats of one start, and only the last is what images would have to add.\par\vspace{2mm}
-  {\color{muted}Monitors (LSTM): \textbf{M4} = actions + proprioception; \textbf{M6} = M4 + first image; \textbf{M7} = M6 + current image. Score after $c$ policy calls: \textbf{Early} $c$ = 13, \textbf{Mid} $c$ = 25.\par}
+  {\color{muted}Monitors (LSTM): \textbf{M4} = actions + proprioception; \textbf{M6} = M4 + first image; \textbf{M7} = M6 + current image. Score after $c$ policy calls: \textbf{Early} $c$ = 13, \textbf{Mid} $c$ = 25. AUROC in \textbf{points} (× 100; 50 = chance).\par}
   \end{minipage}\hfill
   \begin{minipage}[c]{0.47\linewidth}\raggedright
   {\fontsize{26}{31}\selectfont\bfseries\color{accent}The answer so far (SmolVLA, Mid, failure against success of the same start)\par}\vspace{3mm}
@@ -107,20 +107,20 @@
 }
 
 %---------------------------------------------------------------- Stage 1
-\posterbox[title={\raggedright Stage 1\enspace Why start again from the same scene?\hfill\rqtag{RQ1}}]
+\posterbox[title={\raggedright Stage 1\enspace Why fix the scene?\hfill\rqtag{RQ1}}]
   {name=stage1,column=1,span=2,below=question,rowspan=21}{\body\raggedright
   \hl{A pooled comparison can be won by recognising the task}: if some tasks fail often, knowing the task already ranks most failure--success pairs of different tasks.\par\vspace{3mm}
-  \stat{+9.2 → −0.0}{ActProbe's mean lead over the training-free STAC-Single, pooled → \textbf{same-task} (earlier audit): no consistent advantage}\par\vspace{4mm}
+  \stat{+9.2 → −0.0}{ActProbe's mean lead over the training-free STAC-Single, nine cells, pooled → \textbf{same task, still running} (earlier audit): no consistent advantage}\par\vspace{4mm}
   \stat{\Vt{S-UNS-POOL-MEAN} → \Vt{S-UNS-SAME-MEAN}}{SAFE-LSTM − STAC-Single on SAFE's own data (\piof, unseen tasks), pooled → \textbf{same-task} pairs \ci{\Vlo{S-UNS-SAME-MEAN}}{\Vhi{S-UNS-SAME-MEAN}}}\par\vspace{2mm}
-  {\centering\verdict{ranking is sensitive to the pairing}\ \status{exploratory}\par}\vspace{2mm}
+  {\centering\textbf{In our reproduction the ranking is sensitive to the pairing}\ \status{exploratory}\par}\vspace{2mm}
   \begin{itemize}[itemsep=1mm]
     \item Mostly \textbf{one task} (\V{S-UNS-T5-SHARE-S1} of the same-task pairs in one split).
-    \item With tasks resampled (not pre-specified): \ci{\Vlo{S-UNS-SAME-MEAN-TASKBOOT}}{\Vhi{S-UNS-SAME-MEAN-TASKBOOT}}, contains zero. \textbf{SAFE is not overturned.}
+    \item With tasks resampled (not pre-specified): \ci{\Vlo{S-UNS-SAME-MEAN-TASKBOOT}}{\Vhi{S-UNS-SAME-MEAN-TASKBOOT}}, contains zero. \textbf{SAFE is not overturned}; nothing is said about its real-robot or alarm-time results.
     \item \textbf{The scene still inflates same-task scores:} STAC-Single, same task → within a scene: 70.9 → \V{P2:G-stac-13} (Early), 84.3 → \V{P2:G-stac-25} (Mid).
   \end{itemize}\vspace{2mm}
   \hl{So the core experiments fix task, initial scene and observation time.}\par\vspace{3mm}
   \centering\includegraphics[width=\linewidth]{fig/fig_v4_pairing.pdf}\par\vspace{2mm}
-  \raggedright\figcap{SmolVLA, LIBERO-10: 2{,}750 runs from 500 initial states (5 or 6 each), 902 failures. \textbf{Within-scene}: failure and success of one start. AUROC in \textbf{points} (× 100; 50 = chance).}
+  \raggedright\figcap{SmolVLA, LIBERO-10: 2{,}750 runs from 500 initial states (5 or 6 each), 902 failures. \textbf{Within-scene}: failure and success of one start.}
 }
 
 %---------------------------------------------------------------- Stage 2
@@ -131,13 +131,13 @@
   \vspace{3mm}
   \begin{minipage}[t]{0.475\linewidth}\raggedright
   \subhead{Reading images directly?}
-  M7 − M4: \Vci{N-A-13-wi-M7mM4} at Early, \Vci{N-A-25-wi-M7mM4} at Mid. Both \hl{cannot be distinguished from zero}. No monitor with image features is established above M4 within a scene.\par\vspace{5mm}
+  M7 − M4: \Vci{N-A-13-wi-M7mM4} at Early, \Vci{N-A-25-wi-M7mM4} at Mid. \hl{Neither can be distinguished from zero}. No monitor with image features is established above M4 within a scene.\par\vspace{5mm}
   \subhead{Updating the image?}
   Pre-registered \textbf{ΔVision} = M7 − M6 at Early = \Vci{N-G-dvision}\par\vspace{1mm}
   \verdict{the gain is limited (below δ)}\par\vspace{1mm}
-  δ = 3 points; for this LSTM only (stricter reading: not judged). At Mid, M7 − M6 = \Vci{N-A-25-wi-M7mM6}: cannot be distinguished from zero, and a 3-point gain is not excluded. With shuffled training labels, Early M7 − M6 is \Vci{P2:G-negctl}, as large as ΔVision.\par\vspace{5mm}
+  δ = 3 points; for this LSTM only (stricter reading: not judged). At Mid, M7 − M6 = \Vci{N-A-25-wi-M7mM6}: cannot be distinguished from zero, and a 3-point gain is not excluded; it is measured against an M6 that the first image had lowered (M6 − M4 = \Vci{N-A-25-wi-M6mM4}, below zero). With shuffled training labels, Early M7 − M6 is \Vci{P2:G-negctl}, as large as ΔVision, so its point estimate may be a label-free offset.\par\vspace{5mm}
   \begin{tcolorbox}[sub]\raggedright
-  The other pre-registered Early comparison fuses STAC-Single with SAFE-LSTM: \textbf{ΔFusion} = \Vci{N-G-dfusion}\par\vspace{1mm}
+  The other pre-registered Early comparison fuses STAC-Single with SAFE-LSTM: \textbf{ΔFusion} = fusion − STAC-Single = \Vci{N-G-dfusion}\par\vspace{1mm}
   \verdict{the gain is limited (below δ)}
   \end{tcolorbox}\vspace{3mm}
   One fresh frame at Mid (one-update comparison): \verdict{not judged}, a control failed.\par
@@ -171,15 +171,15 @@
 %---------------------------------------------------------------- Stage 3
 \posterbox[title={Stage 3\enspace What may limit the value of images?\hfill\rqtag{RQ3, exploratory}}]
   {name=stage3,column=1,span=6,below=stage1,rowspan=11}{\fontsize{25}{31}\selectfont\color{ink}\raggedright
-  \begin{minipage}[t]{0.305\linewidth}\raggedright
+  \begin{minipage}[t]{0.28\linewidth}\raggedright
   \subhead{(i) The actions may already carry the cues}
   Within a scene, failing runs tend to have moved less by Mid. On the same pairs at Mid:\par\vspace{2mm}
   \begin{minipage}[t]{0.48\linewidth}\stat{\Vt{PG-b-c25-MOTIONL5-ALL}}{motion score, no training}\end{minipage}\hfill
   \begin{minipage}[t]{0.48\linewidth}\stat{\Vt{PG-b-c25-ACTPROBE-ALL}}{ActProbe (trained)}\end{minipage}\par\vspace{3mm}
   Pairs with similar path length (NEAR): M4 \Vci{PG-b-c25-M4-NEAR}, above chance; M7 \Vci{PG-b-c25-M7-NEAR}, cannot be distinguished from chance. NEAR keeps \V{PG-b-c25-NEAR-NPAIRS} of \V{PG-b-c25-ALL-NPAIRS} pairs; the motion score still reaches \V{PG-b-c25-MOTIONL5-NEAR} there.\par\vspace{2mm}
-  {\color{muted}Descriptive, not pre-specified. Similar path length is not similar progress, and NEAR changes the task mix: \textbf{a lead, not proof}.\par}
+  {\color{muted}Descriptive, not pre-specified. Similar path length is not similar progress, and NEAR changes the task mix. Moving little is often the failure itself, so matching on motion also removes part of the real failure signal: \textbf{a lead, not proof}.\par}
   \end{minipage}\hfill
-  \begin{minipage}[t]{0.375\linewidth}\raggedright
+  \begin{minipage}[t]{0.41\linewidth}\raggedright
   \subhead{(ii) The training objective: E1}
   \textbf{Hybrid} = final-outcome loss (BCE) + 0.5 × a ranking term on failure--success pairs of one training scene. \textbf{G} = M7 − M4; \textbf{I} = G(Hybrid) − G(BCE), the main quantity. Mid, \Vnp{V4-E1-I} pairs.\par\vspace{2mm}
   {\fontsize{23.5}{28.5}\selectfont
@@ -188,20 +188,20 @@
      & BCE & Hybrid & Hybrid − BCE \\
     \midrule
     M4 & \Vci{V4-E1-BCE-M4} & \Vci{V4-E1-HYB-M4} & \Vci{V4-E1-D4} \\
-    M6 & \Vci{V4-E1-BCE-M6} & \Vci{V4-E1-HYB-M6} & \Vci{V4-E1-D6} \\
+    M6‡ & \Vci{V4-E1-BCE-M6} & \Vci{V4-E1-HYB-M6} & \Vci{V4-E1-D6} \\
     M7 & \Vci{V4-E1-BCE-M7} & \Vci{V4-E1-HYB-M7} & \Vci{V4-E1-D7}† \\
     G & \Vci{V4-E1-G-BCE} & \Vci{V4-E1-G-HYB}† & I = \Vci{V4-E1-I}† \\
     \midrule
-    G, permuted labels & \Vci{V4-E1-PERM-G-BCE0} & \Vci{V4-E1-PERM-G-HYB} & I = \Vci{V4-E1-PERM-I} \\
+    G, permuted labels§ & \Vci{V4-E1-PERM-G-BCE0} & \Vci{V4-E1-PERM-G-HYB} & I = \Vci{V4-E1-PERM-I} \\
     \bottomrule
   \end{tabular}\par}\vspace{3mm}
-  \verdict{not judged}\ † I, G(Hybrid) and M7's change get no reading: with training labels permuted within task, G(Hybrid) and I still have intervals that do not contain zero, so the control did not meet its conditions. M4's change cannot be distinguished from zero. J, same-scene against same-task ranking, is listed only: \Vci{V4-E1-J}.\par\vspace{2mm}
+  \verdict{not judged}\ {\fontsize{23}{28}\selectfont † with training labels permuted within task, G(Hybrid), I and M7's own change (Hybrid − weight 0, \Vci{V4-E1-PERM-D7}) have intervals that do not contain zero, so the control did not meet its conditions. ‡ Described only: M6 has no label-permutation control. § M4 and M7 retrained with ranking weight 0 (BCE column) and 0.5 (Hybrid column) on labels permuted within task, scored on the true pairs. M4's change cannot be distinguished from zero. J, same-scene against same-task ranking, is listed only: \Vci{V4-E1-J}.\par}\vspace{2mm}
   \hl{E1 neither supports nor rules out the training objective as a limit.}\par
   \end{minipage}\hfill
-  \begin{minipage}[t]{0.285\linewidth}\raggedright
+  \begin{minipage}[t]{0.27\linewidth}\raggedright
   \subhead{(iii) The architecture: E2}
   At most one external method, chosen by a rule fixed in advance: ReAP, adapted to our frames, if a time-boxed pilot passed its checks; otherwise a self-built gated fusion. Same folds, Mid, same pairs. Without a no-vision variant inside the method, only whole methods are compared.\par
-  \begin{tcolorbox}[pendbox]
+  \begin{tcolorbox}[pendbox]\raggedright
   \pending{E2 result: which method was run; its within-scene AUROC at Mid; method − M4 and method − M7 with intervals and reading words; code checks and the label-permutation check of one fold; source and limits of the adaptation}\par\vspace{3mm}
   {\fontsize{23.5}{28.5}\selectfont
   \begin{tabular}{@{}l@{\hspace{6mm}}l@{}}
@@ -221,16 +221,17 @@
 %---------------------------------------------------------------- bottom band
 \posterbox[plain,top=4mm,bottom=5mm]{name=status,column=1,span=2,below=stage3,rowspan=6.5}{\fontsize{24}{29.5}\selectfont\color{ink}\raggedright
   {\fontsize{32}{38}\selectfont\bfseries\color{accent}Status and limits\par}\vspace{1mm}
-  \textbf{Pre-registered} (phase 1): ΔFusion and ΔVision (Early, δ = 3 points); random swap as secondary. \textbf{Exploratory}, fixed before their numbers: the phase-2 addendum, the v3 analyses and the V4 experiments E1, E2 (plan of 19 Dec 2026). All re-use the same rollouts after earlier results were seen: \textbf{not an independent validation}. Descriptive rows support no conclusion. Simulation only; one policy; the label is the final outcome. E2 has no number yet. Run with AI research agents under the authors' direction.\par
+  {\color{muted}\textbf{RQ1}: do the compared pairs change method rankings? \textbf{RQ2}: what carries over to another run of the same start? \textbf{RQ3}: can image cues add predictive value?\par}\vspace{1mm}
+  \textbf{Pre-registered} (phase 1): ΔFusion and ΔVision (Early, δ = 3 points); random swap as secondary. \textbf{Exploratory}, fixed before their numbers: later follow-ups (phase 2, v3) and the V4 experiments E1, E2 (plan of 19 Dec 2026). All re-use the same rollouts after earlier results were seen: \textbf{not an independent validation}. Descriptive rows support no conclusion. Simulation only; RQ2 and RQ3 rest on one policy, SmolVLA (second policy: low power); the label is the final outcome. E2 has no number yet. Run with AI research agents under the authors' direction.\par
 }
 
-\posterbox[plain,top=4mm,bottom=5mm]{name=also,column=3,span=2,below=stage3,rowspan=6.5}{\fontsize{24}{29.5}\selectfont\color{ink}\raggedright
+\posterbox[plain,top=4mm,bottom=5mm]{name=also,column=3,span=2,below=stage3,rowspan=6.5}{\fontsize{23}{28}\selectfont\color{ink}\raggedright
   {\fontsize{32}{38}\selectfont\bfseries\color{accent}Also in this project\par}\vspace{1mm}
-  \begin{itemize}[topsep=0mm,itemsep=0.5mm]
-    \item \textbf{RQ2, score replacement:} swapping a run's score for those of other runs of its start loses ordering, R above zero for M4, M6, M7 at both cutoffs; K = R(M7) − R(M4) is not a visual gain.
-    \item \textbf{RQ2, fusion:} STAC-Single and SAFE-LSTM disagree on 38.6\,\% of pairs, yet fusing them gives a limited gain.
+  \begin{itemize}[topsep=0mm,itemsep=0mm]
+    \item \textbf{RQ2, score replacement:} swapping a run's score for those of other runs of its start loses ordering (R = AUROC with own minus with replaced scores, above zero for M4, M6, M7 at both cutoffs); K = R(M7) − R(M4) is not a visual gain.
+    \item \textbf{RQ2, fusion:} STAC-Single and SAFE-LSTM disagree on 38.6\,\% of pairs, yet fusing them: \verdict{the gain is limited (below δ)}
     \item \textbf{ActProbe reproduced} within 0.9 points; a per-task \textbf{lookup table} is within 3.6 points of it in 4 of 5 settings.
-    \item \textbf{LEVELS}, a factorised detector; \textbf{world-action models}, where ActProbe's shipped detector does not transfer.
+    \item \textbf{LEVELS}, a factorised detector; \textbf{world-action models}, where ActProbe's detector does not transfer.
     \item \textbf{Second policy} \pioh: 5 of 6 natural-input differences in SmolVLA's direction (low power).
   \end{itemize}
 }
