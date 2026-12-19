@@ -131,7 +131,10 @@ def oof_scores(sel: pd.DataFrame, pcs: dict, parts: dict, N: int) -> dict:
     out = {}
     for (arm, lab, g), df in sel.groupby(["arm", "labels", "group"]):
         if len(df) != RD.N_FOLDS * len(SEEDS):
-            raise SystemExit(f"{arm} {lab} {g}: {len(df)} selected models, need 15")
+            # e.g. the C1 (ii) lambda = 0 fits of fold 0 / seed 0 only: no OOF score; an estimand that needs the
+            # combination fails with a KeyError below
+            print(f"skipped (incomplete, no OOF score): {arm} {lab} {g}: {len(df)} selected models of 15")
+            continue
         sc = np.full((len(SEEDS), N), np.nan)
         for r in df.itertuples():
             te = np.flatnonzero(parts[r.fold] == RD.PART_TEST)
