@@ -203,3 +203,54 @@
 ### 8.12 輸出位置
 
 - Server：模型與快取在 `$COMP_WORK/v4/e2/`（`cache/frames224.u8` 約 21.5 GB；`runs/fold<f>/`；每個 stage 完成後刪除中間的 step checkpoint，只留 `best.pt` 與 `final.pt`），log 在 `$COMP_WORK/logs/v4_e2_*`，小型結果在 `$COMP_WORK/out/final_1223_v4/e2/`。
+
+## 9. 試跑的結果與選定（2026-12-19 16:36；探索性）
+
+**結果：依 PLAN 第 4.2 節的規則，ReAP 被選為 E2 唯一的外部方法，全量做 5 折 × 3 個 training seed（0、1、2）。** 試跑（fold 0、seed 0）在 16:34 完整跑完兩個 stage 與 validation，早於 12/20 12:00 的期限；程式檢查通過；依實測時間與現在可用的 3 張 GPU，5 折 × 3 個 seed 估計約 7 小時完成，遠早於 12/21 06:00。試跑沒有計算任何 test 分數。下面列出的 validation 數值**不影響選定**：規則只看是否完成、程式是否正確與時間。
+
+### 9.1 跑了什麼（依第 8 節的定義，沒有任何更動）
+
+- 程式：本 repo commit `99fa758` 的轉接程式（第 8 節寫定時的 commit `4d1f30b` 之後只改了一處：DataLoader 的 worker 用 UNIX socket 傳資料，socket 路徑放在 `$COMP_WORK` 之下會超過 AF_UNIX 的 108 字元上限，所以改放在系統暫存目錄下每個行程自己的短目錄（`comp-v4-e2-<pid>`），行程結束時刪除；那裡只有暫時的 socket，沒有資料檔。這不改變任何定義或數值）。官方程式 commit `8cabd01`，沒有修改任何檔案。
+- 機器：server D，RTX 4090 一張（`CUDA_VISIBLE_DEVICES=0`，以 nvidia-smi 確認），`nice -n 10`，tmux `comp-v4-e2-pilot`。
+- 資料（fold 0，來源 `$COMP_WORK/out/final_1223_v4/e2/data/split_summary.json`）：train 1,920 筆 episode、45,831 次呼叫；calibration 143 筆成功的 episode（32 個場景）、3,408 次呼叫；validation 240 筆 episode（40 個場景，71 筆失敗）、5,728 次呼叫。五折的 calibration 是 143–166 筆，validation 都是 240 筆。
+- 兩個 stage 各 10,000 步，各做了 5 次 validation（2,000、4,000、…、10,000 步）。Stage 1 的 class 權重：成功 1.472、失敗 3.118（由 31,131 次成功、14,700 次失敗的呼叫計算；`class_lambdas_f0_s0.json`）。
+
+### 9.2 時間（來源 `$COMP_WORK/out/final_1223_v4/e2/pilot/timing_f0_s0.json`、`stage_timing_f0_s0.jsonl`、`timing_frames_cache.json`）
+
+| 項目 | 時間 | 說明 |
+|---|---|---|
+| 一次性：224 × 224 畫面快取 | 448 s | 3,000 筆、71,570 次呼叫，CPU 8 個 worker；所有 fold 與 seed 共用 |
+| Stage 1（detector）訓練 + 5 次 validation | 4,303 s | 每步約 0.37 s（線上計算 DINOv2-L） |
+| Stage 2（predictor）合計 | 547 s | 其中 observation latent 的編碼 333 s（54,967 次呼叫），每個 fold × seed 都要做一次 |
+| **一個 fold × seed 合計** | **4,849 s（約 81 分鐘）** | 15:13:15 開始，16:34:04 結束（台北時間） |
+| 評分（之後的步驟） | validation 5,728 次呼叫 33 s（`scores/timing.jsonl`） | 由此推算 test（每折約 14,300 次呼叫）約 85 s |
+
+尖峰 GPU 記憶體約 4.6 GB。磁碟：`$COMP_WORK/v4/e2/` 目前約 23 GB（畫面快取 21.5 GB、DINOv2-L 1.2 GB、試跑的 checkpoint 約 1 GB；中間的 step checkpoint 已刪）。全量每個 fold × seed 另留約 1 GB，15 個合計約 38 GB，在 60 GB 的上限之內。
+
+### 9.3 程式檢查（第 4.2 節第 1 項）
+
+- **Test 場景沒有進入訓練、checkpoint 選擇或 calibration：通過。** `reap_split` 對 train、calibration、validation 各自呼叫 `Split.assert_fit_indices` 並斷言沒有任何 episode 屬於該折的 test fold；`AdapterDataModule` 在兩個 stage 開始時再檢查一次（場景與 fold 都檢查）；官方訓練程式自己檢查 validation 與 train、calibration、test 不重疊；轉接程式拒絕在訓練中建立 test 資料集，stage 2 的 latent 只編碼 train、calibration、validation 的呼叫。`v4_reap_data.py selftest`：五折的切分檔與定義相同、每筆 episode 恰好在一折當 test、calibration 只含成功的 episode；快取畫面經官方前處理後與原畫面逐位元相同（236 張）。
+- **推論只用當次呼叫的畫面與當次計畫的動作：由程式碼確認，通過。** 官方 `reap.evaluation.scoring.score()` 只把 `batch["image"]` 送進 detector、把 detector 的 latent 與 `batch["actions"]` 送進 `Predictor.score_from_encoded()`；其餘欄位（episode、frame、label、result）只寫進輸出表。我們的評分資料集以 `include_future_image=False` 建立，`image` 是第 k 次呼叫的兩張畫面，`actions` 是第 k 次呼叫回傳的 chunk 的前 10 步（呼叫當下就已知道）；`v4_reap_score.py` 斷言樣本中沒有未來畫面。用 fold 0、seed 0 的 validation 場景實際跑過一次評分程式，可以執行。
+
+### 9.4 Validation 數值（只記錄，不影響選定）
+
+來源 `detector_validation_history_f0_s0.json`、`predictor_validation_history_f0_s0.json`。官方的選模依 validation bTWA（第 8.6 節）。
+
+| Stage | 2,000 步 | 4,000 | 6,000 | 8,000 | 10,000 | 選中 |
+|---|---|---|---|---|---|---|
+| Detector bTWA | 0.621 | 0.614 | 0.549 | 0.569 | 0.599 | 2,000 步 |
+| Predictor bTWA | 0.611 | 0.592 | 0.598 | 0.591 | 0.580 | 2,000 步 |
+
+Detector 的 validation 損失從 2,000 步的 0.643 一路升到 10,000 步的 1.482，表示 detector 在 train 上過度擬合；官方的選模取了 2,000 步。這只是描述；依規則不因此更改步數或任何設定。
+
+### 9.5 全量的時間推算（第 4.2 節第 2 項）
+
+- 現在可用的 GPU（16:36 的狀態表；不含保留給 E1 的 RTX 3090，不含被排除的那張，空閒記憶體 ≥ 8,000 MiB）：server A 的 RTX 5090（已用 12,004 / 32,607 MiB，使用率 0%）、server C 的 RTX 4090（已用 10,455 / 24,564 MiB，使用率 30%，有他人的工作）、server D 的 RTX 4090（空）。共 3 張，在一次最多 4 張的限制之內。
+- 假設每張卡每個 fold × seed 都用試跑實測的 4,849 s（server A、C 的速度沒有量測；server C 與他人共用，可能較慢）。
+- **5 折 × 3 個 seed**：試跑就是全量中的 fold 0、seed 0（同一個定義、同一份程式），剩 14 個；3 張卡 ⌈14 / 3⌉ = 5 輪 × 4,849 s，加上 15 次 test 評分（每次約 85 s，3 張卡分攤）≈ 6.9 小時。若在 16:45 開始，約 **12/19 23:36** 完成。即使只有一張卡可用，也約在 12/20 11:58 完成。兩者都早於 **12/21 06:00**。
+- **5 折 × seed 0**（備用）：剩 4 個，3 張卡約 2.7 小時（約 12/19 19:29）。
+- 結論：3 個 seed 的全量放得下，所以 seeds_to_run = 0、1、2。
+
+### 9.6 選定
+
+依 PLAN 第 4.2 節逐字套用：(1) 12/20 12:00 前 fold 0、seed 0 的訓練與 validation 完整跑完（16:34 完成）且程式檢查通過；(2) 依實測時間，5 折 × 3 個 seed 可以在 12/21 06:00 前完成。兩項都成立，**ReAP（官方程式的改寫）被選為 E2 唯一的外部方法**，備案 Gated Fusion 不做。E2 的估計量、用詞與限制依 PLAN 第 4.3 節：只比較整套方法（ReAP 沒有不含影像的內部對照），不能把它與 M4 的差額全部歸因於影像。Test 分數在全部 15 個 fold × seed 訓練完成之後才計算。

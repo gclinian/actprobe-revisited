@@ -96,6 +96,9 @@ def main():
     pd.DataFrame(rec).to_csv(csv, index=False)
     print(f"{args.split} fold {args.fold} seed {args.seed}: {len(rows)} episodes, {len(ds)} calls, {secs:.1f} s -> {csv}",
           flush=True)
+    with open(csv.parent / "timing.jsonl", "a") as fh:
+        fh.write(json.dumps({"split": args.split, "fold": args.fold, "seed": args.seed, "episodes": len(rows),
+                             "calls": len(ds), "seconds": secs, "gpu": torch.cuda.get_device_name(0)}) + "\n")
 
 
 if __name__ == "__main__":
