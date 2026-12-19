@@ -4,6 +4,13 @@ trainings with each other, never against a label).
 
 Where possible every test also runs on an input for which it must fail ("fails_on_bad_input" must be true).
 
+Tests 1-9 (with 7a, 7b: ten tests) are those of the E1 run. Tests 10-12 were added after the code examination
+(docs/experiments/05_audit/v4_e1_code.md, minor 1); they compare the training code with independent implementations
+written from the text of the plan: 10 the pair draws (section 3.2; detects fold and seed exchanged in the generator
+seed), 11 the Bernoulli labels (section 3.5; detects a failure rate pooled over train and validation), 12 the
+same-task re-pairing on real draws (section 3.6; detects dropping the first instead of the last 2b - m draws).
+The training code is not changed by these tests.
+
   source <mirror>/complementarity/env.sh
   CUDA_VISIBLE_DEVICES="" nice -n 10 $COMP_PY -B complementarity/scripts/v4_tests.py            # C2
   CUDA_VISIBLE_DEVICES="" nice -n 10 $COMP_PY -B complementarity/scripts/v4_tests.py --c1        # C1 (i)
@@ -220,6 +227,172 @@ def t_labels(d, splits):
                 bad_input="phase-1 joint train+validation shuffle (seeds 0-19)", fails_on_bad_input=bool(found))
 
 
+# ----------------------------------------------------------------------------------------------------------------
+# Tests 10-12 (added after the code examination, docs/experiments/05_audit/v4_e1_code.md, minor 1): each compares the
+# training code with an INDEPENDENT implementation written from the text of the plan (sections 3.1, 3.2, 3.5, 3.6).
+# The spec_* functions below use only the dataset fields, the split and numpy; they call nothing of comp.v4_train.
+SPEC_PAIR_SEED, SPEC_BERN_SEED, SPEC_PER_STEP, SPEC_BATCH = 20261222, 20261221, 16, 64
+
+
+def spec_pool(d, sp, y):
+    """Section 3.1: train episodes in E with n_calls >= 25; per scene the failing (y = 1) and successful (y = 0) rows,
+    each ascending; scenes with at least one of each, ascending cell_id."""
+    rows = np.asarray(sp.train)
+    rows = rows[(d.in_E[rows] == 1) & (d.n_calls[rows] >= 25)]
+    cells, F, S = [], [], []
+    for c in sorted(set(int(x) for x in d.cell_id[rows])):
+        r = rows[d.cell_id[rows] == c]
+        f = sorted(int(x) for x in r[y[r] == 1])
+        s = sorted(int(x) for x in r[y[r] == 0])
+        if f and s:
+            cells.append(c)
+            F.append(f)
+            S.append(s)
+    return cells, F, S
+
+
+def spec_draws(d, sp, y, fold, seed, epoch, swap=False):
+    """Section 3.2, verbatim: rng = default_rng([20261222, fold, seed, epoch]); a = rng.integers(0, len(cells),
+    size=n_steps*16); j = rng.integers(0, n_F[a]*n_S[a]); pair j = (F[j // n_S], S[j % n_S]).
+    swap=True is the must-fail variant (fold and seed exchanged in the seed)."""
+    cells, F, S = spec_pool(d, sp, y)
+    n_steps = -(-len(sp.train) // SPEC_BATCH)
+    key = [SPEC_PAIR_SEED, seed, fold, epoch] if swap else [SPEC_PAIR_SEED, fold, seed, epoch]
+    rng = np.random.default_rng(key)
+    nF = np.array([len(x) for x in F], np.int64)
+    nS = np.array([len(x) for x in S], np.int64)
+    a = rng.integers(0, len(cells), size=n_steps * SPEC_PER_STEP)
+    j = rng.integers(0, nF[a] * nS[a])
+    f = np.array([F[ai][ji // nS[ai]] for ai, ji in zip(a, j)], np.int64)
+    s = np.array([S[ai][ji % nS[ai]] for ai, ji in zip(a, j)], np.int64)
+    return f, s, np.array(cells, np.int64)[a], n_steps
+
+
+def t_draws_spec(d, splits):
+    """Test 10: the draws of V4.draw_epoch equal the verbatim algorithm of section 3.2 pair by pair. Cases with
+    fold != seed, so that exchanging fold and seed in the generator seed is detected (mutation M4 of the examination);
+    must fail: the independent draws with fold and seed exchanged."""
+    cases = [(0, 0, 0), (1, 2, 0), (1, 2, 7), (3, 0, 0), (2, 1, 5), (4, 2, 99)]
+    out, ok, bad_differs = {}, True, True
+    for f, seed, ep in cases:
+        sp = splits[f]
+        y = RD.fit_labels(d, sp)
+        fs, ss, cs, ns = spec_draws(d, sp, y, f, seed, ep)
+        dr = V4.draw_epoch(V4.build_pool(d, sp, y, "train"), f, seed, ep, V4.n_steps_of(len(sp.train)))
+        eq = bool(np.array_equal(dr["f"], fs) and np.array_equal(dr["s"], ss) and np.array_equal(dr["cell"], cs))
+        ok &= eq and ns == 30 and len(fs) == 480
+        out[f"f{f}s{seed}e{ep}"] = dict(n_draws=len(fs), n_steps=ns, equal=eq)
+        if f != seed:
+            fb, sb, _, _ = spec_draws(d, sp, y, f, seed, ep, swap=True)
+            bad_differs &= not (np.array_equal(dr["f"], fb) and np.array_equal(dr["s"], sb))
+    return dict(expected="draw_epoch = the verbatim draws of section 3.2 (seed [20261222, fold, seed, epoch], "
+                         "j -> (F[j // n_S], S[j % n_S])), 480 draws, pair by pair", cases=out, passed=bool(ok),
+                bad_input="independent draws with fold and seed exchanged in the generator seed (cases fold != seed)",
+                fails_on_bad_input=bool(bad_differs))
+
+
+def spec_bern(d, sp, seed, pooled=False):
+    """Section 3.5, Bernoulli labels: rng = default_rng([20261221, fold, seed]); fit = train and validation rows,
+    ascending; p[part, t] = true failure rate of task t in that part (train and validation separately; section 8
+    point 10); y[fit] = rng.random(len(fit)) < p[part(fit), task(fit)]; test NaN.
+    pooled=True is the must-fail variant (one rate per task over train and validation together)."""
+    y_true = RD.fit_labels(d, sp)
+    y = y_true.copy()
+    train, val = np.sort(np.asarray(sp.train)), np.sort(np.asarray(sp.val))
+    fit = np.sort(np.concatenate([train, val]))
+    in_train = np.isin(fit, train)
+    p = np.empty(len(fit))
+    for t in range(d.n_tasks):
+        for part_mask, rows in ((in_train, train), (~in_train, val)):
+            src = np.concatenate([train, val]) if pooled else rows
+            src_t = src[d.task_id[src] == t]
+            sel = part_mask & (d.task_id[fit] == t)
+            if sel.any():
+                p[sel] = y_true[src_t].sum() / len(src_t)
+    rng = np.random.default_rng([SPEC_BERN_SEED, sp.fold, seed])
+    y[fit] = (rng.random(len(fit)) < p).astype(np.float64)
+    return y
+
+
+def t_bern_spec(d, splits):
+    """Test 11: V4.fit_labels_v4(..., 'bern', seed) equals the independent implementation of section 3.5 for every
+    fold and seed 0-2, element by element (test rows NaN in both). Must fail: the rate pooled over train and
+    validation (mutation M8 of the examination) gives other labels."""
+    out, ok, bad_differs = {}, True, True
+    for f in range(RD.N_FOLDS):
+        sp = splits[f]
+        for seed in (0, 1, 2):
+            yv = V4.fit_labels_v4(d, sp, "bern", seed)
+            ys = spec_bern(d, sp, seed)
+            eq = bool(np.array_equal(yv, ys, equal_nan=True))
+            ok &= eq
+            n_bad = int((~np.isclose(yv, spec_bern(d, sp, seed, pooled=True), equal_nan=True)).sum())
+            bad_differs &= n_bad > 0
+            out[f"f{f}s{seed}"] = dict(equal=eq, n_diff_if_pooled=n_bad)
+    return dict(expected="Bernoulli labels = independent implementation of section 3.5 (rate per part and task)",
+                folds_seeds=out, passed=bool(ok), bad_input="rate pooled over train and validation",
+                fails_on_bad_input=bool(bad_differs))
+
+
+def spec_repair(cell, task, s, drop_first=False):
+    """Section 3.6, written from the text: per task, sort the draws by (cell_id, position in the list); b = count of
+    the most frequent scene (ties: smallest cell_id). b <= m / 2: shift the successes cyclically by b along the
+    sorted order. b > m / 2: the LAST 2b - m draws of that scene in the sorted order are 'unpairable'; the others keep
+    their order and are shifted by m - b. drop_first=True is the must-fail variant (the first 2b - m are dropped)."""
+    s_new = list(int(x) for x in s)
+    drop = [False] * len(s)
+    for t in sorted(set(int(x) for x in task)):
+        order = sorted((int(cell[i]), i) for i in range(len(s)) if int(task[i]) == t)
+        m = len(order)
+        counts = {}
+        for c, _ in order:
+            counts[c] = counts.get(c, 0) + 1
+        b = max(counts.values())
+        top = min(c for c, n in counts.items() if n == b)
+        if 2 * b <= m:
+            kept, shift = [i for _, i in order], b
+        else:
+            top_pos = [i for c, i in order if c == top]
+            dropped = set(top_pos[:2 * b - m] if drop_first else top_pos[len(top_pos) - (2 * b - m):])
+            for i in dropped:
+                drop[i] = True
+            kept, shift = [i for _, i in order if i not in dropped], m - b
+        for k, i in enumerate(kept):
+            s_new[i] = int(s[kept[(k + shift) % len(kept)]])
+    return np.array(s_new, np.int64), np.array(drop, bool)
+
+
+def t_repair_spec(d, splits):
+    """Test 12: V4.repair equals the independent implementation of section 3.6 on the real draws (true labels, every
+    fold, seeds 0-2, epochs 0-19): the same 'unpairable' set and the same re-paired successes. The real draws contain
+    tasks with b > m / 2 (one scene only, and the case m = 17, b = 10), so dropping the first instead of the last
+    2b - m draws (mutation M6 of the examination) is detected on real data. Must fail: the drop-first variant."""
+    n_ep, n_eq, n_drop, n_cases_drop, bad_differs = 0, 0, 0, 0, False
+    for f in range(RD.N_FOLDS):
+        sp = splits[f]
+        y = RD.fit_labels(d, sp)
+        pool = V4.build_pool(d, sp, y, "train")
+        ns = V4.n_steps_of(len(sp.train))
+        for seed in (0, 1, 2):
+            for ep in range(20):
+                dr = V4.draw_epoch(pool, f, seed, ep, ns)
+                sv, dv = V4.repair(dr["cell"], dr["task"], dr["s"])
+                ss, ds = spec_repair(dr["cell"], dr["task"], dr["s"])
+                n_ep += 1
+                n_eq += int(np.array_equal(sv, ss) and np.array_equal(dv, ds))
+                n_drop += int(ds.sum())
+                sb, db = spec_repair(dr["cell"], dr["task"], dr["s"], drop_first=True)
+                # a drop-first rule differs from the spec only where a dropped scene has more draws than are dropped
+                differs = not (np.array_equal(sv, sb) and np.array_equal(dv, db))
+                n_cases_drop += int(differs)
+                bad_differs |= differs
+    return dict(expected="repair = independent implementation of section 3.6 (drop the LAST 2b - m draws of the "
+                         "largest scene; shift b or m - b), every epoch checked", n_epochs=n_ep, n_epochs_equal=n_eq,
+                n_dropped=n_drop, passed=n_eq == n_ep and n_drop > 0,
+                bad_input="drop the FIRST 2b - m draws instead of the last", n_epochs_where_drop_first_differs=n_cases_drop,
+                fails_on_bad_input=bool(bad_differs))
+
+
 def train_pair(d, dd, group, arms, max_epochs=3, force_no_drop=False, use_orig=None):
     """Train fold 0 / seed 0 / CFG on CPU for each requested arm; returns {arm: (info, percall)}."""
     sp = RD.make_split(d, 0)
@@ -280,6 +453,9 @@ def run_c2(out: Path):
     dd = RT.DevData(d, "cpu", False)
     tests["8_ssc_nodrop_equals_hybrid"] = t_ssc_nodrop(d, dd)
     tests["9_labels"] = t_labels(d, splits)
+    tests["10_draws_match_spec_3_2"] = t_draws_spec(d, splits)
+    tests["11_bern_labels_match_spec_3_5"] = t_bern_spec(d, splits)
+    tests["12_repair_matches_spec_3_6_real"] = t_repair_spec(d, splits)
     res = dict(all_passed=all(t["passed"] and t.get("fails_on_bad_input", True) for t in tests.values()),
                seconds=round(time.time() - t0, 1), device="cpu", torch=torch.__version__, tests=tests)
     out.mkdir(parents=True, exist_ok=True)
