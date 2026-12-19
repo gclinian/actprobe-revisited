@@ -3,7 +3,9 @@
 第一階段：計畫 [`../plan/PLAN.md`](../plan/PLAN.md)，判讀規則 [`../plan/PREREGISTRATION.md`](../plan/PREREGISTRATION.md)。
 第二階段（12/16 起，What Does Vision Add Beyond Actions?）：計畫 [`../plan/PLAN_1223.md`](../plan/PLAN_1223.md)，事前約定 [`../plan/PREREGISTRATION_ADDENDUM.md`](../plan/PREREGISTRATION_ADDENDUM.md)。
 
-最後更新：2026-12-18 01:45
+第四階段（V4，12/19 起，訓練目標與模型架構的兩項追加實驗）：計畫 [`../plan/PLAN_1223_V4.md`](../plan/PLAN_1223_V4.md)。
+
+最後更新：2026-12-19 15:45
 
 | 編號 | 工作 | 狀態 | 結果文件 |
 |---|---|---|---|
@@ -33,6 +35,11 @@
 | Y5 | 整合：正式結果表、三張主圖、繁中摘要、結果索引、總檢查 | 完成，已獨立驗證 | `audit/results/final_1223_v3/` |
 | Y6 | 報告與海報依 v3 的三個研究問題改寫 | 完成，已獨立驗證 | `docs/experiments/10_final_v3/` |
 | Y7 | v3 之後的補充分析（計畫第 10 節；not pre-specified，只作描述）：進度相近配對、B 的 donor 動作量分箱、A 的動作量分數、可排除的增益；放進報告附錄 | 完成，已獨立驗證（計算與報告各兩份查核）；組員的人工核對尚未做 | `docs/experiments/10_final_v3/progress.md`、`audit/results/final_1223_v3/progress/` |
+| Z0 | 第四階段（V4）：計畫與規則寫定 | 完成（早於任何新數字；兩個 agent 審查後修正） | `docs/plan/PLAN_1223_V4.md` |
+| Z1 | E1：BCE 加同起點 Ranking Loss（c = 25；M4、M6、M7；同任務對照；置換標籤） | 進行中 | `audit/results/final_1223_v4/e1/` |
+| Z2 | E2：外部方法（ReAP 限時試跑；不可行則做備案 Gated Fusion） | 進行中（可行性紀錄已完成） | `docs/experiments/11_final_v4/external_method.md` |
+| Z3 | V4 整合：正式結果表、主圖、繁中摘要 | 未開始 | `audit/results/final_1223_v4/` |
+| Z4 | 報告與海報依 V4 的三段講法更新 | 未開始 | `docs/report.pdf`、`docs/poster.pdf` |
 
 ## 紀錄
 
@@ -219,3 +226,9 @@
   - **報告的查核**：兩個 agent 各自獨立查核（`v3_progress_report_numbers.md`、`v3_progress_report_exam.md`），都通過，沒有 blocker 或 major。依其中的小問題，主流程改了附錄六處文字（數字與巨集不變；見 `report_map.md` 第 9.1 節）。**這六處修改之後沒有再請另一個 agent 複核**，主流程自己重建並看過改動的頁面。
   - **還沒做、需要組員做的事**：計畫要求的人工核對：(b) 一格（`PG-b-c25-M7-NEAR`）與 (d) 的每一列。需要的檔案與指令在 `progress.md` 第 8 節。
   - **需要全組決定**：(1) 這次是依「繼續做」的指示直接把四項放進附錄；若全組決定不重開報告，把 `docs/report/main.tex` 與 `docs/report.pdf` 還原到 `9c1b141` 即可，結果檔與文件可以留著。(2) 課程的頁數上限：現在正文 8 頁、附錄約 13.5 頁（共 22 頁）。(3) 12/19 18:00 凍結；12/20–22 只改正確性。
+- 2026-12-19 15:45：開始第四階段（組內 12/19 的「期末研究規劃 V4 精簡版」）。**此時還沒有訓練任何新模型，也沒有任何新數字。**
+  - 兩項探索性的追加實驗，都只做 c = 25：E1 在 BCE 之外加入同起點的 Pairwise Ranking Loss（M4、M6、M7），唯一的主要量是 I = G(Hybrid) − G(BCE)，G = M7 − M4；E2 換一個外部的 Multimodal Failure Detector，最多一個方法。V4 的結果無論方向都不更動先前已寫定的判讀。
+  - 設定文件 `docs/plan/PLAN_1223_V4.md` 先由兩個 agent 審查（只讀、只計數）：對照程式與資料的一份找到 2 個 blocker（配對抽樣的順序沒有寫死；訓練用的 GPU 型號與數值設定沒有寫定，會把硬體差異混進 Hybrid 與 BCE 的比較）與 6 個 major；對照組內文件的一份找到 2 個 blocker（置換標籤的判準比組內文件寬；Foresight 不該接受重作）與 4 個 major。全部修正後才 commit。
+  - 外部方法的可行性（只查公開資料）：Foresight 沒有公開的程式，而且要從頭訓練 World Model 的 predictor，排除。ReAP 有官方程式，但要改寫才能用在我們每次 Policy 呼叫存下的畫面上，運算時間沒有量測；依計畫第 4.2 節用限時試跑決定（12/20 12:00 前一折一個 seed 跑完，且全量可以在 12/21 06:00 前完成），否則改做備案 Gated Fusion。
+  - 組內文件所附「不推送、不合併」一句不採用（照本專案一貫的做法推送到 `main`）；「不另行錄製、不覆寫原結果」照做。
+  - 12/21 18:00 凍結新增實驗。
