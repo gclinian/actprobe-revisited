@@ -1,6 +1,7 @@
 % CVPR-template report. Built with: tectonic main.tex (XeLaTeX; the Chinese author names use the subset font in fonts/).
 % Under pdfLaTeX the document stops with an error, because the author names cannot be typeset there.
-% V4 draft (three-stage order). The numbers of E1 and E2 do not exist yet: every place that needs one is a \pending block.
+% V4 draft (three-stage order). The E1 results are printed from v4_numbers.tex; the numbers of E2 do not exist yet:
+% every place that needs one is a \pending block.
 \documentclass[10pt,twocolumn,letterpaper]{article}
 
 \usepackage[pagenumbers]{cvpr} % non-anonymous version with page numbers
@@ -34,7 +35,9 @@
 \input{v3_numbers}
 % Macros of the descriptive additions of the v3 plan, Sec. 10 (ids PG-; generated from progress_table.csv).
 \input{v3_progress_numbers}
-% Pending block of the V4 draft: a place where a number of E1 or E2 will go. It prints its argument in red
+% Macros of the V4 experiments (ids V4-; generated from audit/results/final_1223_v4/v4_table.csv by v4_report_numbers.py).
+\input{v4_numbers}
+% Pending block of the V4 draft: a place where a number of E2 will go. It prints its argument in red
 % inside square brackets that start with the word "pending"; \pending{} prints "[pending]". No number is written inside.
 \newcommand{\pending}[1]{{\color{red}[pending\if\relax\detokenize{#1}\relax\else: #1\fi]}}
 % A figure that another agent is producing: included when the file exists, otherwise a framed box of the same size.
@@ -67,7 +70,7 @@
 We ask whether a robot failure monitor that already knows which commands the policy issued and where the arm went predicts failure better when it also keeps looking at the camera. We use SmolVLA rollouts on LIBERO with each initial scene repeated five or six times (AUROC in points; 50 is chance), in three stages.
 (1) A pooled comparison can be won by recognising the task: on SAFE's unseen tasks SAFE-LSTM minus STAC-Single is \V{S-UNS-POOL-MEAN} pooled and \V{S-UNS-SAME-MEAN} same-task (negative with the tasks fixed, mostly from one task; the task-level interval, not pre-specified, contains zero). The core experiments therefore compare a failure and a success of the same scene.
 (2) With natural inputs the full multimodal monitor is not established above the one without images (\V{N-A-13-wi-M7mM4}, \V{N-A-25-wi-M7mM4}), and in the first quarter the pre-registered fusion gain (\V{N-G-dfusion}) is limited (below 3 points). So is the continued-vision gain (\V{N-G-dvision}), for the pre-registered LSTM only; under a stricter reading it is not judged, and with shuffled labels the same difference is \V{P2:G-negctl}. Yet swapping the full monitor's frames changes its within-scene AUROC by \V{N-G-swap-25} at mid-episode. Whether the donor run's outcome matters is not judged (rule fixed in advance): $D$, same- minus opposite-outcome donor frames, is \Vci{B-c25-LOWMIS-D} in the low-mismatch half, and opposite-outcome donors mismatch more; pooled, $D$ is \V{B-c25-D}, an artificial contrast built with the true outcomes and not a deployable score.
-(3) A label-free motion score reaches \V{PG-b-c25-MOTIONL5-ALL} within a scene at mid-episode (descriptive), and two added experiments test the training objective and the architecture. \pending{one sentence: I = G(Hybrid) $-$ G(BCE) with interval and reading; the E2 method minus M4 and M7 with reading}
+(3) A label-free motion score reaches \V{PG-b-c25-MOTIONL5-ALL} within a scene at mid-episode (descriptive), and two added experiments test the training objective and the architecture. When a same-scene ranking term is added to the training objective (E1), the estimated change of the image gain M7 $-$ M4 is $I=$ \Vci{V4-E1-I}, which is not judged because a label-permutation control failed. \pending{one sentence: the E2 method minus M4 and M7 with reading}
 The first-quarter fusion and vision tests and the random swap were pre-registered; the rest is exploratory, on the same rollouts. Sensitivity to images is not the same as predictive gain from images.
 \end{abstract}
 
@@ -81,7 +84,7 @@ Imagine a robot that starts twice from the same position to pick up a cup. Both 
 
 A monitor's score can be high because the task often fails (the \emph{task prior}), because the initial scene is hard (the \emph{scene difficulty}), or because something goes wrong in this attempt (\emph{run-level evidence}). Only the third differs between repeats from exactly the same start, and only the third is what images would have to add.
 
-The answer so far is that the monitor's judgement changes with its images, but with task, initial scene and observation time fixed, adding images has not been shown to improve prediction. At mid-episode the full multimodal monitor M7 minus the monitor M4 without images is \Vci{N-A-25-wi-M7mM4} in within-scene AUROC (the AUROC over pairs of a failure and a success of the same initial scene), which cannot be distinguished from zero, yet replacing M7's frames by those of another run of the same scene changes its within-scene AUROC by \Vci{N-G-swap-25}. Sensitivity to images does not make a monitor a better judge. Our aim is neither to overturn SAFE nor to show that vision is useless.
+The answer so far is that the score of a monitor that reads images changes when its images change, but with task, initial scene and observation time fixed, adding images has not been shown to improve prediction. At mid-episode the full multimodal monitor M7 minus the monitor M4 without images is \Vci{N-A-25-wi-M7mM4} in within-scene AUROC (the AUROC over pairs of a failure and a success of the same initial scene), which cannot be distinguished from zero, yet replacing M7's frames by those of another run of the same scene changes its within-scene AUROC by \Vci{N-G-swap-25}. Sensitivity to images is not the same as predictive gain from images. Our aim is neither to overturn SAFE nor to show that vision is useless.
 
 \paragraph{Three stages.}
 We tell the study in three stages. Stage~1 (Sec.~\ref{sec:stage1}) explains why the core experiments compare runs from the same scene. Stage~2 (Sec.~\ref{sec:stage2}) asks whether adding images helps. Stage~3 (Sec.~\ref{sec:stage3}) asks what may limit the value of images, with the motion analyses that are done and two added experiments whose settings were fixed before their numbers.
@@ -175,7 +178,7 @@ The core experiments therefore fix task, initial scene and observation time (Fig
   \label{fig:main}
 \end{figure*}
 
-Fig.~\ref{fig:main} gives the within-scene AUROC of M4, M6 and M7 and their differences at both cutoffs (monitors as in Sec.~\ref{sec:design}: M7 $-$ M6 differs only in the updated frames, and M4 has fewer parameters). We take three questions in turn.
+Fig.~\ref{fig:main} gives the within-scene AUROC of M4, M6 and M7 and their differences at both cutoffs (monitors as in Sec.~\ref{sec:design}: M7 and M6 differ only in the updated frames, and M4 has fewer parameters than both). We take three questions in turn.
 
 \paragraph{Does reading images directly add value?}
 With natural inputs, total vision M7 $-$ M4 is \Vci{N-A-13-wi-M7mM4} at Early and \Vci{N-A-25-wi-M7mM4} at Mid; neither can be distinguished from zero. In this population the intervals are incompatible with a gain larger than \V{PG-d-A-13-wi-M7mM4-X} and \V{PG-d-A-25-wi-M7mM4-X} points (not pre-specified; App.~\ref{app:rules}). The first image alone is not established to help either: M6 $-$ M4 is \Vci{N-A-13-wi-M6mM4} at Early, which cannot be distinguished from zero, and \Vci{N-A-25-wi-M6mM4} at Mid, which is below zero. No monitor with image features is established above M4 within a scene.
@@ -228,31 +231,32 @@ The frames change the monitor's judgement, but adding them has not been shown to
 \section{What may limit the value of images?}
 \label{sec:stage3}
 
-We consider three candidate explanations: (i) the actions may already carry the cues; (ii) the training objective, which asks only for the final outcome, lets a monitor learn scene difficulty first; (iii) the architecture does not combine images and actions well enough. The completed motion analyses address (i). Two added experiments, E1 for (ii) and E2 for (iii), run only at Mid. Their settings, controls and reading rules were fixed in the V4 plan before any of their numbers (App.~\ref{app:v4}). They are exploratory: they were proposed after the Mid motion and swap results had been seen, they re-use the same rollouts, and whatever their direction they do not change the readings of Stages~1 and~2.
+We consider three candidate explanations: (i) the actions may already carry the cues; (ii) the training objective, which asks only for the final outcome, may let a monitor learn scene difficulty first; (iii) the architecture may not combine images and actions well enough. The completed motion analyses address (i). Two added experiments, E1 for (ii) and E2 for (iii), run only at Mid. Their settings, controls and reading rules were fixed in the V4 plan before any of their numbers (App.~\ref{app:v4}). They are exploratory: they were proposed after the Mid motion and swap results had been seen, they re-use the same rollouts, and whatever their direction they do not change the readings of Stages~1 and~2.
 
 \begin{table}[t]
   \centering
   \footnotesize
-  \setlength{\tabcolsep}{3pt}
+  \setlength{\tabcolsep}{2pt}
+  \resizebox{\linewidth}{!}{%
   \begin{tabular}{@{}lccc@{}}
     \toprule
     E1, Mid ($c=25$) & BCE & Hybrid & Hybrid $-$ BCE \\
     \midrule
-    M4 & \Vci{P2:A-25-wi-M4} & \pending{} & \pending{} \\
-    M6 & \Vci{P2:A-25-wi-M6} & \pending{} & \pending{} \\
-    M7 & \Vci{P2:A-25-wi-M7} & \pending{} & \pending{} \\
-    $G=$ M7 $-$ M4 & \Vci{P2:A-25-wi-M7mM4} & \pending{} & $I$: \pending{} \\
-    M7 $-$ M6 & \Vci{P2:A-25-wi-M7mM6} & \pending{} & \pending{} \\
-    $J$ (same-task control) & \multicolumn{3}{c}{\pending{value, interval, reading}} \\
-    Label permutation & \multicolumn{3}{c}{\pending{passed, or what is not judged}} \\
+    M4 & \Vci{V4-E1-BCE-M4} & \Vci{V4-E1-HYB-M4} & \Vci{V4-E1-D4} \\
+    M6 & \Vci{V4-E1-BCE-M6} & \Vci{V4-E1-HYB-M6} & \Vci{V4-E1-D6} \\
+    M7 & \Vci{V4-E1-BCE-M7} & \Vci{V4-E1-HYB-M7} & \Vci{V4-E1-D7}$^\dagger$ \\
+    $G=$ M7 $-$ M4 & \Vci{V4-E1-G-BCE} & \Vci{V4-E1-G-HYB}$^\dagger$ & \Vci{V4-E1-I}$^\dagger$ \\
+    M7 $-$ M6 & \Vci{V4-E1-BCE-M7mM6} & \Vci{V4-E1-HYB-M7mM6} & \Vci{V4-E1-CHG-M7mM6} \\
+    $J$ (same-task control) & & \Vci{V4-E1-J} & \\
+    Permuted: $G$; $I$ & \Vci{V4-E1-PERM-G-BCE0} & \Vci{V4-E1-PERM-G-HYB} & \Vci{V4-E1-PERM-I} \\
     \midrule
     E2, Mid ($c=25$) & \multicolumn{3}{c}{\pending{ReAP (adapted) or gated fusion}} \\
     Method & \multicolumn{3}{c}{\pending{AUROC with interval}} \\
     Method $-$ M4; $-$ M7 & \multicolumn{3}{c}{\pending{two differences, intervals, reading}} \\
     With $-$ without images & \multicolumn{3}{c}{\pending{GF7 $-$ GF6, or none}} \\
     \bottomrule
-  \end{tabular}
-  \caption{Added experiments (exploratory, fixed in the V4 plan before their numbers). SmolVLA, LIBERO-10, the same \Vnp{N-A-25-wi-M7mM4} within-scene pairs (\Vns{N-A-25-wi-M7mM4} scenes); AUROC points with 95\,\% intervals from 2{,}000 resamples of scenes within task; differences on the same resamples. Score: running maximum over calls $0..24$, mean of three training seeds. BCE: the existing out-of-fold scores; a weight-0 retraining on the same type of GPU reproduced them bit for bit (check C1, before any Hybrid model; App.~\ref{app:v4}), so they enter $I$. Hybrid: BCE plus a same-scene pairwise ranking term (Eq.~\ref{eq:hybrid}). $G=$ M7 $-$ M4; $I=G(\text{Hybrid})-G(\text{BCE})$ is the only main quantity of V4; $J=G(\text{same scene})-G(\text{same task})$ on the re-pairable subset (Sec.~\ref{sec:stage3}).}
+  \end{tabular}}
+  \caption{Added experiments (exploratory, fixed in the V4 plan before their numbers). SmolVLA, LIBERO-10, the same \Vnp{V4-E1-I} within-scene pairs (\Vns{V4-E1-I} scenes, \Vnt{V4-E1-I} tasks); AUROC points with 95\,\% intervals from 2{,}000 resamples of scenes within task; differences on the same resamples. Score: running maximum over calls $0..24$, pair values averaged over three training seeds. BCE: the stored out-of-fold scores of the existing monitors. Check C1 retrained M4 and M7 of fold~0 and training seed~0 with the ranking weight set to zero on the same GPU and reproduced their stored scores bit for bit, before any Hybrid model was trained (App.~\ref{app:v4}); the BCE column therefore uses the stored scores. Hybrid: BCE plus a same-scene pairwise ranking term (Eq.~\ref{eq:hybrid}). Last column: the changes $\Delta_4,\Delta_6,\Delta_7$ of M4, M6, M7, and in row $G$ (with $G=$ M7 $-$ M4) the only main quantity of V4, $I=G(\text{Hybrid})-G(\text{BCE})$. $J=G(\text{same scene})-G(\text{same task})$ on the re-pairable subset, listed only. Permuted: $G$ and $I$ with the training labels permuted within task; M4 and M7 trained with ranking weight 0 (BCE column) and 0.5 (Hybrid column), evaluated on the true pairs. $^\dagger$Not judged: the label-permutation control did not meet its conditions (Sec.~\ref{sec:stage3}).}
   \label{tab:added}
 \end{table}
 
@@ -270,7 +274,11 @@ The monitors are trained with binary cross-entropy (BCE) on the final outcome of
 where $z$ is a run's largest logit over its first 25 calls and $\mathcal{P}$ holds 16 failure--success pairs drawn at each step next to the usual BCE batch of 64 runs. Both runs of a pair come from the same scene in the training part of the fold, belong to the exact-replicate set and have all 25 calls; test scenes never enter a pair. The weight 0.5, the four learning-rate $\times$ weight-decay settings, model selection by validation BCE and the test score (running maximum of the sigmoid) are fixed. M4, M6 and M7 are trained on 5 folds with 3 seeds.
 The single main quantity is $I=G(\text{Hybrid})-G(\text{BCE})$, where $G=$ M7 $-$ M4 is the image gain on the same \Vnp{N-A-25-wi-M7mM4} test pairs; $I$ and its interval are computed on the same scene resamples. An ordered reading table fixed in advance (App.~\ref{app:v4}) says what each outcome allows: an $I$ above zero says only that the image gain grew under the hybrid objective, and only a $G(\text{Hybrid})$ above zero says that M7 is above M4 under it. If both $I$ and $G(\text{Hybrid})$ cannot be distinguished from zero, we state whether the upper bound of $I$ excludes 3 points.
 Two controls are fixed. With labels permuted within task, the hybrid M4 and M7 must not be above chance and $G$ and $I$ must contain zero; otherwise the quantity is not judged. A same-task control re-pairs the success of each training pair to another scene of the same task; $J=G(\text{same scene})-G(\text{same task})$, computed on the subset of draws that can be re-paired, is used to attribute a rise of $I$ to the same-scene pairing only when $I$ is above zero. Table~\ref{tab:added} lists the cells.
-\pending{E1 result: AUROC of M4, M6, M7 under Hybrid with intervals; G(Hybrid) and I with intervals; the step of the ordered rule that applies and its sentence; Delta of M4 and M7; J and its reading; outcome of the label-permutation control}
+
+\emph{Result.} Under Hybrid the within-scene AUROC is \Vci{V4-E1-HYB-M4} for M4, \Vci{V4-E1-HYB-M6} for M6 and \Vci{V4-E1-HYB-M7} for M7, all above chance. The image gain under Hybrid is $G(\text{Hybrid})=$ \Vci{V4-E1-G-HYB}, and $I=$ \Vci{V4-E1-I}.
+By the rule fixed in advance, neither $G(\text{Hybrid})$ nor $I$ is judged. With the training labels permuted within task, the Hybrid M7 $-$ M4 is \Vci{V4-E1-PERM-G-HYB} and $I$ is \Vci{V4-E1-PERM-I}: both intervals lie below zero, where the rule requires them to contain zero. The level condition held: under permuted labels the lower bounds of the hybrid M4 and M7 are \Vlo{V4-E1-PERM-HYB-M4} and \Vlo{V4-E1-PERM-HYB-M7}, not above 50.
+For the same reason the change of M7 under Hybrid, $\Delta_7=$ \Vci{V4-E1-D7}, is not judged; the change of M4, $\Delta_4=$ \Vci{V4-E1-D4}, cannot be distinguished from zero. $J=$ \Vci{V4-E1-J} is listed only: since the reading table is not applied, nothing is attributed to the same-scene pairing.
+The control used one permutation per fold and training seed, and its interval resamples scenes, not permutations or training runs. A failed control leaves the quantities not judged; it is evidence neither for nor against an effect of the objective. E1 therefore neither supports nor rules out the training objective as a limit on the value of images, and the Stage~2 answer, a result under BCE, is unchanged (details in App.~\ref{app:v4}).
 
 \paragraph{(iii) The architecture (E2).}
 E2 replaces the LSTM by at most one multimodal failure detector from the literature, chosen by a rule fixed before any number. ReAP~\cite{reap} learns failure-related visual representations and predicts future risk from the planned actions. Its code is public, but it must be adapted to our frames, which exist only at policy calls. It is run only if a time-boxed pilot on one fold and one seed passes its code checks by a fixed deadline and the full run fits the remaining time; the pilot computes no test score. Foresight~\cite{foresight} was excluded: its code is not public, and it needs a world-model predictor trained from scratch and windows of eight frames per call. If ReAP is not feasible, a self-built gated fusion replaces it. Gates computed from actions and proprioception weight the image features before the same LSTM, in a first-image version (GF6) and a current-image version (GF7) of identical capacity. It is an architecture check, not an external method.
@@ -287,14 +295,14 @@ All own experiments are in simulation, on LIBERO, with scenes that can be reset 
 \paragraph{Conclusion.}
 \emph{RQ1.} In the settings examined here, pooled comparisons of failure detectors are mostly cross-task, and in this project's reproduction the ranking of SAFE-LSTM and STAC-Single is sensitive to the pairing. On unseen tasks the same-task difference is negative with the tasks fixed but carried mostly by one task, and the task-level interval contains zero.
 \emph{RQ2.} The scene inflates same-task scores, so the core comparisons stay within a scene. $R$ is positive for M4, M6 and M7 at both cutoffs. At mid-episode the formal reading is that the score of the run itself has value but cannot be attributed to the extra images; in the first quarter only M6 keeps most of its cross-scene ordering, and the negative $K$ there is only described (App.~\ref{sec:rq2}).
-\emph{RQ3.} M7 is sensitive to its frames at mid-episode. Whether the outcome of the run that supplies the frames changes its ranking is, by the rule fixed in advance, not judged: the low-mismatch half does not separate $D$ from zero, and donors with the opposite outcome also fit the receiver's actions and proprioception less well. With natural inputs, images are not established to add predictive value beyond actions and proprioception: sensitivity to images is not the same as predictive gain from images. At mid-episode a label-free motion score already separates failures from successes within a scene (\V{PG-b-c25-MOTIONL5-ALL}); that the monitors rely on such cues is a lead, not a proof. \pending{one or two sentences: what E1 and E2 add to the RQ3 answer under their fixed reading rules}
+\emph{RQ3.} M7 is sensitive to its frames at mid-episode. Whether the outcome of the run that supplies the frames changes its ranking is, by the rule fixed in advance, not judged: the low-mismatch half does not separate $D$ from zero, and donors with the opposite outcome also fit the receiver's actions and proprioception less well. With natural inputs, images are not established to add predictive value beyond actions and proprioception: sensitivity to images is not the same as predictive gain from images. At mid-episode a label-free motion score already separates failures from successes within a scene (\V{PG-b-c25-MOTIONL5-ALL}); that the monitors rely on such cues is a lead, not a proof. E1 neither supports nor rules out the training objective as a limit on the value of images: with a same-scene ranking term, the change of the image gain ($I=$ \Vci{V4-E1-I}) is not judged because the label-permutation control failed, and the answer under BCE stands. \pending{one sentence: what E2 adds to the RQ3 answer under its fixed reading rule}
 
 \paragraph{Recommendations for evaluations.}
 (1) Next to every pooled number, report a task-prior baseline and a same-task metric on rollouts that are still running, with task-level intervals. (2) Where rollouts can be generated, replicate initial states and report the within-scene part. (3) When a modality is added to a monitor, compare with the same model that sees it only at the first step, and report the natural-input gain next to any swap sensitivity, together with a mismatch check.
 
 \paragraph{Code.} Code, result tables and the experiment ledger: \url{https://github.com/gclinian/actprobe-revisited}.
 
-\paragraph{Statement on AI assistance.} The experiments, analyses and drafts of this text were produced with AI research agents under the authors' direction. The rules of each phase were fixed in dated files before its numbers: the pre-registration of phase 1, the addendum of phase 2, the v3 specification and the V4 plan of 19 December 2026; later additions are marked. Every result of the complementarity study, its follow-up and the v3 analyses was recomputed by an independent agent and is printed from the verified result tables; the numbers of the earlier audit, LEVELS and the world-action-model study are copied from the previous report, where they were audited against the result files. \pending{how the E1 and E2 numbers were checked and recomputed} One reading of the phase-1 robustness check was recorded after the results; both readings are reported. The analyses added after phase 1 (S, A, B, and the V4 experiments E1 and E2) are exploratory.
+\paragraph{Statement on AI assistance.} The experiments, analyses and drafts of this text were produced with AI research agents under the authors' direction. The rules of each phase were fixed in dated files before its numbers: the pre-registration of phase 1, the addendum of phase 2, the v3 specification and the V4 plan of 19 December 2026; later additions are marked. Every result of the complementarity study, its follow-up and the v3 analyses was recomputed by an independent agent and is printed from the verified result tables; the numbers of the earlier audit, LEVELS and the world-action-model study are copied from the previous report, where they were audited against the result files. Every E1 number was recomputed by an independent agent from the model files, and another agent read the E1 training code line by line and re-derived the pair draws and labels with its own code. \pending{how the E2 numbers were checked and recomputed} One reading of the phase-1 robustness check was recorded after the results; both readings are reported. The analyses added after phase 1 (S, A, B, and the V4 experiments E1 and E2) are exploratory.
 
 {
     \small
@@ -1352,15 +1360,72 @@ By the rule fixed in advance the mechanism is not judged at $c=25$ (App.~\ref{ap
 
 \paragraph{E1: data, pairs and training.} BCE training is unchanged: per-call masked BCE on the final outcome, batches of 64 runs, Adam, at most 100 epochs with early stopping on the validation BCE (patience 10), four settings (learning rate $\{10^{-3},3\cdot10^{-4}\}\times$ weight decay $\{10^{-4},10^{-2}\}$) selected by validation BCE, five scene-disjoint folds and three training seeds. The pair pool of a fold holds every failure--success pair of runs that share a scene, both in the exact-replicate set, both in the training part of the fold and both with 25 calls, labelled one failure and one success by the labels given to the training code; validation pairs are built the same way on validation scenes and only recorded. At each step a scene is drawn uniformly from the pool and then one of its pairs uniformly, 16 times; the draws depend only on fold, seed and epoch, so M4, M6 and M7 and the four settings see the same pairs. The ranking score $z$ of a run is its largest logit over calls $0..24$ after masking calls that do not exist. With weight 0 the code reproduces the original training bit for bit. The ranking term never enters the validation loss; the validation ranking loss is recorded. 180 fits (3 monitors, 5 folds, 3 seeds, 4 settings).
 
-\paragraph{E1: estimates.} On the same \Vnp{N-A-25-wi-M7mM4} pairs (\Vns{N-A-25-wi-M7mM4} scenes, \Vnt{N-A-25-wi-M7mM4} tasks): the within-scene AUROC of each monitor under Hybrid; the change of each monitor, $\Delta_4$, $\Delta_6$, $\Delta_7=$ Hybrid $-$ BCE; $G=$ M7 $-$ M4 under each objective; $I=G(\text{Hybrid})-G(\text{BCE})$, the only main quantity. M7 $-$ M6 and M6 $-$ M4 under Hybrid are only listed. Pair values (failure higher: 1; tie within $10^{-6}$: $\tfrac12$; otherwise 0) are averaged over the three seeds, then over pairs; every difference is computed resample by resample on the same 2{,}000 scene resamples, never from the ends of two intervals. No correction for multiple comparisons: every quantity except $I$ is descriptive.
+\paragraph{E1: estimates.} On the same \Vnp{N-A-25-wi-M7mM4} pairs (\Vns{N-A-25-wi-M7mM4} scenes, \Vnt{N-A-25-wi-M7mM4} tasks): the within-scene AUROC of each monitor under Hybrid; the change of each monitor, $\Delta_4$, $\Delta_6$, $\Delta_7=$ Hybrid $-$ BCE; $G=$ M7 $-$ M4 under each objective; $I=G(\text{Hybrid})-G(\text{BCE})$, the only main quantity. M7 $-$ M6 and M6 $-$ M4 under Hybrid are only listed. Pair values (failure higher: 1; tie within $10^{-6}$: $\tfrac12$; otherwise 0) are averaged over the three seeds, then over pairs; every difference is computed resample by resample on the same 2{,}000 scene resamples, never from the ends of two intervals. No correction for multiple comparisons: every quantity except $I$ is descriptive. Fig.~\ref{fig:v4e1} shows the main values.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig/fig_v4_e1.pdf}
+  \caption{Experiment E1 (exploratory, fixed in the V4 plan before its numbers): a same-scene pairwise ranking term added to the training objective. SmolVLA, LIBERO-10, Mid ($c=25$ policy calls, 250 environment steps), the same \Vnp{V4-E1-I} within-scene pairs (\Vns{V4-E1-I} scenes, \Vnt{V4-E1-I} tasks) for every monitor. M4 $=$ actions and proprioception, M6 $=$ M4 $+$ the first image, M7 $=$ M6 $+$ the current image. BCE: the stored out-of-fold scores of the binary cross-entropy monitors. Hybrid: BCE $+\,0.5R$, where $R$ is the RankNet loss on 16 same-scene failure--success training pairs per step; model selection and early stopping use validation BCE only. (a) Within-scene AUROC in points (dashed line: chance, 50). (b) M6 $-$ M4 (first image), M7 $-$ M6 (continued vision) and M7 $-$ M4 (total vision, $G$) under each objective. (c) $I=G(\text{Hybrid})-G(\text{BCE})$, the only main quantity of V4. Pair values are averaged over three training seeds; whiskers are 95\,\% intervals from 2{,}000 resamples of scenes within task, with differences computed on the same pairs and resamples; grey band: $\pm3$ points. $\dagger$: not judged. With the training labels permuted within task, $G(\text{Hybrid})$ and $I$ had intervals that exclude zero, so by the rule fixed in advance both are reported without a reading; a failed control is evidence neither for nor against an effect of the training objective.}
+  \label{fig:v4e1}
+\end{figure*}
 
 \paragraph{E1: checks.} C1: weight-0 reproduction of the original training (fold 0, seed 0, M4 and M7). C2: unit tests (the ranking loss of a tied pair is $\log 2$; raising the failure's score lowers it; padding never becomes the maximum; every drawn pair shares scene, fold part and replicate set and has one failure and one success). C3: no scene of a pair is a test scene, and the training code receives no test label. C5: the test pairs are \Vnp{N-A-25-wi-M7mM4} pairs in \Vns{N-A-25-wi-M7mM4} scenes, and the existing BCE values of M4, M6, M7 and their differences are reproduced. A failed check is fixed and rerun, never because of a result's direction.
-Before any Hybrid model was trained, C1 passed on the CPU (three epochs) and on the same type of GPU as the original training, where the weight-0 retraining reproduced the stored test scores and per-call scores of all eight models bit for bit and chose the same settings; C2 and C3 passed. The BCE column, the $\Delta$s and $I$ therefore use the existing out-of-fold scores (V4 plan, change log). All V4 LSTM training runs on that type of GPU. \pending{outcome of C5}
+Before any Hybrid model was trained, C1 passed on the CPU (three epochs) and on the GPU of the original training, where the weight-0 retraining of M4 and M7 (fold~0, seed~0, four settings each) reproduced the stored test scores and per-call scores of these eight models bit for bit and chose the same settings; C2 and C3 passed. The BCE column, the $\Delta$s and $I$ therefore use the stored out-of-fold scores (V4 plan, change log of 19 December, 14:49, before the first Hybrid model). C5 passed after training. Table~\ref{tab:v4checks} gives the measured values.
+
+\paragraph{E1: what was trained and where.} 908 fits, all on one RTX 3090 of server~B, the GPU of the original training, with deterministic settings (no TF32, one thread); the bit-for-bit reproductions of C1 and of eight models retrained in the audit show that the server's known faulty GPU was not used. The arms are Hybrid M4, M6 and M7 with true labels (180 fits); SS-c and ST-c, M4 and M7 (240); Hybrid and weight-0 M4 and M7 under two further label schemes, labels permuted within task and Bernoulli labels drawn from the per-task failure rates (480); and the eight weight-0 fits of C1. Each combination of arm, label scheme and monitor has 5 folds $\times$ 3 seeds $\times$ 4 settings, except C1. The summed training time was 114.8 minutes; with four workers sharing the GPU all training took about 33 minutes on 19 December, and the single evaluation followed. The settings ($\lambda=0.5$, 16 pairs per step, the grid) were not changed after any result.
+
+\begin{table}[h]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{2.5pt}
+  \begin{tabular}{@{}lL{0.84\linewidth}@{}}
+    \toprule
+    Check & Measured \\
+    \midrule
+    C1 (i) & CPU, 3 epochs, M4 and M7: train and validation losses of every epoch and all per-call scores of 3{,}000 runs identical bit for bit to those of the original training code (largest difference 0); initial weights of Hybrid and weight 0 identical. \\
+    C1 (ii) & GPU, four settings, M4 and M7 of fold~0, seed~0: largest absolute difference of the test scores from the stored scores 0.0; same selected setting. \\
+    C2 & Unit tests passed: tied pair gives $\log 2$; the loss falls when the failure's score rises; padding never becomes the maximum; 0 of 864{,}000 drawn pairs invalid; draw counts of 98 scenes over 100 epochs, $\chi^2$ test $p=0.068$; re-pairing keeps each run's counts; permuted labels keep failure counts per part and task. Three tests added after the audit compare the draws, Bernoulli labels and re-pairing with independent implementations: 13 of 13 pass. \\
+    C3 & No scene of a training or validation pair is a test scene in any fold or label scheme; the training code receives no test label. Training pools with true labels: 86--106 scenes, 461--562 pairs per fold. \\
+    C4 & Label permutation: (a) held; (b) and (c) failed; (d) held for M4, failed for M7 (Table~\ref{tab:v4perm}). \\
+    C5 & \Vnp{V4-E1-I} test pairs, \Vns{V4-E1-I} scenes, \Vnt{V4-E1-I} tasks; the six stored values of M4, M6, M7 and their differences reproduced (largest difference $3.7\cdot10^{-16}$, threshold $10^{-9}$). \\
+    \bottomrule
+  \end{tabular}
+  \caption{Checks of E1 (V4 plan, Sec.~3.4) with their measured values. Two independent audits recomputed every E1 number from the 908 model files and read the training code line by line, re-deriving the pair draws and labels with their own code; both passed.}
+  \label{tab:v4checks}
+\end{table}
 
 \paragraph{E1: label-permutation control.} Labels are permuted within task, separately in the training and validation parts; test labels are untouched; the pair pools are rebuilt from the permuted labels. Hybrid and weight-0 versions of M4 and M7 are trained on them and evaluated on the true pairs. Conditions: (a) the hybrid M4 and M7 have lower bounds not above 50; (b) the interval of $G(\text{Hybrid})$ contains 0; (c) the interval of $I$ contains 0; (d) the intervals of $\Delta_4$ and $\Delta_7$ contain 0. $G(\text{Hybrid})$ is readable if (a) and (b) hold, $I$ if (a), (b) and (c) hold, $\Delta_4$ and $\Delta_7$ if (a) and (d) hold for that monitor; otherwise the quantity is \emph{not judged} and its number is still reported. Labels drawn from the per-task failure rates (no true outcome) are a diagnostic only.
-\pending{values of the permutation and diagnostic runs and which conditions held}
+
+\begin{table}[h]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    Trained on & Permuted within task & Bernoulli (diagnostic) \\
+    \midrule
+    Hybrid M4 & \Vci{V4-E1-PERM-HYB-M4} & \Vci{V4-E1-BERN-HYB-M4} \\
+    Hybrid M7 & \Vci{V4-E1-PERM-HYB-M7} & \Vci{V4-E1-BERN-HYB-M7} \\
+    Weight-0 M4 & \Vci{V4-E1-PERM-BCE0-M4} & \Vci{V4-E1-BERN-BCE0-M4} \\
+    Weight-0 M7 & \Vci{V4-E1-PERM-BCE0-M7} & \Vci{V4-E1-BERN-BCE0-M7} \\
+    \midrule
+    $G(\text{Hybrid})=$ M7 $-$ M4 & \Vci{V4-E1-PERM-G-HYB} & \Vci{V4-E1-BERN-G-HYB} \\
+    $G(\text{weight }0)$ & \Vci{V4-E1-PERM-G-BCE0} & \Vci{V4-E1-BERN-G-BCE0} \\
+    $I=G(\text{Hybrid})-G(\text{weight }0)$ & \Vci{V4-E1-PERM-I} & \Vci{V4-E1-BERN-I} \\
+    M4: Hybrid $-$ weight 0 & \Vci{V4-E1-PERM-D4} & \Vci{V4-E1-BERN-D4} \\
+    M7: Hybrid $-$ weight 0 & \Vci{V4-E1-PERM-D7} & \Vci{V4-E1-BERN-D7} \\
+    \bottomrule
+  \end{tabular}}
+  \caption{Label controls of E1. M4 and M7 trained with ranking weight 0.5 (Hybrid) or 0 on labels permuted within task (separately in the training and validation parts) or on Bernoulli labels drawn from the per-task failure rates of each part; every row is evaluated on the true \Vnp{V4-E1-PERM-I} within-scene pairs (\Vns{V4-E1-PERM-I} scenes). Within-scene AUROC and differences in points with 95\,\% intervals from 2{,}000 resamples of scenes within task; one label draw per fold and training seed. Before rounding, the upper bound of the permuted Hybrid M7 lies below 50 and that of the permuted M7 Hybrid $-$ weight 0 lies below 0.}
+  \label{tab:v4perm}
+\end{table}
+
+\noindent\emph{Formal reading, condition by condition} (Table~\ref{tab:v4perm}, permuted labels). (a) The lower bounds of the hybrid M4 and M7, \Vlo{V4-E1-PERM-HYB-M4} and \Vlo{V4-E1-PERM-HYB-M7}, are not above 50: (a) holds. The permuted hybrid M7 is below 50; this does not violate (a). (b) The interval of $G(\text{Hybrid})$ lies below zero: (b) fails. (c) The interval of $I$ lies below zero: (c) fails. (d) For M4 the interval of Hybrid $-$ weight 0 contains zero, so (d) holds for M4; for M7 its upper bound is below zero, so (d) fails for M7. Hence $G(\text{Hybrid})$ is not judged (it needs (a) and (b)); $I$ is not judged (it needs (a), (b) and (c)); $\Delta_4$ can be read (it needs (a) and (d) for M4) and cannot be distinguished from zero; $\Delta_7$ is not judged ((d) fails for M7). The Bernoulli diagnosis applies only when (a) fails; (a) holds, so the Bernoulli values are listed only and no second reading is written.
+Described, not a new reading: under permuted labels, the ranking term moved the permuted M7 below its weight-0 version, while for M4 the change cannot be distinguished from zero, so $G$ and $I$ moved away from zero without any true outcome information. These control values come from one permutation per fold and training seed; their intervals resample scenes and do not include the variability of the permutation or of training.
 
 \paragraph{E1: ordered reading rule.} If $G(\text{Hybrid})$ is not judged, $I$ is not judged and the table is not applied. If $G(\text{Hybrid})$ is readable but $I$ is not, only $G(\text{Hybrid})$ is read, with the sentence that one cannot say whether the image gain changed with the objective. Otherwise the first row of Table~\ref{tab:v4rule} that holds applies, and $G(\text{Hybrid})$ is also read by itself. $J$ attributes an improvement only in rows 1--3: a lower bound above 0 allows ``the improvement can partly be attributed to the same-scene pairing'' (on the re-pairable common subset); an interval that contains 0 allows only ``a change after adding a ranking term''. In no case is a result read as ``vision is useless'', and an indistinguishable difference is never called equal. The V3 answer (the natural-input M7 $-$ M4 is not established) is a result under BCE; $G(\text{Hybrid})$ is an exploratory result under another objective, and the two are reported side by side.
+None of the seven steps of Table~\ref{tab:v4rule} is applied, because the label-permutation control left $G(\text{Hybrid})$ not judged, and by the first sentence of this rule $I$ is then not judged and the table is not applied.
 
 \begin{table}[h]
   \centering
@@ -1379,12 +1444,36 @@ Before any Hybrid model was trained, C1 passed on the CPU (three epochs) and on 
     7 & both contain 0 & Cannot be distinguished; if hi$(I)\ge3$ points, the estimate is imprecise and does not exclude a gain of 3 points or more; otherwise the interval is incompatible with a gain larger than hi$(I)$. \\
     \bottomrule
   \end{tabular}
-  \caption{Ordered reading rule of E1 (V4 plan, fixed before any number); $G_\text{H}=G(\text{Hybrid})$; lo and hi are the ends of the 95\,\% interval. \pending{row that applies}}
+  \caption{Ordered reading rule of E1 (V4 plan, fixed before any number); $G_\text{H}=G(\text{Hybrid})$; lo and hi are the ends of the 95\,\% interval. Applied: no row; $G(\text{Hybrid})$ is not judged, so $I$ is not judged and the table is not applied.}
   \label{tab:v4rule}
 \end{table}
 
-\paragraph{E1: same-task control.} It separates the effect of the same-scene pairing from the effect of adding any ranking term, and it is trained and reported whatever $I$ shows. For M4 and M7 it uses the pairs drawn for E1 at each step and, within each task, re-pairs the success of each pair with the failure of another pair by a cyclic shift, so that every pair joins two different scenes of one task and each run appears on each side as often as before. Where a task has too few scenes in the pool for a full re-pairing, the draws that cannot be re-paired are dropped from both arms. On this re-pairable common subset, SS-c keeps the same-scene pairs and ST-c uses the re-paired ones; $J=G(\text{SS-c})-G(\text{ST-c})$. Without this control no improvement can be attributed to the same-scene pairing.
-\pending{share of draws that could not be re-paired per fold; G(SS-c), G(ST-c) and J with intervals}
+\paragraph{E1: same-task control (internal control).} To separate the effect of the same-scene pairing from that of adding any ranking term, M4 and M7 are trained on the pairs drawn for E1, from which the draws that cannot be re-paired within their task (tasks with too few scenes in the pool) are dropped: SS-c keeps the same-scene pairs of this re-pairable common subset, and ST-c re-pairs, within each task and by a cyclic shift, the success of each pair with the failure of another pair from a different scene, so that each run appears on each side as often as in SS-c. $J=G(\text{SS-c})-G(\text{ST-c})$ is computed on the same test pairs; it was trained and is reported whatever $I$ shows, and it is used for attribution only in rows 1--3 of Table~\ref{tab:v4rule}, which do not apply.
+
+\begin{table}[h]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    Internal control & M4 & M7 & $G=$ M7 $-$ M4 \\
+    \midrule
+    SS-c (same scene) & \Vci{V4-E1-SSC-M4} & \Vci{V4-E1-SSC-M7} & \Vci{V4-E1-G-SSC} \\
+    ST-c (same task) & \Vci{V4-E1-STC-M4} & \Vci{V4-E1-STC-M7} & \Vci{V4-E1-G-STC} \\
+    SS-c $-$ ST-c & \Vci{V4-E1-SSCmSTC-M4} & \Vci{V4-E1-SSCmSTC-M7} & $J$: \Vci{V4-E1-J} \\
+    $G(\text{ST-c})-G(\text{BCE})$ & & & \Vci{V4-E1-G-STCmBCE} \\
+    \bottomrule
+  \end{tabular}}
+  \caption{Internal control of E1 (listed only; the reading table is not applied). Within-scene AUROC and differences in points on the \Vnp{V4-E1-J} test pairs, 95\,\% intervals from 2{,}000 resamples of scenes within task. Share of drawn pairs dropped because they could not be re-paired, over seeds 0--2 and epochs 0--99: \V{V4-E1-DROP-SHARE-F0}, \V{V4-E1-DROP-SHARE-F1}, \V{V4-E1-DROP-SHARE-F2}, \V{V4-E1-DROP-SHARE-F3} and \V{V4-E1-DROP-SHARE-F4} in folds 0--4, and \V{V4-E1-DROP-SHARE-RUN} over the epochs actually run.}
+  \label{tab:v4ctrl}
+\end{table}
+
+\noindent Every fold's training pool has one or two tasks with a single scene; their draws are the ones dropped. Table~\ref{tab:v4ctrl} gives the values; they are listed only and attribute nothing to the same-scene pairing.
+
+\paragraph{E1: M6 (descriptive).} M6 has no label-permutation control, so its rows are only described. Under Hybrid, M7 $-$ M6 is \Vci{V4-E1-HYB-M7mM6} (BCE: \Vci{V4-E1-BCE-M7mM6}), which cannot be distinguished from zero, and M6 $-$ M4 is \Vci{V4-E1-HYB-M6mM4} (BCE: \Vci{V4-E1-BCE-M6mM4}), below zero. Their changes from BCE to Hybrid, \Vci{V4-E1-CHG-M7mM6} and \Vci{V4-E1-CHG-M6mM4}, and the change of M6 itself, $\Delta_6=$ \Vci{V4-E1-D6}, cannot be distinguished from zero.
+
+\paragraph{E1: what cannot be said.} E1 does not show that the same-scene ranking term raises, lowers or leaves unchanged the image gain ($I$ not judged), that M7 is above or below M4 under Hybrid ($G(\text{Hybrid})$ not judged), or that M7 itself improved ($\Delta_7$ not judged). Nothing is attributed to the same-scene pairing. That $\Delta_4$ cannot be distinguished from zero does not mean that M4 is unchanged: its interval still contains changes of a few points either way. The control used one permutation per fold and seed, and its interval does not include the variability of the permutation and of training. E1 has one cutoff, one weight (0.5), one number of pairs (16) and one grid; nothing was tuned, and the result does not carry over to other settings.
 
 \paragraph{E2: selection rule.} At most one external method. ReAP~\cite{reap} is selected if and only if, by 12:00 on 20 December, training and validation of fold 0, seed 0 have run to the end and its code checks pass (no test-scene run enters training, checkpoint choice or calibration; inference uses only the current call's frames and planned actions), and the measured time lets the full run (5 folds $\times$ 3 seeds, or 5 folds $\times$ seed 0, marked) finish by 06:00 on 21 December. The pilot computes no test score, and validation values do not affect the choice. Foresight~\cite{foresight} was excluded before any number: its code is not public, its world-model predictor would have to be trained from scratch, which the plan rules out, and it needs windows of eight frames per call while we stored one frame per call.
 \emph{Adaptation of ReAP}, if selected: its official model, two-stage objective and hyper-parameters, without a ranking term; samples taken at policy calls (observation: both camera frames of call $k$; actions: the first ten executed steps of that call's chunk; future observation: the frames of call $k{+}1$), first 25 calls only; frozen DINOv2-L features recomputed from the stored frames; labels from the final outcome and the episode length; our folds, with checkpoint choice and calibration on validation scenes only; a risk score per call and the running maximum over calls $0..24$. It has no internal variant without images.
