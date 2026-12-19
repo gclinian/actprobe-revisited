@@ -1,0 +1,296 @@
+% v4_numbers.tex -- MACHINE-WRITTEN by complementarity/scripts/v4_report_numbers.py; do not edit by hand.
+% Regenerate: python3 -B complementarity/scripts/v4_summary.py && python3 -B complementarity/scripts/v4_report_numbers.py
+%             (self-test: add --check to each)
+% Source: audit/results/final_1223_v4/v4_table.csv (sha256 3bf7a4a80eea9b19aa4cb95b61678d898596de2750fc8443dcf42c8159e8be15)
+% Status: exploratory (V4, fixed in docs/plan/PLAN_1223_V4.md before any V4 number). The comment of each id gives
+% the formal reading of v4_table.csv; a quantity marked "not judged" gets no reading word in the text.
+% Same fields, formats and rounding as v3_numbers.tex (functions imported from v3_report_numbers.py):
+% AUROC levels: points (x 100, 1 decimal); differences: signed points; shares: percent (1 decimal); counts: integers.
+% Input after v3_numbers.tex, which defines \VthreeDef, \V, \Vci, \Vlo, \Vhi, \Vnp, \Vns, \Vnt.
+\ifcsname VfourNumbersLoaded\endcsname\endinput\fi
+\ifcsname VthreeNumbersLoaded\endcsname\else
+  \errmessage{v4_numbers.tex: input v3_numbers.tex first}\fi
+\expandafter\def\csname VfourNumbersLoaded\endcsname{}
+\VthreeDef{V4-E1-BCE-M4}{v}{69.6} % same-scene AUROC of M4, BCE (stored phase-1 OOF scores) [AUROC (0-1); exploratory (V4 E1), fixed in docs/plan/PLAN_1223_V4.md before any V4 number; reading: higher]
+\VthreeDef{V4-E1-BCE-M4}{lo}{64.9}
+\VthreeDef{V4-E1-BCE-M4}{hi}{74.0}
+\VthreeDef{V4-E1-BCE-M4}{np}{815}
+\VthreeDef{V4-E1-BCE-M4}{ns}{151}
+\VthreeDef{V4-E1-BCE-M4}{nt}{10}
+\VthreeDef{V4-E1-HYB-M4}{v}{70.4} % same-scene AUROC of M4, Hybrid = BCE + 0.5 R (same-scene pairs) [AUROC (0-1); exploratory (V4 E1), fixed in docs/plan/PLAN_1223_V4.md before any V4 number; reading: higher]
+\VthreeDef{V4-E1-HYB-M4}{lo}{65.8}
+\VthreeDef{V4-E1-HYB-M4}{hi}{74.8}
+\VthreeDef{V4-E1-HYB-M4}{np}{815}
+\VthreeDef{V4-E1-HYB-M4}{ns}{151}
+\VthreeDef{V4-E1-HYB-M4}{nt}{10}
+\VthreeDef{V4-E1-BCE-M6}{v}{63.1} % same-scene AUROC of M6, BCE (stored phase-1 OOF scores) [AUROC (0-1); exploratory (V4 E1), fixed in docs/plan/PLAN_1223_V4.md before any V4 number; reading: higher]
+\VthreeDef{V4-E1-BCE-M6}{lo}{58.8}
+\VthreeDef{V4-E1-BCE-M6}{hi}{67.6}
+\VthreeDef{V4-E1-BCE-M6}{np}{815}
+\VthreeDef{V4-E1-BCE-M6}{ns}{151}
+\VthreeDef{V4-E1-BCE-M6}{nt}{10}
+\VthreeDef{V4-E1-HYB-M6}{v}{64.0} % same-scene AUROC of M6, Hybrid = BCE + 0.5 R (same-scene pairs) [AUROC (0-1); exploratory (V4 E1), fixed in docs/plan/PLAN_1223_V4.md before any V4 number; reading: higher]
+\VthreeDef{V4-E1-HYB-M6}{lo}{59.7}
+\VthreeDef{V4-E1-HYB-M6}{hi}{68.2}
+\VthreeDef{V4-E1-HYB-M6}{np}{815}
+\VthreeDef{V4-E1-HYB-M6}{ns}{151}
+\VthreeDef{V4-E1-HYB-M6}{nt}{10}
+\VthreeDef{V4-E1-BCE-M7}{v}{66.4} % same-scene AUROC of M7, BCE (stored phase-1 OOF scores) [AUROC (0-1); exploratory (V4 E1), fixed in docs/plan/PLAN_1223_V4.md before any V4 number; reading: higher]
+\VthreeDef{V4-E1-BCE-M7}{lo}{61.6}
+\VthreeDef{V4-E1-BCE-M7}{hi}{71.0}
+\VthreeDef{V4-E1-BCE-M7}{np}{815}
+\VthreeDef{V4-E1-BCE-M7}{ns}{151}
+\VthreeDef{V4-E1-BCE-M7}{nt}{10}
+\VthreeDef{V4-E1-HYB-M7}{v}{68.3} % same-scene AUROC of M7, Hybrid = BCE + 0.5 R (same-scene pairs) [AUROC (0-1); exploratory (V4 E1), fixed in docs/plan/PLAN_1223_V4.md before any V4 number; reading: higher]
+\VthreeDef{V4-E1-HYB-M7}{lo}{63.9}
+\VthreeDef{V4-E1-HYB-M7}{hi}{72.6}
+\VthreeDef{V4-E1-HYB-M7}{np}{815}
+\VthreeDef{V4-E1-HYB-M7}{ns}{151}
+\VthreeDef{V4-E1-HYB-M7}{nt}{10}
+\VthreeDef{V4-E1-D4}{v}{$+0.9$} % Delta4 = AUROC(M4, Hybrid) - AUROC(M4, BCE) [difference in AUROC (0-1); exploratory (V4 E1), fixed in docs/plan/PLAN_1223_V4.md before any V4 number; reading: cannot be distinguished]
+\VthreeDef{V4-E1-D4}{lo}{$-2.5$}
+\VthreeDef{V4-E1-D4}{hi}{$+4.0$}
+\VthreeDef{V4-E1-D4}{np}{815}
+\VthreeDef{V4-E1-D4}{ns}{151}
+\VthreeDef{V4-E1-D4}{nt}{10}
+\VthreeDef{V4-E1-D6}{v}{$+0.9$} % Delta6 = AUROC(M6, Hybrid) - AUROC(M6, BCE) [difference in AUROC (0-1); exploratory (V4 E1), fixed in docs/plan/PLAN_1223_V4.md before any V4 number; reading: cannot be distinguished]
+\VthreeDef{V4-E1-D6}{lo}{$-1.9$}
+\VthreeDef{V4-E1-D6}{hi}{$+3.6$}
+\VthreeDef{V4-E1-D6}{np}{815}
+\VthreeDef{V4-E1-D6}{ns}{151}
+\VthreeDef{V4-E1-D6}{nt}{10}
+\VthreeDef{V4-E1-D7}{v}{$+1.9$} % Delta7 = AUROC(M7, Hybrid) - AUROC(M7, BCE) [difference in AUROC (0-1); exploratory (V4 E1), fixed in docs/plan/PLAN_1223_V4.md before any V4 number; reading: not judged (label-permutation control, section 3.5: condition not met) [failed: (d)]]
+\VthreeDef{V4-E1-D7}{lo}{$-0.8$}
+\VthreeDef{V4-E1-D7}{hi}{$+4.5$}
+\VthreeDef{V4-E1-D7}{np}{815}
+\VthreeDef{V4-E1-D7}{ns}{151}
+\VthreeDef{V4-E1-D7}{nt}{10}
+\VthreeDef{V4-E1-G-BCE}{v}{$-3.1$} % G(BCE) = M7 - M4 under BCE [difference in AUROC (0-1); exploratory (V4 E1), fixed in docs/plan/PLAN_1223_V4.md before any V4 number; reading: cannot be distinguished]
+\VthreeDef{V4-E1-G-BCE}{lo}{$-7.7$}
+\VthreeDef{V4-E1-G-BCE}{hi}{$+1.3$}
+\VthreeDef{V4-E1-G-BCE}{np}{815}
+\VthreeDef{V4-E1-G-BCE}{ns}{151}
+\VthreeDef{V4-E1-G-BCE}{nt}{10}
+\VthreeDef{V4-E1-G-HYB}{v}{$-2.1$} % G(Hybrid) = M7 - M4 under Hybrid [difference in AUROC (0-1); exploratory (V4 E1), fixed in docs/plan/PLAN_1223_V4.md before any V4 number; reading: not judged (label-permutation control, section 3.5: condition not met) [failed: (b)]]
+\VthreeDef{V4-E1-G-HYB}{lo}{$-6.5$}
+\VthreeDef{V4-E1-G-HYB}{hi}{$+2.3$}
+\VthreeDef{V4-E1-G-HYB}{np}{815}
+\VthreeDef{V4-E1-G-HYB}{ns}{151}
+\VthreeDef{V4-E1-G-HYB}{nt}{10}
+\VthreeDef{V4-E1-I}{v}{$+1.0$} % I = G(Hybrid) - G(BCE) (the only main quantity of V4) [difference of differences in AUROC (0-1); exploratory (V4 E1), fixed in docs/plan/PLAN_1223_V4.md before any V4 number; reading: not judged (label-permutation control, section 3.5: condition not met) [failed: (b), (c)]]
+\VthreeDef{V4-E1-I}{lo}{$-2.8$}
+\VthreeDef{V4-E1-I}{hi}{$+5.2$}
+\VthreeDef{V4-E1-I}{np}{815}
+\VthreeDef{V4-E1-I}{ns}{151}
+\VthreeDef{V4-E1-I}{nt}{10}
+\VthreeDef{V4-E1-HYB-M7mM6}{v}{$+4.3$} % M7 - M6 under Hybrid [difference in AUROC (0-1); exploratory (V4 E1), fixed in docs/plan/PLAN_1223_V4.md before any V4 number; reading: cannot be distinguished]
+\VthreeDef{V4-E1-HYB-M7mM6}{lo}{$-0.1$}
+\VthreeDef{V4-E1-HYB-M7mM6}{hi}{$+8.5$}
+\VthreeDef{V4-E1-HYB-M7mM6}{np}{815}
+\VthreeDef{V4-E1-HYB-M7mM6}{ns}{151}
+\VthreeDef{V4-E1-HYB-M7mM6}{nt}{10}
+\VthreeDef{V4-E1-BCE-M7mM6}{v}{$+3.3$} % M7 - M6 under BCE [difference in AUROC (0-1); exploratory (V4 E1), fixed in docs/plan/PLAN_1223_V4.md before any V4 number; reading: cannot be distinguished]
+\VthreeDef{V4-E1-BCE-M7mM6}{lo}{$-1.1$}
+\VthreeDef{V4-E1-BCE-M7mM6}{hi}{$+7.5$}
+\VthreeDef{V4-E1-BCE-M7mM6}{np}{815}
+\VthreeDef{V4-E1-BCE-M7mM6}{ns}{151}
+\VthreeDef{V4-E1-BCE-M7mM6}{nt}{10}
+\VthreeDef{V4-E1-CHG-M7mM6}{v}{$+1.0$} % (M7 - M6) Hybrid minus (M7 - M6) BCE [difference of differences in AUROC (0-1); exploratory (V4 E1), fixed in docs/plan/PLAN_1223_V4.md before any V4 number; reading: cannot be distinguished]
+\VthreeDef{V4-E1-CHG-M7mM6}{lo}{$-2.7$}
+\VthreeDef{V4-E1-CHG-M7mM6}{hi}{$+4.7$}
+\VthreeDef{V4-E1-CHG-M7mM6}{np}{815}
+\VthreeDef{V4-E1-CHG-M7mM6}{ns}{151}
+\VthreeDef{V4-E1-CHG-M7mM6}{nt}{10}
+\VthreeDef{V4-E1-HYB-M6mM4}{v}{$-6.4$} % M6 - M4 under Hybrid [difference in AUROC (0-1); exploratory (V4 E1), fixed in docs/plan/PLAN_1223_V4.md before any V4 number; reading: lower]
+\VthreeDef{V4-E1-HYB-M6mM4}{lo}{$-10.3$}
+\VthreeDef{V4-E1-HYB-M6mM4}{hi}{$-2.6$}
+\VthreeDef{V4-E1-HYB-M6mM4}{np}{815}
+\VthreeDef{V4-E1-HYB-M6mM4}{ns}{151}
+\VthreeDef{V4-E1-HYB-M6mM4}{nt}{10}
+\VthreeDef{V4-E1-BCE-M6mM4}{v}{$-6.4$} % M6 - M4 under BCE [difference in AUROC (0-1); exploratory (V4 E1), fixed in docs/plan/PLAN_1223_V4.md before any V4 number; reading: lower]
+\VthreeDef{V4-E1-BCE-M6mM4}{lo}{$-10.6$}
+\VthreeDef{V4-E1-BCE-M6mM4}{hi}{$-2.1$}
+\VthreeDef{V4-E1-BCE-M6mM4}{np}{815}
+\VthreeDef{V4-E1-BCE-M6mM4}{ns}{151}
+\VthreeDef{V4-E1-BCE-M6mM4}{nt}{10}
+\VthreeDef{V4-E1-CHG-M6mM4}{v}{$-0.0$} % (M6 - M4) Hybrid minus (M6 - M4) BCE [difference of differences in AUROC (0-1); exploratory (V4 E1), fixed in docs/plan/PLAN_1223_V4.md before any V4 number; reading: cannot be distinguished]
+\VthreeDef{V4-E1-CHG-M6mM4}{lo}{$-4.3$}
+\VthreeDef{V4-E1-CHG-M6mM4}{hi}{$+4.2$}
+\VthreeDef{V4-E1-CHG-M6mM4}{np}{815}
+\VthreeDef{V4-E1-CHG-M6mM4}{ns}{151}
+\VthreeDef{V4-E1-CHG-M6mM4}{nt}{10}
+\VthreeDef{V4-E1-SSC-M4}{v}{69.8} % same-scene AUROC of M4, SS-c = BCE + 0.5 R, same-scene pairs, re-pairable subset [AUROC (0-1); exploratory (V4 E1), fixed in docs/plan/PLAN_1223_V4.md before any V4 number; reading: higher]
+\VthreeDef{V4-E1-SSC-M4}{lo}{65.2}
+\VthreeDef{V4-E1-SSC-M4}{hi}{74.3}
+\VthreeDef{V4-E1-SSC-M4}{np}{815}
+\VthreeDef{V4-E1-SSC-M4}{ns}{151}
+\VthreeDef{V4-E1-SSC-M4}{nt}{10}
+\VthreeDef{V4-E1-SSC-M7}{v}{67.6} % same-scene AUROC of M7, SS-c = BCE + 0.5 R, same-scene pairs, re-pairable subset [AUROC (0-1); exploratory (V4 E1), fixed in docs/plan/PLAN_1223_V4.md before any V4 number; reading: higher]
+\VthreeDef{V4-E1-SSC-M7}{lo}{62.8}
+\VthreeDef{V4-E1-SSC-M7}{hi}{72.2}
+\VthreeDef{V4-E1-SSC-M7}{np}{815}
+\VthreeDef{V4-E1-SSC-M7}{ns}{151}
+\VthreeDef{V4-E1-SSC-M7}{nt}{10}
+\VthreeDef{V4-E1-G-SSC}{v}{$-2.2$} % G(ssc) = M7 - M4 under SS-c = BCE + 0.5 R, same-scene pairs, re-pairable subset [difference in AUROC (0-1); exploratory (V4 E1), fixed in docs/plan/PLAN_1223_V4.md before any V4 number; reading: cannot be distinguished]
+\VthreeDef{V4-E1-G-SSC}{lo}{$-6.8$}
+\VthreeDef{V4-E1-G-SSC}{hi}{$+2.4$}
+\VthreeDef{V4-E1-G-SSC}{np}{815}
+\VthreeDef{V4-E1-G-SSC}{ns}{151}
+\VthreeDef{V4-E1-G-SSC}{nt}{10}
+\VthreeDef{V4-E1-STC-M4}{v}{69.5} % same-scene AUROC of M4, ST-c = BCE + 0.5 R, same-task different-scene pairs, re-pairable subset [AUROC (0-1); exploratory (V4 E1), fixed in docs/plan/PLAN_1223_V4.md before any V4 number; reading: higher]
+\VthreeDef{V4-E1-STC-M4}{lo}{64.7}
+\VthreeDef{V4-E1-STC-M4}{hi}{74.0}
+\VthreeDef{V4-E1-STC-M4}{np}{815}
+\VthreeDef{V4-E1-STC-M4}{ns}{151}
+\VthreeDef{V4-E1-STC-M4}{nt}{10}
+\VthreeDef{V4-E1-STC-M7}{v}{69.7} % same-scene AUROC of M7, ST-c = BCE + 0.5 R, same-task different-scene pairs, re-pairable subset [AUROC (0-1); exploratory (V4 E1), fixed in docs/plan/PLAN_1223_V4.md before any V4 number; reading: higher]
+\VthreeDef{V4-E1-STC-M7}{lo}{65.3}
+\VthreeDef{V4-E1-STC-M7}{hi}{74.1}
+\VthreeDef{V4-E1-STC-M7}{np}{815}
+\VthreeDef{V4-E1-STC-M7}{ns}{151}
+\VthreeDef{V4-E1-STC-M7}{nt}{10}
+\VthreeDef{V4-E1-G-STC}{v}{$+0.2$} % G(stc) = M7 - M4 under ST-c = BCE + 0.5 R, same-task different-scene pairs, re-pairable subset [difference in AUROC (0-1); exploratory (V4 E1), fixed in docs/plan/PLAN_1223_V4.md before any V4 number; reading: cannot be distinguished]
+\VthreeDef{V4-E1-G-STC}{lo}{$-4.2$}
+\VthreeDef{V4-E1-G-STC}{hi}{$+4.5$}
+\VthreeDef{V4-E1-G-STC}{np}{815}
+\VthreeDef{V4-E1-G-STC}{ns}{151}
+\VthreeDef{V4-E1-G-STC}{nt}{10}
+\VthreeDef{V4-E1-J}{v}{$-2.4$} % J = G(SS-c) - G(ST-c) [difference of differences in AUROC (0-1); exploratory (V4 E1), fixed in docs/plan/PLAN_1223_V4.md before any V4 number; reading: cannot be distinguished]
+\VthreeDef{V4-E1-J}{lo}{$-6.3$}
+\VthreeDef{V4-E1-J}{hi}{$+1.7$}
+\VthreeDef{V4-E1-J}{np}{815}
+\VthreeDef{V4-E1-J}{ns}{151}
+\VthreeDef{V4-E1-J}{nt}{10}
+\VthreeDef{V4-E1-G-STCmBCE}{v}{$+3.4$} % G(ST-c) - G(BCE) [difference of differences in AUROC (0-1); exploratory (V4 E1), fixed in docs/plan/PLAN_1223_V4.md before any V4 number; reading: cannot be distinguished]
+\VthreeDef{V4-E1-G-STCmBCE}{lo}{$-0.6$}
+\VthreeDef{V4-E1-G-STCmBCE}{hi}{$+7.7$}
+\VthreeDef{V4-E1-G-STCmBCE}{np}{815}
+\VthreeDef{V4-E1-G-STCmBCE}{ns}{151}
+\VthreeDef{V4-E1-G-STCmBCE}{nt}{10}
+\VthreeDef{V4-E1-SSCmSTC-M4}{v}{$+0.3$} % M4: SS-c minus ST-c [difference in AUROC (0-1); exploratory (V4 E1), fixed in docs/plan/PLAN_1223_V4.md before any V4 number; reading: cannot be distinguished]
+\VthreeDef{V4-E1-SSCmSTC-M4}{lo}{$-2.9$}
+\VthreeDef{V4-E1-SSCmSTC-M4}{hi}{$+3.4$}
+\VthreeDef{V4-E1-SSCmSTC-M4}{np}{815}
+\VthreeDef{V4-E1-SSCmSTC-M4}{ns}{151}
+\VthreeDef{V4-E1-SSCmSTC-M4}{nt}{10}
+\VthreeDef{V4-E1-SSCmSTC-M7}{v}{$-2.1$} % M7: SS-c minus ST-c [difference in AUROC (0-1); exploratory (V4 E1), fixed in docs/plan/PLAN_1223_V4.md before any V4 number; reading: cannot be distinguished]
+\VthreeDef{V4-E1-SSCmSTC-M7}{lo}{$-4.4$}
+\VthreeDef{V4-E1-SSCmSTC-M7}{hi}{$+0.1$}
+\VthreeDef{V4-E1-SSCmSTC-M7}{np}{815}
+\VthreeDef{V4-E1-SSCmSTC-M7}{ns}{151}
+\VthreeDef{V4-E1-SSCmSTC-M7}{nt}{10}
+\VthreeDef{V4-E1-PERM-HYB-M4}{v}{52.7} % AUROC of M4, Hybrid, within-task permuted labels (train and validation separately) [AUROC (0-1); exploratory (V4 E1), fixed in docs/plan/PLAN_1223_V4.md before any V4 number; reading: cannot be distinguished]
+\VthreeDef{V4-E1-PERM-HYB-M4}{lo}{49.3}
+\VthreeDef{V4-E1-PERM-HYB-M4}{hi}{56.2}
+\VthreeDef{V4-E1-PERM-HYB-M4}{np}{815}
+\VthreeDef{V4-E1-PERM-HYB-M4}{ns}{151}
+\VthreeDef{V4-E1-PERM-HYB-M4}{nt}{10}
+\VthreeDef{V4-E1-PERM-BCE0-M4}{v}{50.1} % AUROC of M4, lambda = 0, within-task permuted labels (train and validation separately) [AUROC (0-1); exploratory (V4 E1), fixed in docs/plan/PLAN_1223_V4.md before any V4 number; reading: cannot be distinguished]
+\VthreeDef{V4-E1-PERM-BCE0-M4}{lo}{47.0}
+\VthreeDef{V4-E1-PERM-BCE0-M4}{hi}{53.4}
+\VthreeDef{V4-E1-PERM-BCE0-M4}{np}{815}
+\VthreeDef{V4-E1-PERM-BCE0-M4}{ns}{151}
+\VthreeDef{V4-E1-PERM-BCE0-M4}{nt}{10}
+\VthreeDef{V4-E1-PERM-D4}{v}{$+2.7$} % M4: Hybrid minus lambda = 0, within-task permuted labels (train and validation separately) [difference in AUROC (0-1); exploratory (V4 E1), fixed in docs/plan/PLAN_1223_V4.md before any V4 number; reading: cannot be distinguished]
+\VthreeDef{V4-E1-PERM-D4}{lo}{$-1.0$}
+\VthreeDef{V4-E1-PERM-D4}{hi}{$+6.3$}
+\VthreeDef{V4-E1-PERM-D4}{np}{815}
+\VthreeDef{V4-E1-PERM-D4}{ns}{151}
+\VthreeDef{V4-E1-PERM-D4}{nt}{10}
+\VthreeDef{V4-E1-PERM-HYB-M7}{v}{46.5} % AUROC of M7, Hybrid, within-task permuted labels (train and validation separately) [AUROC (0-1); exploratory (V4 E1), fixed in docs/plan/PLAN_1223_V4.md before any V4 number; reading: lower]
+\VthreeDef{V4-E1-PERM-HYB-M7}{lo}{42.9}
+\VthreeDef{V4-E1-PERM-HYB-M7}{hi}{50.0}
+\VthreeDef{V4-E1-PERM-HYB-M7}{np}{815}
+\VthreeDef{V4-E1-PERM-HYB-M7}{ns}{151}
+\VthreeDef{V4-E1-PERM-HYB-M7}{nt}{10}
+\VthreeDef{V4-E1-PERM-BCE0-M7}{v}{50.9} % AUROC of M7, lambda = 0, within-task permuted labels (train and validation separately) [AUROC (0-1); exploratory (V4 E1), fixed in docs/plan/PLAN_1223_V4.md before any V4 number; reading: cannot be distinguished]
+\VthreeDef{V4-E1-PERM-BCE0-M7}{lo}{47.2}
+\VthreeDef{V4-E1-PERM-BCE0-M7}{hi}{54.4}
+\VthreeDef{V4-E1-PERM-BCE0-M7}{np}{815}
+\VthreeDef{V4-E1-PERM-BCE0-M7}{ns}{151}
+\VthreeDef{V4-E1-PERM-BCE0-M7}{nt}{10}
+\VthreeDef{V4-E1-PERM-D7}{v}{$-4.3$} % M7: Hybrid minus lambda = 0, within-task permuted labels (train and validation separately) [difference in AUROC (0-1); exploratory (V4 E1), fixed in docs/plan/PLAN_1223_V4.md before any V4 number; reading: lower]
+\VthreeDef{V4-E1-PERM-D7}{lo}{$-8.5$}
+\VthreeDef{V4-E1-PERM-D7}{hi}{$-0.0$}
+\VthreeDef{V4-E1-PERM-D7}{np}{815}
+\VthreeDef{V4-E1-PERM-D7}{ns}{151}
+\VthreeDef{V4-E1-PERM-D7}{nt}{10}
+\VthreeDef{V4-E1-PERM-G-HYB}{v}{$-6.2$} % G(Hybrid) = M7 - M4, within-task permuted labels (train and validation separately) [difference in AUROC (0-1); exploratory (V4 E1), fixed in docs/plan/PLAN_1223_V4.md before any V4 number; reading: lower]
+\VthreeDef{V4-E1-PERM-G-HYB}{lo}{$-11.2$}
+\VthreeDef{V4-E1-PERM-G-HYB}{hi}{$-1.1$}
+\VthreeDef{V4-E1-PERM-G-HYB}{np}{815}
+\VthreeDef{V4-E1-PERM-G-HYB}{ns}{151}
+\VthreeDef{V4-E1-PERM-G-HYB}{nt}{10}
+\VthreeDef{V4-E1-PERM-G-BCE0}{v}{$+0.8$} % G(lambda = 0) = M7 - M4, within-task permuted labels (train and validation separately) [difference in AUROC (0-1); exploratory (V4 E1), fixed in docs/plan/PLAN_1223_V4.md before any V4 number; reading: cannot be distinguished]
+\VthreeDef{V4-E1-PERM-G-BCE0}{lo}{$-3.9$}
+\VthreeDef{V4-E1-PERM-G-BCE0}{hi}{$+5.2$}
+\VthreeDef{V4-E1-PERM-G-BCE0}{np}{815}
+\VthreeDef{V4-E1-PERM-G-BCE0}{ns}{151}
+\VthreeDef{V4-E1-PERM-G-BCE0}{nt}{10}
+\VthreeDef{V4-E1-PERM-I}{v}{$-7.0$} % I = G(Hybrid) - G(lambda = 0), within-task permuted labels (train and validation separately) [difference of differences in AUROC (0-1); exploratory (V4 E1), fixed in docs/plan/PLAN_1223_V4.md before any V4 number; reading: lower]
+\VthreeDef{V4-E1-PERM-I}{lo}{$-12.7$}
+\VthreeDef{V4-E1-PERM-I}{hi}{$-1.2$}
+\VthreeDef{V4-E1-PERM-I}{np}{815}
+\VthreeDef{V4-E1-PERM-I}{ns}{151}
+\VthreeDef{V4-E1-PERM-I}{nt}{10}
+\VthreeDef{V4-E1-BERN-HYB-M4}{v}{50.7} % AUROC of M4, Hybrid, Bernoulli labels (per part and task failure rate) [AUROC (0-1); exploratory (V4 E1), fixed in docs/plan/PLAN_1223_V4.md before any V4 number; reading: cannot be distinguished]
+\VthreeDef{V4-E1-BERN-HYB-M4}{lo}{47.0}
+\VthreeDef{V4-E1-BERN-HYB-M4}{hi}{54.3}
+\VthreeDef{V4-E1-BERN-HYB-M4}{np}{815}
+\VthreeDef{V4-E1-BERN-HYB-M4}{ns}{151}
+\VthreeDef{V4-E1-BERN-HYB-M4}{nt}{10}
+\VthreeDef{V4-E1-BERN-BCE0-M4}{v}{53.3} % AUROC of M4, lambda = 0, Bernoulli labels (per part and task failure rate) [AUROC (0-1); exploratory (V4 E1), fixed in docs/plan/PLAN_1223_V4.md before any V4 number; reading: cannot be distinguished]
+\VthreeDef{V4-E1-BERN-BCE0-M4}{lo}{49.6}
+\VthreeDef{V4-E1-BERN-BCE0-M4}{hi}{57.0}
+\VthreeDef{V4-E1-BERN-BCE0-M4}{np}{815}
+\VthreeDef{V4-E1-BERN-BCE0-M4}{ns}{151}
+\VthreeDef{V4-E1-BERN-BCE0-M4}{nt}{10}
+\VthreeDef{V4-E1-BERN-D4}{v}{$-2.5$} % M4: Hybrid minus lambda = 0, Bernoulli labels (per part and task failure rate) [difference in AUROC (0-1); exploratory (V4 E1), fixed in docs/plan/PLAN_1223_V4.md before any V4 number; reading: cannot be distinguished]
+\VthreeDef{V4-E1-BERN-D4}{lo}{$-6.1$}
+\VthreeDef{V4-E1-BERN-D4}{hi}{$+1.1$}
+\VthreeDef{V4-E1-BERN-D4}{np}{815}
+\VthreeDef{V4-E1-BERN-D4}{ns}{151}
+\VthreeDef{V4-E1-BERN-D4}{nt}{10}
+\VthreeDef{V4-E1-BERN-HYB-M7}{v}{48.1} % AUROC of M7, Hybrid, Bernoulli labels (per part and task failure rate) [AUROC (0-1); exploratory (V4 E1), fixed in docs/plan/PLAN_1223_V4.md before any V4 number; reading: cannot be distinguished]
+\VthreeDef{V4-E1-BERN-HYB-M7}{lo}{44.6}
+\VthreeDef{V4-E1-BERN-HYB-M7}{hi}{51.4}
+\VthreeDef{V4-E1-BERN-HYB-M7}{np}{815}
+\VthreeDef{V4-E1-BERN-HYB-M7}{ns}{151}
+\VthreeDef{V4-E1-BERN-HYB-M7}{nt}{10}
+\VthreeDef{V4-E1-BERN-BCE0-M7}{v}{48.7} % AUROC of M7, lambda = 0, Bernoulli labels (per part and task failure rate) [AUROC (0-1); exploratory (V4 E1), fixed in docs/plan/PLAN_1223_V4.md before any V4 number; reading: cannot be distinguished]
+\VthreeDef{V4-E1-BERN-BCE0-M7}{lo}{45.2}
+\VthreeDef{V4-E1-BERN-BCE0-M7}{hi}{52.1}
+\VthreeDef{V4-E1-BERN-BCE0-M7}{np}{815}
+\VthreeDef{V4-E1-BERN-BCE0-M7}{ns}{151}
+\VthreeDef{V4-E1-BERN-BCE0-M7}{nt}{10}
+\VthreeDef{V4-E1-BERN-D7}{v}{$-0.5$} % M7: Hybrid minus lambda = 0, Bernoulli labels (per part and task failure rate) [difference in AUROC (0-1); exploratory (V4 E1), fixed in docs/plan/PLAN_1223_V4.md before any V4 number; reading: cannot be distinguished]
+\VthreeDef{V4-E1-BERN-D7}{lo}{$-4.6$}
+\VthreeDef{V4-E1-BERN-D7}{hi}{$+3.4$}
+\VthreeDef{V4-E1-BERN-D7}{np}{815}
+\VthreeDef{V4-E1-BERN-D7}{ns}{151}
+\VthreeDef{V4-E1-BERN-D7}{nt}{10}
+\VthreeDef{V4-E1-BERN-G-HYB}{v}{$-2.6$} % G(Hybrid) = M7 - M4, Bernoulli labels (per part and task failure rate) [difference in AUROC (0-1); exploratory (V4 E1), fixed in docs/plan/PLAN_1223_V4.md before any V4 number; reading: cannot be distinguished]
+\VthreeDef{V4-E1-BERN-G-HYB}{lo}{$-7.9$}
+\VthreeDef{V4-E1-BERN-G-HYB}{hi}{$+2.3$}
+\VthreeDef{V4-E1-BERN-G-HYB}{np}{815}
+\VthreeDef{V4-E1-BERN-G-HYB}{ns}{151}
+\VthreeDef{V4-E1-BERN-G-HYB}{nt}{10}
+\VthreeDef{V4-E1-BERN-G-BCE0}{v}{$-4.6$} % G(lambda = 0) = M7 - M4, Bernoulli labels (per part and task failure rate) [difference in AUROC (0-1); exploratory (V4 E1), fixed in docs/plan/PLAN_1223_V4.md before any V4 number; reading: cannot be distinguished]
+\VthreeDef{V4-E1-BERN-G-BCE0}{lo}{$-9.6$}
+\VthreeDef{V4-E1-BERN-G-BCE0}{hi}{$+0.5$}
+\VthreeDef{V4-E1-BERN-G-BCE0}{np}{815}
+\VthreeDef{V4-E1-BERN-G-BCE0}{ns}{151}
+\VthreeDef{V4-E1-BERN-G-BCE0}{nt}{10}
+\VthreeDef{V4-E1-BERN-I}{v}{$+2.0$} % I = G(Hybrid) - G(lambda = 0), Bernoulli labels (per part and task failure rate) [difference of differences in AUROC (0-1); exploratory (V4 E1), fixed in docs/plan/PLAN_1223_V4.md before any V4 number; reading: cannot be distinguished]
+\VthreeDef{V4-E1-BERN-I}{lo}{$-3.5$}
+\VthreeDef{V4-E1-BERN-I}{hi}{$+7.1$}
+\VthreeDef{V4-E1-BERN-I}{np}{815}
+\VthreeDef{V4-E1-BERN-I}{ns}{151}
+\VthreeDef{V4-E1-BERN-I}{nt}{10}
+\VthreeDef{V4-E1-DROP-SHARE-RUN}{v}{1.3\%} % share of pair draws marked unpairable (dropped from SS-c and ST-c) over the epochs the SS-c and ST-c fits ran [share (0-1); descriptive; reading: no reading]
+\VthreeDef{V4-E1-DROP-SHARE-F0}{v}{1.1\%} % fold 0: share of pair draws marked unpairable (seeds 0-2, epochs 0-99) [share (0-1); descriptive; reading: no reading]
+\VthreeDef{V4-E1-DROP-SHARE-F1}{v}{1.0\%} % fold 1: share of pair draws marked unpairable (seeds 0-2, epochs 0-99) [share (0-1); descriptive; reading: no reading]
+\VthreeDef{V4-E1-DROP-SHARE-F2}{v}{1.1\%} % fold 2: share of pair draws marked unpairable (seeds 0-2, epochs 0-99) [share (0-1); descriptive; reading: no reading]
+\VthreeDef{V4-E1-DROP-SHARE-F3}{v}{1.2\%} % fold 3: share of pair draws marked unpairable (seeds 0-2, epochs 0-99) [share (0-1); descriptive; reading: no reading]
+\VthreeDef{V4-E1-DROP-SHARE-F4}{v}{2.4\%} % fold 4: share of pair draws marked unpairable (seeds 0-2, epochs 0-99) [share (0-1); descriptive; reading: no reading]
+\endinput
