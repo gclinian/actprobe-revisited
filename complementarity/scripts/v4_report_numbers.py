@@ -28,8 +28,10 @@ interpretable", "descriptive", "listed only", ...), so that a writer sees the fo
 (2) every macro is re-derived on a second code path (positional csv.reader, '%.nf' formatting, its own unit
 table) and compared; (3) every printed v / lo / hi of an AUROC level or difference equals the value_pts / lo_pts /
 hi_pts column of v4_table.csv (after removing $ and a leading +); (4) no id collides with an id of
-docs/report/v3_numbers.tex or docs/report/v3_progress_numbers.tex; (5) every V4- id that docs/report/main_v4.tex
-uses with a field is defined (when main_v4.tex inputs this file).
+docs/report/v3_numbers.tex or docs/report/v3_progress_numbers.tex; (5) every V4- id that docs/report/main.tex
+uses with a field is defined (when main.tex inputs this file).
+Check (5) reads the report itself, docs/report/main.tex. Until 2026-12-20 the three-stage report was the draft
+docs/report/main_v4.tex and the check read that file; the draft then replaced main.tex and was removed.
 Python standard library only; deterministic.
 """
 import csv
@@ -48,7 +50,7 @@ TABLE = "audit/results/final_1223_v4/v4_table.csv"
 OUT = "docs/report/v4_numbers.tex"
 V3 = "docs/report/v3_numbers.tex"
 V3P = "docs/report/v3_progress_numbers.tex"
-MAIN_TEX = "docs/report/main_v4.tex"
+MAIN_TEX = "docs/report/main.tex"
 PREFIX = "V4-"
 
 UNIT = {"AUROC (0-1)": "level", "difference in AUROC (0-1)": "diff",
@@ -255,16 +257,16 @@ def check() -> int:
     new_ids = {k[0] for k in got}
     coll = sorted(old_ids & new_ids)
     assert not coll, f"ids defined in both files: {coll[:10]}"
-    # (5) V4- ids used in main_v4.tex
+    # (5) V4- ids used in main.tex
     main = (REPO / MAIN_TEX).read_text(encoding="utf-8")
     used = USE_RE.findall(main)
     missing = sorted({(i, f) for m, i in used for f in FIELDS[m or None] if (i, f) not in got})
-    assert not missing, f"main_v4.tex uses undefined V4- fields: {missing[:10]}"
+    assert not missing, f"main.tex uses undefined V4- fields: {missing[:10]}"
     inputs = "\\input{v4_numbers}" in main
     print(f"--check: {len(got)} macros for {len(new_ids)} ids re-derived on a second code path, all equal; file "
           f"current; {npts} printed values of {nrows} level/difference rows equal value_pts/lo_pts/hi_pts; no id "
           f"shared with {V3} or {V3P} ({len(old_ids)} ids); {MAIN_TEX} uses {len(used)} V4- macro calls on "
-          f"{len({i for _, i in used})} ids, all defined; main_v4.tex inputs v4_numbers: {inputs}; "
+          f"{len({i for _, i in used})} ids, all defined; main.tex inputs v4_numbers: {inputs}; "
           f"table sha256 {sha(TABLE)}")
     return 0
 

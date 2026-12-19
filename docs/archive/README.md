@@ -6,6 +6,8 @@
 |---|---|
 | [`report_v2_7d653bc.pdf`](report_v2_7d653bc.pdf) | 第二階段結束時的報告（12 頁），標題 *Revisiting ActProbe: What Do Early Failure Detectors for Robot Policies Actually Measure?* |
 | [`poster_v2_7d653bc.pdf`](poster_v2_7d653bc.pdf) | 第二階段結束時的海報（8 個區塊） |
+| [`report_v3_97d093f.pdf`](report_v3_97d093f.pdf) | 第三階段（v3）與其補充分析結束時的報告（22 頁），標題 *What Do Multimodal Robot Failure Detectors Actually Learn? Disentangling Task Priors, Scene Difficulty, and Visual Evidence* |
+| [`poster_v3_9c1b141.pdf`](poster_v3_9c1b141.pdf) | 第三階段（v3）結束時的海報（A0 一頁），標題同上 |
 
 兩份 PDF 都是 commit `7d653bc` 的 `docs/report.pdf` 與 `docs/poster.pdf`。對應的 LaTeX 原始檔在同一個 commit 的 `docs/report/` 與 `docs/poster/`：
 
@@ -15,3 +17,12 @@ git show 7d653bc:docs/poster/poster.tex
 ```
 
 第三階段（v3）之後，`docs/report.pdf` 與 `docs/poster.pdf` 依三個研究問題改寫；舊版的內容（ActProbe 重現、LEVELS、World-Action Model、第二階段的附錄）移到新報告的附錄，數字沒有更動。
+
+V3 的兩份 PDF 分別是最後一次更動它們的 commit 中的檔案：報告是 commit `97d093f` 的 `docs/report.pdf`，海報是 commit `9c1b141` 的 `docs/poster.pdf`（海報在 v3 的補充分析時沒有再改）。對應的 LaTeX 原始檔：
+
+```
+git show 97d093f:docs/report/main.tex
+git show 9c1b141:docs/poster/poster.tex
+```
+
+第四階段（V4）之後，`docs/report.pdf` 與 `docs/poster.pdf` 改用三段講法（為什麼要從同一起點重做、加入影像有沒有幫助、哪些因素可能限制影像的價值），標題改為 *What Does Vision Add Beyond Actions?*，並加入兩項探索性實驗 E1（同起點 Ranking）與 E2（外部方法 ReAP，改寫）。V3 的數字與判讀沒有更動。
