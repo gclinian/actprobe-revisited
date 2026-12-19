@@ -1,0 +1,271 @@
+{
+ "item": "V4 E2: ReAP (adaptation of the official code) as the external multimodal failure detector, c = 25",
+ "status": "exploratory (V4 E2), adaptation of the official ReAP code; definition fixed in docs/experiments/11_final_v4/external_method.md section 8 before the pilot and before any test score",
+ "spec": "docs/plan/PLAN_1223_V4.md sections 2, 4, 5, 6, 7, 8; docs/experiments/11_final_v4/external_method.md sections 8, 9",
+ "code": {
+  "url": "https://github.com/jerryliujy/ReAP",
+  "commit": "8cabd01d2babab61787b251cc9f80768d4e1879e",
+  "licence": "MIT",
+  "copied_into_repo": false
+ },
+ "encoder": {
+  "name": "facebook/dinov2-large",
+  "revision": "47b73eefe95e8d44ec3623f8890bd894b6ea2d6c",
+  "precision": "bf16"
+ },
+ "repo_commit": "36f54ed9fd46f44c2ff789edcf2336d267438c5b",
+ "environment": {
+  "torch": "2.10.0",
+  "transformers": "5.22.2",
+  "numpy": "2.2.6",
+  "pandas": "2.3.3",
+  "av": "15.1.0",
+  "pyarrow": "26.0.1",
+  "scikit-learn": "1.9.1",
+  "pyyaml": "6.0.3",
+  "python": "3.12.16"
+ },
+ "inputs": {
+  "rq3/dataset.npz": {
+   "sha256": "e523d020a5c75580852c745255458bc7229832369b135b96f894088f26802204"
+  },
+  "rq3/scores/main/lstm-M4-c25.npz": {
+   "sha256": "529054ea6441216c0d231343d0d2f5e3f0e9cb3b640ea72fcdf1007c727a20f5"
+  },
+  "rq3/scores/main/lstm-M7-c25.npz": {
+   "sha256": "67fd65afaf9383b8a86335cc2204553f8a4432185912cbbaabb6a36e89cd49b6"
+  },
+  "v4/e2/data/fold0/train.json": {
+   "sha256": "88d3ed05996d60e015d6ffd633227004230c42e73d1bd5757441fe580f72ff44"
+  },
+  "v4/e2/data/fold0/calibration.json": {
+   "sha256": "77687ecb49e1255c2baebd4ce4c25e4218b4202057c8673852102e20803a6df3"
+  },
+  "v4/e2/data/fold0/validation.json": {
+   "sha256": "d1662ab51afd7f3bb1e3370b6df767dbe8938fcfad082036259ed42c4cb07a2d"
+  },
+  "v4/e2/data/fold0/test.json": {
+   "sha256": "c59bc26af63f5cb55d1ce89520295adc2e31eeecce4557dc6759f758287e700a"
+  },
+  "v4/e2/data/fold0/normalization.json": {
+   "sha256": "196d7b5c5ace4bd0695148accf68bbf729da729ffa3fe32c22ecda3c6043be47"
+  },
+  "v4/e2/data/fold0/adapter.json": {
+   "sha256": "f8020c8e574c75e53bfba64597b7e8b4563d7e4667d33ef09493852d078bf48e"
+  },
+  "v4/e2/data/fold1/train.json": {
+   "sha256": "43ed861242f8567819d5bf7693cd2286f1579a8b632e8c505569c72705607cb9"
+  },
+  "v4/e2/data/fold1/calibration.json": {
+   "sha256": "5ff62be7b884fd53acf5c343c2e62663a4b22d10556c904341138d18fd98cc58"
+  },
+  "v4/e2/data/fold1/validation.json": {
+   "sha256": "4cad210ea0127357ec964688b39c6da122a24edb5d5847ad1ce18d6db6412d17"
+  },
+  "v4/e2/data/fold1/test.json": {
+   "sha256": "7c40f57e3792c9ab411aa58ee33dba27f8ecc038fad67be0f78b717dc75a4771"
+  },
+  "v4/e2/data/fold1/normalization.json": {
+   "sha256": "ca8a6fa6fb7a9ac26c4257375982a2d4188019a9b15b685cc794740be6c6f69d"
+  },
+  "v4/e2/data/fold1/adapter.json": {
+   "sha256": "a5d6ecd7c44036b4d19d4b1dfeb2e310f2fb45ea96532f6fcaff9252d4c45b67"
+  },
+  "v4/e2/data/fold2/train.json": {
+   "sha256": "9ef25907aa703ff4f5303441d5edca1afd6a9bd893be483bc2b21bf7766826ad"
+  },
+  "v4/e2/data/fold2/calibration.json": {
+   "sha256": "99bc7691555d9771c7880ebd43cb5279b603940968ded116bcd29214a308ce85"
+  },
+  "v4/e2/data/fold2/validation.json": {
+   "sha256": "d73341c3ad40eee2d05292e257b2f9817f75f5e007b4255c247bed1327955ed9"
+  },
+  "v4/e2/data/fold2/test.json": {
+   "sha256": "37902a237a7ddd1b502f21b6cabca8f1679804f379921b7d8ebc8c112825c505"
+  },
+  "v4/e2/data/fold2/normalization.json": {
+   "sha256": "c458dd73ccaebf6d0e3476818f04a1aecfcbcd0d41674d3b2b6e54b1e1f55319"
+  },
+  "v4/e2/data/fold2/adapter.json": {
+   "sha256": "75284833771ff9951b001ac17c6232e5996c5fcc335f3e31401de2322d3b690c"
+  },
+  "v4/e2/data/fold3/train.json": {
+   "sha256": "7b2c776aceb3998d6af0cfd5b0eb4c9c42c383b362aeb5397f0c92a71c6b292b"
+  },
+  "v4/e2/data/fold3/calibration.json": {
+   "sha256": "c49535be7d6949d37bba5105a73abe7e1f09681d474b1bc5e7c2fe624bade0de"
+  },
+  "v4/e2/data/fold3/validation.json": {
+   "sha256": "495b3b0ede6244c478771373831262fc9e4a500774e59a024a776f2d2d053647"
+  },
+  "v4/e2/data/fold3/test.json": {
+   "sha256": "0561e2754ca921f6d769e7130a284e816bc1acbd6d1dcd10914c1a0aa20eee2e"
+  },
+  "v4/e2/data/fold3/normalization.json": {
+   "sha256": "3636186e460285cb1d9a910d3e09b51adac0e91fcdf1a176da397912147f9e9d"
+  },
+  "v4/e2/data/fold3/adapter.json": {
+   "sha256": "8be2be42d3d70ebe533758558d498b1eeb6ab8343b1c912f1f868a25be0a8cb7"
+  },
+  "v4/e2/data/fold4/train.json": {
+   "sha256": "7313526eedbf454f826950de6b0d9e2efa13a3f2e1943c78e646870bd2c215a5"
+  },
+  "v4/e2/data/fold4/calibration.json": {
+   "sha256": "68de296c20cfe02203352470c62748a539b31d9b3ab72da4223c2ef1e0083e18"
+  },
+  "v4/e2/data/fold4/validation.json": {
+   "sha256": "a7f9bc90e1c3eb742a339f3001d803950bb582f079ec72f7158a1b6bd871282d"
+  },
+  "v4/e2/data/fold4/test.json": {
+   "sha256": "c73cd2cf219b0bc9f0bb39dd25079a0db2f60dcd39d5bbef656ab574904879af"
+  },
+  "v4/e2/data/fold4/normalization.json": {
+   "sha256": "3e89dd2556da6ccc5dd5699b12d0016f1e5dac743eb44237684841e1b170b6e3"
+  },
+  "v4/e2/data/fold4/adapter.json": {
+   "sha256": "8315cdd6bf429a8d21c874aa18f5b27a9e5af769838767f60ed85140069e00eb"
+  },
+  "out/final_1223_v4/e2/scores/test_f0_s0.csv.gz": {
+   "sha256": "bb3f62b222dc37290bcd4cae527752289e67df4892e25d4f0f66897feb9dc8f0"
+  },
+  "out/final_1223_v4/e2/scores/test_f0_s1.csv.gz": {
+   "sha256": "84bf7b83c32e66ecf884899a4fa68482e5c57b909bc1f4642c50c78b5726bc79"
+  },
+  "out/final_1223_v4/e2/scores/test_f0_s2.csv.gz": {
+   "sha256": "39f3742bc5384a9aca16cb98094fc63c1e6afd81b81e3790e720dab915f6e81d"
+  },
+  "out/final_1223_v4/e2/scores/test_f1_s0.csv.gz": {
+   "sha256": "66f6fe0d5f9cb84117748a2fe8c78dd178ada95e5c9704b34e23ffef372b789d"
+  },
+  "out/final_1223_v4/e2/scores/test_f1_s1.csv.gz": {
+   "sha256": "af84fc0110768c0527c148f0e703aa88ba59f706cde39f53ff03815ab156ac49"
+  },
+  "out/final_1223_v4/e2/scores/test_f1_s2.csv.gz": {
+   "sha256": "bb1fcdbf4ce1fcc7394c17f13f886d1ac71e522ecbd7839c261f5295c382df01"
+  },
+  "out/final_1223_v4/e2/scores/test_f2_s0.csv.gz": {
+   "sha256": "59e0f08b53bb5cecb5f21bb50dcdf7063ae06262def7636c6f8d5bc408390c53"
+  },
+  "out/final_1223_v4/e2/scores/test_f2_s1.csv.gz": {
+   "sha256": "2284c2f052491d99e8fb17c6847afeea492d18810de02b19aaa18bdd60d5c539"
+  },
+  "out/final_1223_v4/e2/scores/test_f2_s2.csv.gz": {
+   "sha256": "d81ee8744288ac2000fa499576dfed64c046fc946a45e699ed8ac45275621ac3"
+  },
+  "out/final_1223_v4/e2/scores/test_f3_s0.csv.gz": {
+   "sha256": "4ff3d80defb09a471c34e7f5e653ef6f86c780e10946a7dd1429bc0e78a2db31"
+  },
+  "out/final_1223_v4/e2/scores/test_f3_s1.csv.gz": {
+   "sha256": "ac2d8f9e04abba37ec0502a20ed962f5c3ed8c5a8aa8157bed86a83b11e0f05d"
+  },
+  "out/final_1223_v4/e2/scores/test_f3_s2.csv.gz": {
+   "sha256": "1b500fb0a319e101dcac4b64744a90d36be8db7357281f567a5f242be33b0f26"
+  },
+  "out/final_1223_v4/e2/scores/test_f4_s0.csv.gz": {
+   "sha256": "450c46956fd02706c8a326f519f3d2be3cddce50bac01edc5e7659738f1c04b4"
+  },
+  "out/final_1223_v4/e2/scores/test_f4_s1.csv.gz": {
+   "sha256": "4b9df679ff3d8eaf00fc8b0825df684e6ccd1b60428131fce2da9bbae873d3f1"
+  },
+  "out/final_1223_v4/e2/scores/test_f4_s2.csv.gz": {
+   "sha256": "b7af9c9a5cf3f9c8e7db13ee51a4ba0a4ff741a87564f66208c5c0f96de6a92d"
+  },
+  "out/final_1223_v4/e2/perm/perm_test_f0_s0.csv.gz": {
+   "sha256": "532fdb9e89f51846621ddef8b4cc14d692a4385d92d0154305814a21a68de0c1"
+  }
+ },
+ "inputs_not_hashed": {
+  "v4/e2/cache/frames224.u8": "21.5 GB frame cache (deleted after E2); built by v4_reap_data.py frames from $COMP_WORK/frames, checked by its selftest",
+  "v4/e2/cache/frames224_index.npz": "deleted with the cache; sha256 at the first evaluation run (2026-12-19 23:41 Taipei time): c9f33b97df444bb3a9b378d35a6b77315dafad04ad51088bc271f783856efacd"
+ },
+ "settings": {
+  "c": 25,
+  "tol": 1e-06,
+  "n_boot": 2000,
+  "boot_seed": 20261118,
+  "boot_scheme": "init",
+  "seeds_planned": [
+   0,
+   1,
+   2
+  ],
+  "seeds_finished": [
+   0,
+   1,
+   2
+  ],
+  "folds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "steps_per_stage": 10000,
+  "effective_batch": 64,
+  "micro_batch": "64 x 1",
+  "lr": 0.0001,
+  "weight_decay": 0.01,
+  "warmup": 500,
+  "save_and_select_every": 2000,
+  "augmentation": false,
+  "calibration_seed": 20261219,
+  "horizon_calls": 1,
+  "horizon_env_steps": 10,
+  "leak_check_perm_seed": 20261220,
+  "score": "running max over calls 0..24 of the predictor sigmoid"
+ },
+ "n_runs": 15,
+ "gpu_models_by_stage": {
+  "NVIDIA GeForce RTX 4090": 18,
+  "NVIDIA GeForce RTX 5090": 12
+ },
+ "train_seconds_total": 68889.80911493301,
+ "leak_check_train_seconds": 4778.475884437561,
+ "deviations": [
+  "Adaptation of the official code (external_method.md section 8.10): one sample per policy call, first 25 calls; uncompressed stored frames through our AdapterDataModule instead of the LeRobot-v3 loader; call 24 of an episode longer than 25 calls has no stored future frame and is left out of predictor training; action q01 / q99 from the fold's train episodes; calibration and checkpoint-selection halves from the fold's validation scenes; stage-2 observation latents computed once per run (mathematically equivalent); micro-batch 64 x 1 instead of 4 x 16 (same samples per optimizer step, same mean loss); software versions differ from the official pins; E2 score = running max of the raw per-call predictor sigmoid, not the official thresholded alarm.",
+  "Code fix after the definition was committed (99fa758): DataLoader worker sockets in a short private directory under /tmp (AF_UNIX path limit); no definition or value changed.",
+  "Runs used RTX 4090 and RTX 5090 GPUs (fits.csv, column gpu); the LSTM rule on one GPU model (PLAN section 2) concerns the LSTM training, not E2.",
+  "No internal no-vision control exists in ReAP: only the whole method is compared with M4 and M7."
+ ],
+ "files": [
+  "by_pair.csv.gz",
+  "checks.json",
+  "checks.md",
+  "data/selftest.json",
+  "data/split_summary.json",
+  "estimates.csv",
+  "fits.csv",
+  "manifest.json",
+  "oof_scores.csv.gz",
+  "perm/by_pair_f0.csv.gz",
+  "perm/labels_f0_s0.json",
+  "perm/perm_test_f0_s0.csv.gz",
+  "perm/timing.jsonl",
+  "pilot/class_lambdas_f0_s0.json",
+  "pilot/detector_validation_history_f0_s0.json",
+  "pilot/predictor_validation_history_f0_s0.json",
+  "pilot/stage_timing_f0_s0.jsonl",
+  "pilot/timing_f0_s0.json",
+  "pilot/timing_frames_cache.json",
+  "scores/test_f0_s0.csv.gz",
+  "scores/test_f0_s1.csv.gz",
+  "scores/test_f0_s2.csv.gz",
+  "scores/test_f1_s0.csv.gz",
+  "scores/test_f1_s1.csv.gz",
+  "scores/test_f1_s2.csv.gz",
+  "scores/test_f2_s0.csv.gz",
+  "scores/test_f2_s1.csv.gz",
+  "scores/test_f2_s2.csv.gz",
+  "scores/test_f3_s0.csv.gz",
+  "scores/test_f3_s1.csv.gz",
+  "scores/test_f3_s2.csv.gz",
+  "scores/test_f4_s0.csv.gz",
+  "scores/test_f4_s1.csv.gz",
+  "scores/test_f4_s2.csv.gz",
+  "scores/timing.jsonl",
+  "scores/validation_f0_s0.csv.gz",
+  "table_e2.csv"
+ ],
+ "eval_seconds": 3.1
+}

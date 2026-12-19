@@ -1,0 +1,16 @@
+{"split": "validation", "fold": 0, "seed": 0, "episodes": 240, "calls": 5728, "seconds": 33.1, "gpu": "NVIDIA GeForce RTX 4090", "note": "pilot check of the scoring path; seconds copied from the console output (rounded to 0.1 s), written by hand at 2026-12-19 16:37 Taipei time"}
+{"split": "test", "fold": 0, "seed": 0, "episodes": 600, "calls": 14178, "seconds": 58.379692792892456, "gpu": "NVIDIA GeForce RTX 5090"}
+{"split": "test", "fold": 3, "seed": 0, "episodes": 600, "calls": 14381, "seconds": 82.32238578796387, "gpu": "NVIDIA GeForce RTX 4090"}
+{"split": "test", "fold": 0, "seed": 1, "episodes": 600, "calls": 14178, "seconds": 58.220094442367554, "gpu": "NVIDIA GeForce RTX 5090"}
+{"split": "test", "fold": 3, "seed": 1, "episodes": 600, "calls": 14381, "seconds": 82.62290096282959, "gpu": "NVIDIA GeForce RTX 4090"}
+{"split": "test", "fold": 0, "seed": 2, "episodes": 600, "calls": 14178, "seconds": 58.085729122161865, "gpu": "NVIDIA GeForce RTX 5090"}
+{"split": "test", "fold": 1, "seed": 0, "episodes": 600, "calls": 14295, "seconds": 58.89980745315552, "gpu": "NVIDIA GeForce RTX 5090"}
+{"split": "test", "fold": 3, "seed": 2, "episodes": 600, "calls": 14381, "seconds": 82.73140573501587, "gpu": "NVIDIA GeForce RTX 4090"}
+{"split": "test", "fold": 1, "seed": 1, "episodes": 600, "calls": 14295, "seconds": 58.8974027633667, "gpu": "NVIDIA GeForce RTX 5090"}
+{"split": "test", "fold": 4, "seed": 0, "episodes": 600, "calls": 14396, "seconds": 82.90181064605713, "gpu": "NVIDIA GeForce RTX 4090"}
+{"split": "test", "fold": 1, "seed": 2, "episodes": 600, "calls": 14295, "seconds": 59.03853225708008, "gpu": "NVIDIA GeForce RTX 5090"}
+{"split": "test", "fold": 4, "seed": 1, "episodes": 600, "calls": 14396, "seconds": 82.84999895095825, "gpu": "NVIDIA GeForce RTX 4090"}
+{"split": "test", "fold": 2, "seed": 0, "episodes": 600, "calls": 14320, "seconds": 58.80296230316162, "gpu": "NVIDIA GeForce RTX 5090"}
+{"split": "test", "fold": 2, "seed": 1, "episodes": 600, "calls": 14320, "seconds": 58.956987619400024, "gpu": "NVIDIA GeForce RTX 5090"}
+{"split": "test", "fold": 4, "seed": 2, "episodes": 600, "calls": 14396, "seconds": 82.96379923820496, "gpu": "NVIDIA GeForce RTX 4090"}
+{"split": "test", "fold": 2, "seed": 2, "episodes": 600, "calls": 14320, "seconds": 59.17237210273743, "gpu": "NVIDIA GeForce RTX 5090"}

@@ -1,0 +1,162 @@
+[
+  {
+    "fold": 0,
+    "train": {
+      "episodes": 1920,
+      "calls": 45831,
+      "failures": 588,
+      "cells": 320
+    },
+    "calibration": {
+      "episodes": 143,
+      "calls": 3408,
+      "failures": 0,
+      "cells": 32
+    },
+    "validation": {
+      "episodes": 240,
+      "calls": 5728,
+      "failures": 71,
+      "cells": 40
+    },
+    "test": {
+      "episodes": 600,
+      "calls": 14178,
+      "failures": 200,
+      "cells": 100
+    },
+    "cal_cells": 40,
+    "sel_cells": 40,
+    "val_cells_total": 80,
+    "unused_failed_episodes_of_calibration_cells": 97,
+    "test_cells_in_fit": 0
+  },
+  {
+    "fold": 1,
+    "train": {
+      "episodes": 1920,
+      "calls": 45846,
+      "failures": 607,
+      "cells": 320
+    },
+    "calibration": {
+      "episodes": 165,
+      "calls": 3824,
+      "failures": 0,
+      "cells": 34
+    },
+    "validation": {
+      "episodes": 240,
+      "calls": 5730,
+      "failures": 83,
+      "cells": 40
+    },
+    "test": {
+      "episodes": 600,
+      "calls": 14295,
+      "failures": 191,
+      "cells": 100
+    },
+    "cal_cells": 40,
+    "sel_cells": 40,
+    "val_cells_total": 80,
+    "unused_failed_episodes_of_calibration_cells": 75,
+    "test_cells_in_fit": 0
+  },
+  {
+    "fold": 2,
+    "train": {
+      "episodes": 1920,
+      "calls": 45781,
+      "failures": 643,
+      "cells": 320
+    },
+    "calibration": {
+      "episodes": 166,
+      "calls": 3868,
+      "failures": 0,
+      "cells": 35
+    },
+    "validation": {
+      "episodes": 240,
+      "calls": 5751,
+      "failures": 61,
+      "cells": 40
+    },
+    "test": {
+      "episodes": 600,
+      "calls": 14320,
+      "failures": 178,
+      "cells": 100
+    },
+    "cal_cells": 40,
+    "sel_cells": 40,
+    "val_cells_total": 80,
+    "unused_failed_episodes_of_calibration_cells": 74,
+    "test_cells_in_fit": 0
+  },
+  {
+    "fold": 3,
+    "train": {
+      "episodes": 1920,
+      "calls": 45657,
+      "failures": 586,
+      "cells": 320
+    },
+    "calibration": {
+      "episodes": 149,
+      "calls": 3472,
+      "failures": 0,
+      "cells": 32
+    },
+    "validation": {
+      "episodes": 240,
+      "calls": 5785,
+      "failures": 85,
+      "cells": 40
+    },
+    "test": {
+      "episodes": 600,
+      "calls": 14381,
+      "failures": 194,
+      "cells": 100
+    },
+    "cal_cells": 40,
+    "sel_cells": 40,
+    "val_cells_total": 80,
+    "unused_failed_episodes_of_calibration_cells": 91,
+    "test_cells_in_fit": 0
+  },
+  {
+    "fold": 4,
+    "train": {
+      "episodes": 1920,
+      "calls": 45686,
+      "failures": 592,
+      "cells": 320
+    },
+    "calibration": {
+      "episodes": 162,
+      "calls": 3753,
+      "failures": 0,
+      "cells": 33
+    },
+    "validation": {
+      "episodes": 240,
+      "calls": 5785,
+      "failures": 93,
+      "cells": 40
+    },
+    "test": {
+      "episodes": 600,
+      "calls": 14396,
+      "failures": 193,
+      "cells": 100
+    },
+    "cal_cells": 40,
+    "sel_cells": 40,
+    "val_cells_total": 80,
+    "unused_failed_episodes_of_calibration_cells": 78,
+    "test_cells_in_fit": 0
+  }
+]

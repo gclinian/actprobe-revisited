@@ -1,0 +1,2 @@
+{"stage": "detector", "fold": 0, "seed": 0, "seconds_this_process": 4298.190402984619, "resumed_from": null, "gpu": "NVIDIA GeForce RTX 4090", "latent_cache": {}}
+{"stage": "predictor", "fold": 0, "seed": 0, "seconds_this_process": 542.7442817687988, "resumed_from": null, "gpu": "NVIDIA GeForce RTX 4090", "latent_cache": {"seconds": 332.8624076843262, "calls": 54967}}

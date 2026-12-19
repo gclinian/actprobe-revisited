@@ -1,0 +1,77 @@
+[
+  {
+    "step": 2000,
+    "loss": 0.8003243139669216,
+    "selection_source": "validation",
+    "bTWA": 0.6113249437453121,
+    "protocol": "progress-envelope",
+    "protocols": {
+      "time-quantile": 0.5795266272189348,
+      "time-envelope": 0.6037743145262106,
+      "progress-quantile": 0.5819771647637302,
+      "progress-envelope": 0.6113249437453121,
+      "stage-quantile": 0.544424035336278,
+      "stage-envelope": 0.5471659304942078
+    }
+  },
+  {
+    "step": 4000,
+    "loss": 0.7936362813970896,
+    "selection_source": "validation",
+    "bTWA": 0.5915489624135344,
+    "protocol": "progress-envelope",
+    "protocols": {
+      "time-quantile": 0.5758049837486456,
+      "time-envelope": 0.5845340445037086,
+      "progress-quantile": 0.5879463288607384,
+      "progress-envelope": 0.5915489624135344,
+      "stage-quantile": 0.5354086173847821,
+      "stage-envelope": 0.5276693057754813
+    }
+  },
+  {
+    "step": 6000,
+    "loss": 0.7934668456209438,
+    "selection_source": "validation",
+    "bTWA": 0.598341528460705,
+    "protocol": "progress-envelope",
+    "protocols": {
+      "time-quantile": 0.5948005667138929,
+      "time-envelope": 0.5902521876823069,
+      "progress-quantile": 0.5955876323026918,
+      "progress-envelope": 0.598341528460705,
+      "stage-quantile": 0.5445337111425952,
+      "stage-envelope": 0.5465492124343696
+    }
+  },
+  {
+    "step": 8000,
+    "loss": 0.7988520571805912,
+    "selection_source": "validation",
+    "bTWA": 0.5905912159346612,
+    "protocol": "progress-envelope",
+    "protocols": {
+      "time-quantile": 0.5890507542295191,
+      "time-envelope": 0.5870675889657472,
+      "progress-quantile": 0.5843440286690558,
+      "progress-envelope": 0.5905912159346612,
+      "stage-quantile": 0.5093957829819151,
+      "stage-envelope": 0.5312779398283191
+    }
+  },
+  {
+    "step": 10000,
+    "loss": 0.8069648664423873,
+    "selection_source": "validation",
+    "bTWA": 0.5802233519459955,
+    "protocol": "progress-envelope",
+    "protocols": {
+      "time-quantile": 0.5598039836653055,
+      "time-envelope": 0.5692617718143179,
+      "progress-quantile": 0.5663115259604967,
+      "progress-envelope": 0.5802233519459955,
+      "stage-quantile": 0.5318276523043587,
+      "stage-envelope": 0.5266595549629136
+    }
+  }
+]

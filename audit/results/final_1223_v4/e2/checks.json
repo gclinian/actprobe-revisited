@@ -1,0 +1,315 @@
+{
+ "test_scenes_untouched_by_split_files": true,
+ "split_table": [
+  {
+   "fold": 0,
+   "train_episodes": 1920,
+   "train_test_rows": 0,
+   "train_test_scenes": 0,
+   "calibration_episodes": 143,
+   "calibration_test_rows": 0,
+   "calibration_test_scenes": 0,
+   "validation_episodes": 240,
+   "validation_test_rows": 0,
+   "validation_test_scenes": 0,
+   "test_episodes": 600
+  },
+  {
+   "fold": 1,
+   "train_episodes": 1920,
+   "train_test_rows": 0,
+   "train_test_scenes": 0,
+   "calibration_episodes": 165,
+   "calibration_test_rows": 0,
+   "calibration_test_scenes": 0,
+   "validation_episodes": 240,
+   "validation_test_rows": 0,
+   "validation_test_scenes": 0,
+   "test_episodes": 600
+  },
+  {
+   "fold": 2,
+   "train_episodes": 1920,
+   "train_test_rows": 0,
+   "train_test_scenes": 0,
+   "calibration_episodes": 166,
+   "calibration_test_rows": 0,
+   "calibration_test_scenes": 0,
+   "validation_episodes": 240,
+   "validation_test_rows": 0,
+   "validation_test_scenes": 0,
+   "test_episodes": 600
+  },
+  {
+   "fold": 3,
+   "train_episodes": 1920,
+   "train_test_rows": 0,
+   "train_test_scenes": 0,
+   "calibration_episodes": 149,
+   "calibration_test_rows": 0,
+   "calibration_test_scenes": 0,
+   "validation_episodes": 240,
+   "validation_test_rows": 0,
+   "validation_test_scenes": 0,
+   "test_episodes": 600
+  },
+  {
+   "fold": 4,
+   "train_episodes": 1920,
+   "train_test_rows": 0,
+   "train_test_scenes": 0,
+   "calibration_episodes": 162,
+   "calibration_test_rows": 0,
+   "calibration_test_scenes": 0,
+   "validation_episodes": 240,
+   "validation_test_rows": 0,
+   "validation_test_scenes": 0,
+   "test_episodes": 600
+  }
+ ],
+ "pairs": {
+  "n_pairs": 815,
+  "n_scenes": 151,
+  "n_tasks": 10
+ },
+ "pairs_scored": 815,
+ "pairs_missing": [],
+ "anchors": {
+  "A-25-wi-M4": {
+   "point": 0.6957055214723926,
+   "lo95": 0.6487923934015173,
+   "hi95": 0.7398213831944621,
+   "official_point": 0.6957055214723926,
+   "official_lo95": 0.6487923934015172,
+   "official_hi95": 0.7398213831944621,
+   "max_abs_diff": 1.1102230246251565e-16
+  },
+  "A-25-wi-M7": {
+   "point": 0.6642126789366052,
+   "lo95": 0.6158867234312669,
+   "hi95": 0.7103086858844079,
+   "official_point": 0.6642126789366052,
+   "official_lo95": 0.6158867234312669,
+   "official_hi95": 0.7103086858844079,
+   "max_abs_diff": 0.0
+  },
+  "A-25-wi-M7mM4": {
+   "point": -0.03149284253578732,
+   "lo95": -0.07749369823946557,
+   "hi95": 0.012897352514860192,
+   "official_point": -0.0314928425357874,
+   "official_lo95": -0.0774936982394656,
+   "official_hi95": 0.0128973525148601,
+   "max_abs_diff": 9.194034422677078e-17
+  }
+ },
+ "anchors_max_abs_diff": 1.1102230246251565e-16,
+ "anchors_reproduced_le_1e-9": true,
+ "leak_check": {
+  "done": true,
+  "perm": {
+   "value": 0.3,
+   "lo95": 0.1652153968887116,
+   "hi95": 0.4337554406106099,
+   "task_lo95": 0.16923076923076924,
+   "task_hi95": 0.4661779448621553,
+   "n_pairs": 170,
+   "n_scenes": 30,
+   "n_tasks": 7
+  },
+  "true_same_subset": {
+   "value": 0.7058823529411765,
+   "lo95": 0.5555555555555556,
+   "hi95": 0.8333333333333334,
+   "task_lo95": 0.5,
+   "task_hi95": 0.8660135703766041,
+   "n_pairs": 170,
+   "n_scenes": 30,
+   "n_tasks": 7
+  },
+  "train_f0_n_calls_by_true_outcome": {
+   "success": {
+    "episodes": 1332,
+    "n_calls_min": 15,
+    "n_calls_median": 25.0,
+    "n_calls_max": 50
+   },
+   "failure": {
+    "episodes": 588,
+    "n_calls_min": 50,
+    "n_calls_median": 50.0,
+    "n_calls_max": 50
+   }
+  },
+  "labels": {
+   "fold": 0,
+   "seed": 0,
+   "labels": "within-task permutation, train and validation separately, default_rng([20261220, fold, seed]) (comp.v4_train.fit_labels_v4)",
+   "train": [
+    {
+     "task": 0,
+     "episodes": 192,
+     "failures_true": 19,
+     "failures_perm": 19,
+     "changed": 34
+    },
+    {
+     "task": 1,
+     "episodes": 192,
+     "failures_true": 10,
+     "failures_perm": 10,
+     "changed": 20
+    },
+    {
+     "task": 2,
+     "episodes": 192,
+     "failures_true": 61,
+     "failures_perm": 61,
+     "changed": 92
+    },
+    {
+     "task": 3,
+     "episodes": 192,
+     "failures_true": 115,
+     "failures_perm": 115,
+     "changed": 86
+    },
+    {
+     "task": 4,
+     "episodes": 192,
+     "failures_true": 48,
+     "failures_perm": 48,
+     "changed": 80
+    },
+    {
+     "task": 5,
+     "episodes": 192,
+     "failures_true": 116,
+     "failures_perm": 116,
+     "changed": 100
+    },
+    {
+     "task": 6,
+     "episodes": 192,
+     "failures_true": 26,
+     "failures_perm": 26,
+     "changed": 44
+    },
+    {
+     "task": 7,
+     "episodes": 192,
+     "failures_true": 81,
+     "failures_perm": 81,
+     "changed": 84
+    },
+    {
+     "task": 8,
+     "episodes": 192,
+     "failures_true": 98,
+     "failures_perm": 98,
+     "changed": 100
+    },
+    {
+     "task": 9,
+     "episodes": 192,
+     "failures_true": 14,
+     "failures_perm": 14,
+     "changed": 28
+    }
+   ],
+   "validation_scenes": [
+    {
+     "task": 0,
+     "episodes": 48,
+     "failures_true": 2,
+     "failures_perm": 2,
+     "changed": 4
+    },
+    {
+     "task": 1,
+     "episodes": 48,
+     "failures_true": 1,
+     "failures_perm": 1,
+     "changed": 2
+    },
+    {
+     "task": 2,
+     "episodes": 48,
+     "failures_true": 17,
+     "failures_perm": 17,
+     "changed": 18
+    },
+    {
+     "task": 3,
+     "episodes": 48,
+     "failures_true": 15,
+     "failures_perm": 15,
+     "changed": 22
+    },
+    {
+     "task": 4,
+     "episodes": 48,
+     "failures_true": 34,
+     "failures_perm": 34,
+     "changed": 16
+    },
+    {
+     "task": 5,
+     "episodes": 48,
+     "failures_true": 27,
+     "failures_perm": 27,
+     "changed": 24
+    },
+    {
+     "task": 6,
+     "episodes": 48,
+     "failures_true": 6,
+     "failures_perm": 6,
+     "changed": 12
+    },
+    {
+     "task": 7,
+     "episodes": 48,
+     "failures_true": 23,
+     "failures_perm": 23,
+     "changed": 24
+    },
+    {
+     "task": 8,
+     "episodes": 48,
+     "failures_true": 29,
+     "failures_perm": 29,
+     "changed": 24
+    },
+    {
+     "task": 9,
+     "episodes": 48,
+     "failures_true": 14,
+     "failures_perm": 14,
+     "changed": 20
+    }
+   ],
+   "reap_train": {
+    "episodes": 1920,
+    "calls": 45831,
+    "failures_perm": 588,
+    "failures_true": 588
+   },
+   "reap_calibration": {
+    "episodes": 153,
+    "calls": 3702,
+    "failures_perm": 0,
+    "failures_true": 48
+   },
+   "reap_validation": {
+    "episodes": 240,
+    "calls": 5728,
+    "failures_perm": 81,
+    "failures_true": 71
+   },
+   "test_rows_relabelled": 0
+  }
+ },
+ "fits_finished": 15,
+ "selected_step_matches_history": true
+}

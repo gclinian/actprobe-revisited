@@ -1,0 +1,151 @@
+# E2：外部的 Multimodal Failure Detector（ReAP，官方程式的改寫）
+
+## 0. 狀態
+
+- **探索性（exploratory）。** E2 是第四階段（V4）的追加實驗，在看過 Mid（c = 25）的結果之後才提出，重用同一批 rollout，只做 c = 25。設定寫在 [`PLAN_1223_V4.md`](../../plan/PLAN_1223_V4.md) 第 2、4.2、4.3 節；ReAP 改寫的操作定義寫在 [`external_method.md`](external_method.md) 第 8 節，在試跑之前（14:43，commit `4d1f30b`）、也在任何 test 分數之前寫定。先前各階段的結果、文件與判讀都不因 E2 而改變。
+- **這是官方程式的改寫（adaptation of the official code），不是原樣重跑，也不是重作。** 模型、兩階段的訓練目標、訓練迴圈、checkpoint 選擇與 calibration 都是官方程式本身（https://github.com/jerryliujy/ReAP ，commit `8cabd01d2babab61787b251cc9f80768d4e1879e`，MIT；沒有複製進這個 repo，也沒有修改其中任何檔案）。與原方法的差異全部列在第 6 節。
+- **只能比較整套方法。** ReAP 內部沒有不含影像的對照，所以它與 M4 的差額不能歸因於影像（Vision）；它與 M7 的差額也不能歸因於任何單一因素。依 PLAN 第 4.3 節，E2 沒有主要量，不與 E1 合併下結論。
+- 寫定時間：2026-12-19 23:44（台北時間）。全部 15 個 fold × seed 的訓練在 23:17 完成，外洩檢查的訓練在 23:24 完成，都早於 12/21 06:00 的期限；test 分數在 23:27 之後才計算。
+
+## 1. 結果
+
+ReAP 的同場景 AUROC 是 71.1 [66.8, 75.1]，高於 0.5。ReAP − M4 是 +1.6 [−2.6, +5.6]，無法區分；ReAP − M7 是 +4.7 [+0.3, +9.2]，高於 0。數字是 AUROC × 100（points），方括號是 95% 區間；c = 25，同一組 815 對（151 個場景、10 個任務），3 個 training seed 的平均。
+
+| id | 量 | points [95% 區間] | 讀法（PLAN 第 2 節） |
+|---|---|---|---|
+| `V4-E2-REAP` | ReAP 的同場景 AUROC（seed 0、1、2 平均） | 71.1 [66.8, 75.1] | 高於 0.5 |
+| `V4-E2-REAPmM4` | ReAP − M4（整套方法的比較） | +1.6 [−2.6, +5.6] | 無法區分 |
+| `V4-E2-REAPmM7` | ReAP − M7（整套方法的比較） | +4.7 [+0.3, +9.2] | 高於 0 |
+| `V4-E2-REF-M4` | M4（既有的 OOF 分數，對照 `A-25-wi-M4`） | 69.6 [64.9, 74.0] | 高於 0.5 |
+| `V4-E2-REF-M7` | M7（既有的 OOF 分數，對照 `A-25-wi-M7`） | 66.4 [61.6, 71.0] | 高於 0.5 |
+| `V4-E2-REAP-S0` | ReAP，只用 seed 0（描述） | 70.9 [65.4, 75.9] | 高於 0.5 |
+| `V4-E2-REAP-S1` | ReAP，只用 seed 1（描述） | 72.0 [67.2, 76.7] | 高於 0.5 |
+| `V4-E2-REAP-S2` | ReAP，只用 seed 2（描述） | 70.4 [65.0, 75.4] | 高於 0.5 |
+| `V4-E2-PERM-F0S0` | 外洩檢查：任務內置換標籤重訓的 ReAP（fold 0、seed 0；fold 0 的 170 對） | 30.0 [16.5, 43.4] | 低於 0.5（只作描述，第 4 節） |
+| `V4-E2-TRUE-F0S0` | 同一個 170 對上，真實標籤的 ReAP（fold 0、seed 0） | 70.6 [55.6, 83.3] | 高於 0.5（只作描述） |
+
+- 來源：[`audit/results/final_1223_v4/e2/table_e2.csv`](../../../audit/results/final_1223_v4/e2/table_e2.csv)（欄位與 `audit/results/final_1223_v3/main_table.csv` 相同，id 都以 `V4-E2-` 開頭）；逐對的值在 `by_pair.csv.gz`（欄 `ReAP.s0..s2`、`M4.s0..s2`、`M7.s0..s2`）與 `perm/by_pair_f0.csv.gz`。points 由未進位的值進位一次。
+- 區間：`comp.pairs.boot_weights()`，在各任務內以場景為單位重抽 2,000 次（seed 20261118，[init]），95% percentile。差值在同一組配對、同一組重抽上逐次計算。
+- 每對的值：失敗端的 episode 分數 > 成功端 + 1e-6 計 1，|差| ≤ 1e-6 計 0.5，其餘計 0；每個 seed 分別計算，先對 seed 平均，再對配對平均。M4、M7 用既有的 OOF 分數 `comp.v3.oof('M4' | 'M7', 25)`，也是 3 個 seed 的平均。
+- 補充（不是事先指定的區間，只列出）：以任務為單位重抽（[task]）時，ReAP − M7 的區間是 [+0.8, +9.7]，ReAP − M4 是 [−3.4, +7.9]（`estimates.csv` 的 `task_lo95`、`task_hi95`）。
+
+## 2. 讀法
+
+只用 PLAN 第 2 節的用詞：
+
+- ReAP 的同場景 AUROC **高於** 0.5。
+- ReAP 與 M4 **無法區分**。
+- ReAP **高於** M7：區間下界 +0.3 points 高於 0。
+
+可以說與不能說的話：
+
+- 在同任務、同初始場景、同一個觀察時間（c = 25）下，這個改寫的 ReAP 整套方法的排序表現高於 M7；與只讀動作與本體狀態的 M4 無法區分。
+- 這是整套方法之間的比較。ReAP 與 M7 的差別不只是怎麼整合影像：影像編碼器（DINOv2-L 的逐 patch token 對 DINOv3 ViT-B/16 的 CLS 與 patch-mean）、讀取的欄位（ReAP 讀兩個鏡頭的畫面與當次 chunk 的前 10 步，不讀本體狀態、任務編號，也沒有跨呼叫的記憶；M7 是讀整段序列的 LSTM）、訓練目標（ReAP 用含 episode 長度的 progress 目標與 class-balanced BCE，M7 用 BCE）、選模（官方的 validation bTWA 對 validation BCE）都不同。所以 ReAP − M7 高於 0 **不能**歸因於「更好地整合影像」，也不能歸因於其中任何一項。
+- ReAP 沒有不含影像的內部對照，ReAP − M4 的差額（無法區分）不能用來說明影像有沒有額外效益。
+- 不能寫「Vision 無用」；ReAP 與 M4 無法區分，也不能寫成「相同」。
+- 這三個量都沒有做多重比較的校正；ReAP − M7 的下界只比 0 高 0.3 points。
+- V3 的答案（自然輸入的 M7 − M4 沒有確立）是 LSTM 在 BCE 之下的結論，E2 不更動它。E2 的結果與 E1 並列，不合併。
+
+## 3. 跑了什麼、在哪裡、多久
+
+- **定義**：完全依 `external_method.md` 第 8 節（沒有任何更動）。每次 Policy 呼叫一個樣本，只用前 25 次呼叫；兩個 stage 各 10,000 步，有效 batch 64，官方的超參數；每 2,000 步依官方的 validation bTWA 選 checkpoint；E2 的 episode 分數是 stage-2 predictor 的 sigmoid 在 call 0..24 的 running max。
+- **訓練**：5 折 × 3 個 training seed（0、1、2），共 15 次，每次都完成兩個 stage（`fits.csv` 的 `finished`）。fold 0、seed 0 就是試跑（`external_method.md` 第 9 節）；其餘 14 次在 16:39 開始，以 tmux 依序取工作（先做 seed 0 的四折，再做 seed 1、2）。
+- **機器**（`fits.csv` 的 `server`、`gpu` 欄，GPU 型號由訓練程式自己記錄）：
+
+| server | GPU | 次數 | 每次（兩個 stage 合計） | (fold, seed) |
+|---|---|---|---|---|
+| A | RTX 5090 | 6 | 3,314–3,579 s | (2,0)、(4,0)、(2,1)、(4,1)、(1,2)、(3,2) |
+| C | RTX 4090（與他人的工作共用） | 4 | 5,906–6,069 s | (3,0)、(1,1)、(0,2)、(4,2) |
+| D | RTX 4090 | 5 | 4,799–4,887 s | (0,0)（試跑）、(1,0)、(0,1)、(3,1)、(2,2) |
+
+- 合計 68,890 s（約 19.1 GPU 小時）。每次都用一張 GPU、`CUDA_VISIBLE_DEVICES=0`、`nice -n 10`；沒有用 RTX 3090（保留給 E1）與被排除的那張 GPU。server A、C、D 各只有一張 GPU；第一批工作與外洩檢查、評分啟動後都以 nvidia-smi 確認行程在那張 GPU 上。
+- **選出的 checkpoint**（`fits.csv` 的 `selected_step`；與 validation 紀錄中 bTWA 最高的一步一致）：detector 是 2,000 步 5 次、4,000 步 2 次、6,000 步 3 次、8,000 步 4 次、10,000 步 1 次；predictor 是 2,000 步 4 次、4,000 步 1 次、6,000 步 2 次、8,000 步 2 次、10,000 步 6 次。每一次的 5 個 validation 值都在 `fits.csv`。
+- **Test 評分**：全部訓練（包括外洩檢查）完成之後，23:27 開始。folds 0–2 在 server A（RTX 5090）上，每個 fold × seed 58–59 s；folds 3–4 與外洩檢查在 server D（RTX 4090）上，每個 82–83 s（`scores/timing.jsonl`、`perm/timing.jsonl`）。之後在 CPU 上執行 `v4_reap_eval.py`。
+- **磁碟**：E2 的寫入區最多約 38 GB（上限 60 GB）。全部完成後刪除了 21.5 GB 的畫面快取與其他快取（`$COMP_WORK/v4/e2/cache`）；模型、官方程式與 DINOv2-L 留在 server 上（約 16 GB）。
+
+## 4. 檢查（[`checks.md`](../../../audit/results/final_1223_v4/e2/checks.md)、`checks.json`）
+
+| 檢查 | 結果 |
+|---|---|
+| Test 場景不參與訓練、checkpoint 選擇與 calibration | 通過。五折的 train、calibration、validation 切分檔都沒有該折 test fold 的 episode 或場景；train、test 與 `rq3_data.make_split` 相同；calibration 只含成功的 episode。訓練時轉接程式與官方程式另有斷言（`external_method.md` 第 9.3 節），15 次訓練的兩個 stage 都完成（`final.pt` 存在；佇列執行的 14 次 return code 都是 0）。 |
+| 推論只用當次呼叫的畫面與當次計畫的動作 | 由程式碼確認（`external_method.md` 第 9.3 節）；評分程式斷言樣本中沒有未來畫面。 |
+| 815 對都有分數 | 通過：815 對、151 個場景、10 個任務都有 3 個 seed 的分數，沒有缺少的配對，所以不需要在子集上重算 M4、M7。 |
+| M4、M7 的既有數字重現 | 通過：`A-25-wi-M4`、`A-25-wi-M7`、`A-25-wi-M7mM4` 的點估計與區間上下界最大差 1.11e-16（門檻 1e-9）。 |
+| 外洩檢查（PLAN 第 4.3 節；fold 0、seed 0，任務內置換標籤，只作描述） | 已做，見下。 |
+
+**外洩檢查。** 依 16:43 寫進 PLAN 第 8 節的做法（早於任何 test 分數）：fold 0、seed 0 的標籤在 train 與 validation 各自於任務內打亂（`comp.v4_train.fit_labels_v4(d, sp, 'perm', 0)`，與 E1 第 3.5 節相同），其餘與第 8 節完全相同，重新訓練兩個 stage（server D 的 RTX 4090，22:05–23:24，4,778 s），再用真實標籤在 fold 0 的 test 場景上評估。只能用 815 對中場景屬於 fold 0 的 170 對（30 個場景、7 個任務）。
+
+- 置換標籤的 ReAP 是 30.0 [16.5, 43.4]，**低於** 0.5；同一組 170 對上，真實標籤的 ReAP（fold 0、seed 0）是 70.6 [55.6, 83.3]，高於 0.5（`V4-E2-PERM-F0S0`、`V4-E2-TRUE-F0S0`）。
+- 沒有出現「置換標籤之後仍高於 0.5」的情形，所以這項檢查**沒有看到 test 成敗經由流程外洩、使分數偏高的跡象**。
+- 但置換標籤的模型**也不在隨機水準**，而是低於 0.5。一個可能的原因（**沒有檢驗**）：官方的訓練目標用真正的 episode 長度，而長度沒有被置換。fold 0 的 train 中，588 筆失敗的 episode 都跑到 50 次呼叫，1,332 筆成功的 episode 的呼叫數中位數是 25（15–50；`checks.json` 的 `train_f0_n_calls_by_true_outcome`）。置換後被標為失敗的真成功 episode，第 k 次呼叫的目標是 k / (n_calls − 1)，比真失敗 episode 的 k / 49 大，所以「看起來像成功」的畫面會學到較高的風險，方向與這個結果一致。
+- 這也表示：真實標籤的 ReAP 的訓練目標除了成敗，還帶有 episode 長度的資訊；這是官方訓練目標的一部分（PLAN 第 4.2 節允許「最終成敗與 episode 的長度」），所以包含在整套方法的比較之中。
+- 這項檢查只有一折、一個 seed、一次置換；區間只反映場景的重抽，不含置換本身與訓練的變異。
+
+## 5. 限制
+
+- 整套方法的比較（第 2 節）：ReAP 與 M4、M7 在編碼器、欄位、架構、訓練目標與選模上都不同，差額不能歸因於影像或任何單一因素。
+- 改寫：取樣密度只有原方法的十分之一（每次 Policy 呼叫一個樣本），只用前 25 次呼叫，畫面是未壓縮的重現畫面而不是 mp4；這些對 ReAP 表現的影響無法事先知道，也沒有另外量測。
+- Stage 1 的 detector 有過度擬合的跡象：15 次訓練中，detector 的 validation 損失在 10,000 步都高於 2,000 步，其中 14 次在 2,000 步最低（例如試跑從 0.643 升到 1.482；`fits.csv` 的 `val_loss_*`）。官方的 bTWA 選模在不同 run 選了不同的步數（第 3 節）。這只是描述；依規則不因此更改任何設定。
+- 訓練用了兩種 GPU（RTX 4090 與 RTX 5090），test 評分也有 9 個 fold × seed 在與訓練不同型號的 GPU 上執行：folds 0–2 在 RTX 5090 上評分，其中 (0,0)、(0,1)、(0,2)、(1,0)、(1,1)、(2,2) 在 RTX 4090 上訓練；folds 3–4 在 RTX 4090 上評分，其中 (3,2)、(4,0)、(4,1) 在 RTX 5090 上訓練。PLAN 第 2 節「同一型號的 GPU」的規定是針對 LSTM 的訓練；E2 的數值可能因裝置而有小差異，沒有量測。
+- 軟體版本與官方指定的不同（Python 3.12、torch 2.10.0、transformers 5.22.2 對 3.11、2.7.0、4.57.3）。
+- M4、M7 用的是既有的 OOF 分數（RTX 3090 上訓練）；ReAP 的 3 個 seed 與 M4、M7 的 3 個 seed 沒有對應關係，各自平均。
+- 外洩檢查的限制見第 4 節；它不是 E1 那種有正式條件的置換控制，只作描述。
+
+## 6. 與原方法的差異（全部屬於「官方程式的改寫」；`external_method.md` 第 8.10 節）
+
+1. 每次 Policy 呼叫一個樣本（每 10 個 env step），不是每個 env step；只有前 25 次呼叫。動作是當次 chunk 實際執行的前 10 步（H = 10），未來的觀察是下一次呼叫的畫面。
+2. 畫面來自我們重現的未壓縮畫面（先用官方的 `_resize_pad` 存成 224 × 224 的快取；官方前處理之後與原畫面逐位元相同），資料由我們的 `AdapterDataModule` 送進官方程式，取代官方的 LeRobot loader。
+3. 第 24 次呼叫而 episode 更長時沒有未來畫面，不進入 predictor 的訓練。
+4. 動作正規化的 q01／q99 由該折 train 的動作計算。
+5. Calibration（只含成功的 episode）與選模用的 validation，由該折的 validation 場景各取一半；train 與 M4、M7 相同。
+6. Stage 2 的 observation latent 每次 run 先算一次再用（數學上等同）。
+7. micro-batch 64 × 1 取代 4 × 16（每步同樣的 64 個樣本、同樣的平均損失）。
+8. 軟體版本與官方指定的不同。
+9. 分數是 predictor 的原始風險分數在 call 0..24 的 running max，不是官方以門檻與 OR 規則得到的警報。
+
+## 7. 偏離紀錄
+
+1. **GPU 狀態表與連續的工作**：每個 tmux 工作佇列啟動前（16:38）、外洩檢查的訓練之前（22:04）與 test 評分之前（23:27）都執行了 `gpu_status.sh`；佇列在同一張 GPU 上接著啟動下一個 fold × seed 時，沒有每次重新執行狀態表。每一次 run 的 GPU 型號都由訓練程式記錄在 `fits.csv`。
+2. **外洩檢查的程式**：`v4_reap_perm.py` 是在全量訓練開始之後（16:43）新增的檔案，寫定與 commit（`a022cb2`）都早於任何 test 分數；它在執行時替換資料夾、run 資料夾與成敗陣列，沒有修改既有的轉接程式。它與全量訓練同時進行，所有 test 分數都等它也完成之後才計算。
+3. **評估程式**：`v4_reap_eval.py` 先在合成的分數檔上測試（已刪除），commit 在任何 test 分數之前（`a1583c1`）。第一次正式執行之後修了兩處（`fd21b41`：`fits.csv` 的 server 欄沒有解析到、外洩檢查的 run 列進 `fits.csv`、保留已刪除快取索引的 sha256；`36f54ed`：在 `checks.json` 記錄 fold 0 train 依真實成敗的 episode 長度）。重跑後 `table_e2.csv` 與 `by_pair.csv.gz` 與第一次逐位元相同。
+4. **取回結果檔**：`complementarity/tools/fetch_v4.sh`（E1 建立，原樣使用）不取回 `.jsonl`；三個時間紀錄（`pilot/stage_timing_f0_s0.jsonl`、`scores/timing.jsonl`、`perm/timing.jsonl`）另外用 scp 複製。
+5. **觀察進度時看到 validation 數值**：監看訓練進度時，log 的最後一行有時是 validation 的 bTWA；這些數值沒有用在任何決定上，選模由官方程式自動完成。
+6. 試跑階段的偏離（socket 路徑的修正 `99fa758`、smoke test、benchmark、手寫的評分時間列、未量測的 GPU 速度、軟體版本）見 `external_method.md` 第 9 節與 commit `7ca2e3f`。
+
+## 8. 重跑
+
+Server 上（mirror 目錄；`source complementarity/env.sh`；官方程式在 `$COMP_WORK/v4/e2/reap/src`，DINOv2-L 在 `$COMP_WORK/v4/e2/reap/dinov2-large`）：
+
+```bash
+# 一次性（畫面快取已刪除，重跑前先重建）
+nice -n 10 $COMP_PY -B complementarity/scripts/v4_reap_data.py frames
+nice -n 10 $COMP_PY -B complementarity/scripts/v4_reap_data.py splits
+nice -n 10 $COMP_PY -B complementarity/scripts/v4_reap_data.py selftest
+# 每個 fold F、seed S（先執行本機的 bash complementarity/tools/gpu_status.sh 8000 選 GPU）
+export CUDA_VISIBLE_DEVICES=<i>
+nice -n 10 $COMP_PY -B complementarity/scripts/v4_reap_train.py --fold F --seed S --stage all
+# 外洩檢查
+nice -n 10 $COMP_PY -B complementarity/scripts/v4_reap_perm.py train --fold 0 --seed 0
+# 全部訓練完成之後才評分
+nice -n 10 $COMP_PY -B complementarity/scripts/v4_reap_score.py --fold F --seed S --split test --allow-test
+nice -n 10 $COMP_PY -B complementarity/scripts/v4_reap_perm.py score --fold 0 --seed 0
+# 評估（只用 CPU）
+CUDA_VISIBLE_DEVICES="" nice -n 10 $COMP_PY -B complementarity/scripts/v4_reap_eval.py
+```
+
+本機：`bash complementarity/tools/fetch_v4.sh e2`，再另外複製三個 `.jsonl`。從已存的 `by_pair.csv.gz` 重算 AUROC 與差值只需要 `comp.pairs.boot_weights()`（第 1 節）。
+
+## 9. 檔案（`audit/results/final_1223_v4/e2/`）
+
+| 檔案 | 內容 |
+|---|---|
+| `table_e2.csv` | 結果表（第 1 節） |
+| `estimates.csv` | 同上的值，另含 [task] 重抽的區間 |
+| `oof_scores.csv.gz` | 每筆 episode（列號 `row`）、每個 seed 的 OOF episode 分數 |
+| `by_pair.csv.gz` | 815 對：pair_id、場景、任務、test fold、兩端的列號、ReAP 與 M4、M7 每個 seed 的配對值 |
+| `fits.csv` | 每個 fold × seed × stage（與外洩檢查）：步數、選出的步數、5 次 validation 的 bTWA、損失與門檻做法、時間、GPU 型號、server |
+| `checks.md`、`checks.json` | 檢查（第 4 節） |
+| `manifest.json` | 官方程式的網址與 commit、編碼器版本、環境版本、輸入檔雜湊、設定、偏離 |
+| `scores/` | 每個 fold × seed 的 test 分數（`score_c25` 是 E2 的分數；`detector_c25` 是 stage-1 detector 的分數，不是 E2 的分數）與時間 |
+| `perm/` | 外洩檢查：置換後的標籤摘要、test 分數、170 對的配對值與時間 |
+| `pilot/`、`data/` | 試跑的時間與 validation 紀錄、切分摘要與 selftest |
