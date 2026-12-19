@@ -21,7 +21,8 @@ which is not modified. Rounding once, half to even, from the unrounded value (th
 Counts in v4_table.csv are written as "815.0" (pandas floats); they are accepted only when integral.
 
 The comment on the first line of each id gives the quantity, unit, status and the FORMAL reading of v4_table.csv
-(e.g. "not judged (label-permutation control, ...)"), so that a writer sees the formal status next to the value.
+(e.g. "not judged (label-permutation control, ...)"), followed by the status phrase of the note column ("formal:
+interpretable", "descriptive", "listed only", ...), so that a writer sees the formal status next to the value.
 
 --check: (1) the file on disk equals what the generator writes now (from the table's current sha256);
 (2) every macro is re-derived on a second code path (positional csv.reader, '%.nf' formatting, its own unit
@@ -69,6 +70,22 @@ def count_text(raw: str):
     return base.thousands(int(d))
 
 
+# Formal-status phrases that v4_summary.py writes into the note column; the first one found is repeated in the
+# comment, so that a writer sees, e.g., "listed only" next to an interval word of a row that is not read.
+STATUS_TAGS = ("formal status: interpretable", "descriptive (no permutation control)",
+               "listed only (reading table not applied)", "listed only (Bernoulli diagnosis",
+               "control of section 3.5; the interval word describes the control")
+
+
+def status_tag(note: str) -> str:
+    for t in STATUS_TAGS:
+        if t in note:
+            shown = {"formal status: interpretable": "interpretable",
+                     "listed only (Bernoulli diagnosis": "listed only (Bernoulli diagnosis only when (a) fails)"}
+            return "; formal: " + shown.get(t, t)
+    return ""
+
+
 def entries() -> list:
     """[(id, kind, raw fields, comment)] for every row of v4_table.csv."""
     out = []
@@ -78,7 +95,7 @@ def entries() -> list:
         rd = r["reading"] or "no reading"
         out.append((r["id"], kind, dict(v=r["value"], lo=r["lo95"], hi=r["hi95"], np=r["n_pairs"],
                                         ns=r["n_scenes"], nt=r["n_tasks"]),
-                    f"{r['quantity']} [{r['unit']}; {r['status']}; reading: {rd}]"))
+                    f"{r['quantity']} [{r['unit']}; {r['status']}; reading: {rd}{status_tag(r['note'])}]"))
     ids = [e[0] for e in out]
     assert len(ids) == len(set(ids)), "duplicate id"
     return out

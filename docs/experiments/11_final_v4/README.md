@@ -6,7 +6,7 @@
 
 | 文件 | 內容 | 狀態 |
 |---|---|---|
-| [`exp1_ranking.md`](exp1_ranking.md) | E1：在 BCE 之外加入同起點的 Pairwise Ranking Loss（Hybrid）。結果、檢查（C1–C5）、置換標籤的控制、內部對照（SS-c、ST-c）、判讀、偏離紀錄、重跑指令、給組員的人工核對；第 11 節是查核後的修正 | 完成並通過兩份獨立查核。主要量 I 與 G(Hybrid)、Δ7 依事先寫定的規則「暫不判定」（置換標籤的控制沒有通過差值條件） |
+| [`exp1_ranking.md`](exp1_ranking.md) | E1：在 BCE 之外加入同起點的 Pairwise Ranking Loss（Hybrid）。結果、檢查（C1–C5）、置換標籤的控制、內部對照（SS-c、ST-c）、判讀、偏離紀錄、重跑指令、給組員的人工核對；第 11 節是查核後的修正 | 完成並通過兩份獨立查核。主要量 I 與 G(Hybrid)、Δ7 依事先寫定的規則「暫不判定」（置換標籤的控制：G(Hybrid) 與 I 未通過差值條件 (b)、(c)；Δ7 未通過 M7 本身變化的條件 (d)） |
 | [`external_method.md`](external_method.md) | E2：外部方法（Foresight、ReAP）的可行性紀錄、ReAP 的改寫原則與試跑 | E2 進行中（由 E2 的 agent 負責） |
 | `exp2.md` | E2 的實驗文件 | 由 E2 的 agent 產生中，尚未存在 |
 
