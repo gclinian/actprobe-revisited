@@ -376,7 +376,7 @@
 | [`v4_e1_code.md`](05_audit/v4_e1_code.md) | E1 程式與流程的逐行查核、自己的重算、突變測試、在正常的 GPU 上重訓 8 個既有模型 | 通過 |
 | [`v4_e1_timing_gpu.md`](05_audit/v4_e1_timing_gpu.md) | E1 計時那 12 次訓練的 GPU 核對（重訓後與存檔逐位元相同） | 通過；主流程自己做，沒有另一個 agent 覆核 |
 | [`v4_e2.md`](05_audit/v4_e2.md) | E2 的獨立重算、切分、獨立的推論路徑重新評分、程式查核 | 通過；3 個 minor、1 個 nit 已依 `exp2.md` 第 5–7 節處理 |
-| [`v4_final.md`](05_audit/v4_final.md) | 報告與海報換成三段講法之後的總檢查 | 不通過：1 個 major（頂層 README 對暫不判定的 I 用了效果動詞）、2 個 minor、2 個 nit；處理方式見 [`summary.md`](../../audit/results/final_1223_v4/summary.md)「查核後的修正」 |
+| [`v4_final.md`](05_audit/v4_final.md) | 報告與海報換成三段講法之後的總檢查 | 第 1 輪不通過：1 個 major（頂層 README 對暫不判定的 I 用了效果動詞）、2 個 minor、2 個 nit；修正後第 2 輪通過（commit `4613e5d`；筆記第 10 節），沒有 blocker 或 major。處理方式見 [`summary.md`](../../audit/results/final_1223_v4/summary.md)「查核後的修正」 |
 
 重跑方式見 [`../../complementarity/README.md`](../../complementarity/README.md)〈Phase 4 (V4, exploratory)〉、`exp1_ranking.md` 第 10 節與 `exp2.md` 第 8 節。
 

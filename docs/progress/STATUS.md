@@ -5,7 +5,7 @@
 
 第四階段（V4，12/19 起，訓練目標與模型架構的兩項追加實驗）：計畫 [`../plan/PLAN_1223_V4.md`](../plan/PLAN_1223_V4.md)。
 
-最後更新：2026-12-20 00:56
+最後更新：2026-12-20 01:00
 
 | 編號 | 工作 | 狀態 | 結果文件 |
 |---|---|---|---|
@@ -39,7 +39,7 @@
 | Z1 | E1：BCE 加同起點 Ranking Loss（c = 25；M4、M6、M7；同任務對照；置換標籤） | 完成，兩份獨立查核通過。主要量 I = +1.0 [−2.8, +5.2]，依事先寫定的規則「暫不判定」（置換標籤的差值條件未成立） | [`exp1_ranking.md`](../experiments/11_final_v4/exp1_ranking.md)、`audit/results/final_1223_v4/e1/` |
 | Z2 | E2：外部方法（ReAP 限時試跑；不可行則做備案 Gated Fusion） | 完成，獨立查核通過。依計畫第 4.2 節選定 ReAP（官方程式的改寫，5 折 × 3 個 seed）；ReAP − M4 = +1.6 [−2.6, +5.6]，無法區分；ReAP − M7 = +4.7 [+0.3, +9.2]，高於 0；只能比較整套方法，差額不能歸因於影像或任何單一因素。備案沒有做。外洩檢查（只作描述）低於 50，事後的 episode 長度描述沒有支持也沒有排除那個解釋，原因未知 | [`exp2.md`](../experiments/11_final_v4/exp2.md)、[`external_method.md`](../experiments/11_final_v4/external_method.md)、`audit/results/final_1223_v4/e2/` |
 | Z3 | V4 整合：正式結果表、主圖、繁中摘要 | 完成。正式結果表 62 個 id；主圖 `fig_v4_e1` 與報告附錄 J 的 `fig_v4_added`；繁中摘要列出已完成、暫不判定、只作描述與未完成的項目（摘要中的 96 個數字以程式與正式結果表比對，全部相同） | [`summary.md`](../../audit/results/final_1223_v4/summary.md)、[`v4_table.csv`](../../audit/results/final_1223_v4/v4_table.csv)、`audit/results/final_1223_v4/figures/` |
-| Z4 | 報告與海報依 V4 的三段講法更新 | 完成。報告 29 頁、正文到第 7 頁；海報 A0 一頁；草稿經兩輪查核（數字與規則、讀法與比例、版面）後取代 `main.tex` 與 `poster.tex`；V3 的 PDF 存在 `docs/archive/`。換版之後的總檢查 [`v4_final.md`](../experiments/05_audit/v4_final.md) 找到 1 個 major（頂層 README 的措辭）、2 個 minor、2 個 nit，已處理（見 `summary.md`「查核後的修正」）；三段的比例只算正文時 Stage 3 比 Stage 2 長，由組員決定是否接受 | [`docs/report.pdf`](../report.pdf)、[`docs/poster.pdf`](../poster.pdf)、[`docs/archive/`](../archive/README.md) |
+| Z4 | 報告與海報依 V4 的三段講法更新 | 完成。報告 29 頁、正文到第 7 頁；海報 A0 一頁；草稿經兩輪查核（數字與規則、讀法與比例、版面）後取代 `main.tex` 與 `poster.tex`；V3 的 PDF 存在 `docs/archive/`。換版之後的總檢查 [`v4_final.md`](../experiments/05_audit/v4_final.md) 第 1 輪找到 1 個 major（頂層 README 的措辭）、2 個 minor、2 個 nit，修正後第 2 輪通過（見 `summary.md`「查核後的修正」與筆記第 10 節）；三段的比例只算正文時 Stage 3 比 Stage 2 長，由組員決定是否接受 | [`docs/report.pdf`](../report.pdf)、[`docs/poster.pdf`](../poster.pdf)、[`docs/archive/`](../archive/README.md) |
 
 ## 紀錄
 
@@ -262,3 +262,4 @@
   - minor：`external_method.md` 引用 ReAP README 時保留了指向 `LICENSE` 的相對連結，本 repo 沒有這個檔案；改指向官方 repository 在固定 commit 的 LICENSE。
   - nit：海報 Status and limits 的寫法改成「plan of 19 Dec 2026 and its dated additions, before any of their test numbers」，與報告一致；海報重建，只有這個區塊改變。
   - nit（`v4_report_numbers.py --check` 把註解中的呼叫算進去）：不成立。`main.tex` 的註解行裡沒有 V4 巨集呼叫；查核者的程式在每行第一個 `%` 截斷，連跳脫的 `\%`（「95\,\%」）也截掉，所以少算了 9 個呼叫、6 個 id。120 個呼叫、62 個 id 是對的，程式不改。
+- 2026-12-20 01:00：**換版之後的總檢查第 2 輪通過**（[`v4_final.md`](../experiments/05_audit/v4_final.md) 第 10 節，查核對象 commit `4613e5d`）：沒有 blocker 或 major。`docs/experiments/README.md` 與 `11_final_v4/README.md` 中這份筆記的結果已更新為「第 2 輪通過」。第四階段由 agent 負責的工作到此完成；留給組員的事項見上一則紀錄與 [`summary.md`](../../audit/results/final_1223_v4/summary.md) 第 6 節（三項人工核對、三段比例是否接受、排練與交件）。

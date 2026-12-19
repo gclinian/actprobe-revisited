@@ -29,7 +29,7 @@
 - 兩份的 minor 與 nit 已依 `exp1_ranking.md` 第 11 節處理（文件修正、三項新增的單元測試）；結果數字沒有改變。
 - [`v4_e1_timing_gpu.md`](../05_audit/v4_e1_timing_gpu.md)：E1 計時那 12 次訓練在 index 1 上重訓，與存檔逐位元相同（主流程執行，沒有另一個 agent 覆核）。
 - [`v4_e2.md`](../05_audit/v4_e2.md)：E2 的獨立重算（OOF 分數、配對值、`table_e2.csv` 的每一列）、選出的 checkpoint、切分、獨立的推論路徑重新評分、程式與流程的查核。通過；3 個 minor 與 1 個 nit 已依 `exp2.md` 第 5–7 節處理（文件與 `manifest.json` 的偏離清單），數字沒有改變。
-- [`v4_final.md`](../05_audit/v4_final.md)：報告與海報換成三段講法之後的總檢查。不通過（1 個 major、2 個 minor、2 個 nit）；處理方式見 [`summary.md`](../../../audit/results/final_1223_v4/summary.md)「查核後的修正」。
+- [`v4_final.md`](../05_audit/v4_final.md)：報告與海報換成三段講法之後的總檢查。第 1 輪不通過（1 個 major、2 個 minor、2 個 nit）；修正後第 2 輪通過（commit `4613e5d`；筆記第 10 節）。處理方式見 [`summary.md`](../../../audit/results/final_1223_v4/summary.md)「查核後的修正」。
 
 ## 重建
 
