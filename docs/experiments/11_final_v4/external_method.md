@@ -119,3 +119,87 @@
 - **ReAP：不憑桌面查核的粗估就排除，改用限時試跑決定。** 理由：組內文件把 ReAP 列為第一順位；官方程式已經公開（MIT 授權）；第 3 節第 6 項的時間是以運算量粗估的，沒有量測；方法在每次查詢時用「當下的畫面與計畫動作的前 H = 10 步」評分，這與我們每次 Policy 呼叫存下的資料對得上，改寫的範圍是明確的。
 - **選定規則**（機械的，寫在 `PLAN_1223_V4.md` 第 4.2 節）：12/20 12:00 前 fold 0、seed 0 的訓練與 validation 完整跑完且程式檢查通過，而且依實測時間全量可以在 12/21 06:00 前完成，ReAP 才被選定；否則記為「期限內不可行」，改做第 4.4 節的備案 Gated Fusion。試跑不計算任何 test 分數；validation 數值的高低不影響選擇。
 - 試跑的 agent 會把改寫的操作定義（取樣、編碼、標籤、切分、checkpoint 選擇、分數）補在本文件第 8 節，並在任何 test 分數之前 commit。
+
+## 8. ReAP 改寫的操作定義（2026-12-19 14:43 寫定，早於試跑；探索性）
+
+這一節是 PLAN_1223_V4 第 4.2 節「ReAP 的改寫」的細節，在試跑（fold 0、seed 0）產生任何 validation 數值之前寫定並 commit；寫定時還沒有訓練任何 ReAP 模型，也沒有計算任何 test 分數。E2 全部是**探索性**的。這裡執行的是 **官方程式的改寫**（adaptation of the official code），不是官方實作的原樣重跑，也不是重作：模型、兩階段訓練目標、訓練迴圈、checkpoint 選擇與 calibration 都是官方程式本身；改的是資料進入官方程式的方式。
+
+### 8.1 程式、權重與環境
+
+- 官方程式：https://github.com/jerryliujy/ReAP ，commit `8cabd01d2babab61787b251cc9f80768d4e1879e`（MIT）。只 clone 到 server 的 `$COMP_WORK/v4/e2/reap/src`，**沒有放進這個 repo，也沒有修改其中任何檔案**；只執行它的 Python 訓練與評分程式（`reap.training.trainer.main`、`reap.evaluation.scoring.score`），沒有執行它的安裝或下載腳本。
+- 影像編碼器：`facebook/dinov2-large`，revision `47b73eefe95e8d44ec3623f8890bd894b6ea2d6c`（公開、Apache-2.0），只下載 config 與 safetensors 權重到 `$COMP_WORK/v4/e2/reap/dinov2-large`。
+- 環境：沿用專案既有的 `$COMP_PY`（Python 3.12、torch 2.10.0 + CUDA 12.8、transformers 5.22.2、numpy 2.2.6、PyAV 15.1.0、pyarrow 26.0.1），沒有另外安裝任何套件。官方 README 指定 Python 3.11、torch 2.7.0、transformers 4.57.3、numpy 1.26.4、pyarrow 22.0.0；版本不同是改寫的一部分，可能造成數值上的小差異。
+- 我們的轉接程式（adapter）：`complementarity/scripts/v4_reap_common.py`（資料與切分）、`v4_reap_data.py`（一次性的影像快取與切分檔）、`v4_reap_train.py`（呼叫官方訓練程式）、`v4_reap_score.py`（呼叫官方評分函式）。
+
+### 8.2 樣本：在 Policy 呼叫的時點取樣
+
+- 原方法在每個 env step 取一個樣本；我們只存了每次 Policy 呼叫（每 10 個 env step）的畫面，而且只有前 min(n_calls, 25) 次。所以**每次呼叫一個樣本**：episode 的第 k 次呼叫（k = 0..L − 1，L = min(n_calls, 25)）。
+- 觀察 O_k = 第 k 次呼叫時兩個鏡頭的畫面（`agent` 對應官方的 `main`，`wrist` 對應 `wrist`），取自已存的重現畫面 `$COMP_WORK/frames/<stem>.npz`（Policy 看到的方向）。官方的 `camera_slots: 3` 照舊：第三個 slot 由官方程式補上黑色畫面。
+- 動作 = 第 k 次呼叫回傳的 action chunk 中實際執行的前 10 步（`chunks_env` 第 0 列，即 `dataset.npz` 的 `A[row, k]` 重排成 50 × 7 後的前 10 列），H = 10，與原方法的 H = 10 個 env step 相同。動作以官方的 `ActionPreprocessor` 正規化（q01／q99 對應到 [−1, 1]）；q01、q99 由**該折 train 的 episode** 的所有已存呼叫的這 10 步動作計算（官方用的是 Policy 訓練資料的統計，我們沒有 SmolVLA 的對應檔）。
+- 未來的觀察 = 第 k + 1 次呼叫的畫面（10 個 env step 之後，對應原方法的 O_{t+H}）。官方在 episode 結尾把未來的時點截到最後一格（min(t + H, length − 1)）；在呼叫層級上，最後一次呼叫（k = n_calls − 1 ≤ 24）的未來觀察就是它自己的畫面，與官方相同。**第 24 次呼叫而 episode 比 25 次呼叫長時，第 25 次呼叫的畫面沒有存**：這種樣本不進入 predictor 的訓練；在 validation 的損失計算中（只記錄，不用來選模）以它自己的畫面代替。Detector 的訓練、validation 的 bTWA 評分與推論都包含所有已存的呼叫。
+
+### 8.3 影像編碼
+
+- 官方設定的 frozen DINOv2-L（`backbone.precision: bf16`，在 bf16 autocast 下計算 patch token），由已存的畫面計算；**不使用** DINOv3 特徵。
+- 影像前處理是官方的 `ImagePreprocessor`（resize／pad 到 224 × 224、ImageNet 的 mean 與 std）。為了不每一步都讀壓縮檔，先用官方的 `_resize_pad` 把 256 × 256 的畫面縮成 224 × 224 的 uint8 存成一個快取檔（一次性，`v4_reap_data.py frames`）；自我檢查確認對快取畫面與原畫面套用官方前處理得到逐位元相同的張量。原方法讀 LeRobot 格式的 mp4（有損壓縮）；我們直接讀未壓縮的畫面。
+- 影像增強：官方的 `Run.augmentation` 預設是關閉，官方的訓練指令也沒有打開它；這裡同樣不做影像增強（與官方預設相同）。
+- Stage 1（detector）每一步都線上計算 DINOv2-L，與官方相同。Stage 2（predictor）的 detector 是凍結的、在 eval 模式，它的 observation latent（32 × 1024）只取決於畫面；所以在 stage 2 開始時，用同一個 stage-1 checkpoint 對該折 train、calibration、validation 的每次已存呼叫算一次 latent（float32，留在記憶體），訓練時直接取用，而不是每個樣本重算目前與未來兩次。官方的 `ObservationEncoder.forward` 在執行時被換成「輸入已經是 (B, 32, 1024) 的 latent 就原樣傳回，否則照原程式計算」；stage 2 其餘的程式（`Predictor.forward`、`predictor_state`、`predict_state`、head、loss）都不變。這在數學上等同官方的做法，差別只在 GPU 浮點運算的批次組成。Test 場景的畫面不在這裡編碼。
+
+### 8.4 訓練目標（官方，標籤只用最終成敗與 episode 長度）
+
+- 官方的 `progress_label`：成功的 episode 每次呼叫的目標是 0；失敗的 episode 第 k 次呼叫的目標是 k / (T − 1)，**T = 真正的 episode 長度 `n_calls`（Policy 呼叫數）**，不是截斷後的 25。所以呼叫數超過 25 的失敗 episode，前 25 次呼叫的目標小於 1。原方法以 env step 計長度；換成呼叫數後比例相同（呼叫間隔固定為 10 個 env step，最後一段不足 10 步的差別除外）。
+- Stage 1：class-balanced BCE（官方 `balanced_bce`），權重由該折 train 的每次呼叫的成敗數計算（官方 `class_lambdas`，抽 50,000 筆，train 的呼叫數少於此數，所以全部使用）。
+- Stage 2：feature MSE（預測的 detector state 對 k + 1 次呼叫的 detector state）＋ class-balanced BCE（未來時點 min(k + 1, n_calls − 1) 的目標），權重各 1.0，與官方相同；detector 凍結。
+- 不加 Ranking，不加其他訓練目標。
+
+### 8.5 切分（我們的 5 折）
+
+- 每一折用 `rq3_data.make_split(d, fold)`（與 E1、M4、M7 相同）。
+- **train**：該折 train 場景的全部 episode（3,000 筆中的，不限於 E；每折 1,920 筆），只用來訓練。
+- 官方需要兩份不重疊的 held-out：只含成功 episode 的 **calibration**（擬合門檻）與含成敗的 **validation**（選 checkpoint）。兩份都只取自該折的 **validation 場景**：每個任務內，把 validation 場景依 `cell_id` 排序，`rng = numpy.random.default_rng([20261219, fold])`，`rng.choice(場景, size = 場景數 // 2, replace = False)` 抽出一半當 calibration 場景，其餘是 selection 場景。calibration = calibration 場景中**成功**的 episode；validation = selection 場景的全部 episode。calibration 場景中失敗的 episode 不使用。
+- **test** 場景的 episode 不進入訓練、checkpoint 選擇與 calibration；轉接程式在建立每一份資料時都斷言這一點，官方訓練程式自己也檢查 validation 與 train、calibration、test 不重疊。
+- 這樣 train 與 M4、M7 完全相同；checkpoint 選擇與 calibration 只用 validation 場景，符合第 4.2 節。
+
+### 8.6 Checkpoint 選擇與 calibration（官方）
+
+- 官方 `ValidationEvaluator`：每 2,000 步（共 5 次：2,000、4,000、6,000、8,000、10,000），在 calibration 上依官方 `evaluation.yaml` 的六種門檻做法與 5 個 α 擬合門檻，在 validation 上算 bTWA；取六種做法中平均 bTWA 最高者的值；bTWA 比之前的最佳值高就存成 `best.pt`。Stage 1 依 detector 分數選，stage 2 依 predictor 分數選；stage 2 用 stage 1 的 `best.pt`。
+- 這些門檻只用於官方的選模；E2 的分數（第 8.8 節）是原始的風險分數，不經過門檻。
+
+### 8.7 超參數（官方設定檔，不調）
+
+- 全部沿用官方 `configs/detector/pi0_libero.yaml`、`configs/predictor/pi0_libero.yaml` 與 `configs/evaluation.yaml`：每個 stage 10,000 個 optimizer step、有效 batch 64、AdamW（lr 1e-4、weight decay 0.01、betas 0.9／0.95、eps 1e-8）、gradient clip 1.0、warmup 500 步、cosine decay（`decay_steps` 20,000、最低 lr 1e-5）、每 2,000 步存檔與選模、模型尺寸（latent 32、2 層 cross-attention、representation 256；predictor 7 層、transition 4,096）、loss 權重。
+- **唯一改動的數值**：micro-batch 4 × gradient accumulation 16 改成 64 × 1。官方的 `StepBatchSampler` 在這兩種設定下產生同一個排列，每個 optimizer step 用到完全相同的 64 個樣本；class-balanced BCE 是平均，所以 loss 與梯度在數學上相同，只差浮點加總的順序。理由：只用 4 個樣本跑 DINOv2-L 太慢。validation 與評分的 batch 也是 64（只影響速度）。這個改動在看到任何 validation 數值之前決定。DataLoader 的 worker 數沿用官方的 2（latent 編碼與評分用 4，只影響速度）。
+- 步數不因資料量調整：每折 train 約 46,000 次呼叫，10,000 步 × 64 約等於 14 個 epoch。
+
+### 8.8 推論與分數（第 4.2 節）
+
+- **每次呼叫的風險分數** = stage-2 predictor 的 sigmoid 輸出（官方 `score()` 的 `predictor_score`），輸入**只有第 k 次呼叫的兩張畫面與第 k 次呼叫計畫的 action chunk 的前 10 步**；未來畫面只在訓練時當作目標，評分的資料集不提供未來畫面（`include_future_image=False`），官方的 `score()` 也不讀它。Detector 的分數一併存下，但不是 E2 的分數。
+- **episode 分數** = 每次呼叫的風險分數在 call 0..24（已存的呼叫，最多 25 次）的 running max，即 c = 25。
+- 配對值與 AUROC 依 PLAN 第 2 節：同一組 815 對；失敗端 > 成功端 + 1e-6 計 1，|差| ≤ 1e-6 計 0.5，其餘計 0；每個 training seed 分別計算，先對 seed 平均再對配對平均；區間用 `comp.pairs.boot_weights()` 的 2,000 次重抽。估計量與用詞依 PLAN 第 4.3 節（只比較整套方法；ReAP 沒有不含影像的內部對照）。
+- Test 分數只在該方法**全部**訓練完成之後才計算（`v4_reap_score.py` 在任何一個 fold × seed 尚未完成時拒絕計算 test 分數）。
+
+### 8.9 Seeds
+
+- Training seed 0、1、2（依第 4.2 節的規則，全量放不下時只做 seed 0）。官方 `--seed` 直接用 training seed：它設定 Python、numpy、torch 的亂數與 `StepBatchSampler` 的排列；五折用同一個 seed 值。切分的亂數（`SPLIT_SEED`、calibration 的 20261219）不隨 training seed 改變。
+
+### 8.10 與原方法的差異（全部屬於「官方程式的改寫」）
+
+1. 每次 Policy 呼叫一個樣本（每 10 個 env step），不是每個 env step；只有前 25 次呼叫（第 8.2 節）。
+2. 畫面來自我們重現的未壓縮畫面，不是 LeRobot 格式的 mp4；資料由我們的 `AdapterDataModule` 送進官方程式（取代官方的 LeRobot loader）。
+3. 第 24 次呼叫而 episode 更長時沒有未來畫面，不進入 predictor 的訓練（第 8.2 節）。
+4. 動作正規化的 q01／q99 由該折 train 的動作計算。
+5. Calibration 與 validation 由該折的 validation 場景各取一半（第 8.5 節）；官方要求另外的四份不重疊切分。
+6. Stage 2 的 observation latent 先算好再用（第 8.3 節；數學上等同）。
+7. micro-batch 64 × 1 取代 4 × 16（第 8.7 節；數學上等同）。
+8. 軟體版本與官方指定的不同（第 8.1 節）。
+9. 分數是原始的 per-call 風險分數的 running max，不是官方以門檻與 OR 規則得到的警報；這是 PLAN 第 4.2 節為了與 M4、M7 在同一組配對上比較所定的分數。
+
+### 8.11 程式檢查（試跑時執行並記錄在第 9 節）
+
+- 斷言：每一折 train、calibration、validation 的 episode 都不屬於 test 場景（`Split.assert_fit_indices`，以及 `AdapterDataModule` 建立時的檢查）；四份互不重疊；calibration 只含成功的 episode。
+- 由程式碼確認：推論路徑只讀當次呼叫的畫面與當次計畫的 action chunk（第 8.8 節）。
+- 快取畫面經官方前處理後與原畫面逐位元相同。
+
+### 8.12 輸出位置
+
+- Server：模型與快取在 `$COMP_WORK/v4/e2/`（`cache/frames224.u8` 約 21.5 GB；`runs/fold<f>/`；每個 stage 完成後刪除中間的 step checkpoint，只留 `best.pt` 與 `final.pt`），log 在 `$COMP_WORK/logs/v4_e2_*`，小型結果在 `$COMP_WORK/out/final_1223_v4/e2/`。
