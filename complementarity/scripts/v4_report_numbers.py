@@ -74,14 +74,20 @@ def count_text(raw: str):
 # comment, so that a writer sees, e.g., "listed only" next to an interval word of a row that is not read.
 STATUS_TAGS = ("formal status: interpretable", "descriptive (no permutation control)",
                "listed only (reading table not applied)", "listed only (Bernoulli diagnosis",
-               "control of section 3.5; the interval word describes the control")
+               "control of section 3.5; the interval word describes the control",
+               # E2 (plan 4.3; phrases written by v4_summary.py)
+               "whole-method comparison; no no-vision variant", "described only (leak check", "described only",
+               "reference (stored)")
 
 
 def status_tag(note: str) -> str:
     for t in STATUS_TAGS:
         if t in note:
             shown = {"formal status: interpretable": "interpretable",
-                     "listed only (Bernoulli diagnosis": "listed only (Bernoulli diagnosis only when (a) fails)"}
+                     "listed only (Bernoulli diagnosis": "listed only (Bernoulli diagnosis only when (a) fails)",
+                     "whole-method comparison; no no-vision variant": "whole-method comparison; no no-vision "
+                     "variant; not attributable to vision or to a single factor (plan 4.3)",
+                     "described only (leak check": "described only (leak check of plan 4.3)"}
             return "; formal: " + shown.get(t, t)
     return ""
 

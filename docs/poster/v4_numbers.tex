@@ -1,7 +1,7 @@
 % v4_numbers.tex -- MACHINE-WRITTEN by complementarity/scripts/v4_report_numbers.py; do not edit by hand.
 % Regenerate: python3 -B complementarity/scripts/v4_summary.py && python3 -B complementarity/scripts/v4_report_numbers.py
 %             (self-test: add --check to each)
-% Source: audit/results/final_1223_v4/v4_table.csv (sha256 3bf7a4a80eea9b19aa4cb95b61678d898596de2750fc8443dcf42c8159e8be15)
+% Source: audit/results/final_1223_v4/v4_table.csv (sha256 f965121fe414cf51a5e8c0ae9a6cccd063bf9c7c1ec6efa60c66ef33dd688fa9)
 % Status: exploratory (V4, fixed in docs/plan/PLAN_1223_V4.md before any V4 number). The comment of each id gives
 % the formal reading of v4_table.csv; a quantity marked "not judged" gets no reading word in the text.
 % Same fields, formats and rounding as v3_numbers.tex (functions imported from v3_report_numbers.py):
@@ -293,4 +293,64 @@
 \VthreeDef{V4-E1-DROP-SHARE-F2}{v}{1.1\%} % fold 2: share of pair draws marked unpairable (seeds 0-2, epochs 0-99) [share (0-1); descriptive; reading: no reading; formal: listed only (reading table not applied)]
 \VthreeDef{V4-E1-DROP-SHARE-F3}{v}{1.2\%} % fold 3: share of pair draws marked unpairable (seeds 0-2, epochs 0-99) [share (0-1); descriptive; reading: no reading; formal: listed only (reading table not applied)]
 \VthreeDef{V4-E1-DROP-SHARE-F4}{v}{2.4\%} % fold 4: share of pair draws marked unpairable (seeds 0-2, epochs 0-99) [share (0-1); descriptive; reading: no reading; formal: listed only (reading table not applied)]
+\VthreeDef{V4-E2-REAP}{v}{71.1} % same-scene AUROC of ReAP (adaptation of the official code), mean of training seeds [AUROC (0-1); exploratory (V4 E2), adaptation of the official ReAP code; definition fixed in docs/experiments/11_final_v4/external_method.md section 8 before the pilot and before any test score; reading: higher]
+\VthreeDef{V4-E2-REAP}{lo}{66.8}
+\VthreeDef{V4-E2-REAP}{hi}{75.1}
+\VthreeDef{V4-E2-REAP}{np}{815}
+\VthreeDef{V4-E2-REAP}{ns}{151}
+\VthreeDef{V4-E2-REAP}{nt}{10}
+\VthreeDef{V4-E2-REAPmM4}{v}{$+1.6$} % ReAP - M4 (whole-method comparison; ReAP has no no-vision control, the difference cannot be attributed to vision) [difference in AUROC (0-1); exploratory (V4 E2), adaptation of the official ReAP code; definition fixed in docs/experiments/11_final_v4/external_method.md section 8 before the pilot and before any test score; reading: cannot be distinguished; formal: whole-method comparison; no no-vision variant; not attributable to vision or to a single factor (plan 4.3)]
+\VthreeDef{V4-E2-REAPmM4}{lo}{$-2.6$}
+\VthreeDef{V4-E2-REAPmM4}{hi}{$+5.6$}
+\VthreeDef{V4-E2-REAPmM4}{np}{815}
+\VthreeDef{V4-E2-REAPmM4}{ns}{151}
+\VthreeDef{V4-E2-REAPmM4}{nt}{10}
+\VthreeDef{V4-E2-REAPmM7}{v}{$+4.7$} % ReAP - M7 (whole-method comparison) [difference in AUROC (0-1); exploratory (V4 E2), adaptation of the official ReAP code; definition fixed in docs/experiments/11_final_v4/external_method.md section 8 before the pilot and before any test score; reading: higher; formal: whole-method comparison; no no-vision variant; not attributable to vision or to a single factor (plan 4.3)]
+\VthreeDef{V4-E2-REAPmM7}{lo}{$+0.3$}
+\VthreeDef{V4-E2-REAPmM7}{hi}{$+9.2$}
+\VthreeDef{V4-E2-REAPmM7}{np}{815}
+\VthreeDef{V4-E2-REAPmM7}{ns}{151}
+\VthreeDef{V4-E2-REAPmM7}{nt}{10}
+\VthreeDef{V4-E2-REAP-S0}{v}{70.9} % same-scene AUROC of ReAP, training seed 0 only [AUROC (0-1); exploratory (V4 E2), adaptation of the official ReAP code; definition fixed in docs/experiments/11_final_v4/external_method.md section 8 before the pilot and before any test score; descriptive (one seed); reading: higher; formal: described only]
+\VthreeDef{V4-E2-REAP-S0}{lo}{65.4}
+\VthreeDef{V4-E2-REAP-S0}{hi}{75.9}
+\VthreeDef{V4-E2-REAP-S0}{np}{815}
+\VthreeDef{V4-E2-REAP-S0}{ns}{151}
+\VthreeDef{V4-E2-REAP-S0}{nt}{10}
+\VthreeDef{V4-E2-REAP-S1}{v}{72.0} % same-scene AUROC of ReAP, training seed 1 only [AUROC (0-1); exploratory (V4 E2), adaptation of the official ReAP code; definition fixed in docs/experiments/11_final_v4/external_method.md section 8 before the pilot and before any test score; descriptive (one seed); reading: higher; formal: described only]
+\VthreeDef{V4-E2-REAP-S1}{lo}{67.2}
+\VthreeDef{V4-E2-REAP-S1}{hi}{76.7}
+\VthreeDef{V4-E2-REAP-S1}{np}{815}
+\VthreeDef{V4-E2-REAP-S1}{ns}{151}
+\VthreeDef{V4-E2-REAP-S1}{nt}{10}
+\VthreeDef{V4-E2-REAP-S2}{v}{70.4} % same-scene AUROC of ReAP, training seed 2 only [AUROC (0-1); exploratory (V4 E2), adaptation of the official ReAP code; definition fixed in docs/experiments/11_final_v4/external_method.md section 8 before the pilot and before any test score; descriptive (one seed); reading: higher; formal: described only]
+\VthreeDef{V4-E2-REAP-S2}{lo}{65.0}
+\VthreeDef{V4-E2-REAP-S2}{hi}{75.4}
+\VthreeDef{V4-E2-REAP-S2}{np}{815}
+\VthreeDef{V4-E2-REAP-S2}{ns}{151}
+\VthreeDef{V4-E2-REAP-S2}{nt}{10}
+\VthreeDef{V4-E2-REF-M4}{v}{69.6} % same-scene AUROC of M4 (stored phase-1 OOF scores; anchor A-25-wi-M4) [AUROC (0-1); exploratory (V4 E2), adaptation of the official ReAP code; definition fixed in docs/experiments/11_final_v4/external_method.md section 8 before the pilot and before any test score; reference (stored); reading: higher; formal: reference (stored)]
+\VthreeDef{V4-E2-REF-M4}{lo}{64.9}
+\VthreeDef{V4-E2-REF-M4}{hi}{74.0}
+\VthreeDef{V4-E2-REF-M4}{np}{815}
+\VthreeDef{V4-E2-REF-M4}{ns}{151}
+\VthreeDef{V4-E2-REF-M4}{nt}{10}
+\VthreeDef{V4-E2-REF-M7}{v}{66.4} % same-scene AUROC of M7 (stored phase-1 OOF scores; anchor A-25-wi-M7) [AUROC (0-1); exploratory (V4 E2), adaptation of the official ReAP code; definition fixed in docs/experiments/11_final_v4/external_method.md section 8 before the pilot and before any test score; reference (stored); reading: higher; formal: reference (stored)]
+\VthreeDef{V4-E2-REF-M7}{lo}{61.6}
+\VthreeDef{V4-E2-REF-M7}{hi}{71.0}
+\VthreeDef{V4-E2-REF-M7}{np}{815}
+\VthreeDef{V4-E2-REF-M7}{ns}{151}
+\VthreeDef{V4-E2-REF-M7}{nt}{10}
+\VthreeDef{V4-E2-PERM-F0S0}{v}{30.0} % leak check: same-scene AUROC of ReAP retrained with within-task permuted labels (fold 0, seed 0), pairs of the 815 whose scene is in test fold 0 [AUROC (0-1); exploratory (V4 E2), adaptation of the official ReAP code; definition fixed in docs/experiments/11_final_v4/external_method.md section 8 before the pilot and before any test score; descriptive leak check (PLAN 4.3); true labels in evaluation; reading: lower; formal: described only (leak check of plan 4.3)]
+\VthreeDef{V4-E2-PERM-F0S0}{lo}{16.5}
+\VthreeDef{V4-E2-PERM-F0S0}{hi}{43.4}
+\VthreeDef{V4-E2-PERM-F0S0}{np}{170}
+\VthreeDef{V4-E2-PERM-F0S0}{ns}{30}
+\VthreeDef{V4-E2-PERM-F0S0}{nt}{7}
+\VthreeDef{V4-E2-TRUE-F0S0}{v}{70.6} % same-scene AUROC of ReAP with true labels (fold 0, seed 0), same pairs as V4-E2-PERM-F0S0 [AUROC (0-1); exploratory (V4 E2), adaptation of the official ReAP code; definition fixed in docs/experiments/11_final_v4/external_method.md section 8 before the pilot and before any test score; descriptive, companion of the leak check; reading: higher; formal: described only (leak check of plan 4.3)]
+\VthreeDef{V4-E2-TRUE-F0S0}{lo}{55.6}
+\VthreeDef{V4-E2-TRUE-F0S0}{hi}{83.3}
+\VthreeDef{V4-E2-TRUE-F0S0}{np}{170}
+\VthreeDef{V4-E2-TRUE-F0S0}{ns}{30}
+\VthreeDef{V4-E2-TRUE-F0S0}{nt}{7}
 \endinput

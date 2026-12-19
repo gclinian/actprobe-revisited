@@ -41,6 +41,16 @@ The chance line (50 points) of the level panels is a dark 1 pt dashed line label
 grey line); no drawn value changes.
 
     $COMP_PY -B complementarity/scripts/v4_figure.py <outdir> --figures main,e1
+
+fig_v4_added (--figures ...,added; appendix, one column wide): the monitors of the two added experiments at Mid
+(c = 25) on the same within-scene pairs, LEVELS ONLY (no difference panel): M4, M6, M7 under BCE (stored phase-1 OOF
+scores, V4-E1-BCE-*), M4, M6, M7 under Hybrid (E1, V4-E1-HYB-*) and ReAP (adaptation of the official code, E2,
+V4-E2-REAP), one block each with a group label, 95% intervals, the chance line and the value labels right of the
+plot area. Values by id from v4_table.csv; printed text, pairs and scenes checked against v4_numbers.tex; the BCE rows
+checked against N-A-25-wi-* of main_table.csv and against the stored reference rows V4-E2-REF-M4 / -M7. Adding this
+option leaves fig_v4_pairing, fig_v4_main and fig_v4_e1 byte-identical.
+
+    $COMP_PY -B complementarity/scripts/v4_figure.py <outdir> --figures main,e1,added
 """
 import argparse
 import json
@@ -543,6 +553,79 @@ def fig_e1(E, MAC4, T, out):
     save(fig, out, "fig_v4_e1", (W, H))
 
 
+# ------------------------------------------------------------------------------------------------ figure E1 + E2
+ADDED_IDS = [("BCE", "LSTM,\nBCE", OI["blue"], "o", [("M4", "V4-E1-BCE-M4"), ("M6", "V4-E1-BCE-M6"),
+                                                       ("M7", "V4-E1-BCE-M7")]),
+             ("Hybrid", "LSTM,\nHybrid", OI["orange"], "D", [("M4", "V4-E1-HYB-M4"), ("M6", "V4-E1-HYB-M6"),
+                                                              ("M7", "V4-E1-HYB-M7")]),
+             ("ReAP", "external\n(adapted)", OI["green"], "s", [("ReAP", "V4-E2-REAP")])]
+ADDED_REF = {"V4-E2-REF-M4": "V4-E1-BCE-M4", "V4-E2-REF-M7": "V4-E1-BCE-M7"}
+
+
+def fig_added(E, MAC4, T, out):
+    """fig_v4_added: the monitors of the two added experiments at Mid (c = 25) on the same 815 within-scene pairs,
+    levels only (no difference panel): M4, M6, M7 under BCE (stored phase-1 OOF scores), M4, M6, M7 under
+    Hybrid = BCE + 0.5 R (E1), and ReAP (adaptation of the official code, E2). One column wide. Values by id from
+    audit/results/final_1223_v4/v4_table.csv, printed text checked against docs/report/v4_numbers.tex; the BCE rows
+    equal N-A-25-wi-* of main_table.csv and the stored reference rows of E2 (V4-E2-REF-M4 / -M7)."""
+    blocks = [(k, lab, col, mk, [(m, E(i)) for m, i in ids]) for k, lab, col, mk, ids in ADDED_IDS]
+    allrows = [r for *_, rs in blocks for _, r in rs]
+    for m, r in blocks[0][4]:                       # BCE = stored phase-1 numbers
+        o = T(f"N-A-25-wi-{m}")
+        for f in ("value", "lo95", "hi95"):
+            assert abs(o[f] - r[f]) < 1e-12, (r["id"], f)
+    for ref, e1 in ADDED_REF.items():               # E2 anchors equal the E1 BCE rows
+        a, b = E(ref), E(e1)
+        for f in ("value", "lo95", "hi95"):
+            assert abs(a[f] - b[f]) < 1e-12, (ref, f)
+    assert len({(n_count(r["n_pairs"]), n_count(r["n_scenes"])) for r in allrows}) == 1, "rows differ in pairs"
+    for r in allrows:                               # levels with a reading word, none "not judged"
+        assert not r["reading"].startswith(NOT_JUDGED), r["id"]
+        for f in ("np", "ns"):
+            assert MAC4[(r["id"], f)] == n_count(r["n_pairs" if f == "np" else "n_scenes"]), (r["id"], f)
+    W, H = COL, 2.55
+    fig = plt.figure(figsize=(W, H))
+    yb, top = 0.40, 0.42
+    hh = H - yb - top
+    ax_x, ax_w = 0.98, 1.24
+    ax = inch_axes(fig, ax_x, yb, ax_w, hh)
+    right = matplotlib.transforms.blended_transform_factory(ax.transAxes, ax.transData)
+    left = matplotlib.transforms.blended_transform_factory(fig.transFigure, ax.transData)
+    ylab, yt = [], []
+    y = 0
+    for bi, (key, lab, col, mk, rs) in enumerate(blocks):
+        y0 = y
+        for m, r in rs:
+            whisk(ax, r, y, col, mk)
+            t = f"{pts(r['value'])} [{pts(r['lo95'])}, {pts(r['hi95'])}]"
+            chk = check(dict(mac=MAC4, mac_name=E1_MACROS), r, "v lo hi",
+                        (pts(r["value"]), pts(r["lo95"]), pts(r["hi95"])))
+            ax.text(1.0 + 0.06 / ax_w, y, t, transform=right, ha="left", va="center", fontsize=6.5, color="#222222")
+            note("fig_v4_added", "a", f"{key} c = 25 {m}", r, printed=t, checked=chk, formal_reading=r["reading"])
+            ylab.append(m)
+            yt.append(y)
+            y += 1
+        ax.text(0.06 / W, (y0 + y - 1) / 2, lab, transform=left, ha="left", va="center", fontsize=6.5,
+                linespacing=1.0, color="#222222")
+        if bi < len(blocks) - 1:
+            ax.axhline(y - 0.2, color="#999999", lw=0.4, ls=":", zorder=0)
+            y += 0.6
+    chance_line(ax)
+    ax.set_ylim(y - 0.4, -0.6)
+    ax.set_yticks(yt)
+    ax.set_yticklabels(ylab)
+    ax.set_xlim(40, 80)
+    ax.set_xticks([40, 50, 60, 70, 80])
+    ax.grid(axis="x", color="#eeeeee", lw=0.4, zorder=0)
+    ax.set_xlabel("within-scene AUROC (points)")
+    ax.text(1.0 + 0.06 / ax_w, 1.01, "value [95% CI]", transform=ax.transAxes, ha="left", va="bottom",
+            fontsize=6.5, color="#444444")
+    n0 = allrows[0]
+    fig.text(0.06 / W, 1.0 - 0.05 / H, f"Mid, c = 25: the same {n_count(n0['n_pairs'])} pairs, "
+             f"{n_count(n0['n_scenes'])} scenes (levels only)", ha="left", va="top", fontsize=7)
+    save(fig, out, "fig_v4_added", (W, H))
+
+
 MACS = {}
 
 
@@ -577,7 +660,7 @@ def main():
                     help="comma list of figures to write: pairing, main, e1 (default: pairing,main)")
     a = ap.parse_args()
     which = set(a.figures.split(","))
-    assert which <= {"pairing", "main", "e1"} and which, which
+    assert which <= {"pairing", "main", "e1", "added"} and which, which
     out = Path(a.outdir)
     out.mkdir(parents=True, exist_ok=True)
     style()
@@ -610,6 +693,15 @@ def main():
         assert e1_df.index.is_unique
         fig_e1(lambda i: row(e1_df, i), macro_text(E1_MACROS), lambda i: row(main_df, i), out)
         inputs += [E1_TABLE, E1_MACROS]
+    if "added" in which:
+        e_df = read(E1_TABLE).set_index("id", drop=False)
+        assert e_df.index.is_unique
+        fig_added(lambda i: row(e_df, i), macro_text(E1_MACROS), lambda i: row(main_df, i), out)
+        inputs += [p for p in (E1_TABLE, E1_MACROS) if p not in inputs]
+    added_note = (" fig_v4_added: levels only at Mid (c = 25) on the same within-scene pairs, M4, M6, M7 under BCE "
+                  "(stored), M4, M6, M7 under Hybrid (E1) and ReAP (adapted, E2); table_id = row of "
+                  "audit/results/final_1223_v4/v4_table.csv; formal_reading = its reading column; no difference is "
+                  "drawn." if "added" in which else "")
     vj = {"note": "machine-written by complementarity/scripts/v4_figure.py; every number drawn in the figures "
                   "written by this run (" + ", ".join(f"fig_v4_{w}" for w in sorted(which)) + "). fig_v4_pairing is "
                   "a schematic with design constants only (c = 13 and c = 25 policy calls, 10 environment steps per "
@@ -618,7 +710,7 @@ def main():
                   "complementarity/results/09_phase2_summary/official_table.csv). fig_v4_e1: table_id = row of "
                   "audit/results/final_1223_v4/v4_table.csv; formal_reading = its reading column (a dagger on the "
                   "figure marks 'not judged'). Drawn x 100 = AUROC points. 'printed' = text on the figure; "
-                  "'printed_checked_against' = macro file it equals (null: not checked).",
+                  "'printed_checked_against' = macro file it equals (null: not checked)." + added_note,
           "inputs": inputs, "figures": sorted(f"fig_v4_{w}" for w in which), "values": VALS}
     (out / "values.json").write_text(json.dumps(vj, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"wrote {len(which)} figures (pdf, png) and values.json to {out}; {len(VALS)} drawn numbers")

@@ -26,9 +26,20 @@ What the program does, and nothing else:
       - the rows of the permuted-label control keep their interval words, which describe the control (note);
       - the Bernoulli rows: note "listed only" (the diagnosis applies only when the level condition (a) fails);
     every other cell equals table_e1.csv;
-  * the rows of table_e2.csv, if present, are appended unchanged (same columns required).
+  * the rows of table_e2.csv, if present, are appended after the E1 rows (same columns required); every cell is
+    copied unchanged except that a status phrase is appended to the note (plan section 4.3 gives E2 no formal
+    condition, so no E2 row is "not judged" and the reading words are those of table_e2.csv):
+      - V4-E2-REAPmM4, V4-E2-REAPmM7: "whole-method comparison; no no-vision variant; not attributable to vision
+        or to a single factor (plan 4.3)";
+      - the three single-seed rows V4-E2-REAP-S0/S1/S2: "described only";
+      - the leak-check rows V4-E2-PERM-F0S0, V4-E2-TRUE-F0S0: "described only (leak check of plan 4.3, no formal
+        condition)";
+      - V4-E2-REAP, V4-E2-REF-M4, V4-E2-REF-M7: note unchanged.
 Checks: same columns as main_table.csv; ids unique; every id starts with "V4-"; numeric cells equal to the source
-text; no "not judged" cell carries a reading word. Python standard library only; deterministic.
+text; no "not judged" cell carries a reading word; for E2: every cell other than the note equals table_e2.csv, the
+note is that of table_e2.csv plus the phrase above, no row is "not judged", every reading word equals the word
+re-derived from the unrounded bounds (level against 0.5, difference against 0), and V4-E2-REAP = "higher",
+V4-E2-REAPmM4 = "cannot be distinguished", V4-E2-REAPmM7 = "higher". Python standard library only; deterministic.
 """
 import csv
 import hashlib
@@ -71,6 +82,28 @@ M6_IDS = ["V4-E1-BCE-M6", "V4-E1-HYB-M6", "V4-E1-D6", "V4-E1-HYB-M7mM6", "V4-E1-
 BLOCK_INTERNAL = "V4 E1 internal control (section 3.6)"
 BLOCK_PERM = "V4 E1 label control, perm (section 3.5)"
 BLOCK_BERN = "V4 E1 label control, bern (section 3.5)"
+
+# E2 (plan section 4.3): phrase appended to the note of table_e2.csv, and why. Rows not listed keep their note.
+E2_WHOLE = ("whole-method comparison; no no-vision variant; not attributable to vision or to a single factor "
+            "(plan 4.3)")
+E2_NOTES = {
+    "V4-E2-REAPmM4": (E2_WHOLE, "E2 difference: whole-method comparison (plan 4.3)"),
+    "V4-E2-REAPmM7": (E2_WHOLE, "E2 difference: whole-method comparison (plan 4.3)"),
+    "V4-E2-REAP-S0": ("described only", "E2 single-seed row"),
+    "V4-E2-REAP-S1": ("described only", "E2 single-seed row"),
+    "V4-E2-REAP-S2": ("described only", "E2 single-seed row"),
+    "V4-E2-PERM-F0S0": ("described only (leak check of plan 4.3, no formal condition)", "E2 leak-check row"),
+    "V4-E2-TRUE-F0S0": ("described only (leak check of plan 4.3, no formal condition)", "E2 leak-check row"),
+}
+E2_PLAIN = ["V4-E2-REAP", "V4-E2-REF-M4", "V4-E2-REF-M7"]
+E2_READING_IDS = {"V4-E2-REAP": "higher", "V4-E2-REAPmM4": "cannot be distinguished", "V4-E2-REAPmM7": "higher"}
+
+
+def interval_word(unit: str, lo: str, hi: str) -> str:
+    """Reading word re-derived from the unrounded bounds: a level against 0.5 (chance), a difference against 0."""
+    ref = {"AUROC (0-1)": 0.5, "difference in AUROC (0-1)": 0.0}[unit]
+    lo_, hi_ = float(lo), float(hi)
+    return "higher" if lo_ > ref else ("lower" if hi_ < ref else "cannot be distinguished")
 
 
 def read_rows(rel: str):
@@ -150,11 +183,17 @@ def build():
                                                     "condition (a) fails; (a) holds)"),
                      "Bernoulli rows: diagnosis not needed")
 
-    # E2 rows, unchanged
+    # E2 rows: every cell of table_e2.csv unchanged except a status phrase appended to the note (plan 4.3; E2 has
+    # no formal condition, so no E2 row is "not judged" and every reading word stays that of table_e2.csv)
     if (REPO / E2_TABLE).exists():
         hdr2, rows2 = read_rows(E2_TABLE)
         assert hdr2 == hdr_v3, "table_e2.csv columns differ from main_table.csv"
-        rows += [dict(r) for r in rows2]
+        e2 = [dict(r) for r in rows2]
+        assert {r["id"] for r in e2} == set(E2_NOTES) | set(E2_PLAIN), sorted(r["id"] for r in e2)
+        for r in e2:
+            if r["id"] in E2_NOTES:
+                set_cell(r, "note", add_note(r["note"], E2_NOTES[r["id"]][0]), E2_NOTES[r["id"]][1])
+        rows += e2
 
     # checks
     ids = [r["id"] for r in rows]
@@ -169,6 +208,20 @@ def build():
                 assert r[c] == src[r["id"]][c], (r["id"], c)
         if r["reading"].startswith("not judged"):
             assert not any(w in r["reading"] for w in READING_WORDS), r["id"]
+    # E2 checks: reading and the old note unchanged; no "not judged"; every reading word re-derived from the
+    # unrounded bounds; the three reading words of plan 4.3 as fixed
+    for r in rows:
+        if not r["id"].startswith("V4-E2-"):
+            continue
+        s = src[r["id"]]
+        assert r["reading"] == s["reading"], r["id"]
+        assert r["note"] == add_note(s["note"], E2_NOTES[r["id"]][0]) if r["id"] in E2_NOTES else r["note"] == s["note"]
+        assert not r["reading"].startswith("not judged"), r["id"]
+        assert r["reading"] == interval_word(r["unit"], r["lo95"], r["hi95"]), (r["id"], r["reading"])
+    if (REPO / E2_TABLE).exists():
+        all_ids = {r["id"]: r for r in rows}
+        for rid, w in E2_READING_IDS.items():
+            assert all_ids[rid]["reading"] == w, (rid, w)
     return hdr_v3, rows, changes
 
 
@@ -186,7 +239,8 @@ def main(argv) -> int:
     text = render(hdr, rows)
     # unchanged rows are byte-identical to the source lines
     src_lines = (REPO / E1_TABLE).read_text(encoding="utf-8").splitlines()
-    changed_ids = {c[0] for c in changes}
+    changed_ids = {c[0] for c in changes if not c[0].startswith("V4-E2-")}
+    e2_changed = sorted({c[0] for c in changes if c[0].startswith("V4-E2-")})
     out_lines = text.splitlines()
     n_same = sum(1 for l in out_lines[1:len(src_lines)] if l in set(src_lines))
     assert n_same + len(changed_ids) == len(src_lines) - 1, (n_same, len(changed_ids))
@@ -194,7 +248,9 @@ def main(argv) -> int:
         disk = (REPO / OUT).read_text(encoding="utf-8")
         assert disk == text, f"{OUT} differs from a rebuild; regenerate"
         print(f"--check: {OUT} equals a rebuild ({len(rows)} rows, {len(changed_ids)} rows with formal-status "
-              f"changes, {n_same} E1 rows byte-identical to table_e1.csv; sha256 "
+              f"changes, {n_same} E1 rows byte-identical to table_e1.csv; "
+              f"{sum(1 for r in rows if r['id'].startswith('V4-E2-'))} E2 rows equal to table_e2.csv except the "
+              f"note of {len(e2_changed)} rows, reading words re-derived from the unrounded bounds; sha256 "
               f"{hashlib.sha256(disk.encode()).hexdigest()})")
         return 0
     (REPO / OUT).write_text(text, encoding="utf-8")
