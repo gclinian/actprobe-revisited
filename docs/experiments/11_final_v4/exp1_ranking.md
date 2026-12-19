@@ -19,14 +19,14 @@
 - **Hybrid**：每個 optimizer step 用原本的 64 筆 BCE batch，另外抽 16 對同場景、一敗一成的訓練配對（第 3.2 節的抽法，種子 20261222）；loss = BCE + 0.5 × R，R = 各對 softplus(s_success − s_failure) 的平均，s = 該 episode 在 call 0..24 的最大 logit（RankNet 的成對損失）。Early stopping 與選模只看 validation BCE。測試分數仍是 sigmoid 的 running max。
 - **符號**：BCE = 原本只用逐次 masked BCE 的訓練（這裡用既有的 OOF 分數，見第 3 節 C1）；λ = 0 = 新程式關掉 Ranking 項，與原程式逐位元相同；SS-c、ST-c 見第 6 節；perm = 任務內置換標籤（train、validation 各自打亂，種子 20261220）；bern = Bernoulli 標籤（每個部分、每個任務的真實失敗率，種子 20261221）。
 - **訓練次數**：Hybrid M4、M6、M7 180 次；SS-c 與 ST-c（M4、M7）240 次；perm 與 bern 標籤下的 Hybrid 與 λ = 0（M4、M7）480 次；C1 (ii) 的 λ = 0（M4、M7，fold 0、seed 0）8 次。合計 908 次（`fits.csv`、`manifest.json`）。BCE 欄沿用既有分數，所以第 2 節的同裝置 λ = 0 重訓（180 次）沒有執行。
-- **裝置**：全部 908 次都在 server B 的 RTX 3090（與既有 run 同一台 server、同一型號的 GPU；各組訓練用哪一張的證據不同，精確的說法見第 12 節 (d)），`setup_torch(1)`（關閉 TF32、1 個執行緒），4 個 worker 共用這張 GPU（`fits.csv` 的 `gpu` 欄全部是 RTX 3090）。單元測試、C1 (i)、配對池與評估只用 CPU。server B 有兩張 RTX 3090，index 0 是已知故障、永遠不用的那張；計時以外的全部訓練（Hybrid、SS-c、ST-c、置換與 Bernoulli 標籤，888 次）由工作區的啟動腳本以 `CUDA_VISIBLE_DEVICES=1` 執行（沒有設定 `CUDA_DEVICE_ORDER`）。C1 (ii) 與計時（20 次）的 log 沒有記錄 index；計時的 12 次已在 index 1 上重訓並逐位元核對（第 14 節）。E1 執行期間的 log（`$COMP_WORK/logs/v4_e1_*.log`）**沒有** `nvidia-smi` 的放置紀錄。C1 (ii) 與查核者重訓的模型用的是正常的那張 GPU，證據是：C1 (ii) 的 8 個 λ = 0 模型與既有儲存的分數逐位元相同；查核者在 `CUDA_VISIBLE_DEVICES=1` 上（以 `nvidia-smi` 確認程序在 index 1）重訓兩組既有的模型（Hybrid M7、ST-c M4，fold 2、seed 1，四格設定），8 個模型與存檔逐位元相同（[`v4_e1_code.md`](../05_audit/v4_e1_code.md) 第 4 節）。計時的 12 次（Hybrid M4、M6、M7，fold 0、seed 0）沒有記錄 GPU index，沒有直接證據。（2026-12-19 查核後補充，見第 11、12、13 節。）
+- **裝置**：全部 908 次都在 server B 的 RTX 3090（與既有 run 同一台 server、同一型號的 GPU；各組訓練用哪一張的證據不同，精確的說法見第 12 節 (d)），`setup_torch(1)`（關閉 TF32、1 個執行緒），4 個 worker 共用一張 GPU（888 次在 index 1；`fits.csv` 的 `gpu` 欄全部是 RTX 3090）。單元測試、C1 (i)、配對池與評估只用 CPU。server B 有兩張 RTX 3090，index 0 是已知故障、永遠不用的那張；計時以外的全部訓練（Hybrid、SS-c、ST-c、置換與 Bernoulli 標籤，888 次）由工作區的啟動腳本以 `CUDA_VISIBLE_DEVICES=1` 執行（沒有設定 `CUDA_DEVICE_ORDER`）。C1 (ii) 與計時（20 次）的 log 沒有記錄 index；計時的 12 次已在 index 1 上重訓並逐位元核對（第 14 節）。E1 執行期間的 log（`$COMP_WORK/logs/v4_e1_*.log`）**沒有** `nvidia-smi` 的放置紀錄。C1 (ii) 與查核者重訓的模型用的是正常的那張 GPU，證據是：C1 (ii) 的 8 個 λ = 0 模型與既有儲存的分數逐位元相同；查核者在 `CUDA_VISIBLE_DEVICES=1` 上（以 `nvidia-smi` 確認程序在 index 1）重訓兩組既有的模型（Hybrid M7、ST-c M4，fold 2、seed 1，四格設定），8 個模型與存檔逐位元相同（[`v4_e1_code.md`](../05_audit/v4_e1_code.md) 第 4 節）。計時的 12 次（Hybrid M4、M6、M7，fold 0、seed 0）沒有記錄 GPU index，沒有直接證據；之後在 index 1 上重訓，12 個模型與存檔逐位元相同（第 14 節）。所以現在 908 次都有證據不是出自故障的那張：888 次在 index 1 上啟動；其餘 20 次（C1 (ii) 8 次、計時 12 次）沒有記錄 index，但都與正常那張 GPU 的結果逐位元相同。（2026-12-19 查核後補充，見第 11、12、13、14 節。）
 - **時間（台北時間 2026-12-19）**：
   - 14:42 配對池與 C3（CPU，數秒）；14:42–14:46 C2 單元測試（53 秒）與 C1 (i)（178 秒）。
   - 14:47:42–14:48:09 C1 (ii) 的 8 次訓練；14:49 依 C1 (ii) 決定 BCE 欄的來源，寫進計畫第 8 節並 commit（`25d2bf1`），早於任何 Hybrid 模型。
   - 14:50:03–14:50:38 計時（Hybrid 的 M4、M6、M7，fold 0、seed 0，12 次，35 秒）。
   - 14:51:49–15:23:51 全部訓練（32 分鐘）：Hybrid 到 14:58:28，SS-c 與 ST-c 到 15:08:32，置換與 Bernoulli 標籤到 15:23:51。順序在 14:49 的計畫紀錄中事先寫定。
   - 15:25:05 評估（`v4_eval.py`，只跑一次，10 秒）。
-  - 908 次訓練各自的訓練時間加總 114.8 分鐘（`checks.md`）；每次的中位數 4.1–10.2 秒，依 arm、標籤做法與組別而定（4.1 秒是 C1 (ii) 的 `bce0.true.M7`，只有 4 次訓練）。計畫的估計（純訓練 1.5–2 個 GPU 小時）與加總相近；4 個 worker 並行，實際只花約 33 分鐘。
+  - 908 次訓練各自的訓練時間加總 114.8 分鐘（`checks.md`）；每次的中位數 4.1–10.2 秒，依 arm、標籤做法與組別而定（4.1 秒是 C1 (ii) 的 `bce0.true.M7`，只有 4 次訓練）。計畫的估計（純訓練 1.5–2 個 GPU 小時）與加總相近；4 個 worker 並行，實際只花約 32 分鐘（14:51:49–15:23:51）。
 
 ## 3. 檢查
 
@@ -98,7 +98,7 @@ SS-c 與 ST-c 用與 Hybrid 相同的抽樣清單，去掉被標為「無法重�
 | G(ST-c) − G(BCE) | +3.4 [−0.6, +7.7]（`V4-E1-G-STCmBCE`），無法區分 |
 | SS-c − ST-c：M4 / M7 | +0.3 [−2.9, +3.4]（`V4-E1-SSCmSTC-M4`） / −2.1 [−4.4, +0.1]（`V4-E1-SSCmSTC-M7`），都無法區分 |
 
-**被去掉的比例**：每一折的訓練池都有任務只剩 1 個場景（fold 0–3 各 1 個任務，fold 4 有 2 個；fold 3 另有一個任務在池中沒有場景；`pair_pool.csv`），它們的抽樣全部被標為無法重配。以 seed 0–2、epoch 0–99 的完整抽樣清單計算，五折被去掉的比例是 1.1%、1.0%、1.1%、1.2%、2.4%（`V4-E1-DROP-SHARE-F0` 到 `-F4`）；SS-c 與 ST-c 實際跑過的 epoch 中是 1.3%（`V4-E1-DROP-SHARE-RUN`）。每任務的比例在 `pair_pool.csv` 的 `repair_dropped_share` 欄。
+**被去掉的比例**：每一折的訓練池都有任務只剩 1 個場景（fold 0–3 各 1 個任務，fold 4 有 2 個；fold 3 另有一個任務在池中沒有場景；`pair_pool.csv`），它們的抽樣全部被標為無法重配；有三或四個場景的任務在某個 epoch 中若有一個場景占該任務超過一半的抽樣，也會捨去一小部分（0.4%–3.5%，見第 13 節 (d)）。以 seed 0–2、epoch 0–99 的完整抽樣清單計算，五折被去掉的比例是 1.1%、1.0%、1.1%、1.2%、2.4%（`V4-E1-DROP-SHARE-F0` 到 `-F4`）；SS-c 與 ST-c 實際跑過的 epoch 中是 1.3%（`V4-E1-DROP-SHARE-RUN`）。每任務的比例在 `pair_pool.csv` 的 `repair_dropped_share` 欄。
 
 ## 7. 判讀（先第 3.5 節，再第 3.7 節，逐步套用）
 

@@ -7,8 +7,8 @@
 | 文件 | 內容 | 狀態 |
 |---|---|---|
 | [`exp1_ranking.md`](exp1_ranking.md) | E1：在 BCE 之外加入同起點的 Pairwise Ranking Loss（Hybrid）。結果、檢查（C1–C5）、置換標籤的控制、內部對照（SS-c、ST-c）、判讀、偏離紀錄、重跑指令、給組員的人工核對；第 11、12、13 節是查核後的修正 | 完成並通過兩份獨立查核。主要量 I 與 G(Hybrid)、Δ7 依事先寫定的規則「暫不判定」（置換標籤的控制：G(Hybrid) 與 I 未通過差值條件 (b)、(c)；Δ7 未通過 M7 本身變化的條件 (d)） |
-| [`external_method.md`](external_method.md) | E2：外部方法（Foresight、ReAP）的可行性紀錄、ReAP 的改寫原則與試跑 | E2 進行中（由 E2 的 agent 負責） |
-| `exp2.md` | E2 的實驗文件 | 由 E2 的 agent 產生中，尚未存在 |
+| [`external_method.md`](external_method.md) | E2：外部方法（Foresight、ReAP）的可行性紀錄、ReAP 改寫的操作定義（第 8 節，試跑前寫定）與試跑（第 9 節）；第 10 節是查核後附加的註記（差異清單漏列的兩項，定義沒有改變） | 完成。Foresight 排除；ReAP 依第 4.2 節的機械規則選定（官方程式的改寫） |
+| [`exp2.md`](exp2.md) | E2：ReAP（官方程式的改寫，5 折 × 3 個 seed，c = 25，815 對）的結果、讀法、執行紀錄、檢查、外洩檢查、限制、與原方法的差異、偏離紀錄；第 10 節是外洩檢查結果的事後描述（episode 長度，沒有重訓） | 完成並通過獨立查核。ReAP 的同場景 AUROC 高於 50；ReAP − M4 無法區分；ReAP − M7 高於 0。都是整套方法的比較，不能歸因於影像或任何單一因素，也不能說明影像有沒有額外效益。外洩檢查只作描述 |
 
 ## 結果檔（`audit/results/final_1223_v4/`）
 
@@ -17,13 +17,15 @@
 | [`v4_table.csv`](../../../audit/results/final_1223_v4/v4_table.csv) | **正式結果表**，欄位與 `audit/results/final_1223_v3/main_table.csv` 相同，id 都以 `V4-` 開頭。E1 的列逐字照抄 `e1/table_e1.csv`，再依 `e1/readings.json` 機械地加上正式判定：「暫不判定」的量（G(Hybrid)、I、Δ7）在 `reading` 欄寫 `not judged (...)` 並列出未成立的條件；M6 的各列與 Δ6 標為 descriptive；內部對照與 Bernoulli 的各列標為 listed only。E2 有 `e2/table_e2.csv` 之後，它的列原樣附在後面 |
 | [`e1/`](../../../audit/results/final_1223_v4/e1/) | E1 的全部結果檔（`table_e1.csv`、`readings.json`、`fits.csv`、`pair_pool.csv`、`by_pair.csv.gz`、`oof_scores.csv.gz`、`selected.csv`、`histories.json.gz`、`estimates.csv`、`checks.md`、`manifest.json`、`c1_cpu.json`、`c1_gpu.json`、`c3.json`、`unit_tests.json`）；說明見 `exp1_ranking.md` 第 10 節。`readings.json` 對暫不判定的量仍保留區間用詞，正式判定是它的 `interpretable` 欄與 `v4_table.csv` |
 | [`figures/`](../../../audit/results/final_1223_v4/figures/) | `fig_v4_e1`（E1：BCE 與 Hybrid 下 M4、M6、M7 的水準、三個差值與 I；G(Hybrid) 與 I 標 † = 暫不判定）、`fig_v4_main`（報告的 Fig. 2，只有 BCE 的監控器）的 pdf 與 png，以及 `values.json`（圖上每個數字與它的 id、對照的巨集檔） |
-| `e2/` | E2 的結果（由 E2 的 agent 產生） |
+| [`e2/`](../../../audit/results/final_1223_v4/e2/) | E2 的全部結果檔（`table_e2.csv`、`estimates.csv`、`oof_scores.csv.gz`、`by_pair.csv.gz`、`fits.csv`、`checks.md`、`checks.json`、`manifest.json`、`scores/`、`perm/`、`pilot/`、`data/`）；說明見 `exp2.md` 第 9 節。`table_e2.csv` 的列原樣附在 `v4_table.csv` 後面 |
 
 ## 查核紀錄（`docs/experiments/05_audit/`）
 
 - [`v4_e1_numbers.md`](../05_audit/v4_e1_numbers.md)：E1 數字的獨立重算（選模、OOF 分數、每一列、逐對檔、C5、抽樣、標籤、配對池、判讀）。通過。
-- [`v4_e1_code.md`](../05_audit/v4_e1_code.md)：E1 程式與流程的逐行查核、自己的重算、突變測試、在 server B 的 index 1（正常的那張 RTX 3090，以 `nvidia-smi` 確認放置）上的重訓。通過。
+- [`v4_e1_code.md`](../05_audit/v4_e1_code.md)：E1 程式與流程的逐行查核、自己的重算、突變測試、在 server B 的 index 1（正常的 RTX 3090）上重訓 8 個既有模型。通過。
 - 兩份的 minor 與 nit 已依 `exp1_ranking.md` 第 11 節處理（文件修正、三項新增的單元測試）；結果數字沒有改變。
+- [`v4_e1_timing_gpu.md`](../05_audit/v4_e1_timing_gpu.md)：E1 計時那 12 次訓練在 index 1 上重訓，與存檔逐位元相同（主流程執行，沒有另一個 agent 覆核）。
+- [`v4_e2.md`](../05_audit/v4_e2.md)：E2 的獨立重算（OOF 分數、配對值、`table_e2.csv` 的每一列）、選出的 checkpoint、切分、獨立的推論路徑重新評分、程式與流程的查核。通過；3 個 minor 與 1 個 nit 已依 `exp2.md` 第 5–7 節處理（文件與 `manifest.json` 的偏離清單），數字沒有改變。
 
 ## 重建
 
