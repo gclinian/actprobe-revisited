@@ -157,3 +157,37 @@ CUDA_VISIBLE_DEVICES="" nice -n 10 $COMP_PY -B complementarity/scripts/v4_reap_e
 | `scores/` | 每個 fold × seed 的 test 分數（`score_c25` 是 E2 的分數；`detector_c25` 是 stage-1 detector 的分數，不是 E2 的分數）與時間 |
 | `perm/` | 外洩檢查：置換後的標籤摘要、test 分數、170 對的配對值與時間 |
 | `pilot/`、`data/` | 試跑的時間與 validation 紀錄、切分摘要與 selftest |
+
+## 10. 外洩檢查低於 50 的描述：episode 長度（事後、沒有重訓、只作描述）
+
+**地位。** 這一節是看過外洩檢查的結果（`V4-E2-PERM-F0S0` 低於 50）之後才提出的，**不是事先寫定的分析**，只作描述：它不重訓任何模型，不能檢驗原因，也不改變 E2 的任何讀法（第 2 節）或第 4 節的外洩檢查結論。預測、統計量與區間的做法在任何計算之前寫在這裡並 commit（2026-12-20 00:09 寫定，台北時間）；寫定之前只看過已存分數檔的欄名與最前面兩列（確認格式），沒有計算任何統計量。若某項預測不成立，照實寫，不另找其他統計量。
+
+### 10.1 官方的訓練目標（由 server 上的官方 clone 與轉接程式讀出）
+
+- 官方 `reap/data/preprocessing.py` 的 `progress_label(result, frame, length)`：`result == 1`（標為成功）時是 0；否則是 `clip(frame / max(length − 1, 1), 0, 1)`。轉接程式 `v4_reap_common.progress_label` 與它相同，`length` = 真正的 episode 長度 `n_calls`（Policy 呼叫數）。
+- Stage 1（detector）：第 k 次呼叫的目標 = `progress_label(result, k, n_calls)`，k = 0..L − 1，L = min(n_calls, 25)。
+- Stage 2（predictor，E2 的分數來自它）：第 k 次呼叫的目標 = `progress_label(result, min(k + 1, n_calls − 1), n_calls)`；第 24 次呼叫而 n_calls > 25 時不是訓練樣本。
+- 兩個 stage 的損失都是官方的 `balanced_bce`：BCE（連續目標）乘上依 `result` 的 class 權重（train 呼叫數 / 該類呼叫數）後平均。
+- 外洩檢查中 `result` 是置換後的標籤，`n_calls` 沒有置換（PLAN 第 8 節 16:43 的寫定）。所以標為「失敗」的 episode 的目標隨 k / (n_calls − 1) 上升；真失敗都跑到 50 次呼叫（目標 k / 49），真成功較短，同一個 k 的目標較大。標為「成功」的 episode 目標都是 0。
+
+### 10.2 預測（若第 4 節的猜測是主要原因，已存的分數應該呈現的樣子）
+
+- **P1**：fold 0 的 170 對中，成功端（真成功）的 episode，置換標籤模型的 episode 分數（call 0..24 的 running max）隨真正的 n_calls 增加而下降：Spearman 相關係數低於 0。
+- **P2**：置換標籤模型的配對值（失敗端分數較高計 1），在成功端較短的配對上低於成功端較長的配對（P2a）；成功端接近 50 次呼叫的配對，配對值的平均接近 50（P2b）。
+- **P3**（只對 train 部分做算術，不用模型）：fold 0 的 train 部分在置換標籤下標為失敗的 episode 中，真成功的平均目標大於真失敗的平均目標。
+
+### 10.3 資料與統計量（寫定）
+
+- 資料：`d = comp.rq3_data.load_dataset()`；長度 = `d.n_calls`；配對 = `comp.pairs.build_pairs(25)` 中失敗端屬於 test fold 0 的配對（應是 170 對、30 個場景、7 個任務），列號由 `d.key_index()` 取得；分數 = 已存的 episode 分數 `score_c25`：置換標籤模型 `perm/perm_test_f0_s0.csv.gz`，真實標籤模型（fold 0、seed 0）`scores/test_f0_s0.csv.gz`（sha256 先與 `manifest.json` 比對）。由這些分數重算的配對值（容差 1e-6）必須與 `perm/by_pair_f0.csv.gz` 的兩欄完全相同。
+- 區間：`comp.pairs.boot_weights(2000, 20261223)['init']`，也就是 500 個場景在各任務內重抽 2,000 次（與正式區間同一種做法，只有 seed 不同：**20261223**），95% percentile（`comp.pairs.percentile_ci`，不是有限值的重抽捨去並記錄次數）。每筆 episode 或每一對的權重 = 它的場景在該次重抽的權重。
+- **P1 的統計量**：S = 170 對的成功端去重後的 episode。ρ = S 上 (n_calls, episode 分數) 的 Spearman 相關係數（平均名次的 Pearson 相關）。每次重抽把每筆 episode 重複「場景權重」次，重新給名次。**成立**：ρ 的區間上界 < 0；否則不成立（下界 > 0 時寫成方向相反）。
+- **P2 的統計量**：m = S 的 n_calls 中位數。短 = 成功端 n_calls ≤ m 的配對，長 = 成功端 n_calls > m 的配對。AUROC_短、AUROC_長 = 各組的配對值平均（與 `comp.pairs` 相同的比值估計），D = AUROC_長 − AUROC_短，在同一次重抽上計算（某一組在該次重抽中沒有配對時為非有限值）。報告兩組的配對數與場景數。**P2a 成立**：D 的區間下界 > 0。接近 50：成功端 n_calls ≥ 45 的配對；**P2b 成立**：這一組 AUROC 的區間包含 50（與隨機無法區分）。這一組少於 10 對時，P2b 記為「無法評估」。長組沒有配對時（m 等於最大值），P2a 記為「無法評估」。
+- **P3 的統計量**：`sp = comp.rq3_data.make_split(d, 0)`，train 部分 `sp.train`；置換標籤 `y = comp.v4_train.fit_labels_v4(d, sp, 'perm', 0)`（1 = 失敗；外洩檢查用的就是它，先與 `perm/labels_f0_s0.json` 的各任務計數比對）。在 y = 1 的 train episode 中，依真實成敗分兩組。主要量：stage-1 目標在已存的呼叫 k = 0..L − 1 上的平均，先在每筆 episode 內平均，再對 episode 平均；另列 stage-2 目標（predictor 的訓練樣本）的同樣平均。報告兩組的 episode 數、呼叫數與 n_calls 的範圍。**成立**：主要量的真成功平均 > 真失敗平均。這是固定 train 部分的算術，沒有區間。
+- 同樣的 P1、P2 統計量也對**真實標籤**的 ReAP（fold 0、seed 0）計算，並列。P3 不適用於真實標籤（標為失敗的都是真失敗）。
+- 程式：`complementarity/scripts/v4_reap_lengthcheck.py`（新檔），在 server 上只用 CPU 執行；輸出 `audit/results/final_1223_v4/e2/perm/length_check.json`。
+
+### 10.4 限制（事先寫明）
+
+- 只有一折、一個 seed、一次置換；區間只反映場景的重抽，不含置換與訓練的變異。
+- 與猜測一致的描述**不是**對猜測的檢驗：沒有重訓（例如把長度也一起置換，或用不含長度的目標），所以不能確定低於 50 的原因。
+- 事後提出，看過結果；不進入任何讀法，也不改變第 4 節「沒有看到外洩使分數偏高的跡象」的結論。
