@@ -1,6 +1,6 @@
 {
  "all_passed": true,
- "seconds": 53.1,
+ "seconds": 50.7,
  "device": "cpu",
  "torch": "2.10.0+cu128",
  "tests": {
@@ -260,6 +260,122 @@
    },
    "passed": true,
    "bad_input": "phase-1 joint train+validation shuffle (seeds 0-19)",
+   "fails_on_bad_input": true
+  },
+  "10_draws_match_spec_3_2": {
+   "expected": "draw_epoch = the verbatim draws of section 3.2 (seed [20261222, fold, seed, epoch], j -> (F[j // n_S], S[j % n_S])), 480 draws, pair by pair",
+   "cases": {
+    "f0s0e0": {
+     "n_draws": 480,
+     "n_steps": 30,
+     "equal": true
+    },
+    "f1s2e0": {
+     "n_draws": 480,
+     "n_steps": 30,
+     "equal": true
+    },
+    "f1s2e7": {
+     "n_draws": 480,
+     "n_steps": 30,
+     "equal": true
+    },
+    "f3s0e0": {
+     "n_draws": 480,
+     "n_steps": 30,
+     "equal": true
+    },
+    "f2s1e5": {
+     "n_draws": 480,
+     "n_steps": 30,
+     "equal": true
+    },
+    "f4s2e99": {
+     "n_draws": 480,
+     "n_steps": 30,
+     "equal": true
+    }
+   },
+   "passed": true,
+   "bad_input": "independent draws with fold and seed exchanged in the generator seed (cases fold != seed)",
+   "fails_on_bad_input": true
+  },
+  "11_bern_labels_match_spec_3_5": {
+   "expected": "Bernoulli labels = independent implementation of section 3.5 (rate per part and task)",
+   "folds_seeds": {
+    "f0s0": {
+     "equal": true,
+     "n_diff_if_pooled": 104
+    },
+    "f0s1": {
+     "equal": true,
+     "n_diff_if_pooled": 104
+    },
+    "f0s2": {
+     "equal": true,
+     "n_diff_if_pooled": 98
+    },
+    "f1s0": {
+     "equal": true,
+     "n_diff_if_pooled": 103
+    },
+    "f1s1": {
+     "equal": true,
+     "n_diff_if_pooled": 100
+    },
+    "f1s2": {
+     "equal": true,
+     "n_diff_if_pooled": 82
+    },
+    "f2s0": {
+     "equal": true,
+     "n_diff_if_pooled": 101
+    },
+    "f2s1": {
+     "equal": true,
+     "n_diff_if_pooled": 101
+    },
+    "f2s2": {
+     "equal": true,
+     "n_diff_if_pooled": 113
+    },
+    "f3s0": {
+     "equal": true,
+     "n_diff_if_pooled": 74
+    },
+    "f3s1": {
+     "equal": true,
+     "n_diff_if_pooled": 76
+    },
+    "f3s2": {
+     "equal": true,
+     "n_diff_if_pooled": 59
+    },
+    "f4s0": {
+     "equal": true,
+     "n_diff_if_pooled": 81
+    },
+    "f4s1": {
+     "equal": true,
+     "n_diff_if_pooled": 88
+    },
+    "f4s2": {
+     "equal": true,
+     "n_diff_if_pooled": 72
+    }
+   },
+   "passed": true,
+   "bad_input": "rate pooled over train and validation",
+   "fails_on_bad_input": true
+  },
+  "12_repair_matches_spec_3_6_real": {
+   "expected": "repair = independent implementation of section 3.6 (drop the LAST 2b - m draws of the largest scene; shift b or m - b), every epoch checked",
+   "n_epochs": 300,
+   "n_epochs_equal": 300,
+   "n_dropped": 1927,
+   "passed": true,
+   "bad_input": "drop the FIRST 2b - m draws instead of the last",
+   "n_epochs_where_drop_first_differs": 50,
    "fails_on_bad_input": true
   }
  }
