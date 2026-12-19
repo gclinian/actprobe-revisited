@@ -341,7 +341,7 @@ def cmd_c1gpu(a):
                                       val_loss_new=mn["val_loss"], val_loss_stored=mo["val_loss"],
                                       epochs_new=mn["epochs_run"], epochs_stored=mo["epochs_run"],
                                       history_equal=bool(hn.shape == ho.shape and np.array_equal(hn, ho)),
-                                      y_fit_sha_equal=mn["y_fit_sha"] == mo["y_fit_sha"],
+                                      y_fit_sha_equal=(mn["y_fit_sha"] == mo["y_fit_sha"]) if "y_fit_sha" in mo else None,
                                       gpu_new=mn["host_gpu"], gpu_stored=mo["host_gpu"], n_test=te)
             worst = max(worst, dtest)
         ln = {k: v["val_loss_new"] for k, v in gr["configs"].items()}
