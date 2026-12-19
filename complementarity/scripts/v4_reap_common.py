@@ -48,6 +48,25 @@ def _set_caches() -> None:
 
 _set_caches()
 
+
+def _short_tmpdir() -> None:
+    """DataLoader workers pass batches through UNIX sockets created in TMPDIR (multiprocessing resource sharer and
+    torch_shm_manager); a socket path under $COMP_WORK exceeds the 108-byte AF_UNIX limit. Only these ephemeral
+    sockets therefore go to a private, short directory /tmp/comp-v4-e2-<pid>, which is removed at exit. No data
+    file is written there (caches and outputs stay under $COMP_WORK/v4/e2)."""
+    import atexit
+    import shutil
+    import tempfile
+    d = f"/tmp/comp-v4-e2-{os.getpid()}"
+    os.makedirs(d, mode=0o700, exist_ok=True)
+    os.environ["TMPDIR"] = d
+    tempfile.tempdir = None
+    pid = os.getpid()
+    atexit.register(lambda: shutil.rmtree(d, ignore_errors=True) if os.getpid() == pid else None)
+
+
+_short_tmpdir()
+
 import numpy as np  # noqa: E402
 
 REAP_COMMIT = "8cabd01d2babab61787b251cc9f80768d4e1879e"
