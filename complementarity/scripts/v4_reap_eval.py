@@ -121,7 +121,7 @@ def server_of_runs(queue_log: Path) -> dict:
     out = {(0, 0): "D"}
     if queue_log.exists():
         for line in queue_log.read_text().splitlines():
-            m = re.search(r"server([A-D]) dev=\d+ start f(\d)s(\d)", line)
+            m = re.search(r"server([A-D]) dev=\d+ start f(\d) s(\d)", line)
             if m:
                 out[(int(m[2]), int(m[3]))] = m[1]
     return out
@@ -350,9 +350,10 @@ def main():
     # ------------------------------------------------------------------ fits.csv
     srv = server_of_runs(e2 / "queue" / "queue.log")
     frows = []
-    for f in FOLDS:
-        for s in PLANNED_SEEDS:
-            base = e2 / "runs" / f"fold{f}" / "runs" / NAME / f"seed{s}"
+    jobs = [("true", f, s, e2 / "runs") for f in FOLDS for s in PLANNED_SEEDS] + [("perm", 0, 0, e2 / "runs_perm")]
+    for lab, f, s, rroot in jobs:
+        if True:
+            base = rroot / f"fold{f}" / "runs" / NAME / f"seed{s}"
             tj = json.loads((base / "timing.json").read_text()) if (base / "timing.json").exists() else {}
             for stg in ("detector", "predictor"):
                 sd = base / stg
@@ -360,14 +361,14 @@ def main():
                     continue
                 h = json.loads((sd / "validation_history.json").read_text()) if (sd / "validation_history.json").exists() else []
                 at = [json.loads(x) for x in (sd / "adapter_timing.jsonl").read_text().splitlines()] if (sd / "adapter_timing.jsonl").exists() else []
-                r = dict(fold=f, seed=s, stage=stg, finished=(sd / "final.pt").exists(),
+                r = dict(labels=lab, fold=f, seed=s, stage=stg, finished=(sd / "final.pt").exists(),
                          steps=ckpt_step(sd / "final.pt") if (sd / "final.pt").exists() else None,
                          selected_step=ckpt_step(sd / "best.pt") if (sd / "best.pt").exists() else None,
                          wall_seconds=tj.get(f"{stg}_wall_seconds"),
                          process_seconds=sum(a.get("seconds_this_process", 0) for a in at),
                          latent_seconds=(at[-1].get("latent_cache") or {}).get("seconds") if at else None,
                          resumed=any(a.get("resumed_from") for a in at), gpu=";".join(sorted({a["gpu"] for a in at})),
-                         server=srv.get((f, s), ""), started=tj.get("started"), ended=tj.get("finished"))
+                         server=srv.get((f, s), "") if lab == "true" else "D", started=tj.get("started"), ended=tj.get("finished"))
                 for x in h:
                     r[f"val_bTWA_{x['step']}"] = x["bTWA"]
                     r[f"val_loss_{x['step']}"] = x["loss"]
@@ -379,7 +380,7 @@ def main():
                 frows.append(r)
     fits = pd.DataFrame(frows)
     fits.to_csv(out / "fits.csv", index=False)
-    checks["fits_finished"] = int(fits[(fits.stage == "predictor")].finished.sum())
+    checks["fits_finished"] = int(fits[(fits.stage == "predictor") & (fits.labels == "true")].finished.sum())
     fin = fits[fits.finished]
     checks["selected_step_matches_history"] = bool(
         (fin.selected_step.astype(float) == fin.best_step_by_history.astype(float)).all())
@@ -441,7 +442,10 @@ def main():
                repo_commit=git_head(repo), environment=vers,
                inputs={k: dict(sha256=sha256(Path(p))) for k, p in inputs.items() if Path(p).exists()},
                inputs_not_hashed={"v4/e2/cache/frames224.u8": "21.5 GB frame cache (deleted after E2); built by "
-                                  "v4_reap_data.py frames from $COMP_WORK/frames, checked by its selftest"},
+                                  "v4_reap_data.py frames from $COMP_WORK/frames, checked by its selftest",
+                                  "v4/e2/cache/frames224_index.npz": "deleted with the cache; sha256 at the first "
+                                  "evaluation run (2026-12-19 23:41 Taipei time): "
+                                  "c9f33b97df444bb3a9b378d35a6b77315dafad04ad51088bc271f783856efacd"},
                settings=dict(c=C25, tol=TOL, n_boot=CP.N_BOOT, boot_seed=CP.BOOT_SEED, boot_scheme="init",
                              seeds_planned=list(PLANNED_SEEDS), seeds_finished=seeds, folds=list(FOLDS),
                              steps_per_stage=10000, effective_batch=64, micro_batch="64 x 1", lr=1e-4,
@@ -449,8 +453,11 @@ def main():
                              calibration_seed=CAL_SEED, horizon_calls=1, horizon_env_steps=10,
                              leak_check_perm_seed=20261220, score="running max over calls 0..24 of the predictor "
                              "sigmoid"),
-               n_runs=int(len(fits[fits.stage == "predictor"])), gpu_models=fits.gpu.value_counts().to_dict(),
-               train_seconds_total=float(np.nansum(fits.wall_seconds.astype(float))), deviations=DEVIATIONS,
+               n_runs=int(len(fits[(fits.stage == "predictor") & (fits.labels == "true")])),
+               gpu_models_by_stage=fits[fits.labels == "true"].gpu.value_counts().to_dict(),
+               train_seconds_total=float(np.nansum(fits[fits.labels == "true"].wall_seconds.astype(float))),
+               leak_check_train_seconds=float(np.nansum(fits[fits.labels == "perm"].wall_seconds.astype(float))),
+               deviations=DEVIATIONS,
                files=sorted(str(p.relative_to(out)) for p in out.rglob("*") if p.is_file()),
                eval_seconds=None)
     man["eval_seconds"] = round(time.time() - t0, 1)
