@@ -1,0 +1,85 @@
+{
+ "item": "V4 E1: same-scene pairwise ranking term added to BCE (c = 25)",
+ "status": "exploratory (V4 E1), fixed in docs/plan/PLAN_1223_V4.md before any V4 number",
+ "spec": "docs/plan/PLAN_1223_V4.md sections 2, 3, 5, 6, 7, 8",
+ "commit": "5e700ecdad462062c4b5730532b287b72df2b32a",
+ "bce_source": "stored",
+ "inputs": {
+  "rq3/dataset.npz": {
+   "sha256": "e523d020a5c75580852c745255458bc7229832369b135b96f894088f26802204"
+  },
+  "rq3/vis_dinov3_vitb16.npy": {
+   "sha256": "e491d637918b1dbfe6c3a3fba6253dd01b48f0e09335d8c4026ab311368cebe5"
+  },
+  "rq3/scores/main/lstm-M4-c25.npz": {
+   "sha256": "529054ea6441216c0d231343d0d2f5e3f0e9cb3b640ea72fcdf1007c727a20f5"
+  },
+  "rq3/scores/main/lstm-M6-c25.npz": {
+   "sha256": "4a7cbb37485f57ca76247caab57ddfb71cc2a9ae3e734489f18650f27780e886"
+  },
+  "rq3/scores/main/lstm-M7-c25.npz": {
+   "sha256": "67fd65afaf9383b8a86335cc2204553f8a4432185912cbbaabb6a36e89cd49b6"
+  }
+ },
+ "official_table": "complementarity/results/09_phase2_summary/official_table.csv",
+ "settings": {
+  "c": 25,
+  "lam": 0.5,
+  "pairs_per_step": 16,
+  "pair_seed": 20261222,
+  "perm_seed": 20261220,
+  "bern_seed": 20261221,
+  "tol": 1e-06,
+  "n_boot": 2000,
+  "boot_seed": 20261118,
+  "boot_scheme": "init",
+  "grid": [
+   "lr0.001_wd0.0001",
+   "lr0.001_wd0.01",
+   "lr0.0003_wd0.0001",
+   "lr0.0003_wd0.01"
+  ],
+  "max_epochs": 100,
+  "patience": 10,
+  "batch": 64
+ },
+ "n_fits": 908,
+ "fits_by_arm_labels": {
+  "bce0.bern": 120,
+  "bce0.perm": 120,
+  "bce0.true": 8,
+  "hybrid.bern": 120,
+  "hybrid.perm": 120,
+  "hybrid.true": 180,
+  "ssc.true": 120,
+  "stc.true": 120
+ },
+ "gpu_models": {
+  "NVIDIA GeForce RTX 3090": 908
+ },
+ "train_time_s_total": 6887.435806274414,
+ "deviations": [
+  "pair_pool.csv: the dropped share of the re-pairing (section 3.6) is counted over the full pair schedules of training seeds 0, 1, 2 and epochs 0-99 (true labels; the schedule does not depend on the group, configuration or early stopping); fits.csv also has the draws dropped in the epochs each SS-c / ST-c fit actually ran.",
+  "fits.csv 'val_rank_loss' is the validation ranking loss at the selected (best-BCE) epoch; the per-epoch values are in histories.json.gz.",
+  "fits.csv 'sched_sha1' is the sha1 of the (f, s, keep) arrays of epochs 0-99 of the arm's schedule (all epochs the fit could use), so that it is the same for every group and configuration of one (arm, labels, fold, seed).",
+  "C1 (ii) compares the test scores (running max over calls 0..24 on the 600 test episodes of fold 0) as the specification says; c1_gpu.json also lists the largest per-call difference over all 3,000 episodes.",
+  "When a step has no kept pair (SS-c / ST-c) or the pool is empty, no pair forward is run (R = 0), so no dropout random numbers are drawn for it."
+ ],
+ "files": [
+  "by_pair.csv.gz",
+  "c1_cpu.json",
+  "c1_gpu.json",
+  "c3.json",
+  "checks.md",
+  "estimates.csv",
+  "fits.csv",
+  "histories.json.gz",
+  "oof_scores.csv.gz",
+  "pair_pool.csv",
+  "readings.json",
+  "selected.csv",
+  "table_e1.csv",
+  "unit_tests.json"
+ ],
+ "eval_seconds": 10.4
+}

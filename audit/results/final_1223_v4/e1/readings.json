@@ -1,0 +1,57 @@
+{
+ "conditions": {
+  "a_M4_lo_not_above_0.5": true,
+  "a_M7_lo_not_above_0.5": true,
+  "a": true,
+  "b_G_hybrid_perm_contains_0": false,
+  "c_I_perm_contains_0": false,
+  "d_M4_hyb_minus_bce0_perm_contains_0": true,
+  "d_M7_hyb_minus_bce0_perm_contains_0": false
+ },
+ "interpretable": {
+  "G_HYB": false,
+  "I": false,
+  "D4": true,
+  "D7": false
+ },
+ "bernoulli_diagnosis": {},
+ "diagnosis": "not needed ((a) holds)",
+ "C4": {
+  "a": true,
+  "b": false,
+  "c": false,
+  "d4": true,
+  "d7": false,
+  "diagnosis": "not needed ((a) holds)"
+ },
+ "G_HYB_word": "cannot be distinguished",
+ "step": "none: G(Hybrid) not judged, so I is not judged either; table not applied",
+ "M6": {
+  "HYB-M7mM6": "cannot be distinguished",
+  "HYB-M6mM4": "lower"
+ },
+ "Delta_words": {
+  "D4": "cannot be distinguished",
+  "D6": "cannot be distinguished",
+  "D7": "cannot be distinguished"
+ },
+ "I_word": "cannot be distinguished",
+ "J_word": "cannot be distinguished",
+ "bce_source": "stored",
+ "checks": {
+  "C1_i": true,
+  "C1_ii": true,
+  "C1_ii_bitwise": true,
+  "C2": true,
+  "C3": true,
+  "C5": true,
+  "C4": {
+   "a": true,
+   "b": false,
+   "c": false,
+   "d4": true,
+   "d7": false,
+   "diagnosis": "not needed ((a) holds)"
+  }
+ }
+}
