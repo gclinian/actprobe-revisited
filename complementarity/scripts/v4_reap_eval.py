@@ -311,6 +311,15 @@ def main():
                        "ReAP.s0", Pset=P0, note="descriptive, companion of the leak check",
                        src="perm/by_pair_f0.csv.gz")
             leak["true_same_subset"] = st_t
+        # descriptive: episode length (policy calls) by TRUE outcome in the fold-0 train part; the official progress
+        # target uses this length, which is not permuted (external_method.md section 8.4)
+        tr0 = RD.make_split(d, 0).train
+        leak["train_f0_n_calls_by_true_outcome"] = {
+            ("failure" if o else "success"): dict(episodes=int((d.fail[tr0] == o).sum()),
+                                                  n_calls_min=int(d.n_calls[tr0][d.fail[tr0] == o].min()),
+                                                  n_calls_median=float(np.median(d.n_calls[tr0][d.fail[tr0] == o])),
+                                                  n_calls_max=int(d.n_calls[tr0][d.fail[tr0] == o].max()))
+            for o in (0, 1)}
         lab = out / "perm" / "labels_f0_s0.json"
         leak["labels"] = json.loads(lab.read_text()) if lab.exists() else None
     checks["leak_check"] = leak
