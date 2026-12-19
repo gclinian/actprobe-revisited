@@ -1,0 +1,186 @@
+{
+ "item": "V4 E2 leak check: episode-length description (post hoc, described only, no retraining)",
+ "spec": "docs/experiments/11_final_v4/exp2.md section 10 (written before this computation)",
+ "status": "post hoc, not pre-specified in PLAN_1223_V4; described only; changes no reading",
+ "scale": "AUROC and pair values on the 0-1 scale; rho is a Spearman correlation",
+ "bootstrap": {
+  "scheme": "init (scenes resampled within task)",
+  "n_boot": 2000,
+  "seed": 20261223,
+  "level": 0.95,
+  "weights": "comp.pairs.boot_weights(2000, 20261223)['init']"
+ },
+ "target": "official reap.data.preprocessing.progress_label: 0 if labelled success, else clip(k / max(n_calls - 1, 1), 0, 1) with the TRUE n_calls (policy calls); stage 1 at call k, stage 2 at call min(k + 1, n_calls - 1); class-balanced BCE by the (permuted) label",
+ "checks": {
+  "sha256_perm": true,
+  "sha256_true": true,
+  "pairs_fold0": {
+   "n_pairs": 170,
+   "n_scenes": 30,
+   "n_tasks": 7
+  },
+  "pair_values_equal_by_pair_f0": true,
+  "auroc_reproduced": {
+   "perm": 0.3,
+   "true": 0.7058823529411765
+  },
+  "perm_labels_match_labels_json": true
+ },
+ "success_ends": {
+  "episodes": 77,
+  "scenes": 30,
+  "n_calls_min": 25,
+  "n_calls_median": 32.0,
+  "n_calls_max": 50,
+  "n_calls_counts": {
+   "25": 7,
+   "26": 5,
+   "27": 9,
+   "28": 3,
+   "29": 3,
+   "30": 4,
+   "31": 5,
+   "32": 6,
+   "33": 3,
+   "34": 3,
+   "35": 2,
+   "36": 3,
+   "37": 2,
+   "38": 8,
+   "39": 3,
+   "40": 1,
+   "42": 2,
+   "43": 2,
+   "44": 2,
+   "45": 2,
+   "49": 1,
+   "50": 1
+  }
+ },
+ "models": {
+  "perm": {
+   "P1": {
+    "rho": 0.06972092147753088,
+    "lo95": -0.3247602610777237,
+    "hi95": 0.43357485043422184,
+    "n_resamples_finite": 2000,
+    "holds": false,
+    "direction": "cannot be distinguished from 0"
+   },
+   "P2": {
+    "split_median_n_calls": 32.0,
+    "short": {
+     "n_pairs": 98,
+     "n_scenes": 21,
+     "auroc": 0.2653061224489796,
+     "lo95": 0.09374269859813084,
+     "hi95": 0.4359374999999998,
+     "n_resamples_finite": 2000
+    },
+    "long": {
+     "n_pairs": 72,
+     "n_scenes": 19,
+     "auroc": 0.3472222222222222,
+     "lo95": 0.17073170731707318,
+     "hi95": 0.5,
+     "n_resamples_finite": 2000
+    },
+    "near50": {
+     "rule": "success n_calls >= 45",
+     "n_pairs": 8,
+     "n_scenes": 4,
+     "auroc": 0.375,
+     "lo95": 0.0,
+     "hi95": 1.0,
+     "n_resamples_finite": 1968
+    },
+    "D_long_minus_short": {
+     "value": 0.0819160997732426,
+     "lo95": -0.14677944338270424,
+     "hi95": 0.2961395113569026,
+     "n_resamples_finite": 2000
+    },
+    "P2a": "does not hold",
+    "P2b": "not assessable"
+   }
+  },
+  "true": {
+   "P1": {
+    "rho": 0.5550396774815872,
+    "lo95": 0.2929106022902488,
+    "hi95": 0.7333392450876357,
+    "n_resamples_finite": 2000,
+    "holds": false,
+    "direction": "above 0"
+   },
+   "P2": {
+    "split_median_n_calls": 32.0,
+    "short": {
+     "n_pairs": 98,
+     "n_scenes": 21,
+     "auroc": 0.8469387755102041,
+     "lo95": 0.7092781007751938,
+     "hi95": 0.9569027093596059,
+     "n_resamples_finite": 2000
+    },
+    "long": {
+     "n_pairs": 72,
+     "n_scenes": 19,
+     "auroc": 0.5138888888888888,
+     "lo95": 0.35631209818819404,
+     "hi95": 0.7169811320754716,
+     "n_resamples_finite": 2000
+    },
+    "near50": {
+     "rule": "success n_calls >= 45",
+     "n_pairs": 8,
+     "n_scenes": 4,
+     "auroc": 0.25,
+     "lo95": 0.0,
+     "hi95": 1.0,
+     "n_resamples_finite": 1968
+    },
+    "D_long_minus_short": {
+     "value": -0.3330498866213153,
+     "lo95": -0.5144580619865342,
+     "hi95": -0.11216708693123817,
+     "n_resamples_finite": 2000
+    },
+    "P2a": "does not hold",
+    "P2b": "not assessable"
+   }
+  }
+ },
+ "P3": {
+  "train_episodes": 1920,
+  "labelled_failure": 588,
+  "true_success": {
+   "episodes": 334,
+   "calls_stage1": 8005,
+   "samples_stage2": 7830,
+   "n_calls_min": 17,
+   "n_calls_median": 26.0,
+   "n_calls_max": 50,
+   "mean_target_stage1": 0.4427096159719919,
+   "mean_target_stage2": 0.4722756301962373
+  },
+  "true_failure": {
+   "episodes": 254,
+   "calls_stage1": 6350,
+   "samples_stage2": 6096,
+   "n_calls_min": 50,
+   "n_calls_median": 50.0,
+   "n_calls_max": 50,
+   "mean_target_stage1": 0.24489795918367346,
+   "mean_target_stage2": 0.25510204081632654
+  },
+  "holds": true
+ },
+ "summary": {
+  "P1_perm": "does not hold",
+  "P2a_perm": "does not hold",
+  "P2b_perm": "not assessable",
+  "P3": "holds"
+ },
+ "seconds": 0.9
+}
