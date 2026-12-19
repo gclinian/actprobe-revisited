@@ -104,9 +104,9 @@ All numbers are AUROC × 100 (50 = chance). Details, intervals and caveats are i
 - **Training objective and architecture** (part 5, phase 4; exploratory: proposed after the mid-episode results were
   seen, on the same rollouts, at mid-episode only, with settings fixed in [`docs/plan/PLAN_1223_V4.md`](docs/plan/PLAN_1223_V4.md)
   and its dated additions before any of their test numbers; [summary](audit/results/final_1223_v4/summary.md); ids from
-  [`v4_table.csv`](audit/results/final_1223_v4/v4_table.csv)). (E1) Adding a same-scene ranking term to the BCE loss
-  changes the image gain M7 − M4 by I = +1.0 [−2.8, +5.2]<!-- V4-E1-I -->; I is not judged, because a label-permutation
-  control failed, so E1 neither supports nor rules out the training objective as a limit on the value of images.
+  [`v4_table.csv`](audit/results/final_1223_v4/v4_table.csv)). (E1) With a same-scene ranking term added to the BCE loss,
+  the change of the image gain M7 − M4 is I = +1.0 [−2.8, +5.2]<!-- V4-E1-I -->; it is not judged, because a
+  label-permutation control failed, so E1 neither supports nor rules out the training objective as a limit on the value of images.
   (E2) An adaptation of the official code of one external detector, ReAP, chosen by a rule fixed in advance, reaches
   71.1 [66.8, 75.1]<!-- V4-E2-REAP -->; ReAP − M4 is +1.6 [−2.6, +5.6]<!-- V4-E2-REAPmM4 --> (cannot be distinguished
   from zero) and ReAP − M7 is +4.7 [+0.3, +9.2]<!-- V4-E2-REAPmM7 --> (above zero). ReAP has no variant without images,

@@ -64,7 +64,7 @@ V4 是第四階段，也是期末交件前的最後一個階段。它做兩件�
 | 外部方法的來源與限制（可行性七項、Foresight 排除、ReAP 的選定規則與試跑、改寫的 11 項差異、限制） | [`external_method.md`](../../../docs/experiments/11_final_v4/external_method.md)、[`exp2.md`](../../../docs/experiments/11_final_v4/exp2.md) 第 5–7 節、[`e2/manifest.json`](e2/manifest.json) |
 | 主圖：M4、M6、M7 在 BCE 與 Hybrid 下的水準、差值、G 與 I（計畫第 5 節的主圖）；報告附錄 J 的圖（兩項實驗的水準，含 ReAP）；報告 Fig. 2（BCE 的監控器） | [`figures/fig_v4_e1.pdf`](figures/fig_v4_e1.pdf)、[`figures/fig_v4_added.pdf`](figures/fig_v4_added.pdf)、[`figures/fig_v4_main.pdf`](figures/fig_v4_main.pdf)、[`figures/values.json`](figures/values.json) |
 | 報告與海報改成三段講法（保留原 RQ 編號、預先約定與結果；數字由巨集印出）：報告 29 頁、正文到第 7 頁；海報 A0 一頁 | [`docs/report.pdf`](../../../docs/report.pdf)、[`docs/poster.pdf`](../../../docs/poster.pdf)、原始檔 `docs/report/main.tex`、`docs/poster/poster.tex`、巨集 `docs/report/v4_numbers.tex` |
-| 獨立查核（另一個 agent 用自己的程式重算） | [`v4_e1_numbers.md`](../../../docs/experiments/05_audit/v4_e1_numbers.md)、[`v4_e1_code.md`](../../../docs/experiments/05_audit/v4_e1_code.md)、[`v4_e1_timing_gpu.md`](../../../docs/experiments/05_audit/v4_e1_timing_gpu.md)（主流程自己做，沒有另一個 agent 覆核）、[`v4_e2.md`](../../../docs/experiments/05_audit/v4_e2.md)；報告與海報的最後查核紀錄 `docs/experiments/05_audit/v4_final.md` 尚待寫入 |
+| 獨立查核（另一個 agent 用自己的程式重算） | [`v4_e1_numbers.md`](../../../docs/experiments/05_audit/v4_e1_numbers.md)、[`v4_e1_code.md`](../../../docs/experiments/05_audit/v4_e1_code.md)、[`v4_e1_timing_gpu.md`](../../../docs/experiments/05_audit/v4_e1_timing_gpu.md)（主流程自己做，沒有另一個 agent 覆核）、[`v4_e2.md`](../../../docs/experiments/05_audit/v4_e2.md)；報告與海報換版之後的總檢查 [`v4_final.md`](../../../docs/experiments/05_audit/v4_final.md)（1 個 major、2 個 minor、2 個 nit，處理方式見本文最後一節「查核後的修正」） |
 
 ## 4. 暫不判定
 
@@ -98,7 +98,6 @@ V4 是第四階段，也是期末交件前的最後一個階段。它做兩件�
 | 組員（C）的人工核對 1：從 Mid 的 815 對重建 NEAR，確認 408 對、110 個場景、M7 為 54.0 | 未做（計畫規定由組員做，不由 agent 代做）。指令與預期輸出在 [`progress.md`](../../../docs/experiments/10_final_v3/progress.md) 第 8 節（預期 815、408、True，0.54003…、110）。 |
 | 組員的人工核對 2：逐列核對補充分析 (d) 的區間上界 | 未做。指令與預期值在同一份文件第 8 節的「(d) 每一列」。 |
 | 組員的人工核對 3：從逐對檔重算一格與 I | 未做。只用標準函式庫的片段在 [`exp1_ranking.md`](../../../docs/experiments/11_final_v4/exp1_ranking.md) 的「給組員的人工核對」一節；預期輸出 `815 151 0.6830265848670756 0.010224948875255623`（Hybrid M7 的 68.3 與 I = +1.0）。 |
-| 報告與海報最後的獨立查核紀錄 `v4_final.md` | 尚待寫入 `docs/experiments/05_audit/`。 |
 | 12/22 排練、12/23 交件 | 組員的工作，不在 agent 的範圍內。 |
 
 逐項對照組內 V4 規劃的交付與統計規格（附錄「最低執行規格」第 1–5 點與正文第 1–4 節）：
@@ -112,7 +111,7 @@ V4 是第四階段，也是期末交件前的最後一個階段。它做兩件�
 | 交付：設定與版本、逐次訓練紀錄、逐對結果、G 與 I 的區間、控制檢查、外部方法來源與限制、主圖、繁中摘要 | 完成。計畫第 5 節列了頂層的 `manifest.json`；實際是 `e1/manifest.json` 與 `e2/manifest.json` 各一份，沒有另寫頂層的檔 | 第 3 節 |
 | 內部對照：M4、M7 的同任務 Ranking，出現次數與預算可比；不能完整重配時在可重配的共同子集上比較 | 完成（每折都有任務只剩一個場景，所以用共同子集；SS-c 與 ST-c 都訓練） | `exp1_ranking.md` 第 6 節 |
 | E2：最多一個方法；限時可行性檢查；一折一 seed 的試跑；保留原訓練目標；相同切分、Mid、相同配對；只看當下的影像與動作；標明改寫；原法排除資料時在同一子集重算 M4、M7 | 完成；ReAP 沒有排除任何配對（815 對都有分數），M4、M7 的既有數字重現 | `external_method.md`、`exp2.md` 第 4 節 |
-| 報告：三段講法（約 20 / 45 / 35%）；正文一張配對示意圖、一張 M4 / M6 / M7 主圖、一張精簡的追加實驗表；保留 Visual Swap 的錯配限制與移動量分析；正文簡述兩項 Early 預先約定比較；其餘放附錄；One-Update 維持暫不判定 | 完成。三段的字數比例（LaTeX 原始檔中兩個 `\section` 之間以空白分隔的字數）是 502 / 1,181 / 1,060，約 18 / 43 / 39% | `docs/report/main.tex`（Fig. 1、Fig. 2、Table 3；App. J） |
+| 報告：三段講法（約 20 / 45 / 35%）；正文一張配對示意圖、一張 M4 / M6 / M7 主圖、一張精簡的追加實驗表；保留 Visual Swap 的錯配限制與移動量分析；正文簡述兩項 Early 預先約定比較；其餘放附錄；One-Update 維持暫不判定 | 完成，但比例取決於怎麼算。LaTeX 原始檔中兩個 `\section` 之間以空白分隔的字數（含註解）是 502 / 1,181 / 1,060，約 18 / 43 / 39%；去掉註解與巨集、含圖說時約 19 / 42 / 39%；**只算正文（去掉圖與表）時 Stage 3 比 Stage 2 長**（查核者算 405 / 805 / 875，約 19 / 39 / 42%），不符合規劃的約 20 / 45 / 35%。是否接受由組員決定；數字與讀法不受影響 | `docs/report/main.tex`（Fig. 1、Fig. 2、Table 3；App. J） |
 | 不重跑 Cross-seed 或 Visual Swap，不加新的 Policy、Dataset、Cross-Attention 或超參數掃描；NEAR / FAR 沿用 | 遵守 | 計畫第 7 節 |
 | 12/21 18:00 凍結新增實驗 | 遵守：E1 與 E2 的訓練都在 12/19 完成 | 計畫第 8 節的日期紀錄 |
 
@@ -161,3 +160,13 @@ pdftoppm -r 36 -png -singlefile <輸出目錄>/poster.pdf <輸出目錄>/poster_
 ```
 
 E1 與 E2 的訓練、評估與單元測試的指令在 `exp1_ranking.md` 第 10 節與 `exp2.md` 第 8 節。
+
+## 查核後的修正（2026-12-20 00:56）
+
+換版之後的總檢查 [`v4_final.md`](../../../docs/experiments/05_audit/v4_final.md) 有兩項和本檔有關：
+
+- 第 3 節「獨立查核」一列與第 6 節原本寫 `v4_final.md`「尚待寫入」。現在第 3 節指向這份筆記，第 6 節的那一列刪除。
+- 第 6 節「報告：三段講法」一列原本只寫 18 / 43 / 39%（含註解的原始檔字數），沒有說比例取決於算法。現在註明：只算正文（去掉圖與表）時 Stage 3 比 Stage 2 長（約 19 / 39 / 42%）。是否接受由組員決定。
+
+其他修正不在本檔：頂層 `README.md` 對 I 的措辭（major）、`external_method.md` 的一個壞連結、海報 Status and limits 的一句寫法。沒有任何數字、讀法或狀態改變。
+
