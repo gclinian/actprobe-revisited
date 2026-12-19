@@ -19,14 +19,14 @@
 - **Hybrid**：每個 optimizer step 用原本的 64 筆 BCE batch，另外抽 16 對同場景、一敗一成的訓練配對（第 3.2 節的抽法，種子 20261222）；loss = BCE + 0.5 × R，R = 各對 softplus(s_success − s_failure) 的平均，s = 該 episode 在 call 0..24 的最大 logit（RankNet 的成對損失）。Early stopping 與選模只看 validation BCE。測試分數仍是 sigmoid 的 running max。
 - **符號**：BCE = 原本只用逐次 masked BCE 的訓練（這裡用既有的 OOF 分數，見第 3 節 C1）；λ = 0 = 新程式關掉 Ranking 項，與原程式逐位元相同；SS-c、ST-c 見第 6 節；perm = 任務內置換標籤（train、validation 各自打亂，種子 20261220）；bern = Bernoulli 標籤（每個部分、每個任務的真實失敗率，種子 20261221）。
 - **訓練次數**：Hybrid M4、M6、M7 180 次；SS-c 與 ST-c（M4、M7）240 次；perm 與 bern 標籤下的 Hybrid 與 λ = 0（M4、M7）480 次；C1 (ii) 的 λ = 0（M4、M7，fold 0、seed 0）8 次。合計 908 次（`fits.csv`、`manifest.json`）。BCE 欄沿用既有分數，所以第 2 節的同裝置 λ = 0 重訓（180 次）沒有執行。
-- **裝置**：全部 908 次都在 server B 的 RTX 3090（與既有 run 同一張 GPU），`setup_torch(1)`（關閉 TF32、1 個執行緒），4 個 worker 共用這張 GPU（`fits.csv` 的 `gpu` 欄全部是 RTX 3090）。單元測試、C1 (i)、配對池與評估只用 CPU。
+- **裝置**：全部 908 次都在 server B 的 RTX 3090（與既有 run 同一張 GPU），`setup_torch(1)`（關閉 TF32、1 個執行緒），4 個 worker 共用這張 GPU（`fits.csv` 的 `gpu` 欄全部是 RTX 3090）。單元測試、C1 (i)、配對池與評估只用 CPU。server B 有兩張 RTX 3090，index 0 是已知故障、永遠不用的那張；計時以外的全部訓練（Hybrid、SS-c、ST-c、置換與 Bernoulli 標籤，888 次）由工作區的啟動腳本以 `CUDA_VISIBLE_DEVICES=1` 執行（沒有設定 `CUDA_DEVICE_ORDER`）。C1 (ii) 與計時（20 次）的 log 沒有記錄 index。E1 執行期間的 log（`$COMP_WORK/logs/v4_e1_*.log`）**沒有** `nvidia-smi` 的放置紀錄。用的是正常的那張 GPU，證據是：C1 (ii) 的 8 個 λ = 0 模型與既有儲存的分數逐位元相同；查核者在 `CUDA_VISIBLE_DEVICES=1` 上（以 `nvidia-smi` 確認程序在 index 1）重訓兩組既有的模型（Hybrid M7、ST-c M4，fold 2、seed 1，四格設定），8 個模型與存檔逐位元相同（[`v4_e1_code.md`](../05_audit/v4_e1_code.md) 第 4 節）。（2026-12-19 查核後補充，見第 11 節。）
 - **時間（台北時間 2026-12-19）**：
   - 14:42 配對池與 C3（CPU，數秒）；14:42–14:46 C2 單元測試（53 秒）與 C1 (i)（178 秒）。
   - 14:47:42–14:48:09 C1 (ii) 的 8 次訓練；14:49 依 C1 (ii) 決定 BCE 欄的來源，寫進計畫第 8 節並 commit（`25d2bf1`），早於任何 Hybrid 模型。
   - 14:50:03–14:50:38 計時（Hybrid 的 M4、M6、M7，fold 0、seed 0，12 次，35 秒）。
   - 14:51:49–15:23:51 全部訓練（32 分鐘）：Hybrid 到 14:58:28，SS-c 與 ST-c 到 15:08:32，置換與 Bernoulli 標籤到 15:23:51。順序在 14:49 的計畫紀錄中事先寫定。
   - 15:25:05 評估（`v4_eval.py`，只跑一次，10 秒）。
-  - 908 次訓練各自的訓練時間加總 114.8 分鐘（`checks.md`）；每次的中位數 4.1–10.2 秒，依 arm 與組別而定。計畫的估計（純訓練 1.5–2 個 GPU 小時）與加總相近；4 個 worker 並行，實際只花約 33 分鐘。
+  - 908 次訓練各自的訓練時間加總 114.8 分鐘（`checks.md`）；每次的中位數 4.1–10.2 秒，依 arm、標籤做法與組別而定（4.1 秒是 C1 (ii) 的 `bce0.true.M7`，只有 4 次訓練）。計畫的估計（純訓練 1.5–2 個 GPU 小時）與加總相近；4 個 worker 並行，實際只花約 33 分鐘。
 
 ## 3. 檢查
 
@@ -131,14 +131,14 @@ SS-c 與 ST-c 用與 Hybrid 相同的抽樣清單，去掉被標為「無法重�
 
 ## 9. 偏離與執行者的決定
 
-計畫沒有寫死、由執行者在任何 E1 的 test 數字之前決定的（也記在 `manifest.json` 的 `deviations`）：
+計畫沒有寫死、由執行者在任何 E1 的 test 數字之前決定的。第 1–5 點也記在 `manifest.json` 的 `deviations`；第 6–8 點只記在本文件（`manifest.json` 由那一次評估寫出，沒有為了補記而重跑）：
 
 1. `pair_pool.csv` 的「無法重配」比例，以 seed 0–2、epoch 0–99 的完整抽樣清單計算（抽樣清單與組別、設定、early stopping 無關）；`fits.csv` 另記每次 SS-c、ST-c 訓練實際跑過的 epoch 中被去掉的筆數（`n_dropped_run`、`n_draws_run`）。
 2. `fits.csv` 的 `val_rank_loss` 是被選中的 epoch（validation BCE 最低）的 validation Ranking Loss；逐 epoch 的值在 `histories.json.gz`。
 3. `fits.csv` 的 `sched_sha1` 是該 arm 在 epoch 0–99 的 (失敗端, 成功端, 是否保留) 的 sha1，所以同一 (arm, 標籤, fold, seed) 的各組別、各設定應該相同（C2 確認相同）。
 4. C1 (ii) 依計畫比較 fold 0 的 600 筆 test 分數（running max）；`c1_gpu.json` 另列 3,000 筆逐次分數的最大差（也是 0）。
 5. 某個 step 沒有保留的配對（SS-c、ST-c）時，不做配對的 forward（R = 0），所以不消耗那個 step 的 dropout 亂數。實際上沒有空的配對池。
-6. 程式的兩處修正，都在相關數字出現之前、與結果方向無關：`c1gpu` 讀既有 M4 模型的 meta 時缺少 `y_fit_sha` 欄位而停止（改為容許缺欄，commit `4d45a55`）；`v4_eval.py` 遇到只有 fold 0、seed 0 的 C1 (ii) λ = 0 模型時會停止，改為略過不完整的組合（commit `5e700ec`；評估只跑了一次，就在這個修正之後）。
+6. 程式的三處修正，都在相關數字出現之前、與結果方向無關，也都不涉及定義、門檻或規則：(i) `c1gpu` 讀既有 M4 模型的 meta 時缺少 `y_fit_sha` 欄位而停止（改為容許缺欄，commit `4d45a55`，14:49:05）；(ii) `v4_eval.py` 讀回分數表時改用 round-trip 浮點解析（commit `72951f2`，14:53:09，訓練進行中）；(iii) `v4_eval.py` 遇到只有 fold 0、seed 0 的 C1 (ii) λ = 0 模型時會停止，改為略過不完整的組合（commit `5e700ec`，15:24:50）。正式評估之前，`v4_eval.py` 曾在真實的模型目錄上被叫起一次（訓練結束的 15:23:51 之後、`5e700ec` 之前）：它在選模之後、計算任何 test 分數的配對值之前就停止，停止前只會寫出 `fits.csv`、`histories.json.gz`、`selected.csv`（只有 validation 的量）；修正後評估只跑一次（15:25:05），所有 test 數字都來自這一次。另外，訓練期間曾在另一個 scratch 目錄以隨機分數的合成模型檔試跑評估程式，輸出已刪除。
 7. C1 (ii) 的 8 個 λ = 0 模型留在 `fits.csv`（arm = `bce0`、labels = `true`），不進入任何估計量。
 8. 計畫寫「置換標籤的訓練：Hybrid 的 M4、M7 以及 λ = 0 的 M4、M7」；組內原始規劃只要求 Hybrid 的 M4、M7 做任務內置換。這裡照計畫執行（多了 λ = 0 的對應版本與 Bernoulli 標籤）。
 
@@ -146,7 +146,7 @@ SS-c 與 ST-c 用與 Hybrid 相同的抽樣清單，去掉被標為「無法重�
 
 ## 10. 檔案與重跑
 
-結果檔（`audit/results/final_1223_v4/e1/`）：`table_e1.csv`（本文件所有數字，欄位同 `audit/results/final_1223_v3/main_table.csv`，id 以 `V4-E1-` 開頭）、`estimates.csv`（同樣的估計，另有任務層級重抽的區間，只供參考）、`by_pair.csv.gz`（815 對的配對值，每個 arm × 標籤 × 組別 × seed 一欄，欄名如 `hybrid.true.M7.s0`；`stored.true.*` 是既有 OOF 分數）、`oof_scores.csv.gz`（每筆 episode 的 OOF 分數，列號 = `dataset.npz` 的順序）、`selected.csv`、`fits.csv`、`histories.json.gz`、`pair_pool.csv`、`readings.json`、`checks.md`、`unit_tests.json`、`c1_cpu.json`、`c1_gpu.json`、`c3.json`、`manifest.json`。
+結果檔（`audit/results/final_1223_v4/e1/`）：`table_e1.csv`（本文件所有數字，欄位同 `audit/results/final_1223_v3/main_table.csv`，id 以 `V4-E1-` 開頭）、`estimates.csv`（同樣的估計，另有任務層級重抽的區間，只供參考）、`by_pair.csv.gz`（815 對的配對值，每個 arm × 標籤 × 組別 × seed 一欄，欄名如 `hybrid.true.M7.s0`；`stored.true.*` 是既有 OOF 分數）、`oof_scores.csv.gz`（每筆 episode 的 OOF 分數，列號 = `dataset.npz` 的順序）、`selected.csv`、`fits.csv`、`histories.json.gz`、`pair_pool.csv`、`readings.json`、`checks.md`、`unit_tests.json`、`c1_cpu.json`、`c1_gpu.json`、`c3.json`、`manifest.json`。`readings.json` 對「暫不判定」的量仍保留區間的用詞（例如 `Delta_words` 的 D7、`G_HYB_word`、`I_word`），那只描述區間；正式的判定是它的 `interpretable` 欄。加上正式判定的結果表是 [`audit/results/final_1223_v4/v4_table.csv`](../../../audit/results/final_1223_v4/v4_table.csv)（第 11 節）。
 
 程式：`complementarity/src/comp/v4_train.py`（訓練函式 `fit_v4`、配對池、抽樣、重配、標籤）、`complementarity/scripts/v4_run.py`（`pools`、`train`、`c1gpu`）、`v4_tests.py`（C2 與 C1 (i)）、`v4_eval.py`（評估與結果檔）、`complementarity/tools/fetch_v4.sh`。
 
@@ -188,3 +188,19 @@ print(n, len({r["scene"] for r in rows}), auc_h7, I)
 ```
 
 預期輸出：`815 151 0.6830265848670756 0.010224948875255623`，即 Hybrid M7 的同場景 AUROC 68.3（`V4-E1-HYB-M7`）與 I = +1.0（`V4-E1-I`）。區間需要 2,000 次重抽的權重（`comp.pairs.boot_weights()`），不在這個核對的範圍內。
+
+## 11. 查核後的修正（2026-12-19 15:58，台北時間）
+
+兩份獨立查核（[`v4_e1_numbers.md`](../05_audit/v4_e1_numbers.md)：數字；[`v4_e1_code.md`](../05_audit/v4_e1_code.md)：程式與流程）都判定**通過**。依它們的 minor 與 nit，本文件做了下列修正。**沒有任何數字、讀法或判定改變**；E1 的結果檔除了 `unit_tests.json`（由測試程式重新產生）之外都沒有更動。
+
+- (a) 偏離紀錄：第 9 節原本寫八點「也記在 `manifest.json` 的 `deviations`」，實際上 `manifest.json` 只有第 1–5 點。已改成「第 1–5 點也記在 `manifest.json`；第 6–8 點只記在本文件」。`manifest.json` 沒有為此重跑。
+- (b) 第 9 節第 6 點：改成三處程式修正，補上 `72951f2`（14:53:09，評估讀回分數表時的 round-trip 浮點解析）；並記錄正式評估之前那一次在真實模型目錄上被叫起、在任何 test 配對值出現之前就停止的評估（15:23:51 之後、15:24:50 的 `5e700ec` 之前），以及訓練期間在 scratch 目錄用隨機分數的合成模型檔做的試跑（輸出已刪除）。test 數字只來自 15:25:05 的那一次評估。
+- (c) 第 2 節「裝置」：計時以外的訓練以 `CUDA_VISIBLE_DEVICES=1` 執行（server B 的 index 1；index 0 是已知故障的那張，不用）；E1 執行期間的 log 沒有 `nvidia-smi` 的放置紀錄，C1 (ii) 與計時的 log 也沒有記錄 index。用的是正常的那張 GPU，證據是 C1 (ii) 的逐位元重現，以及查核者在 index 1（以 `nvidia-smi` 確認放置）重訓 8 個既有模型的逐位元重現。
+- (d) 第 2 節：每次訓練時間的中位數 4.1–10.2 秒，是依 arm、標籤做法與組別分組的範圍（原文寫「依 arm 與組別」）。
+- (e) `readings.json` 對暫不判定的量（G(Hybrid)、I、Δ7）仍保留區間的用詞（`G_HYB_word`、`I_word`、`Delta_words` 的 D7）；那些字只描述區間，正式判定是 `interpretable` 欄。`readings.json` 不改（它是那一次評估的輸出）。正式結果表 [`audit/results/final_1223_v4/v4_table.csv`](../../../audit/results/final_1223_v4/v4_table.csv) 由 `complementarity/scripts/v4_summary.py` 從 `table_e1.csv` 與 `readings.json` 機械地產生：數字欄逐字照抄；G(Hybrid)、I、Δ7 的 `reading` 改成 `not judged (label-permutation control, section 3.5: condition not met)`，並寫出未成立的條件（G(Hybrid)：(b)；I：(b)、(c)；Δ7：M7 的 (d)）；Δ6 與 M6 的各列在 `note` 標為 descriptive（沒有置換控制）；內部對照的各列（含 J）標為 listed only（判讀表沒有套用）；置換標籤的各列保留區間用詞（描述控制本身）；Bernoulli 的各列標為 listed only。
+- (f) 單元測試：`complementarity/scripts/v4_tests.py` 新增三項，各自與一段照計畫文字獨立寫成的程式比對（不呼叫 `comp.v4_train`），訓練程式沒有改：
+  - 測試 10：配對抽樣（第 3.2 節）逐對比對 6 組 (fold, seed, epoch)，其中 5 組 fold ≠ seed，所以能抓到「抽樣種子中 fold 與 seed 對調」；
+  - 測試 11：Bernoulli 標籤（第 3.5 節）五折 × seed 0–2 逐筆比對，能抓到「失敗率合併 train 與 validation 計算」；
+  - 測試 12：真實抽樣上的同任務重配（第 3.6 節；五折 × seed 0–2 × epoch 0–19，300 個 epoch），「無法重配」的集合與重配後的成功端逐筆比對，能抓到「丟棄最前而不是最後的 2b − m 筆」。
+  - 在 server B 以 CPU 重跑（`CUDA_VISIBLE_DEVICES=""`）：13 項全部通過（50.7 秒）；先前的 10 項在 `unit_tests.json` 中的內容與 E1 執行時完全相同。另外在工作區的 scratch 目錄（`audit_tmp/v4_int_tools/`，不進版控）只在程序內替換函式，做了三種突變：每一項新測試都在它對應的突變上失敗，在未突變的程式上通過。
+- (g) 查核紀錄：[`../05_audit/v4_e1_numbers.md`](../05_audit/v4_e1_numbers.md)、[`../05_audit/v4_e1_code.md`](../05_audit/v4_e1_code.md)。正式結果表：[`audit/results/final_1223_v4/v4_table.csv`](../../../audit/results/final_1223_v4/v4_table.csv)（`python3 -B complementarity/scripts/v4_summary.py`，`--check` 自我檢查）；報告用的數字巨集 `docs/report/v4_numbers.tex`（`complementarity/scripts/v4_report_numbers.py`）；E1 的圖 `docs/report/fig/fig_v4_e1.pdf`（`complementarity/scripts/v4_figure.py --figures main,e1`，數值在 `audit/results/final_1223_v4/figures/values.json`）。重建的步驟見本資料夾的 [`README.md`](README.md)。
