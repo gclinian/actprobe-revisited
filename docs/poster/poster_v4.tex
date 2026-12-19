@@ -204,21 +204,21 @@
   \end{minipage}\hfill
   \begin{minipage}[t]{0.30\linewidth}\raggedright
   \subhead{(iii) The architecture: E2}
-  At most one external method, by a rule fixed in advance: \textbf{ReAP}, adapted from its official code, selected after its one-fold pilot passed the program checks.\par\vspace{2mm}
+  At most one external method, by a rule fixed in advance: \textbf{ReAP}, selected because its pilot passed the program checks in time and fitted the deadline.\par\vspace{2mm}
   {\fontsize{23.5}{28.5}\selectfont
   \begin{tabular}{@{}l@{\hspace{5mm}}l@{}}
     \toprule
     Mid, \Vnp{V4-E2-REAP} pairs & value [95\,\% interval] \\
     \midrule
-    ReAP & \Vci{V4-E2-REAP} \\
+    ReAP (official code, adapted) & \Vci{V4-E2-REAP} \\
     ReAP − M4 & \Vci{V4-E2-REAPmM4} \\
     ReAP − M7 & \Vci{V4-E2-REAPmM7} \\
     \midrule
-    Permuted labels§ & \Vci{V4-E2-PERM-F0S0} \\
+    Permuted labels§, \Vnp{V4-E2-PERM-F0S0} pairs & \Vci{V4-E2-PERM-F0S0} \\
     \bottomrule
   \end{tabular}\par}\vspace{2mm}
   ReAP above chance; ReAP − M4 cannot be distinguished from zero; ReAP − M7 above zero.\ \status{whole methods only}\par\vspace{1mm}
-  {\fontsize{23}{28}\selectfont ReAP has no variant without images and differs from M7 in image encoder, inputs, training target and checkpoint selection: neither difference can be attributed to images. § Leak check (one fold, one seed, labels permuted within task, \Vnp{V4-E2-PERM-F0S0} pairs; described only): below chance, so no sign that test outcomes leak and inflate the score; its reason was not tested by retraining.\par}\vspace{2mm}
+  {\fontsize{22}{26.5}\selectfont ReAP has no variant without images and differs from M7 in image encoder, inputs, training target and checkpoint selection: neither difference can be attributed to images or to any single factor. § Leak check (one fold, one seed; described only): below chance, so no sign that test outcomes leak and inflate the score; why it falls below chance was not tested by retraining.\par}\vspace{2mm}
   \hl{E2 does not show whether the architecture limits the value of images.}\par
   \end{minipage}
 }
@@ -243,11 +243,11 @@
 
 \posterbox[plain,top=4mm,bottom=5mm]{name=take,column=5,span=2,below=stage3,rowspan=7}{\fontsize{24}{29.5}\selectfont\color{ink}\raggedright
   {\fontsize{32}{38}\selectfont\bfseries\color{accent}Recommendations\par}\vspace{1mm}
-  \begin{enumerate}[leftmargin=1.3em,itemsep=0mm,topsep=0mm,label={\bfseries\color{accent}\arabic*.}]
+  \begin{enumerate}[leftmargin=1.3em,itemsep=3mm,topsep=1mm,label={\bfseries\color{accent}\arabic*.}]
     \item Next to every pooled number, a \textbf{task-prior baseline} (per-task lookup table) and a \textbf{same-task metric}.
     \item Where rollouts can be generated, \textbf{replicate initial states} and report the within-scene part.
     \item For an added modality, compare with \textbf{the same model seeing it only at the first step}, and report the \textbf{natural-input gain next to any swap sensitivity}, with a \textbf{mismatch check}.
-  \end{enumerate}\vspace{2mm}
+  \end{enumerate}\vspace{5mm}
   {\color{muted}Run with AI research agents under the authors' direction.\par}\vspace{1mm}
   \textbf{Code:} \texttt{github.com/gclinian/actprobe-revisited}\par
 }
