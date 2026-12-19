@@ -5,7 +5,7 @@
 
 第四階段（V4，12/19 起，訓練目標與模型架構的兩項追加實驗）：計畫 [`../plan/PLAN_1223_V4.md`](../plan/PLAN_1223_V4.md)。
 
-最後更新：2026-12-19 14:31
+最後更新：2026-12-19 14:40
 
 | 編號 | 工作 | 狀態 | 結果文件 |
 |---|---|---|---|
@@ -39,7 +39,7 @@
 | Z1 | E1：BCE 加同起點 Ranking Loss（c = 25；M4、M6、M7；同任務對照；置換標籤） | 進行中 | `audit/results/final_1223_v4/e1/` |
 | Z2 | E2：外部方法（ReAP 限時試跑；不可行則做備案 Gated Fusion） | 進行中（可行性紀錄已完成） | `docs/experiments/11_final_v4/external_method.md` |
 | Z3 | V4 整合：正式結果表、主圖、繁中摘要 | 未開始 | `audit/results/final_1223_v4/` |
-| Z4 | 報告與海報依 V4 的三段講法更新 | 未開始 | `docs/report.pdf`、`docs/poster.pdf` |
+| Z4 | 報告與海報依 V4 的三段講法更新 | 草稿進行中（先寫在 `docs/report/main_v4.tex`，只用既有數字；`docs/report/main.tex` 與 `docs/report.pdf` 在 V4 的數字查核完成前維持 V3 版本） | `docs/report.pdf`、`docs/poster.pdf` |
 
 ## 紀錄
 
@@ -232,3 +232,4 @@
   - 外部方法的可行性（只查公開資料）：Foresight 沒有公開的程式，而且要從頭訓練 World Model 的 predictor，排除。ReAP 有官方程式，但要改寫才能用在我們每次 Policy 呼叫存下的畫面上，運算時間沒有量測；依計畫第 4.2 節用限時試跑決定（12/20 12:00 前一折一個 seed 跑完，且全量可以在 12/21 06:00 前完成），否則改做備案 Gated Fusion。
   - 組內文件所附「不推送、不合併」一句不採用（照本專案一貫的做法推送到 `main`）；「不另行錄製、不覆寫原結果」照做。
   - 12/21 18:00 凍結新增實驗。
+- 2026-12-19 14:40：E1（實作、單元測試、λ = 0 重現、全量訓練、兩份獨立查核）與 E2（ReAP 限時試跑，依計畫第 4.2 節的規則決定；不可行則做備案）已各由一組 agent 開始執行，兩組同時進行，E1 優先使用 RTX 3090。報告依三段講法的改寫另由一組 agent 先寫成草稿 `docs/report/main_v4.tex`（題目改為組內 V4 規劃的 “What Does Vision Add Beyond Actions?”；只調整講述順序，RQ 編號、預先約定與所有結果不變；E1、E2 的位置先標為 pending，不寫任何新數字）。此時仍沒有任何 V4 的結果數字。
