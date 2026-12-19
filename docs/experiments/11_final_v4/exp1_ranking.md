@@ -19,7 +19,7 @@
 - **Hybrid**：每個 optimizer step 用原本的 64 筆 BCE batch，另外抽 16 對同場景、一敗一成的訓練配對（第 3.2 節的抽法，種子 20261222）；loss = BCE + 0.5 × R，R = 各對 softplus(s_success − s_failure) 的平均，s = 該 episode 在 call 0..24 的最大 logit（RankNet 的成對損失）。Early stopping 與選模只看 validation BCE。測試分數仍是 sigmoid 的 running max。
 - **符號**：BCE = 原本只用逐次 masked BCE 的訓練（這裡用既有的 OOF 分數，見第 3 節 C1）；λ = 0 = 新程式關掉 Ranking 項，與原程式逐位元相同；SS-c、ST-c 見第 6 節；perm = 任務內置換標籤（train、validation 各自打亂，種子 20261220）；bern = Bernoulli 標籤（每個部分、每個任務的真實失敗率，種子 20261221）。
 - **訓練次數**：Hybrid M4、M6、M7 180 次；SS-c 與 ST-c（M4、M7）240 次；perm 與 bern 標籤下的 Hybrid 與 λ = 0（M4、M7）480 次；C1 (ii) 的 λ = 0（M4、M7，fold 0、seed 0）8 次。合計 908 次（`fits.csv`、`manifest.json`）。BCE 欄沿用既有分數，所以第 2 節的同裝置 λ = 0 重訓（180 次）沒有執行。
-- **裝置**：全部 908 次都在 server B 的 RTX 3090（與既有 run 同一台 server、同一型號的 GPU；各組訓練用哪一張的證據不同，精確的說法見第 12 節 (d)），`setup_torch(1)`（關閉 TF32、1 個執行緒），4 個 worker 共用這張 GPU（`fits.csv` 的 `gpu` 欄全部是 RTX 3090）。單元測試、C1 (i)、配對池與評估只用 CPU。server B 有兩張 RTX 3090，index 0 是已知故障、永遠不用的那張；計時以外的全部訓練（Hybrid、SS-c、ST-c、置換與 Bernoulli 標籤，888 次）由工作區的啟動腳本以 `CUDA_VISIBLE_DEVICES=1` 執行（沒有設定 `CUDA_DEVICE_ORDER`）。C1 (ii) 與計時（20 次）的 log 沒有記錄 index。E1 執行期間的 log（`$COMP_WORK/logs/v4_e1_*.log`）**沒有** `nvidia-smi` 的放置紀錄。C1 (ii) 與查核者重訓的模型用的是正常的那張 GPU，證據是：C1 (ii) 的 8 個 λ = 0 模型與既有儲存的分數逐位元相同；查核者在 `CUDA_VISIBLE_DEVICES=1` 上（以 `nvidia-smi` 確認程序在 index 1）重訓兩組既有的模型（Hybrid M7、ST-c M4，fold 2、seed 1，四格設定），8 個模型與存檔逐位元相同（[`v4_e1_code.md`](../05_audit/v4_e1_code.md) 第 4 節）。計時的 12 次（Hybrid M4、M6、M7，fold 0、seed 0）沒有記錄 GPU index，沒有直接證據。（2026-12-19 查核後補充，見第 11、12、13 節。）
+- **裝置**：全部 908 次都在 server B 的 RTX 3090（與既有 run 同一台 server、同一型號的 GPU；各組訓練用哪一張的證據不同，精確的說法見第 12 節 (d)），`setup_torch(1)`（關閉 TF32、1 個執行緒），4 個 worker 共用這張 GPU（`fits.csv` 的 `gpu` 欄全部是 RTX 3090）。單元測試、C1 (i)、配對池與評估只用 CPU。server B 有兩張 RTX 3090，index 0 是已知故障、永遠不用的那張；計時以外的全部訓練（Hybrid、SS-c、ST-c、置換與 Bernoulli 標籤，888 次）由工作區的啟動腳本以 `CUDA_VISIBLE_DEVICES=1` 執行（沒有設定 `CUDA_DEVICE_ORDER`）。C1 (ii) 與計時（20 次）的 log 沒有記錄 index；計時的 12 次已在 index 1 上重訓並逐位元核對（第 14 節）。E1 執行期間的 log（`$COMP_WORK/logs/v4_e1_*.log`）**沒有** `nvidia-smi` 的放置紀錄。C1 (ii) 與查核者重訓的模型用的是正常的那張 GPU，證據是：C1 (ii) 的 8 個 λ = 0 模型與既有儲存的分數逐位元相同；查核者在 `CUDA_VISIBLE_DEVICES=1` 上（以 `nvidia-smi` 確認程序在 index 1）重訓兩組既有的模型（Hybrid M7、ST-c M4，fold 2、seed 1，四格設定），8 個模型與存檔逐位元相同（[`v4_e1_code.md`](../05_audit/v4_e1_code.md) 第 4 節）。計時的 12 次（Hybrid M4、M6、M7，fold 0、seed 0）沒有記錄 GPU index，沒有直接證據。（2026-12-19 查核後補充，見第 11、12、13 節。）
 - **時間（台北時間 2026-12-19）**：
   - 14:42 配對池與 C3（CPU，數秒）；14:42–14:46 C2 單元測試（53 秒）與 C1 (i)（178 秒）。
   - 14:47:42–14:48:09 C1 (ii) 的 8 次訓練；14:49 依 C1 (ii) 決定 BCE 欄的來源，寫進計畫第 8 節並 commit（`25d2bf1`），早於任何 Hybrid 模型。
@@ -223,4 +223,13 @@ print(n, len({r["scene"] for r in rows}), auc_h7, I)
 - (b) 第 1 節與第 5 節 (a)：AUROC 以點數表示，「0.5」改為「50」（隨機）。
 - (c) 第 8 節：「結果不能推廣到其他設定」改為「不能假設結果在其他設定下也成立」，與報告一致。
 - (d) 第 6 節所說的「無法重配而捨去的抽樣」：一個抽樣在某個 epoch 中，若同任務有一個場景占了該任務超過一半的抽樣，就會有部分抽樣被捨去。單一場景的任務一定全部捨去（fold 0–3 各一個任務，fold 4 兩個任務）；有三或四個場景的任務偶爾也會捨去一小部分（`pair_pool.csv` 的 `repair_dropped_share`，真實標籤、訓練部分：0.4%–3.5%）。報告草稿已照這個說法改寫。
+
+## 14. 計時那 12 次訓練的 GPU 核對（2026-12-19 16:52，台北時間）
+
+第 12 節 (d) 留下一個缺口：計時的 12 次訓練（Hybrid 的 M4、M6、M7，fold 0、seed 0，四格設定；它們屬於 Hybrid 欄）沒有記錄 GPU index。這個缺口已補上，沒有任何數字更動。
+
+- 做法：2026-12-19 16:49:24–16:50:47，在 server B 以 `CUDA_VISIBLE_DEVICES=1` 把這 12 次訓練重跑到暫存資料夾（`v4_run.py train --arms hybrid --labels true --groups M4,M6,M7 --folds 0 --seeds 0 --workers 1`，另外指定 `--root` 與 `--out`，不覆寫原本的模型檔）。執行中以 `nvidia-smi` 確認程序在 index 1（984 MiB），index 0 是 0 MiB。派工前照規定列出四台 server 的 GPU 使用情況，選到的就是 server B 的 index 1。
+- 結果：12 個模型的逐次分數（各 3,000 × 25）與原本存檔**逐位元相同**（最大絕對差 0.0）；validation loss、最佳 epoch、epoch 數、`y_fit_sha`、`sched_sha1` 也都相同。紀錄檔：[`timing_gpu_check.json`](../../../audit/results/final_1223_v4/e1/timing_gpu_check.json)；說明：[`v4_e1_timing_gpu.md`](../05_audit/v4_e1_timing_gpu.md)。
+- 所以 E1 的 908 次訓練現在都有證據：888 次是在只看得到正常那張 GPU 的情況下啟動的；C1 (ii) 的 8 次與既有儲存的分數逐位元相同；計時的 12 次與在 index 1 上重訓的結果逐位元相同。查核者另外在 index 1 重訓的 8 個模型也逐位元相同。
+- 這項核對由主流程執行，沒有另一個 agent 覆核；它只做逐位元比較，不產生任何新的結果數字。報告草稿附錄 J 的對應句子已更新。
 

@@ -1,0 +1,211 @@
+{
+ "n": 12,
+ "all_bitwise": true,
+ "max_abs_diff": 0.0,
+ "fits": [
+  {
+   "file": "hybrid-true-M4-c25-f0-s0-lr0.0003_wd0.0001.npz",
+   "bitwise": true,
+   "max_abs_diff": 0.0,
+   "same_nan": true,
+   "part_same": true,
+   "keys_sha_same": true,
+   "meta_same": {
+    "val_loss": true,
+    "best_epoch": true,
+    "epochs_run": true,
+    "y_fit_sha": true,
+    "sched_sha1": true
+   },
+   "gpu_new": null,
+   "gpu_stored": null
+  },
+  {
+   "file": "hybrid-true-M4-c25-f0-s0-lr0.0003_wd0.01.npz",
+   "bitwise": true,
+   "max_abs_diff": 0.0,
+   "same_nan": true,
+   "part_same": true,
+   "keys_sha_same": true,
+   "meta_same": {
+    "val_loss": true,
+    "best_epoch": true,
+    "epochs_run": true,
+    "y_fit_sha": true,
+    "sched_sha1": true
+   },
+   "gpu_new": null,
+   "gpu_stored": null
+  },
+  {
+   "file": "hybrid-true-M4-c25-f0-s0-lr0.001_wd0.0001.npz",
+   "bitwise": true,
+   "max_abs_diff": 0.0,
+   "same_nan": true,
+   "part_same": true,
+   "keys_sha_same": true,
+   "meta_same": {
+    "val_loss": true,
+    "best_epoch": true,
+    "epochs_run": true,
+    "y_fit_sha": true,
+    "sched_sha1": true
+   },
+   "gpu_new": null,
+   "gpu_stored": null
+  },
+  {
+   "file": "hybrid-true-M4-c25-f0-s0-lr0.001_wd0.01.npz",
+   "bitwise": true,
+   "max_abs_diff": 0.0,
+   "same_nan": true,
+   "part_same": true,
+   "keys_sha_same": true,
+   "meta_same": {
+    "val_loss": true,
+    "best_epoch": true,
+    "epochs_run": true,
+    "y_fit_sha": true,
+    "sched_sha1": true
+   },
+   "gpu_new": null,
+   "gpu_stored": null
+  },
+  {
+   "file": "hybrid-true-M6-c25-f0-s0-lr0.0003_wd0.0001.npz",
+   "bitwise": true,
+   "max_abs_diff": 0.0,
+   "same_nan": true,
+   "part_same": true,
+   "keys_sha_same": true,
+   "meta_same": {
+    "val_loss": true,
+    "best_epoch": true,
+    "epochs_run": true,
+    "y_fit_sha": true,
+    "sched_sha1": true
+   },
+   "gpu_new": null,
+   "gpu_stored": null
+  },
+  {
+   "file": "hybrid-true-M6-c25-f0-s0-lr0.0003_wd0.01.npz",
+   "bitwise": true,
+   "max_abs_diff": 0.0,
+   "same_nan": true,
+   "part_same": true,
+   "keys_sha_same": true,
+   "meta_same": {
+    "val_loss": true,
+    "best_epoch": true,
+    "epochs_run": true,
+    "y_fit_sha": true,
+    "sched_sha1": true
+   },
+   "gpu_new": null,
+   "gpu_stored": null
+  },
+  {
+   "file": "hybrid-true-M6-c25-f0-s0-lr0.001_wd0.0001.npz",
+   "bitwise": true,
+   "max_abs_diff": 0.0,
+   "same_nan": true,
+   "part_same": true,
+   "keys_sha_same": true,
+   "meta_same": {
+    "val_loss": true,
+    "best_epoch": true,
+    "epochs_run": true,
+    "y_fit_sha": true,
+    "sched_sha1": true
+   },
+   "gpu_new": null,
+   "gpu_stored": null
+  },
+  {
+   "file": "hybrid-true-M6-c25-f0-s0-lr0.001_wd0.01.npz",
+   "bitwise": true,
+   "max_abs_diff": 0.0,
+   "same_nan": true,
+   "part_same": true,
+   "keys_sha_same": true,
+   "meta_same": {
+    "val_loss": true,
+    "best_epoch": true,
+    "epochs_run": true,
+    "y_fit_sha": true,
+    "sched_sha1": true
+   },
+   "gpu_new": null,
+   "gpu_stored": null
+  },
+  {
+   "file": "hybrid-true-M7-c25-f0-s0-lr0.0003_wd0.0001.npz",
+   "bitwise": true,
+   "max_abs_diff": 0.0,
+   "same_nan": true,
+   "part_same": true,
+   "keys_sha_same": true,
+   "meta_same": {
+    "val_loss": true,
+    "best_epoch": true,
+    "epochs_run": true,
+    "y_fit_sha": true,
+    "sched_sha1": true
+   },
+   "gpu_new": null,
+   "gpu_stored": null
+  },
+  {
+   "file": "hybrid-true-M7-c25-f0-s0-lr0.0003_wd0.01.npz",
+   "bitwise": true,
+   "max_abs_diff": 0.0,
+   "same_nan": true,
+   "part_same": true,
+   "keys_sha_same": true,
+   "meta_same": {
+    "val_loss": true,
+    "best_epoch": true,
+    "epochs_run": true,
+    "y_fit_sha": true,
+    "sched_sha1": true
+   },
+   "gpu_new": null,
+   "gpu_stored": null
+  },
+  {
+   "file": "hybrid-true-M7-c25-f0-s0-lr0.001_wd0.0001.npz",
+   "bitwise": true,
+   "max_abs_diff": 0.0,
+   "same_nan": true,
+   "part_same": true,
+   "keys_sha_same": true,
+   "meta_same": {
+    "val_loss": true,
+    "best_epoch": true,
+    "epochs_run": true,
+    "y_fit_sha": true,
+    "sched_sha1": true
+   },
+   "gpu_new": null,
+   "gpu_stored": null
+  },
+  {
+   "file": "hybrid-true-M7-c25-f0-s0-lr0.001_wd0.01.npz",
+   "bitwise": true,
+   "max_abs_diff": 0.0,
+   "same_nan": true,
+   "part_same": true,
+   "keys_sha_same": true,
+   "meta_same": {
+    "val_loss": true,
+    "best_epoch": true,
+    "epochs_run": true,
+    "y_fit_sha": true,
+    "sched_sha1": true
+   },
+   "gpu_new": null,
+   "gpu_stored": null
+  }
+ ]
+}

@@ -22,7 +22,7 @@
 ## 查核紀錄（`docs/experiments/05_audit/`）
 
 - [`v4_e1_numbers.md`](../05_audit/v4_e1_numbers.md)：E1 數字的獨立重算（選模、OOF 分數、每一列、逐對檔、C5、抽樣、標籤、配對池、判讀）。通過。
-- [`v4_e1_code.md`](../05_audit/v4_e1_code.md)：E1 程式與流程的逐行查核、自己的重算、突變測試、在同一張 RTX 3090 上的重訓。通過。
+- [`v4_e1_code.md`](../05_audit/v4_e1_code.md)：E1 程式與流程的逐行查核、自己的重算、突變測試、在 server B 的 index 1（正常的那張 RTX 3090，以 `nvidia-smi` 確認放置）上的重訓。通過。
 - 兩份的 minor 與 nit 已依 `exp1_ranking.md` 第 11 節處理（文件修正、三項新增的單元測試）；結果數字沒有改變。
 
 ## 重建
