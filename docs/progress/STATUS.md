@@ -5,7 +5,7 @@
 
 第四階段（V4，12/19 起，訓練目標與模型架構的兩項追加實驗）：計畫 [`../plan/PLAN_1223_V4.md`](../plan/PLAN_1223_V4.md)。
 
-最後更新：2026-12-20 00:07
+最後更新：2026-12-20 00:46
 
 | 編號 | 工作 | 狀態 | 結果文件 |
 |---|---|---|---|
@@ -37,9 +37,9 @@
 | Y7 | v3 之後的補充分析（計畫第 10 節；not pre-specified，只作描述）：進度相近配對、B 的 donor 動作量分箱、A 的動作量分數、可排除的增益；放進報告附錄 | 完成，已獨立驗證（計算與報告各兩份查核）；組員的人工核對尚未做 | `docs/experiments/10_final_v3/progress.md`、`audit/results/final_1223_v3/progress/` |
 | Z0 | 第四階段（V4）：計畫與規則寫定 | 完成（早於任何新數字；兩個 agent 審查後修正） | `docs/plan/PLAN_1223_V4.md` |
 | Z1 | E1：BCE 加同起點 Ranking Loss（c = 25；M4、M6、M7；同任務對照；置換標籤） | 完成，兩份獨立查核通過。主要量 I = +1.0 [−2.8, +5.2]，依事先寫定的規則「暫不判定」（置換標籤的差值條件未成立） | [`exp1_ranking.md`](../experiments/11_final_v4/exp1_ranking.md)、`audit/results/final_1223_v4/e1/` |
-| Z2 | E2：外部方法（ReAP 限時試跑；不可行則做備案 Gated Fusion） | 完成，獨立查核通過。依計畫第 4.2 節選定 ReAP（官方程式的改寫，5 折 × 3 個 seed）；ReAP − M4 = +1.6 [−2.6, +5.6]，無法區分；ReAP − M7 = +4.7 [+0.3, +9.2]，高於 0；只能比較整套方法，差額不能歸因於影像。備案沒有做 | [`exp2.md`](../experiments/11_final_v4/exp2.md)、[`external_method.md`](../experiments/11_final_v4/external_method.md)、`audit/results/final_1223_v4/e2/` |
-| Z3 | V4 整合：正式結果表、主圖、繁中摘要 | 進行中（E1 已進正式結果表與主圖；E2 正在併入；繁中摘要未寫） | `audit/results/final_1223_v4/` |
-| Z4 | 報告與海報依 V4 的三段講法更新 | 草稿進行中（報告 `docs/report/main_v4.tex`、海報 `docs/poster/poster_v4.tex`，E1 已寫入並通過查核，E2 正在寫入；`docs/report.pdf` 與 `docs/poster.pdf` 在最後查核完成前維持 V3 版本） | `docs/report.pdf`、`docs/poster.pdf` |
+| Z2 | E2：外部方法（ReAP 限時試跑；不可行則做備案 Gated Fusion） | 完成，獨立查核通過。依計畫第 4.2 節選定 ReAP（官方程式的改寫，5 折 × 3 個 seed）；ReAP − M4 = +1.6 [−2.6, +5.6]，無法區分；ReAP − M7 = +4.7 [+0.3, +9.2]，高於 0；只能比較整套方法，差額不能歸因於影像或任何單一因素。備案沒有做。外洩檢查（只作描述）低於 50，事後的 episode 長度描述沒有支持也沒有排除那個解釋，原因未知 | [`exp2.md`](../experiments/11_final_v4/exp2.md)、[`external_method.md`](../experiments/11_final_v4/external_method.md)、`audit/results/final_1223_v4/e2/` |
+| Z3 | V4 整合：正式結果表、主圖、繁中摘要 | 完成。正式結果表 62 個 id；主圖 `fig_v4_e1` 與報告附錄 J 的 `fig_v4_added`；繁中摘要列出已完成、暫不判定、只作描述與未完成的項目（摘要中的 96 個數字以程式與正式結果表比對，全部相同） | [`summary.md`](../../audit/results/final_1223_v4/summary.md)、[`v4_table.csv`](../../audit/results/final_1223_v4/v4_table.csv)、`audit/results/final_1223_v4/figures/` |
+| Z4 | 報告與海報依 V4 的三段講法更新 | 完成。報告 29 頁、正文到第 7 頁；海報 A0 一頁；草稿經兩輪查核（數字與規則、讀法與比例、版面）後取代 `main.tex` 與 `poster.tex`；V3 的 PDF 存在 `docs/archive/`。換版之後的總檢查（`v4_final.md`）尚待進行 | [`docs/report.pdf`](../report.pdf)、[`docs/poster.pdf`](../poster.pdf)、[`docs/archive/`](../archive/README.md) |
 
 ## 紀錄
 
@@ -251,3 +251,8 @@
   - 獨立查核：另一個 agent 用自己的程式從逐次分數重算全部十列（完全相同）、重建五折的切分、以已存的畫面重新評分兩個模型（同型號 GPU 上逐位元相同）。沒有 blocker 或 major。
   - 海報草稿（`docs/poster/poster_v4.tex`）已依三段講法完成並通過兩輪查核，E2 的位置待填。
   - 進行中：E2 併入正式結果表、報告草稿與海報草稿；之後才替換 `docs/report/main.tex`、`docs/report.pdf` 與海報。
+- 2026-12-20 00:46：**V4 定稿：報告與海報換成三段講法的版本，V3 的 PDF 封存，繁中摘要寫完。** 沒有任何數字、讀法或狀態改變。
+  - 最後的小修（草稿通過兩輪查核後留下的項目）：報告附錄 J 的 E2 限制寫「task id」；表 1、引言、附錄 J 的狀態段與 `fig_v4_added` 的圖說改寫為「在 V4 計畫與它的日期紀錄中，早於任何 test 數字」寫定；Stage 3 (iii) 的外洩檢查加上配對數（fold 0 的 170 對）；Stage 3 (i) 的結尾句改為「這些數字是線索，不是證明動作已經帶有影像會補上的線索」。表 3 的欄距多加 1 pt 會超出欄寬，所以不變。海報 Stage 3 (iii) 的第二個選定條件改為全量能在期限前完成；(iii) 的註記符號改用 ¶（與 (ii) 的 § 區分）；Recommendations 區塊的間距加大，與相鄰區塊平衡。
+  - 換版：`docs/report/main.tex` 與 `docs/poster/poster.tex` 換成草稿的內容，草稿 `main_v4.tex`、`poster_v4.tex` 刪除；`v4_report_numbers.py --check` 改讀 `main.tex`（通過）。`docs/report.pdf`（29 頁，正文到第 7 頁，沒有 overfull box、沒有未定義的參照）、`docs/poster.pdf`（A0 一頁）與 `docs/poster_preview.png` 重建；PDF 的 metadata 與內容沒有私人識別資訊。V3 的 PDF 封存為 `docs/archive/report_v3_97d093f.pdf`、`poster_v3_9c1b141.pdf`。Stage 1 / 2 / 3 的字數比例（LaTeX 原始檔中 `\section` 之間以空白分隔的字數）是 502 / 1,181 / 1,060，約 18 / 43 / 39%。
+  - 繁中摘要 [`summary.md`](../../audit/results/final_1223_v4/summary.md)；各索引（`docs/experiments/README.md`、`11_final_v4/README.md`、`complementarity/README.md`、頂層 `README.md`）已加入 V4。
+  - **留給組員**：(1) 三項人工核對：V3 的 NEAR 重建（408 對、110 個場景、M7 54.0）與 (d) 每一列的上界（[`progress.md`](../experiments/10_final_v3/progress.md) 第 8 節），以及 V4 從逐對檔重算一格與 I（[`exp1_ranking.md`](../experiments/11_final_v4/exp1_ranking.md)「給組員的人工核對」）；(2) 12/22 排練與 12/23 交件。換版之後的總檢查 `v4_final.md` 尚待進行。

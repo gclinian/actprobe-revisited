@@ -1,8 +1,8 @@
-# 實驗結果索引（第五部分：監控器互補性與持續影像；第一、二、三階段）
+# 實驗結果索引（第五部分：監控器互補性與持續影像；第一、二、三、四階段）
 
 先讀這一頁。規則與判讀方式見 [`../plan/PREREGISTRATION.md`](../plan/PREREGISTRATION.md)（含文末兩條更動紀錄），進度見 [`../progress/STATUS.md`](../progress/STATUS.md)。
 
-本頁從開頭到〈與提案的偏離〉是**第一階段**（預先約定的 RQ2、RQ3 與各項檢查），下面的「一句話」與總結圖也只講第一階段。之後的〈第二階段（探索性）〉一節是看過第一階段結果之後才提出的追加分析，規則見 [`../plan/PREREGISTRATION_ADDENDUM.md`](../plan/PREREGISTRATION_ADDENDUM.md)；它不改變第一階段的任何數字或結論。最後的〈第三階段（v3，探索性）〉一節也是事後提出的探索性分析，規則見 [`../plan/PLAN_1223_V3.md`](../plan/PLAN_1223_V3.md)；它不改變第一、二階段的任何數字或結論。
+本頁從開頭到〈與提案的偏離〉是**第一階段**（預先約定的 RQ2、RQ3 與各項檢查），下面的「一句話」與總結圖也只講第一階段。之後的〈第二階段（探索性）〉一節是看過第一階段結果之後才提出的追加分析，規則見 [`../plan/PREREGISTRATION_ADDENDUM.md`](../plan/PREREGISTRATION_ADDENDUM.md)；它不改變第一階段的任何數字或結論。最後的〈第三階段（v3，探索性）〉一節也是事後提出的探索性分析，規則見 [`../plan/PLAN_1223_V3.md`](../plan/PLAN_1223_V3.md)；它不改變第一、二階段的任何數字或結論。〈第四階段（V4，探索性）〉一節是交件前新增的兩項探索性實驗，規則見 [`../plan/PLAN_1223_V4.md`](../plan/PLAN_1223_V4.md)；它不改變先前任何數字或結論。
 
 **單位**：本頁所有 AUROC 與差值都用 **0–1 尺度**（0.03 = 3 個百分點）。區間是 95% percentile bootstrap（2,000 次），在各任務內以場景為單位重抽（[init]）；學習式模型是三個 training seed 的平均。資料：SmolVLA 在 LIBERO-10，500 個場景 × 6 個 noise seed = 3,000 筆 episode。指標是同場景配對（同一場景的一次失敗與一次成功）的 Same-scene AUROC，分數取前 c 次 Policy Call 的 running max：主時點 c = 13（前四分之一，1,190 對、188 個場景、10 個任務），次要時點 c = 25（到 episode 中段，815 對、151 個場景）。實務門檻 δ = 0.03，判讀規則是預先約定第 7 節。
 
@@ -351,6 +351,35 @@
 
 重跑方式（每個步驟的指令）見 [`../../complementarity/README.md`](../../complementarity/README.md)〈Phase 3 (v3, exploratory)〉與每份 v3 文件最後的重跑一節。
 
+## 第四階段（V4，探索性）：訓練目標與模型架構
+
+**地位：探索性（exploratory）。** 第四階段的兩項實驗是在看過 Mid（c = 25）的移動量分析與影像替換結果之後才提出的追問，重用同一批 rollout，只做 c = 25。設定、檢查與判讀規則寫在 [`../plan/PLAN_1223_V4.md`](../plan/PLAN_1223_V4.md)（2026-12-19 14:28 寫定，早於任何 V4 的數字；它整理自組內 12/19 的「期末研究規劃 V4 精簡版」，那份文件不在這個 repo 中）與它第 8 節的日期紀錄（E2 的改寫與外洩檢查都早於任何 test 分數）。先前各階段的結果、文件與判讀都沒有更動。報告與海報已改成三段講法（為什麼要從同一起點重做、加入影像有沒有幫助、哪些因素可能限制影像的價值），標題是 *What Does Vision Add Beyond Actions?*（[`../report.pdf`](../report.pdf)、[`../poster.pdf`](../poster.pdf)；V3 版本在 [`../archive/`](../archive/README.md)）。
+
+**從這裡開始讀**：[`summary.md`](../../audit/results/final_1223_v4/summary.md)（繁中摘要：主要數字、已完成、暫不判定、只作描述、未完成與不能說的話），以及 [`11_final_v4/README.md`](11_final_v4/README.md)（文件與結果檔的索引）。數字一律依 id 查正式結果表 [`v4_table.csv`](../../audit/results/final_1223_v4/v4_table.csv)（62 個 id，都以 `V4-` 開頭）。
+
+**兩項實驗**（815 個同場景配對；AUROC × 100，方括號是 95% 區間）：
+
+| 實驗 | 做法 | 結果與狀態 | 文件 |
+|---|---|---|---|
+| E1：訓練目標 | 固定 LSTM（M4、M6、M7），在 BCE 之外加入同起點的 Pairwise Ranking Loss（Hybrid = BCE + 0.5 × RankNet 項）；同任務、不同起點的內部對照（SS-c、ST-c）；任務內置換標籤的控制 | 主要量 I = G(Hybrid) − G(BCE) = +1.0 [−2.8, +5.2]（`V4-E1-I`，G = M7 − M4）、G(Hybrid) 與 M7 本身的變化都**暫不判定**：置換標籤的控制沒有通過差值條件。M4 本身的變化 +0.9 [−2.5, +4.0]（`V4-E1-D4`）無法區分。J 只並列。E1 既不支持也不排除訓練目標是限制 | [`11_final_v4/exp1_ranking.md`](11_final_v4/exp1_ranking.md) |
+| E2：模型架構 | 依計畫第 4.2 節的機械規則選定一個外部方法 ReAP（官方程式的改寫，5 折 × 3 個 seed）；Foresight 排除；備案 Gated Fusion 沒有做 | ReAP 71.1 [66.8, 75.1]（`V4-E2-REAP`），高於 50；ReAP − M4 +1.6 [−2.6, +5.6]（`V4-E2-REAPmM4`），無法區分；ReAP − M7 +4.7 [+0.3, +9.2]（`V4-E2-REAPmM7`），高於 0。只能比較整套方法，不能歸因於影像或任何單一因素。外洩檢查（一折一 seed，只作描述）低於 50，原因沒有用重訓檢驗 | [`11_final_v4/exp2.md`](11_final_v4/exp2.md)、[`11_final_v4/external_method.md`](11_final_v4/external_method.md) |
+
+**不能說的話**：不能寫「Vision 無用」，也不能把無法區分寫成相同；控制未通過不是任何方向的證據；E1 與 E2 不合併下結論；V4 不改寫先前任何判讀（詳見 [`summary.md`](../../audit/results/final_1223_v4/summary.md) 第 7 節）。
+
+**尚未做**：組員（C）的三項人工核對（V3 的 NEAR 重建與 (d) 的上界、V4 從逐對檔重算一格與 I；指令與預期值見 `summary.md` 第 6 節）。
+
+### 查核紀錄
+
+| 檔案 | 對象 | 結果 |
+|---|---|---|
+| [`v4_e1_numbers.md`](05_audit/v4_e1_numbers.md) | E1 數字的獨立重算（選模、OOF 分數、每一列、逐對檔、C5、抽樣、標籤、配對池、判讀） | 通過；minor 與 nit 已依 `exp1_ranking.md` 第 11 節處理 |
+| [`v4_e1_code.md`](05_audit/v4_e1_code.md) | E1 程式與流程的逐行查核、自己的重算、突變測試、在正常的 GPU 上重訓 8 個既有模型 | 通過 |
+| [`v4_e1_timing_gpu.md`](05_audit/v4_e1_timing_gpu.md) | E1 計時那 12 次訓練的 GPU 核對（重訓後與存檔逐位元相同） | 通過；主流程自己做，沒有另一個 agent 覆核 |
+| [`v4_e2.md`](05_audit/v4_e2.md) | E2 的獨立重算、切分、獨立的推論路徑重新評分、程式查核 | 通過；3 個 minor、1 個 nit 已依 `exp2.md` 第 5–7 節處理 |
+| `v4_final.md`（尚待寫入） | 報告與海報換成三段講法之後的總檢查 | 尚未進行 |
+
+重跑方式見 [`../../complementarity/README.md`](../../complementarity/README.md)〈Phase 4 (V4, exploratory)〉、`exp1_ranking.md` 第 10 節與 `exp2.md` 第 8 節。
+
 ## 目錄
 
 | 目錄 | 內容 |
@@ -366,3 +395,4 @@
 | `08_second_policy/` | 選做的一項：π0.5 盤點、資料準備、重現結果 |
 | `09_phase2_summary/` | 第二階段的正式結果表摘要、總結圖說、限制（從這裡開始讀） |
 | `10_final_v3/` | 第三階段（v3，探索性）：S、A、B 與基準的文件和索引（從 `10_final_v3/README.md` 開始讀；結果檔在 `audit/results/final_1223_v3/`） |
+| `11_final_v4/` | 第四階段（V4，探索性）：E1、E2 的文件和索引（從 `audit/results/final_1223_v4/summary.md` 與 `11_final_v4/README.md` 開始讀；結果檔在 `audit/results/final_1223_v4/`） |

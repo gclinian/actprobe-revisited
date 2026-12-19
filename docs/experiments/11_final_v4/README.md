@@ -1,6 +1,8 @@
 # 第四階段（V4）文件索引
 
-**地位：探索性（exploratory）。** V4 的兩項實驗在看過 Mid（c = 25）的移動量分析與影像替換結果之後才提出，重用同一批 rollout，只做 c = 25。設定、檢查與判讀規則寫在 [`docs/plan/PLAN_1223_V4.md`](../../plan/PLAN_1223_V4.md)，早於任何 V4 的數字。先前各階段的結果、文件與判讀都不因 V4 而改變。這份索引不列任何結果數字；數字在下列文件與正式結果表中，每個都附 `V4-` 開頭的 id。
+**地位：探索性（exploratory）。** V4 的兩項實驗在看過 Mid（c = 25）的移動量分析與影像替換結果之後才提出，重用同一批 rollout，只做 c = 25。設定、檢查與判讀規則寫在 [`docs/plan/PLAN_1223_V4.md`](../../plan/PLAN_1223_V4.md) 與它第 8 節的日期紀錄，早於任何 V4 的 test 數字。
+
+**從這裡開始讀**：繁中摘要 [`summary.md`](../../../audit/results/final_1223_v4/summary.md)（主要數字與讀法、已完成、暫不判定、只作描述、未完成、不能說的話、檔案索引）。報告與海報已換成三段講法的版本（[`docs/report.pdf`](../../report.pdf)、[`docs/poster.pdf`](../../poster.pdf)，原始檔 `docs/report/main.tex`、`docs/poster/poster.tex`；V3 版本在 [`docs/archive/`](../../archive/README.md)）。先前各階段的結果、文件與判讀都不因 V4 而改變。這份索引不列任何結果數字；數字在下列文件與正式結果表中，每個都附 `V4-` 開頭的 id。
 
 ## 這個資料夾
 
@@ -14,9 +16,10 @@
 
 | 路徑 | 內容 |
 |---|---|
+| [`summary.md`](../../../audit/results/final_1223_v4/summary.md) | 繁中摘要（計畫第 5 節的交付項目），每個數字都由程式與 `v4_table.csv` 比對 |
 | [`v4_table.csv`](../../../audit/results/final_1223_v4/v4_table.csv) | **正式結果表**，欄位與 `audit/results/final_1223_v3/main_table.csv` 相同，id 都以 `V4-` 開頭。E1 的列逐字照抄 `e1/table_e1.csv`，再依 `e1/readings.json` 機械地加上正式判定：「暫不判定」的量（G(Hybrid)、I、Δ7）在 `reading` 欄寫 `not judged (...)` 並列出未成立的條件；M6 的各列與 Δ6 標為 descriptive；內部對照與 Bernoulli 的各列標為 listed only。E2 有 `e2/table_e2.csv` 之後，它的列原樣附在後面 |
 | [`e1/`](../../../audit/results/final_1223_v4/e1/) | E1 的全部結果檔（`table_e1.csv`、`readings.json`、`fits.csv`、`pair_pool.csv`、`by_pair.csv.gz`、`oof_scores.csv.gz`、`selected.csv`、`histories.json.gz`、`estimates.csv`、`checks.md`、`manifest.json`、`c1_cpu.json`、`c1_gpu.json`、`c3.json`、`unit_tests.json`）；說明見 `exp1_ranking.md` 第 10 節。`readings.json` 對暫不判定的量仍保留區間用詞，正式判定是它的 `interpretable` 欄與 `v4_table.csv` |
-| [`figures/`](../../../audit/results/final_1223_v4/figures/) | `fig_v4_e1`（E1：BCE 與 Hybrid 下 M4、M6、M7 的水準、三個差值與 I；G(Hybrid) 與 I 標 † = 暫不判定）、`fig_v4_main`（報告的 Fig. 2，只有 BCE 的監控器）的 pdf 與 png，以及 `values.json`（圖上每個數字與它的 id、對照的巨集檔） |
+| [`figures/`](../../../audit/results/final_1223_v4/figures/) | `fig_v4_e1`（E1：BCE 與 Hybrid 下 M4、M6、M7 的水準、三個差值與 I；G(Hybrid) 與 I 標 † = 暫不判定）、`fig_v4_main`（報告的 Fig. 2，只有 BCE 的監控器）、`fig_v4_added`（報告附錄 J 的圖：BCE 與 Hybrid 下 M4、M6、M7 以及 ReAP 的水準）的 pdf 與 png，以及 `values.json`（圖上每個數字與它的 id、對照的巨集檔） |
 | [`e2/`](../../../audit/results/final_1223_v4/e2/) | E2 的全部結果檔（`table_e2.csv`、`estimates.csv`、`oof_scores.csv.gz`、`by_pair.csv.gz`、`fits.csv`、`checks.md`、`checks.json`、`manifest.json`、`scores/`、`perm/`、`pilot/`、`data/`）；說明見 `exp2.md` 第 9 節。`table_e2.csv` 的列原樣附在 `v4_table.csv` 後面 |
 
 ## 查核紀錄（`docs/experiments/05_audit/`）
@@ -26,6 +29,7 @@
 - 兩份的 minor 與 nit 已依 `exp1_ranking.md` 第 11 節處理（文件修正、三項新增的單元測試）；結果數字沒有改變。
 - [`v4_e1_timing_gpu.md`](../05_audit/v4_e1_timing_gpu.md)：E1 計時那 12 次訓練在 index 1 上重訓，與存檔逐位元相同（主流程執行，沒有另一個 agent 覆核）。
 - [`v4_e2.md`](../05_audit/v4_e2.md)：E2 的獨立重算（OOF 分數、配對值、`table_e2.csv` 的每一列）、選出的 checkpoint、切分、獨立的推論路徑重新評分、程式與流程的查核。通過；3 個 minor 與 1 個 nit 已依 `exp2.md` 第 5–7 節處理（文件與 `manifest.json` 的偏離清單），數字沒有改變。
+- `v4_final.md`（尚待寫入）：報告與海報換成三段講法之後的總檢查。
 
 ## 重建
 
@@ -43,12 +47,12 @@ python3 -B complementarity/scripts/v4_report_numbers.py --check  # 第二條程�
 ```bash
 source complementarity/env.sh
 CUDA_VISIBLE_DEVICES="" nice -n 10 $COMP_PY -B complementarity/scripts/v4_figure.py \
-    $COMP_WORK/out/final_1223_v4/figures --figures main,e1
+    $COMP_WORK/out/final_1223_v4/figures --figures main,e1,added
 # 本機：bash complementarity/tools/fetch_v4.sh figures
-#       再把 fig_v4_e1.pdf 與 fig_v4_main.pdf 複製到 docs/report/fig/
+#       再把 fig_v4_main.pdf 與 fig_v4_added.pdf 複製到 docs/report/fig/（海報另用 docs/poster/fig/ 的副本）
 ```
 
-兩次執行產生逐位元相同的檔案。E1 的訓練、評估與單元測試的指令見 `exp1_ranking.md` 第 10 節；單元測試：
+兩次執行產生逐位元相同的檔案。報告與海報（XeLaTeX，用 tectonic）：`tectonic -X compile docs/report/main.tex`、`tectonic -X compile docs/poster/poster.tex`，產生的 PDF 複製為 `docs/report.pdf` 與 `docs/poster.pdf`；`v4_report_numbers.py --check` 檢查 `docs/report/main.tex` 用到的每個 `V4-` id 都有定義。E1 的訓練、評估與單元測試的指令見 `exp1_ranking.md` 第 10 節；單元測試：
 
 ```bash
 CUDA_VISIBLE_DEVICES="" nice -n 10 $COMP_PY -B complementarity/scripts/v4_tests.py   # -> $COMP_WORK/out/final_1223_v4/e1/unit_tests.json

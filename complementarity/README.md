@@ -46,6 +46,18 @@ scene, assigned by that run's outcome (inference only, nothing is trained). Star
 earlier phases, the phase-3 results live under `audit/results/final_1223_v3/` (the folder the plan names), not under
 `results/`.
 
+**Phase 4 (V4, exploratory).** Two added experiments at mid-episode (c = 25), proposed after the mid-episode motion
+and swap results were seen and run on the same rollouts; the settings, checks and reading rules were fixed in
+[`docs/plan/PLAN_1223_V4.md`](../docs/plan/PLAN_1223_V4.md) and its dated additions before any of their test numbers.
+E1 (training objective): the LSTM monitors M4, M6, M7 trained with BCE plus a same-scene pairwise ranking term
+(Hybrid), a same-task ranking control and a label-permutation control; its main quantity is not judged because the
+permutation control failed. E2 (architecture): one external detector, ReAP, chosen by a mechanical rule and run as an
+adaptation of the official code; it compares whole methods only. They change none of the earlier numbers. Start with
+[`audit/results/final_1223_v4/summary.md`](../audit/results/final_1223_v4/summary.md) (Traditional Chinese) and
+[`docs/experiments/11_final_v4/README.md`](../docs/experiments/11_final_v4/README.md); every V4 number is in
+[`audit/results/final_1223_v4/v4_table.csv`](../audit/results/final_1223_v4/v4_table.csv). The official ReAP code is
+not copied into this repository; the adapter scripts `scripts/v4_reap_*.py` clone it on the server.
+
 ## Layout
 
 ```
@@ -77,6 +89,7 @@ local/            machine-specific settings (gitignored, never committed)
 | `v3.py` | phase 3: shared read-only loader for A and B (episodes, eligibility, test-fold scores, call-0 scores, the within- and cross-scene pair tables, estimates with the 2,000 shared resamples); wraps `data`, `pairs`, `pairing`, `rq3_data` and asserts its invariants |
 | `v3_peer.py` | phase 3, analysis A: Own, Peer, PeerIncl per cross-scene pair and training seed, weighted estimates on the shared resamples (pure functions) |
 | `v3_swap.py` | phase 3, analysis B: population, donor rounds, the four conditions (Original, Matched, Reversed, Shared), the mismatch distances and the weighted bootstrap (pure functions; the inference is in `scripts/v3_b_infer.py`) |
+| `v4_train.py` | phase 4, E1: the training function `fit_v4` (BCE plus the same-scene ranking term; weight 0 reproduces `rq3_train.fit_lstm` bit for bit), the training pair pools, the pair draws, the same-task re-pairing of the control, and the permuted and Bernoulli labels |
 
 The interface of `data` and `pairs` is documented in
 [`docs/experiments/00_foundation/api.md`](../docs/experiments/00_foundation/api.md).
@@ -103,6 +116,9 @@ The interface of `data` and `pairs` is documented in
 | Y3 A, cross-seed score replacement (phase 3) | `v3_a_tests.py`, `v3_a_run.py` | `audit/results/final_1223_v3/A/` | | `10_final_v3/rq2_score_replacement.md` |
 | Y4 B, outcome-controlled visual swap (phase 3) | `v3_b_infer.py` (GPU), `v3_b_analyze.py` | `audit/results/final_1223_v3/B/` | | `10_final_v3/rq3_visual_swap.md` |
 | Y5 phase-3 table, figures and summary | `v3_summary.py` | `audit/results/final_1223_v3/` (`main_table.csv`, `summary.md`, `checks.md`, `manifest.json`, `summary_values.json`) | `audit/results/final_1223_v3/figures/` (figures 2 and 3) | `10_final_v3/README.md`, `audit/results/final_1223_v3/summary.md` |
+| Z1 E1, same-scene ranking (phase 4) | `v4_tests.py`, `v4_run.py`, `v4_eval.py` | `audit/results/final_1223_v4/e1/` | | `11_final_v4/exp1_ranking.md` |
+| Z2 E2, external method ReAP (phase 4) | `v4_reap_common.py` (module), `v4_reap_data.py`, `v4_reap_train.py`, `v4_reap_perm.py`, `v4_reap_score.py`, `v4_reap_eval.py`, `v4_reap_lengthcheck.py` | `audit/results/final_1223_v4/e2/` | | `11_final_v4/external_method.md`, `exp2.md` |
+| Z3 phase-4 table, macros, figures and summary | `v4_summary.py`, `v4_report_numbers.py`, `v4_figure.py` | `audit/results/final_1223_v4/` (`v4_table.csv`, `summary.md`); `docs/report/v4_numbers.tex` | `audit/results/final_1223_v4/figures/` | `11_final_v4/README.md`, `audit/results/final_1223_v4/summary.md` |
 
 Independent audits of every item: `docs/experiments/05_audit/`.
 
@@ -114,6 +130,7 @@ Independent audits of every item: `docs/experiments/05_audit/`.
 | `sync.sh "<message>" <paths...>` | commit only the given paths, run `leak_check.sh`, push, and update the mirror checkout on the servers with `git pull --ff-only` (nobody edits or commits in the mirror) |
 | `fetch_results.sh <item>` | copy the small tables (and figures under 2 MB) from `work/out/<item>/` on the servers to `results/<item>/` |
 | `fetch_v3.sh [subdir]` | phase 3: copy the small tables and figures (text, `.csv.gz`, PNG, PDF, each under 3 MB) from `work/out/final_1223_v3/<subdir>/` in the mirror to `audit/results/final_1223_v3/<subdir>/` (subdir: `foundation`, `safe`, `A`, `B`, `figures`, `summary`, `progress`); deletes nothing |
+| `fetch_v4.sh [subdir]` | phase 4: the same for `work/out/final_1223_v4/<subdir>/` to `audit/results/final_1223_v4/<subdir>/` (subdir: `e1`, `e2`, `figures`, ...); deletes nothing |
 | `leak_check.sh` | refuses staged changes that contain private identifiers, large files or data files (called by `sync.sh`) |
 
 ## Setup
@@ -258,3 +275,34 @@ local machine. The order is:
     python3 -B complementarity/scripts/v3_progress_numbers.py --check   # second code path, no id shared with v3_numbers.tex, every PG- id of main.tex defined
     ```
     Document: `docs/experiments/10_final_v3/progress.md`.
+
+### Phase 4 (V4, exploratory)
+
+The exact commands, with every option, are in `docs/experiments/11_final_v4/exp1_ranking.md` section 10 (E1),
+`exp2.md` section 8 (E2) and `docs/experiments/11_final_v4/README.md` ("重建"). On a server, in the mirror, after
+`source complementarity/env.sh`; before every GPU job run `bash complementarity/tools/gpu_status.sh <MiB>` on the local
+machine and use its PICK (E1 used the RTX 3090 GPUs, never a GPU marked EXCLUDED). Outputs go to
+`$COMP_WORK/out/final_1223_v4/<subdir>/` and come back with `bash complementarity/tools/fetch_v4.sh <subdir>`.
+
+20. E1: `v4_run.py pools` (pair pools, check C3), `v4_tests.py` (unit tests C2) and `v4_tests.py --c1` (C1 (i), CPU);
+    on the GPU `v4_run.py c1gpu` (C1 (ii)), then `v4_run.py train` for the arms in the fixed order (Hybrid M4, M6, M7;
+    SS-c and ST-c M4, M7; permuted and Bernoulli labels with Hybrid and weight 0, M4, M7); after all training, once,
+    `CUDA_VISIBLE_DEVICES="" nice -n 10 $COMP_PY -B complementarity/scripts/v4_eval.py --bce-source stored`; fetch `e1`.
+21. E2: `v4_reap_data.py frames`, `splits`, `selftest` (frame cache from the stored re-rendered frames; the cache was
+    deleted after the run); per fold and seed `v4_reap_train.py --fold F --seed S --stage all` on one GPU; the leak
+    check `v4_reap_perm.py train --fold 0 --seed 0`; only after all training `v4_reap_score.py ... --split test
+    --allow-test` and `v4_reap_perm.py score --fold 0 --seed 0`; then `CUDA_VISIBLE_DEVICES="" ... v4_reap_eval.py`
+    and, for the post hoc description of the leak check, `v4_reap_lengthcheck.py` (CPU, stored scores only); fetch
+    `e2`.
+22. Table, macros, figures and PDFs, on the local machine (standard library only) unless noted:
+    ```bash
+    python3 -B complementarity/scripts/v4_summary.py                 # audit/results/final_1223_v4/v4_table.csv
+    python3 -B complementarity/scripts/v4_summary.py --check
+    python3 -B complementarity/scripts/v4_report_numbers.py          # docs/report/v4_numbers.tex (copy it to docs/poster/)
+    python3 -B complementarity/scripts/v4_report_numbers.py --check  # second code path; every V4- id used in docs/report/main.tex is defined
+    # figures: on a server, CPU only (pandas, matplotlib); two runs give byte-identical files
+    CUDA_VISIBLE_DEVICES="" nice -n 10 $COMP_PY -B complementarity/scripts/v4_figure.py $COMP_WORK/out/final_1223_v4/figures --figures main,e1,added
+    ```
+    Fetch `figures` and copy the PDFs to `docs/report/fig/` (and those the poster uses to `docs/poster/fig/`). The
+    report and the poster are built with XeLaTeX (tectonic): `tectonic -X compile docs/report/main.tex` and
+    `tectonic -X compile docs/poster/poster.tex`; the PDFs are copied to `docs/report.pdf` and `docs/poster.pdf`.

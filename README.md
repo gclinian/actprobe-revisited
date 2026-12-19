@@ -23,6 +23,10 @@ ActProbe ([arXiv:2606.08508](https://arxiv.org/abs/2606.08508)) and SAFE
    plan and decision rules [`docs/plan/`](docs/plan/), progress log [`docs/progress/STATUS.md`](docs/progress/STATUS.md)).
    Phase 3 (v3, exploratory) adds three analyses on SAFE's rollouts and the SmolVLA replicates; index
    [`docs/experiments/10_final_v3/README.md`](docs/experiments/10_final_v3/README.md).
+   Phase 4 (V4, exploratory) adds two experiments at mid-episode, on the training objective (E1) and on the
+   architecture (E2, one external detector); summary
+   [`audit/results/final_1223_v4/summary.md`](audit/results/final_1223_v4/summary.md) (Traditional Chinese), index
+   [`docs/experiments/11_final_v4/README.md`](docs/experiments/11_final_v4/README.md).
 
 ## Headline findings
 
@@ -97,18 +101,33 @@ All numbers are AUROC × 100 (50 = chance). Details, intervals and caveats are i
   images help is answered only by the natural-input M7 − M4, which is not established (within a scene
   −1.7 [−5.4, +2.1]<!-- N-A-13-wi-M7mM4 --> in the first quarter and −3.1 [−7.7, +1.3]<!-- N-A-25-wi-M7mM4 -->
   at mid-episode). A and B use different populations and are not combined.
+- **Training objective and architecture** (part 5, phase 4; exploratory: proposed after the mid-episode results were
+  seen, on the same rollouts, at mid-episode only, with settings fixed in [`docs/plan/PLAN_1223_V4.md`](docs/plan/PLAN_1223_V4.md)
+  and its dated additions before any of their test numbers; [summary](audit/results/final_1223_v4/summary.md); ids from
+  [`v4_table.csv`](audit/results/final_1223_v4/v4_table.csv)). (E1) Adding a same-scene ranking term to the BCE loss
+  changes the image gain M7 − M4 by I = +1.0 [−2.8, +5.2]<!-- V4-E1-I -->; I is not judged, because a label-permutation
+  control failed, so E1 neither supports nor rules out the training objective as a limit on the value of images.
+  (E2) An adaptation of the official code of one external detector, ReAP, chosen by a rule fixed in advance, reaches
+  71.1 [66.8, 75.1]<!-- V4-E2-REAP -->; ReAP − M4 is +1.6 [−2.6, +5.6]<!-- V4-E2-REAPmM4 --> (cannot be distinguished
+  from zero) and ReAP − M7 is +4.7 [+0.3, +9.2]<!-- V4-E2-REAPmM7 --> (above zero). ReAP has no variant without images,
+  so these compare whole methods and cannot be attributed to images or to any single factor. No earlier number or
+  reading changes.
 
 Documents: [report (CVPR template, PDF)](docs/report.pdf) · [poster (A0, PDF)](docs/poster.pdf) · LaTeX sources in
 `docs/report/` and `docs/poster/`.
-The report, *What Do Multimodal Robot Failure Detectors Actually Learn? Disentangling Task Priors, Scene Difficulty,
-and Visual Evidence*, is organised around three research questions (which pairs are compared; what carries over to
-another run from the same initial state; whether outcome cues in images become extra predictive value). Its main text
-has eight pages; the earlier studies (reproduction and audit, replicated scenes, LEVELS, world-action models, the
-pre-registered complementarity study and its follow-up) are kept in its appendices with their numbers unchanged.
-Four descriptive additions made after the v3 results (not pre-specified: progress-matched pairs, a split of the
-swap contrast by donor motion, a motion score under score replacement, and the gains the intervals exclude) are in
-Appendices A, G.4 and I.3 only; see [`docs/experiments/10_final_v3/progress.md`](docs/experiments/10_final_v3/progress.md). The
-previous report and poster, *Revisiting ActProbe*, are in [`docs/archive/`](docs/archive/README.md).
+The report, *What Does Vision Add Beyond Actions? Understanding Multimodal Failure Detection in Vision-Language-Action
+Models*, tells the study in three stages: why the core experiments compare runs from the same scene (RQ1), whether
+adding images helps (RQ3), and what may limit the value of images (the motion analyses and the two V4 experiments).
+The research questions keep their numbers (RQ1: which pairs are compared; RQ2: what carries over to another run from
+the same initial state; RQ3: whether outcome cues in images become extra predictive value). Its main text ends on
+page 7; the earlier studies (reproduction and audit, replicated scenes, LEVELS, world-action models, the
+pre-registered complementarity study and its follow-up, the v3 analyses and the details of E1 and E2) are kept in its
+appendices with their numbers unchanged. The four descriptive additions made after the v3 results (not pre-specified:
+progress-matched pairs, a split of the swap contrast by donor motion, a motion score under score replacement, and the
+gains the intervals exclude) are described in Stage 3 and the appendices; see
+[`docs/experiments/10_final_v3/progress.md`](docs/experiments/10_final_v3/progress.md). The previous versions of the
+report and the poster (*Revisiting ActProbe*, and the v3 version *What Do Multimodal Robot Failure Detectors Actually
+Learn?*) are in [`docs/archive/`](docs/archive/README.md).
 
 ![Poster preview](docs/poster_preview.png)
 
@@ -122,7 +141,8 @@ audit/                 parts 1-3 (one "run directory"; the code expects to be ru
                        phase 3, item S
   env.sh               analysis environment; env_rollout.sh: rollout environment
   results/             small summary tables (*.md, *.csv, *.json under 300 KB) behind the reported numbers;
-                       results/final_1223_v3/: part 5, phase 3 (main_table.csv, figures, per-item files)
+                       results/final_1223_v3/: part 5, phase 3 (main_table.csv, figures, per-item files);
+                       results/final_1223_v4/: part 5, phase 4 (v4_table.csv, summary.md, e1/, e2/, figures)
   figures/             figures (png + pdf)
   results.tsv          ledger of experiments
   predictions.tsv      predictions registered before the results, with verdicts
@@ -133,13 +153,14 @@ wam/                   part 4: files to overlay on the ActProbe repository (see 
   results/ figures/    summary tables and figures; results.tsv, predictions.tsv
   README_WAM.md        the authors' original usage notes for this part
 complementarity/       part 5: library, scripts, small result tables and figures (see complementarity/README.md)
-docs/                  report (CVPR template) and poster (A0), PDFs and LaTeX sources
+docs/                  report (CVPR template) and poster (A0), PDFs and LaTeX sources; archive/: earlier versions
   plan/                part 5: plan and pre-registration (sample, primary comparisons, decision rules, change log);
                        phase 2: PLAN_1223.md and PREREGISTRATION_ADDENDUM.md (exploratory analyses, change log 1-5);
-                       phase 3: PLAN_1223_V3.md (exploratory analyses S, A, B)
+                       phase 3: PLAN_1223_V3.md (exploratory analyses S, A, B);
+                       phase 4: PLAN_1223_V4.md (exploratory experiments E1, E2)
   experiments/         part 5: one result document per work item, audit notes, results index (Traditional Chinese);
                        phase 2 in 06_pairing/, 07_one_update/, 08_second_policy/; start at 09_phase2_summary/summary.md;
-                       phase 3 in 10_final_v3/ (start at 10_final_v3/README.md)
+                       phase 3 in 10_final_v3/ (start at 10_final_v3/README.md); phase 4 in 11_final_v4/
   progress/            part 5: progress log (STATUS.md)
   proposal/            part 5: the project proposal
 LICENSES/              full text of third-party licenses
@@ -275,6 +296,13 @@ steps of these pipelines, number audits (`audit*`, `lead_check*`) or one-off che
   3<!-- P-PI05-MAXREP --> replicates per scene. The two analyses use different populations and are
   never added, subtracted or turned into shares; Matched and Reversed use the true outcomes, are not deployable scores
   and support no causal claim. See [`audit/results/final_1223_v3/summary.md`](audit/results/final_1223_v3/summary.md).
+- Part 5, phase 4 (V4) is exploratory: two experiments proposed after the mid-episode results were seen, on the same
+  rollouts, at mid-episode only, without a multiplicity correction. E1's main quantity, the image gain under the
+  hybrid objective and M7's own change are not judged (a label-permutation control failed, with one permutation per
+  fold and seed). E2 runs one external detector as an adaptation of the official code (one sample per policy call, the
+  first 25 calls); it has no variant without images, so it compares whole methods. Its leak check (one fold, one seed)
+  is below chance for a reason that was not tested by retraining. The manual checks left to the team are listed in
+  [`audit/results/final_1223_v4/summary.md`](audit/results/final_1223_v4/summary.md).
 - This is research code. It was produced largely by automated coding agents under human direction. Comments refer to
   the agents' working files (`JOURNAL.md`, `DECISIONS.md`, `rounds/`), which are not included.
 - For the release, absolute paths were replaced by environment variables with defaults relative to the checkout, and
