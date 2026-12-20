@@ -4,7 +4,7 @@
 
 - 結果檔：[`init_reference.csv`](../../../audit/results/final_1223_v4/diagnostics/init_reference.csv)（欄位同 `aggregation.csv`；`id` 為 `VD-INIT-<AGG>-<M4|M7|G>`）、[`init_reference/`](../../../audit/results/final_1223_v4/diagnostics/init_reference/)（`checks.json`、`manifest.json`、`estimates_detail.csv`（含重抽標準誤與五折各自的值）、`by_pair.csv.gz`、`variation.csv`、`weight_distance.csv`）。
 - 程式：`complementarity/scripts/v4_diag_init.py`（`score` 與 `analyze`），沿用 `complementarity/src/comp/v4_diag.py`。程式在執行前 commit（`5186daf`），結果檔由這個 commit 的 mirror 產生（`checks.json`、`manifest.json` 記錄 commit）。
-- 時間（台北時間 2026-12-20）：16:41 執行 `gpu_status.sh 3000`（server B 的 index 1 用了約 4.3 GB，是正在執行的置換 replicate；index 0 是排除的那張）。工具依使用量挑的是另一台 server，這裡依計畫用 server B 的 index 1，因為它是 E1 的裝置，輸入統計量要在同型號的 GPU 上重算才能逐位元比對。16:41 在 server B 的 index 1（tmux `v4d_init`，`CUDA_DEVICE_ORDER=PCI_BUS_ID`、`CUDA_VISIBLE_DEVICES=1`）執行 `score`，約 11 秒結束；同一分鐘在 server B 以 CPU 執行 `analyze`。
+- 時間（台北時間 2026-12-20）：16:41 執行 `gpu_status.sh 3000`（server B 的 index 1 用了約 4.3 GB，是正在執行的置換 replicate；index 0 是排除的那張）。工具依使用量挑的是另一台 server，這裡依任務的指定用 server B 的 index 1，也就是 E1 用的那張卡。（逐位元比對不需要同一張卡：查核者以 CPU 重建 30 個模型、在 CPU 上算輸入統計量，848 個 `init_sha1` 也全部一致，見 [`v4d_init_reference.md`](../05_audit/v4d_init_reference.md)。）16:41 在 server B 的 index 1（tmux `v4d_init`，`CUDA_DEVICE_ORDER=PCI_BUS_ID`、`CUDA_VISIBLE_DEVICES=1`）執行 `score`，約 11 秒結束；同一分鐘在 server B 以 CPU 執行 `analyze`。
 - 裝置的證據：`score` 只花約 11 秒，啟動後 20 秒用 nvidia-smi 檢查時已經結束，所以沒有直接看到本工作的程序。證據是程式自己的檢查：以 PCI 匯流排編號比對，CUDA 的 device 0 是 nvidia-smi 的 index 1（`checks.json` 的 `nvidia_smi_index`；加了 `--require-index 1`，不符就停止）。檢查時 index 0 沒有任何程序。正在執行的置換 replicate 與 ReAP 的工作沒有被動到，也沒有評估它們的任何模型或分數。
 
 ## 1. 做法
@@ -24,7 +24,7 @@
 | 重建的 `state_sha1` 與 E1 的 `init_sha1` | 30 個模型全部一致，共比對 848 個 E1 檔，848 個一致；`seed_int` 也一致 |
 | 同一個模型建兩次 | `state_sha1` 一致（fold 0、seed 0 的 M4、M7） |
 | 配對 | 815 對、151 個場景、10 個任務；兩端都有 25 次有效呼叫，逐次風險都是有限值 |
-| 同分的配對 | max 與 mean 下 M4 各有 1 對（0.12%）兩端的差 ≤ 1e-6，計 0.5；其餘都沒有 |
+| 同分的 (配對, seed) 值 | 兩端的差 ≤ 1e-6 時計 0.5。`checks.json` 的 `share_tied_pairs_*` 是 3 × 815 = 2,445 個 (配對, seed) 值中的比例。M4 在 max 下有 3 個（seed 1 兩個、seed 2 一個），M4 在 mean 下有 3 個（都在 seed 0），各是 2,445 個中的 0.12%，各分屬 3 對；其餘都沒有 |
 | 選出的置換標籤模型（第 4 節）的輸入統計量 | 60 個都與未訓練模型的 `mu_`、`sd_` 逐位元一致（訓練不改輸入統計量） |
 
 ## 3. 結果，與原本那一組置換標籤並列
@@ -43,7 +43,7 @@
 | 置換標籤，G(Hybrid) | −6.2 [−11.2, −1.1] | +1.1 [−4.5, +6.9] | −1.8 [−6.7, +3.8] | +2.3 [−3.1, +8.0] |
 | 置換標籤，G(λ = 0) | +0.8 [−3.9, +5.2] | −0.3 [−5.8, +5.6] | −0.1 [−5.6, +5.9] | +1.5 [−4.1, +6.8] |
 
-- 未訓練的 G 在 max 下的未進位值是 −0.06。未訓練的 M4 在 last5 下的區間下界未進位是 0.499994（略低於 0.5），進位後寫 50.0。
+- 未訓練的 G 在 max 下的未進位值是 −0.06。未訓練的 M4 在 last5 下的區間下界未進位是 0.499994（略小於 0.5），進位後寫 50.0。
 - 重抽標準誤（0–1 尺度，`estimates_detail.csv`）：未訓練的 M4 是 0.0165、0.0175、0.0175、0.0172，M7 是 0.0172、0.0186、0.0177、0.0168，G 是 0.0242、0.0252、0.0244、0.0230（依 max、last、mean、last5）。
 
 三個 seed 各自的值（依 seed 0、1、2）：
@@ -84,7 +84,7 @@
 
 ## 5. 描述
 
-- 未訓練、沒有用到任何標籤的模型，在 max 下 M4、M7 的同場景 AUROC 是 45.7 [42.6, 49.1] 與 45.7 [42.1, 49.0]，兩個區間的上界都低於 50。在 last、mean、last5 下，M4 是 52.7–53.5，M7 是 48.7–51.7。置換標籤訓練的四個模型在 last、mean、last5 下是 53.6–58.0（`aggregation.md`）。
+- 未訓練、沒有用到任何標籤的模型，在 max 下 M4、M7 的同場景 AUROC 是 45.7 [42.6, 49.1] 與 45.7 [42.1, 49.0]，兩個區間的上界都小於 50。在 last、mean、last5 下，M4 是 52.7–53.5，M7 是 48.7–51.7。置換標籤訓練的四個模型在 last、mean、last5 下是 53.6–58.0（`aggregation.md`）。
 - 未訓練的 G 在四種聚合下是 −0.1、−1.1、−3.3、−4.7；last5 的區間 [−9.1, −0.4] 不含 0。mean 與 last5 下的負值主要來自 seed 2（−10.7、−12.0）；seed 0、1 在這兩種聚合下是 −1.7 到 +0.6。
 - 未訓練模型的逐次分數在 25 次呼叫內變化很小（標準差平均 0.009–0.011；原本那一組置換標籤訓練的四個模型是 0.028–0.056，`aggregation.md` 第 4 節）。
 - 這些數字說明：同一批 815 對上，模型不用標籤、不經訓練，同場景 AUROC 的點估計也可以離 50 幾個 points，而且場景重抽的區間可以不含 50（max 下）或不含 0（last5 的 G）。場景重抽的區間只反映配對抽樣，不反映初始權重的變異；這裡只有一組初始權重（每組 15 個）。
@@ -102,4 +102,16 @@
 
 - 計畫只要求四種聚合下的 AUROC、G、區間與三個 seed 的值。另外加了：重抽標準誤與五折各自的值（`estimates_detail.csv`）、逐次分數的變化（`variation.csv`，同 A 的做法），以及選出的置換標籤模型與初始權重的距離（`weight_distance.csv`）。
 - `init_reference.csv` 的欄位同 `aggregation.csv`；重抽標準誤放在 `estimates_detail.csv`，與 A 一樣。
-- 計分只花約 11 秒，所以沒有在執行中用 nvidia-smi 看到程序；裝置以程式內的 PCI 匯流排比對確認（見開頭）。
+- 計分只花約 11 秒，所以沒有在執行中用 nvidia-smi 看到程序；裝置以程式內的 PCI 匯流排比對確認（見開頭）。這與規則「執行中以 nvidia-smi 確認」的字面不同。沒有為了補看而重跑：重跑會覆寫已查核過的結果檔，而且查核者以 CPU 重算的逐次風險與 GPU 的結果最大差 1.2e-7，沒有改變任何配對值。
+
+## 8. 修訂紀錄
+
+### 2026-12-20 16:50（查核後的修訂，只改文字）
+
+查核（[`v4d_init_reference.md`](../05_audit/v4d_init_reference.md)，commit `bbb4caf`）的結論是未通過，原因是兩處文字錯誤；所有數字都重現。修訂如下，沒有重跑任何程式，結果檔不變，沒有數字改變，V4 的判定不變。
+
+- 第 2 節「同分的配對」一列（major）：原文「max 與 mean 下 M4 各有 1 對（0.12%）」是錯的。`share_tied_pairs_*` 是 2,445 個 (配對, seed) 值中的比例，0.12% = 3 / 2,445。改為各 3 個值、各分屬 3 對。修訂時以 `by_pair.csv.gz` 重新數過：max 下 M4 的 0.5 在 seed 1 的 pair_index 193、214 與 seed 2 的 809；mean 下在 seed 0 的 160、332、809。這些同分本來就算在 AUROC 與區間裡，所以不影響任何數字。之前回報給協調者的摘要（「815 對中 1 對」）也是同樣的錯誤，以這裡為準。
+- 開頭第 3 點的裝置理由（major）：原文說輸入統計量要在同型號的 GPU 上重算才能逐位元比對。查核者在 CPU 上重建全部 30 個模型，848 個 `init_sha1` 都一致，所以這個說法不成立，已刪除；改為只說明用的是 E1 的那張卡。
+- 第 5 節（nit）：「上界都低於 50」改為「上界都小於 50」；第 3 節的「略低於 0.5」也改為「略小於 0.5」。這個未訓練參考值只作描述。
+- 第 7 節（minor）：補充這與 nvidia-smi 規則字面的差異，以及沒有重跑的原因。
+- 計畫第 8 節補上這次執行的紀錄行（minor）。
