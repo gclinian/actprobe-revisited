@@ -139,6 +139,16 @@ E1 的每個模型檔都存有 3,000 筆 episode 的逐次風險（`percall`，s
 
 輸出：`diagnostics/permutations.csv`（每個 replicate 一列）、`diagnostics/permutations/`（逐折、逐 seed、設定、紀錄）。
 
+### 4.7 追加的檢查：未訓練模型的參考值（2026-12-20 16:35 寫定）
+
+這一節是在看過 A 的結果（只有原本那一組置換）之後、在任何 r ≥ 1 的模型被評估之前加上的。A 的表顯示：用任務內置換或 Bernoulli 標籤訓練的四個模型，在 last、mean、last5 之下的同場景 AUROC 多在 54–58，區間下界多高於 50；這兩種標籤的抽樣彼此無關，但同一個 (組別, fold, seed) 的模型共用初始權重。所以要先知道「完全沒有訓練、沒有用到任何標籤」的模型在同一批配對上的數字，才能分辨這個水準來自標籤還是來自初始權重與輸入。
+
+- 做法：對 M4、M7 的每個 (fold, seed)（seed 0–2），照 `fit_v4` 的步驟建立模型到第一個 optimizer step 之前為止（同樣的初始化種子與輸入統計量），不訓練；以 E1 模型 meta 的 `init_sha1` 核對初始權重相同。對 test fold 的 episode 計分，其餘（815 對、每對的計分、seed 平均、重抽、四種聚合）與第 3 節相同。初始權重若與四格設定無關，每個 (組別, fold, seed) 只算一次。
+- 報告：四種聚合下 M4、M7 的同場景 AUROC 與 G = M7 − M4，附區間；三個 seed 各自的值。只作描述。
+- 這個參考值不含 Hybrid 與 λ = 0 的差別（兩者初始權重相同），所以它不能說明 I 的偏移，只能說明各模型在置換標籤下的水準。
+- 另外，第 4.4 節的逐 seed 值在跨 replicate 的摘要中也要分 seed 列出（每個 seed 的 I < 0 的比例），用來看偏移是否只出現在某一個 seed 的初始權重。
+- 輸出：`diagnostics/init_reference.csv`、`diagnostics/init_reference/`。
+
 ## 5. R：ReAP 的必要驗證
 
 ### 5.1 程式檢查（不需要 GPU）
@@ -186,3 +196,4 @@ E1 的每個模型檔都存有 3,000 筆 episode 的逐次風險（`percall`，s
 - 2026-12-20 16:07　鎖定第 4.2 節的 N（事後的探索性分析）。T = 447.7 秒（r = 0 的 240 次訓練的實際經過時間，`diagnostics/permutations/r0_check.json`；r = 0 與 E1 的 240 個模型逐位元一致）。50 × T = 22,386 秒（約 6.2 小時）≤ 8 小時，適用第 4.2 節表的第一列，N = 50。此時任何 r ≥ 1 的模型都還不存在（r = 1 為 0/240），也沒有任何 r ≥ 1 的數字。第 4.3 節的 k 事先定義如下：只計入 240 個模型都在期限（2026-12-21 08:00）之前寫完（meta 的 `written_at`）的 replicate；在期限前開始、期限後才完成的 replicate 不計入 k，另列。啟動時另設 `CUDA_DEVICE_ORDER=PCI_BUS_ID`，使 CUDA 的編號與 nvidia-smi 一致。
 - 2026-12-20 16:10　啟動 r = 1..50（事後的探索性分析）：16:08:23 在 server B（index 1）的 tmux session `v4d_perm` 啟動 driver，期限 2026-12-21 08:00，程式版本 `509775c`。已確認 4 個 worker 都在 index 1、r = 1 的模型開始寫出。預計完成 = 啟動時間 + 50 × T ≈ 2026-12-20 22:21。執行期間不評估任何 test 數字。
 - 2026-12-20 16:31　第 5.3 節的決定：**啟動**（事後的探索性分析，只作描述）。三項條件：(1) S 與 A 已通過查核（主流程提供：兩項查核都通過，A 的查核見 commit `e254b85`）；(2) B 已在執行：16:11 在 server B 上看到 tmux session `v4d_perm`，driver 紀錄中 r = 1 正在寫出模型（16:11:09 為 75/240，約 163 秒），沒有 STOP 或 DONE；以這個速度每個 replicate 約 520 秒，50 個約在 12/20 23:30 前後完成，早於 12/21 06:00；(3) 依 `diagnostics/reap/launch_plan.md` 約需 2 小時 55 分；16:11 的 `gpu_status.sh 8000` 顯示 server A index 0 與 server D index 0 閒置，所以預計遠早於 12/21 08:00。三項都成立。做法：16:11–16:19 在 server A（CPU）執行 `v4_diag_reap_perm.py` 的 `setup`、`check`（fold 0 全部與 E2 外洩檢查相同）、`frames`（436 秒，畫面快取重建）、`selftest`（通過）；16:20 再跑一次 `gpu_status.sh 8000`（server A index 0、server D index 0 閒置；server B 不用，server C 與他人共用不用），16:20:10 啟動訓練：server A index 0（tmux `v4d_reap_A`）依序做 fold 2、4；server D index 0（tmux `v4d_reap_D`）依序做 fold 1、3。程式是 mirror 上的 commit `0507fe7`（`v4_diag_reap_perm.py` 與 `v4_reap_*.py` 自 `c37155e` 起沒有變）。nvidia-smi 確認兩邊的行程都在 index 0（約 4.7 GB）。每折完成時寫 `$COMP_WORK/v4/diag/reap/DONE_<fold>`。實測速度比 E2 慢（16:26–16:31：server A 約 3.2 step/s，server D 約 2.7 step/s），以此推算每折約 6,300 秒（A）與 7,500 秒（D）；預計 fold 2 約 18:05、fold 1 約 18:25、fold 4 約 19:50、fold 3 約 20:30 完成訓練。評分在四折都完成後一次做；目前沒有任何 test 數字。
+- 2026-12-20 16:35　加入第 4.7 節（未訓練模型的參考值，以及跨 replicate 摘要分 seed 列出）。此時已知 S、A 與 R（第 5.1、5.2 節）的結果；r ≥ 1 的置換 replicate 正在訓練（已寫出 r = 1 到 r = 4 的模型檔），沒有任何一個被評估過，ReAP 其餘四折也還沒有任何 test 分數。
