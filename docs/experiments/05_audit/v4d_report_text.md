@@ -163,3 +163,83 @@ Nit：
 - 沒有私人識別資訊。
 
 scratch 中的重編 PDF、PNG 與比對 script 都沒有 commit。
+
+## 第二輪修訂（W2）的文字查核
+
+- 查核者：v4dexamword2（獨立查核，未參與產出）
+- 對象：報告第二輪 `a77dcd7`（`git diff ad4295b -- docs/report/main.tex` 全文，`docs/report.pdf` 附錄 K 全文，第 7、8 頁）；海報 `cb01c43`（`git diff 174974c -- docs/poster/poster.tex`）；收尾文件 `a064833`（`diagnostics/summary.md`、`diagnostics/checks.md`、`12_v4_diagnostics/README.md`、`STATUS.md` 的新列與新條目、`docs/experiments/README.md`、`README.md`、`complementarity/README.md`、`docs/archive/README.md`、計畫第 8 節的收尾行）。
+- 性質：被查核的內容全部是事後（post hoc）的探索性分析，在看過 V4 的結果之後才提出。本查核不改變任何判定：G(Hybrid)、I、Δ7 仍暫不判定。
+- 寫定時間：2026-12-21 00:27（台北時間）
+- **結論：通過（0 個 major，7 個 minor，5 個 nit）。**
+
+### W2.1 查了什麼、怎麼查
+
+1. **報告 diff 與 PDF。** 逐行讀 `ad4295b..HEAD` 的 `main.tex` diff（143 行新增、19 行刪除），再用 `pdftotext` 讀 `docs/report.pdf` 的附錄 K 全文（第 30–35 頁）與第 7、8 頁。35 頁；第 7 頁結尾是 AI statement，第 8 頁起是 References，**正文在第 7 頁結束**。
+2. **數字。** 文字中每個由範圍或計數組成的敘述，我用 `docs/report/v4d_numbers.tex` 的巨集值自己核對：last 下四個模型的中位數 57.1、57.2、57.9、58.9（文字寫「57.1 to 58.9」）；mean、last5 下八個計數 46、38、30、36、49、47、40、50（文字寫「between 30 and 50」）；逐折中位數 +0.3、+1.9、−0.9、−4.0、−4.2，負值比例 50、42、54、74、78%（文字寫 −4.2 到 +1.9、42.0% 到 78.0%）；COND-B 41、COND-C 40、COND-D7 42、COND-ALL 17；ReAP 五折的區間（fold 0、4 整個低於 50，fold 1–3 含 50），fold 1–4 最小 36.2（F4）、最大 43.8（F1）；未訓練模型 last / mean / last5 是 M4 52.7、53.1、53.5，M7 51.7、49.8、48.7（summary.md 寫 52.7–53.5、48.7–51.7）。全部相符。
+3. **巨集呼叫沒有遺失。** 用 scratch script 比對 `ad4295b` 與 HEAD 的每一個 `\V…{id}` 呼叫次數（跳過註解）：沒有任何呼叫消失或次數減少。
+4. **既有檔案。** `git diff --diff-filter=M 174974c` 對 `complementarity/` 只有 `README.md`（任務指定可加列）；`audit/results/` 在 `final_1223_v4/diagnostics/` 之外沒有變更；`complementarity/results/` 沒有變更。
+5. **對照來源。** 計畫第 4.5 節（描述用詞的條件）、第 8 節各行（16:07、16:35、17:03、19:21、23:49、00:03、00:22）；`reap.md` 第 7、8 節（GPU 型號、逐次平均表）；`permutations/checks.md`、`checks_46.json`、`pool_by_true_outcome.csv` 的欄位；補充文件第 2–5 節。
+6. **用詞。** 在所有本回合改過的文字檔中搜尋禁用字、emoji、equal / identical / useless；新增的英文句子逐句看讀法字與效果動詞。
+7. **隱私。** 讀入 `complementarity/local/hosts.env`（值沒有印出），對 `git diff --name-only 174974c` 的所有文字檔搜尋各個值切出的片段、`/home/`、`/mnt/`、`/ibm`、e-mail 樣式、GPU UUID 樣式。三份檔的命中全部是 174974c 就有的公開 repository 網址（`main.tex` 的 Code 段、`poster.tex` 的 Code 行、`README.md` 的引用），不是新加的；其他 0 筆。報告與海報的作者名仍只有中文字。三個 commit 訊息沒有主機名稱或路徑。
+8. **連結。** 對本回合新增或改過的 26 個 markdown 檔（含 `diagnostics/` 之下）解析 436 個相對連結：0 個斷掉。
+
+### W2.2 逐項結果
+
+**(a) V4 的判定。** 正文 (ii)、A.1 表（E1 共用列、G(Hybrid)、I、Δ7 三列、E2 外洩列）、App. J 的兩句、App. K（狀態段、K.2、K.3、K.4）、海報 † 註腳、summary.md、STATUS 都維持 G(Hybrid)、I、Δ7 暫不判定，沒有讀法字或效果動詞。A.1 三列加的是「(b)／(c)／(d) 在 50 個中成立幾個」這種計數，狀態欄仍是「Not judged (control failed)」。重複置換的結果都寫成計數與描述。K.3 的描述用詞表用了五個固定英文名稱，條件與計畫第 4.5 節（及 17:03 定下的未進位比較值）一致，結果是：shift reproduced 不成立、original set in the tail 不成立、control unstable 成立、聚合方式只列表。表註與內文都寫明這些用詞描述控制的行為，不是讀法，也不讓控制通過。沒有任何地方寫或暗示控制現在通過、原本的失敗是偶然，或 ranking term 有效或無效。沒有真實減置換的運算，也沒有「corrected」的增益（「corrected」只出現在 K.4 對程式事實文字的更正）。原指標沒有被取代，每張表與圖都標明 max 是原指標。正文的名稱是改寫過的，見 minor 1。
+
+**(b) 區間與跨 replicate 分布分開。** K.3 結果段、Table 35 表註、Table 37 表註（「not the spread over replicates」）、圖註、limits 段都把兩者分開，並寫明分布以固定測試配對、三個共用初始權重的 seed 為條件。summary.md 第 3 節也寫了。正文 (ii) 把 SD 與 SE 分開寫，但沒有寫條件，見 minor 2。
+
+**(c) 路徑與原因。** 任務內置換保留各任務失敗率那條路徑寫成「One possible route, not tested」。ReAP 程式那條路徑寫成「possible, not tested … not an explanation of the leak check」，用的是更正後的寫法（stage 1 最後一次；stage 2 最後一次與倒數第二次），「finished-looking frame」已拿掉，沒有區間的平均值用 larger。五折只描述，不合併，不做校正，不歸因於影像，並保留「remains unknown」。25 次呼叫篩選寫成「described; not named as a cause」。K.4 的「the five folds agree with the route … in the direction of their point values」緊接著「agreement over folds is not a test」，與 `reap.md` 第 7 節一致，可以接受。
+
+**(d) 地位與時間。** K.3、K.4 每個新段都寫了 post hoc／exploratory。四張新表與圖的說明都有「post hoc, exploratory」。時間表的三列（16:07、19:00／19:19、23:33／23:39）與計畫第 8 節一致。N 在任何 replicate 模型存在之前鎖定、評估各一次，這兩點都有寫。summary.md 的地位行有寫。海報的新增句只寫「Post hoc」（minor 5）。第 4.7 節在看過聚合結果之後、評估任何 replicate 之前加入，這個順序報告沒有寫（minor 4）。
+
+**(e) 沒有遺失。** 摘要與結論沒有改；Limitations 段沒有改。被刪掉的句子都有替代：正文指向 App. K.2 的那句換成指向 K.3 的兩句；「ReAP checks were not independently recomputed」現在已不正確，換成獨立查核的說明；K.4 的程式事實換成更正版；「is not an explanation」、「not supported but not ruled out」、「No implementation was found …」都保留。補充文件第 5 節的要求仍然成立：摘要段、第一次提到時的控制狀態、A.1 的一張總表（列已更新，表註「change no status」保留）、控制失敗集中說明一次、One-Update 在附錄、ReAP − M4 的不精確句與控制失敗分開。
+
+**(f) Swap 不能寫的部分。** 報告 K.1 寫「not a causal decomposition」與「whether the monitor recognises specific failures stays not judged」。海報只加一個點估計（+11.0），沒有讀法字，也沒有因果句；方塊中「mechanism not judged」與「changes which pairs are compared」保留。summary.md 沒有寫因果，但也沒有明寫「不是因果分解」（nit 3）。
+
+**(g) summary.md 與 checks.md。** 新舊結果分兩欄；沒有做的事附原因，沒有預期數字；推送到 main 的差異寫明是依 repository 擁有者的常設指示；組員對配對分解表的人工核對列在第 6、7 節。checks.md 第 7 節列出本回合全部 4 個 major（init 2、ReAP 1、報告用詞 1）與處理方式，和各查核紀錄的結論一致。summary.md 共 62 行，但每行很長（nit 4）。
+
+**(h) 文體。** 報告、海報、`README.md`、`complementarity/README.md` 是英文，其他是繁中。沒有禁用字，沒有 emoji。兩個估計之間沒有用 equal 或 the same（「identical」只用在標籤），沒有「Vision is useless」。讀法字只用在有區間的量上，或用來描述「區間在 0／50 之上或之下」的計數。
+
+**(i) 隱私。** 見 W2.1 第 7 點，沒有新的私人識別資訊。
+
+**(j) 連結。** 見 W2.1 第 8 點，沒有斷掉的連結。
+
+### W2.3 發現
+
+Major：無。
+
+Minor：
+
+1. **正文 (ii) 的描述用詞沒有用固定名稱，80 % 門檻掛錯規則。** 原句是「so by a rule fixed in advance the control is called unstable across permutations; the shift of the original set is neither reproduced by that rule's 80 % threshold nor an isolated tail value」。80 % 是「shift reproduced」的門檻，不是前半句「control unstable」那條規則的。「isolated tail value」也不是固定名稱「original set in the tail」。三個結果本身都正確。建議改成例如「by the descriptors fixed in advance, 'control unstable' holds, while 'shift reproduced' (80 % threshold) and 'original set in the tail' do not」。
+2. **正文 (ii) 沒有寫跨 replicate 分布的條件。** 正文給了中位數與 SD，但沒有寫這個分布以固定的 815 對與三個共用初始權重的 seed 為條件。K.3 有寫。建議在正文同句補半句，或至少加「(conditional on the fixed test pairs and shared initial weights; App. K.3)」。
+3. **App. J 的指標句說得太滿。** 「Post hoc replicates of this control with further permutations describe that variability」，前一句的「that variability」是「the variability of the permutation or of training」。各 replicate 共用三個 seed 的初始權重，所以初始化帶來的訓練變異沒有涵蓋（K.3 limits 自己也寫了「other initialisations are not covered」）。建議改成「describe the variability of the permutation and of training with the initial weights held fixed」。
+4. **第 4.7 節（未訓練模型的參考值）的加入時間與順序沒有寫進報告。** 計畫第 8 節 16:35 寫明它是在看過 A 的結果之後、評估任何 replicate 之前加的。報告只有附錄 K 狀態段一句籠統的「later additions to it are dated」，時間表與 K.3 都沒有這一點。summary.md 第 6 節有寫。建議在時間表加「20 Dec, 16:35 — untrained reference added after the aggregation results, before any replicate was evaluated」，或在 K.3 Levels 段加半句。
+5. **海報的新增句只寫「Post hoc」，沒有寫「exploratory」。** 涉及 Status 行、E1 † 註腳、E2 ¶ 註腳與分析 B 方塊。規則要求每處都寫事後與探索性。Status 行可改成「Post hoc, exploratory diagnostics of 20 Dec 2026 …」，大約多一個字。
+6. **K.3 Checks 段的出處指錯檔。** 原句是「the runs that the 25-call filter removes are all true successes (counts per fold and part in `diagnostics/permutations/pool_by_true_outcome.csv`)」。這個 CSV 記的是置換標籤下配對池依真實成敗的組成，沒有被篩掉的數目。被 `n_calls ≥ 25` 篩掉的 episode 依真實成敗的計數在 `checks_46.json` 的 `iii_real_episode_filters`（`n_calls_lt25_true_fail` 全是 0），也在 `permutations.md` 第 4.2 節的表。事實本身正確，只是出處錯了。
+7. **K.4 的裝置句把一次量測推廣到沒有量過的模型。** 原句是「In folds 0–2 the two label kinds were scored on different GPU models …; the device check of App. J.2 found differences of that kind small」。App. J.2 的裝置檢查只重新計分 fold 0、seed 0 一個模型，並明寫「The other eight fold-seed models scored on a different GPU model were not measured」；fold 1、2 的置換標籤模型也沒有量過。建議改成「the device check of App. J.2 (one model) found such differences small; for these folds it was not measured」。
+
+另外，原本就有的流程差異（不是本輪新增的）：補充文件第 5 節要求配對分解「先由組員核對，再放入附錄」，但附錄 K.1 沒有寫出核對尚未完成。summary.md 第 6 節與 checks.md 第 8 節已記錄。是否在 K.1 的 Checks 段加一句，交給協調者決定。
+
+Nit：
+
+1. 正文不再指向 App. K.2（聚合）。舊句「Post hoc diagnostics of this control on the stored models are described in App. K.2」被重複置換的兩句取代。K 節仍可從 K.3 讀到，沒有遺失任何數字或限制。
+2. K.3 Levels 段寫「whether this is why these monitors are not at chance」。「not at chance」是對多數 replicate 而言（last 下 44–50 個區間在 50 之上），在 max 下並不成立（例如 hybrid M7 只有 3 個）。可以寫成「why under last, mean and last5 most of their intervals lie above 50」。
+3. summary.md 第 1、2 節談配對分解時沒有寫「不是因果分解」。它沒有寫任何因果句，所以不違規；`docs/experiments/README.md` 的列有這句。
+4. summary.md 有 62 行，但每行很長，印出來超過一頁。
+5. 版面：描述用詞表（Table 38）出現在 Table 37 之前；第 32 頁左欄行距被拉開。這是產出者已說明的版面問題，內容沒有被切掉。
+
+### W2.4 判定
+
+**通過（pass）**：0 個 major，7 個 minor，5 個 nit。
+
+- 每一句新增或改過的句子，都沒有讓 G(Hybrid)、I、Δ7 得到讀法字或效果動詞。
+- 描述用詞依寫定的條件套用，結果正確，並標明是對控制行為的描述。
+- 沒有相減，沒有取代原指標。
+- ReAP 的程式事實已更正；路徑都寫成可能、未檢驗。
+- 沒有遺失舊的巨集呼叫、限制或狀態說明。
+- 35 頁，正文在第 7 頁結束。
+- 沒有新的私人識別資訊，連結全部可解析。
+- minor 1–7 只需改文字，不涉及任何數字或判定。
+
+scratch 中的 PDF 文字檔與比對 script 都沒有 commit。
