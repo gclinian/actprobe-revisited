@@ -4,10 +4,10 @@
 % Source: audit/results/final_1223_v4/diagnostics/swap_decomposition.csv (sha256 68b6c0bf8980380b94ee20bf5578153b682b4d0563257bf56ea76823fb919ef1)
 % Source: audit/results/final_1223_v4/diagnostics/aggregation.csv (sha256 5d9d94189208116b9f6a72ed0320e6d0708ee748840dc6d969c36b778ea833b4)
 % Source: audit/results/final_1223_v4/diagnostics/reap/aggregation.csv (sha256 d0d2ee74be8c9a3ade06ce4833f4e92c939a1980967cf5b16ae5e44be4886664)
+% Source: audit/results/final_1223_v4/diagnostics/init_reference.csv (sha256 e430595c744e61bf34d076e159861ffcbbffdfffec4980f6064d237aa43d7a05)
 % Not there yet (skipped): audit/results/final_1223_v4/diagnostics/reap/perm_folds.csv
 % Not there yet (skipped): audit/results/final_1223_v4/diagnostics/permutations.csv
 % Not there yet (skipped): audit/results/final_1223_v4/diagnostics/permutations_summary.csv
-% Not there yet (skipped): audit/results/final_1223_v4/diagnostics/init_reference.csv
 % Status: every number here is POST HOC and EXPLORATORY (docs/plan/PLAN_1223_V4_DIAG.md, after the V4 results were
 % seen). The V4 readings do not change: G(Hybrid), I and Delta7 stay not judged. The comment of each id gives its
 % status; a quantity marked "described only, no reading" gets no reading word in the text.
@@ -1161,4 +1161,112 @@
 \VthreeDef{VD-REAP-MEAN-TRUE-F0S0}{np}{170}
 \VthreeDef{VD-REAP-MEAN-TRUE-F0S0}{ns}{30}
 \VthreeDef{VD-REAP-MEAN-TRUE-F0S0}{nt}{7}
+\VthreeDef{VD-INIT-MAX-M4}{v}{45.7} % same-scene AUROC of M4, untrained (initial weights of fit_v4, no training), no labels, aggregation max (max of p_0..p_24 (original E1 metric)) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 4.7), added after the track A results and before any replicate r >= 1 was evaluated; untrained models, no labels; described only; untrained, no labels, described only; post hoc; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-INIT-MAX-M4}{lo}{42.6}
+\VthreeDef{VD-INIT-MAX-M4}{hi}{49.1}
+\VthreeDef{VD-INIT-MAX-M4}{np}{815}
+\VthreeDef{VD-INIT-MAX-M4}{ns}{151}
+\VthreeDef{VD-INIT-MAX-M4}{nt}{10}
+\VthreeDef{VD-INIT-MAX-M4-S0}{v}{47.5} % VD-INIT-MAX-M4, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-INIT-MAX-M4-S1}{v}{45.2} % VD-INIT-MAX-M4, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-INIT-MAX-M4-S2}{v}{44.6} % VD-INIT-MAX-M4, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-INIT-MAX-M7}{v}{45.7} % same-scene AUROC of M7, untrained (initial weights of fit_v4, no training), no labels, aggregation max (max of p_0..p_24 (original E1 metric)) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 4.7), added after the track A results and before any replicate r >= 1 was evaluated; untrained models, no labels; described only; untrained, no labels, described only; post hoc; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-INIT-MAX-M7}{lo}{42.1}
+\VthreeDef{VD-INIT-MAX-M7}{hi}{49.0}
+\VthreeDef{VD-INIT-MAX-M7}{np}{815}
+\VthreeDef{VD-INIT-MAX-M7}{ns}{151}
+\VthreeDef{VD-INIT-MAX-M7}{nt}{10}
+\VthreeDef{VD-INIT-MAX-M7-S0}{v}{51.0} % VD-INIT-MAX-M7, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-INIT-MAX-M7-S1}{v}{43.2} % VD-INIT-MAX-M7, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-INIT-MAX-M7-S2}{v}{42.8} % VD-INIT-MAX-M7, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-INIT-MAX-G}{v}{$-0.1$} % G = M7 - M4, untrained models, no labels, aggregation max (max of p_0..p_24 (original E1 metric)) [difference in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 4.7), added after the track A results and before any replicate r >= 1 was evaluated; untrained models, no labels; described only; untrained, no labels, described only; post hoc; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-INIT-MAX-G}{lo}{$-5.0$}
+\VthreeDef{VD-INIT-MAX-G}{hi}{$+4.6$}
+\VthreeDef{VD-INIT-MAX-G}{np}{815}
+\VthreeDef{VD-INIT-MAX-G}{ns}{151}
+\VthreeDef{VD-INIT-MAX-G}{nt}{10}
+\VthreeDef{VD-INIT-MAX-G-S0}{v}{$+3.6$} % VD-INIT-MAX-G, training seed 0 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-INIT-MAX-G-S1}{v}{$-2.0$} % VD-INIT-MAX-G, training seed 1 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-INIT-MAX-G-S2}{v}{$-1.8$} % VD-INIT-MAX-G, training seed 2 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-INIT-LAST-M4}{v}{52.7} % same-scene AUROC of M4, untrained (initial weights of fit_v4, no training), no labels, aggregation last (p_24) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 4.7), added after the track A results and before any replicate r >= 1 was evaluated; untrained models, no labels; described only; untrained, no labels, described only; post hoc; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-INIT-LAST-M4}{lo}{49.2}
+\VthreeDef{VD-INIT-LAST-M4}{hi}{56.2}
+\VthreeDef{VD-INIT-LAST-M4}{np}{815}
+\VthreeDef{VD-INIT-LAST-M4}{ns}{151}
+\VthreeDef{VD-INIT-LAST-M4}{nt}{10}
+\VthreeDef{VD-INIT-LAST-M4-S0}{v}{54.0} % VD-INIT-LAST-M4, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-INIT-LAST-M4-S1}{v}{55.5} % VD-INIT-LAST-M4, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-INIT-LAST-M4-S2}{v}{48.7} % VD-INIT-LAST-M4, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-INIT-LAST-M7}{v}{51.7} % same-scene AUROC of M7, untrained (initial weights of fit_v4, no training), no labels, aggregation last (p_24) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 4.7), added after the track A results and before any replicate r >= 1 was evaluated; untrained models, no labels; described only; untrained, no labels, described only; post hoc; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-INIT-LAST-M7}{lo}{48.0}
+\VthreeDef{VD-INIT-LAST-M7}{hi}{55.4}
+\VthreeDef{VD-INIT-LAST-M7}{np}{815}
+\VthreeDef{VD-INIT-LAST-M7}{ns}{151}
+\VthreeDef{VD-INIT-LAST-M7}{nt}{10}
+\VthreeDef{VD-INIT-LAST-M7-S0}{v}{55.3} % VD-INIT-LAST-M7, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-INIT-LAST-M7-S1}{v}{55.6} % VD-INIT-LAST-M7, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-INIT-LAST-M7-S2}{v}{44.0} % VD-INIT-LAST-M7, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-INIT-LAST-G}{v}{$-1.1$} % G = M7 - M4, untrained models, no labels, aggregation last (p_24) [difference in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 4.7), added after the track A results and before any replicate r >= 1 was evaluated; untrained models, no labels; described only; untrained, no labels, described only; post hoc; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-INIT-LAST-G}{lo}{$-6.0$}
+\VthreeDef{VD-INIT-LAST-G}{hi}{$+3.8$}
+\VthreeDef{VD-INIT-LAST-G}{np}{815}
+\VthreeDef{VD-INIT-LAST-G}{ns}{151}
+\VthreeDef{VD-INIT-LAST-G}{nt}{10}
+\VthreeDef{VD-INIT-LAST-G-S0}{v}{$+1.3$} % VD-INIT-LAST-G, training seed 0 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-INIT-LAST-G-S1}{v}{$+0.1$} % VD-INIT-LAST-G, training seed 1 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-INIT-LAST-G-S2}{v}{$-4.7$} % VD-INIT-LAST-G, training seed 2 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-INIT-MEAN-M4}{v}{53.1} % same-scene AUROC of M4, untrained (initial weights of fit_v4, no training), no labels, aggregation mean (mean of p_0..p_24) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 4.7), added after the track A results and before any replicate r >= 1 was evaluated; untrained models, no labels; described only; untrained, no labels, described only; post hoc; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-INIT-MEAN-M4}{lo}{49.6}
+\VthreeDef{VD-INIT-MEAN-M4}{hi}{56.5}
+\VthreeDef{VD-INIT-MEAN-M4}{np}{815}
+\VthreeDef{VD-INIT-MEAN-M4}{ns}{151}
+\VthreeDef{VD-INIT-MEAN-M4}{nt}{10}
+\VthreeDef{VD-INIT-MEAN-M4-S0}{v}{50.4} % VD-INIT-MEAN-M4, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-INIT-MEAN-M4-S1}{v}{52.8} % VD-INIT-MEAN-M4, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-INIT-MEAN-M4-S2}{v}{56.1} % VD-INIT-MEAN-M4, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-INIT-MEAN-M7}{v}{49.8} % same-scene AUROC of M7, untrained (initial weights of fit_v4, no training), no labels, aggregation mean (mean of p_0..p_24) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 4.7), added after the track A results and before any replicate r >= 1 was evaluated; untrained models, no labels; described only; untrained, no labels, described only; post hoc; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-INIT-MEAN-M7}{lo}{46.5}
+\VthreeDef{VD-INIT-MEAN-M7}{hi}{53.3}
+\VthreeDef{VD-INIT-MEAN-M7}{np}{815}
+\VthreeDef{VD-INIT-MEAN-M7}{ns}{151}
+\VthreeDef{VD-INIT-MEAN-M7}{nt}{10}
+\VthreeDef{VD-INIT-MEAN-M7-S0}{v}{50.6} % VD-INIT-MEAN-M7, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-INIT-MEAN-M7-S1}{v}{53.4} % VD-INIT-MEAN-M7, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-INIT-MEAN-M7-S2}{v}{45.4} % VD-INIT-MEAN-M7, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-INIT-MEAN-G}{v}{$-3.3$} % G = M7 - M4, untrained models, no labels, aggregation mean (mean of p_0..p_24) [difference in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 4.7), added after the track A results and before any replicate r >= 1 was evaluated; untrained models, no labels; described only; untrained, no labels, described only; post hoc; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-INIT-MEAN-G}{lo}{$-8.0$}
+\VthreeDef{VD-INIT-MEAN-G}{hi}{$+1.6$}
+\VthreeDef{VD-INIT-MEAN-G}{np}{815}
+\VthreeDef{VD-INIT-MEAN-G}{ns}{151}
+\VthreeDef{VD-INIT-MEAN-G}{nt}{10}
+\VthreeDef{VD-INIT-MEAN-G-S0}{v}{$+0.2$} % VD-INIT-MEAN-G, training seed 0 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-INIT-MEAN-G-S1}{v}{$+0.6$} % VD-INIT-MEAN-G, training seed 1 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-INIT-MEAN-G-S2}{v}{$-10.7$} % VD-INIT-MEAN-G, training seed 2 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-INIT-LAST5-M4}{v}{53.5} % same-scene AUROC of M4, untrained (initial weights of fit_v4, no training), no labels, aggregation last5 (mean of p_20..p_24) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 4.7), added after the track A results and before any replicate r >= 1 was evaluated; untrained models, no labels; described only; untrained, no labels, described only; post hoc; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-INIT-LAST5-M4}{lo}{50.0}
+\VthreeDef{VD-INIT-LAST5-M4}{hi}{56.8}
+\VthreeDef{VD-INIT-LAST5-M4}{np}{815}
+\VthreeDef{VD-INIT-LAST5-M4}{ns}{151}
+\VthreeDef{VD-INIT-LAST5-M4}{nt}{10}
+\VthreeDef{VD-INIT-LAST5-M4-S0}{v}{54.4} % VD-INIT-LAST5-M4, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-INIT-LAST5-M4-S1}{v}{53.6} % VD-INIT-LAST5-M4, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-INIT-LAST5-M4-S2}{v}{52.4} % VD-INIT-LAST5-M4, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-INIT-LAST5-M7}{v}{48.7} % same-scene AUROC of M7, untrained (initial weights of fit_v4, no training), no labels, aggregation last5 (mean of p_20..p_24) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 4.7), added after the track A results and before any replicate r >= 1 was evaluated; untrained models, no labels; described only; untrained, no labels, described only; post hoc; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-INIT-LAST5-M7}{lo}{45.5}
+\VthreeDef{VD-INIT-LAST5-M7}{hi}{52.0}
+\VthreeDef{VD-INIT-LAST5-M7}{np}{815}
+\VthreeDef{VD-INIT-LAST5-M7}{ns}{151}
+\VthreeDef{VD-INIT-LAST5-M7}{nt}{10}
+\VthreeDef{VD-INIT-LAST5-M7-S0}{v}{52.6} % VD-INIT-LAST5-M7, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-INIT-LAST5-M7-S1}{v}{53.1} % VD-INIT-LAST5-M7, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-INIT-LAST5-M7-S2}{v}{40.4} % VD-INIT-LAST5-M7, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-INIT-LAST5-G}{v}{$-4.7$} % G = M7 - M4, untrained models, no labels, aggregation last5 (mean of p_20..p_24) [difference in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 4.7), added after the track A results and before any replicate r >= 1 was evaluated; untrained models, no labels; described only; untrained, no labels, described only; post hoc; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-INIT-LAST5-G}{lo}{$-9.1$}
+\VthreeDef{VD-INIT-LAST5-G}{hi}{$-0.4$}
+\VthreeDef{VD-INIT-LAST5-G}{np}{815}
+\VthreeDef{VD-INIT-LAST5-G}{ns}{151}
+\VthreeDef{VD-INIT-LAST5-G}{nt}{10}
+\VthreeDef{VD-INIT-LAST5-G-S0}{v}{$-1.7$} % VD-INIT-LAST5-G, training seed 0 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-INIT-LAST5-G-S1}{v}{$-0.5$} % VD-INIT-LAST5-G, training seed 1 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-INIT-LAST5-G-S2}{v}{$-12.0$} % VD-INIT-LAST5-G, training seed 2 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
 \endinput
