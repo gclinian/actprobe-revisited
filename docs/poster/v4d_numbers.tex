@@ -1,0 +1,1164 @@
+% v4d_numbers.tex -- MACHINE-WRITTEN by complementarity/scripts/v4d_report_numbers.py; do not edit by hand.
+% Regenerate: python3 -B complementarity/scripts/v4d_report_numbers.py   (self-test: add --check)
+% docs/report/v4d_numbers.tex and docs/poster/v4d_numbers.tex are byte-identical.
+% Source: audit/results/final_1223_v4/diagnostics/swap_decomposition.csv (sha256 68b6c0bf8980380b94ee20bf5578153b682b4d0563257bf56ea76823fb919ef1)
+% Source: audit/results/final_1223_v4/diagnostics/aggregation.csv (sha256 5d9d94189208116b9f6a72ed0320e6d0708ee748840dc6d969c36b778ea833b4)
+% Source: audit/results/final_1223_v4/diagnostics/reap/aggregation.csv (sha256 d0d2ee74be8c9a3ade06ce4833f4e92c939a1980967cf5b16ae5e44be4886664)
+% Not there yet (skipped): audit/results/final_1223_v4/diagnostics/reap/perm_folds.csv
+% Not there yet (skipped): audit/results/final_1223_v4/diagnostics/permutations.csv
+% Not there yet (skipped): audit/results/final_1223_v4/diagnostics/permutations_summary.csv
+% Not there yet (skipped): audit/results/final_1223_v4/diagnostics/init_reference.csv
+% Status: every number here is POST HOC and EXPLORATORY (docs/plan/PLAN_1223_V4_DIAG.md, after the V4 results were
+% seen). The V4 readings do not change: G(Hybrid), I and Delta7 stay not judged. The comment of each id gives its
+% status; a quantity marked "described only, no reading" gets no reading word in the text.
+% Same fields, formats and rounding as v3_numbers.tex (functions imported from v3_report_numbers.py):
+% AUROC levels: points (x 100, 1 decimal); differences: signed points; shares: percent (1 decimal); counts: integers.
+% Suffixes: -OFF second interval definition of the same row; -S0..-S2 one training seed; -NCOMB donor combinations.
+% Input after v3_numbers.tex, which defines \VthreeDef, \V, \Vci, \Vlo, \Vhi, \Vnp, \Vns, \Vnt.
+\ifcsname VfourDiagNumbersLoaded\endcsname\endinput\fi
+\ifcsname VthreeNumbersLoaded\endcsname\else
+  \errmessage{v4d_numbers.tex: input v3_numbers.tex first}\fi
+\expandafter\def\csname VfourDiagNumbersLoaded\endcsname{}
+\VthreeDef{VD-SWAP-A}{v}{$+22.6$} % D = Matched - Reversed, all receiver pairs, all eligible four-run combinations (row A) [difference in AUROC (0-1); exploratory, post hoc (after the V3 and V4 results); values on the 0-1 scale (points = x 100); lo95/hi95: supplement resampling (seed 20261217, the 73 swap scenes within task, 2,000 resamples, shared weights, own denominators); lo95_official/hi95_official: comp.pairs.boot_weights() (seed 20261118, all scenes within task, 2,000 resamples), sensitivity only; official V3 interval and reading of this row stay those of V3 main_table.csv (B-c25-D); reading: no reading]
+\VthreeDef{VD-SWAP-A}{lo}{$+12.5$}
+\VthreeDef{VD-SWAP-A}{hi}{$+31.9$}
+\VthreeDef{VD-SWAP-A}{np}{510}
+\VthreeDef{VD-SWAP-A}{ns}{73}
+\VthreeDef{VD-SWAP-A-OFF}{v}{$+22.6$} % same row as VD-SWAP-A; interval: comp.pairs.boot_weights() (seed 20261118, all scenes within task, 2,000 resamples), sensitivity only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-SWAP-A-OFF}{lo}{$+12.3$}
+\VthreeDef{VD-SWAP-A-OFF}{hi}{$+32.7$}
+\VthreeDef{VD-SWAP-A-OFF}{np}{510}
+\VthreeDef{VD-SWAP-A-OFF}{ns}{73}
+\VthreeDef{VD-SWAP-A-NCOMB}{v}{1{,}412} % VD-SWAP-A: number of donor combinations (combos) [count; post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen]
+\VthreeDef{VD-SWAP-B}{v}{$+11.0$} % D, receiver pairs with n_combos_low_mismatch > 0, all eligible combinations (row B) [difference in AUROC (0-1); exploratory, post hoc (after the V3 and V4 results); values on the 0-1 scale (points = x 100); lo95/hi95: supplement resampling (seed 20261217, the 73 swap scenes within task, 2,000 resamples, shared weights, own denominators); lo95_official/hi95_official: comp.pairs.boot_weights() (seed 20261118, all scenes within task, 2,000 resamples), sensitivity only; reading: no reading]
+\VthreeDef{VD-SWAP-B}{lo}{$-0.7$}
+\VthreeDef{VD-SWAP-B}{hi}{$+21.5$}
+\VthreeDef{VD-SWAP-B}{np}{327}
+\VthreeDef{VD-SWAP-B}{ns}{56}
+\VthreeDef{VD-SWAP-B-OFF}{v}{$+11.0$} % same row as VD-SWAP-B; interval: comp.pairs.boot_weights() (seed 20261118, all scenes within task, 2,000 resamples), sensitivity only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-SWAP-B-OFF}{lo}{$-1.9$}
+\VthreeDef{VD-SWAP-B-OFF}{hi}{$+22.1$}
+\VthreeDef{VD-SWAP-B-OFF}{np}{327}
+\VthreeDef{VD-SWAP-B-OFF}{ns}{56}
+\VthreeDef{VD-SWAP-B-NCOMB}{v}{908} % VD-SWAP-B: number of donor combinations (combos) [count; post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen]
+\VthreeDef{VD-SWAP-C}{v}{$+9.3$} % D, receiver pairs with n_combos_low_mismatch > 0, low-mismatch combinations only (row C) [difference in AUROC (0-1); exploratory, post hoc (after the V3 and V4 results); values on the 0-1 scale (points = x 100); lo95/hi95: supplement resampling (seed 20261217, the 73 swap scenes within task, 2,000 resamples, shared weights, own denominators); lo95_official/hi95_official: comp.pairs.boot_weights() (seed 20261118, all scenes within task, 2,000 resamples), sensitivity only; official V3 interval and reading of this row stay those of V3 main_table.csv (B-c25-LOWMIS-D); reading: no reading]
+\VthreeDef{VD-SWAP-C}{lo}{$-2.3$}
+\VthreeDef{VD-SWAP-C}{hi}{$+20.1$}
+\VthreeDef{VD-SWAP-C}{np}{327}
+\VthreeDef{VD-SWAP-C}{ns}{56}
+\VthreeDef{VD-SWAP-C-OFF}{v}{$+9.3$} % same row as VD-SWAP-C; interval: comp.pairs.boot_weights() (seed 20261118, all scenes within task, 2,000 resamples), sensitivity only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-SWAP-C-OFF}{lo}{$-3.5$}
+\VthreeDef{VD-SWAP-C-OFF}{hi}{$+20.5$}
+\VthreeDef{VD-SWAP-C-OFF}{np}{327}
+\VthreeDef{VD-SWAP-C-OFF}{ns}{56}
+\VthreeDef{VD-SWAP-C-NCOMB}{v}{706} % VD-SWAP-C: number of donor combinations (combos) [count; post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen]
+\VthreeDef{VD-SWAP-EXCL}{v}{$+43.4$} % D, receiver pairs with n_combos_low_mismatch = 0, all eligible combinations (excluded group) [difference in AUROC (0-1); exploratory, post hoc (after the V3 and V4 results); values on the 0-1 scale (points = x 100); lo95/hi95: supplement resampling (seed 20261217, the 73 swap scenes within task, 2,000 resamples, shared weights, own denominators); lo95_official/hi95_official: comp.pairs.boot_weights() (seed 20261118, all scenes within task, 2,000 resamples), sensitivity only; descriptive; these pairs have no low-mismatch combination; reading: no reading]
+\VthreeDef{VD-SWAP-EXCL}{lo}{$+30.7$}
+\VthreeDef{VD-SWAP-EXCL}{hi}{$+55.0$}
+\VthreeDef{VD-SWAP-EXCL}{np}{183}
+\VthreeDef{VD-SWAP-EXCL}{ns}{41}
+\VthreeDef{VD-SWAP-EXCL-OFF}{v}{$+43.4$} % same row as VD-SWAP-EXCL; interval: comp.pairs.boot_weights() (seed 20261118, all scenes within task, 2,000 resamples), sensitivity only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-SWAP-EXCL-OFF}{lo}{$+29.9$}
+\VthreeDef{VD-SWAP-EXCL-OFF}{hi}{$+56.0$}
+\VthreeDef{VD-SWAP-EXCL-OFF}{np}{183}
+\VthreeDef{VD-SWAP-EXCL-OFF}{ns}{41}
+\VthreeDef{VD-SWAP-EXCL-NCOMB}{v}{504} % VD-SWAP-EXCL: number of donor combinations (combos) [count; post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen]
+\VthreeDef{VD-SWAP-B-A}{v}{$-11.6$} % B - A (change of the receiver pairs, combinations unchanged) [difference in AUROC (0-1); exploratory, post hoc (after the V3 and V4 results); values on the 0-1 scale (points = x 100); lo95/hi95: supplement resampling (seed 20261217, the 73 swap scenes within task, 2,000 resamples, shared weights, own denominators); lo95_official/hi95_official: comp.pairs.boot_weights() (seed 20261118, all scenes within task, 2,000 resamples), sensitivity only; not a causal decomposition; the order of the steps is a choice; reading: no reading]
+\VthreeDef{VD-SWAP-B-A}{lo}{$-18.6$}
+\VthreeDef{VD-SWAP-B-A}{hi}{$-5.7$}
+\VthreeDef{VD-SWAP-B-A-OFF}{v}{$-11.6$} % same row as VD-SWAP-B-A; interval: comp.pairs.boot_weights() (seed 20261118, all scenes within task, 2,000 resamples), sensitivity only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-SWAP-B-A-OFF}{lo}{$-19.6$}
+\VthreeDef{VD-SWAP-B-A-OFF}{hi}{$-4.9$}
+\VthreeDef{VD-SWAP-C-B}{v}{$-1.7$} % C - B (same receiver pairs, low-mismatch combinations only) [difference in AUROC (0-1); exploratory, post hoc (after the V3 and V4 results); values on the 0-1 scale (points = x 100); lo95/hi95: supplement resampling (seed 20261217, the 73 swap scenes within task, 2,000 resamples, shared weights, own denominators); lo95_official/hi95_official: comp.pairs.boot_weights() (seed 20261118, all scenes within task, 2,000 resamples), sensitivity only; not a causal decomposition; the order of the steps is a choice; reading: no reading]
+\VthreeDef{VD-SWAP-C-B}{lo}{$-4.3$}
+\VthreeDef{VD-SWAP-C-B}{hi}{$+0.6$}
+\VthreeDef{VD-SWAP-C-B-OFF}{v}{$-1.7$} % same row as VD-SWAP-C-B; interval: comp.pairs.boot_weights() (seed 20261118, all scenes within task, 2,000 resamples), sensitivity only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-SWAP-C-B-OFF}{lo}{$-4.5$}
+\VthreeDef{VD-SWAP-C-B-OFF}{hi}{$+0.8$}
+\VthreeDef{VD-SWAP-C-A}{v}{$-13.4$} % C - A (whole step from A to C) [difference in AUROC (0-1); exploratory, post hoc (after the V3 and V4 results); values on the 0-1 scale (points = x 100); lo95/hi95: supplement resampling (seed 20261217, the 73 swap scenes within task, 2,000 resamples, shared weights, own denominators); lo95_official/hi95_official: comp.pairs.boot_weights() (seed 20261118, all scenes within task, 2,000 resamples), sensitivity only; not a causal decomposition; the order of the steps is a choice; reading: no reading]
+\VthreeDef{VD-SWAP-C-A}{lo}{$-20.6$}
+\VthreeDef{VD-SWAP-C-A}{hi}{$-6.9$}
+\VthreeDef{VD-SWAP-C-A-OFF}{v}{$-13.4$} % same row as VD-SWAP-C-A; interval: comp.pairs.boot_weights() (seed 20261118, all scenes within task, 2,000 resamples), sensitivity only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-SWAP-C-A-OFF}{lo}{$-21.7$}
+\VthreeDef{VD-SWAP-C-A-OFF}{hi}{$-6.0$}
+\VthreeDef{VD-AGG-TRUE-MAX-HYB-M4}{v}{70.4} % same-scene AUROC of M4, Hybrid, true labels, aggregation max (max of p_0..p_24 (original E1 metric)) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MAX-HYB-M4}{lo}{65.8}
+\VthreeDef{VD-AGG-TRUE-MAX-HYB-M4}{hi}{74.8}
+\VthreeDef{VD-AGG-TRUE-MAX-HYB-M4}{np}{815}
+\VthreeDef{VD-AGG-TRUE-MAX-HYB-M4}{ns}{151}
+\VthreeDef{VD-AGG-TRUE-MAX-HYB-M4}{nt}{10}
+\VthreeDef{VD-AGG-TRUE-MAX-HYB-M4-S0}{v}{69.6} % VD-AGG-TRUE-MAX-HYB-M4, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MAX-HYB-M4-S1}{v}{71.5} % VD-AGG-TRUE-MAX-HYB-M4, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MAX-HYB-M4-S2}{v}{70.2} % VD-AGG-TRUE-MAX-HYB-M4, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MAX-HYB-M7}{v}{68.3} % same-scene AUROC of M7, Hybrid, true labels, aggregation max (max of p_0..p_24 (original E1 metric)) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MAX-HYB-M7}{lo}{63.9}
+\VthreeDef{VD-AGG-TRUE-MAX-HYB-M7}{hi}{72.6}
+\VthreeDef{VD-AGG-TRUE-MAX-HYB-M7}{np}{815}
+\VthreeDef{VD-AGG-TRUE-MAX-HYB-M7}{ns}{151}
+\VthreeDef{VD-AGG-TRUE-MAX-HYB-M7}{nt}{10}
+\VthreeDef{VD-AGG-TRUE-MAX-HYB-M7-S0}{v}{70.3} % VD-AGG-TRUE-MAX-HYB-M7, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MAX-HYB-M7-S1}{v}{67.9} % VD-AGG-TRUE-MAX-HYB-M7, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MAX-HYB-M7-S2}{v}{66.7} % VD-AGG-TRUE-MAX-HYB-M7, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MAX-BCE-M4}{v}{69.6} % same-scene AUROC of M4, BCE (stored main-run models), true labels, aggregation max (max of p_0..p_24 (original E1 metric)) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MAX-BCE-M4}{lo}{64.9}
+\VthreeDef{VD-AGG-TRUE-MAX-BCE-M4}{hi}{74.0}
+\VthreeDef{VD-AGG-TRUE-MAX-BCE-M4}{np}{815}
+\VthreeDef{VD-AGG-TRUE-MAX-BCE-M4}{ns}{151}
+\VthreeDef{VD-AGG-TRUE-MAX-BCE-M4}{nt}{10}
+\VthreeDef{VD-AGG-TRUE-MAX-BCE-M4-S0}{v}{67.7} % VD-AGG-TRUE-MAX-BCE-M4, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MAX-BCE-M4-S1}{v}{70.1} % VD-AGG-TRUE-MAX-BCE-M4, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MAX-BCE-M4-S2}{v}{70.9} % VD-AGG-TRUE-MAX-BCE-M4, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MAX-BCE-M7}{v}{66.4} % same-scene AUROC of M7, BCE (stored main-run models), true labels, aggregation max (max of p_0..p_24 (original E1 metric)) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MAX-BCE-M7}{lo}{61.6}
+\VthreeDef{VD-AGG-TRUE-MAX-BCE-M7}{hi}{71.0}
+\VthreeDef{VD-AGG-TRUE-MAX-BCE-M7}{np}{815}
+\VthreeDef{VD-AGG-TRUE-MAX-BCE-M7}{ns}{151}
+\VthreeDef{VD-AGG-TRUE-MAX-BCE-M7}{nt}{10}
+\VthreeDef{VD-AGG-TRUE-MAX-BCE-M7-S0}{v}{66.9} % VD-AGG-TRUE-MAX-BCE-M7, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MAX-BCE-M7-S1}{v}{66.6} % VD-AGG-TRUE-MAX-BCE-M7, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MAX-BCE-M7-S2}{v}{65.8} % VD-AGG-TRUE-MAX-BCE-M7, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MAX-G-HYB}{v}{$-2.1$} % G(Hybrid) = M7 - M4 under Hybrid, true labels, aggregation max (max of p_0..p_24 (original E1 metric)) [difference in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; V4 reading of this quantity: not judged; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MAX-G-HYB}{lo}{$-6.5$}
+\VthreeDef{VD-AGG-TRUE-MAX-G-HYB}{hi}{$+2.3$}
+\VthreeDef{VD-AGG-TRUE-MAX-G-HYB}{np}{815}
+\VthreeDef{VD-AGG-TRUE-MAX-G-HYB}{ns}{151}
+\VthreeDef{VD-AGG-TRUE-MAX-G-HYB}{nt}{10}
+\VthreeDef{VD-AGG-TRUE-MAX-G-HYB-S0}{v}{$+0.7$} % VD-AGG-TRUE-MAX-G-HYB, training seed 0 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MAX-G-HYB-S1}{v}{$-3.7$} % VD-AGG-TRUE-MAX-G-HYB, training seed 1 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MAX-G-HYB-S2}{v}{$-3.4$} % VD-AGG-TRUE-MAX-G-HYB, training seed 2 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MAX-G-BCE}{v}{$-3.1$} % G = M7 - M4 under BCE (stored main-run models), true labels, aggregation max (max of p_0..p_24 (original E1 metric)) [difference in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MAX-G-BCE}{lo}{$-7.7$}
+\VthreeDef{VD-AGG-TRUE-MAX-G-BCE}{hi}{$+1.3$}
+\VthreeDef{VD-AGG-TRUE-MAX-G-BCE}{np}{815}
+\VthreeDef{VD-AGG-TRUE-MAX-G-BCE}{ns}{151}
+\VthreeDef{VD-AGG-TRUE-MAX-G-BCE}{nt}{10}
+\VthreeDef{VD-AGG-TRUE-MAX-G-BCE-S0}{v}{$-0.9$} % VD-AGG-TRUE-MAX-G-BCE, training seed 0 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MAX-G-BCE-S1}{v}{$-3.4$} % VD-AGG-TRUE-MAX-G-BCE, training seed 1 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MAX-G-BCE-S2}{v}{$-5.2$} % VD-AGG-TRUE-MAX-G-BCE, training seed 2 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MAX-I}{v}{$+1.0$} % I = G(Hybrid) - G(BCE (stored main-run models)), true labels, aggregation max (max of p_0..p_24 (original E1 metric)) [difference of differences in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; V4 reading of this quantity: not judged; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MAX-I}{lo}{$-2.8$}
+\VthreeDef{VD-AGG-TRUE-MAX-I}{hi}{$+5.2$}
+\VthreeDef{VD-AGG-TRUE-MAX-I}{np}{815}
+\VthreeDef{VD-AGG-TRUE-MAX-I}{ns}{151}
+\VthreeDef{VD-AGG-TRUE-MAX-I}{nt}{10}
+\VthreeDef{VD-AGG-TRUE-MAX-I-S0}{v}{$+1.6$} % VD-AGG-TRUE-MAX-I, training seed 0 only [difference of differences in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MAX-I-S1}{v}{$-0.2$} % VD-AGG-TRUE-MAX-I, training seed 1 only [difference of differences in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MAX-I-S2}{v}{$+1.7$} % VD-AGG-TRUE-MAX-I, training seed 2 only [difference of differences in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MAX-D4}{v}{$+0.9$} % Delta4 = AUROC(M4, Hybrid) - AUROC(M4, BCE (stored main-run models)), true labels, aggregation max (max of p_0..p_24 (original E1 metric)) [difference in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MAX-D4}{lo}{$-2.5$}
+\VthreeDef{VD-AGG-TRUE-MAX-D4}{hi}{$+4.0$}
+\VthreeDef{VD-AGG-TRUE-MAX-D4}{np}{815}
+\VthreeDef{VD-AGG-TRUE-MAX-D4}{ns}{151}
+\VthreeDef{VD-AGG-TRUE-MAX-D4}{nt}{10}
+\VthreeDef{VD-AGG-TRUE-MAX-D4-S0}{v}{$+1.8$} % VD-AGG-TRUE-MAX-D4, training seed 0 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MAX-D4-S1}{v}{$+1.5$} % VD-AGG-TRUE-MAX-D4, training seed 1 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MAX-D4-S2}{v}{$-0.7$} % VD-AGG-TRUE-MAX-D4, training seed 2 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MAX-D7}{v}{$+1.9$} % Delta7 = AUROC(M7, Hybrid) - AUROC(M7, BCE (stored main-run models)), true labels, aggregation max (max of p_0..p_24 (original E1 metric)) [difference in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; V4 reading of this quantity: not judged; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MAX-D7}{lo}{$-0.8$}
+\VthreeDef{VD-AGG-TRUE-MAX-D7}{hi}{$+4.5$}
+\VthreeDef{VD-AGG-TRUE-MAX-D7}{np}{815}
+\VthreeDef{VD-AGG-TRUE-MAX-D7}{ns}{151}
+\VthreeDef{VD-AGG-TRUE-MAX-D7}{nt}{10}
+\VthreeDef{VD-AGG-TRUE-MAX-D7-S0}{v}{$+3.4$} % VD-AGG-TRUE-MAX-D7, training seed 0 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MAX-D7-S1}{v}{$+1.2$} % VD-AGG-TRUE-MAX-D7, training seed 1 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MAX-D7-S2}{v}{$+1.0$} % VD-AGG-TRUE-MAX-D7, training seed 2 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST-HYB-M4}{v}{71.9} % same-scene AUROC of M4, Hybrid, true labels, aggregation last (p_24) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST-HYB-M4}{lo}{67.0}
+\VthreeDef{VD-AGG-TRUE-LAST-HYB-M4}{hi}{76.5}
+\VthreeDef{VD-AGG-TRUE-LAST-HYB-M4}{np}{815}
+\VthreeDef{VD-AGG-TRUE-LAST-HYB-M4}{ns}{151}
+\VthreeDef{VD-AGG-TRUE-LAST-HYB-M4}{nt}{10}
+\VthreeDef{VD-AGG-TRUE-LAST-HYB-M4-S0}{v}{70.9} % VD-AGG-TRUE-LAST-HYB-M4, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST-HYB-M4-S1}{v}{73.4} % VD-AGG-TRUE-LAST-HYB-M4, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST-HYB-M4-S2}{v}{71.3} % VD-AGG-TRUE-LAST-HYB-M4, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST-HYB-M7}{v}{75.6} % same-scene AUROC of M7, Hybrid, true labels, aggregation last (p_24) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST-HYB-M7}{lo}{71.3}
+\VthreeDef{VD-AGG-TRUE-LAST-HYB-M7}{hi}{79.7}
+\VthreeDef{VD-AGG-TRUE-LAST-HYB-M7}{np}{815}
+\VthreeDef{VD-AGG-TRUE-LAST-HYB-M7}{ns}{151}
+\VthreeDef{VD-AGG-TRUE-LAST-HYB-M7}{nt}{10}
+\VthreeDef{VD-AGG-TRUE-LAST-HYB-M7-S0}{v}{76.1} % VD-AGG-TRUE-LAST-HYB-M7, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST-HYB-M7-S1}{v}{75.7} % VD-AGG-TRUE-LAST-HYB-M7, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST-HYB-M7-S2}{v}{75.1} % VD-AGG-TRUE-LAST-HYB-M7, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST-BCE-M4}{v}{74.4} % same-scene AUROC of M4, BCE (stored main-run models), true labels, aggregation last (p_24) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST-BCE-M4}{lo}{69.7}
+\VthreeDef{VD-AGG-TRUE-LAST-BCE-M4}{hi}{79.2}
+\VthreeDef{VD-AGG-TRUE-LAST-BCE-M4}{np}{815}
+\VthreeDef{VD-AGG-TRUE-LAST-BCE-M4}{ns}{151}
+\VthreeDef{VD-AGG-TRUE-LAST-BCE-M4}{nt}{10}
+\VthreeDef{VD-AGG-TRUE-LAST-BCE-M4-S0}{v}{74.0} % VD-AGG-TRUE-LAST-BCE-M4, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST-BCE-M4-S1}{v}{75.1} % VD-AGG-TRUE-LAST-BCE-M4, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST-BCE-M4-S2}{v}{74.2} % VD-AGG-TRUE-LAST-BCE-M4, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST-BCE-M7}{v}{75.5} % same-scene AUROC of M7, BCE (stored main-run models), true labels, aggregation last (p_24) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST-BCE-M7}{lo}{70.7}
+\VthreeDef{VD-AGG-TRUE-LAST-BCE-M7}{hi}{79.9}
+\VthreeDef{VD-AGG-TRUE-LAST-BCE-M7}{np}{815}
+\VthreeDef{VD-AGG-TRUE-LAST-BCE-M7}{ns}{151}
+\VthreeDef{VD-AGG-TRUE-LAST-BCE-M7}{nt}{10}
+\VthreeDef{VD-AGG-TRUE-LAST-BCE-M7-S0}{v}{75.7} % VD-AGG-TRUE-LAST-BCE-M7, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST-BCE-M7-S1}{v}{75.8} % VD-AGG-TRUE-LAST-BCE-M7, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST-BCE-M7-S2}{v}{74.8} % VD-AGG-TRUE-LAST-BCE-M7, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST-G-HYB}{v}{$+3.8$} % G(Hybrid) = M7 - M4 under Hybrid, true labels, aggregation last (p_24) [difference in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; the V4 quantity (max) is not judged; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST-G-HYB}{lo}{$-0.3$}
+\VthreeDef{VD-AGG-TRUE-LAST-G-HYB}{hi}{$+7.6$}
+\VthreeDef{VD-AGG-TRUE-LAST-G-HYB}{np}{815}
+\VthreeDef{VD-AGG-TRUE-LAST-G-HYB}{ns}{151}
+\VthreeDef{VD-AGG-TRUE-LAST-G-HYB}{nt}{10}
+\VthreeDef{VD-AGG-TRUE-LAST-G-HYB-S0}{v}{$+5.2$} % VD-AGG-TRUE-LAST-G-HYB, training seed 0 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST-G-HYB-S1}{v}{$+2.3$} % VD-AGG-TRUE-LAST-G-HYB, training seed 1 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST-G-HYB-S2}{v}{$+3.8$} % VD-AGG-TRUE-LAST-G-HYB, training seed 2 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST-G-BCE}{v}{$+1.0$} % G = M7 - M4 under BCE (stored main-run models), true labels, aggregation last (p_24) [difference in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST-G-BCE}{lo}{$-3.4$}
+\VthreeDef{VD-AGG-TRUE-LAST-G-BCE}{hi}{$+5.2$}
+\VthreeDef{VD-AGG-TRUE-LAST-G-BCE}{np}{815}
+\VthreeDef{VD-AGG-TRUE-LAST-G-BCE}{ns}{151}
+\VthreeDef{VD-AGG-TRUE-LAST-G-BCE}{nt}{10}
+\VthreeDef{VD-AGG-TRUE-LAST-G-BCE-S0}{v}{$+1.7$} % VD-AGG-TRUE-LAST-G-BCE, training seed 0 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST-G-BCE-S1}{v}{$+0.7$} % VD-AGG-TRUE-LAST-G-BCE, training seed 1 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST-G-BCE-S2}{v}{$+0.6$} % VD-AGG-TRUE-LAST-G-BCE, training seed 2 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST-I}{v}{$+2.7$} % I = G(Hybrid) - G(BCE (stored main-run models)), true labels, aggregation last (p_24) [difference of differences in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; the V4 quantity (max) is not judged; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST-I}{lo}{$-0.6$}
+\VthreeDef{VD-AGG-TRUE-LAST-I}{hi}{$+6.0$}
+\VthreeDef{VD-AGG-TRUE-LAST-I}{np}{815}
+\VthreeDef{VD-AGG-TRUE-LAST-I}{ns}{151}
+\VthreeDef{VD-AGG-TRUE-LAST-I}{nt}{10}
+\VthreeDef{VD-AGG-TRUE-LAST-I-S0}{v}{$+3.4$} % VD-AGG-TRUE-LAST-I, training seed 0 only [difference of differences in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST-I-S1}{v}{$+1.6$} % VD-AGG-TRUE-LAST-I, training seed 1 only [difference of differences in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST-I-S2}{v}{$+3.2$} % VD-AGG-TRUE-LAST-I, training seed 2 only [difference of differences in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST-D4}{v}{$-2.6$} % Delta4 = AUROC(M4, Hybrid) - AUROC(M4, BCE (stored main-run models)), true labels, aggregation last (p_24) [difference in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST-D4}{lo}{$-5.3$}
+\VthreeDef{VD-AGG-TRUE-LAST-D4}{hi}{$+0.1$}
+\VthreeDef{VD-AGG-TRUE-LAST-D4}{np}{815}
+\VthreeDef{VD-AGG-TRUE-LAST-D4}{ns}{151}
+\VthreeDef{VD-AGG-TRUE-LAST-D4}{nt}{10}
+\VthreeDef{VD-AGG-TRUE-LAST-D4-S0}{v}{$-3.1$} % VD-AGG-TRUE-LAST-D4, training seed 0 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST-D4-S1}{v}{$-1.7$} % VD-AGG-TRUE-LAST-D4, training seed 1 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST-D4-S2}{v}{$-2.9$} % VD-AGG-TRUE-LAST-D4, training seed 2 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST-D7}{v}{$+0.2$} % Delta7 = AUROC(M7, Hybrid) - AUROC(M7, BCE (stored main-run models)), true labels, aggregation last (p_24) [difference in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; the V4 quantity (max) is not judged; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST-D7}{lo}{$-1.8$}
+\VthreeDef{VD-AGG-TRUE-LAST-D7}{hi}{$+2.2$}
+\VthreeDef{VD-AGG-TRUE-LAST-D7}{np}{815}
+\VthreeDef{VD-AGG-TRUE-LAST-D7}{ns}{151}
+\VthreeDef{VD-AGG-TRUE-LAST-D7}{nt}{10}
+\VthreeDef{VD-AGG-TRUE-LAST-D7-S0}{v}{$+0.4$} % VD-AGG-TRUE-LAST-D7, training seed 0 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST-D7-S1}{v}{$-0.1$} % VD-AGG-TRUE-LAST-D7, training seed 1 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST-D7-S2}{v}{$+0.2$} % VD-AGG-TRUE-LAST-D7, training seed 2 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MEAN-HYB-M4}{v}{70.3} % same-scene AUROC of M4, Hybrid, true labels, aggregation mean (mean of p_0..p_24) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MEAN-HYB-M4}{lo}{65.5}
+\VthreeDef{VD-AGG-TRUE-MEAN-HYB-M4}{hi}{74.9}
+\VthreeDef{VD-AGG-TRUE-MEAN-HYB-M4}{np}{815}
+\VthreeDef{VD-AGG-TRUE-MEAN-HYB-M4}{ns}{151}
+\VthreeDef{VD-AGG-TRUE-MEAN-HYB-M4}{nt}{10}
+\VthreeDef{VD-AGG-TRUE-MEAN-HYB-M4-S0}{v}{69.4} % VD-AGG-TRUE-MEAN-HYB-M4, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MEAN-HYB-M4-S1}{v}{71.0} % VD-AGG-TRUE-MEAN-HYB-M4, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MEAN-HYB-M4-S2}{v}{70.6} % VD-AGG-TRUE-MEAN-HYB-M4, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MEAN-HYB-M7}{v}{70.8} % same-scene AUROC of M7, Hybrid, true labels, aggregation mean (mean of p_0..p_24) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MEAN-HYB-M7}{lo}{65.7}
+\VthreeDef{VD-AGG-TRUE-MEAN-HYB-M7}{hi}{75.7}
+\VthreeDef{VD-AGG-TRUE-MEAN-HYB-M7}{np}{815}
+\VthreeDef{VD-AGG-TRUE-MEAN-HYB-M7}{ns}{151}
+\VthreeDef{VD-AGG-TRUE-MEAN-HYB-M7}{nt}{10}
+\VthreeDef{VD-AGG-TRUE-MEAN-HYB-M7-S0}{v}{72.9} % VD-AGG-TRUE-MEAN-HYB-M7, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MEAN-HYB-M7-S1}{v}{69.9} % VD-AGG-TRUE-MEAN-HYB-M7, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MEAN-HYB-M7-S2}{v}{69.4} % VD-AGG-TRUE-MEAN-HYB-M7, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MEAN-BCE-M4}{v}{73.9} % same-scene AUROC of M4, BCE (stored main-run models), true labels, aggregation mean (mean of p_0..p_24) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MEAN-BCE-M4}{lo}{69.3}
+\VthreeDef{VD-AGG-TRUE-MEAN-BCE-M4}{hi}{78.4}
+\VthreeDef{VD-AGG-TRUE-MEAN-BCE-M4}{np}{815}
+\VthreeDef{VD-AGG-TRUE-MEAN-BCE-M4}{ns}{151}
+\VthreeDef{VD-AGG-TRUE-MEAN-BCE-M4}{nt}{10}
+\VthreeDef{VD-AGG-TRUE-MEAN-BCE-M4-S0}{v}{73.3} % VD-AGG-TRUE-MEAN-BCE-M4, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MEAN-BCE-M4-S1}{v}{74.0} % VD-AGG-TRUE-MEAN-BCE-M4, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MEAN-BCE-M4-S2}{v}{74.5} % VD-AGG-TRUE-MEAN-BCE-M4, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MEAN-BCE-M7}{v}{71.7} % same-scene AUROC of M7, BCE (stored main-run models), true labels, aggregation mean (mean of p_0..p_24) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MEAN-BCE-M7}{lo}{66.4}
+\VthreeDef{VD-AGG-TRUE-MEAN-BCE-M7}{hi}{76.8}
+\VthreeDef{VD-AGG-TRUE-MEAN-BCE-M7}{np}{815}
+\VthreeDef{VD-AGG-TRUE-MEAN-BCE-M7}{ns}{151}
+\VthreeDef{VD-AGG-TRUE-MEAN-BCE-M7}{nt}{10}
+\VthreeDef{VD-AGG-TRUE-MEAN-BCE-M7-S0}{v}{72.3} % VD-AGG-TRUE-MEAN-BCE-M7, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MEAN-BCE-M7-S1}{v}{71.8} % VD-AGG-TRUE-MEAN-BCE-M7, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MEAN-BCE-M7-S2}{v}{71.0} % VD-AGG-TRUE-MEAN-BCE-M7, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MEAN-G-HYB}{v}{$+0.4$} % G(Hybrid) = M7 - M4 under Hybrid, true labels, aggregation mean (mean of p_0..p_24) [difference in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; the V4 quantity (max) is not judged; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MEAN-G-HYB}{lo}{$-4.0$}
+\VthreeDef{VD-AGG-TRUE-MEAN-G-HYB}{hi}{$+4.9$}
+\VthreeDef{VD-AGG-TRUE-MEAN-G-HYB}{np}{815}
+\VthreeDef{VD-AGG-TRUE-MEAN-G-HYB}{ns}{151}
+\VthreeDef{VD-AGG-TRUE-MEAN-G-HYB}{nt}{10}
+\VthreeDef{VD-AGG-TRUE-MEAN-G-HYB-S0}{v}{$+3.4$} % VD-AGG-TRUE-MEAN-G-HYB, training seed 0 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MEAN-G-HYB-S1}{v}{$-1.1$} % VD-AGG-TRUE-MEAN-G-HYB, training seed 1 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MEAN-G-HYB-S2}{v}{$-1.1$} % VD-AGG-TRUE-MEAN-G-HYB, training seed 2 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MEAN-G-BCE}{v}{$-2.2$} % G = M7 - M4 under BCE (stored main-run models), true labels, aggregation mean (mean of p_0..p_24) [difference in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MEAN-G-BCE}{lo}{$-6.7$}
+\VthreeDef{VD-AGG-TRUE-MEAN-G-BCE}{hi}{$+1.9$}
+\VthreeDef{VD-AGG-TRUE-MEAN-G-BCE}{np}{815}
+\VthreeDef{VD-AGG-TRUE-MEAN-G-BCE}{ns}{151}
+\VthreeDef{VD-AGG-TRUE-MEAN-G-BCE}{nt}{10}
+\VthreeDef{VD-AGG-TRUE-MEAN-G-BCE-S0}{v}{$-1.0$} % VD-AGG-TRUE-MEAN-G-BCE, training seed 0 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MEAN-G-BCE-S1}{v}{$-2.1$} % VD-AGG-TRUE-MEAN-G-BCE, training seed 1 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MEAN-G-BCE-S2}{v}{$-3.4$} % VD-AGG-TRUE-MEAN-G-BCE, training seed 2 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MEAN-I}{v}{$+2.6$} % I = G(Hybrid) - G(BCE (stored main-run models)), true labels, aggregation mean (mean of p_0..p_24) [difference of differences in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; the V4 quantity (max) is not judged; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MEAN-I}{lo}{$-0.4$}
+\VthreeDef{VD-AGG-TRUE-MEAN-I}{hi}{$+6.1$}
+\VthreeDef{VD-AGG-TRUE-MEAN-I}{np}{815}
+\VthreeDef{VD-AGG-TRUE-MEAN-I}{ns}{151}
+\VthreeDef{VD-AGG-TRUE-MEAN-I}{nt}{10}
+\VthreeDef{VD-AGG-TRUE-MEAN-I-S0}{v}{$+4.4$} % VD-AGG-TRUE-MEAN-I, training seed 0 only [difference of differences in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MEAN-I-S1}{v}{$+1.0$} % VD-AGG-TRUE-MEAN-I, training seed 1 only [difference of differences in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MEAN-I-S2}{v}{$+2.3$} % VD-AGG-TRUE-MEAN-I, training seed 2 only [difference of differences in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MEAN-D4}{v}{$-3.6$} % Delta4 = AUROC(M4, Hybrid) - AUROC(M4, BCE (stored main-run models)), true labels, aggregation mean (mean of p_0..p_24) [difference in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MEAN-D4}{lo}{$-6.2$}
+\VthreeDef{VD-AGG-TRUE-MEAN-D4}{hi}{$-1.1$}
+\VthreeDef{VD-AGG-TRUE-MEAN-D4}{np}{815}
+\VthreeDef{VD-AGG-TRUE-MEAN-D4}{ns}{151}
+\VthreeDef{VD-AGG-TRUE-MEAN-D4}{nt}{10}
+\VthreeDef{VD-AGG-TRUE-MEAN-D4-S0}{v}{$-3.8$} % VD-AGG-TRUE-MEAN-D4, training seed 0 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MEAN-D4-S1}{v}{$-2.9$} % VD-AGG-TRUE-MEAN-D4, training seed 1 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MEAN-D4-S2}{v}{$-3.9$} % VD-AGG-TRUE-MEAN-D4, training seed 2 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MEAN-D7}{v}{$-1.0$} % Delta7 = AUROC(M7, Hybrid) - AUROC(M7, BCE (stored main-run models)), true labels, aggregation mean (mean of p_0..p_24) [difference in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; the V4 quantity (max) is not judged; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MEAN-D7}{lo}{$-3.0$}
+\VthreeDef{VD-AGG-TRUE-MEAN-D7}{hi}{$+1.2$}
+\VthreeDef{VD-AGG-TRUE-MEAN-D7}{np}{815}
+\VthreeDef{VD-AGG-TRUE-MEAN-D7}{ns}{151}
+\VthreeDef{VD-AGG-TRUE-MEAN-D7}{nt}{10}
+\VthreeDef{VD-AGG-TRUE-MEAN-D7-S0}{v}{$+0.6$} % VD-AGG-TRUE-MEAN-D7, training seed 0 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MEAN-D7-S1}{v}{$-1.9$} % VD-AGG-TRUE-MEAN-D7, training seed 1 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-MEAN-D7-S2}{v}{$-1.6$} % VD-AGG-TRUE-MEAN-D7, training seed 2 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST5-HYB-M4}{v}{71.4} % same-scene AUROC of M4, Hybrid, true labels, aggregation last5 (mean of p_20..p_24) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST5-HYB-M4}{lo}{66.7}
+\VthreeDef{VD-AGG-TRUE-LAST5-HYB-M4}{hi}{76.1}
+\VthreeDef{VD-AGG-TRUE-LAST5-HYB-M4}{np}{815}
+\VthreeDef{VD-AGG-TRUE-LAST5-HYB-M4}{ns}{151}
+\VthreeDef{VD-AGG-TRUE-LAST5-HYB-M4}{nt}{10}
+\VthreeDef{VD-AGG-TRUE-LAST5-HYB-M4-S0}{v}{69.9} % VD-AGG-TRUE-LAST5-HYB-M4, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST5-HYB-M4-S1}{v}{72.6} % VD-AGG-TRUE-LAST5-HYB-M4, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST5-HYB-M4-S2}{v}{71.7} % VD-AGG-TRUE-LAST5-HYB-M4, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST5-HYB-M7}{v}{76.4} % same-scene AUROC of M7, Hybrid, true labels, aggregation last5 (mean of p_20..p_24) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST5-HYB-M7}{lo}{72.0}
+\VthreeDef{VD-AGG-TRUE-LAST5-HYB-M7}{hi}{80.5}
+\VthreeDef{VD-AGG-TRUE-LAST5-HYB-M7}{np}{815}
+\VthreeDef{VD-AGG-TRUE-LAST5-HYB-M7}{ns}{151}
+\VthreeDef{VD-AGG-TRUE-LAST5-HYB-M7}{nt}{10}
+\VthreeDef{VD-AGG-TRUE-LAST5-HYB-M7-S0}{v}{77.4} % VD-AGG-TRUE-LAST5-HYB-M7, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST5-HYB-M7-S1}{v}{75.5} % VD-AGG-TRUE-LAST5-HYB-M7, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST5-HYB-M7-S2}{v}{76.2} % VD-AGG-TRUE-LAST5-HYB-M7, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST5-BCE-M4}{v}{76.0} % same-scene AUROC of M4, BCE (stored main-run models), true labels, aggregation last5 (mean of p_20..p_24) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST5-BCE-M4}{lo}{71.6}
+\VthreeDef{VD-AGG-TRUE-LAST5-BCE-M4}{hi}{80.5}
+\VthreeDef{VD-AGG-TRUE-LAST5-BCE-M4}{np}{815}
+\VthreeDef{VD-AGG-TRUE-LAST5-BCE-M4}{ns}{151}
+\VthreeDef{VD-AGG-TRUE-LAST5-BCE-M4}{nt}{10}
+\VthreeDef{VD-AGG-TRUE-LAST5-BCE-M4-S0}{v}{75.5} % VD-AGG-TRUE-LAST5-BCE-M4, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST5-BCE-M4-S1}{v}{76.6} % VD-AGG-TRUE-LAST5-BCE-M4, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST5-BCE-M4-S2}{v}{76.1} % VD-AGG-TRUE-LAST5-BCE-M4, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST5-BCE-M7}{v}{76.3} % same-scene AUROC of M7, BCE (stored main-run models), true labels, aggregation last5 (mean of p_20..p_24) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST5-BCE-M7}{lo}{71.7}
+\VthreeDef{VD-AGG-TRUE-LAST5-BCE-M7}{hi}{80.8}
+\VthreeDef{VD-AGG-TRUE-LAST5-BCE-M7}{np}{815}
+\VthreeDef{VD-AGG-TRUE-LAST5-BCE-M7}{ns}{151}
+\VthreeDef{VD-AGG-TRUE-LAST5-BCE-M7}{nt}{10}
+\VthreeDef{VD-AGG-TRUE-LAST5-BCE-M7-S0}{v}{76.2} % VD-AGG-TRUE-LAST5-BCE-M7, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST5-BCE-M7-S1}{v}{76.7} % VD-AGG-TRUE-LAST5-BCE-M7, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST5-BCE-M7-S2}{v}{76.1} % VD-AGG-TRUE-LAST5-BCE-M7, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST5-G-HYB}{v}{$+4.9$} % G(Hybrid) = M7 - M4 under Hybrid, true labels, aggregation last5 (mean of p_20..p_24) [difference in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; the V4 quantity (max) is not judged; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST5-G-HYB}{lo}{$+0.8$}
+\VthreeDef{VD-AGG-TRUE-LAST5-G-HYB}{hi}{$+8.9$}
+\VthreeDef{VD-AGG-TRUE-LAST5-G-HYB}{np}{815}
+\VthreeDef{VD-AGG-TRUE-LAST5-G-HYB}{ns}{151}
+\VthreeDef{VD-AGG-TRUE-LAST5-G-HYB}{nt}{10}
+\VthreeDef{VD-AGG-TRUE-LAST5-G-HYB-S0}{v}{$+7.5$} % VD-AGG-TRUE-LAST5-G-HYB, training seed 0 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST5-G-HYB-S1}{v}{$+2.8$} % VD-AGG-TRUE-LAST5-G-HYB, training seed 1 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST5-G-HYB-S2}{v}{$+4.5$} % VD-AGG-TRUE-LAST5-G-HYB, training seed 2 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST5-G-BCE}{v}{$+0.3$} % G = M7 - M4 under BCE (stored main-run models), true labels, aggregation last5 (mean of p_20..p_24) [difference in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST5-G-BCE}{lo}{$-3.7$}
+\VthreeDef{VD-AGG-TRUE-LAST5-G-BCE}{hi}{$+4.3$}
+\VthreeDef{VD-AGG-TRUE-LAST5-G-BCE}{np}{815}
+\VthreeDef{VD-AGG-TRUE-LAST5-G-BCE}{ns}{151}
+\VthreeDef{VD-AGG-TRUE-LAST5-G-BCE}{nt}{10}
+\VthreeDef{VD-AGG-TRUE-LAST5-G-BCE-S0}{v}{$+0.7$} % VD-AGG-TRUE-LAST5-G-BCE, training seed 0 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST5-G-BCE-S1}{v}{$+0.1$} % VD-AGG-TRUE-LAST5-G-BCE, training seed 1 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST5-G-BCE-S2}{v}{$0.0$} % VD-AGG-TRUE-LAST5-G-BCE, training seed 2 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST5-I}{v}{$+4.7$} % I = G(Hybrid) - G(BCE (stored main-run models)), true labels, aggregation last5 (mean of p_20..p_24) [difference of differences in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; the V4 quantity (max) is not judged; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST5-I}{lo}{$+0.8$}
+\VthreeDef{VD-AGG-TRUE-LAST5-I}{hi}{$+8.3$}
+\VthreeDef{VD-AGG-TRUE-LAST5-I}{np}{815}
+\VthreeDef{VD-AGG-TRUE-LAST5-I}{ns}{151}
+\VthreeDef{VD-AGG-TRUE-LAST5-I}{nt}{10}
+\VthreeDef{VD-AGG-TRUE-LAST5-I-S0}{v}{$+6.7$} % VD-AGG-TRUE-LAST5-I, training seed 0 only [difference of differences in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST5-I-S1}{v}{$+2.7$} % VD-AGG-TRUE-LAST5-I, training seed 1 only [difference of differences in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST5-I-S2}{v}{$+4.5$} % VD-AGG-TRUE-LAST5-I, training seed 2 only [difference of differences in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST5-D4}{v}{$-4.6$} % Delta4 = AUROC(M4, Hybrid) - AUROC(M4, BCE (stored main-run models)), true labels, aggregation last5 (mean of p_20..p_24) [difference in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST5-D4}{lo}{$-7.3$}
+\VthreeDef{VD-AGG-TRUE-LAST5-D4}{hi}{$-2.0$}
+\VthreeDef{VD-AGG-TRUE-LAST5-D4}{np}{815}
+\VthreeDef{VD-AGG-TRUE-LAST5-D4}{ns}{151}
+\VthreeDef{VD-AGG-TRUE-LAST5-D4}{nt}{10}
+\VthreeDef{VD-AGG-TRUE-LAST5-D4-S0}{v}{$-5.5$} % VD-AGG-TRUE-LAST5-D4, training seed 0 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST5-D4-S1}{v}{$-3.9$} % VD-AGG-TRUE-LAST5-D4, training seed 1 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST5-D4-S2}{v}{$-4.4$} % VD-AGG-TRUE-LAST5-D4, training seed 2 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST5-D7}{v}{$+0.0$} % Delta7 = AUROC(M7, Hybrid) - AUROC(M7, BCE (stored main-run models)), true labels, aggregation last5 (mean of p_20..p_24) [difference in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; the V4 quantity (max) is not judged; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST5-D7}{lo}{$-2.1$}
+\VthreeDef{VD-AGG-TRUE-LAST5-D7}{hi}{$+2.2$}
+\VthreeDef{VD-AGG-TRUE-LAST5-D7}{np}{815}
+\VthreeDef{VD-AGG-TRUE-LAST5-D7}{ns}{151}
+\VthreeDef{VD-AGG-TRUE-LAST5-D7}{nt}{10}
+\VthreeDef{VD-AGG-TRUE-LAST5-D7-S0}{v}{$+1.2$} % VD-AGG-TRUE-LAST5-D7, training seed 0 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST5-D7-S1}{v}{$-1.2$} % VD-AGG-TRUE-LAST5-D7, training seed 1 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-TRUE-LAST5-D7-S2}{v}{$+0.1$} % VD-AGG-TRUE-LAST5-D7, training seed 2 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MAX-HYB-M4}{v}{52.7} % same-scene AUROC of M4, Hybrid, within-task permuted labels (train and validation separately), aggregation max (max of p_0..p_24 (original E1 metric)) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MAX-HYB-M4}{lo}{49.3}
+\VthreeDef{VD-AGG-PERM-MAX-HYB-M4}{hi}{56.2}
+\VthreeDef{VD-AGG-PERM-MAX-HYB-M4}{np}{815}
+\VthreeDef{VD-AGG-PERM-MAX-HYB-M4}{ns}{151}
+\VthreeDef{VD-AGG-PERM-MAX-HYB-M4}{nt}{10}
+\VthreeDef{VD-AGG-PERM-MAX-HYB-M4-S0}{v}{52.8} % VD-AGG-PERM-MAX-HYB-M4, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MAX-HYB-M4-S1}{v}{52.9} % VD-AGG-PERM-MAX-HYB-M4, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MAX-HYB-M4-S2}{v}{52.6} % VD-AGG-PERM-MAX-HYB-M4, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MAX-HYB-M7}{v}{46.5} % same-scene AUROC of M7, Hybrid, within-task permuted labels (train and validation separately), aggregation max (max of p_0..p_24 (original E1 metric)) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MAX-HYB-M7}{lo}{42.9}
+\VthreeDef{VD-AGG-PERM-MAX-HYB-M7}{hi}{50.0}
+\VthreeDef{VD-AGG-PERM-MAX-HYB-M7}{np}{815}
+\VthreeDef{VD-AGG-PERM-MAX-HYB-M7}{ns}{151}
+\VthreeDef{VD-AGG-PERM-MAX-HYB-M7}{nt}{10}
+\VthreeDef{VD-AGG-PERM-MAX-HYB-M7-S0}{v}{49.4} % VD-AGG-PERM-MAX-HYB-M7, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MAX-HYB-M7-S1}{v}{46.3} % VD-AGG-PERM-MAX-HYB-M7, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MAX-HYB-M7-S2}{v}{43.9} % VD-AGG-PERM-MAX-HYB-M7, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MAX-BCE0-M4}{v}{50.1} % same-scene AUROC of M4, lambda = 0 (BCE only), within-task permuted labels (train and validation separately), aggregation max (max of p_0..p_24 (original E1 metric)) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MAX-BCE0-M4}{lo}{47.0}
+\VthreeDef{VD-AGG-PERM-MAX-BCE0-M4}{hi}{53.4}
+\VthreeDef{VD-AGG-PERM-MAX-BCE0-M4}{np}{815}
+\VthreeDef{VD-AGG-PERM-MAX-BCE0-M4}{ns}{151}
+\VthreeDef{VD-AGG-PERM-MAX-BCE0-M4}{nt}{10}
+\VthreeDef{VD-AGG-PERM-MAX-BCE0-M4-S0}{v}{46.4} % VD-AGG-PERM-MAX-BCE0-M4, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MAX-BCE0-M4-S1}{v}{49.6} % VD-AGG-PERM-MAX-BCE0-M4, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MAX-BCE0-M4-S2}{v}{54.2} % VD-AGG-PERM-MAX-BCE0-M4, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MAX-BCE0-M7}{v}{50.9} % same-scene AUROC of M7, lambda = 0 (BCE only), within-task permuted labels (train and validation separately), aggregation max (max of p_0..p_24 (original E1 metric)) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MAX-BCE0-M7}{lo}{47.2}
+\VthreeDef{VD-AGG-PERM-MAX-BCE0-M7}{hi}{54.4}
+\VthreeDef{VD-AGG-PERM-MAX-BCE0-M7}{np}{815}
+\VthreeDef{VD-AGG-PERM-MAX-BCE0-M7}{ns}{151}
+\VthreeDef{VD-AGG-PERM-MAX-BCE0-M7}{nt}{10}
+\VthreeDef{VD-AGG-PERM-MAX-BCE0-M7-S0}{v}{48.5} % VD-AGG-PERM-MAX-BCE0-M7, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MAX-BCE0-M7-S1}{v}{50.2} % VD-AGG-PERM-MAX-BCE0-M7, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MAX-BCE0-M7-S2}{v}{53.9} % VD-AGG-PERM-MAX-BCE0-M7, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MAX-G-HYB}{v}{$-6.2$} % G(Hybrid) = M7 - M4 under Hybrid, within-task permuted labels (train and validation separately), aggregation max (max of p_0..p_24 (original E1 metric)) [difference in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MAX-G-HYB}{lo}{$-11.2$}
+\VthreeDef{VD-AGG-PERM-MAX-G-HYB}{hi}{$-1.1$}
+\VthreeDef{VD-AGG-PERM-MAX-G-HYB}{np}{815}
+\VthreeDef{VD-AGG-PERM-MAX-G-HYB}{ns}{151}
+\VthreeDef{VD-AGG-PERM-MAX-G-HYB}{nt}{10}
+\VthreeDef{VD-AGG-PERM-MAX-G-HYB-S0}{v}{$-3.4$} % VD-AGG-PERM-MAX-G-HYB, training seed 0 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MAX-G-HYB-S1}{v}{$-6.6$} % VD-AGG-PERM-MAX-G-HYB, training seed 1 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MAX-G-HYB-S2}{v}{$-8.7$} % VD-AGG-PERM-MAX-G-HYB, training seed 2 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MAX-G-BCE0}{v}{$+0.8$} % G = M7 - M4 under lambda = 0 (BCE only), within-task permuted labels (train and validation separately), aggregation max (max of p_0..p_24 (original E1 metric)) [difference in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MAX-G-BCE0}{lo}{$-3.9$}
+\VthreeDef{VD-AGG-PERM-MAX-G-BCE0}{hi}{$+5.2$}
+\VthreeDef{VD-AGG-PERM-MAX-G-BCE0}{np}{815}
+\VthreeDef{VD-AGG-PERM-MAX-G-BCE0}{ns}{151}
+\VthreeDef{VD-AGG-PERM-MAX-G-BCE0}{nt}{10}
+\VthreeDef{VD-AGG-PERM-MAX-G-BCE0-S0}{v}{$+2.1$} % VD-AGG-PERM-MAX-G-BCE0, training seed 0 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MAX-G-BCE0-S1}{v}{$+0.7$} % VD-AGG-PERM-MAX-G-BCE0, training seed 1 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MAX-G-BCE0-S2}{v}{$-0.3$} % VD-AGG-PERM-MAX-G-BCE0, training seed 2 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MAX-I}{v}{$-7.0$} % I = G(Hybrid) - G(lambda = 0 (BCE only)), within-task permuted labels (train and validation separately), aggregation max (max of p_0..p_24 (original E1 metric)) [difference of differences in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MAX-I}{lo}{$-12.7$}
+\VthreeDef{VD-AGG-PERM-MAX-I}{hi}{$-1.2$}
+\VthreeDef{VD-AGG-PERM-MAX-I}{np}{815}
+\VthreeDef{VD-AGG-PERM-MAX-I}{ns}{151}
+\VthreeDef{VD-AGG-PERM-MAX-I}{nt}{10}
+\VthreeDef{VD-AGG-PERM-MAX-I-S0}{v}{$-5.5$} % VD-AGG-PERM-MAX-I, training seed 0 only [difference of differences in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MAX-I-S1}{v}{$-7.2$} % VD-AGG-PERM-MAX-I, training seed 1 only [difference of differences in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MAX-I-S2}{v}{$-8.3$} % VD-AGG-PERM-MAX-I, training seed 2 only [difference of differences in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MAX-D4}{v}{$+2.7$} % Delta4 = AUROC(M4, Hybrid) - AUROC(M4, lambda = 0 (BCE only)), within-task permuted labels (train and validation separately), aggregation max (max of p_0..p_24 (original E1 metric)) [difference in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MAX-D4}{lo}{$-1.0$}
+\VthreeDef{VD-AGG-PERM-MAX-D4}{hi}{$+6.3$}
+\VthreeDef{VD-AGG-PERM-MAX-D4}{np}{815}
+\VthreeDef{VD-AGG-PERM-MAX-D4}{ns}{151}
+\VthreeDef{VD-AGG-PERM-MAX-D4}{nt}{10}
+\VthreeDef{VD-AGG-PERM-MAX-D4-S0}{v}{$+6.4$} % VD-AGG-PERM-MAX-D4, training seed 0 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MAX-D4-S1}{v}{$+3.3$} % VD-AGG-PERM-MAX-D4, training seed 1 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MAX-D4-S2}{v}{$-1.7$} % VD-AGG-PERM-MAX-D4, training seed 2 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MAX-D7}{v}{$-4.3$} % Delta7 = AUROC(M7, Hybrid) - AUROC(M7, lambda = 0 (BCE only)), within-task permuted labels (train and validation separately), aggregation max (max of p_0..p_24 (original E1 metric)) [difference in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MAX-D7}{lo}{$-8.5$}
+\VthreeDef{VD-AGG-PERM-MAX-D7}{hi}{$-0.0$}
+\VthreeDef{VD-AGG-PERM-MAX-D7}{np}{815}
+\VthreeDef{VD-AGG-PERM-MAX-D7}{ns}{151}
+\VthreeDef{VD-AGG-PERM-MAX-D7}{nt}{10}
+\VthreeDef{VD-AGG-PERM-MAX-D7-S0}{v}{$+0.9$} % VD-AGG-PERM-MAX-D7, training seed 0 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MAX-D7-S1}{v}{$-3.9$} % VD-AGG-PERM-MAX-D7, training seed 1 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MAX-D7-S2}{v}{$-10.0$} % VD-AGG-PERM-MAX-D7, training seed 2 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST-HYB-M4}{v}{57.0} % same-scene AUROC of M4, Hybrid, within-task permuted labels (train and validation separately), aggregation last (p_24) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST-HYB-M4}{lo}{52.6}
+\VthreeDef{VD-AGG-PERM-LAST-HYB-M4}{hi}{61.3}
+\VthreeDef{VD-AGG-PERM-LAST-HYB-M4}{np}{815}
+\VthreeDef{VD-AGG-PERM-LAST-HYB-M4}{ns}{151}
+\VthreeDef{VD-AGG-PERM-LAST-HYB-M4}{nt}{10}
+\VthreeDef{VD-AGG-PERM-LAST-HYB-M4-S0}{v}{55.3} % VD-AGG-PERM-LAST-HYB-M4, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST-HYB-M4-S1}{v}{60.4} % VD-AGG-PERM-LAST-HYB-M4, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST-HYB-M4-S2}{v}{55.2} % VD-AGG-PERM-LAST-HYB-M4, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST-HYB-M7}{v}{58.0} % same-scene AUROC of M7, Hybrid, within-task permuted labels (train and validation separately), aggregation last (p_24) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST-HYB-M7}{lo}{53.7}
+\VthreeDef{VD-AGG-PERM-LAST-HYB-M7}{hi}{62.3}
+\VthreeDef{VD-AGG-PERM-LAST-HYB-M7}{np}{815}
+\VthreeDef{VD-AGG-PERM-LAST-HYB-M7}{ns}{151}
+\VthreeDef{VD-AGG-PERM-LAST-HYB-M7}{nt}{10}
+\VthreeDef{VD-AGG-PERM-LAST-HYB-M7-S0}{v}{59.8} % VD-AGG-PERM-LAST-HYB-M7, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST-HYB-M7-S1}{v}{57.2} % VD-AGG-PERM-LAST-HYB-M7, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST-HYB-M7-S2}{v}{57.2} % VD-AGG-PERM-LAST-HYB-M7, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST-BCE0-M4}{v}{56.4} % same-scene AUROC of M4, lambda = 0 (BCE only), within-task permuted labels (train and validation separately), aggregation last (p_24) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST-BCE0-M4}{lo}{52.3}
+\VthreeDef{VD-AGG-PERM-LAST-BCE0-M4}{hi}{60.3}
+\VthreeDef{VD-AGG-PERM-LAST-BCE0-M4}{np}{815}
+\VthreeDef{VD-AGG-PERM-LAST-BCE0-M4}{ns}{151}
+\VthreeDef{VD-AGG-PERM-LAST-BCE0-M4}{nt}{10}
+\VthreeDef{VD-AGG-PERM-LAST-BCE0-M4-S0}{v}{54.7} % VD-AGG-PERM-LAST-BCE0-M4, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST-BCE0-M4-S1}{v}{54.4} % VD-AGG-PERM-LAST-BCE0-M4, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST-BCE0-M4-S2}{v}{60.0} % VD-AGG-PERM-LAST-BCE0-M4, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST-BCE0-M7}{v}{56.1} % same-scene AUROC of M7, lambda = 0 (BCE only), within-task permuted labels (train and validation separately), aggregation last (p_24) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST-BCE0-M7}{lo}{52.0}
+\VthreeDef{VD-AGG-PERM-LAST-BCE0-M7}{hi}{60.3}
+\VthreeDef{VD-AGG-PERM-LAST-BCE0-M7}{np}{815}
+\VthreeDef{VD-AGG-PERM-LAST-BCE0-M7}{ns}{151}
+\VthreeDef{VD-AGG-PERM-LAST-BCE0-M7}{nt}{10}
+\VthreeDef{VD-AGG-PERM-LAST-BCE0-M7-S0}{v}{53.5} % VD-AGG-PERM-LAST-BCE0-M7, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST-BCE0-M7-S1}{v}{57.5} % VD-AGG-PERM-LAST-BCE0-M7, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST-BCE0-M7-S2}{v}{57.3} % VD-AGG-PERM-LAST-BCE0-M7, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST-G-HYB}{v}{$+1.1$} % G(Hybrid) = M7 - M4 under Hybrid, within-task permuted labels (train and validation separately), aggregation last (p_24) [difference in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST-G-HYB}{lo}{$-4.5$}
+\VthreeDef{VD-AGG-PERM-LAST-G-HYB}{hi}{$+6.9$}
+\VthreeDef{VD-AGG-PERM-LAST-G-HYB}{np}{815}
+\VthreeDef{VD-AGG-PERM-LAST-G-HYB}{ns}{151}
+\VthreeDef{VD-AGG-PERM-LAST-G-HYB}{nt}{10}
+\VthreeDef{VD-AGG-PERM-LAST-G-HYB-S0}{v}{$+4.4$} % VD-AGG-PERM-LAST-G-HYB, training seed 0 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST-G-HYB-S1}{v}{$-3.2$} % VD-AGG-PERM-LAST-G-HYB, training seed 1 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST-G-HYB-S2}{v}{$+2.0$} % VD-AGG-PERM-LAST-G-HYB, training seed 2 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST-G-BCE0}{v}{$-0.3$} % G = M7 - M4 under lambda = 0 (BCE only), within-task permuted labels (train and validation separately), aggregation last (p_24) [difference in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST-G-BCE0}{lo}{$-5.8$}
+\VthreeDef{VD-AGG-PERM-LAST-G-BCE0}{hi}{$+5.6$}
+\VthreeDef{VD-AGG-PERM-LAST-G-BCE0}{np}{815}
+\VthreeDef{VD-AGG-PERM-LAST-G-BCE0}{ns}{151}
+\VthreeDef{VD-AGG-PERM-LAST-G-BCE0}{nt}{10}
+\VthreeDef{VD-AGG-PERM-LAST-G-BCE0-S0}{v}{$-1.2$} % VD-AGG-PERM-LAST-G-BCE0, training seed 0 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST-G-BCE0-S1}{v}{$+3.1$} % VD-AGG-PERM-LAST-G-BCE0, training seed 1 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST-G-BCE0-S2}{v}{$-2.7$} % VD-AGG-PERM-LAST-G-BCE0, training seed 2 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST-I}{v}{$+1.3$} % I = G(Hybrid) - G(lambda = 0 (BCE only)), within-task permuted labels (train and validation separately), aggregation last (p_24) [difference of differences in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST-I}{lo}{$-3.9$}
+\VthreeDef{VD-AGG-PERM-LAST-I}{hi}{$+6.7$}
+\VthreeDef{VD-AGG-PERM-LAST-I}{np}{815}
+\VthreeDef{VD-AGG-PERM-LAST-I}{ns}{151}
+\VthreeDef{VD-AGG-PERM-LAST-I}{nt}{10}
+\VthreeDef{VD-AGG-PERM-LAST-I-S0}{v}{$+5.6$} % VD-AGG-PERM-LAST-I, training seed 0 only [difference of differences in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST-I-S1}{v}{$-6.3$} % VD-AGG-PERM-LAST-I, training seed 1 only [difference of differences in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST-I-S2}{v}{$+4.7$} % VD-AGG-PERM-LAST-I, training seed 2 only [difference of differences in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST-D4}{v}{$+0.6$} % Delta4 = AUROC(M4, Hybrid) - AUROC(M4, lambda = 0 (BCE only)), within-task permuted labels (train and validation separately), aggregation last (p_24) [difference in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST-D4}{lo}{$-3.3$}
+\VthreeDef{VD-AGG-PERM-LAST-D4}{hi}{$+4.5$}
+\VthreeDef{VD-AGG-PERM-LAST-D4}{np}{815}
+\VthreeDef{VD-AGG-PERM-LAST-D4}{ns}{151}
+\VthreeDef{VD-AGG-PERM-LAST-D4}{nt}{10}
+\VthreeDef{VD-AGG-PERM-LAST-D4-S0}{v}{$+0.6$} % VD-AGG-PERM-LAST-D4, training seed 0 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST-D4-S1}{v}{$+6.0$} % VD-AGG-PERM-LAST-D4, training seed 1 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST-D4-S2}{v}{$-4.8$} % VD-AGG-PERM-LAST-D4, training seed 2 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST-D7}{v}{$+1.9$} % Delta7 = AUROC(M7, Hybrid) - AUROC(M7, lambda = 0 (BCE only)), within-task permuted labels (train and validation separately), aggregation last (p_24) [difference in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST-D7}{lo}{$-1.4$}
+\VthreeDef{VD-AGG-PERM-LAST-D7}{hi}{$+5.3$}
+\VthreeDef{VD-AGG-PERM-LAST-D7}{np}{815}
+\VthreeDef{VD-AGG-PERM-LAST-D7}{ns}{151}
+\VthreeDef{VD-AGG-PERM-LAST-D7}{nt}{10}
+\VthreeDef{VD-AGG-PERM-LAST-D7-S0}{v}{$+6.3$} % VD-AGG-PERM-LAST-D7, training seed 0 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST-D7-S1}{v}{$-0.3$} % VD-AGG-PERM-LAST-D7, training seed 1 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST-D7-S2}{v}{$-0.1$} % VD-AGG-PERM-LAST-D7, training seed 2 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MEAN-HYB-M4}{v}{55.4} % same-scene AUROC of M4, Hybrid, within-task permuted labels (train and validation separately), aggregation mean (mean of p_0..p_24) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MEAN-HYB-M4}{lo}{51.2}
+\VthreeDef{VD-AGG-PERM-MEAN-HYB-M4}{hi}{59.3}
+\VthreeDef{VD-AGG-PERM-MEAN-HYB-M4}{np}{815}
+\VthreeDef{VD-AGG-PERM-MEAN-HYB-M4}{ns}{151}
+\VthreeDef{VD-AGG-PERM-MEAN-HYB-M4}{nt}{10}
+\VthreeDef{VD-AGG-PERM-MEAN-HYB-M4-S0}{v}{52.9} % VD-AGG-PERM-MEAN-HYB-M4, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MEAN-HYB-M4-S1}{v}{58.7} % VD-AGG-PERM-MEAN-HYB-M4, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MEAN-HYB-M4-S2}{v}{54.6} % VD-AGG-PERM-MEAN-HYB-M4, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MEAN-HYB-M7}{v}{53.6} % same-scene AUROC of M7, Hybrid, within-task permuted labels (train and validation separately), aggregation mean (mean of p_0..p_24) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MEAN-HYB-M7}{lo}{50.0}
+\VthreeDef{VD-AGG-PERM-MEAN-HYB-M7}{hi}{57.3}
+\VthreeDef{VD-AGG-PERM-MEAN-HYB-M7}{np}{815}
+\VthreeDef{VD-AGG-PERM-MEAN-HYB-M7}{ns}{151}
+\VthreeDef{VD-AGG-PERM-MEAN-HYB-M7}{nt}{10}
+\VthreeDef{VD-AGG-PERM-MEAN-HYB-M7-S0}{v}{55.8} % VD-AGG-PERM-MEAN-HYB-M7, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MEAN-HYB-M7-S1}{v}{53.8} % VD-AGG-PERM-MEAN-HYB-M7, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MEAN-HYB-M7-S2}{v}{51.0} % VD-AGG-PERM-MEAN-HYB-M7, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MEAN-BCE0-M4}{v}{54.0} % same-scene AUROC of M4, lambda = 0 (BCE only), within-task permuted labels (train and validation separately), aggregation mean (mean of p_0..p_24) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MEAN-BCE0-M4}{lo}{49.9}
+\VthreeDef{VD-AGG-PERM-MEAN-BCE0-M4}{hi}{57.9}
+\VthreeDef{VD-AGG-PERM-MEAN-BCE0-M4}{np}{815}
+\VthreeDef{VD-AGG-PERM-MEAN-BCE0-M4}{ns}{151}
+\VthreeDef{VD-AGG-PERM-MEAN-BCE0-M4}{nt}{10}
+\VthreeDef{VD-AGG-PERM-MEAN-BCE0-M4-S0}{v}{53.3} % VD-AGG-PERM-MEAN-BCE0-M4, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MEAN-BCE0-M4-S1}{v}{50.1} % VD-AGG-PERM-MEAN-BCE0-M4, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MEAN-BCE0-M4-S2}{v}{58.7} % VD-AGG-PERM-MEAN-BCE0-M4, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MEAN-BCE0-M7}{v}{53.9} % same-scene AUROC of M7, lambda = 0 (BCE only), within-task permuted labels (train and validation separately), aggregation mean (mean of p_0..p_24) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MEAN-BCE0-M7}{lo}{49.8}
+\VthreeDef{VD-AGG-PERM-MEAN-BCE0-M7}{hi}{58.2}
+\VthreeDef{VD-AGG-PERM-MEAN-BCE0-M7}{np}{815}
+\VthreeDef{VD-AGG-PERM-MEAN-BCE0-M7}{ns}{151}
+\VthreeDef{VD-AGG-PERM-MEAN-BCE0-M7}{nt}{10}
+\VthreeDef{VD-AGG-PERM-MEAN-BCE0-M7-S0}{v}{51.7} % VD-AGG-PERM-MEAN-BCE0-M7, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MEAN-BCE0-M7-S1}{v}{54.2} % VD-AGG-PERM-MEAN-BCE0-M7, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MEAN-BCE0-M7-S2}{v}{55.9} % VD-AGG-PERM-MEAN-BCE0-M7, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MEAN-G-HYB}{v}{$-1.8$} % G(Hybrid) = M7 - M4 under Hybrid, within-task permuted labels (train and validation separately), aggregation mean (mean of p_0..p_24) [difference in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MEAN-G-HYB}{lo}{$-6.7$}
+\VthreeDef{VD-AGG-PERM-MEAN-G-HYB}{hi}{$+3.8$}
+\VthreeDef{VD-AGG-PERM-MEAN-G-HYB}{np}{815}
+\VthreeDef{VD-AGG-PERM-MEAN-G-HYB}{ns}{151}
+\VthreeDef{VD-AGG-PERM-MEAN-G-HYB}{nt}{10}
+\VthreeDef{VD-AGG-PERM-MEAN-G-HYB-S0}{v}{$+2.9$} % VD-AGG-PERM-MEAN-G-HYB, training seed 0 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MEAN-G-HYB-S1}{v}{$-4.8$} % VD-AGG-PERM-MEAN-G-HYB, training seed 1 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MEAN-G-HYB-S2}{v}{$-3.6$} % VD-AGG-PERM-MEAN-G-HYB, training seed 2 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MEAN-G-BCE0}{v}{$-0.1$} % G = M7 - M4 under lambda = 0 (BCE only), within-task permuted labels (train and validation separately), aggregation mean (mean of p_0..p_24) [difference in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MEAN-G-BCE0}{lo}{$-5.6$}
+\VthreeDef{VD-AGG-PERM-MEAN-G-BCE0}{hi}{$+5.9$}
+\VthreeDef{VD-AGG-PERM-MEAN-G-BCE0}{np}{815}
+\VthreeDef{VD-AGG-PERM-MEAN-G-BCE0}{ns}{151}
+\VthreeDef{VD-AGG-PERM-MEAN-G-BCE0}{nt}{10}
+\VthreeDef{VD-AGG-PERM-MEAN-G-BCE0-S0}{v}{$-1.6$} % VD-AGG-PERM-MEAN-G-BCE0, training seed 0 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MEAN-G-BCE0-S1}{v}{$+4.2$} % VD-AGG-PERM-MEAN-G-BCE0, training seed 1 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MEAN-G-BCE0-S2}{v}{$-2.8$} % VD-AGG-PERM-MEAN-G-BCE0, training seed 2 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MEAN-I}{v}{$-1.8$} % I = G(Hybrid) - G(lambda = 0 (BCE only)), within-task permuted labels (train and validation separately), aggregation mean (mean of p_0..p_24) [difference of differences in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MEAN-I}{lo}{$-7.0$}
+\VthreeDef{VD-AGG-PERM-MEAN-I}{hi}{$+3.3$}
+\VthreeDef{VD-AGG-PERM-MEAN-I}{np}{815}
+\VthreeDef{VD-AGG-PERM-MEAN-I}{ns}{151}
+\VthreeDef{VD-AGG-PERM-MEAN-I}{nt}{10}
+\VthreeDef{VD-AGG-PERM-MEAN-I-S0}{v}{$+4.5$} % VD-AGG-PERM-MEAN-I, training seed 0 only [difference of differences in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MEAN-I-S1}{v}{$-9.0$} % VD-AGG-PERM-MEAN-I, training seed 1 only [difference of differences in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MEAN-I-S2}{v}{$-0.8$} % VD-AGG-PERM-MEAN-I, training seed 2 only [difference of differences in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MEAN-D4}{v}{$+1.4$} % Delta4 = AUROC(M4, Hybrid) - AUROC(M4, lambda = 0 (BCE only)), within-task permuted labels (train and validation separately), aggregation mean (mean of p_0..p_24) [difference in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MEAN-D4}{lo}{$-2.3$}
+\VthreeDef{VD-AGG-PERM-MEAN-D4}{hi}{$+4.7$}
+\VthreeDef{VD-AGG-PERM-MEAN-D4}{np}{815}
+\VthreeDef{VD-AGG-PERM-MEAN-D4}{ns}{151}
+\VthreeDef{VD-AGG-PERM-MEAN-D4}{nt}{10}
+\VthreeDef{VD-AGG-PERM-MEAN-D4-S0}{v}{$-0.4$} % VD-AGG-PERM-MEAN-D4, training seed 0 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MEAN-D4-S1}{v}{$+8.6$} % VD-AGG-PERM-MEAN-D4, training seed 1 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MEAN-D4-S2}{v}{$-4.0$} % VD-AGG-PERM-MEAN-D4, training seed 2 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MEAN-D7}{v}{$-0.4$} % Delta7 = AUROC(M7, Hybrid) - AUROC(M7, lambda = 0 (BCE only)), within-task permuted labels (train and validation separately), aggregation mean (mean of p_0..p_24) [difference in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MEAN-D7}{lo}{$-3.6$}
+\VthreeDef{VD-AGG-PERM-MEAN-D7}{hi}{$+2.8$}
+\VthreeDef{VD-AGG-PERM-MEAN-D7}{np}{815}
+\VthreeDef{VD-AGG-PERM-MEAN-D7}{ns}{151}
+\VthreeDef{VD-AGG-PERM-MEAN-D7}{nt}{10}
+\VthreeDef{VD-AGG-PERM-MEAN-D7-S0}{v}{$+4.2$} % VD-AGG-PERM-MEAN-D7, training seed 0 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MEAN-D7-S1}{v}{$-0.4$} % VD-AGG-PERM-MEAN-D7, training seed 1 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-MEAN-D7-S2}{v}{$-4.8$} % VD-AGG-PERM-MEAN-D7, training seed 2 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST5-HYB-M4}{v}{55.0} % same-scene AUROC of M4, Hybrid, within-task permuted labels (train and validation separately), aggregation last5 (mean of p_20..p_24) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST5-HYB-M4}{lo}{50.6}
+\VthreeDef{VD-AGG-PERM-LAST5-HYB-M4}{hi}{59.4}
+\VthreeDef{VD-AGG-PERM-LAST5-HYB-M4}{np}{815}
+\VthreeDef{VD-AGG-PERM-LAST5-HYB-M4}{ns}{151}
+\VthreeDef{VD-AGG-PERM-LAST5-HYB-M4}{nt}{10}
+\VthreeDef{VD-AGG-PERM-LAST5-HYB-M4-S0}{v}{51.4} % VD-AGG-PERM-LAST5-HYB-M4, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST5-HYB-M4-S1}{v}{57.4} % VD-AGG-PERM-LAST5-HYB-M4, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST5-HYB-M4-S2}{v}{56.2} % VD-AGG-PERM-LAST5-HYB-M4, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST5-HYB-M7}{v}{57.3} % same-scene AUROC of M7, Hybrid, within-task permuted labels (train and validation separately), aggregation last5 (mean of p_20..p_24) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST5-HYB-M7}{lo}{53.1}
+\VthreeDef{VD-AGG-PERM-LAST5-HYB-M7}{hi}{61.4}
+\VthreeDef{VD-AGG-PERM-LAST5-HYB-M7}{np}{815}
+\VthreeDef{VD-AGG-PERM-LAST5-HYB-M7}{ns}{151}
+\VthreeDef{VD-AGG-PERM-LAST5-HYB-M7}{nt}{10}
+\VthreeDef{VD-AGG-PERM-LAST5-HYB-M7-S0}{v}{60.7} % VD-AGG-PERM-LAST5-HYB-M7, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST5-HYB-M7-S1}{v}{54.0} % VD-AGG-PERM-LAST5-HYB-M7, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST5-HYB-M7-S2}{v}{57.2} % VD-AGG-PERM-LAST5-HYB-M7, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST5-BCE0-M4}{v}{56.2} % same-scene AUROC of M4, lambda = 0 (BCE only), within-task permuted labels (train and validation separately), aggregation last5 (mean of p_20..p_24) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST5-BCE0-M4}{lo}{51.9}
+\VthreeDef{VD-AGG-PERM-LAST5-BCE0-M4}{hi}{60.4}
+\VthreeDef{VD-AGG-PERM-LAST5-BCE0-M4}{np}{815}
+\VthreeDef{VD-AGG-PERM-LAST5-BCE0-M4}{ns}{151}
+\VthreeDef{VD-AGG-PERM-LAST5-BCE0-M4}{nt}{10}
+\VthreeDef{VD-AGG-PERM-LAST5-BCE0-M4-S0}{v}{53.9} % VD-AGG-PERM-LAST5-BCE0-M4, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST5-BCE0-M4-S1}{v}{54.1} % VD-AGG-PERM-LAST5-BCE0-M4, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST5-BCE0-M4-S2}{v}{60.7} % VD-AGG-PERM-LAST5-BCE0-M4, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST5-BCE0-M7}{v}{57.7} % same-scene AUROC of M7, lambda = 0 (BCE only), within-task permuted labels (train and validation separately), aggregation last5 (mean of p_20..p_24) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST5-BCE0-M7}{lo}{53.8}
+\VthreeDef{VD-AGG-PERM-LAST5-BCE0-M7}{hi}{61.6}
+\VthreeDef{VD-AGG-PERM-LAST5-BCE0-M7}{np}{815}
+\VthreeDef{VD-AGG-PERM-LAST5-BCE0-M7}{ns}{151}
+\VthreeDef{VD-AGG-PERM-LAST5-BCE0-M7}{nt}{10}
+\VthreeDef{VD-AGG-PERM-LAST5-BCE0-M7-S0}{v}{52.8} % VD-AGG-PERM-LAST5-BCE0-M7, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST5-BCE0-M7-S1}{v}{59.6} % VD-AGG-PERM-LAST5-BCE0-M7, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST5-BCE0-M7-S2}{v}{60.7} % VD-AGG-PERM-LAST5-BCE0-M7, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST5-G-HYB}{v}{$+2.3$} % G(Hybrid) = M7 - M4 under Hybrid, within-task permuted labels (train and validation separately), aggregation last5 (mean of p_20..p_24) [difference in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST5-G-HYB}{lo}{$-3.1$}
+\VthreeDef{VD-AGG-PERM-LAST5-G-HYB}{hi}{$+8.0$}
+\VthreeDef{VD-AGG-PERM-LAST5-G-HYB}{np}{815}
+\VthreeDef{VD-AGG-PERM-LAST5-G-HYB}{ns}{151}
+\VthreeDef{VD-AGG-PERM-LAST5-G-HYB}{nt}{10}
+\VthreeDef{VD-AGG-PERM-LAST5-G-HYB-S0}{v}{$+9.3$} % VD-AGG-PERM-LAST5-G-HYB, training seed 0 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST5-G-HYB-S1}{v}{$-3.4$} % VD-AGG-PERM-LAST5-G-HYB, training seed 1 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST5-G-HYB-S2}{v}{$+1.0$} % VD-AGG-PERM-LAST5-G-HYB, training seed 2 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST5-G-BCE0}{v}{$+1.5$} % G = M7 - M4 under lambda = 0 (BCE only), within-task permuted labels (train and validation separately), aggregation last5 (mean of p_20..p_24) [difference in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST5-G-BCE0}{lo}{$-4.1$}
+\VthreeDef{VD-AGG-PERM-LAST5-G-BCE0}{hi}{$+6.8$}
+\VthreeDef{VD-AGG-PERM-LAST5-G-BCE0}{np}{815}
+\VthreeDef{VD-AGG-PERM-LAST5-G-BCE0}{ns}{151}
+\VthreeDef{VD-AGG-PERM-LAST5-G-BCE0}{nt}{10}
+\VthreeDef{VD-AGG-PERM-LAST5-G-BCE0-S0}{v}{$-1.1$} % VD-AGG-PERM-LAST5-G-BCE0, training seed 0 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST5-G-BCE0-S1}{v}{$+5.5$} % VD-AGG-PERM-LAST5-G-BCE0, training seed 1 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST5-G-BCE0-S2}{v}{$0.0$} % VD-AGG-PERM-LAST5-G-BCE0, training seed 2 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST5-I}{v}{$+0.8$} % I = G(Hybrid) - G(lambda = 0 (BCE only)), within-task permuted labels (train and validation separately), aggregation last5 (mean of p_20..p_24) [difference of differences in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST5-I}{lo}{$-4.5$}
+\VthreeDef{VD-AGG-PERM-LAST5-I}{hi}{$+6.0$}
+\VthreeDef{VD-AGG-PERM-LAST5-I}{np}{815}
+\VthreeDef{VD-AGG-PERM-LAST5-I}{ns}{151}
+\VthreeDef{VD-AGG-PERM-LAST5-I}{nt}{10}
+\VthreeDef{VD-AGG-PERM-LAST5-I-S0}{v}{$+10.4$} % VD-AGG-PERM-LAST5-I, training seed 0 only [difference of differences in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST5-I-S1}{v}{$-8.9$} % VD-AGG-PERM-LAST5-I, training seed 1 only [difference of differences in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST5-I-S2}{v}{$+1.0$} % VD-AGG-PERM-LAST5-I, training seed 2 only [difference of differences in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST5-D4}{v}{$-1.2$} % Delta4 = AUROC(M4, Hybrid) - AUROC(M4, lambda = 0 (BCE only)), within-task permuted labels (train and validation separately), aggregation last5 (mean of p_20..p_24) [difference in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST5-D4}{lo}{$-4.9$}
+\VthreeDef{VD-AGG-PERM-LAST5-D4}{hi}{$+2.3$}
+\VthreeDef{VD-AGG-PERM-LAST5-D4}{np}{815}
+\VthreeDef{VD-AGG-PERM-LAST5-D4}{ns}{151}
+\VthreeDef{VD-AGG-PERM-LAST5-D4}{nt}{10}
+\VthreeDef{VD-AGG-PERM-LAST5-D4-S0}{v}{$-2.5$} % VD-AGG-PERM-LAST5-D4, training seed 0 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST5-D4-S1}{v}{$+3.3$} % VD-AGG-PERM-LAST5-D4, training seed 1 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST5-D4-S2}{v}{$-4.5$} % VD-AGG-PERM-LAST5-D4, training seed 2 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST5-D7}{v}{$-0.4$} % Delta7 = AUROC(M7, Hybrid) - AUROC(M7, lambda = 0 (BCE only)), within-task permuted labels (train and validation separately), aggregation last5 (mean of p_20..p_24) [difference in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST5-D7}{lo}{$-3.9$}
+\VthreeDef{VD-AGG-PERM-LAST5-D7}{hi}{$+2.8$}
+\VthreeDef{VD-AGG-PERM-LAST5-D7}{np}{815}
+\VthreeDef{VD-AGG-PERM-LAST5-D7}{ns}{151}
+\VthreeDef{VD-AGG-PERM-LAST5-D7}{nt}{10}
+\VthreeDef{VD-AGG-PERM-LAST5-D7-S0}{v}{$+8.0$} % VD-AGG-PERM-LAST5-D7, training seed 0 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST5-D7-S1}{v}{$-5.6$} % VD-AGG-PERM-LAST5-D7, training seed 1 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-PERM-LAST5-D7-S2}{v}{$-3.6$} % VD-AGG-PERM-LAST5-D7, training seed 2 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MAX-HYB-M4}{v}{50.7} % same-scene AUROC of M4, Hybrid, Bernoulli labels (per part and task failure rate), aggregation max (max of p_0..p_24 (original E1 metric)) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; Bernoulli labels listed only; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MAX-HYB-M4}{lo}{47.0}
+\VthreeDef{VD-AGG-BERN-MAX-HYB-M4}{hi}{54.3}
+\VthreeDef{VD-AGG-BERN-MAX-HYB-M4}{np}{815}
+\VthreeDef{VD-AGG-BERN-MAX-HYB-M4}{ns}{151}
+\VthreeDef{VD-AGG-BERN-MAX-HYB-M4}{nt}{10}
+\VthreeDef{VD-AGG-BERN-MAX-HYB-M4-S0}{v}{51.9} % VD-AGG-BERN-MAX-HYB-M4, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MAX-HYB-M4-S1}{v}{56.1} % VD-AGG-BERN-MAX-HYB-M4, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MAX-HYB-M4-S2}{v}{44.2} % VD-AGG-BERN-MAX-HYB-M4, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MAX-HYB-M7}{v}{48.1} % same-scene AUROC of M7, Hybrid, Bernoulli labels (per part and task failure rate), aggregation max (max of p_0..p_24 (original E1 metric)) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; Bernoulli labels listed only; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MAX-HYB-M7}{lo}{44.6}
+\VthreeDef{VD-AGG-BERN-MAX-HYB-M7}{hi}{51.4}
+\VthreeDef{VD-AGG-BERN-MAX-HYB-M7}{np}{815}
+\VthreeDef{VD-AGG-BERN-MAX-HYB-M7}{ns}{151}
+\VthreeDef{VD-AGG-BERN-MAX-HYB-M7}{nt}{10}
+\VthreeDef{VD-AGG-BERN-MAX-HYB-M7-S0}{v}{51.2} % VD-AGG-BERN-MAX-HYB-M7, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MAX-HYB-M7-S1}{v}{46.3} % VD-AGG-BERN-MAX-HYB-M7, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MAX-HYB-M7-S2}{v}{46.9} % VD-AGG-BERN-MAX-HYB-M7, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MAX-BCE0-M4}{v}{53.3} % same-scene AUROC of M4, lambda = 0 (BCE only), Bernoulli labels (per part and task failure rate), aggregation max (max of p_0..p_24 (original E1 metric)) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; Bernoulli labels listed only; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MAX-BCE0-M4}{lo}{49.6}
+\VthreeDef{VD-AGG-BERN-MAX-BCE0-M4}{hi}{57.0}
+\VthreeDef{VD-AGG-BERN-MAX-BCE0-M4}{np}{815}
+\VthreeDef{VD-AGG-BERN-MAX-BCE0-M4}{ns}{151}
+\VthreeDef{VD-AGG-BERN-MAX-BCE0-M4}{nt}{10}
+\VthreeDef{VD-AGG-BERN-MAX-BCE0-M4-S0}{v}{57.3} % VD-AGG-BERN-MAX-BCE0-M4, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MAX-BCE0-M4-S1}{v}{51.3} % VD-AGG-BERN-MAX-BCE0-M4, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MAX-BCE0-M4-S2}{v}{51.2} % VD-AGG-BERN-MAX-BCE0-M4, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MAX-BCE0-M7}{v}{48.7} % same-scene AUROC of M7, lambda = 0 (BCE only), Bernoulli labels (per part and task failure rate), aggregation max (max of p_0..p_24 (original E1 metric)) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; Bernoulli labels listed only; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MAX-BCE0-M7}{lo}{45.2}
+\VthreeDef{VD-AGG-BERN-MAX-BCE0-M7}{hi}{52.1}
+\VthreeDef{VD-AGG-BERN-MAX-BCE0-M7}{np}{815}
+\VthreeDef{VD-AGG-BERN-MAX-BCE0-M7}{ns}{151}
+\VthreeDef{VD-AGG-BERN-MAX-BCE0-M7}{nt}{10}
+\VthreeDef{VD-AGG-BERN-MAX-BCE0-M7-S0}{v}{48.5} % VD-AGG-BERN-MAX-BCE0-M7, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MAX-BCE0-M7-S1}{v}{50.1} % VD-AGG-BERN-MAX-BCE0-M7, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MAX-BCE0-M7-S2}{v}{47.4} % VD-AGG-BERN-MAX-BCE0-M7, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MAX-G-HYB}{v}{$-2.6$} % G(Hybrid) = M7 - M4 under Hybrid, Bernoulli labels (per part and task failure rate), aggregation max (max of p_0..p_24 (original E1 metric)) [difference in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; Bernoulli labels listed only; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MAX-G-HYB}{lo}{$-7.9$}
+\VthreeDef{VD-AGG-BERN-MAX-G-HYB}{hi}{$+2.3$}
+\VthreeDef{VD-AGG-BERN-MAX-G-HYB}{np}{815}
+\VthreeDef{VD-AGG-BERN-MAX-G-HYB}{ns}{151}
+\VthreeDef{VD-AGG-BERN-MAX-G-HYB}{nt}{10}
+\VthreeDef{VD-AGG-BERN-MAX-G-HYB-S0}{v}{$-0.7$} % VD-AGG-BERN-MAX-G-HYB, training seed 0 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MAX-G-HYB-S1}{v}{$-9.8$} % VD-AGG-BERN-MAX-G-HYB, training seed 1 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MAX-G-HYB-S2}{v}{$+2.8$} % VD-AGG-BERN-MAX-G-HYB, training seed 2 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MAX-G-BCE0}{v}{$-4.6$} % G = M7 - M4 under lambda = 0 (BCE only), Bernoulli labels (per part and task failure rate), aggregation max (max of p_0..p_24 (original E1 metric)) [difference in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; Bernoulli labels listed only; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MAX-G-BCE0}{lo}{$-9.6$}
+\VthreeDef{VD-AGG-BERN-MAX-G-BCE0}{hi}{$+0.5$}
+\VthreeDef{VD-AGG-BERN-MAX-G-BCE0}{np}{815}
+\VthreeDef{VD-AGG-BERN-MAX-G-BCE0}{ns}{151}
+\VthreeDef{VD-AGG-BERN-MAX-G-BCE0}{nt}{10}
+\VthreeDef{VD-AGG-BERN-MAX-G-BCE0-S0}{v}{$-8.8$} % VD-AGG-BERN-MAX-G-BCE0, training seed 0 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MAX-G-BCE0-S1}{v}{$-1.2$} % VD-AGG-BERN-MAX-G-BCE0, training seed 1 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MAX-G-BCE0-S2}{v}{$-3.8$} % VD-AGG-BERN-MAX-G-BCE0, training seed 2 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MAX-I}{v}{$+2.0$} % I = G(Hybrid) - G(lambda = 0 (BCE only)), Bernoulli labels (per part and task failure rate), aggregation max (max of p_0..p_24 (original E1 metric)) [difference of differences in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; Bernoulli labels listed only; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MAX-I}{lo}{$-3.5$}
+\VthreeDef{VD-AGG-BERN-MAX-I}{hi}{$+7.1$}
+\VthreeDef{VD-AGG-BERN-MAX-I}{np}{815}
+\VthreeDef{VD-AGG-BERN-MAX-I}{ns}{151}
+\VthreeDef{VD-AGG-BERN-MAX-I}{nt}{10}
+\VthreeDef{VD-AGG-BERN-MAX-I-S0}{v}{$+8.0$} % VD-AGG-BERN-MAX-I, training seed 0 only [difference of differences in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MAX-I-S1}{v}{$-8.5$} % VD-AGG-BERN-MAX-I, training seed 1 only [difference of differences in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MAX-I-S2}{v}{$+6.6$} % VD-AGG-BERN-MAX-I, training seed 2 only [difference of differences in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MAX-D4}{v}{$-2.5$} % Delta4 = AUROC(M4, Hybrid) - AUROC(M4, lambda = 0 (BCE only)), Bernoulli labels (per part and task failure rate), aggregation max (max of p_0..p_24 (original E1 metric)) [difference in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; Bernoulli labels listed only; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MAX-D4}{lo}{$-6.1$}
+\VthreeDef{VD-AGG-BERN-MAX-D4}{hi}{$+1.1$}
+\VthreeDef{VD-AGG-BERN-MAX-D4}{np}{815}
+\VthreeDef{VD-AGG-BERN-MAX-D4}{ns}{151}
+\VthreeDef{VD-AGG-BERN-MAX-D4}{nt}{10}
+\VthreeDef{VD-AGG-BERN-MAX-D4-S0}{v}{$-5.4$} % VD-AGG-BERN-MAX-D4, training seed 0 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MAX-D4-S1}{v}{$+4.8$} % VD-AGG-BERN-MAX-D4, training seed 1 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MAX-D4-S2}{v}{$-7.0$} % VD-AGG-BERN-MAX-D4, training seed 2 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MAX-D7}{v}{$-0.5$} % Delta7 = AUROC(M7, Hybrid) - AUROC(M7, lambda = 0 (BCE only)), Bernoulli labels (per part and task failure rate), aggregation max (max of p_0..p_24 (original E1 metric)) [difference in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; Bernoulli labels listed only; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MAX-D7}{lo}{$-4.6$}
+\VthreeDef{VD-AGG-BERN-MAX-D7}{hi}{$+3.4$}
+\VthreeDef{VD-AGG-BERN-MAX-D7}{np}{815}
+\VthreeDef{VD-AGG-BERN-MAX-D7}{ns}{151}
+\VthreeDef{VD-AGG-BERN-MAX-D7}{nt}{10}
+\VthreeDef{VD-AGG-BERN-MAX-D7-S0}{v}{$+2.6$} % VD-AGG-BERN-MAX-D7, training seed 0 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MAX-D7-S1}{v}{$-3.7$} % VD-AGG-BERN-MAX-D7, training seed 1 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MAX-D7-S2}{v}{$-0.4$} % VD-AGG-BERN-MAX-D7, training seed 2 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST-HYB-M4}{v}{56.3} % same-scene AUROC of M4, Hybrid, Bernoulli labels (per part and task failure rate), aggregation last (p_24) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; Bernoulli labels listed only; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST-HYB-M4}{lo}{51.8}
+\VthreeDef{VD-AGG-BERN-LAST-HYB-M4}{hi}{60.5}
+\VthreeDef{VD-AGG-BERN-LAST-HYB-M4}{np}{815}
+\VthreeDef{VD-AGG-BERN-LAST-HYB-M4}{ns}{151}
+\VthreeDef{VD-AGG-BERN-LAST-HYB-M4}{nt}{10}
+\VthreeDef{VD-AGG-BERN-LAST-HYB-M4-S0}{v}{55.3} % VD-AGG-BERN-LAST-HYB-M4, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST-HYB-M4-S1}{v}{63.0} % VD-AGG-BERN-LAST-HYB-M4, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST-HYB-M4-S2}{v}{50.4} % VD-AGG-BERN-LAST-HYB-M4, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST-HYB-M7}{v}{54.3} % same-scene AUROC of M7, Hybrid, Bernoulli labels (per part and task failure rate), aggregation last (p_24) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; Bernoulli labels listed only; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST-HYB-M7}{lo}{50.2}
+\VthreeDef{VD-AGG-BERN-LAST-HYB-M7}{hi}{58.4}
+\VthreeDef{VD-AGG-BERN-LAST-HYB-M7}{np}{815}
+\VthreeDef{VD-AGG-BERN-LAST-HYB-M7}{ns}{151}
+\VthreeDef{VD-AGG-BERN-LAST-HYB-M7}{nt}{10}
+\VthreeDef{VD-AGG-BERN-LAST-HYB-M7-S0}{v}{54.0} % VD-AGG-BERN-LAST-HYB-M7, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST-HYB-M7-S1}{v}{58.2} % VD-AGG-BERN-LAST-HYB-M7, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST-HYB-M7-S2}{v}{50.8} % VD-AGG-BERN-LAST-HYB-M7, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST-BCE0-M4}{v}{55.3} % same-scene AUROC of M4, lambda = 0 (BCE only), Bernoulli labels (per part and task failure rate), aggregation last (p_24) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; Bernoulli labels listed only; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST-BCE0-M4}{lo}{50.8}
+\VthreeDef{VD-AGG-BERN-LAST-BCE0-M4}{hi}{59.4}
+\VthreeDef{VD-AGG-BERN-LAST-BCE0-M4}{np}{815}
+\VthreeDef{VD-AGG-BERN-LAST-BCE0-M4}{ns}{151}
+\VthreeDef{VD-AGG-BERN-LAST-BCE0-M4}{nt}{10}
+\VthreeDef{VD-AGG-BERN-LAST-BCE0-M4-S0}{v}{57.8} % VD-AGG-BERN-LAST-BCE0-M4, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST-BCE0-M4-S1}{v}{52.5} % VD-AGG-BERN-LAST-BCE0-M4, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST-BCE0-M4-S2}{v}{55.5} % VD-AGG-BERN-LAST-BCE0-M4, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST-BCE0-M7}{v}{55.3} % same-scene AUROC of M7, lambda = 0 (BCE only), Bernoulli labels (per part and task failure rate), aggregation last (p_24) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; Bernoulli labels listed only; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST-BCE0-M7}{lo}{51.3}
+\VthreeDef{VD-AGG-BERN-LAST-BCE0-M7}{hi}{59.4}
+\VthreeDef{VD-AGG-BERN-LAST-BCE0-M7}{np}{815}
+\VthreeDef{VD-AGG-BERN-LAST-BCE0-M7}{ns}{151}
+\VthreeDef{VD-AGG-BERN-LAST-BCE0-M7}{nt}{10}
+\VthreeDef{VD-AGG-BERN-LAST-BCE0-M7-S0}{v}{57.8} % VD-AGG-BERN-LAST-BCE0-M7, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST-BCE0-M7-S1}{v}{54.5} % VD-AGG-BERN-LAST-BCE0-M7, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST-BCE0-M7-S2}{v}{53.5} % VD-AGG-BERN-LAST-BCE0-M7, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST-G-HYB}{v}{$-1.9$} % G(Hybrid) = M7 - M4 under Hybrid, Bernoulli labels (per part and task failure rate), aggregation last (p_24) [difference in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; Bernoulli labels listed only; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST-G-HYB}{lo}{$-7.4$}
+\VthreeDef{VD-AGG-BERN-LAST-G-HYB}{hi}{$+3.5$}
+\VthreeDef{VD-AGG-BERN-LAST-G-HYB}{np}{815}
+\VthreeDef{VD-AGG-BERN-LAST-G-HYB}{ns}{151}
+\VthreeDef{VD-AGG-BERN-LAST-G-HYB}{nt}{10}
+\VthreeDef{VD-AGG-BERN-LAST-G-HYB-S0}{v}{$-1.3$} % VD-AGG-BERN-LAST-G-HYB, training seed 0 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST-G-HYB-S1}{v}{$-4.8$} % VD-AGG-BERN-LAST-G-HYB, training seed 1 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST-G-HYB-S2}{v}{$+0.4$} % VD-AGG-BERN-LAST-G-HYB, training seed 2 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST-G-BCE0}{v}{$-0.0$} % G = M7 - M4 under lambda = 0 (BCE only), Bernoulli labels (per part and task failure rate), aggregation last (p_24) [difference in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; Bernoulli labels listed only; reading: no reading; value -4.3591578880987744e-18 is below 1e-12 in magnitude (floating-point residue), printed with its sign by rule]
+\VthreeDef{VD-AGG-BERN-LAST-G-BCE0}{lo}{$-5.6$}
+\VthreeDef{VD-AGG-BERN-LAST-G-BCE0}{hi}{$+5.8$}
+\VthreeDef{VD-AGG-BERN-LAST-G-BCE0}{np}{815}
+\VthreeDef{VD-AGG-BERN-LAST-G-BCE0}{ns}{151}
+\VthreeDef{VD-AGG-BERN-LAST-G-BCE0}{nt}{10}
+\VthreeDef{VD-AGG-BERN-LAST-G-BCE0-S0}{v}{$0.0$} % VD-AGG-BERN-LAST-G-BCE0, training seed 0 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST-G-BCE0-S1}{v}{$+2.0$} % VD-AGG-BERN-LAST-G-BCE0, training seed 1 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST-G-BCE0-S2}{v}{$-2.0$} % VD-AGG-BERN-LAST-G-BCE0, training seed 2 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST-I}{v}{$-1.9$} % I = G(Hybrid) - G(lambda = 0 (BCE only)), Bernoulli labels (per part and task failure rate), aggregation last (p_24) [difference of differences in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; Bernoulli labels listed only; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST-I}{lo}{$-6.9$}
+\VthreeDef{VD-AGG-BERN-LAST-I}{hi}{$+2.9$}
+\VthreeDef{VD-AGG-BERN-LAST-I}{np}{815}
+\VthreeDef{VD-AGG-BERN-LAST-I}{ns}{151}
+\VthreeDef{VD-AGG-BERN-LAST-I}{nt}{10}
+\VthreeDef{VD-AGG-BERN-LAST-I-S0}{v}{$-1.3$} % VD-AGG-BERN-LAST-I, training seed 0 only [difference of differences in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST-I-S1}{v}{$-6.8$} % VD-AGG-BERN-LAST-I, training seed 1 only [difference of differences in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST-I-S2}{v}{$+2.3$} % VD-AGG-BERN-LAST-I, training seed 2 only [difference of differences in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST-D4}{v}{$+1.0$} % Delta4 = AUROC(M4, Hybrid) - AUROC(M4, lambda = 0 (BCE only)), Bernoulli labels (per part and task failure rate), aggregation last (p_24) [difference in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; Bernoulli labels listed only; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST-D4}{lo}{$-2.5$}
+\VthreeDef{VD-AGG-BERN-LAST-D4}{hi}{$+4.3$}
+\VthreeDef{VD-AGG-BERN-LAST-D4}{np}{815}
+\VthreeDef{VD-AGG-BERN-LAST-D4}{ns}{151}
+\VthreeDef{VD-AGG-BERN-LAST-D4}{nt}{10}
+\VthreeDef{VD-AGG-BERN-LAST-D4-S0}{v}{$-2.5$} % VD-AGG-BERN-LAST-D4, training seed 0 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST-D4-S1}{v}{$+10.5$} % VD-AGG-BERN-LAST-D4, training seed 1 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST-D4-S2}{v}{$-5.0$} % VD-AGG-BERN-LAST-D4, training seed 2 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST-D7}{v}{$-0.9$} % Delta7 = AUROC(M7, Hybrid) - AUROC(M7, lambda = 0 (BCE only)), Bernoulli labels (per part and task failure rate), aggregation last (p_24) [difference in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; Bernoulli labels listed only; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST-D7}{lo}{$-4.6$}
+\VthreeDef{VD-AGG-BERN-LAST-D7}{hi}{$+2.7$}
+\VthreeDef{VD-AGG-BERN-LAST-D7}{np}{815}
+\VthreeDef{VD-AGG-BERN-LAST-D7}{ns}{151}
+\VthreeDef{VD-AGG-BERN-LAST-D7}{nt}{10}
+\VthreeDef{VD-AGG-BERN-LAST-D7-S0}{v}{$-3.8$} % VD-AGG-BERN-LAST-D7, training seed 0 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST-D7-S1}{v}{$+3.7$} % VD-AGG-BERN-LAST-D7, training seed 1 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST-D7-S2}{v}{$-2.7$} % VD-AGG-BERN-LAST-D7, training seed 2 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MEAN-HYB-M4}{v}{54.8} % same-scene AUROC of M4, Hybrid, Bernoulli labels (per part and task failure rate), aggregation mean (mean of p_0..p_24) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; Bernoulli labels listed only; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MEAN-HYB-M4}{lo}{50.3}
+\VthreeDef{VD-AGG-BERN-MEAN-HYB-M4}{hi}{59.2}
+\VthreeDef{VD-AGG-BERN-MEAN-HYB-M4}{np}{815}
+\VthreeDef{VD-AGG-BERN-MEAN-HYB-M4}{ns}{151}
+\VthreeDef{VD-AGG-BERN-MEAN-HYB-M4}{nt}{10}
+\VthreeDef{VD-AGG-BERN-MEAN-HYB-M4-S0}{v}{57.5} % VD-AGG-BERN-MEAN-HYB-M4, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MEAN-HYB-M4-S1}{v}{58.3} % VD-AGG-BERN-MEAN-HYB-M4, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MEAN-HYB-M4-S2}{v}{48.7} % VD-AGG-BERN-MEAN-HYB-M4, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MEAN-HYB-M7}{v}{53.5} % same-scene AUROC of M7, Hybrid, Bernoulli labels (per part and task failure rate), aggregation mean (mean of p_0..p_24) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; Bernoulli labels listed only; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MEAN-HYB-M7}{lo}{49.4}
+\VthreeDef{VD-AGG-BERN-MEAN-HYB-M7}{hi}{57.5}
+\VthreeDef{VD-AGG-BERN-MEAN-HYB-M7}{np}{815}
+\VthreeDef{VD-AGG-BERN-MEAN-HYB-M7}{ns}{151}
+\VthreeDef{VD-AGG-BERN-MEAN-HYB-M7}{nt}{10}
+\VthreeDef{VD-AGG-BERN-MEAN-HYB-M7-S0}{v}{54.4} % VD-AGG-BERN-MEAN-HYB-M7, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MEAN-HYB-M7-S1}{v}{52.4} % VD-AGG-BERN-MEAN-HYB-M7, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MEAN-HYB-M7-S2}{v}{53.9} % VD-AGG-BERN-MEAN-HYB-M7, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MEAN-BCE0-M4}{v}{54.0} % same-scene AUROC of M4, lambda = 0 (BCE only), Bernoulli labels (per part and task failure rate), aggregation mean (mean of p_0..p_24) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; Bernoulli labels listed only; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MEAN-BCE0-M4}{lo}{49.9}
+\VthreeDef{VD-AGG-BERN-MEAN-BCE0-M4}{hi}{58.0}
+\VthreeDef{VD-AGG-BERN-MEAN-BCE0-M4}{np}{815}
+\VthreeDef{VD-AGG-BERN-MEAN-BCE0-M4}{ns}{151}
+\VthreeDef{VD-AGG-BERN-MEAN-BCE0-M4}{nt}{10}
+\VthreeDef{VD-AGG-BERN-MEAN-BCE0-M4-S0}{v}{55.2} % VD-AGG-BERN-MEAN-BCE0-M4, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MEAN-BCE0-M4-S1}{v}{51.3} % VD-AGG-BERN-MEAN-BCE0-M4, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MEAN-BCE0-M4-S2}{v}{55.6} % VD-AGG-BERN-MEAN-BCE0-M4, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MEAN-BCE0-M7}{v}{54.2} % same-scene AUROC of M7, lambda = 0 (BCE only), Bernoulli labels (per part and task failure rate), aggregation mean (mean of p_0..p_24) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; Bernoulli labels listed only; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MEAN-BCE0-M7}{lo}{50.6}
+\VthreeDef{VD-AGG-BERN-MEAN-BCE0-M7}{hi}{58.0}
+\VthreeDef{VD-AGG-BERN-MEAN-BCE0-M7}{np}{815}
+\VthreeDef{VD-AGG-BERN-MEAN-BCE0-M7}{ns}{151}
+\VthreeDef{VD-AGG-BERN-MEAN-BCE0-M7}{nt}{10}
+\VthreeDef{VD-AGG-BERN-MEAN-BCE0-M7-S0}{v}{54.4} % VD-AGG-BERN-MEAN-BCE0-M7, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MEAN-BCE0-M7-S1}{v}{54.4} % VD-AGG-BERN-MEAN-BCE0-M7, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MEAN-BCE0-M7-S2}{v}{53.8} % VD-AGG-BERN-MEAN-BCE0-M7, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MEAN-G-HYB}{v}{$-1.3$} % G(Hybrid) = M7 - M4 under Hybrid, Bernoulli labels (per part and task failure rate), aggregation mean (mean of p_0..p_24) [difference in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; Bernoulli labels listed only; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MEAN-G-HYB}{lo}{$-7.0$}
+\VthreeDef{VD-AGG-BERN-MEAN-G-HYB}{hi}{$+4.4$}
+\VthreeDef{VD-AGG-BERN-MEAN-G-HYB}{np}{815}
+\VthreeDef{VD-AGG-BERN-MEAN-G-HYB}{ns}{151}
+\VthreeDef{VD-AGG-BERN-MEAN-G-HYB}{nt}{10}
+\VthreeDef{VD-AGG-BERN-MEAN-G-HYB-S0}{v}{$-3.2$} % VD-AGG-BERN-MEAN-G-HYB, training seed 0 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MEAN-G-HYB-S1}{v}{$-5.9$} % VD-AGG-BERN-MEAN-G-HYB, training seed 1 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MEAN-G-HYB-S2}{v}{$+5.2$} % VD-AGG-BERN-MEAN-G-HYB, training seed 2 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MEAN-G-BCE0}{v}{$+0.1$} % G = M7 - M4 under lambda = 0 (BCE only), Bernoulli labels (per part and task failure rate), aggregation mean (mean of p_0..p_24) [difference in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; Bernoulli labels listed only; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MEAN-G-BCE0}{lo}{$-4.5$}
+\VthreeDef{VD-AGG-BERN-MEAN-G-BCE0}{hi}{$+5.1$}
+\VthreeDef{VD-AGG-BERN-MEAN-G-BCE0}{np}{815}
+\VthreeDef{VD-AGG-BERN-MEAN-G-BCE0}{ns}{151}
+\VthreeDef{VD-AGG-BERN-MEAN-G-BCE0}{nt}{10}
+\VthreeDef{VD-AGG-BERN-MEAN-G-BCE0-S0}{v}{$-0.8$} % VD-AGG-BERN-MEAN-G-BCE0, training seed 0 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MEAN-G-BCE0-S1}{v}{$+3.0$} % VD-AGG-BERN-MEAN-G-BCE0, training seed 1 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MEAN-G-BCE0-S2}{v}{$-1.8$} % VD-AGG-BERN-MEAN-G-BCE0, training seed 2 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MEAN-I}{v}{$-1.5$} % I = G(Hybrid) - G(lambda = 0 (BCE only)), Bernoulli labels (per part and task failure rate), aggregation mean (mean of p_0..p_24) [difference of differences in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; Bernoulli labels listed only; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MEAN-I}{lo}{$-5.8$}
+\VthreeDef{VD-AGG-BERN-MEAN-I}{hi}{$+2.7$}
+\VthreeDef{VD-AGG-BERN-MEAN-I}{np}{815}
+\VthreeDef{VD-AGG-BERN-MEAN-I}{ns}{151}
+\VthreeDef{VD-AGG-BERN-MEAN-I}{nt}{10}
+\VthreeDef{VD-AGG-BERN-MEAN-I-S0}{v}{$-2.4$} % VD-AGG-BERN-MEAN-I, training seed 0 only [difference of differences in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MEAN-I-S1}{v}{$-8.9$} % VD-AGG-BERN-MEAN-I, training seed 1 only [difference of differences in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MEAN-I-S2}{v}{$+6.9$} % VD-AGG-BERN-MEAN-I, training seed 2 only [difference of differences in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MEAN-D4}{v}{$+0.8$} % Delta4 = AUROC(M4, Hybrid) - AUROC(M4, lambda = 0 (BCE only)), Bernoulli labels (per part and task failure rate), aggregation mean (mean of p_0..p_24) [difference in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; Bernoulli labels listed only; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MEAN-D4}{lo}{$-2.0$}
+\VthreeDef{VD-AGG-BERN-MEAN-D4}{hi}{$+3.7$}
+\VthreeDef{VD-AGG-BERN-MEAN-D4}{np}{815}
+\VthreeDef{VD-AGG-BERN-MEAN-D4}{ns}{151}
+\VthreeDef{VD-AGG-BERN-MEAN-D4}{nt}{10}
+\VthreeDef{VD-AGG-BERN-MEAN-D4-S0}{v}{$+2.3$} % VD-AGG-BERN-MEAN-D4, training seed 0 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MEAN-D4-S1}{v}{$+6.9$} % VD-AGG-BERN-MEAN-D4, training seed 1 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MEAN-D4-S2}{v}{$-6.9$} % VD-AGG-BERN-MEAN-D4, training seed 2 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MEAN-D7}{v}{$-0.7$} % Delta7 = AUROC(M7, Hybrid) - AUROC(M7, lambda = 0 (BCE only)), Bernoulli labels (per part and task failure rate), aggregation mean (mean of p_0..p_24) [difference in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; Bernoulli labels listed only; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MEAN-D7}{lo}{$-4.4$}
+\VthreeDef{VD-AGG-BERN-MEAN-D7}{hi}{$+3.1$}
+\VthreeDef{VD-AGG-BERN-MEAN-D7}{np}{815}
+\VthreeDef{VD-AGG-BERN-MEAN-D7}{ns}{151}
+\VthreeDef{VD-AGG-BERN-MEAN-D7}{nt}{10}
+\VthreeDef{VD-AGG-BERN-MEAN-D7-S0}{v}{$-0.1$} % VD-AGG-BERN-MEAN-D7, training seed 0 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MEAN-D7-S1}{v}{$-2.0$} % VD-AGG-BERN-MEAN-D7, training seed 1 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-MEAN-D7-S2}{v}{$+0.1$} % VD-AGG-BERN-MEAN-D7, training seed 2 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST5-HYB-M4}{v}{55.3} % same-scene AUROC of M4, Hybrid, Bernoulli labels (per part and task failure rate), aggregation last5 (mean of p_20..p_24) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; Bernoulli labels listed only; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST5-HYB-M4}{lo}{50.7}
+\VthreeDef{VD-AGG-BERN-LAST5-HYB-M4}{hi}{59.7}
+\VthreeDef{VD-AGG-BERN-LAST5-HYB-M4}{np}{815}
+\VthreeDef{VD-AGG-BERN-LAST5-HYB-M4}{ns}{151}
+\VthreeDef{VD-AGG-BERN-LAST5-HYB-M4}{nt}{10}
+\VthreeDef{VD-AGG-BERN-LAST5-HYB-M4-S0}{v}{56.4} % VD-AGG-BERN-LAST5-HYB-M4, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST5-HYB-M4-S1}{v}{61.1} % VD-AGG-BERN-LAST5-HYB-M4, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST5-HYB-M4-S2}{v}{48.3} % VD-AGG-BERN-LAST5-HYB-M4, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST5-HYB-M7}{v}{54.3} % same-scene AUROC of M7, Hybrid, Bernoulli labels (per part and task failure rate), aggregation last5 (mean of p_20..p_24) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; Bernoulli labels listed only; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST5-HYB-M7}{lo}{49.9}
+\VthreeDef{VD-AGG-BERN-LAST5-HYB-M7}{hi}{58.5}
+\VthreeDef{VD-AGG-BERN-LAST5-HYB-M7}{np}{815}
+\VthreeDef{VD-AGG-BERN-LAST5-HYB-M7}{ns}{151}
+\VthreeDef{VD-AGG-BERN-LAST5-HYB-M7}{nt}{10}
+\VthreeDef{VD-AGG-BERN-LAST5-HYB-M7-S0}{v}{55.0} % VD-AGG-BERN-LAST5-HYB-M7, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST5-HYB-M7-S1}{v}{54.7} % VD-AGG-BERN-LAST5-HYB-M7, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST5-HYB-M7-S2}{v}{53.3} % VD-AGG-BERN-LAST5-HYB-M7, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST5-BCE0-M4}{v}{53.8} % same-scene AUROC of M4, lambda = 0 (BCE only), Bernoulli labels (per part and task failure rate), aggregation last5 (mean of p_20..p_24) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; Bernoulli labels listed only; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST5-BCE0-M4}{lo}{49.1}
+\VthreeDef{VD-AGG-BERN-LAST5-BCE0-M4}{hi}{58.2}
+\VthreeDef{VD-AGG-BERN-LAST5-BCE0-M4}{np}{815}
+\VthreeDef{VD-AGG-BERN-LAST5-BCE0-M4}{ns}{151}
+\VthreeDef{VD-AGG-BERN-LAST5-BCE0-M4}{nt}{10}
+\VthreeDef{VD-AGG-BERN-LAST5-BCE0-M4-S0}{v}{55.0} % VD-AGG-BERN-LAST5-BCE0-M4, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST5-BCE0-M4-S1}{v}{53.1} % VD-AGG-BERN-LAST5-BCE0-M4, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST5-BCE0-M4-S2}{v}{53.4} % VD-AGG-BERN-LAST5-BCE0-M4, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST5-BCE0-M7}{v}{53.8} % same-scene AUROC of M7, lambda = 0 (BCE only), Bernoulli labels (per part and task failure rate), aggregation last5 (mean of p_20..p_24) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; Bernoulli labels listed only; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST5-BCE0-M7}{lo}{49.9}
+\VthreeDef{VD-AGG-BERN-LAST5-BCE0-M7}{hi}{57.7}
+\VthreeDef{VD-AGG-BERN-LAST5-BCE0-M7}{np}{815}
+\VthreeDef{VD-AGG-BERN-LAST5-BCE0-M7}{ns}{151}
+\VthreeDef{VD-AGG-BERN-LAST5-BCE0-M7}{nt}{10}
+\VthreeDef{VD-AGG-BERN-LAST5-BCE0-M7-S0}{v}{51.3} % VD-AGG-BERN-LAST5-BCE0-M7, training seed 0 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST5-BCE0-M7-S1}{v}{58.9} % VD-AGG-BERN-LAST5-BCE0-M7, training seed 1 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST5-BCE0-M7-S2}{v}{51.2} % VD-AGG-BERN-LAST5-BCE0-M7, training seed 2 only [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST5-G-HYB}{v}{$-1.0$} % G(Hybrid) = M7 - M4 under Hybrid, Bernoulli labels (per part and task failure rate), aggregation last5 (mean of p_20..p_24) [difference in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; Bernoulli labels listed only; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST5-G-HYB}{lo}{$-7.3$}
+\VthreeDef{VD-AGG-BERN-LAST5-G-HYB}{hi}{$+5.2$}
+\VthreeDef{VD-AGG-BERN-LAST5-G-HYB}{np}{815}
+\VthreeDef{VD-AGG-BERN-LAST5-G-HYB}{ns}{151}
+\VthreeDef{VD-AGG-BERN-LAST5-G-HYB}{nt}{10}
+\VthreeDef{VD-AGG-BERN-LAST5-G-HYB-S0}{v}{$-1.5$} % VD-AGG-BERN-LAST5-G-HYB, training seed 0 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST5-G-HYB-S1}{v}{$-6.4$} % VD-AGG-BERN-LAST5-G-HYB, training seed 1 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST5-G-HYB-S2}{v}{$+5.0$} % VD-AGG-BERN-LAST5-G-HYB, training seed 2 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST5-G-BCE0}{v}{$-0.0$} % G = M7 - M4 under lambda = 0 (BCE only), Bernoulli labels (per part and task failure rate), aggregation last5 (mean of p_20..p_24) [difference in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; Bernoulli labels listed only; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST5-G-BCE0}{lo}{$-5.6$}
+\VthreeDef{VD-AGG-BERN-LAST5-G-BCE0}{hi}{$+5.6$}
+\VthreeDef{VD-AGG-BERN-LAST5-G-BCE0}{np}{815}
+\VthreeDef{VD-AGG-BERN-LAST5-G-BCE0}{ns}{151}
+\VthreeDef{VD-AGG-BERN-LAST5-G-BCE0}{nt}{10}
+\VthreeDef{VD-AGG-BERN-LAST5-G-BCE0-S0}{v}{$-3.7$} % VD-AGG-BERN-LAST5-G-BCE0, training seed 0 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST5-G-BCE0-S1}{v}{$+5.8$} % VD-AGG-BERN-LAST5-G-BCE0, training seed 1 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST5-G-BCE0-S2}{v}{$-2.2$} % VD-AGG-BERN-LAST5-G-BCE0, training seed 2 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST5-I}{v}{$-0.9$} % I = G(Hybrid) - G(lambda = 0 (BCE only)), Bernoulli labels (per part and task failure rate), aggregation last5 (mean of p_20..p_24) [difference of differences in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; Bernoulli labels listed only; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST5-I}{lo}{$-6.0$}
+\VthreeDef{VD-AGG-BERN-LAST5-I}{hi}{$+4.0$}
+\VthreeDef{VD-AGG-BERN-LAST5-I}{np}{815}
+\VthreeDef{VD-AGG-BERN-LAST5-I}{ns}{151}
+\VthreeDef{VD-AGG-BERN-LAST5-I}{nt}{10}
+\VthreeDef{VD-AGG-BERN-LAST5-I-S0}{v}{$+2.2$} % VD-AGG-BERN-LAST5-I, training seed 0 only [difference of differences in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST5-I-S1}{v}{$-12.2$} % VD-AGG-BERN-LAST5-I, training seed 1 only [difference of differences in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST5-I-S2}{v}{$+7.2$} % VD-AGG-BERN-LAST5-I, training seed 2 only [difference of differences in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST5-D4}{v}{$+1.5$} % Delta4 = AUROC(M4, Hybrid) - AUROC(M4, lambda = 0 (BCE only)), Bernoulli labels (per part and task failure rate), aggregation last5 (mean of p_20..p_24) [difference in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; Bernoulli labels listed only; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST5-D4}{lo}{$-1.7$}
+\VthreeDef{VD-AGG-BERN-LAST5-D4}{hi}{$+4.5$}
+\VthreeDef{VD-AGG-BERN-LAST5-D4}{np}{815}
+\VthreeDef{VD-AGG-BERN-LAST5-D4}{ns}{151}
+\VthreeDef{VD-AGG-BERN-LAST5-D4}{nt}{10}
+\VthreeDef{VD-AGG-BERN-LAST5-D4-S0}{v}{$+1.5$} % VD-AGG-BERN-LAST5-D4, training seed 0 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST5-D4-S1}{v}{$+8.0$} % VD-AGG-BERN-LAST5-D4, training seed 1 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST5-D4-S2}{v}{$-5.1$} % VD-AGG-BERN-LAST5-D4, training seed 2 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST5-D7}{v}{$+0.5$} % Delta7 = AUROC(M7, Hybrid) - AUROC(M7, lambda = 0 (BCE only)), Bernoulli labels (per part and task failure rate), aggregation last5 (mean of p_20..p_24) [difference in AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading; post hoc; described only; the max rows repeat the original E1 metric; no V4 reading changes; Bernoulli labels listed only; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST5-D7}{lo}{$-3.6$}
+\VthreeDef{VD-AGG-BERN-LAST5-D7}{hi}{$+4.4$}
+\VthreeDef{VD-AGG-BERN-LAST5-D7}{np}{815}
+\VthreeDef{VD-AGG-BERN-LAST5-D7}{ns}{151}
+\VthreeDef{VD-AGG-BERN-LAST5-D7}{nt}{10}
+\VthreeDef{VD-AGG-BERN-LAST5-D7-S0}{v}{$+3.7$} % VD-AGG-BERN-LAST5-D7, training seed 0 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST5-D7-S1}{v}{$-4.2$} % VD-AGG-BERN-LAST5-D7, training seed 1 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-AGG-BERN-LAST5-D7-S2}{v}{$+2.1$} % VD-AGG-BERN-LAST5-D7, training seed 2 only [difference in AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md), after the V4 results were seen; reading: no reading]
+\VthreeDef{VD-REAP-MAX-REAP}{v}{71.1} % same-scene AUROC of ReAP, mean of training seeds 0, 1, 2 (per pair, then pairs) [AUROC (0-1); post hoc, exploratory (V4 diagnostics, PLAN_1223_V4_DIAG.md section 5.2), after the V4 results were seen; described only, no reading; reading: described only]
+\VthreeDef{VD-REAP-MAX-REAP}{lo}{66.8}
+\VthreeDef{VD-REAP-MAX-REAP}{hi}{75.1}
+\VthreeDef{VD-REAP-MAX-REAP}{np}{815}
+\VthreeDef{VD-REAP-MAX-REAP}{ns}{151}
+\VthreeDef{VD-REAP-MAX-REAP}{nt}{10}
+\VthreeDef{VD-REAP-MAX-S0}{v}{70.9} % same-scene AUROC of ReAP, training seed 0 [AUROC (0-1); post hoc, exploratory (V4 diagnostics, PLAN_1223_V4_DIAG.md section 5.2), after the V4 results were seen; described only, no reading; reading: described only]
+\VthreeDef{VD-REAP-MAX-S0}{lo}{65.4}
+\VthreeDef{VD-REAP-MAX-S0}{hi}{75.9}
+\VthreeDef{VD-REAP-MAX-S0}{np}{815}
+\VthreeDef{VD-REAP-MAX-S0}{ns}{151}
+\VthreeDef{VD-REAP-MAX-S0}{nt}{10}
+\VthreeDef{VD-REAP-MAX-S1}{v}{72.0} % same-scene AUROC of ReAP, training seed 1 [AUROC (0-1); post hoc, exploratory (V4 diagnostics, PLAN_1223_V4_DIAG.md section 5.2), after the V4 results were seen; described only, no reading; reading: described only]
+\VthreeDef{VD-REAP-MAX-S1}{lo}{67.2}
+\VthreeDef{VD-REAP-MAX-S1}{hi}{76.7}
+\VthreeDef{VD-REAP-MAX-S1}{np}{815}
+\VthreeDef{VD-REAP-MAX-S1}{ns}{151}
+\VthreeDef{VD-REAP-MAX-S1}{nt}{10}
+\VthreeDef{VD-REAP-MAX-S2}{v}{70.4} % same-scene AUROC of ReAP, training seed 2 [AUROC (0-1); post hoc, exploratory (V4 diagnostics, PLAN_1223_V4_DIAG.md section 5.2), after the V4 results were seen; described only, no reading; reading: described only]
+\VthreeDef{VD-REAP-MAX-S2}{lo}{65.0}
+\VthreeDef{VD-REAP-MAX-S2}{hi}{75.4}
+\VthreeDef{VD-REAP-MAX-S2}{np}{815}
+\VthreeDef{VD-REAP-MAX-S2}{ns}{151}
+\VthreeDef{VD-REAP-MAX-S2}{nt}{10}
+\VthreeDef{VD-REAP-MAX-PERM-F0S0}{v}{30.0} % same-scene AUROC of ReAP retrained with within-task permuted labels (fold 0, seed 0), pairs of test fold 0 [AUROC (0-1); post hoc, exploratory (V4 diagnostics, PLAN_1223_V4_DIAG.md section 5.2), after the V4 results were seen; described only, no reading; reading: described only]
+\VthreeDef{VD-REAP-MAX-PERM-F0S0}{lo}{16.5}
+\VthreeDef{VD-REAP-MAX-PERM-F0S0}{hi}{43.4}
+\VthreeDef{VD-REAP-MAX-PERM-F0S0}{np}{170}
+\VthreeDef{VD-REAP-MAX-PERM-F0S0}{ns}{30}
+\VthreeDef{VD-REAP-MAX-PERM-F0S0}{nt}{7}
+\VthreeDef{VD-REAP-MAX-TRUE-F0S0}{v}{70.6} % same-scene AUROC of ReAP with true labels (fold 0, seed 0), same pairs as PERM-F0S0 [AUROC (0-1); post hoc, exploratory (V4 diagnostics, PLAN_1223_V4_DIAG.md section 5.2), after the V4 results were seen; described only, no reading; reading: described only]
+\VthreeDef{VD-REAP-MAX-TRUE-F0S0}{lo}{55.6}
+\VthreeDef{VD-REAP-MAX-TRUE-F0S0}{hi}{83.3}
+\VthreeDef{VD-REAP-MAX-TRUE-F0S0}{np}{170}
+\VthreeDef{VD-REAP-MAX-TRUE-F0S0}{ns}{30}
+\VthreeDef{VD-REAP-MAX-TRUE-F0S0}{nt}{7}
+\VthreeDef{VD-REAP-LAST-REAP}{v}{75.5} % same-scene AUROC of ReAP, mean of training seeds 0, 1, 2 (per pair, then pairs) [AUROC (0-1); post hoc, exploratory (V4 diagnostics, PLAN_1223_V4_DIAG.md section 5.2), after the V4 results were seen; described only, no reading; reading: described only]
+\VthreeDef{VD-REAP-LAST-REAP}{lo}{71.4}
+\VthreeDef{VD-REAP-LAST-REAP}{hi}{79.1}
+\VthreeDef{VD-REAP-LAST-REAP}{np}{815}
+\VthreeDef{VD-REAP-LAST-REAP}{ns}{151}
+\VthreeDef{VD-REAP-LAST-REAP}{nt}{10}
+\VthreeDef{VD-REAP-LAST-S0}{v}{76.3} % same-scene AUROC of ReAP, training seed 0 [AUROC (0-1); post hoc, exploratory (V4 diagnostics, PLAN_1223_V4_DIAG.md section 5.2), after the V4 results were seen; described only, no reading; reading: described only]
+\VthreeDef{VD-REAP-LAST-S0}{lo}{71.5}
+\VthreeDef{VD-REAP-LAST-S0}{hi}{80.8}
+\VthreeDef{VD-REAP-LAST-S0}{np}{815}
+\VthreeDef{VD-REAP-LAST-S0}{ns}{151}
+\VthreeDef{VD-REAP-LAST-S0}{nt}{10}
+\VthreeDef{VD-REAP-LAST-S1}{v}{73.7} % same-scene AUROC of ReAP, training seed 1 [AUROC (0-1); post hoc, exploratory (V4 diagnostics, PLAN_1223_V4_DIAG.md section 5.2), after the V4 results were seen; described only, no reading; reading: described only]
+\VthreeDef{VD-REAP-LAST-S1}{lo}{68.4}
+\VthreeDef{VD-REAP-LAST-S1}{hi}{78.6}
+\VthreeDef{VD-REAP-LAST-S1}{np}{815}
+\VthreeDef{VD-REAP-LAST-S1}{ns}{151}
+\VthreeDef{VD-REAP-LAST-S1}{nt}{10}
+\VthreeDef{VD-REAP-LAST-S2}{v}{76.3} % same-scene AUROC of ReAP, training seed 2 [AUROC (0-1); post hoc, exploratory (V4 diagnostics, PLAN_1223_V4_DIAG.md section 5.2), after the V4 results were seen; described only, no reading; reading: described only]
+\VthreeDef{VD-REAP-LAST-S2}{lo}{71.7}
+\VthreeDef{VD-REAP-LAST-S2}{hi}{80.8}
+\VthreeDef{VD-REAP-LAST-S2}{np}{815}
+\VthreeDef{VD-REAP-LAST-S2}{ns}{151}
+\VthreeDef{VD-REAP-LAST-S2}{nt}{10}
+\VthreeDef{VD-REAP-LAST-PERM-F0S0}{v}{34.1} % same-scene AUROC of ReAP retrained with within-task permuted labels (fold 0, seed 0), pairs of test fold 0 [AUROC (0-1); post hoc, exploratory (V4 diagnostics, PLAN_1223_V4_DIAG.md section 5.2), after the V4 results were seen; described only, no reading; reading: described only]
+\VthreeDef{VD-REAP-LAST-PERM-F0S0}{lo}{22.9}
+\VthreeDef{VD-REAP-LAST-PERM-F0S0}{hi}{45.5}
+\VthreeDef{VD-REAP-LAST-PERM-F0S0}{np}{170}
+\VthreeDef{VD-REAP-LAST-PERM-F0S0}{ns}{30}
+\VthreeDef{VD-REAP-LAST-PERM-F0S0}{nt}{7}
+\VthreeDef{VD-REAP-LAST-TRUE-F0S0}{v}{74.1} % same-scene AUROC of ReAP with true labels (fold 0, seed 0), same pairs as PERM-F0S0 [AUROC (0-1); post hoc, exploratory (V4 diagnostics, PLAN_1223_V4_DIAG.md section 5.2), after the V4 results were seen; described only, no reading; reading: described only]
+\VthreeDef{VD-REAP-LAST-TRUE-F0S0}{lo}{60.4}
+\VthreeDef{VD-REAP-LAST-TRUE-F0S0}{hi}{85.3}
+\VthreeDef{VD-REAP-LAST-TRUE-F0S0}{np}{170}
+\VthreeDef{VD-REAP-LAST-TRUE-F0S0}{ns}{30}
+\VthreeDef{VD-REAP-LAST-TRUE-F0S0}{nt}{7}
+\VthreeDef{VD-REAP-MEAN-REAP}{v}{73.2} % same-scene AUROC of ReAP, mean of training seeds 0, 1, 2 (per pair, then pairs) [AUROC (0-1); post hoc, exploratory (V4 diagnostics, PLAN_1223_V4_DIAG.md section 5.2), after the V4 results were seen; described only, no reading; reading: described only]
+\VthreeDef{VD-REAP-MEAN-REAP}{lo}{68.8}
+\VthreeDef{VD-REAP-MEAN-REAP}{hi}{77.2}
+\VthreeDef{VD-REAP-MEAN-REAP}{np}{815}
+\VthreeDef{VD-REAP-MEAN-REAP}{ns}{151}
+\VthreeDef{VD-REAP-MEAN-REAP}{nt}{10}
+\VthreeDef{VD-REAP-MEAN-S0}{v}{71.2} % same-scene AUROC of ReAP, training seed 0 [AUROC (0-1); post hoc, exploratory (V4 diagnostics, PLAN_1223_V4_DIAG.md section 5.2), after the V4 results were seen; described only, no reading; reading: described only]
+\VthreeDef{VD-REAP-MEAN-S0}{lo}{65.9}
+\VthreeDef{VD-REAP-MEAN-S0}{hi}{75.9}
+\VthreeDef{VD-REAP-MEAN-S0}{np}{815}
+\VthreeDef{VD-REAP-MEAN-S0}{ns}{151}
+\VthreeDef{VD-REAP-MEAN-S0}{nt}{10}
+\VthreeDef{VD-REAP-MEAN-S1}{v}{75.2} % same-scene AUROC of ReAP, training seed 1 [AUROC (0-1); post hoc, exploratory (V4 diagnostics, PLAN_1223_V4_DIAG.md section 5.2), after the V4 results were seen; described only, no reading; reading: described only]
+\VthreeDef{VD-REAP-MEAN-S1}{lo}{70.3}
+\VthreeDef{VD-REAP-MEAN-S1}{hi}{79.5}
+\VthreeDef{VD-REAP-MEAN-S1}{np}{815}
+\VthreeDef{VD-REAP-MEAN-S1}{ns}{151}
+\VthreeDef{VD-REAP-MEAN-S1}{nt}{10}
+\VthreeDef{VD-REAP-MEAN-S2}{v}{73.3} % same-scene AUROC of ReAP, training seed 2 [AUROC (0-1); post hoc, exploratory (V4 diagnostics, PLAN_1223_V4_DIAG.md section 5.2), after the V4 results were seen; described only, no reading; reading: described only]
+\VthreeDef{VD-REAP-MEAN-S2}{lo}{68.0}
+\VthreeDef{VD-REAP-MEAN-S2}{hi}{78.1}
+\VthreeDef{VD-REAP-MEAN-S2}{np}{815}
+\VthreeDef{VD-REAP-MEAN-S2}{ns}{151}
+\VthreeDef{VD-REAP-MEAN-S2}{nt}{10}
+\VthreeDef{VD-REAP-MEAN-PERM-F0S0}{v}{26.5} % same-scene AUROC of ReAP retrained with within-task permuted labels (fold 0, seed 0), pairs of test fold 0 [AUROC (0-1); post hoc, exploratory (V4 diagnostics, PLAN_1223_V4_DIAG.md section 5.2), after the V4 results were seen; described only, no reading; reading: described only]
+\VthreeDef{VD-REAP-MEAN-PERM-F0S0}{lo}{13.9}
+\VthreeDef{VD-REAP-MEAN-PERM-F0S0}{hi}{40.4}
+\VthreeDef{VD-REAP-MEAN-PERM-F0S0}{np}{170}
+\VthreeDef{VD-REAP-MEAN-PERM-F0S0}{ns}{30}
+\VthreeDef{VD-REAP-MEAN-PERM-F0S0}{nt}{7}
+\VthreeDef{VD-REAP-MEAN-TRUE-F0S0}{v}{78.2} % same-scene AUROC of ReAP with true labels (fold 0, seed 0), same pairs as PERM-F0S0 [AUROC (0-1); post hoc, exploratory (V4 diagnostics, PLAN_1223_V4_DIAG.md section 5.2), after the V4 results were seen; described only, no reading; reading: described only]
+\VthreeDef{VD-REAP-MEAN-TRUE-F0S0}{lo}{65.5}
+\VthreeDef{VD-REAP-MEAN-TRUE-F0S0}{hi}{89.3}
+\VthreeDef{VD-REAP-MEAN-TRUE-F0S0}{np}{170}
+\VthreeDef{VD-REAP-MEAN-TRUE-F0S0}{ns}{30}
+\VthreeDef{VD-REAP-MEAN-TRUE-F0S0}{nt}{7}
+\endinput
