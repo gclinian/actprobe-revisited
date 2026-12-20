@@ -8,6 +8,8 @@
 | [`poster_v2_7d653bc.pdf`](poster_v2_7d653bc.pdf) | 第二階段結束時的海報（8 個區塊） |
 | [`report_v3_97d093f.pdf`](report_v3_97d093f.pdf) | 第三階段（v3）與其補充分析結束時的報告（22 頁），標題 *What Do Multimodal Robot Failure Detectors Actually Learn? Disentangling Task Priors, Scene Difficulty, and Visual Evidence* |
 | [`poster_v3_9c1b141.pdf`](poster_v3_9c1b141.pdf) | 第三階段（v3）結束時的海報（A0 一頁），標題同上 |
+| [`report_v4_174974c.pdf`](report_v4_174974c.pdf) | 第四階段（V4）定稿的報告（29 頁），標題 *What Does Vision Add Beyond Actions? Understanding Multimodal Failure Detection in Vision-Language-Action Models* |
+| [`poster_v4_174974c.pdf`](poster_v4_174974c.pdf) | 第四階段（V4）定稿的海報（A0 一頁），標題同上 |
 
 兩份 PDF 都是 commit `7d653bc` 的 `docs/report.pdf` 與 `docs/poster.pdf`。對應的 LaTeX 原始檔在同一個 commit 的 `docs/report/` 與 `docs/poster/`：
 
@@ -26,3 +28,10 @@ git show 9c1b141:docs/poster/poster.tex
 ```
 
 第四階段（V4）之後，`docs/report.pdf` 與 `docs/poster.pdf` 改用三段講法（為什麼要從同一起點重做、加入影像有沒有幫助、哪些因素可能限制影像的價值），標題改為 *What Does Vision Add Beyond Actions?*，並加入兩項探索性實驗 E1（同起點 Ranking）與 E2（外部方法 ReAP，改寫）。V3 的數字與判讀沒有更動。
+
+V4 定稿的兩份 PDF 是 commit `174974c` 的 `docs/report.pdf` 與 `docs/poster.pdf`（逐位元相同），在交件前的診斷與報告修訂（[`PLAN_1223_V4_DIAG.md`](../plan/PLAN_1223_V4_DIAG.md)）開始之前存下。對應的 LaTeX 原始檔：
+
+```
+git show 174974c:docs/report/main.tex
+git show 174974c:docs/poster/poster.tex
+```
