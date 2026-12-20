@@ -1,0 +1,91 @@
+{
+ "status": "post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 3), written after the V4 results were seen; described only, no reading",
+ "commit": "e1df1b9cb124140b433c1ace22e7a73925d947af",
+ "gpu": "NVIDIA GeForce RTX 3090",
+ "cuda_visible_devices": "1",
+ "torch": "2.10.0+cu128",
+ "models": {
+  "hybrid-perm-M7-c25-f0-s0-lr0.001_wd0.01": {
+   "cfg": "lr0.001_wd0.01",
+   "bitwise_equal": true,
+   "nan_pattern_equal": true,
+   "max_abs_diff": 0.0,
+   "n_episodes": 3000,
+   "gpu_of_fit": "NVIDIA GeForce RTX 3090",
+   "pt_sha256": "d6f62399151455337067e668d2f632c3e77270fcbf04eeaa1b4958b30c37b14d",
+   "npz_sha256": "2fc39c215933fde6697c8a941cca5659ce1c85c8a12d4aa62fa0d1510224d970"
+  },
+  "hybrid-perm-M7-c25-f3-s2-lr0.001_wd0.01": {
+   "cfg": "lr0.001_wd0.01",
+   "bitwise_equal": true,
+   "nan_pattern_equal": true,
+   "max_abs_diff": 0.0,
+   "n_episodes": 3000,
+   "gpu_of_fit": "NVIDIA GeForce RTX 3090",
+   "pt_sha256": "a1a1351935a3dd19f57d5a215a9a935e560df98f97dd1b09b59ddd97b5ac54a9",
+   "npz_sha256": "cae2f3ef4ad7a473bf0b098b368f33f04ee78923cc70b701e9d9871cb9df6d23"
+  },
+  "bce0-perm-M7-c25-f0-s0-lr0.0003_wd0.01": {
+   "cfg": "lr0.0003_wd0.01",
+   "bitwise_equal": true,
+   "nan_pattern_equal": true,
+   "max_abs_diff": 0.0,
+   "n_episodes": 3000,
+   "gpu_of_fit": "NVIDIA GeForce RTX 3090",
+   "pt_sha256": "34d61c8dfe220c649bfd266a1711e07dff5d86a2793e1200fc178210c80c30aa",
+   "npz_sha256": "9edd153d2c02cf9aa85981f5388d99499c9dc6fef00b8183bce78a2dc445a981"
+  },
+  "bce0-perm-M7-c25-f3-s2-lr0.001_wd0.01": {
+   "cfg": "lr0.001_wd0.01",
+   "bitwise_equal": true,
+   "nan_pattern_equal": true,
+   "max_abs_diff": 0.0,
+   "n_episodes": 3000,
+   "gpu_of_fit": "NVIDIA GeForce RTX 3090",
+   "pt_sha256": "e05caf6399fbd7d2bad2bf16fe3c2a780332eae92abdafa9bdabb84705261ec3",
+   "npz_sha256": "43da6bf535517efd6a79cbd9be6890102005788260b35a30d1f203ff90505a46"
+  },
+  "hybrid-perm-M4-c25-f0-s0-lr0.001_wd0.01": {
+   "cfg": "lr0.001_wd0.01",
+   "bitwise_equal": true,
+   "nan_pattern_equal": true,
+   "max_abs_diff": 0.0,
+   "n_episodes": 3000,
+   "gpu_of_fit": "NVIDIA GeForce RTX 3090",
+   "pt_sha256": "e4f2536c4f6a49f533b79a1d5bd3fb10f33bb59a012a373b2adc3276bfd7d003",
+   "npz_sha256": "c5c82df0b0150ef596c606967e15f06deaa0b6c443246bdd28d6a0df35658544"
+  },
+  "hybrid-perm-M4-c25-f3-s2-lr0.001_wd0.01": {
+   "cfg": "lr0.001_wd0.01",
+   "bitwise_equal": true,
+   "nan_pattern_equal": true,
+   "max_abs_diff": 0.0,
+   "n_episodes": 3000,
+   "gpu_of_fit": "NVIDIA GeForce RTX 3090",
+   "pt_sha256": "9d7aebf0877dee7c78cacfc717452b2457c246471f32e7357587e1f9ea73f262",
+   "npz_sha256": "3c0386c5b01951e66a29843a8ee8e9ea1c6fbcce5626b8af93749991f9d3aa8c"
+  },
+  "hybrid-true-M7-c25-f0-s0-lr0.001_wd0.0001": {
+   "cfg": "lr0.001_wd0.0001",
+   "bitwise_equal": true,
+   "nan_pattern_equal": true,
+   "max_abs_diff": 0.0,
+   "n_episodes": 3000,
+   "gpu_of_fit": "NVIDIA GeForce RTX 3090",
+   "pt_sha256": "ab45b9caf8489791b283d770952c2ac366a2faa77e1c3ef133fb649791d469bd",
+   "npz_sha256": "76faace3e4037a1de07e66916ec1f1e22d1445c181caedc1b774d8eb19f35ce8"
+  },
+  "hybrid-true-M7-c25-f3-s2-lr0.001_wd0.0001": {
+   "cfg": "lr0.001_wd0.0001",
+   "bitwise_equal": true,
+   "nan_pattern_equal": true,
+   "max_abs_diff": 0.0,
+   "n_episodes": 3000,
+   "gpu_of_fit": "NVIDIA GeForce RTX 3090",
+   "pt_sha256": "49ace3b95debb25f8e47368970179288ae84b905ffa9b55a6bb236feae4a8ded",
+   "npz_sha256": "0ffd362586498431fdf21097fb1ff6bd83a4c2f51439fc3779700146c3bd2e69"
+  }
+ },
+ "n_models": 8,
+ "all_bitwise_equal": true
+}
