@@ -5,7 +5,7 @@
 
 第四階段（V4，12/19 起，訓練目標與模型架構的兩項追加實驗）：計畫 [`../plan/PLAN_1223_V4.md`](../plan/PLAN_1223_V4.md)。
 
-最後更新：2026-12-20 01:00
+最後更新：2026-12-20 17:04
 
 | 編號 | 工作 | 狀態 | 結果文件 |
 |---|---|---|---|
@@ -40,6 +40,13 @@
 | Z2 | E2：外部方法（ReAP 限時試跑；不可行則做備案 Gated Fusion） | 完成，獨立查核通過。依計畫第 4.2 節選定 ReAP（官方程式的改寫，5 折 × 3 個 seed）；ReAP − M4 = +1.6 [−2.6, +5.6]，無法區分；ReAP − M7 = +4.7 [+0.3, +9.2]，高於 0；只能比較整套方法，差額不能歸因於影像或任何單一因素。備案沒有做。外洩檢查（只作描述）低於 50，事後的 episode 長度描述沒有支持也沒有排除那個解釋，原因未知 | [`exp2.md`](../experiments/11_final_v4/exp2.md)、[`external_method.md`](../experiments/11_final_v4/external_method.md)、`audit/results/final_1223_v4/e2/` |
 | Z3 | V4 整合：正式結果表、主圖、繁中摘要 | 完成。正式結果表 62 個 id；主圖 `fig_v4_e1` 與報告附錄 J 的 `fig_v4_added`；繁中摘要列出已完成、暫不判定、只作描述與未完成的項目（摘要中的 96 個數字以程式與正式結果表比對，全部相同） | [`summary.md`](../../audit/results/final_1223_v4/summary.md)、[`v4_table.csv`](../../audit/results/final_1223_v4/v4_table.csv)、`audit/results/final_1223_v4/figures/` |
 | Z4 | 報告與海報依 V4 的三段講法更新 | 完成。報告 29 頁、正文到第 7 頁；海報 A0 一頁；草稿經兩輪查核（數字與規則、讀法與比例、版面）後取代 `main.tex` 與 `poster.tex`；V3 的 PDF 存在 `docs/archive/`。換版之後的總檢查 [`v4_final.md`](../experiments/05_audit/v4_final.md) 第 1 輪找到 1 個 major（頂層 README 的措辭）、2 個 minor、2 個 nit，修正後第 2 輪通過（見 `summary.md`「查核後的修正」與筆記第 10 節）；三段的比例只算正文時 Stage 3 比 Stage 2 長，由組員決定是否接受 | [`docs/report.pdf`](../report.pdf)、[`docs/poster.pdf`](../poster.pdf)、[`docs/archive/`](../archive/README.md) |
+| D0 | V4 交件前的診斷（事後、探索性）：計畫與執行前設定 | 完成（早於任何新數字）。原 V4 的判定不因診斷而改變 | [`PLAN_1223_V4_DIAG.md`](../plan/PLAN_1223_V4_DIAG.md)、[`prereg.md`](../../audit/results/final_1223_v4/diagnostics/prereg.md) |
+| D1 | Visual Swap 的配對分解（核對組內補充文件第 2 節） | 完成，獨立查核通過。A +22.6、B +11.0、C +9.3；B − A = −11.6 [−18.6, −5.7]；C − B = −1.7 [−4.3, +0.6]；改用正式的重抽結論相同。組員的人工核對仍未做 | [`swap.md`](../experiments/12_v4_diagnostics/swap.md)、[`swap_decomposition.csv`](../../audit/results/final_1223_v4/diagnostics/swap_decomposition.csv) |
+| D2 | E1 的評分聚合（max、last、mean、last5；沿用既有模型） | 完成，獨立查核通過。只有原本那一組置換，只作描述；是否「對聚合方式敏感」等 D3 才依事先寫定的規則判斷 | [`aggregation.md`](../experiments/12_v4_diagnostics/aggregation.md)、[`aggregation.csv`](../../audit/results/final_1223_v4/diagnostics/aggregation.csv) |
+| D3 | E1 的置換標籤重複（N = 50，固定設定） | **執行中**。r = 0 與 E1 的 240 個模型逐位元相同；N 依量到的成本鎖定為 50；評估程式已寫好，訓練結束後只跑一次 | [`permutations.md`](../experiments/12_v4_diagnostics/permutations.md) |
+| D4 | 未訓練模型的參考值（計畫第 4.7 節） | 完成，獨立查核通過。只作描述；不能說明 I 的偏移 | [`init_reference.md`](../experiments/12_v4_diagnostics/init_reference.md)、[`init_reference.csv`](../../audit/results/final_1223_v4/diagnostics/init_reference.csv) |
+| D5 | ReAP 的必要驗證（程式檢查、max 與 last；seed 0 其餘四折的置換） | 程式檢查與聚合完成（尚未獨立查核）；其餘四折的置換標籤訓練**執行中** | [`reap.md`](../experiments/12_v4_diagnostics/reap.md)、`audit/results/final_1223_v4/diagnostics/reap/` |
+| D6 | 報告修訂（摘要、控制狀態、未通過結果的附錄表、事後診斷的附錄 K） | 第一輪完成，兩份查核後修正，第 2 輪通過（32 頁，正文到第 7 頁）。D3、D5 的結果與海報在第二輪加入。V4 定稿的 PDF 存在 `docs/archive/` | [`docs/report.pdf`](../report.pdf)、[`v4d_report_text.md`](../experiments/05_audit/v4d_report_text.md)、[`v4d_report_numbers.md`](../experiments/05_audit/v4d_report_numbers.md) |
 
 ## 紀錄
 
@@ -263,3 +270,8 @@
   - nit：海報 Status and limits 的寫法改成「plan of 19 Dec 2026 and its dated additions, before any of their test numbers」，與報告一致；海報重建，只有這個區塊改變。
   - nit（`v4_report_numbers.py --check` 把註解中的呼叫算進去）：不成立。`main.tex` 的註解行裡沒有 V4 巨集呼叫；查核者的程式在每行第一個 `%` 截斷，連跳脫的 `\%`（「95\,\%」）也截掉，所以少算了 9 個呼叫、6 個 id。120 個呼叫、62 個 id 是對的，程式不改。
 - 2026-12-20 01:00：**換版之後的總檢查第 2 輪通過**（[`v4_final.md`](../experiments/05_audit/v4_final.md) 第 10 節，查核對象 commit `4613e5d`）：沒有 blocker 或 major。`docs/experiments/README.md` 與 `11_final_v4/README.md` 中這份筆記的結果已更新為「第 2 輪通過」。第四階段由 agent 負責的工作到此完成；留給組員的事項見上一則紀錄與 [`summary.md`](../../audit/results/final_1223_v4/summary.md) 第 6 節（三項人工核對、三段比例是否接受、排練與交件）。
+- 2026-12-20 17:04：**V4 交件前的診斷（事後、探索性）進行中。** 依組內 2026-12-20 的補充文件，計畫寫在 [`PLAN_1223_V4_DIAG.md`](../plan/PLAN_1223_V4_DIAG.md)（早於任何新數字）。原 V4 的判定（G(Hybrid)、I、Δ7 暫不判定）不因診斷而改變。
+  - 已完成並通過獨立查核：Visual Swap 的配對分解、E1 的評分聚合、未訓練模型的參考值；報告第一輪修訂（摘要、控制狀態、附錄的未通過結果總表、附錄 K）。
+  - 執行中：E1 的置換標籤重複 50 次（server B 的 RTX 3090 index 1，預計今晚完成，期限 12/21 08:00）；ReAP seed 0 其餘四折的置換標籤訓練（server A、D）。兩者在訓練結束前都不評估任何 test 數字。
+  - 尚未做：上述兩項的評估與查核、報告第二輪、海報、一頁摘要 `diagnostics/summary.md`、各索引。
+  - 留給組員：配對分解表的人工核對（補充文件要求另一位組員獨立核對一次）；先前的三項人工核對仍然有效。
