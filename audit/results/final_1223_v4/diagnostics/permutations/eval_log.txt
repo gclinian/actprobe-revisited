@@ -1,0 +1,2 @@
+2026-12-20 23:39:24 (Taipei)	final-start	commit eb960060d48c2ff0892468c02babf839699b7284; rerun_reason: -; earlier runs 0
+2026-12-20 23:40:44 (Taipei)	final-end	ok; k = 50; 79.3 s

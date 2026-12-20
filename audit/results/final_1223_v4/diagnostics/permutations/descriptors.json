@@ -1,0 +1,49 @@
+{
+ "status": "post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md sections 4.3-4.6, 4.7), written after the V4 results were seen; described only; no V4 reading changes (G(Hybrid), I, Delta7 stay not judged)",
+ "k": 50,
+ "note_k": "k > 10",
+ "偏移重現": {
+  "holds": false,
+  "rule": "max 聚合的 I：k 個 replicate 中至少 80% 的 I < 0",
+  "n_I_negative": 37,
+  "k": 50,
+  "share_I_negative": 0.74,
+  "threshold": 0.8
+ },
+ "原單次結果在尾端": {
+  "holds": false,
+  "rule": "比原本 r = 0 的 I 小的 replicate 少於 5%，且「偏移重現」不成立",
+  "r0_I_value": -0.07014314928425358,
+  "n_below_r0": 5,
+  "share_below_r0": 0.1,
+  "threshold": 0.05,
+  "shift_reproduced": false,
+  "n_below_plan_value_minus_0_070": 5,
+  "holds_with_plan_value_minus_0_070": false,
+  "tail_probability_estimated": true
+ },
+ "控制不穩": {
+  "holds": true,
+  "rule": "I 的跨 replicate 標準差（ddof 1）>= 各 replicate 場景重抽標準誤的中位數",
+  "sd_I_across_replicates": 0.03323486503064756,
+  "median_boot_se_I": 0.02763765806741291
+ },
+ "聚合方式": {
+  "outcome": "只列表",
+  "share_I_negative": {
+   "max": 0.74,
+   "last": 0.64,
+   "mean": 0.7,
+   "last5": 0.68
+  },
+  "reaches_80_percent": {
+   "max": false,
+   "last": false,
+   "mean": false,
+   "last5": false
+  },
+  "rule": "max 達 80% 而其他三種都未達：結果對聚合方式敏感；四種都達 80%：各種聚合都有偏移（接著檢查配對池、選模與長度遮罩，第 4.6 節）；其他情形只列表",
+  "follow_up_section_4_6": false
+ },
+ "V4_readings": "unchanged: G(Hybrid), I, Delta7 stay not judged (暫不判定) whatever these descriptors say"
+}
