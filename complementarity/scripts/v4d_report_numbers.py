@@ -10,13 +10,21 @@ message, so a later table with the same pattern is added by listing one more ent
     audit/results/final_1223_v4/diagnostics/swap_decomposition.csv   ids VD-SWAP-...   (section 2)
     audit/results/final_1223_v4/diagnostics/aggregation.csv          ids VD-AGG-...    (section 3)
     audit/results/final_1223_v4/diagnostics/reap/aggregation.csv     ids VD-REAP-...   (section 5.2)
-    audit/results/final_1223_v4/diagnostics/reap/perm_folds.csv      ids VD-REAP-53-... (section 5.3; later)
-    audit/results/final_1223_v4/diagnostics/permutations.csv         ids VD-PERM-...   (section 4; later)
-    audit/results/final_1223_v4/diagnostics/permutations_summary.csv ids VD-PERM-...   (section 4.5; later)
-    audit/results/final_1223_v4/diagnostics/init_reference.csv       ids VD-INIT-...   (section 4.7; later)
+    audit/results/final_1223_v4/diagnostics/reap/perm_folds.csv      ids VD-REAP-53-... (section 5.3)
+    audit/results/final_1223_v4/diagnostics/permutations/summary_macros.csv  ids VD-PERM-... (sections 4.4-4.5, 4.7;
+        summaries over the replicates r = 1..k, written by complementarity/scripts/v4_diag_perm_summary.py from the
+        tables of v4_diag_perm_eval.py --final; the id list is in that script's docstring)
+    audit/results/final_1223_v4/diagnostics/init_reference.csv       ids VD-INIT-...   (section 4.7)
+(The entries "permutations.csv" and "permutations_summary.csv" of the first version were guesses made before the
+evaluation existed: permutations.csv has one row per replicate and no id column, and its per-replicate values are
+not macros; they go into the table file below.)
 Outputs (byte-identical):
     docs/report/v4d_numbers.tex, docs/poster/v4d_numbers.tex
     (input after v3_numbers.tex, e.g. right after \\input{v4_numbers}; it stops the build otherwise)
+    docs/report/v4d_perm_table.tex: a tabular of the replicates r = 0..k from permutations.csv (r = 0 first, apart):
+    I under max with its 95% scene-bootstrap interval, G(Hybrid), G(lambda = 0), Hybrid - lambda = 0 for M4 and M7
+    (max), conditions (a)-(d) of the original control (max; Y = holds), and I under last, mean, last5. Points, rounded
+    once with the same functions; \\input it inside a table environment (booktabs).
 
 Ids, as they are in the tables (each table's id column), plus derived ids:
     <id>-OFF     a second interval definition of the same row (swap_decomposition.csv: lo95_official/hi95_official,
@@ -46,7 +54,8 @@ The V4 readings do not change: G(Hybrid), I and Delta7 stay not judged.
 on a second code path (positional csv.reader, '%.nf' formatting, its own unit and column tables) and compared;
 (3) every printed v / lo / hi of a level or difference equals value_pts / lo_pts / hi_pts where the table has them;
 (4) no id collides with an id of v3_numbers.tex, v3_progress_numbers.tex or v4_numbers.tex; (5) every VD- id that
-docs/report/main.tex or docs/poster/poster.tex uses with a field is defined.
+docs/report/main.tex or docs/poster/poster.tex uses with a field is defined; (6) docs/report/v4d_perm_table.tex is
+current and every cell equals its '%.1f' re-derivation (second code path), when permutations.csv exists.
 Python standard library only; deterministic.
 """
 import csv
@@ -70,7 +79,9 @@ USERS = ["docs/report/main.tex", "docs/poster/poster.tex"]
 PREFIX = "VD-"
 
 UNIT = {"AUROC (0-1)": "level", "difference in AUROC (0-1)": "diff",
-        "difference of differences in AUROC (0-1)": "diff", "share (0-1)": "share", "count": "count"}
+        "difference of differences in AUROC (0-1)": "diff", "share (0-1)": "share", "count": "count",
+        # SD and bootstrap SE across replicates (summary_macros.csv): points, 1 decimal, no sign (format of a level)
+        "spread in AUROC (0-1)": "level"}
 
 # One entry per table. path: relative to the repo; prefix: every id must start with it; unit: used when the table
 # has no unit column; alt: extra interval columns -> (lo col, hi col, id suffix, comment); seeds: per-seed value
@@ -91,10 +102,8 @@ SOURCES = [
          counts_extra={}, note_cols=["status"],
          quantity=("same-scene AUROC of ReAP, training seed 0, {labels} labels, fold {fold}, pairs of the 815 whose "
                    "scene is in test fold {fold} (max over calls 0..24; {source})")),
-    dict(path=D + "permutations.csv", prefix="VD-PERM-", unit=None, alt=[],
-         seeds={"seed0": "-S0", "seed1": "-S1", "seed2": "-S2"}, counts_extra={}, note_cols=["status", "note"]),
-    dict(path=D + "permutations_summary.csv", prefix="VD-PERM-", unit=None, alt=[],
-         seeds={"seed0": "-S0", "seed1": "-S1", "seed2": "-S2"}, counts_extra={}, note_cols=["status", "note"]),
+    dict(path=D + "permutations/summary_macros.csv", prefix="VD-PERM-", unit=None, alt=[], seeds={},
+         counts_extra={}, note_cols=["status", "note"]),
     dict(path=D + "init_reference.csv", prefix="VD-INIT-", unit=None, alt=[],
          seeds={"seed0": "-S0", "seed1": "-S1", "seed2": "-S2"}, counts_extra={}, note_cols=["status", "note"]),
 ]
@@ -227,6 +236,51 @@ def old_ids() -> set:
     return ids
 
 
+# ------------------------------------------------------------------------------------------------ replicate table
+PERM_CSV = D + "permutations.csv"
+PERM_TABLE = "docs/report/v4d_perm_table.tex"
+PERM_COND = ["max_cond_a", "max_cond_b_G_hybrid_contains_0", "max_cond_c_I_contains_0",
+             "max_cond_d_M4_hyb_minus_bce_contains_0", "max_cond_d_M7_hyb_minus_bce_contains_0"]
+
+
+def perm_cells(r: dict, form) -> list:
+    """Cells of one replicate row; form(kind, raw) formats a value ('diff' only here)."""
+    yn = {"True": "Y", "False": "N"}
+    c = [yn[r[x]] for x in PERM_COND]
+    return [r["r"], f"{form('diff', r['max_I_value'])} [{form('diff', r['max_I_lo95'])}, "
+                    f"{form('diff', r['max_I_hi95'])}]",
+            form("diff", r["max_G-HYB_value"]), form("diff", r["max_G-BCE_value"]), form("diff", r["max_D4_value"]),
+            form("diff", r["max_D7_value"]), c[0], c[1], c[2], f"{c[3]}/{c[4]}",
+            form("diff", r["last_I_value"]), form("diff", r["mean_I_value"]), form("diff", r["last5_I_value"])]
+
+
+def perm_table(form=base.fmt) -> str:
+    """docs/report/v4d_perm_table.tex from permutations.csv (None while the table does not exist)."""
+    if not (REPO / PERM_CSV).exists():
+        return None
+    rows = sorted(base.read_csv(PERM_CSV), key=lambda r: int(r["r"]))
+    assert int(rows[0]["r"]) == 0 and [int(r["r"]) for r in rows[1:]] == list(range(1, len(rows)))
+    k = len(rows) - 1
+    head = (f"% v4d_perm_table.tex -- MACHINE-WRITTEN by complementarity/scripts/v4d_report_numbers.py from {PERM_CSV}\n"
+            f"% (sha256 {sha(PERM_CSV)}); do not edit by hand. POST HOC, EXPLORATORY (PLAN_1223_V4_DIAG.md section 4.4):\n"
+            "% one row per label-permutation replicate; r = 0 is the original E1 permutation, listed apart. Points\n"
+            "% (AUROC x 100), rounded once from the unrounded value; [ ] = 95% scene-bootstrap interval of that replicate\n"
+            "% (not the distribution over replicates). (a)-(d): conditions of the original control (PLAN_1223_V4.md\n"
+            "% section 3.5) on the max intervals of that replicate, Y = holds, N = does not; (d) for M4/M7. Described\n"
+            "% only: no reading; the V4 readings (G(Hybrid), I, Delta7 not judged) do not change.\n")
+    lines = [head, "\\begin{tabular}{rlrrrrcccclll}\n", "\\toprule\n",
+             "& \\multicolumn{9}{c}{max (original metric)} & \\multicolumn{3}{c}{$I$ under} \\\\\n",
+             "\\cmidrule(lr){2-10}\\cmidrule(lr){11-13}\n",
+             "$r$ & $I$ [95\\% CI] & $G$(Hyb.) & $G(\\lambda{=}0)$ & $\\Delta_4$ & $\\Delta_7$ & (a) & (b) & (c) & (d) "
+             "& last & mean & last5 \\\\\n", "\\midrule\n"]
+    for r in rows:
+        lines.append(" & ".join(perm_cells(r, form)) + " \\\\\n")
+        if r["r"] == "0":
+            lines.append(f"\\midrule\n\\multicolumn{{13}}{{l}}{{replicates $r = 1..{k}$}} \\\\\n")
+    lines.append("\\bottomrule\n\\end{tabular}\n")
+    return "".join(lines)
+
+
 # ------------------------------------------------------------------------------------------------ --check
 # Second code path: its own description of the tables (not SOURCES), positional csv.reader, '%.nf' formatting.
 IND = {  # path -> (default unit letter or None, [(lo col, hi col, suffix)], [(seed col, suffix)], [(col, suffix)])
@@ -234,12 +288,11 @@ IND = {  # path -> (default unit letter or None, [(lo col, hi col, suffix)], [(s
     D + "aggregation.csv": (None, [], [("seed0", "-S0"), ("seed1", "-S1"), ("seed2", "-S2")], []),
     D + "reap/aggregation.csv": (None, [], [], []),
     D + "reap/perm_folds.csv": ("L", [], [], []),
-    D + "permutations.csv": (None, [], [("seed0", "-S0"), ("seed1", "-S1"), ("seed2", "-S2")], []),
-    D + "permutations_summary.csv": (None, [], [("seed0", "-S0"), ("seed1", "-S1"), ("seed2", "-S2")], []),
+    D + "permutations/summary_macros.csv": (None, [], [], []),
     D + "init_reference.csv": (None, [], [("seed0", "-S0"), ("seed1", "-S1"), ("seed2", "-S2")], []),
 }
 IND_UNITS = {"AUROC (0-1)": "L", "difference in AUROC (0-1)": "D", "difference of differences in AUROC (0-1)": "D",
-             "share (0-1)": "S", "count": "C"}
+             "share (0-1)": "S", "count": "C", "spread in AUROC (0-1)": "L"}
 
 
 def independent() -> dict:
@@ -365,11 +418,24 @@ def check() -> int:
         assert not missing, f"{u} uses undefined VD- fields: {missing[:10]}"
         msg.append(f"{u}: {len(used)} VD- calls on {len({i for _, i in used})} ids, all defined, "
                    f"inputs v4d_numbers: {chr(92) + 'input{v4d_numbers}' in txt}")
+    # (6) the replicate table: current, and every cell equal on the second code path ('%.1f' formatting)
+    tab = perm_table()
+    tmsg = "replicate table: permutations.csv not there yet"
+    if tab is not None:
+        assert (REPO / PERM_TABLE).read_text(encoding="utf-8") == tab, f"{PERM_TABLE} is stale; regenerate"
+
+        def form2(kind, raw):
+            assert kind == "diff"
+            x = 100 * float(raw)
+            body = "%.1f" % abs(x)
+            return "$" + (body if x == 0 else ("-" if x < 0 else "+") + body) + "$"
+        assert perm_table(form2) == tab, "replicate table differs on the second code path"
+        tmsg = f"{PERM_TABLE} current and equal on the second code path ({tab.count(chr(10))} lines)"
     srcs = [s["path"] for s in present()]
     print(f"--check: {len(got)} macros for {len(new_ids)} ids from {len(srcs)} tables re-derived on a second code "
           f"path, all equal; both files current and byte-identical; {npts} printed values of {nrows} "
           f"level/difference rows with *_pts columns equal value_pts/lo_pts/hi_pts; no id shared with "
-          f"{', '.join(OLD)} ({len(old)} ids); " + "; ".join(msg))
+          f"{', '.join(OLD)} ({len(old)} ids); " + "; ".join(msg) + "; " + tmsg)
     return 0
 
 
@@ -382,6 +448,10 @@ def main(argv) -> int:
     assert not coll, f"ids defined in both files: {coll[:10]}"
     for p in OUTS:
         (REPO / p).write_text(txt, encoding="utf-8")
+    tab = perm_table()
+    if tab is not None:
+        (REPO / PERM_TABLE).write_text(tab, encoding="utf-8")
+        print(f"wrote {PERM_TABLE}")
     npts, nrows = pts_agree(v4.defined(txt))
     print(f"wrote {' and '.join(OUTS)}: {len(ms)} macros for {len({m[0] for m in ms})} ids; {npts} printed values "
           f"of {nrows} level/difference rows equal value_pts/lo_pts/hi_pts")
