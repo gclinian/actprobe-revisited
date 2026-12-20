@@ -4,7 +4,7 @@
 
 - **事後（post hoc）的探索性分析。** 重複置換是在看過 V4 的結果（置換標籤下 I = −7.0）之後才提出的診斷。計畫寫在 [`PLAN_1223_V4_DIAG.md`](../../plan/PLAN_1223_V4_DIAG.md) 第 4 節（commit `a829862`，早於本節任何新數字），執行前的設定在 [`prereg.md`](../../../audit/results/final_1223_v4/diagnostics/prereg.md)。
 - **原 V4 的判定不變。** G(Hybrid)、I、Δ7 仍「暫不判定」，不論本節的結果如何。不拿真實標籤的 I 減去置換標籤的 I 當作校正，也不挑最接近 0 的聚合方式取代原指標。
-- 本文件目前只有設定、r = 0 的重現、成本 T 與標籤、配對池的檢查。**r ≥ 1 的 replicate 尚未執行，結果一節是「尚未執行」。** 這裡沒有計算任何模型的 test 數字。
+- 本文件目前只有設定、r = 0 的重現、成本 T 與標籤、配對池的檢查。**r = 1..50 已於 2026-12-20 16:08 啟動（第 3.1 節），訓練中，尚未評估；結果一節是「尚未執行」。** 這裡沒有計算任何模型的 test 數字。
 - 寫定時間：2026-12-20 16:01（台北時間）。
 
 ## 1. replicate 的定義
@@ -37,6 +37,15 @@
 - 與 E1 存檔的 240 個 perm 模型逐一比較：240 個都存在，`percall` 逐位元相同（含 NaN 的位置），最大絕對差 0.0；`part`、`keys_sha`、`val_loss`、`best_epoch`、`epochs_run`、每個 epoch 的 loss（`history`）、`val_rank_history`、`y_fit_sha`、`sched_sha1`、`seed_int`、`init_sha1`、lr、wd、λ 都相同。**240 / 240 通過。**
 - 依計畫第 4.2 節的表：50 × T = 22,386 秒 ≈ 6.2 小時 ≤ 8 小時。次數 N 由計畫第 8 節的紀錄鎖定，不在本文件決定。
 - 結果檔：[`permutations/r0_check.json`](../../../audit/results/final_1223_v4/diagnostics/permutations/r0_check.json)。這一步只比較陣列，沒有計算任何 AUROC 或配對值。
+
+### 3.1 鎖定 N 與啟動 r = 1..50（計畫第 4.2 節第 2 步、第 4.3 節）
+
+- 2026-12-20 16:07 在計畫第 8 節寫入 N = 50（50 × T ≤ 8 小時，表的第一列），commit `509775c`；當時 r = 1 為 0/240，沒有任何 r ≥ 1 的模型。同一行事先定義第 4.3 節的 k：只計入 240 個模型都在期限 2026-12-21 08:00 之前寫完（meta 的 `written_at`）的 replicate；在期限前開始、期限後才完成的 replicate 不計入 k，另列。
+- 2026-12-20 16:08 再列一次四台 server 的 GPU 使用情況，server B 的 index 1 為 0 MiB（index 0 是排除的那張，未使用）。
+- 2026-12-20 16:08:23（台北時間）在 server B 的 tmux session `v4d_perm` 啟動 driver：replicate 1..50，期限 2026-12-21 08:00，`CUDA_DEVICE_ORDER=PCI_BUS_ID`、`CUDA_VISIBLE_DEVICES=1`，程式版本 `509775c`（執行程式與 driver 自 `22fc709` 起未改）。r = 1 於 16:08:26 開始。
+- 啟動後約 1.5 分鐘確認：`nvidia-smi` 顯示 4 個 worker 都在 index 1 的 bus 上（各約 1.1 GB），index 0 是 0 MiB；4 個 worker 的環境都是 `CUDA_DEVICE_ORDER=PCI_BUS_ID`、`CUDA_VISIBLE_DEVICES=1`；r = 1 已寫出 43/240 個模型，紀錄檔有逐個模型的訓練紀錄。這裡只看了進度，沒有評估任何 test 數字。
+- 預計完成：啟動時間 + 50 × T ≈ 2026-12-20 22:21（台北時間）。T 是在 server B 的 CPU 負載約 18 時量的，實際時間可能不同。
+- 結束時 driver 寫 `$COMP_WORK/v4/diag/perm/DONE`（完成的 replicate 與結束原因）。
 
 ## 4. 標籤與配對池的檢查（計畫第 4.6 節，CPU）
 
@@ -95,4 +104,4 @@ BCE 的遮罩（`rq3_train.DevData.inputs`）：每筆 episode 只有前 L = min
 
 ## 5. 結果
 
-尚未執行。r ≥ 1 的 replicate 在次數 N 寫進計畫第 8 節之後才啟動；評估在訓練結束（或期限）之後只跑一次。
+尚未執行。N = 50 已在啟動前寫進計畫第 8 節；r = 1..50 正在訓練（第 3.1 節）。評估在訓練結束（或期限）之後只跑一次。
