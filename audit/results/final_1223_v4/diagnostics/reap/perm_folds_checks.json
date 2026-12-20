@@ -1,0 +1,52 @@
+{
+ "status": "post hoc, exploratory (PLAN_1223_V4_DIAG.md section 5.3); described only",
+ "code_commit": "3209419263a9f89360b4c1d38ab5f4d4a731ad3c",
+ "per_call_files": {
+  "f0": {
+   "perm": "37a9dd2635d5b6792316da4633c348d68fdd289e91d0d45bfd5dbe472b4cc8c4",
+   "true": "40435a3d73b7a4446ddc44dc708174dc77ff910e1e1827cd73fcef166fd4b31d"
+  },
+  "f1": {
+   "perm": "c144c02d77480d2a2f7ccdd79b4a9e920be84d23fdf40caa55a7c201d0111996",
+   "true": "a58ca473cf92546b2bbe092fe49ef3ddc88cac35b121da5fe28768288b5b9868"
+  },
+  "f2": {
+   "perm": "076bf069b96dc1e22e1031301c08c3afc83b7a1677dc2109f1fe3687a8db4ed4",
+   "true": "d904474469e2474cbe4e9706570a905cfe2fc3602c36a39da79d15523873cd22"
+  },
+  "f3": {
+   "perm": "d98750a7e5387255136e98f3447683b27ffe00d7acfaf75cb6ac8080a476b80b",
+   "true": "31959b18aeab2726861af768811bc85d45320bdf262a687b6ea0a88ab62d11ad"
+  },
+  "f4": {
+   "perm": "5fb24415cfe72e8fb7a773767107b7526fac13f1cea0e39d92af4f2af178f7a4",
+   "true": "79fe804354e9256f7d32a0fe2c9fec2c231745552352a733f36d0637d60c4921"
+  }
+ },
+ "fold0_reproduces_table_e2": {
+  "V4-E2-PERM-F0S0": {
+   "value": 0.3,
+   "lo95": 0.1652153968887116,
+   "hi95": 0.4337554406106099,
+   "table_value": 0.3,
+   "table_lo95": 0.1652153968887116,
+   "table_hi95": 0.4337554406106099,
+   "max_abs_diff": 0.0
+  },
+  "V4-E2-TRUE-F0S0": {
+   "value": 0.7058823529411765,
+   "lo95": 0.5555555555555556,
+   "hi95": 0.8333333333333334,
+   "table_value": 0.7058823529411765,
+   "table_lo95": 0.5555555555555556,
+   "table_hi95": 0.8333333333333334,
+   "max_abs_diff": 0.0
+  }
+ },
+ "fold0_profile_vs_percall_profile_csv": {
+  "rows_matched": 100,
+  "rows_old": 100,
+  "max_abs_diff_mean_score": 4.986445919508142e-07,
+  "note": "percall_profile.csv is written with 6 significant digits"
+ }
+}

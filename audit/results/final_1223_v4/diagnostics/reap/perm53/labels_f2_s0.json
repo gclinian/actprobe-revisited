@@ -1,0 +1,168 @@
+{
+ "fold": 2,
+ "seed": 0,
+ "labels": "within-task permutation, train and validation separately, default_rng([20261220, fold, seed]) (comp.v4_train.fit_labels_v4)",
+ "train": [
+  {
+   "task": 0,
+   "episodes": 192,
+   "failures_true": 19,
+   "failures_perm": 19,
+   "changed": 34
+  },
+  {
+   "task": 1,
+   "episodes": 192,
+   "failures_true": 9,
+   "failures_perm": 9,
+   "changed": 18
+  },
+  {
+   "task": 2,
+   "episodes": 192,
+   "failures_true": 68,
+   "failures_perm": 68,
+   "changed": 90
+  },
+  {
+   "task": 3,
+   "episodes": 192,
+   "failures_true": 108,
+   "failures_perm": 108,
+   "changed": 84
+  },
+  {
+   "task": 4,
+   "episodes": 192,
+   "failures_true": 59,
+   "failures_perm": 59,
+   "changed": 82
+  },
+  {
+   "task": 5,
+   "episodes": 192,
+   "failures_true": 129,
+   "failures_perm": 129,
+   "changed": 82
+  },
+  {
+   "task": 6,
+   "episodes": 192,
+   "failures_true": 30,
+   "failures_perm": 30,
+   "changed": 50
+  },
+  {
+   "task": 7,
+   "episodes": 192,
+   "failures_true": 102,
+   "failures_perm": 102,
+   "changed": 86
+  },
+  {
+   "task": 8,
+   "episodes": 192,
+   "failures_true": 105,
+   "failures_perm": 105,
+   "changed": 88
+  },
+  {
+   "task": 9,
+   "episodes": 192,
+   "failures_true": 14,
+   "failures_perm": 14,
+   "changed": 28
+  }
+ ],
+ "validation_scenes": [
+  {
+   "task": 0,
+   "episodes": 48,
+   "failures_true": 2,
+   "failures_perm": 2,
+   "changed": 4
+  },
+  {
+   "task": 1,
+   "episodes": 48,
+   "failures_true": 0,
+   "failures_perm": 0,
+   "changed": 0
+  },
+  {
+   "task": 2,
+   "episodes": 48,
+   "failures_true": 9,
+   "failures_perm": 9,
+   "changed": 12
+  },
+  {
+   "task": 3,
+   "episodes": 48,
+   "failures_true": 21,
+   "failures_perm": 21,
+   "changed": 28
+  },
+  {
+   "task": 4,
+   "episodes": 48,
+   "failures_true": 23,
+   "failures_perm": 23,
+   "changed": 26
+  },
+  {
+   "task": 5,
+   "episodes": 48,
+   "failures_true": 21,
+   "failures_perm": 21,
+   "changed": 20
+  },
+  {
+   "task": 6,
+   "episodes": 48,
+   "failures_true": 7,
+   "failures_perm": 7,
+   "changed": 14
+  },
+  {
+   "task": 7,
+   "episodes": 48,
+   "failures_true": 13,
+   "failures_perm": 13,
+   "changed": 16
+  },
+  {
+   "task": 8,
+   "episodes": 48,
+   "failures_true": 29,
+   "failures_perm": 29,
+   "changed": 24
+  },
+  {
+   "task": 9,
+   "episodes": 48,
+   "failures_true": 10,
+   "failures_perm": 10,
+   "changed": 18
+  }
+ ],
+ "reap_train": {
+  "episodes": 1920,
+  "calls": 45781,
+  "failures_perm": 643,
+  "failures_true": 643
+ },
+ "reap_calibration": {
+  "episodes": 173,
+  "calls": 4106,
+  "failures_perm": 0,
+  "failures_true": 46
+ },
+ "reap_validation": {
+  "episodes": 240,
+  "calls": 5751,
+  "failures_perm": 68,
+  "failures_true": 61
+ },
+ "test_rows_relabelled": 0
+}

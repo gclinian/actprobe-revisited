@@ -1,0 +1,4 @@
+{"fold": 2, "seed": 0, "labels": "perm", "started": "2026-12-20 16:20:12 +0800", "cuda_visible_devices": "0", "detector_wall_seconds": 3043.0113208293915, "predictor_wall_seconds": 415.0607051849365, "finished": "2026-12-20 17:17:50 +0800"}
+{"fold": 1, "seed": 0, "labels": "perm", "started": "2026-12-20 16:20:12 +0800", "cuda_visible_devices": "0", "detector_wall_seconds": 4337.213278770447, "predictor_wall_seconds": 496.169554233551, "finished": "2026-12-20 17:40:46 +0800"}
+{"fold": 4, "seed": 0, "labels": "perm", "started": "2026-12-20 17:17:51 +0800", "cuda_visible_devices": "0", "detector_wall_seconds": 3002.0568511486053, "predictor_wall_seconds": 684.0568027496338, "finished": "2026-12-20 18:19:18 +0800"}
+{"fold": 3, "seed": 0, "labels": "perm", "started": "2026-12-20 17:40:47 +0800", "cuda_visible_devices": "0", "detector_wall_seconds": 4285.304065465927, "predictor_wall_seconds": 500.2284734249115, "finished": "2026-12-20 19:00:33 +0800"}

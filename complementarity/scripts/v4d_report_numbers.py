@@ -88,7 +88,9 @@ SOURCES = [
          note_cols=["status"]),
     # Tables that do not exist yet (skipped with a message until they do); same pattern.
     dict(path=D + "reap/perm_folds.csv", prefix="VD-REAP-53-", unit="AUROC (0-1)", alt=[], seeds={},
-         counts_extra={}, note_cols=["status"]),
+         counts_extra={}, note_cols=["status"],
+         quantity=("same-scene AUROC of ReAP, training seed 0, {labels} labels, fold {fold}, pairs of the 815 whose "
+                   "scene is in test fold {fold} (max over calls 0..24; {source})")),
     dict(path=D + "permutations.csv", prefix="VD-PERM-", unit=None, alt=[],
          seeds={"seed0": "-S0", "seed1": "-S1", "seed2": "-S2"}, counts_extra={}, note_cols=["status", "note"]),
     dict(path=D + "permutations_summary.csv", prefix="VD-PERM-", unit=None, alt=[],
@@ -133,7 +135,8 @@ def entries() -> list:
             kind = UNIT[unit]
             rd = r.get("reading") or "no reading"
             notes = "; ".join(r[c] for c in s["note_cols"] if r.get(c))
-            com = f"{r['quantity']} [{unit}; {status_text(notes)}; reading: {rd}"
+            q = r.get("quantity") or s.get("quantity", "").format(**r)  # perm_folds.csv has no quantity column
+            com = f"{q} [{unit}; {status_text(notes)}; reading: {rd}"
             raw = dict(v=r["value"], lo=r["lo95"], hi=r["hi95"], np=r.get("n_pairs", ""), ns=r.get("n_scenes", ""),
                        nt=r.get("n_tasks", ""))
             out.append((i, kind, raw, com + residue_note(r["value"]) + "]", s["path"]))

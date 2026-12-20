@@ -3,7 +3,7 @@
 ## 0. 狀態
 
 - **事後（post hoc）、探索性、只作描述。** 這些檢查是在看過 V4 的結果（包括 E2 外洩檢查 `V4-E2-PERM-F0S0` = 30.0 [16.5, 43.4]）之後才做的。它們不改變 E2 的任何數字或讀法，也不改變 V4 的判定：G(Hybrid)、I、Δ7 維持暫不判定。
-- 計畫：[`PLAN_1223_V4_DIAG.md`](../../plan/PLAN_1223_V4_DIAG.md) 第 5.1、5.2 節，以及第 5.3 節的準備；第 5.3 節的訓練在 2026-12-20 16:20 啟動（見第 4 節與第 6 節），尚無任何數字。
+- 計畫：[`PLAN_1223_V4_DIAG.md`](../../plan/PLAN_1223_V4_DIAG.md) 第 5.1、5.2 節，以及第 5.3 節的準備；第 5.3 節的訓練在 2026-12-20 16:20 啟動（見第 4 節與第 6 節），尚無任何數字。（2026-12-20 19:20 更新：四折的訓練都已完成，最後一折在 19:00:33 完成；19:09–19:19 在 server D 逐折評分；19:19 評估（`perm_eval`）只跑一次。結果見第 7 節。）
 - **ReAP 沒有同架構的無影像對照**，所以這裡的任何結果都不能拆出影像（Vision）的貢獻。
 - 寫定時間：2026-12-20 15:57（台北時間）。
 - 程式（新檔，既有程式都沒有改）：`complementarity/scripts/v4_diag_reap.py`（commit `c37155e`；`4adb2b9` 只改了 CSV 的數字格式）與 `v4_diag_reap_perm.py`（`c37155e`）。結果檔由 `4adb2b9` 的 mirror 在 server 上只用 CPU 產生。
@@ -56,6 +56,7 @@
 - 需要重建 21.5 GB 的畫面快取（E2 實測 448 s，CPU）。預計 server A（RTX 5090）做 fold 2、4，server D（RTX 4090）做 fold 1、3，從啟動到四折訓練完成約 2 小時 55 分；GPU 記憶體尖峰約 4.6 GB。要在 12/21 08:00 前完成，最晚 12/21 04:45 啟動。
 - 是否啟動由主流程依第 5.3 節的三個條件決定。
 - 決定與啟動的經過記在第 6 節（2026-12-20 16:31 那一行）與計畫第 8 節。
+- 2026-12-20 19:20 更新：訓練、評分與評估都已完成，結果在第 7 節。
 
 ## 5. 限制
 
@@ -70,3 +71,46 @@
 - 15:53 由 commit `c37155e` 的 mirror 執行 `facts`、`aggregate`（CPU），接著 `v4_diag_reap_perm.py setup`、`check`（CPU，全部相同）。
 - 15:55 由 commit `4adb2b9`（只改 CSV 格式）重跑 `facts`、`aggregate`，取回結果。
 - 16:31　第 5.3 節的決定：**啟動**（事後、探索性、只作描述）。條件 (1)：S 與 A 已通過查核（主流程提供）。條件 (2)：16:11 在 server B 上看到 tmux session `v4d_perm` 在執行，r = 1 約 163 秒寫出 75/240 個模型，推算 50 個 replicate 約在 12/20 23:30 前後完成，早於 12/21 06:00。條件 (3)：`launch_plan.md` 估計約 2 小時 55 分，16:11 的 `gpu_status.sh 8000` 顯示 server A index 0 與 server D index 0 閒置，遠早於 12/21 08:00。準備：16:11–16:19 在 server A 以 CPU 執行 `setup`、`check`（fold 0 的切分檔、標籤摘要、設定檔全部與 E2 外洩檢查相同）、`frames`（畫面快取重建，436 秒）、`selftest`（通過）。16:20 再跑 `gpu_status.sh 8000` 後啟動訓練（mirror 的 commit `0507fe7`；包裝程式與 `v4_reap_*.py` 自 `c37155e` 起沒有變）：server A index 0（tmux `v4d_reap_A`）依序做 fold 2、4；server D index 0（tmux `v4d_reap_D`）依序做 fold 1、3。nvidia-smi 確認行程在 index 0。每折完成時寫 `$COMP_WORK/v4/diag/reap/DONE_<fold>`；紀錄在 `$COMP_WORK/v4/diag/reap/logs/train_server{A,D}.log`。實測速度比 E2 慢（16:26–16:31：server A 約 3.2 step/s，server D 約 2.7 step/s），推算每折約 6,300 秒（A）與 7,500 秒（D），預計 fold 2 約 18:05、fold 1 約 18:25、fold 4 約 19:50、fold 3 約 20:30 完成訓練。這些時間是推算，不是量測。評分在四折都完成後一次做；目前沒有任何 test 數字。
+- 19:06　確認四折的訓練都已完成（只讀檔案，沒有看任何 test 數字）：四個完成標記 `DONE_1`..`DONE_4` 都在；兩份訓練紀錄（server A、server D）沒有 error 或 traceback，每折的 detector 與 predictor 都跑到 `step=10000/10000` 並有最後的 validation；每折都有 `detector/{best,final}.pt` 與 `predictor/{best,final}.pt`；`train_timing.jsonl` 有四列，沒有 `*_failed`。實測訓練時間（兩個 stage 合計，`train_timing.jsonl`）：fold 1 4,833 s（server D，16:20:12–17:40:46）、fold 2 3,458 s（server A，16:20:12–17:17:50）、fold 3 4,786 s（server D，17:40:47–19:00:33）、fold 4 3,686 s（server A，17:17:51–18:19:18）。fold 0 的置換 run（E2，server D）是 4,778 s；stage 2 都比 stage 1 短很多（415–684 s 對 3,002–4,337 s），fold 0 也是如此（495 s 對 4,283 s）。16:31 那一行的完成時間是推算；實際比推算早（例如 fold 3 推算約 20:30，實際 19:00）。
+- 19:07　`perm_eval` 先改程式再執行：加上每折的逐次分數描述（`perm_folds_profile.csv`，定義同 `percall_profile.csv`）與 fold 0 的重現檢查。改好的程式先在暫存資料夾只對 fold 0 試跑（fold 0 的數字早已公開；沒有讀 fold 1–4 的任何分數），再 commit（`3209419`），之後才評分與評估。
+- 19:07–19:19　評分，每折一次，每次之前在本機跑 `gpu_status.sh 8000`。19:07、19:09、19:13、19:15、19:17 五次都顯示 server A index 0 的記憶體不足（已用約 27–28 GB／32.6 GB，使用率 100%，是別人的工作），server D index 0 閒置。所以**四折都在 server D index 0（RTX 4090）評分**：fold 3（19:09:53 啟動，92.9 s）、fold 4（19:13:14，82.7 s）、fold 1（19:15:38，81.9 s）、fold 2（19:17:51，82.2 s）。tmux `v4d_reapscore_f<fold>`，`CUDA_DEVICE_ORDER=PCI_BUS_ID`、`CUDA_VISIBLE_DEVICES=0`；每次 nvidia-smi 都確認行程在 index 0（約 4.4 GB）；四次都以 exit 0 結束。**與 `launch_plan.md` 第 4 節不同之處**：fold 1、2 原定在 server A（RTX 5090）評分，與該折 seed 0 的真實標籤模型在 E2 的評分 GPU 型號相同；這次改在 RTX 4090 上評分，所以 fold 1、2 的置換標籤分數與同折真實標籤分數不是在同一種 GPU 上算的。fold 3、4 照原定（server D）。
+- 19:19　評估只跑一次：server D，CPU，mirror 的 commit `3209419`（mirror 上 `v4_diag_reap.py` 與 `v4_diag_reap_perm.py` 的 sha256 與 commit 中的檔案相同），19:19:50–19:19:53。fold 0 的兩列與 `table_e2.csv` 的 `V4-E2-PERM-F0S0`、`V4-E2-TRUE-F0S0` 完全相同（值與區間上下界的最大差 0），也與 `aggregation.csv` 的 `VD-REAP-MAX-PERM-F0S0`、`VD-REAP-MAX-TRUE-F0S0` 相同；fold 0 的逐次平均與 `percall_profile.csv` 的最大差 5.0e-7（舊檔只存 6 位有效數字）。之後以 `fetch_v4.sh diagnostics` 取回，兩個 `.jsonl` 另外複製；取回的檔案都檢查過，沒有主機名稱、路徑或使用者名稱。
+- 19:21　以 `v4d_report_numbers.py` 重新產生 `docs/report/v4d_numbers.tex` 與 `docs/poster/v4d_numbers.tex`（新增 `VD-REAP-53-...` 的 60 個巨集；`--check` 通過）。`perm_folds.csv` 沒有 `quantity` 欄，這支程式原本讀不了；最小的修改是在 `SOURCES` 中給這張表一段說明文字，沒有該欄時改用它（只影響巨集後面的註解，不影響數字）。`main.tex` 與海報沒有改。
+- 置換標籤的模型檔與畫面快取都還在，沒有刪除（交件後由主流程決定）。
+
+## 7. 第 5.3 節的結果：seed 0 五折的置換標籤（[`perm_folds.csv`](../../../audit/results/final_1223_v4/diagnostics/reap/perm_folds.csv)）
+
+**事後（post hoc）、探索性、只作描述。** 這些數字是在看過 V4 的結果之後才算的，沒有通過規則，不進入任何讀法，不改變 E2 的任何數字，也不改變 V4 的判定。每一折的置換標籤模型只與同折、seed 0 的真實標籤模型並列；不跨折合併成新的估計量，不拿置換標籤的值去減真實標籤的值，也不用來校正任何 V4 的數字。ReAP 沒有同架構的無影像對照，這裡的任何數字都不能拆出影像的貢獻。
+
+同場景 AUROC（max 聚合，即 E2 的分數；points = AUROC × 100，由未進位的值進位一次），方括號是 95% percentile 區間（`comp.pairs`，seed 20261118，各任務內以場景重抽 2,000 次）。每一折用 815 對中場景在該 test fold 的配對。fold 0 是 E2 既有的外洩檢查；fold 1–4 是這次的訓練。
+
+| fold | 配對 | 場景 | 任務 | 置換標籤，seed 0 | 真實標籤，seed 0（同一組配對） |
+|---|---|---|---|---|---|
+| 0 | 170 | 30 | 7 | 30.0 [16.5, 43.4] | 70.6 [55.6, 83.3] |
+| 1 | 96 | 18 | 6 | 43.8 [29.6, 57.1] | 78.1 [63.1, 91.0] |
+| 2 | 143 | 28 | 9 | 39.9 [28.1, 51.9] | 67.1 [55.0, 78.5] |
+| 3 | 196 | 37 | 10 | 39.3 [27.9, 50.5] | 74.5 [64.8, 83.3] |
+| 4 | 210 | 38 | 8 | 36.2 [26.4, 46.1] | 67.1 [56.1, 78.5] |
+
+id：`VD-REAP-53-PERM-F{f}S0`、`VD-REAP-53-TRUE-F{f}S0`（f = 0..4）。五折的配對合計 815。
+
+描述（只描述區間與點估計，不加讀法）：
+
+- 置換標籤的區間：fold 0（上界 43.4）與 fold 4（上界 46.1）的區間整個在 50 以下；fold 1（上界 57.1）、fold 2（上界 51.9）、fold 3（上界 50.5）的區間包含 50。
+- 五折中有 5 折的置換標籤點估計低於 50；點估計的範圍是 30.0 到 43.8。
+- 每一折的區間只反映該折場景的重抽；每一折只有一個 seed、一次置換，不含置換與訓練的變異。fold 1、2 的置換標籤分數是在 RTX 4090 上算的，同折真實標籤的分數是在 RTX 5090 上算的（第 6 節）。
+
+逐次分數的描述（[`perm_folds_profile.csv`](../../../audit/results/final_1223_v4/diagnostics/reap/perm_folds_profile.csv)，每折配對兩端的 episode，stage-2 sigmoid 在每一次呼叫的平均；定義同第 2 節的 `percall_profile.csv`）。置換標籤的模型在 call 24（前 25 次呼叫的最後一次）：
+
+| fold | 成功端／失敗端 episode | 成功端平均 | 失敗端平均 | 成功端平均高於失敗端平均的呼叫 |
+|---|---|---|---|---|
+| 0 | 77 / 87 | 0.352 | 0.294 | call 11、13–24 |
+| 1 | 50 / 43 | 0.360 | 0.298 | call 0、13、15、16、18–20、22–24 |
+| 2 | 61 / 78 | 0.331 | 0.361 | call 21–23 |
+| 3 | 89 / 96 | 0.333 | 0.236 | call 3–12、18–24 |
+| 4 | 92 / 104 | 0.262 | 0.236 | call 5、15–18、23、24 |
+
+- 在 call 24，fold 0、1、3、4 的成功端平均高於失敗端平均，fold 2 低於。fold 0 那種「從 call 13 起每一次都高於」的樣子，在其他四折沒有以同樣的形式出現：最後一段連續高於的起點是 fold 1 的 call 22、fold 3 的 call 18、fold 4 的 call 23；fold 2 在 call 24 低於。
+- 同折、seed 0 的真實標籤模型在 call 24 五折都是成功端平均低於失敗端平均（0.167／0.322、0.188／0.281、0.170／0.321、0.126／0.267、0.116／0.291）。
+
+與第 2 節那條路徑的關係：那條路徑（progress 目標用真實的 episode 長度，所以置換後 stage 2 所有等於 1.0 的目標都屬於在 25 次呼叫內結束的真成功 episode）是**由程式推得、沒有經過介入檢驗**的機制。五折的置換標籤點估計都低於 50，在方向上與這條路徑一致；逐次平均在 fold 0、1、3、4 的 call 24 與它一致，在 fold 2 的 call 24 不一致。跨折一致並不檢驗這條路徑：這五個模型沒有改變 progress 目標或 episode 長度，任何其他使成功端分數較高的原因也會得到同樣的描述。這不是對 30.0 或其他折數字的解釋。

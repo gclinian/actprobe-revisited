@@ -1,0 +1,11 @@
+id,fold,seed,labels,source,value,lo95,hi95,n_pairs,n_scenes,n_tasks,value_pts,lo_pts,hi_pts,status,reading
+VD-REAP-53-PERM-F0S0,0,0,perm,E2 leak check (existing),0.3,0.1652153968887116,0.4337554406106099,170,30,7,30.0,16.5,43.4,"post hoc, exploratory (PLAN_1223_V4_DIAG.md section 5.3); described only",described only
+VD-REAP-53-TRUE-F0S0,0,0,true,E2 true-label model (existing),0.7058823529411765,0.5555555555555556,0.8333333333333334,170,30,7,70.6,55.6,83.3,"post hoc, exploratory (PLAN_1223_V4_DIAG.md section 5.3); described only",described only
+VD-REAP-53-PERM-F1S0,1,0,perm,section 5.3 run,0.4375,0.2962962962962963,0.5714285714285714,96,18,6,43.8,29.6,57.1,"post hoc, exploratory (PLAN_1223_V4_DIAG.md section 5.3); described only",described only
+VD-REAP-53-TRUE-F1S0,1,0,true,E2 true-label model (existing),0.78125,0.6307258064516129,0.9101123595505618,96,18,6,78.1,63.1,91.0,"post hoc, exploratory (PLAN_1223_V4_DIAG.md section 5.3); described only",described only
+VD-REAP-53-PERM-F2S0,2,0,perm,section 5.3 run,0.3986013986013986,0.2810604234808057,0.5185185185185185,143,28,9,39.9,28.1,51.9,"post hoc, exploratory (PLAN_1223_V4_DIAG.md section 5.3); described only",described only
+VD-REAP-53-TRUE-F2S0,2,0,true,E2 true-label model (existing),0.6713286713286714,0.5499917218543047,0.7847303348909657,143,28,9,67.1,55.0,78.5,"post hoc, exploratory (PLAN_1223_V4_DIAG.md section 5.3); described only",described only
+VD-REAP-53-PERM-F3S0,3,0,perm,section 5.3 run,0.39285714285714285,0.27916174892703866,0.5054670744784557,196,37,10,39.3,27.9,50.5,"post hoc, exploratory (PLAN_1223_V4_DIAG.md section 5.3); described only",described only
+VD-REAP-53-TRUE-F3S0,3,0,true,E2 true-label model (existing),0.7448979591836735,0.6482646176911544,0.8333530805687203,196,37,10,74.5,64.8,83.3,"post hoc, exploratory (PLAN_1223_V4_DIAG.md section 5.3); described only",described only
+VD-REAP-53-PERM-F4S0,4,0,perm,section 5.3 run,0.3619047619047619,0.2644574572860018,0.46073639881629863,210,38,8,36.2,26.4,46.1,"post hoc, exploratory (PLAN_1223_V4_DIAG.md section 5.3); described only",described only
+VD-REAP-53-TRUE-F4S0,4,0,true,E2 true-label model (existing),0.6714285714285714,0.5607976327391222,0.7846327683615818,210,38,8,67.1,56.1,78.5,"post hoc, exploratory (PLAN_1223_V4_DIAG.md section 5.3); described only",described only

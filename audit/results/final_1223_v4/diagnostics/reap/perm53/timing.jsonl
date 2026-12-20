@@ -1,0 +1,4 @@
+{"split": "perm_test", "fold": 3, "seed": 0, "episodes": 600, "calls": 14381, "seconds": 92.92741799354553, "gpu": "NVIDIA GeForce RTX 4090"}
+{"split": "perm_test", "fold": 4, "seed": 0, "episodes": 600, "calls": 14396, "seconds": 82.67324185371399, "gpu": "NVIDIA GeForce RTX 4090"}
+{"split": "perm_test", "fold": 1, "seed": 0, "episodes": 600, "calls": 14295, "seconds": 81.91962337493896, "gpu": "NVIDIA GeForce RTX 4090"}
+{"split": "perm_test", "fold": 2, "seed": 0, "episodes": 600, "calls": 14320, "seconds": 82.15545988082886, "gpu": "NVIDIA GeForce RTX 4090"}

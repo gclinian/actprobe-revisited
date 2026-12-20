@@ -4,8 +4,8 @@
 % Source: audit/results/final_1223_v4/diagnostics/swap_decomposition.csv (sha256 68b6c0bf8980380b94ee20bf5578153b682b4d0563257bf56ea76823fb919ef1)
 % Source: audit/results/final_1223_v4/diagnostics/aggregation.csv (sha256 5d9d94189208116b9f6a72ed0320e6d0708ee748840dc6d969c36b778ea833b4)
 % Source: audit/results/final_1223_v4/diagnostics/reap/aggregation.csv (sha256 d0d2ee74be8c9a3ade06ce4833f4e92c939a1980967cf5b16ae5e44be4886664)
+% Source: audit/results/final_1223_v4/diagnostics/reap/perm_folds.csv (sha256 7c71517909f90469bd3371986c6a5e63bd8db266f7d4cbdd76e7c64971fb88d6)
 % Source: audit/results/final_1223_v4/diagnostics/init_reference.csv (sha256 e430595c744e61bf34d076e159861ffcbbffdfffec4980f6064d237aa43d7a05)
-% Not there yet (skipped): audit/results/final_1223_v4/diagnostics/reap/perm_folds.csv
 % Not there yet (skipped): audit/results/final_1223_v4/diagnostics/permutations.csv
 % Not there yet (skipped): audit/results/final_1223_v4/diagnostics/permutations_summary.csv
 % Status: every number here is POST HOC and EXPLORATORY (docs/plan/PLAN_1223_V4_DIAG.md, after the V4 results were
@@ -1161,6 +1161,66 @@
 \VthreeDef{VD-REAP-MEAN-TRUE-F0S0}{np}{170}
 \VthreeDef{VD-REAP-MEAN-TRUE-F0S0}{ns}{30}
 \VthreeDef{VD-REAP-MEAN-TRUE-F0S0}{nt}{7}
+\VthreeDef{VD-REAP-53-PERM-F0S0}{v}{30.0} % same-scene AUROC of ReAP, training seed 0, perm labels, fold 0, pairs of the 815 whose scene is in test fold 0 (max over calls 0..24; E2 leak check (existing)) [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md section 5.3); described only; reading: described only]
+\VthreeDef{VD-REAP-53-PERM-F0S0}{lo}{16.5}
+\VthreeDef{VD-REAP-53-PERM-F0S0}{hi}{43.4}
+\VthreeDef{VD-REAP-53-PERM-F0S0}{np}{170}
+\VthreeDef{VD-REAP-53-PERM-F0S0}{ns}{30}
+\VthreeDef{VD-REAP-53-PERM-F0S0}{nt}{7}
+\VthreeDef{VD-REAP-53-TRUE-F0S0}{v}{70.6} % same-scene AUROC of ReAP, training seed 0, true labels, fold 0, pairs of the 815 whose scene is in test fold 0 (max over calls 0..24; E2 true-label model (existing)) [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md section 5.3); described only; reading: described only]
+\VthreeDef{VD-REAP-53-TRUE-F0S0}{lo}{55.6}
+\VthreeDef{VD-REAP-53-TRUE-F0S0}{hi}{83.3}
+\VthreeDef{VD-REAP-53-TRUE-F0S0}{np}{170}
+\VthreeDef{VD-REAP-53-TRUE-F0S0}{ns}{30}
+\VthreeDef{VD-REAP-53-TRUE-F0S0}{nt}{7}
+\VthreeDef{VD-REAP-53-PERM-F1S0}{v}{43.8} % same-scene AUROC of ReAP, training seed 0, perm labels, fold 1, pairs of the 815 whose scene is in test fold 1 (max over calls 0..24; section 5.3 run) [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md section 5.3); described only; reading: described only]
+\VthreeDef{VD-REAP-53-PERM-F1S0}{lo}{29.6}
+\VthreeDef{VD-REAP-53-PERM-F1S0}{hi}{57.1}
+\VthreeDef{VD-REAP-53-PERM-F1S0}{np}{96}
+\VthreeDef{VD-REAP-53-PERM-F1S0}{ns}{18}
+\VthreeDef{VD-REAP-53-PERM-F1S0}{nt}{6}
+\VthreeDef{VD-REAP-53-TRUE-F1S0}{v}{78.1} % same-scene AUROC of ReAP, training seed 0, true labels, fold 1, pairs of the 815 whose scene is in test fold 1 (max over calls 0..24; E2 true-label model (existing)) [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md section 5.3); described only; reading: described only]
+\VthreeDef{VD-REAP-53-TRUE-F1S0}{lo}{63.1}
+\VthreeDef{VD-REAP-53-TRUE-F1S0}{hi}{91.0}
+\VthreeDef{VD-REAP-53-TRUE-F1S0}{np}{96}
+\VthreeDef{VD-REAP-53-TRUE-F1S0}{ns}{18}
+\VthreeDef{VD-REAP-53-TRUE-F1S0}{nt}{6}
+\VthreeDef{VD-REAP-53-PERM-F2S0}{v}{39.9} % same-scene AUROC of ReAP, training seed 0, perm labels, fold 2, pairs of the 815 whose scene is in test fold 2 (max over calls 0..24; section 5.3 run) [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md section 5.3); described only; reading: described only]
+\VthreeDef{VD-REAP-53-PERM-F2S0}{lo}{28.1}
+\VthreeDef{VD-REAP-53-PERM-F2S0}{hi}{51.9}
+\VthreeDef{VD-REAP-53-PERM-F2S0}{np}{143}
+\VthreeDef{VD-REAP-53-PERM-F2S0}{ns}{28}
+\VthreeDef{VD-REAP-53-PERM-F2S0}{nt}{9}
+\VthreeDef{VD-REAP-53-TRUE-F2S0}{v}{67.1} % same-scene AUROC of ReAP, training seed 0, true labels, fold 2, pairs of the 815 whose scene is in test fold 2 (max over calls 0..24; E2 true-label model (existing)) [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md section 5.3); described only; reading: described only]
+\VthreeDef{VD-REAP-53-TRUE-F2S0}{lo}{55.0}
+\VthreeDef{VD-REAP-53-TRUE-F2S0}{hi}{78.5}
+\VthreeDef{VD-REAP-53-TRUE-F2S0}{np}{143}
+\VthreeDef{VD-REAP-53-TRUE-F2S0}{ns}{28}
+\VthreeDef{VD-REAP-53-TRUE-F2S0}{nt}{9}
+\VthreeDef{VD-REAP-53-PERM-F3S0}{v}{39.3} % same-scene AUROC of ReAP, training seed 0, perm labels, fold 3, pairs of the 815 whose scene is in test fold 3 (max over calls 0..24; section 5.3 run) [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md section 5.3); described only; reading: described only]
+\VthreeDef{VD-REAP-53-PERM-F3S0}{lo}{27.9}
+\VthreeDef{VD-REAP-53-PERM-F3S0}{hi}{50.5}
+\VthreeDef{VD-REAP-53-PERM-F3S0}{np}{196}
+\VthreeDef{VD-REAP-53-PERM-F3S0}{ns}{37}
+\VthreeDef{VD-REAP-53-PERM-F3S0}{nt}{10}
+\VthreeDef{VD-REAP-53-TRUE-F3S0}{v}{74.5} % same-scene AUROC of ReAP, training seed 0, true labels, fold 3, pairs of the 815 whose scene is in test fold 3 (max over calls 0..24; E2 true-label model (existing)) [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md section 5.3); described only; reading: described only]
+\VthreeDef{VD-REAP-53-TRUE-F3S0}{lo}{64.8}
+\VthreeDef{VD-REAP-53-TRUE-F3S0}{hi}{83.3}
+\VthreeDef{VD-REAP-53-TRUE-F3S0}{np}{196}
+\VthreeDef{VD-REAP-53-TRUE-F3S0}{ns}{37}
+\VthreeDef{VD-REAP-53-TRUE-F3S0}{nt}{10}
+\VthreeDef{VD-REAP-53-PERM-F4S0}{v}{36.2} % same-scene AUROC of ReAP, training seed 0, perm labels, fold 4, pairs of the 815 whose scene is in test fold 4 (max over calls 0..24; section 5.3 run) [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md section 5.3); described only; reading: described only]
+\VthreeDef{VD-REAP-53-PERM-F4S0}{lo}{26.4}
+\VthreeDef{VD-REAP-53-PERM-F4S0}{hi}{46.1}
+\VthreeDef{VD-REAP-53-PERM-F4S0}{np}{210}
+\VthreeDef{VD-REAP-53-PERM-F4S0}{ns}{38}
+\VthreeDef{VD-REAP-53-PERM-F4S0}{nt}{8}
+\VthreeDef{VD-REAP-53-TRUE-F4S0}{v}{67.1} % same-scene AUROC of ReAP, training seed 0, true labels, fold 4, pairs of the 815 whose scene is in test fold 4 (max over calls 0..24; E2 true-label model (existing)) [AUROC (0-1); post hoc, exploratory (PLAN_1223_V4_DIAG.md section 5.3); described only; reading: described only]
+\VthreeDef{VD-REAP-53-TRUE-F4S0}{lo}{56.1}
+\VthreeDef{VD-REAP-53-TRUE-F4S0}{hi}{78.5}
+\VthreeDef{VD-REAP-53-TRUE-F4S0}{np}{210}
+\VthreeDef{VD-REAP-53-TRUE-F4S0}{ns}{38}
+\VthreeDef{VD-REAP-53-TRUE-F4S0}{nt}{8}
 \VthreeDef{VD-INIT-MAX-M4}{v}{45.7} % same-scene AUROC of M4, untrained (initial weights of fit_v4, no training), no labels, aggregation max (max of p_0..p_24 (original E1 metric)) [AUROC (0-1); post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md section 4.7), added after the track A results and before any replicate r >= 1 was evaluated; untrained models, no labels; described only; untrained, no labels, described only; post hoc; no V4 reading changes; reading: no reading]
 \VthreeDef{VD-INIT-MAX-M4}{lo}{42.6}
 \VthreeDef{VD-INIT-MAX-M4}{hi}{49.1}
