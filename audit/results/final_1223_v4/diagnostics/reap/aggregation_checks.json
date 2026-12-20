@@ -1,0 +1,114 @@
+{
+ "status": "post hoc, exploratory (V4 diagnostics, PLAN_1223_V4_DIAG.md section 5.2), after the V4 results were seen; described only, no reading",
+ "code_commit": "4adb2b9f5e18d73803d7a6650596cd4c77fd32eb",
+ "per_call_files": {
+  "test_f0_s0.npz": "40435a3d73b7a4446ddc44dc708174dc77ff910e1e1827cd73fcef166fd4b31d",
+  "test_f1_s0.npz": "a58ca473cf92546b2bbe092fe49ef3ddc88cac35b121da5fe28768288b5b9868",
+  "test_f2_s0.npz": "d904474469e2474cbe4e9706570a905cfe2fc3602c36a39da79d15523873cd22",
+  "test_f3_s0.npz": "31959b18aeab2726861af768811bc85d45320bdf262a687b6ea0a88ab62d11ad",
+  "test_f4_s0.npz": "79fe804354e9256f7d32a0fe2c9fec2c231745552352a733f36d0637d60c4921",
+  "test_f0_s1.npz": "58ed15d149decab1607030068d24c26c85dbfa56339cf2e76a9afbe2c5136b49",
+  "test_f1_s1.npz": "3bb63946e3cf90cf04b4f372f41a3c8945c523133ddbb78b3b7b360f99ccab50",
+  "test_f2_s1.npz": "9eb85b41ddd2d0a8181f66bafa5bff064b0820af278b4831ee3f6bc3c45e9191",
+  "test_f3_s1.npz": "98ec52a2aa63d6a54d6edeb3b0bce905b8d18f68ead7e27a6a2bda82b71c1d61",
+  "test_f4_s1.npz": "d9c87aadda009d0f216ccb6277b275d0df67d6c74d35782f9be18dbc57129f4f",
+  "test_f0_s2.npz": "e1e88087fbd242f535033483a26efb4580a3d2f67366177220e1215fadc07dfb",
+  "test_f1_s2.npz": "d2b58334ca53135e26afa4be5fbfd6630916e1bafdbea06a8b64005a39202d44",
+  "test_f2_s2.npz": "e6b7d6dfa6b473e28ede6bba2de8753d2ecd6f5c13ae37b126f00bcb7b7a9322",
+  "test_f3_s2.npz": "dee46f9eefca9db222959d5f3241b9c491ee1fe78ef2ca7d351869a5b239db30",
+  "test_f4_s2.npz": "d7858123c2094d67dca1e4bc617b6684fa2154aaa53b22c4fe1223a71a0e49b4",
+  "perm_test_f0_s0.npz": "37a9dd2635d5b6792316da4633c348d68fdd289e91d0d45bfd5dbe472b4cc8c4"
+ },
+ "max_vs_stored_score_c25": {
+  "episodes_compared": 9600,
+  "not_bit_identical": 0,
+  "max_abs_diff": 0.0,
+  "note": "same stored per-call arrays, no re-scoring"
+ },
+ "stored_csv_sha256_vs_manifest": {
+  "out/final_1223_v4/e2/scores/test_f0_s0.csv.gz": true,
+  "out/final_1223_v4/e2/scores/test_f0_s1.csv.gz": true,
+  "out/final_1223_v4/e2/scores/test_f0_s2.csv.gz": true,
+  "out/final_1223_v4/e2/scores/test_f1_s0.csv.gz": true,
+  "out/final_1223_v4/e2/scores/test_f1_s1.csv.gz": true,
+  "out/final_1223_v4/e2/scores/test_f1_s2.csv.gz": true,
+  "out/final_1223_v4/e2/scores/test_f2_s0.csv.gz": true,
+  "out/final_1223_v4/e2/scores/test_f2_s1.csv.gz": true,
+  "out/final_1223_v4/e2/scores/test_f2_s2.csv.gz": true,
+  "out/final_1223_v4/e2/scores/test_f3_s0.csv.gz": true,
+  "out/final_1223_v4/e2/scores/test_f3_s1.csv.gz": true,
+  "out/final_1223_v4/e2/scores/test_f3_s2.csv.gz": true,
+  "out/final_1223_v4/e2/scores/test_f4_s0.csv.gz": true,
+  "out/final_1223_v4/e2/scores/test_f4_s1.csv.gz": true,
+  "out/final_1223_v4/e2/scores/test_f4_s2.csv.gz": true,
+  "out/final_1223_v4/e2/perm/perm_test_f0_s0.csv.gz": true
+ },
+ "max_pair_values_equal_stored_by_pair": {
+  "ReAP.s0": true,
+  "ReAP.s1": true,
+  "ReAP.s2": true,
+  "ReAP_perm.s0": true,
+  "ReAP.s0 (fold 0)": true
+ },
+ "max_reproduces_table_e2": {
+  "rows": {
+   "V4-E2-REAP": {
+    "value": 0.7112474437627812,
+    "lo95": 0.667941268049971,
+    "hi95": 0.7509698791939086,
+    "table_value": 0.7112474437627812,
+    "table_lo95": 0.667941268049971,
+    "table_hi95": 0.7509698791939086,
+    "max_abs_diff": 0.0
+   },
+   "V4-E2-REAP-S0": {
+    "value": 0.7092024539877301,
+    "lo95": 0.6540707924757223,
+    "hi95": 0.758933851766513,
+    "table_value": 0.7092024539877301,
+    "table_lo95": 0.6540707924757223,
+    "table_hi95": 0.758933851766513,
+    "max_abs_diff": 0.0
+   },
+   "V4-E2-REAP-S1": {
+    "value": 0.7202453987730061,
+    "lo95": 0.6723040666007842,
+    "hi95": 0.7674720510188547,
+    "table_value": 0.7202453987730061,
+    "table_lo95": 0.6723040666007842,
+    "table_hi95": 0.7674720510188547,
+    "max_abs_diff": 0.0
+   },
+   "V4-E2-REAP-S2": {
+    "value": 0.7042944785276074,
+    "lo95": 0.6502807554533789,
+    "hi95": 0.7544712422570654,
+    "table_value": 0.7042944785276074,
+    "table_lo95": 0.6502807554533789,
+    "table_hi95": 0.7544712422570654,
+    "max_abs_diff": 0.0
+   },
+   "V4-E2-PERM-F0S0": {
+    "value": 0.3,
+    "lo95": 0.1652153968887116,
+    "hi95": 0.4337554406106099,
+    "table_value": 0.3,
+    "table_lo95": 0.1652153968887116,
+    "table_hi95": 0.4337554406106099,
+    "max_abs_diff": 0.0
+   },
+   "V4-E2-TRUE-F0S0": {
+    "value": 0.7058823529411765,
+    "lo95": 0.5555555555555556,
+    "hi95": 0.8333333333333334,
+    "table_value": 0.7058823529411765,
+    "table_lo95": 0.5555555555555556,
+    "table_hi95": 0.8333333333333334,
+    "max_abs_diff": 0.0
+   }
+  },
+  "max_abs_diff": 0.0,
+  "passed_le_1e-12": true
+ },
+ "seconds": 0.5809876918792725
+}
