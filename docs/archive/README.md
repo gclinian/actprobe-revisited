@@ -35,3 +35,5 @@ V4 定稿的兩份 PDF 是 commit `174974c` 的 `docs/report.pdf` 與 `docs/post
 git show 174974c:docs/report/main.tex
 git show 174974c:docs/poster/poster.tex
 ```
+
+目前的 `docs/report.pdf` 與 `docs/poster.pdf` 在 V4 定稿之後加入了交件前的事後診斷（探索性）：報告新增附錄 K 與 App. A.1 的未通過結果總表，正文只在摘要、控制狀態與 E1、E2 的段落改寫或加句；海報只改與報告一致所必需的文字。V4 的判定沒有改變。修改清單見 [`diagnostics/summary.md`](../../audit/results/final_1223_v4/diagnostics/summary.md) 第 5 節。

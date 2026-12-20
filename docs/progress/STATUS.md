@@ -5,7 +5,7 @@
 
 第四階段（V4，12/19 起，訓練目標與模型架構的兩項追加實驗）：計畫 [`../plan/PLAN_1223_V4.md`](../plan/PLAN_1223_V4.md)。
 
-最後更新：2026-12-20 17:04
+最後更新：2026-12-21 00:22
 
 | 編號 | 工作 | 狀態 | 結果文件 |
 |---|---|---|---|
@@ -42,11 +42,11 @@
 | Z4 | 報告與海報依 V4 的三段講法更新 | 完成。報告 29 頁、正文到第 7 頁；海報 A0 一頁；草稿經兩輪查核（數字與規則、讀法與比例、版面）後取代 `main.tex` 與 `poster.tex`；V3 的 PDF 存在 `docs/archive/`。換版之後的總檢查 [`v4_final.md`](../experiments/05_audit/v4_final.md) 第 1 輪找到 1 個 major（頂層 README 的措辭）、2 個 minor、2 個 nit，修正後第 2 輪通過（見 `summary.md`「查核後的修正」與筆記第 10 節）；三段的比例只算正文時 Stage 3 比 Stage 2 長，由組員決定是否接受 | [`docs/report.pdf`](../report.pdf)、[`docs/poster.pdf`](../poster.pdf)、[`docs/archive/`](../archive/README.md) |
 | D0 | V4 交件前的診斷（事後、探索性）：計畫與執行前設定 | 完成（早於任何新數字）。原 V4 的判定不因診斷而改變 | [`PLAN_1223_V4_DIAG.md`](../plan/PLAN_1223_V4_DIAG.md)、[`prereg.md`](../../audit/results/final_1223_v4/diagnostics/prereg.md) |
 | D1 | Visual Swap 的配對分解（核對組內補充文件第 2 節） | 完成，獨立查核通過。A +22.6、B +11.0、C +9.3；B − A = −11.6 [−18.6, −5.7]；C − B = −1.7 [−4.3, +0.6]；改用正式的重抽結論相同。組員的人工核對仍未做 | [`swap.md`](../experiments/12_v4_diagnostics/swap.md)、[`swap_decomposition.csv`](../../audit/results/final_1223_v4/diagnostics/swap_decomposition.csv) |
-| D2 | E1 的評分聚合（max、last、mean、last5；沿用既有模型） | 完成，獨立查核通過。只有原本那一組置換，只作描述；是否「對聚合方式敏感」等 D3 才依事先寫定的規則判斷 | [`aggregation.md`](../experiments/12_v4_diagnostics/aggregation.md)、[`aggregation.csv`](../../audit/results/final_1223_v4/diagnostics/aggregation.csv) |
-| D3 | E1 的置換標籤重複（N = 50，固定設定） | **執行中**。r = 0 與 E1 的 240 個模型逐位元相同；N 依量到的成本鎖定為 50；評估程式已寫好，訓練結束後只跑一次 | [`permutations.md`](../experiments/12_v4_diagnostics/permutations.md) |
+| D2 | E1 的評分聚合（max、last、mean、last5；沿用既有模型） | 完成，獨立查核通過。只有原本那一組置換，只作描述（原本那一組置換的 I：max −7.0、last +1.3、mean −1.8、last5 +0.8）；聚合方式的標籤在 D3 依事先寫定的規則決定：只列表（「對聚合方式敏感」與「各種聚合都有偏移」都不成立） | [`aggregation.md`](../experiments/12_v4_diagnostics/aggregation.md)、[`aggregation.csv`](../../audit/results/final_1223_v4/diagnostics/aggregation.csv) |
+| D3 | E1 的置換標籤重複（N = 50，固定設定） | 完成，獨立查核通過（[`v4d_perm_results.md`](../experiments/05_audit/v4d_perm_results.md)）。r = 0 與 E1 的 240 個模型逐位元相同；N 依量到的成本鎖定為 50，k = 50；評估只跑一次（12/20 23:39）。max 下置換標籤的 I：50 個中負值 37 個，中位數 −2.1，範圍 −9.6 到 +3.9；原控制的四個條件全部成立 17 個。描述用詞：控制不穩成立，偏移重現與原單次結果在尾端不成立，聚合方式只列表。只描述控制的行為，V4 的判定不變 | [`permutations.md`](../experiments/12_v4_diagnostics/permutations.md) |
 | D4 | 未訓練模型的參考值（計畫第 4.7 節） | 完成，獨立查核通過。只作描述；不能說明 I 的偏移 | [`init_reference.md`](../experiments/12_v4_diagnostics/init_reference.md)、[`init_reference.csv`](../../audit/results/final_1223_v4/diagnostics/init_reference.csv) |
-| D5 | ReAP 的必要驗證（程式檢查、max 與 last；seed 0 其餘四折的置換） | 程式檢查與聚合完成（尚未獨立查核）；其餘四折的置換標籤訓練**執行中** | [`reap.md`](../experiments/12_v4_diagnostics/reap.md)、`audit/results/final_1223_v4/diagnostics/reap/` |
-| D6 | 報告修訂（摘要、控制狀態、未通過結果的附錄表、事後診斷的附錄 K） | 第一輪完成，兩份查核後修正，第 2 輪通過（32 頁，正文到第 7 頁）。D3、D5 的結果與海報在第二輪加入。V4 定稿的 PDF 存在 `docs/archive/` | [`docs/report.pdf`](../report.pdf)、[`v4d_report_text.md`](../experiments/05_audit/v4d_report_text.md)、[`v4d_report_numbers.md`](../experiments/05_audit/v4d_report_numbers.md) |
+| D5 | ReAP 的必要驗證（程式檢查、max 與 last；seed 0 其餘四折的置換） | 完成，獨立查核第 2 輪通過（[`v4d_reap.md`](../experiments/05_audit/v4d_reap.md)；第 1 輪的 major 是一句程式事實的文字，已更正）。沒有發現與寫定定義不一致的實作；max / last / mean 71.1 / 75.5 / 73.2。置換標籤 fold 1–4（seed 0）的點估計 43.8、39.9、39.3、36.2，fold 1–3 的區間包含 50；逐折描述，不合併。由程式推得的路徑是可能的，沒有以介入檢驗 | [`reap.md`](../experiments/12_v4_diagnostics/reap.md)、`audit/results/final_1223_v4/diagnostics/reap/` |
+| D6 | 報告修訂（摘要、控制狀態、未通過結果的附錄表、事後診斷的附錄 K） | 完成。第一輪（`d9caa70`）兩份查核後修正，第 2 輪通過。第二輪（`a77dcd7`）加入 D3、D5 的結果（附錄 K.3、K.4，正文 E1、E2 各一兩句）；現在 35 頁，正文到第 7 頁。海報（`cb01c43`）只改與報告一致所必需的文字。第二輪與海報**尚未經過獨立查核**。V4 定稿的 PDF 存在 `docs/archive/`；摘要與檢查總表見 [`diagnostics/summary.md`](../../audit/results/final_1223_v4/diagnostics/summary.md)、[`checks.md`](../../audit/results/final_1223_v4/diagnostics/checks.md) | [`docs/report.pdf`](../report.pdf)、[`docs/poster.pdf`](../poster.pdf)、[`v4d_report_text.md`](../experiments/05_audit/v4d_report_text.md)、[`v4d_report_numbers.md`](../experiments/05_audit/v4d_report_numbers.md) |
 
 ## 紀錄
 
@@ -275,3 +275,9 @@
   - 執行中：E1 的置換標籤重複 50 次（server B 的 RTX 3090 index 1，預計今晚完成，期限 12/21 08:00）；ReAP seed 0 其餘四折的置換標籤訓練（server A、D）。兩者在訓練結束前都不評估任何 test 數字。
   - 尚未做：上述兩項的評估與查核、報告第二輪、海報、一頁摘要 `diagnostics/summary.md`、各索引。
   - 留給組員：配對分解表的人工核對（補充文件要求另一位組員獨立核對一次）；先前的三項人工核對仍然有效。
+- 2026-12-21 00:22：**V4 交件前的診斷（事後、探索性）完成。** 原 V4 的判定不變：G(Hybrid)、I、Δ7 暫不判定，分析 B 的機制暫不判定，E2 的讀法不變；沒有拿置換標籤的 I 去減真實標籤的 I。
+  - 完成並通過獨立查核：E1 的置換標籤重複（N = 50，k = 50，評估只跑一次；控制不穩成立，偏移重現與原單次結果在尾端不成立，聚合方式只列表）；ReAP seed 0 其餘四折的置換（逐折描述，不合併）。
+  - 報告第二輪（`a77dcd7`，35 頁，正文到第 7 頁）與海報（`cb01c43`）已更新，**尚未經過獨立查核**。
+  - 一頁摘要 [`diagnostics/summary.md`](../../audit/results/final_1223_v4/diagnostics/summary.md)（新舊結果分列）、檢查總表 [`diagnostics/checks.md`](../../audit/results/final_1223_v4/diagnostics/checks.md)、索引 [`12_v4_diagnostics/README.md`](../experiments/12_v4_diagnostics/README.md) 已寫；`docs/experiments/README.md`、頂層與 `complementarity/` 的 README、`docs/archive/README.md` 已加上對應的列。
+  - 沒有處理的 minor（不影響數字）：`swap.md` 與 V3 正式列的差寫成浮點讀法的值；`aggregation.csv` 的 points 欄以 17 位有效數字寫出。見 `checks.md` 第 7 節。
+  - 留給組員：配對分解表的人工核對（報告附錄 K.1 在核對前就放入，附錄沒有寫出這點）；先前的三項人工核對；是否另請查核報告第二輪與海報；交件後是否刪除 server 上的置換模型檔與畫面快取。

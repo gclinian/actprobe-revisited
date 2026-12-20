@@ -380,6 +380,39 @@
 
 重跑方式見 [`../../complementarity/README.md`](../../complementarity/README.md)〈Phase 4 (V4, exploratory)〉、`exp1_ranking.md` 第 10 節與 `exp2.md` 第 8 節。
 
+## V4 交件前的診斷（事後，探索性）
+
+**地位：事後（post hoc）的探索性分析。** 這些診斷是在看過 V4 的結果之後，依組內 2026-12-20 的補充文件提出的，只用現有資料（新訓練的只有置換標籤的模型，它們是診斷本身）。計畫與規則寫在 [`../plan/PLAN_1223_V4_DIAG.md`](../plan/PLAN_1223_V4_DIAG.md)（2026-12-20 15:43 寫定，早於任何新數字）與它第 8 節的日期紀錄。**V4 的判定不變**：G(Hybrid)、I、Δ7 仍暫不判定，分析 B 的機制仍暫不判定，E2 的讀法不變；不拿置換標籤的 I 去減真實標籤的 I，也不以其他聚合取代原指標（running max）。V4 定稿的報告與海報封存在 [`../archive/`](../archive/README.md)。
+
+**從這裡開始讀**：一頁摘要 [`diagnostics/summary.md`](../../audit/results/final_1223_v4/diagnostics/summary.md)（新舊結果分列），檢查總表 [`diagnostics/checks.md`](../../audit/results/final_1223_v4/diagnostics/checks.md)，以及索引 [`12_v4_diagnostics/README.md`](12_v4_diagnostics/README.md)。數字依 id 查各軌的結果檔（`VD-` 開頭）；報告用的巨集在 `docs/report/v4d_numbers.tex`。
+
+| 診斷 | 做法 | 結果（只作描述，不改變任何判定） | 文件 |
+|---|---|---|---|
+| Visual Swap 的配對分解 | 在 V3 的 510 對中加一列 B（保留的 327 對、全部組合），把 A 到 C 的差拆成兩步 | 補充文件的數字全部重現；B − A = −11.6 [−18.6, −5.7]（`VD-SWAP-B-A`），低於 0；C − B = −1.7 [−4.3, +0.6]（`VD-SWAP-C-B`），與 0 無法區分。不是因果分解；組員的人工核對尚未做 | [`12_v4_diagnostics/swap.md`](12_v4_diagnostics/swap.md) |
+| E1 的評分聚合 | 既有 E1 模型的逐次風險改用 last、mean、last5（max 是原指標），沒有重訓 | 原本那一組置換的 I：max −7.0、last +1.3、mean −1.8、last5 +0.8（`VD-AGG-PERM-*-I`）。只有一組置換，所以這一步不下標籤 | [`12_v4_diagnostics/aggregation.md`](12_v4_diagnostics/aggregation.md) |
+| E1 置換標籤的重複 | 依量到的成本鎖定 N = 50 個 replicate（每個 240 次訓練），r = 0 與 E1 逐位元相同；評估只跑一次 | max 下置換標籤的 I：50 個中負值 37 個，中位數 −2.1，範圍 −9.6 到 +3.9；原控制的四個條件全部成立 17 個。描述用詞：「控制不穩」成立，「偏移重現」與「原單次結果在尾端」不成立，聚合方式只列表 | [`12_v4_diagnostics/permutations.md`](12_v4_diagnostics/permutations.md) 第 5 節 |
+| 未訓練模型的參考值 | 與 E1 相同的初始權重，不用標籤、不訓練 | max 下 M4、M7 是 45.7 與 45.7（`VD-INIT-MAX-*`）；沒有 Hybrid 與 λ = 0 之分，不能說明 I | [`12_v4_diagnostics/init_reference.md`](12_v4_diagnostics/init_reference.md) |
+| ReAP 的必要驗證 | 程式檢查（附行號）；既有逐次分數的 max、last、mean；seed 0 其餘四折的置換標籤訓練 | 沒有發現與寫定定義不一致的實作；max / last / mean 71.1 / 75.5 / 73.2；置換標籤 fold 1–4 的點估計 43.8、39.9、39.3、36.2，都小於 50（fold 1–3 的區間包含 50），逐折與同折真實標籤模型並列，不合併。一條由程式推得的路徑是可能的，沒有以介入檢驗 | [`12_v4_diagnostics/reap.md`](12_v4_diagnostics/reap.md) |
+
+**報告與海報**：報告附錄 K 放這些診斷（K.1–K.4），正文只在 E1 與 E2 的段落各加一兩句；海報只改與報告一致所必需的文字。報告第二輪與海報的修改尚未經過獨立查核。修改清單見 [`diagnostics/summary.md`](../../audit/results/final_1223_v4/diagnostics/summary.md) 第 5 節。
+
+**留給組員**：配對分解表的人工核對；V4 定稿時的三項人工核對仍然有效（[`summary.md`](../../audit/results/final_1223_v4/summary.md) 第 6 節）。
+
+### 查核紀錄
+
+| 檔案 | 對象 | 結果 |
+|---|---|---|
+| [`v4d_swap.md`](05_audit/v4d_swap.md) | 配對分解 | 通過；1 個 minor、1 個 nit |
+| [`v4d_aggregation.md`](05_audit/v4d_aggregation.md) | 評分聚合 | 通過；2 個 minor、2 個 nit |
+| [`v4d_perm_code.md`](05_audit/v4d_perm_code.md) | 置換 replicate 的執行程式（啟動 r ≥ 1 之前） | 通過；2 個 minor、3 個 nit |
+| [`v4d_init_reference.md`](05_audit/v4d_init_reference.md) | 未訓練模型的參考值 | 第一輪不通過（2 個 major，文件文字）；修正後第二輪通過 |
+| [`v4d_reap.md`](05_audit/v4d_reap.md) | ReAP 的程式檢查、聚合與其餘四折 | 第一輪不通過（1 個 major，一句程式事實的文字）；修正後第二輪通過 |
+| [`v4d_perm_results.md`](05_audit/v4d_perm_results.md) | 置換 replicate 的單次評估與寫作 | 通過；1 個 minor、3 個 nit |
+| [`v4d_report_numbers.md`](05_audit/v4d_report_numbers.md) | 報告第一輪修訂的數字 | 通過；5 個 minor、3 個 nit |
+| [`v4d_report_text.md`](05_audit/v4d_report_text.md) | 報告第一輪修訂的用詞與規則 | 第一輪不通過（1 個 major）；修正後第二輪通過 |
+
+重跑方式見 [`12_v4_diagnostics/README.md`](12_v4_diagnostics/README.md)〈重跑〉與 [`../../complementarity/README.md`](../../complementarity/README.md)〈Phase 4 (V4, exploratory)〉。
+
 ## 目錄
 
 | 目錄 | 內容 |
@@ -396,3 +429,4 @@
 | `09_phase2_summary/` | 第二階段的正式結果表摘要、總結圖說、限制（從這裡開始讀） |
 | `10_final_v3/` | 第三階段（v3，探索性）：S、A、B 與基準的文件和索引（從 `10_final_v3/README.md` 開始讀；結果檔在 `audit/results/final_1223_v3/`） |
 | `11_final_v4/` | 第四階段（V4，探索性）：E1、E2 的文件和索引（從 `audit/results/final_1223_v4/summary.md` 與 `11_final_v4/README.md` 開始讀；結果檔在 `audit/results/final_1223_v4/`） |
+| `12_v4_diagnostics/` | V4 交件前的診斷（事後，探索性）：配對分解、評分聚合、置換標籤的重複、未訓練模型的參考值、ReAP 的驗證（從 `audit/results/final_1223_v4/diagnostics/summary.md` 與 `12_v4_diagnostics/README.md` 開始讀；結果檔在 `audit/results/final_1223_v4/diagnostics/`；查核紀錄是 `05_audit/v4d_*.md`） |

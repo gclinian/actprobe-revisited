@@ -58,6 +58,13 @@ adaptation of the official code; it compares whole methods only. They change non
 [`audit/results/final_1223_v4/v4_table.csv`](../audit/results/final_1223_v4/v4_table.csv). The official ReAP code is
 not copied into this repository; the adapter scripts `scripts/v4_reap_*.py` clone it on the server.
 
+**Post hoc diagnostics before submission (exploratory).** Proposed after the V4 results were seen, with the plan fixed
+in [`docs/plan/PLAN_1223_V4_DIAG.md`](../docs/plan/PLAN_1223_V4_DIAG.md) before any of their numbers: the visual swap
+decomposition, the score aggregation of E1, 50 repeated label permutations of E1, untrained-model reference values and
+the ReAP checks. They change no V4 reading. Start with
+[`audit/results/final_1223_v4/diagnostics/summary.md`](../audit/results/final_1223_v4/diagnostics/summary.md)
+(Traditional Chinese) and [`docs/experiments/12_v4_diagnostics/README.md`](../docs/experiments/12_v4_diagnostics/README.md).
+
 ## Layout
 
 ```
@@ -90,6 +97,7 @@ local/            machine-specific settings (gitignored, never committed)
 | `v3_peer.py` | phase 3, analysis A: Own, Peer, PeerIncl per cross-scene pair and training seed, weighted estimates on the shared resamples (pure functions) |
 | `v3_swap.py` | phase 3, analysis B: population, donor rounds, the four conditions (Original, Matched, Reversed, Shared), the mismatch distances and the weighted bootstrap (pure functions; the inference is in `scripts/v3_b_infer.py`) |
 | `v4_train.py` | phase 4, E1: the training function `fit_v4` (BCE plus the same-scene ranking term; weight 0 reproduces `rq3_train.fit_lstm` bit for bit), the training pair pools, the pair draws, the same-task re-pairing of the control, and the permuted and Bernoulli labels |
+| `v4_diag.py` | phase 4, post hoc diagnostics: out-of-fold per-call risks of the selected E1 configurations, the aggregations max (the original metric), last, mean and last5, and `replicate_estimates` (values, seed, fold and bootstrap values of one label-permutation replicate); used by the aggregation, the untrained reference and the replicate evaluation |
 
 The interface of `data` and `pairs` is documented in
 [`docs/experiments/00_foundation/api.md`](../docs/experiments/00_foundation/api.md).
@@ -119,6 +127,12 @@ The interface of `data` and `pairs` is documented in
 | Z1 E1, same-scene ranking (phase 4) | `v4_tests.py`, `v4_run.py`, `v4_eval.py` | `audit/results/final_1223_v4/e1/` | | `11_final_v4/exp1_ranking.md` |
 | Z2 E2, external method ReAP (phase 4) | `v4_reap_common.py` (module), `v4_reap_data.py`, `v4_reap_train.py`, `v4_reap_perm.py`, `v4_reap_score.py`, `v4_reap_eval.py`, `v4_reap_lengthcheck.py` | `audit/results/final_1223_v4/e2/` | | `11_final_v4/external_method.md`, `exp2.md` |
 | Z3 phase-4 table, macros, figures and summary | `v4_summary.py`, `v4_report_numbers.py`, `v4_figure.py` | `audit/results/final_1223_v4/` (`v4_table.csv`, `summary.md`); `docs/report/v4_numbers.tex` | `audit/results/final_1223_v4/figures/` | `11_final_v4/README.md`, `audit/results/final_1223_v4/summary.md` |
+| D1 visual swap decomposition (post hoc diagnostics) | `v4_diag_swap_handoff.py` (the review's program, unchanged), `v4_diag_swap.py` | `audit/results/final_1223_v4/diagnostics/` (`swap_decomposition.csv`, `swap/`) | | `12_v4_diagnostics/swap.md` |
+| D2 E1 score aggregation (post hoc diagnostics) | `v4_diag_aggregation.py` (`aggregate` CPU, `reinfer` GPU spot check) | `audit/results/final_1223_v4/diagnostics/` (`aggregation.csv`, `aggregation/`) | | `12_v4_diagnostics/aggregation.md` |
+| D3 E1 label-permutation replicates (post hoc diagnostics) | `v4_diag_perm_run.py` (training, `check0`, `labelcheck`), `tools/v4_diag_perm_driver.sh`, `v4_diag_perm_eval.py` (single `--final` evaluation), `v4_diag_perm_checks46.py`, `v4_diag_perm_summary.py`, `v4_diag_perm_figure.py` | `audit/results/final_1223_v4/diagnostics/` (`permutations.csv`, `permutations/`) | `audit/results/final_1223_v4/diagnostics/figures/` (`fig_v4d_perm`) | `12_v4_diagnostics/permutations.md` |
+| D4 untrained-model reference (post hoc diagnostics) | `v4_diag_init.py` (`score` GPU, `analyze` CPU) | `audit/results/final_1223_v4/diagnostics/` (`init_reference.csv`, `init_reference/`) | | `12_v4_diagnostics/init_reference.md` |
+| D5 ReAP checks (post hoc diagnostics) | `v4_diag_reap.py` (`facts`, `aggregate`, `perm_eval`; CPU), `v4_diag_reap_perm.py` (wrapper of `v4_reap_perm.py` that writes outside the E2 work area) | `audit/results/final_1223_v4/diagnostics/reap/` | | `12_v4_diagnostics/reap.md` |
+| D6 report macros and replicate table (post hoc diagnostics) | `v4d_report_numbers.py` | `docs/report/v4d_numbers.tex` (poster copy `docs/poster/v4d_numbers.tex`), `docs/report/v4d_perm_table.tex` | | `12_v4_diagnostics/README.md`, `audit/results/final_1223_v4/diagnostics/summary.md` |
 
 Independent audits of every item: `docs/experiments/05_audit/`.
 
@@ -131,6 +145,7 @@ Independent audits of every item: `docs/experiments/05_audit/`.
 | `fetch_results.sh <item>` | copy the small tables (and figures under 2 MB) from `work/out/<item>/` on the servers to `results/<item>/` |
 | `fetch_v3.sh [subdir]` | phase 3: copy the small tables and figures (text, `.csv.gz`, PNG, PDF, each under 3 MB) from `work/out/final_1223_v3/<subdir>/` in the mirror to `audit/results/final_1223_v3/<subdir>/` (subdir: `foundation`, `safe`, `A`, `B`, `figures`, `summary`, `progress`); deletes nothing |
 | `fetch_v4.sh [subdir]` | phase 4: the same for `work/out/final_1223_v4/<subdir>/` to `audit/results/final_1223_v4/<subdir>/` (subdir: `e1`, `e2`, `figures`, ...); deletes nothing |
+| `v4_diag_perm_driver.sh FIRST LAST "<deadline>"` | post hoc diagnostics: trains the label-permutation replicates FIRST..LAST one after another on the GPU in `CUDA_VISIBLE_DEVICES` (a replicate counts when its 240 files exist); starts no new replicate after the deadline (Taipei time) or when a STOP file exists; writes `DONE`; never evaluates test pairs |
 | `leak_check.sh` | refuses staged changes that contain private identifiers, large files or data files (called by `sync.sh`) |
 
 ## Setup
@@ -306,3 +321,16 @@ machine and use its PICK (E1 used the RTX 3090 GPUs, never a GPU marked EXCLUDED
     Fetch `figures` and copy the PDFs to `docs/report/fig/` (and those the poster uses to `docs/poster/fig/`). The
     report and the poster are built with XeLaTeX (tectonic): `tectonic -X compile docs/report/main.tex` and
     `tectonic -X compile docs/poster/poster.tex`; the PDFs are copied to `docs/report.pdf` and `docs/poster.pdf`.
+23. Post hoc diagnostics (plan `docs/plan/PLAN_1223_V4_DIAG.md`; the exact commands are in the header of each script
+    and in the documents of `docs/experiments/12_v4_diagnostics/`; outputs go to
+    `$COMP_WORK/out/final_1223_v4/diagnostics/`). CPU: `v4_diag_swap_handoff.py`, `v4_diag_swap.py`,
+    `v4_diag_aggregation.py aggregate`, `v4_diag_reap.py facts` and `aggregate`, `v4_diag_init.py analyze`; GPU:
+    `v4_diag_aggregation.py reinfer`, `v4_diag_init.py score`, the replicates with `v4_diag_perm_run.py train --rep 0`
+    and then `tools/v4_diag_perm_driver.sh 1 50 "<deadline>"`, the ReAP folds with `v4_diag_reap_perm.py`. The single
+    evaluation `v4_diag_perm_eval.py --final` has been run once; a second run needs `--rerun-reason`, which is logged.
+    Macros and the replicate table, on the local machine:
+    ```bash
+    python3 -B complementarity/scripts/v4_diag_perm_summary.py       # permutations/summary_macros.csv
+    python3 -B complementarity/scripts/v4d_report_numbers.py         # docs/report/v4d_numbers.tex, poster copy, v4d_perm_table.tex
+    python3 -B complementarity/scripts/v4d_report_numbers.py --check # second code path; every VD- id of main.tex and poster.tex is defined
+    ```

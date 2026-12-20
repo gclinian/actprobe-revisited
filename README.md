@@ -27,6 +27,11 @@ ActProbe ([arXiv:2606.08508](https://arxiv.org/abs/2606.08508)) and SAFE
    architecture (E2, one external detector); summary
    [`audit/results/final_1223_v4/summary.md`](audit/results/final_1223_v4/summary.md) (Traditional Chinese), index
    [`docs/experiments/11_final_v4/README.md`](docs/experiments/11_final_v4/README.md).
+   Post hoc diagnostics before submission (exploratory, proposed after the V4 results were seen; they change no V4
+   reading) check the swap decomposition, the score aggregation and the label-permutation control of E1 (50 further
+   permutations) and the ReAP leak check; summary
+   [`audit/results/final_1223_v4/diagnostics/summary.md`](audit/results/final_1223_v4/diagnostics/summary.md)
+   (Traditional Chinese), index [`docs/experiments/12_v4_diagnostics/README.md`](docs/experiments/12_v4_diagnostics/README.md).
 
 ## Headline findings
 
@@ -127,7 +132,8 @@ progress-matched pairs, a split of the swap contrast by donor motion, a motion s
 gains the intervals exclude) are described in Stage 3 and the appendices; see
 [`docs/experiments/10_final_v3/progress.md`](docs/experiments/10_final_v3/progress.md). The previous versions of the
 report and the poster (*Revisiting ActProbe*, and the v3 version *What Do Multimodal Robot Failure Detectors Actually
-Learn?*) are in [`docs/archive/`](docs/archive/README.md).
+Learn?*) are in [`docs/archive/`](docs/archive/README.md). The V4 versions before the post hoc diagnostics (commit
+`174974c`) are archived there too; the current report adds the diagnostics in its appendix K.
 
 ![Poster preview](docs/poster_preview.png)
 
@@ -142,7 +148,8 @@ audit/                 parts 1-3 (one "run directory"; the code expects to be ru
   env.sh               analysis environment; env_rollout.sh: rollout environment
   results/             small summary tables (*.md, *.csv, *.json under 300 KB) behind the reported numbers;
                        results/final_1223_v3/: part 5, phase 3 (main_table.csv, figures, per-item files);
-                       results/final_1223_v4/: part 5, phase 4 (v4_table.csv, summary.md, e1/, e2/, figures)
+                       results/final_1223_v4/: part 5, phase 4 (v4_table.csv, summary.md, e1/, e2/, figures);
+                       results/final_1223_v4/diagnostics/: post hoc diagnostics (summary.md, checks.md)
   figures/             figures (png + pdf)
   results.tsv          ledger of experiments
   predictions.tsv      predictions registered before the results, with verdicts
@@ -157,10 +164,12 @@ docs/                  report (CVPR template) and poster (A0), PDFs and LaTeX so
   plan/                part 5: plan and pre-registration (sample, primary comparisons, decision rules, change log);
                        phase 2: PLAN_1223.md and PREREGISTRATION_ADDENDUM.md (exploratory analyses, change log 1-5);
                        phase 3: PLAN_1223_V3.md (exploratory analyses S, A, B);
-                       phase 4: PLAN_1223_V4.md (exploratory experiments E1, E2)
+                       phase 4: PLAN_1223_V4.md (exploratory experiments E1, E2);
+                       PLAN_1223_V4_DIAG.md (post hoc diagnostics before submission)
   experiments/         part 5: one result document per work item, audit notes, results index (Traditional Chinese);
                        phase 2 in 06_pairing/, 07_one_update/, 08_second_policy/; start at 09_phase2_summary/summary.md;
-                       phase 3 in 10_final_v3/ (start at 10_final_v3/README.md); phase 4 in 11_final_v4/
+                       phase 3 in 10_final_v3/ (start at 10_final_v3/README.md); phase 4 in 11_final_v4/;
+                       post hoc diagnostics in 12_v4_diagnostics/
   progress/            part 5: progress log (STATUS.md)
   proposal/            part 5: the project proposal
 LICENSES/              full text of third-party licenses
@@ -302,7 +311,9 @@ steps of these pipelines, number audits (`audit*`, `lead_check*`) or one-off che
   fold and seed). E2 runs one external detector as an adaptation of the official code (one sample per policy call, the
   first 25 calls); it has no variant without images, so it compares whole methods. Its leak check (one fold, one seed)
   is below chance for a reason that was not tested by retraining. The manual checks left to the team are listed in
-  [`audit/results/final_1223_v4/summary.md`](audit/results/final_1223_v4/summary.md).
+  [`audit/results/final_1223_v4/summary.md`](audit/results/final_1223_v4/summary.md). The diagnostics added before
+  submission are post hoc and exploratory and change no V4 reading; what they did and did not do is in
+  [`audit/results/final_1223_v4/diagnostics/summary.md`](audit/results/final_1223_v4/diagnostics/summary.md).
 - This is research code. It was produced largely by automated coding agents under human direction. Comments refer to
   the agents' working files (`JOURNAL.md`, `DECISIONS.md`, `rounds/`), which are not included.
 - For the release, absolute paths were replaced by environment variables with defaults relative to the checkout, and
