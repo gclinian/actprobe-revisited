@@ -1,0 +1,101 @@
+# 查核紀錄：報告修訂第一輪的用詞與規則（V4 診斷，W）
+
+- 查核者：v4dtext（獨立查核，未參與產出）
+- 對象：commit `d9caa70` 的 `docs/report/main.tex` 與 `docs/report.pdf`，對照 `174974c` 的 `main.tex`；計畫 [`PLAN_1223_V4_DIAG.md`](../../plan/PLAN_1223_V4_DIAG.md) 第 0、2、3、5、6 節與第 8 節的日期行；組內補充文件的第 1 節與第 5 節；[`PLAN_1223_V4.md`](../../plan/PLAN_1223_V4.md) 第 2 節（用詞）與第 3.5、3.7 節。
+- 性質：被查核的報告新增內容全部是事後（post hoc）的探索性分析，在看過 V4 的結果之後才提出。本查核不改變任何判定：G(Hybrid)、I、Δ7 仍暫不判定。本查核沒有看任何 r ≥ 1 的置換 replicate，也沒有看新的 ReAP 折。
+- 寫定時間：2026-12-20 16:54（台北時間）
+- **結論：不通過（1 個 major，6 個 minor，3 個 nit）。** 這個 major 是附錄 A.1 的一句定義性敘述，修一句即可，不影響任何數字或判定。
+
+## 1. 查了什麼、怎麼查
+
+1. **完整 diff。** 讀了 `git diff 174974c d9caa70 -- docs/report/main.tex` 的每一行（12 行刪除、170 行新增）。`d9caa70` 只改了 `main.tex` 與 `docs/report.pdf`；`d9caa70` 之後這兩個檔沒有再變。
+2. **巨集與結構。** 用自己的 script（scratch，不 commit）比對兩版所有 `\V`、`\Vci`、`\Vlo`、`\Vhi`、`\Vnp`、`\Vns`、`\Vnt` 的呼叫：174974c 的 810 個（巨集, id）組合全部仍在（新版 915 個），沒有遺失的 id，也沒有遺失的 `\label`。RQ1–RQ3、`Stage~1..3`、`Limitation` 的出現次數不變；「pre-regist」29 → 33、「not judged」50 → 59、「exploratory」37 → 44（只增不減）。
+3. **數字與讀法。** 從 `docs/report/*numbers*.tex` 解析出每個被呼叫的 id 的值（89 個 VD id 與 Table 8、摘要用到的 V3/V4 id），逐一核對文字中的讀法字；對 Table 8 與 K.2 的條件敘述，另讀 `audit/results/final_1223_v4/diagnostics/aggregation.csv` 的未進位值、`aggregation/variation.csv`、`swap/loto.csv` 與 `12_v4_diagnostics/reap.md`。
+4. **PDF。** 用 `complementarity/local/tex/build_docs.sh` 在 scratch 重新編譯：32 頁；`main.log` 中 0 個 undefined、0 個 Overfull（只有 14 個 `h` float 改成 `ht` 的警告）；重編的 PDF 文字與 commit 的 `docs/report.pdf` 以 `pdftotext` 比對完全相同。把第 1、4、5、6、7、10、11、30、31、32 頁轉成 PNG 逐頁看過。
+5. **用詞與隱私。** 對新增的 171 行搜尋禁用字（leverage、delve、quietly、load-bearing、honestly）、equal / no difference / no effect / useless、emoji，以及 `hosts.env` 的各個值、使用者名稱、絕對路徑、`@`、`$COMP_WORK`、tmux session 名稱（值沒有印出）。PDF 的 metadata 也看過。
+
+## 2. 逐項結果
+
+### (1) 摘要（決定 A 與補充文件第 5 節）
+
+- 開頭的問題保留，加了「same task, same initial scene, same observation time」。Stage 1 的句子與兩個 SAFE 數字（+6.2、−14.1）保留。
+- Stage 2：Mid 的 M7 − M4 = \Vci{N-A-25-wi-M7mM4}（−3.1 [−7.7, +1.3]），讀作「cannot be distinguished from zero」，與區間相符；Early 值放在括號內。Fusion（−0.6，limited, below 3 points）與 continued vision（−1.9；只限預先約定的 LSTM；stricter reading 下 not judged 並寫了原因；shuffled labels −1.8）都保留。換影像的句子用了決定 A 的寫法（sensitivity has not turned into a clear predictive advantage）。
+- Stage 3：motion 73.4（descriptive）；ReAP 高於 M7（+4.7 [+0.3, +9.2]，下界 > 0，「above」正確）、與 M4 無法區分（+1.6 [−2.6, +5.6]），寫明是 whole methods 的比較；「A label-permutation control did not pass, so the effect of a same-scene ranking term is not judged」，摘要中沒有 I 的數字。預先約定／探索性的句子與「Sensitivity to images is not the same as predictive gain from images」保留。swap D 已移出摘要，仍在正文。
+- 沒有超出判讀的宣稱。缺點見 minor 1、2。
+
+### (2) 暫不判定的量沒有讀法字或效果動詞
+
+- 全文搜尋 I、G(Hybrid)、Δ7、ΔUpdate、analysis B mechanism：正文、Table 3、Table 8、Table 33（標 †）、K 節都只寫值與「not judged」，沒有 above / below / cannot be distinguished，也沒有 improve、reduce 之類的動詞。摘要中「the effect of a same-scene ranking term is not judged」的 effect 是被判定的對象，不是效果動詞。
+- Table 33 中 last5 的真實標籤 I（+4.7 [+0.8, +8.3]）區間在 0 之上，文字沒有給讀法，表註寫明「these rows get no reading word in any column」，符合規則。
+- 沒有把「cannot be distinguished」寫成 equal、no difference、no effect；沒有「Vision is useless」。「the same」只用於設計條件（same task、same pairs、same resamples）與程式重現，不用於兩個估計值。
+
+### (3) 第一次提到時寫明控制狀態
+
+- ΔVision（stricter reading）：第 4 頁的句子寫明原因（Mid、logistic regression、各任務方向不一致），與附錄 F 的原文（+3.3、+0.8 / −0.4、4 正 6 負）一致，並指向 Table 8。
+- ΔUpdate：寫明「its shuffled-label control failed」，與附錄 G.4 的 check (iii) 一致（paired part +0.3 [−2.9, +4.0] 通過；level part 下界 55.5、55.4 高於 50，未通過）。
+- analysis B 的機制：寫明「No control failed here」，是事先寫定的判讀表讓問題保持開放；和控制失敗分開。正文的「only if」敘述是判讀表第 1、2 列的必要條件，正確。
+- E1：三個暫不判定的量在 E1 段落只說明一次（「all three for this one reason」），條件 (b)、(c)、(d) 的 M7 未通過與數字相符（−6.2 [−11.2, −1.1]、−7.0 [−12.7, −1.2]、−4.3 [−8.5, −0.0]）；(a) 的下界 49.3、42.9 不高於 50；M4 的 (d) +2.7 [−1.0, +6.3] 含 0。結論段只引用這個失敗，沒有再展開。Table 3 的表註也寫了原因。
+- Table 8 的每一列（ΔVision、ΔUpdate、B 的兩個 cutoff、A 的 K、E1 控制 (a)–(d)、G(Hybrid)、I、Δ7、E2 外洩檢查）都有控制或規則、完整判準、觀察值（巨集）、狀態與出處。判準與 `PLAN_1223_V4.md` 第 3.5 節（G(Hybrid) 要 (a)(b)；I 要 (a)(b)(c)；Δ7 要 (a) 與 M7 的 (d)）一致；E2 外洩檢查標「described only, no pass rule」，引用的 19 December 16:43 在 V4 計畫第 8 節找得到。
+- 例外：A.1 的引言對 analysis B 的定義性說明有誤（major 1）。
+
+### (4) ReAP − M4 的不精確
+
+- E2 段落新增的一句寫明區間含 0 是因為估計不夠精確，上界 \Vhi{V4-E2-REAPmM4}（+5.6）超過 3 points，所以不排除實務上有意義的增益，並寫明這和控制失敗不同。讀法仍是 cannot be distinguished from zero，緊接著的 whole-method 限制（沒有無影像版本、encoder、輸入、目標、選模都不同，不能歸因於影像）原樣保留。結論段的對應句也一致。A.1 引言也把它與控制失敗分開，沒有列進 Table 8。
+
+### (5) 配對分解的句子
+
+- 第 4–5 頁的句子標了「A post hoc split (App. K.1)」，數字是 \V{VD-SWAP-B}（+11.0）、\Vci{VD-SWAP-C-B}（−1.7 [−4.3, +0.6]）、\Vci{VD-SWAP-B-A}（−11.6 [−18.6, −5.7]），與補充文件（+11.00、−1.74 [−4.34, +0.64]、−11.61 [−18.56, −5.66]）一致；寫明「this is not a causal decomposition」與樣本組成的改變；沒有判斷模型是否辨認具體失敗。K.1 的限制段另寫明被排除的配對沒有低錯配版本、接收者配對的篩選依賴資料，以及「whether the monitor recognises specific failures stays not judged」。
+- K.1 中 B − A「below zero」、C − B「cannot be distinguished from zero」、正式重抽下「the same readings」都與兩種區間相符（正式重抽：B − A [−19.6, −4.9]、C − B [−4.5, +0.8]、C − A [−21.7, −6.0]）。逐一剔除任務的敘述（每個點估計都低於 0）與 `swap/loto.csv` 相符（B − A −0.136 至 −0.084，C − B −0.030 至 −0.006，C − A −0.167 至 −0.091）。A、C 用 V3 正式區間，新列用補充文件的重抽，符合決定 E。
+
+### (6) 新附錄 K
+
+- 開頭先寫地位：post hoc、exploratory、在 V4 結果之後；計畫在 2026-12-20 15:43 寫定並 commit，早於它的數字；V4 判讀不變；不把置換的 I 從真實的 I 減掉；不以任何聚合取代原指標（running max）。和計畫第 0 節一致。
+- K.2 明寫只有一組置換、只作描述、不下「the result is sensitive to the aggregation」之類的標籤；訓練本身用了最大 logit，所以不能說偏移來自評估端；原指標不取代。沒有給任何一組置換加上「偏移來自評估端」的標籤。
+- K.2 的描述與資料相符：max 下三個 seed 的 I 都是負的（−5.5、−7.2、−8.3），其他三種有正有負；last、mean、last5 下 (a) 不成立（last：M4 下界 52.6、M7 53.7；mean：M4 下界 51.2；last5：50.6、53.1），(b)–(d) 都含 0（`aggregation.csv` 的未進位值）；真實標籤下除 Hybrid M4 的 mean（0.7035 對 max 0.7043）外，其他三種聚合的點估計都大於 max；variation 的比例（真實標籤 0.56–0.65，置換與 Bernoulli 0.44–0.52）支持「most pairs」與「about half or fewer」。
+- K.3 的程式檢查寫明「inferred from code, not tested」，與 `reap.md` 第 1 節一致（318 個目標為 1 的樣本全部是 25 次內結束的真成功的最後一次呼叫；真實標籤下沒有；置換模型的成功端從 call 13 起較高）。K 的開頭也寫明 ReAP 的檢查沒有經過獨立重算（`05_audit/` 中確實沒有 ReAP 的查核紀錄；swap 與 aggregation 的查核都是通過）。
+- 沒有提到正在執行的 replicate 或 ReAP 四折，沒有 placeholder（搜尋 replicate、running、TODO、TBD、placeholder 等，只出現「running maximum」）。
+
+### (7) 沒有遺失
+
+- 所有舊巨集呼叫都在（見第 1 節第 2 點）。Limitations 段只增加一句（App. K 是 post hoc），舊句子全部保留。預先約定的敘述、RQ 編號、三段結構、判讀規則都在。附錄的總覽與時間表各加一行。
+- 摘要中刪掉的內容都是決定 A 指定移出的（swap D、I 的數字），但有兩處限定語在摘要中不見了（minor 1、2），正文仍保留。
+
+### (8) PDF
+
+- 32 頁（174974c 是 29 頁）。正文在第 7 頁結束：AI statement 在第 7 頁右欄，References 從同一欄開始。0 undefined、0 overfull。
+- 第 1、4–7 頁：摘要、Fig. 2、Table 2、Table 3、方程式都完整，沒有被切掉。第 10–11 頁：A.1 與 Table 8（table*）完整。第 30–32 頁：K 節、Table 32–35 完整；第 32 頁下半有空白，Table 35 因 `\resizebox` 字很小（nit 3）。
+
+### (9) 文體
+
+- 新增文字是平實的英文短句。沒有禁用字，沒有 emoji。
+
+### (10) 隱私
+
+- 新增的 171 行沒有 host 名稱、`hosts.env` 的任何值、使用者名稱、絕對路徑、e-mail 或 tmux session 名稱（`@` 只出現在 LaTeX 的 `@{}`）。「RTX 3090」是 GPU 型號，174974c 已經在附錄中出現，不是硬體識別碼。PDF metadata 只有 LaTeX / xdvipdfmx 與建立時間。commit `d9caa70` 的訊息也沒有私人識別資訊。
+
+## 3. 發現
+
+### Major
+
+1. **附錄 A.1 對 analysis B 的定義錯了。** 引言寫：「A *rule that leaves the question open* (the mechanism of analysis B; $K$ at $c=13$) means that every check ran as planned, but no row of the reading table fixed in advance applies.」對 K 這句正確（Table 5 的表註：「a case without a row」）。對 B 不正確：前一頁的 Table 6 與附錄 A 的原文（「the fourth row applies at both cutoffs」）都寫判讀表的第 4 列「mechanism not judged」**有適用**。Table 8 自己的判準欄也寫「Otherwise row 4: mechanism not judged」。所以這句和同一份報告的 Table 6 互相矛盾。狀態（not judged、不是控制失敗）本身沒錯，數字也沒錯。建議改成例如「every check ran as planned, but no row of the reading table that allows a reading applies (for B the fall-back row 4, 'not judged', applies; for $K$ at $c=13$ no row applies)」。
+
+### Minor
+
+1. **摘要中換影像的數字少了 cutoff，且把 AUROC 的差寫成「score」。** 「Replacing the frames changes the monitor's score (\V{N-G-swap-25})」跟在「In the first quarter …」兩句後面，讀者會以為 −11.8 是 Early 的值；它其實是 Mid 的 within-scene AUROC 差（Early 的 swap 是 −2.1，無法區分）。174974c 的摘要有「at mid-episode」與「within-scene AUROC」。決定 A 給的就是這個寫法，但加上「At mid-episode」與「its within-scene AUROC」不增加長度多少。
+2. **摘要少了 ReAP 的歸因限制，也少了 motion score 的 cutoff。** 舊摘要寫「these compare whole methods and cannot be attributed to images or to any single factor」；新摘要只剩「a comparison of whole methods」，緊接在「above the original multimodal LSTM」之後，讀者可能把差額歸因於影像。限制在正文與結論都還在，所以不算遺失，但補補充文件第 1 節的「兩者都無法單獨歸因於影像」較安全。motion score 的句子也拿掉了「at mid-episode」與「label-free」。
+3. **K.2 的條件敘述用了報告中沒有印出的數字。** 「condition (a) … fails under last, mean and last5, where a permuted hybrid monitor has its lower bound above 50, while (b)–(d) hold」：mean 下 (a) 不成立的是 Hybrid M4（下界 51.2），Table 34 沒有列 M4；而表中 mean 的 Hybrid M7 下界印成「50.0」（未進位 0.4996，不高於 50），讀者會以為是它。(d) 用到的置換 Δ4、Δ7 也沒有列出。敘述本身與 `aggregation.csv` 相符，但讀者無法從報告核對。建議在 Table 34 加 Hybrid M4（及 Δ4、Δ7）兩三列，或寫明出處。
+4. **K.3 對 App. J.2 長度描述的轉述不完整。** K.3 寫「the earlier post hoc description in App. J.2 did not support the length path」；App. J.2 的原文與 V4 計畫第 8 節（12/20 00:47）是「not supported but not ruled out」。只寫一半，讀起來像排除了這條路徑。
+5. **ReAP 的表註與正文不一致。** Table 35 的表註寫「described only, no reading」，K.3 正文卻寫「The permuted-label model has intervals below 50 under all three aggregations」，用了讀法字「below」。`reap.md` 也寫「只作描述，不加讀法」。這不是暫不判定的量（E2 正文本來就說外洩檢查 below chance），所以不算違規，但兩處應一致：改成「upper ends at 43.4, 45.5 and 40.4」之類的描述，或把表註改掉。
+6. **正文 ΔVision 的原因句容易讀反。** 「under a stricter reading it is not judged, because its directions are inconsistent … and the pre-registered rule leaves a question with a failed check not judged」：前半句才說預先約定的讀法是 limited，後半句又說預先約定的規則讓它不判定。A.1 與 Table 8 的說法（只有 stricter reading 把不一致的方向算成未通過的檢查）是清楚的；正文可改成「because the stricter reading counts its inconsistent directions … as a failed check, and a failed check leaves a question not judged」。
+
+### Nit
+
+1. Table 33 的「$I=G(\text{Hybrid})-G(\text{BCE})^\dagger$」，† 排在 G(BCE) 上，看起來像是 G(BCE) 暫不判定。把 † 放在整列名稱之後。
+2. `docs/report/v4d_numbers.tex` 依產出者自己的說法已經過期（`--check` 因 `init_reference.csv` 不通過）；報告用到的 id 不受影響。這不是 writer 的檔，交給巨集的負責人。
+3. Table 35 因 `\resizebox{\linewidth}` 字比其他表小很多；第 32 頁下半是空白。可以拿掉 `\resizebox` 或改成 `table*`。
+
+## 4. 判定
+
+**不通過（not pass）**：1 個 major（附錄 A.1 對 analysis B「no row applies」的敘述與 Table 6 矛盾）。改一句即可；不需要改任何數字、巨集或判定。其餘項目：決定 A–F 都有做到；暫不判定的量沒有讀法字或效果動詞；控制失敗與「規則讓問題保持開放」、與「估計不精確」分開寫；配對分解標了 post hoc、不是因果、沒有判斷模型是否辨認失敗；新附錄標了事後、探索性、只作描述，沒有取代原指標，沒有提到正在執行的工作，沒有 placeholder；舊巨集、限制、預先約定、RQ 編號、三段結構都在；32 頁、正文在第 7 頁結束、0 undefined、0 overfull；文體與隱私沒有問題。
+
+本查核在 scratch 中重建 PDF 並轉成 PNG，這些輸出都沒有 commit。
