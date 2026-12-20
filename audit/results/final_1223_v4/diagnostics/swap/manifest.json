@@ -1,0 +1,41 @@
+{
+  "script": "complementarity/scripts/v4_diag_swap.py",
+  "commit": "553f2bcf0ea0cdb1f841d7bccf4aac765ff78fc7",
+  "worktree_clean_for_scripts": true,
+  "status": "exploratory, post hoc (after the V3 and V4 results)",
+  "plan": "docs/plan/PLAN_1223_V4_DIAG.md section 2",
+  "started_taipei": "2026-12-20 15:50",
+  "inputs": {
+    "audit/results/final_1223_v3/B/swap_by_pair.csv": "4e6bb8b3b1e3eb52a6bacf205e16e38721c6fe7fa0dfad23373d79d8981b24ca",
+    "audit/results/final_1223_v3/main_table.csv": "7a7abe16c4d2cdda8b4b5888d4e5fba2e0a82272471177639b975f61e79b94d2",
+    "complementarity/scripts/v4_diag_swap_handoff.py": "c078482f364404359b61bf87bf9deca9764a63ac9fcdeda05b77cc19f864f03b"
+  },
+  "inputs_other": [
+    "comp.pairs.cells() and comp.pairs.boot_weights() (episodes.csv of the original run directory, read only)"
+  ],
+  "outputs": [
+    "swap_decomposition.csv",
+    "swap/by_task.csv",
+    "swap/loto.csv",
+    "swap/checks.json",
+    "swap/manifest.json",
+    "swap/handoff_output.txt"
+  ],
+  "handoff_output_sha256": "e310ae64b411bbcb247d73b69ab803394d0116df96a450806f4e2226ae769e32",
+  "python": "3.12.16",
+  "numpy": "2.2.6",
+  "pandas": "2.3.3",
+  "resampling": {
+    "supplement": {
+      "seed": 20261217,
+      "n": 2000,
+      "unit": "73 swap scenes within task"
+    },
+    "official": {
+      "seed": 20261118,
+      "n": 2000,
+      "unit": "500 scenes within task",
+      "source": "comp.pairs.boot_weights()['init']"
+    }
+  }
+}

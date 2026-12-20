@@ -1,0 +1,10 @@
+task,n_pairs,n_scenes,n_pairs_kept,n_scenes_kept,n_pairs_excluded,n_scenes_with_excluded,D_all,D_kept,Dlow_kept,D_excluded
+nom_long/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,16,3,9,2,7,2,0,0,0,0
+nom_long/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,54,9,24,5,30,8,0.24691358024691359,0.34722222222222215,0.34722222222222227,0.16666666666666666
+nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,78,13,71,12,7,2,-0.072649572649572655,-0.12676056338028172,-0.12676056338028174,0.47619047619047616
+nom_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,107,14,51,9,56,13,0.48208722741433019,0.32080610021786493,0.27559912854030499,0.62896825396825384
+nom_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,85,10,52,8,33,5,0.18169934640522881,-0.10523504273504274,-0.18055555555555552,0.63383838383838387
+nom_long/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,48,6,24,4,24,4,0.29282407407407407,0.21412037037037038,0.16203703703703703,0.37152777777777785
+nom_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,69,10,52,8,17,4,0.22624798711755237,0.21688034188034189,0.26709401709401714,0.25490196078431371
+nom_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,47,7,38,7,9,3,0.27600472813238774,0.2982456140350877,0.27631578947368424,0.1820987654320988
+nom_long/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,6,1,6,1,0,0,-0.33333333333333331,-0.33333333333333331,-0.33333333333333331,

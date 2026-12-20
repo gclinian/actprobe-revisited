@@ -1,0 +1,261 @@
+{
+  "status": "exploratory, post hoc (after the V3 and V4 results)",
+  "n_pairs": 510,
+  "n_scenes": 73,
+  "n_tasks": 9,
+  "n_pairs_kept": 327,
+  "n_scenes_kept": 56,
+  "n_pairs_excluded": 183,
+  "official_scene_mapping": {
+    "n_pairs_g_not_matching_cell": 0,
+    "n_cells": 500
+  },
+  "handoff_vs_this": {
+    "available": true,
+    "point": {
+      "A": {
+        "handoff": 22.614,
+        "this": 22.61437908496732,
+        "equal_at_3_decimals": true,
+        "equal_at_2_decimals": true
+      },
+      "B": {
+        "handoff": 11.001,
+        "this": 11.000679578661233,
+        "equal_at_3_decimals": true,
+        "equal_at_2_decimals": true
+      },
+      "C": {
+        "handoff": 9.259,
+        "this": 9.259259259259261,
+        "equal_at_3_decimals": true,
+        "equal_at_2_decimals": true
+      },
+      "excluded": {
+        "handoff": 43.367,
+        "this": 43.36672738312083,
+        "equal_at_3_decimals": true,
+        "equal_at_2_decimals": true
+      },
+      "B-A": {
+        "handoff": -11.614,
+        "this": -11.61369950630609,
+        "equal_at_3_decimals": true,
+        "equal_at_2_decimals": true
+      },
+      "C-B": {
+        "handoff": -1.741,
+        "this": -1.7414203194019706,
+        "equal_at_3_decimals": true,
+        "equal_at_2_decimals": true
+      }
+    },
+    "lo": {
+      "A": {
+        "handoff": 12.532,
+        "this": 12.532118101467415,
+        "equal_at_3_decimals": true,
+        "equal_at_2_decimals": true
+      },
+      "B": {
+        "handoff": -0.734,
+        "this": -0.73367044554522,
+        "equal_at_3_decimals": true,
+        "equal_at_2_decimals": true
+      },
+      "C": {
+        "handoff": -2.342,
+        "this": -2.3418148443029017,
+        "equal_at_3_decimals": true,
+        "equal_at_2_decimals": true
+      },
+      "excluded": {
+        "handoff": 30.672,
+        "this": 30.67241687066503,
+        "equal_at_3_decimals": true,
+        "equal_at_2_decimals": true
+      },
+      "B-A": {
+        "handoff": -18.56,
+        "this": -18.560153275764222,
+        "equal_at_3_decimals": true,
+        "equal_at_2_decimals": true
+      },
+      "C-B": {
+        "handoff": -4.341,
+        "this": -4.341274246266249,
+        "equal_at_3_decimals": true,
+        "equal_at_2_decimals": true
+      }
+    },
+    "hi": {
+      "A": {
+        "handoff": 31.883,
+        "this": 31.882754811326237,
+        "equal_at_3_decimals": true,
+        "equal_at_2_decimals": true
+      },
+      "B": {
+        "handoff": 21.536,
+        "this": 21.53616724982319,
+        "equal_at_3_decimals": true,
+        "equal_at_2_decimals": true
+      },
+      "C": {
+        "handoff": 20.102,
+        "this": 20.10209579458101,
+        "equal_at_3_decimals": true,
+        "equal_at_2_decimals": true
+      },
+      "excluded": {
+        "handoff": 54.956,
+        "this": 54.956145381492604,
+        "equal_at_3_decimals": true,
+        "equal_at_2_decimals": true
+      },
+      "B-A": {
+        "handoff": -5.657,
+        "this": -5.656811774489643,
+        "equal_at_3_decimals": true,
+        "equal_at_2_decimals": true
+      },
+      "C-B": {
+        "handoff": 0.643,
+        "this": 0.6431270599859207,
+        "equal_at_3_decimals": true,
+        "equal_at_2_decimals": true
+      }
+    },
+    "all_points_equal_at_printed_precision": true,
+    "all_intervals_equal_at_2_decimals": true,
+    "note": "the handoff program prints points rounded to 3 decimals; 'exact' agreement of the points can only be checked at that printed precision"
+  },
+  "scene_sum_route_point_maxabs": 4.163336342344337e-17,
+  "supplement_numbers": {
+    "A": {
+      "supplement": 22.61,
+      "this": 22.61437908496732,
+      "equal_at_2_decimals": true
+    },
+    "B": {
+      "supplement": 11.0,
+      "this": 11.000679578661233,
+      "equal_at_2_decimals": true
+    },
+    "C": {
+      "supplement": 9.26,
+      "this": 9.259259259259261,
+      "equal_at_2_decimals": true
+    },
+    "excluded": {
+      "supplement": 43.37,
+      "this": 43.36672738312083,
+      "equal_at_2_decimals": true
+    },
+    "B-A": {
+      "supplement": -11.61,
+      "this": -11.61369950630609,
+      "equal_at_2_decimals": true
+    },
+    "C-B": {
+      "supplement": -1.74,
+      "this": -1.7414203194019706,
+      "equal_at_2_decimals": true
+    },
+    "B-A_lo": {
+      "supplement": -18.56,
+      "this": -18.560153275764222,
+      "equal_at_2_decimals": true
+    },
+    "B-A_hi": {
+      "supplement": -5.66,
+      "this": -5.656811774489643,
+      "equal_at_2_decimals": true
+    },
+    "C-B_lo": {
+      "supplement": -4.34,
+      "this": -4.341274246266249,
+      "equal_at_2_decimals": true
+    },
+    "C-B_hi": {
+      "supplement": 0.64,
+      "this": 0.6431270599859207,
+      "equal_at_2_decimals": true
+    },
+    "counts": {
+      "supplement": "510 pairs / 73 scenes; 327 pairs / 56 scenes",
+      "this": "510 pairs / 73 scenes; 327 pairs / 56 scenes",
+      "equal": true
+    },
+    "all_equal": true
+  },
+  "official_v3_rows": {
+    "A": {
+      "official_id": "B-c25-D",
+      "official_value": 0.2261437908496732,
+      "this": 0.22614379084967323,
+      "abs_diff": 2.7755575615628914e-17,
+      "official_n_pairs": 510,
+      "this_n_pairs": 510,
+      "official_n_scenes": 73,
+      "this_n_scenes": 73,
+      "official_lo95": 0.1233147966055815,
+      "official_hi95": 0.3272978211992526,
+      "this_official_resampling_lo95": 0.12331479660558148,
+      "this_official_resampling_hi95": 0.32729782119925277,
+      "interval_abs_diff": 1.6653345369377348e-16,
+      "official_interval": "95% percentile bootstrap, 2,000 resamples (seed 20261118): whole scenes resampled within task; shared by all B conditions and differences",
+      "official_reading": "positive",
+      "official_weighting": "pair-equal mean per training seed, then the mean over 3 seeds (comp.v3.estimate); the per-pair csv values are seed means, so the two are the same linear statistic"
+    },
+    "C": {
+      "official_id": "B-c25-LOWMIS-D",
+      "official_value": 0.0925925925925926,
+      "this": 0.09259259259259262,
+      "abs_diff": 1.3877787807814457e-17,
+      "official_n_pairs": 327,
+      "this_n_pairs": 327,
+      "official_n_scenes": 56,
+      "this_n_scenes": 56,
+      "official_lo95": -0.0345802679226257,
+      "official_hi95": 0.2049408891818512,
+      "this_official_resampling_lo95": -0.03458026792262555,
+      "this_official_resampling_hi95": 0.20494088918185122,
+      "interval_abs_diff": 1.5265566588595902e-16,
+      "official_interval": "95% percentile bootstrap, 2,000 resamples (seed 20261118): whole scenes resampled within task; shared by all B conditions and differences",
+      "official_reading": "cannot be distinguished",
+      "official_weighting": "pair-equal mean per training seed, then the mean over 3 seeds (comp.v3.estimate); the per-pair csv values are seed means, so the two are the same linear statistic"
+    }
+  },
+  "nan_resamples": {
+    "A": {
+      "supplement": 0,
+      "official": 0
+    },
+    "B": {
+      "supplement": 0,
+      "official": 0
+    },
+    "C": {
+      "supplement": 0,
+      "official": 0
+    },
+    "excluded": {
+      "supplement": 0,
+      "official": 0
+    },
+    "B-A": {
+      "supplement": 0,
+      "official": 0
+    },
+    "C-B": {
+      "supplement": 0,
+      "official": 0
+    },
+    "C-A": {
+      "supplement": 0,
+      "official": 0
+    }
+  },
+  "seconds": 0.44
+}
