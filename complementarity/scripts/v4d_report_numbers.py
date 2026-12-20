@@ -24,7 +24,9 @@ Outputs (byte-identical):
     docs/report/v4d_perm_table.tex: a tabular of the replicates r = 0..k from permutations.csv (r = 0 first, apart):
     I under max with its 95% scene-bootstrap interval, G(Hybrid), G(lambda = 0), Hybrid - lambda = 0 for M4 and M7
     (max), conditions (a)-(d) of the original control (max; Y = holds), and I under last, mean, last5. Points, rounded
-    once with the same functions; \\input it inside a table environment (booktabs).
+    once with the same functions; \\input it inside a table environment (booktabs). Cells follow permutations.md
+    section 5.4 (perm_fmt): a value that is not 0 but rounds to 0.0 gets 2 decimals, a floating-point residue prints
+    $0.0^{*}$; a note row under \\bottomrule says so.
 
 Ids, as they are in the tables (each table's id column), plus derived ids:
     <id>-OFF     a second interval definition of the same row (swap_decomposition.csv: lo95_official/hi95_official,
@@ -132,6 +134,17 @@ def residue_note(raw: str) -> str:
     return ""
 
 
+def small_note(raw: str) -> str:
+    """Comment for a VD-PERM difference that is not 0 and not a residue but prints as $+0.0$ / $-0.0$ (examination
+    nit, v4d_perm_results.md): give the value in points with 2 significant digits so that a writer can use
+    permutations.md's wording (more decimals). Comment only; the macro value keeps the rule of this file."""
+    x = float(raw)
+    if x == 0 or abs(x) < 1e-12 or base.fmt("diff", raw).strip("$+-") != "0.0":
+        return ""
+    return (f"; rounds to 0.0 points at 1 decimal (unrounded {100 * x:+.2g} points), printed with its sign by rule; "
+            f"in text give it with more decimals, as permutations.md does")
+
+
 def entries() -> list:
     """[(id, kind, raw fields, comment, source path)] for every row (and derived id) of every present table."""
     out = []
@@ -148,7 +161,8 @@ def entries() -> list:
             com = f"{q} [{unit}; {status_text(notes)}; reading: {rd}"
             raw = dict(v=r["value"], lo=r["lo95"], hi=r["hi95"], np=r.get("n_pairs", ""), ns=r.get("n_scenes", ""),
                        nt=r.get("n_tasks", ""))
-            out.append((i, kind, raw, com + residue_note(r["value"]) + "]", s["path"]))
+            small = small_note(r["value"]) if (kind == "diff" and i.startswith("VD-PERM-")) else ""
+            out.append((i, kind, raw, com + residue_note(r["value"]) + small + "]", s["path"]))
             for lo_c, hi_c, suf, what in s["alt"]:
                 if r.get(lo_c, "") != "":
                     out.append((i + suf, kind, dict(raw, lo=r[lo_c], hi=r[hi_c]),
@@ -198,6 +212,8 @@ HEAD = r"""% v4d_numbers.tex -- MACHINE-WRITTEN by complementarity/scripts/v4d_r
 % status; a quantity marked "described only, no reading" gets no reading word in the text.
 % Same fields, formats and rounding as v3_numbers.tex (functions imported from v3_report_numbers.py):
 % AUROC levels: points (x 100, 1 decimal); differences: signed points; shares: percent (1 decimal); counts: integers.
+% A difference printed $-0.0$ or $+0.0$ is either a small value (VD-PERM comments give it with 2 significant digits)
+% or a floating-point residue below 1e-12 that is really 0 (the comment says so); do not read a sign into either.
 % Suffixes: -OFF second interval definition of the same row; -S0..-S2 one training seed; -NCOMB donor combinations.
 % Input after v3_numbers.tex, which defines \VthreeDef, \V, \Vci, \Vlo, \Vhi, \Vnp, \Vns, \Vnt.
 \ifcsname VfourDiagNumbersLoaded\endcsname\endinput\fi
@@ -243,6 +259,30 @@ PERM_COND = ["max_cond_a", "max_cond_b_G_hybrid_contains_0", "max_cond_c_I_conta
              "max_cond_d_M4_hyb_minus_bce_contains_0", "max_cond_d_M7_hyb_minus_bce_contains_0"]
 
 
+RESIDUE = 1e-12  # |raw| below this and not 0: floating-point residue (really 0)
+
+
+def perm_fmt(kind: str, raw: str) -> str:
+    """Cell format of the replicate table, the convention of permutations.md section 5.4 (examination nit of
+    v4d_perm_results.md): a residue prints as $0.0^{*}$ (no sign); a value that is not a residue but rounds to 0.0
+    at 1 decimal prints with 2 decimals and its sign ($-0.04$); everything else as base.fmt (1 decimal, signed)."""
+    assert kind == "diff"
+    x = float(raw)
+    if x != 0 and abs(x) < RESIDUE:
+        return "$0.0^{*}$"
+    t = base.fmt(kind, raw)
+    if x != 0 and t.strip("$+-") == "0.0":
+        t = base.signed_tex(raw, 100, 2)
+        assert t.strip("$+-") != "0.00", (raw, "rounds to 0 at 2 decimals; extend the rule")
+    return t
+
+
+PERM_NOTE = ("\\multicolumn{13}{l}{\\footnotesize Points (AUROC $\\times$ 100), rounded once. A value that rounds to "
+             "0.0 is shown with 2 decimals; $0.0^{*}$: floating-point residue} \\\\\n"
+             "\\multicolumn{13}{l}{\\footnotesize (unrounded value not 0 but below $10^{-12}$ in magnitude, really 0; "
+             "permutations.md section 5.7 lists its effect on the counts).} \\\\\n")
+
+
 def perm_cells(r: dict, form) -> list:
     """Cells of one replicate row; form(kind, raw) formats a value ('diff' only here)."""
     yn = {"True": "Y", "False": "N"}
@@ -254,7 +294,7 @@ def perm_cells(r: dict, form) -> list:
             form("diff", r["last_I_value"]), form("diff", r["mean_I_value"]), form("diff", r["last5_I_value"])]
 
 
-def perm_table(form=base.fmt) -> str:
+def perm_table(form=perm_fmt) -> str:
     """docs/report/v4d_perm_table.tex from permutations.csv (None while the table does not exist)."""
     if not (REPO / PERM_CSV).exists():
         return None
@@ -267,7 +307,10 @@ def perm_table(form=base.fmt) -> str:
             "% (AUROC x 100), rounded once from the unrounded value; [ ] = 95% scene-bootstrap interval of that replicate\n"
             "% (not the distribution over replicates). (a)-(d): conditions of the original control (PLAN_1223_V4.md\n"
             "% section 3.5) on the max intervals of that replicate, Y = holds, N = does not; (d) for M4/M7. Described\n"
-            "% only: no reading; the V4 readings (G(Hybrid), I, Delta7 not judged) do not change.\n")
+            "% only: no reading; the V4 readings (G(Hybrid), I, Delta7 not judged) do not change.\n"
+            "% Cells as permutations.md section 5.4: a value that is not 0 but rounds to 0.0 has 2 decimals ($-0.04$);\n"
+            "% $0.0^{*}$ = floating-point residue (unrounded value not 0, below 1e-12 in magnitude; really 0, e.g. r = 39,\n"
+            "% I under last). The table ends with a note row that says this.\n")
     lines = [head, "\\begin{tabular}{rlrrrrcccclll}\n", "\\toprule\n",
              "& \\multicolumn{9}{c}{max (original metric)} & \\multicolumn{3}{c}{$I$ under} \\\\\n",
              "\\cmidrule(lr){2-10}\\cmidrule(lr){11-13}\n",
@@ -277,7 +320,7 @@ def perm_table(form=base.fmt) -> str:
         lines.append(" & ".join(perm_cells(r, form)) + " \\\\\n")
         if r["r"] == "0":
             lines.append(f"\\midrule\n\\multicolumn{{13}}{{l}}{{replicates $r = 1..{k}$}} \\\\\n")
-    lines.append("\\bottomrule\n\\end{tabular}\n")
+    lines.append("\\bottomrule\n" + PERM_NOTE + "\\end{tabular}\n")
     return "".join(lines)
 
 
@@ -427,7 +470,11 @@ def check() -> int:
         def form2(kind, raw):
             assert kind == "diff"
             x = 100 * float(raw)
+            if x != 0 and abs(x) < 100 * 1e-12:
+                return "$0.0^{*}$"
             body = "%.1f" % abs(x)
+            if x != 0 and body == "0.0":
+                body = "%.2f" % abs(x)
             return "$" + (body if x == 0 else ("-" if x < 0 else "+") + body) + "$"
         assert perm_table(form2) == tab, "replicate table differs on the second code path"
         tmsg = f"{PERM_TABLE} current and equal on the second code path ({tab.count(chr(10))} lines)"

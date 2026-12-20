@@ -5,7 +5,7 @@
 - **事後（post hoc）的探索性分析。** 重複置換是在看過 V4 的結果（置換標籤下 I = −7.0）之後才提出的診斷。計畫寫在 [`PLAN_1223_V4_DIAG.md`](../../plan/PLAN_1223_V4_DIAG.md) 第 4 節（commit `a829862`，早於本節任何新數字），執行前的設定在 [`prereg.md`](../../../audit/results/final_1223_v4/diagnostics/prereg.md)。
 - **原 V4 的判定不變。** G(Hybrid)、I、Δ7 仍「暫不判定」，不論本節的結果如何。不拿真實標籤的 I 減去置換標籤的 I 當作校正，也不挑最接近 0 的聚合方式取代原指標。
 - 第 1–4 節與第 5.1 節是設定、r = 0 的重現、成本 T、標籤與配對池的檢查、評估程序，寫在任何 r ≥ 1 被評估之前。**更新（2026-12-20 23:46）：r = 1..50 已全部訓練完成（driver 23:33:47 寫出 DONE，k = 50），評估 `--final` 於 23:39–23:40 只跑了一次；結果在第 5.2–5.15 節。** 描述用詞（計畫第 4.5 節）中只有「控制不穩」成立；聚合方式的規則落在「只列表」。V4 的判定不變。
-- 寫定時間：2026-12-20 16:01（台北時間）；第 5.2 節起寫於 2026-12-20 23:46。
+- 寫定時間：2026-12-20 16:01（台北時間）；第 5.2 節起寫於 2026-12-20 23:46–23:47（上面的更新記 23:46，第 5.2 節開頭記 23:47；兩者都在 commit `7ee0630` 的 23:49 之前）。第 5.16 節的更正寫於 2026-12-21 00:02。
 
 ## 1. replicate 的定義
 
@@ -423,3 +423,15 @@ r = 0（15 個一組）：Hybrid M4 的最佳 epoch 1 / 9 / 30，Hybrid M7 0 / 4
 - 摘要另加了：區間不含 0 的次數依方向分開、AUROC 四列改以 50 為界、每一種量的 r = 0 位置、每一折的比例與中位數、各聚合下條件 (a)–(d) 成立的次數（`summary_macros.csv`）。這些都由評估的表格整理，沒有新的估計。
 - 圖：`fig_v4d_perm`（四格，每種聚合一格；每個 replicate 的 I 一個點，0 線、中位數、r = 0 的值），只畫 `permutations.csv` 中的值。檔案在 `audit/results/final_1223_v4/diagnostics/figures/`，報告用的 PDF 放在 `docs/report/fig/fig_v4d_perm.pdf`（報告的圖都在 `docs/report/fig/`）。
 - 報告巨集：`VD-PERM-…`（`docs/report/v4d_numbers.tex`，id 列在 `v4_diag_perm_summary.py` 的說明中），每個 replicate 的表是 `docs/report/v4d_perm_table.tex`。`docs/report/main.tex` 與海報沒有改。
+- 計畫第 4.6 節要求把檢查寫進 `checks.md`；本軌原本沒有寫，這一條原先也沒有記在這裡。2026-12-21 補上 [`permutations/checks.md`](../../../audit/results/final_1223_v4/diagnostics/permutations/checks.md)（只是索引，指向 `checks_46.json`、`checks.json`、`label_checks.json`、`pool_by_true_outcome.csv` 與本文件第 4、5.10 節），放在本軌的子資料夾，與 ReAP 軌的 `reap/checks.md` 相同；計畫第 7 節列的 `diagnostics/checks.md`（整個回合的交付檔）不由本軌寫。見第 5.16 節。
+- 評估紀錄寫在 `$COMP_WORK/v4/diag/perm_eval_log.txt`（另複製到 `permutations/eval_log.txt`），不在本回合規定的暫存或輸出資料夾（`$COMP_WORK/audit_tmp/`、`$COMP_WORK/out/final_1223_v4/diagnostics/`）之內。這個路徑在 `35755a8` 就寫定（第 5.1 節），`--final` 已只執行一次，所以沒有改程式、也沒有搬檔；只記為與規定的差異。
+
+### 5.16 依獨立查核的更正（2026-12-21 00:02）
+
+依 [`v4d_perm_results.md`](../05_audit/v4d_perm_results.md)（判定通過：0 個 major、1 個 minor、3 個 nit）。事後（post hoc）的探索性分析；沒有重跑評估，沒有任何估計值改變，V4 的判定不變（G(Hybrid)、I、Δ7 暫不判定）。
+
+- **Minor 1（`checks.md`）**：查核正確，`diagnostics/checks.md` 不存在，第 5.15 節也沒有記。補上 `permutations/checks.md`（索引，沒有新數字），並在第 5.15 節記下位置與原因。
+- **Nit 1（表中的 $-0.0$ / $+0.0$）**：查核正確。`v4d_perm_table.tex` 原本照報告巨集的規則把未進位不為 0、進位後為 0.0 的值印成 `$-0.0$` / `$+0.0$`，r = 39 在 last 下的殘差也印成 `$-0.0$`。改在產生它的程式 `v4d_report_numbers.py`（表格的格式函式 `perm_fmt` 與 `--check` 的第二條程式路徑）：與第 5.4 節相同，進位後為 0.0 的值多寫一位小數（r = 5 Δ4 −0.04、r = 10 G(Hybrid) −0.02、r = 13 I +0.02、r = 23 G(Hybrid) −0.02、r = 30 last5 I +0.04、r = 36 Δ4 +0.02、r = 43 last5 I −0.02），殘差印成 `$0.0^{*}$`（r = 39 last I），表的註解與表末加一列說明。巨集的值不改（它們沿用 `v3_numbers.tex` 的格式規則，與其他診斷巨集一致）：`v4d_numbers.tex` 開頭加兩行說明，`VD-PERM-` 中進位後為 0.0 而不是殘差的差值（`VD-PERM-MEAN-D7-MEAN`，−0.0012 points）在註解寫出未進位的值；殘差 `VD-PERM-MEAN-D7-MED` 的註解原本就寫明是殘差。重新產生後 `--check` 通過（1,806 個巨集、1,022 個 id、表格在第二條程式路徑上相同）。
+- **Nit 2（時間）**：查核正確，第 0 節寫 23:46、第 5.2 節開頭寫 23:47。當時沒有分別記錄，無法確定哪一個較準；第 0 節改成兩個時間並列，並註明都早於 commit `7ee0630`（23:49）。
+- **Nit 3（評估紀錄的位置）**：查核正確。`--final` 已只執行一次，改程式或搬檔都不會改變這次執行；只在第 5.15 節記為與規定的差異。
+
