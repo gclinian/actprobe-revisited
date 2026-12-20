@@ -280,7 +280,9 @@ def perm_fmt(kind: str, raw: str) -> str:
 PERM_NOTE = ("\\multicolumn{13}{l}{\\footnotesize Points (AUROC $\\times$ 100), rounded once. A value that rounds to "
              "0.0 is shown with 2 decimals; $0.0^{*}$: floating-point residue} \\\\\n"
              "\\multicolumn{13}{l}{\\footnotesize (unrounded value not 0 but below $10^{-12}$ in magnitude, really 0; "
-             "permutations.md section 5.7 lists its effect on the counts).} \\\\\n")
+             "its effect on the counts is listed in} \\\\\n"
+             "\\multicolumn{13}{l}{\\footnotesize docs/experiments/12\\_v4\\_diagnostics/permutations.md, section 5.7, "
+             "in the repository).} \\\\\n")
 
 
 def perm_cells(r: dict, form) -> list:

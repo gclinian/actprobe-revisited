@@ -142,7 +142,7 @@
   \subhead{Does the monitor use its images?}
   \textbf{Random swap} (pre-registered): M7's frames from another run of the same start change its AUROC by \Vci{N-G-swap-25} at Mid, below zero (Early: \Vci{N-G-swap-13}).
   \begin{tcolorbox}[warnbox]\raggedright
-  \textbf{Outcome-controlled swap} (analysis B, Mid): both runs of a pair get frames from a same-outcome (Matched) or an opposite-outcome (Reversed) run of their start; \textbf{D} = Matched − Reversed = \Vci{B-c25-D} pooled, \Vci{B-c25-LOWMIS-D} in the low-mismatch half; post hoc, keeping only the pairs with a low-mismatch combination already gives \V{VD-SWAP-B}.\par\vspace{1mm}
+  \textbf{Outcome-controlled swap} (analysis B, Mid): both runs of a pair get frames from a same-outcome (Matched) or an opposite-outcome (Reversed) run of their start; \textbf{D} = Matched − Reversed = \Vci{B-c25-D} pooled, \Vci{B-c25-LOWMIS-D} in the low-mismatch half; post hoc and exploratory, keeping only the pairs with a low-mismatch combination already gives \V{VD-SWAP-B}.\par\vspace{1mm}
   \verdict{mechanism not judged}\ \status{exploratory}\par\vspace{1mm}
   Opposite-outcome donors also mismatch the run more in actions and proprioception (‡ rows), which alone can lower its score. The low-mismatch half changes which pairs are compared and cannot rule out other mismatch. D uses the \textbf{true outcomes}: an artificial contrast, not a deployable score.
   \end{tcolorbox}
@@ -200,7 +200,7 @@
     G, permuted labels§ & \Vci{V4-E1-PERM-G-BCE0} & \Vci{V4-E1-PERM-G-HYB} & I = \Vci{V4-E1-PERM-I} \\
     \bottomrule
   \end{tabular}\par}\vspace{3mm}
-  \verdict{not judged}\ {\fontsize{23}{28}\selectfont † Under training labels permuted within task, the intervals of G(Hybrid), of I and of M7's own change (Hybrid − weight 0, \Vci{V4-E1-PERM-D7}, upper bound just below zero) lie below zero, so the control did not meet its conditions. Post hoc, in \V{VD-PERM-K} further permutations the permuted-label I is negative in \V{VD-PERM-MAX-I-NNEG} and all conditions hold in \V{VD-PERM-MAX-COND-ALL}: the control is unstable across permutations; judgement unchanged. ‡ Described only: M6 has no label-permutation control. § M4 and M7 retrained with ranking weight 0 (BCE column) and 0.5 (Hybrid column) on labels permuted within task, scored on the true pairs. M4's change cannot be distinguished from zero. J, same-scene against same-task ranking, is listed only: \Vci{V4-E1-J}.\par}\vspace{2mm}
+  \verdict{not judged}\ {\fontsize{23}{28}\selectfont † Under training labels permuted within task, the intervals of G(Hybrid), of I and of M7's own change (Hybrid − weight 0, \Vci{V4-E1-PERM-D7}, upper bound just below zero) lie below zero, so the control did not meet its conditions. Post hoc, exploratory: over \V{VD-PERM-K} further permutations I < 0 in \V{VD-PERM-MAX-I-NNEG}, all conditions hold in \V{VD-PERM-MAX-COND-ALL}; “control unstable” holds, “shift reproduced” and “original set in the tail” do not; judgement unchanged. ‡ M6 has no permutation control; described only. § M4 and M7 retrained with ranking weight 0 (BCE column) and 0.5 (Hybrid column) on labels permuted within task, scored on the true pairs. M4's change cannot be distinguished from zero. J, same-scene against same-task ranking, is listed only: \Vci{V4-E1-J}.\par}\vspace{2mm}
   \hl{E1 neither supports nor rules out the training objective as a limit.}\par
   \end{minipage}\hfill
   \begin{minipage}[t]{0.30\linewidth}\raggedright
@@ -219,7 +219,7 @@
     \bottomrule
   \end{tabular}\par}\vspace{1mm}
   ReAP above chance; ReAP − M4 cannot be distinguished from zero; ReAP − M7 above zero.\ \status{whole methods only}\par\vspace{1mm}
-  {\fontsize{22}{26.5}\selectfont ReAP has no variant without images and differs from M7 in image encoder, inputs, training target and checkpoint selection: neither difference can be attributed to images or to any single factor. ¶ Leak check (one fold, one seed; described only): below chance, so no sign that test outcomes leak and inflate the score; why it falls below chance was not tested by an intervention; post hoc, the other four folds (seed 0) give \V{VD-REAP-53-PERM-F4S0} to \V{VD-REAP-53-PERM-F1S0}, described only.\par}\vspace{2mm}
+  {\fontsize{22}{26.5}\selectfont ReAP has no variant without images and differs from M7 in image encoder, inputs, training target and checkpoint selection: neither difference can be attributed to images or to any single factor. ¶ Leak check (one fold, one seed; described only): below chance, so no sign that test outcomes leak and inflate the score; why it falls below chance was not tested by an intervention; post hoc and exploratory, the other four folds (seed 0) give \V{VD-REAP-53-PERM-F4S0} to \V{VD-REAP-53-PERM-F1S0}, described only.\par}\vspace{2mm}
   \hl{E2 does not show whether the architecture limits the value of images.}\par
   \end{minipage}
 }
@@ -228,7 +228,7 @@
 \posterbox[plain,top=4mm,bottom=5mm]{name=status,column=1,span=2.2,below=stage3,rowspan=7}{\fontsize{24}{29.5}\selectfont\color{ink}\raggedright
   {\fontsize{32}{38}\selectfont\bfseries\color{accent}Status and limits\par}\vspace{1mm}
   {\color{muted}\textbf{RQ1}: do the compared pairs change method rankings? \textbf{RQ2}: what carries over to another run of the same start? \textbf{RQ3}: can image cues add predictive value?\par}\vspace{1mm}
-  \textbf{Pre-registered} (phase 1): ΔFusion and ΔVision (Early, δ = 3 points); random swap as secondary. \textbf{Exploratory}, fixed before their numbers: later follow-ups (phase 2, v3) and the V4 experiments E1, E2 (plan of 19 Dec 2026 and its dated additions, before any of their test numbers). All re-use the same rollouts after earlier results were seen: \textbf{not an independent validation}. Descriptive rows support no conclusion. Simulation only; RQ2 and RQ3 rest on one policy, SmolVLA (second policy: low power); the label is the final outcome. E1 and E2 are not combined; E2 compares whole methods. Post hoc diagnostics of 20 Dec 2026 (report appendix) change no reading.\par
+  \textbf{Pre-registered} (phase 1): ΔFusion and ΔVision (Early, δ = 3 points); random swap as secondary. \textbf{Exploratory}, fixed before their numbers: later follow-ups (phase 2, v3) and the V4 experiments E1, E2 (plan of 19 Dec 2026 and its dated additions, before any of their test numbers). All re-use the same rollouts after earlier results were seen: \textbf{not an independent validation}. Descriptive rows support no conclusion. Simulation only; RQ2 and RQ3 rest on one policy, SmolVLA (second policy: low power); the label is the final outcome. E1 and E2 are not combined; E2 compares whole methods. Post hoc, exploratory diagnostics of 20 Dec 2026 (report appendix) change no reading.\par
 }
 
 \posterbox[plain,top=4mm,bottom=5mm]{name=also,column=3,span=2,below=stage3,rowspan=7,xshift=26.87mm}{\fontsize{23}{28}\selectfont\color{ink}\raggedright

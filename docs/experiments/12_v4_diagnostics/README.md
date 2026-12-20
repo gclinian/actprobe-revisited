@@ -30,10 +30,10 @@
 | [`v4d_init_reference.md`](../05_audit/v4d_init_reference.md) | 未訓練模型的參考值（第 4.7 節） | 第一輪不通過（2 個 major，文件文字）；修正後第二輪通過 |
 | [`v4d_reap.md`](../05_audit/v4d_reap.md) | ReAP（第 5.1–5.3 節） | 第一輪不通過（1 個 major，一句程式事實的文字）；修正後第二輪通過 |
 | [`v4d_perm_results.md`](../05_audit/v4d_perm_results.md) | 置換 replicate 的單次評估與寫作 | 通過；1 個 minor、3 個 nit |
-| [`v4d_report_numbers.md`](../05_audit/v4d_report_numbers.md) | 報告第一輪修訂的數字 | 通過；5 個 minor、3 個 nit |
-| [`v4d_report_text.md`](../05_audit/v4d_report_text.md) | 報告第一輪修訂的用詞與規則 | 第一輪不通過（1 個 major）；修正後第二輪通過 |
+| [`v4d_report_numbers.md`](../05_audit/v4d_report_numbers.md) | 報告第一輪與第二輪修訂、海報的數字 | 第一輪通過；5 個 minor、3 個 nit。第二輪修訂（W2）通過；1 個 minor、3 個 nit |
+| [`v4d_report_text.md`](../05_audit/v4d_report_text.md) | 報告第一輪與第二輪修訂、海報的用詞與規則 | 第一輪不通過（1 個 major）；修正後第二輪通過。第二輪修訂（W2）通過；7 個 minor、5 個 nit |
 
-報告第二輪（commit `a77dcd7`）與海報的修改（`cb01c43`）尚未經過獨立查核。每一份查核的 major 與處理方式、沒有處理的 minor、仍未解決的事，整理在 [`checks.md`](../../../audit/results/final_1223_v4/diagnostics/checks.md) 第 7、8 節。
+報告第二輪（commit `a77dcd7`）與海報的修改（`cb01c43`）經過兩份獨立查核，都通過（`41bc3ee`、`7e92854`）；兩份的 minor 在 2026-12-21 00:34 的修訂中處理。每一份查核的 major 與處理方式、沒有處理的 minor、仍未解決的事，整理在 [`checks.md`](../../../audit/results/final_1223_v4/diagnostics/checks.md) 第 7、8 節。
 
 ## 閱讀順序
 

@@ -86,7 +86,9 @@
 | 報告第一輪（commit `d9caa70`）的數字 | **通過**（0 個 major、5 個 minor、3 個 nit）。174974c 的 810 個巨集組合全部仍在；1,142 個 VD 巨集欄位重現 | [`v4d_report_numbers.md`](../../../../docs/experiments/05_audit/v4d_report_numbers.md) |
 | 報告第一輪的用詞與規則 | 第一輪**不通過**（1 個 major、6 個 minor、3 個 nit）；修正（`ad4295b`）後第二輪**通過**（0 個 major、0 個 minor、2 個 nit） | [`v4d_report_text.md`](../../../../docs/experiments/05_audit/v4d_report_text.md) |
 | 巨集檔 `v4d_numbers.tex` | `v4d_report_numbers.py --check` 通過（2026-12-21 00:18 本機重跑：1,806 個巨集、1,022 個 id；`main.tex` 380 次 VD- 呼叫、277 個 id，海報 6 次、6 個 id，都有定義；`v4d_perm_table.tex` 在第二條程式路徑上相同） | `complementarity/scripts/v4d_report_numbers.py` |
-| 報告第二輪（`a77dcd7`）與海報（`cb01c43`） | **尚未經過獨立查核**。產出者自己的檢查：報告 35 頁、正文到第 7 頁、0 個 overfull、0 個未定義的參照；海報一頁 A0、0 個 overfull 或 underfull | 兩個 commit 的訊息 |
+| 報告第二輪（`a77dcd7`）與海報（`cb01c43`）的數字 | **通過**（0 個 major、1 個 minor、3 個 nit；commit `41bc3ee`）。先前所有巨集呼叫都在；190 個 VD-PERM／VD-INIT／VD-REAP-53 值與查核者自己重讀、進位一次的結果相同；重建的 PDF 文字相同，35 頁，正文到第 7 頁 | [`v4d_report_numbers.md`](../../../../docs/experiments/05_audit/v4d_report_numbers.md) 的「第二輪修訂（W2）」節 |
+| 報告第二輪與海報的用詞與規則 | **通過**（0 個 major、7 個 minor、5 個 nit；commit `7e92854`） | [`v4d_report_text.md`](../../../../docs/experiments/05_audit/v4d_report_text.md) 的「第二輪修訂（W2）」節 |
+| 兩份 W2 查核的修訂（2026-12-21 00:34） | minor 全部處理（兩份查核的「描述用詞沒有用固定英文名稱」是同一件事）；一行可修的 nit 處理了 6 個（Table 37 表註寫出 repository 中的路徑、Table 8 的 I 列加上 (b) 的次數、正文 E1 句末加回指向 K.2 的參照、K.3 Levels 一句限定在 last/mean/last5、`summary.md` 寫明配對分解不是因果分解、本檔、`summary.md`、`STATUS.md` 與索引中「尚未經過獨立查核」改為查核結果）。沒有處理的 nit：`summary.md` 印出超過一頁；Table 38 排在 Table 37 之前與第 32 頁左欄的間距（產出者已說明，沒有切掉內容）。只改文字與表註；`v4d_report_numbers.py` 只改表註文字，`--check` 通過，`v4d_numbers.tex` 沒有改變；報告 35 頁、正文到第 7 頁、0 個 overfull、0 個未定義的參照；海報一頁、0 個 overfull，E1 註腳仍是 9 行 | 計畫第 8 節 2026-12-21 00:35 的紀錄 |
 
 ## 7. 發現了問題的檢查
 
@@ -120,5 +122,4 @@
 - ReAP fold 1、2 的置換標籤分數在 server D（RTX 4090）上算，同折 seed 0 的真實標籤分數在 RTX 5090 上算；原定在 server A 評分，因 server A 記憶體不足而改（`reap.md` 第 6、7 節）。fold 0 在 E2 時就是這樣。
 - ReAP 的那條路徑（目標 = 1 的樣本全部在 25 次呼叫內結束的真成功 episode 的結尾）沒有以介入檢驗（例如把長度一起置換或拿掉結束點的目標再重訓）。
 - ReAP 第 5.3 節 `perm_eval` 在 commit 前「只對 fold 0 試跑」的內容無法從檔案驗證；四個新折的分數檔都在 commit 之後才寫出（`v4d_reap.md` 第 3 節）。
-- 報告第二輪與海報的修改尚未經過獨立查核（第 6 節）。
 - V4 定稿時留給組員的三項人工核對仍未做（[`../summary.md`](../summary.md) 第 6 節）。

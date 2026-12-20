@@ -394,7 +394,7 @@
 | 未訓練模型的參考值 | 與 E1 相同的初始權重，不用標籤、不訓練 | max 下 M4、M7 是 45.7 與 45.7（`VD-INIT-MAX-*`）；沒有 Hybrid 與 λ = 0 之分，不能說明 I | [`12_v4_diagnostics/init_reference.md`](12_v4_diagnostics/init_reference.md) |
 | ReAP 的必要驗證 | 程式檢查（附行號）；既有逐次分數的 max、last、mean；seed 0 其餘四折的置換標籤訓練 | 沒有發現與寫定定義不一致的實作；max / last / mean 71.1 / 75.5 / 73.2；置換標籤 fold 1–4 的點估計 43.8、39.9、39.3、36.2，都小於 50（fold 1–3 的區間包含 50），逐折與同折真實標籤模型並列，不合併。一條由程式推得的路徑是可能的，沒有以介入檢驗 | [`12_v4_diagnostics/reap.md`](12_v4_diagnostics/reap.md) |
 
-**報告與海報**：報告附錄 K 放這些診斷（K.1–K.4），正文只在 E1 與 E2 的段落各加一兩句；海報只改與報告一致所必需的文字。報告第二輪與海報的修改尚未經過獨立查核。修改清單見 [`diagnostics/summary.md`](../../audit/results/final_1223_v4/diagnostics/summary.md) 第 5 節。
+**報告與海報**：報告附錄 K 放這些診斷（K.1–K.4），正文只在 E1 與 E2 的段落各加一兩句；海報只改與報告一致所必需的文字。報告第二輪與海報的修改經過兩份獨立查核，都通過（0 個 major）；minor 已在 2026-12-21 00:34 修訂。修改清單見 [`diagnostics/summary.md`](../../audit/results/final_1223_v4/diagnostics/summary.md) 第 5 節。
 
 **留給組員**：配對分解表的人工核對；V4 定稿時的三項人工核對仍然有效（[`summary.md`](../../audit/results/final_1223_v4/summary.md) 第 6 節）。
 
@@ -408,8 +408,8 @@
 | [`v4d_init_reference.md`](05_audit/v4d_init_reference.md) | 未訓練模型的參考值 | 第一輪不通過（2 個 major，文件文字）；修正後第二輪通過 |
 | [`v4d_reap.md`](05_audit/v4d_reap.md) | ReAP 的程式檢查、聚合與其餘四折 | 第一輪不通過（1 個 major，一句程式事實的文字）；修正後第二輪通過 |
 | [`v4d_perm_results.md`](05_audit/v4d_perm_results.md) | 置換 replicate 的單次評估與寫作 | 通過；1 個 minor、3 個 nit |
-| [`v4d_report_numbers.md`](05_audit/v4d_report_numbers.md) | 報告第一輪修訂的數字 | 通過；5 個 minor、3 個 nit |
-| [`v4d_report_text.md`](05_audit/v4d_report_text.md) | 報告第一輪修訂的用詞與規則 | 第一輪不通過（1 個 major）；修正後第二輪通過 |
+| [`v4d_report_numbers.md`](05_audit/v4d_report_numbers.md) | 報告第一輪與第二輪修訂、海報的數字 | 第一輪通過；5 個 minor、3 個 nit。第二輪修訂（W2）通過；1 個 minor、3 個 nit |
+| [`v4d_report_text.md`](05_audit/v4d_report_text.md) | 報告第一輪與第二輪修訂、海報的用詞與規則 | 第一輪不通過（1 個 major）；修正後第二輪通過。第二輪修訂（W2）通過；7 個 minor、5 個 nit |
 
 重跑方式見 [`12_v4_diagnostics/README.md`](12_v4_diagnostics/README.md)〈重跑〉與 [`../../complementarity/README.md`](../../complementarity/README.md)〈Phase 4 (V4, exploratory)〉。
 

@@ -46,7 +46,7 @@
 | D3 | E1 的置換標籤重複（N = 50，固定設定） | 完成，獨立查核通過（[`v4d_perm_results.md`](../experiments/05_audit/v4d_perm_results.md)）。r = 0 與 E1 的 240 個模型逐位元相同；N 依量到的成本鎖定為 50，k = 50；評估只跑一次（12/20 23:39）。max 下置換標籤的 I：50 個中負值 37 個，中位數 −2.1，範圍 −9.6 到 +3.9；原控制的四個條件全部成立 17 個。描述用詞：控制不穩成立，偏移重現與原單次結果在尾端不成立，聚合方式只列表。只描述控制的行為，V4 的判定不變 | [`permutations.md`](../experiments/12_v4_diagnostics/permutations.md) |
 | D4 | 未訓練模型的參考值（計畫第 4.7 節） | 完成，獨立查核通過。只作描述；不能說明 I 的偏移 | [`init_reference.md`](../experiments/12_v4_diagnostics/init_reference.md)、[`init_reference.csv`](../../audit/results/final_1223_v4/diagnostics/init_reference.csv) |
 | D5 | ReAP 的必要驗證（程式檢查、max 與 last；seed 0 其餘四折的置換） | 完成，獨立查核第 2 輪通過（[`v4d_reap.md`](../experiments/05_audit/v4d_reap.md)；第 1 輪的 major 是一句程式事實的文字，已更正）。沒有發現與寫定定義不一致的實作；max / last / mean 71.1 / 75.5 / 73.2。置換標籤 fold 1–4（seed 0）的點估計 43.8、39.9、39.3、36.2，fold 1–3 的區間包含 50；逐折描述，不合併。由程式推得的路徑是可能的，沒有以介入檢驗 | [`reap.md`](../experiments/12_v4_diagnostics/reap.md)、`audit/results/final_1223_v4/diagnostics/reap/` |
-| D6 | 報告修訂（摘要、控制狀態、未通過結果的附錄表、事後診斷的附錄 K） | 完成。第一輪（`d9caa70`）兩份查核後修正，第 2 輪通過。第二輪（`a77dcd7`）加入 D3、D5 的結果（附錄 K.3、K.4，正文 E1、E2 各一兩句）；現在 35 頁，正文到第 7 頁。海報（`cb01c43`）只改與報告一致所必需的文字。第二輪與海報**尚未經過獨立查核**。V4 定稿的 PDF 存在 `docs/archive/`；摘要與檢查總表見 [`diagnostics/summary.md`](../../audit/results/final_1223_v4/diagnostics/summary.md)、[`checks.md`](../../audit/results/final_1223_v4/diagnostics/checks.md) | [`docs/report.pdf`](../report.pdf)、[`docs/poster.pdf`](../poster.pdf)、[`v4d_report_text.md`](../experiments/05_audit/v4d_report_text.md)、[`v4d_report_numbers.md`](../experiments/05_audit/v4d_report_numbers.md) |
+| D6 | 報告修訂（摘要、控制狀態、未通過結果的附錄表、事後診斷的附錄 K） | 完成。第一輪（`d9caa70`）兩份查核後修正，第 2 輪通過。第二輪（`a77dcd7`）加入 D3、D5 的結果（附錄 K.3、K.4，正文 E1、E2 各一兩句）；現在 35 頁，正文到第 7 頁。海報（`cb01c43`）只改與報告一致所必需的文字。第二輪與海報經過兩份獨立查核，都通過（`41bc3ee`、`7e92854`，0 個 major）；minor 在 12/21 00:34 修訂（只改文字，判定不變）。V4 定稿的 PDF 存在 `docs/archive/`；摘要與檢查總表見 [`diagnostics/summary.md`](../../audit/results/final_1223_v4/diagnostics/summary.md)、[`checks.md`](../../audit/results/final_1223_v4/diagnostics/checks.md) | [`docs/report.pdf`](../report.pdf)、[`docs/poster.pdf`](../poster.pdf)、[`v4d_report_text.md`](../experiments/05_audit/v4d_report_text.md)、[`v4d_report_numbers.md`](../experiments/05_audit/v4d_report_numbers.md) |
 
 ## 紀錄
 
@@ -277,7 +277,11 @@
   - 留給組員：配對分解表的人工核對（補充文件要求另一位組員獨立核對一次）；先前的三項人工核對仍然有效。
 - 2026-12-21 00:22：**V4 交件前的診斷（事後、探索性）完成。** 原 V4 的判定不變：G(Hybrid)、I、Δ7 暫不判定，分析 B 的機制暫不判定，E2 的讀法不變；沒有拿置換標籤的 I 去減真實標籤的 I。
   - 完成並通過獨立查核：E1 的置換標籤重複（N = 50，k = 50，評估只跑一次；控制不穩成立，偏移重現與原單次結果在尾端不成立，聚合方式只列表）；ReAP seed 0 其餘四折的置換（逐折描述，不合併）。
-  - 報告第二輪（`a77dcd7`，35 頁，正文到第 7 頁）與海報（`cb01c43`）已更新，**尚未經過獨立查核**。
+  - 報告第二輪（`a77dcd7`，35 頁，正文到第 7 頁）與海報（`cb01c43`）已更新，**尚未經過獨立查核**（00:34 更新：兩份查核都已通過，見下一則）。
   - 一頁摘要 [`diagnostics/summary.md`](../../audit/results/final_1223_v4/diagnostics/summary.md)（新舊結果分列）、檢查總表 [`diagnostics/checks.md`](../../audit/results/final_1223_v4/diagnostics/checks.md)、索引 [`12_v4_diagnostics/README.md`](../experiments/12_v4_diagnostics/README.md) 已寫；`docs/experiments/README.md`、頂層與 `complementarity/` 的 README、`docs/archive/README.md` 已加上對應的列。
   - 沒有處理的 minor（不影響數字）：`swap.md` 與 V3 正式列的差寫成浮點讀法的值；`aggregation.csv` 的 points 欄以 17 位有效數字寫出。見 `checks.md` 第 7 節。
   - 留給組員：配對分解表的人工核對（報告附錄 K.1 在核對前就放入，附錄沒有寫出這點）；先前的三項人工核對；是否另請查核報告第二輪與海報；交件後是否刪除 server 上的置換模型檔與畫面快取。
+- 2026-12-21 00:34：**報告第二輪與海報的獨立查核通過，依查核意見修訂（事後、探索性）。** 兩份查核：數字（[`v4d_report_numbers.md`](../experiments/05_audit/v4d_report_numbers.md)，`41bc3ee`）通過，0 個 major、1 個 minor、3 個 nit；用詞與規則（[`v4d_report_text.md`](../experiments/05_audit/v4d_report_text.md)，`7e92854`）通過，0 個 major、7 個 minor、5 個 nit。
+  - 修訂（只改文字，沒有任何數字、描述用詞的結果或 V4 的判定改變）：正文 E1 段與海報 E1 註腳改用描述用詞的固定英文名稱，正文加上跨 replicate 分布的條件與指向 K.2 的參照；附錄 J 的指標句註明不含其他初始化；時間表與 K.3 加上第 4.7 節加入的時間（12/20 16:35）；K.3 的檢查段改指正確的檔案；K.4 的裝置一句改為只量過一個模型；海報四處事後內容加上 exploratory；Table 8 的 I 列加上 (b) 的次數；Table 37 的表註寫出完整路徑（由 `v4d_report_numbers.py` 產生，`--check` 通過，巨集不變）。
+  - 報告 35 頁，正文到第 7 頁，0 個 overfull、0 個未定義的參照；先前呼叫的巨集 id 都還在；海報一頁、版面不變（E1 註腳為了放得下而縮短，仍是 9 行）。
+  - 沒有處理的 nit：`summary.md` 印出超過一頁；Table 38 排在 Table 37 之前與第 32 頁左欄的間距。細節見 [`checks.md`](../../audit/results/final_1223_v4/diagnostics/checks.md) 第 6 節。

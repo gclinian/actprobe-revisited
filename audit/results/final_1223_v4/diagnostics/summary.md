@@ -1,16 +1,16 @@
 # V4 交件前的診斷：一頁摘要
 
-**狀態：全部是事後（post hoc）的探索性分析**，在看過 V4 的結果之後才提出（計畫 [`PLAN_1223_V4_DIAG.md`](../../../../docs/plan/PLAN_1223_V4_DIAG.md)，2026-12-20 15:43 寫定，早於任何新數字）。**V4 的判定不變**：G(Hybrid)、I、Δ7 仍暫不判定，分析 B 的機制仍暫不判定，E2 的讀法不變。沒有拿任何置換標籤的值去減真實標籤的 I，也沒有用其他聚合取代原指標（running max）。寫定：2026-12-21 00:18（台北時間）。數字是 AUROC × 100，方括號是 95% 區間；每個數字的來源與檢查見 [`checks.md`](checks.md)。
+**狀態：全部是事後（post hoc）的探索性分析**，在看過 V4 的結果之後才提出（計畫 [`PLAN_1223_V4_DIAG.md`](../../../../docs/plan/PLAN_1223_V4_DIAG.md)，2026-12-20 15:43 寫定，早於任何新數字）。**V4 的判定不變**：G(Hybrid)、I、Δ7 仍暫不判定，分析 B 的機制仍暫不判定，E2 的讀法不變。沒有拿任何置換標籤的值去減真實標籤的 I，也沒有用其他聚合取代原指標（running max）。寫定：2026-12-21 00:18（台北時間）；00:34 更新報告第二輪與海報的查核結果。數字是 AUROC × 100，方括號是 95% 區間；每個數字的來源與檢查見 [`checks.md`](checks.md)。
 
 ## 1. 做了什麼
 
-- **Visual Swap 配對分解**（計畫第 2 節）：補充文件的數字全部重現；B − A = −11.6 [−18.6, −5.7] 低於 0，C − B = −1.7 [−4.3, +0.6] 與 0 無法區分。→ [`swap.md`](../../../../docs/experiments/12_v4_diagnostics/swap.md)
+- **Visual Swap 配對分解**（計畫第 2 節）：補充文件的數字全部重現；B − A = −11.6 [−18.6, −5.7] 低於 0，C − B = −1.7 [−4.3, +0.6] 與 0 無法區分。這是依一個順序的分解，不是因果分解。→ [`swap.md`](../../../../docs/experiments/12_v4_diagnostics/swap.md)
 - **E1 評分聚合**（第 3 節）：既有模型改用 last、mean、last5 聚合；原本那一組置換的 I 在 max 下是 −7.0，在 last / mean / last5 下是 +1.3 / −1.8 / +0.8，只作描述。→ [`aggregation.md`](../../../../docs/experiments/12_v4_diagnostics/aggregation.md)
 - **E1 置換標籤重複 50 次**（第 4.1–4.6 節）：max 下置換標籤的 I 在 50 個 replicate 中負值 37 個，中位數 −2.1，範圍 −9.6 到 +3.9；描述用詞見第 3 節。→ [`permutations.md`](../../../../docs/experiments/12_v4_diagnostics/permutations.md) 第 5 節
 - **未訓練模型的參考值**（第 4.7 節）：不用標籤、不訓練的 M4、M7 在 max 下是 45.7 與 45.7，last / mean / last5 下 M4 52.7–53.5、M7 48.7–51.7；不能說明 I。→ [`init_reference.md`](../../../../docs/experiments/12_v4_diagnostics/init_reference.md)
 - **ReAP 程式檢查與聚合**（第 5.1、5.2 節）：沒有發現與寫定定義不一致的實作；max / last / mean 是 71.1 / 75.5 / 73.2。→ [`reap.md`](../../../../docs/experiments/12_v4_diagnostics/reap.md) 第 1–3 節
 - **ReAP seed 0 其餘四折的置換**（第 5.3 節）：fold 1–4 的置換標籤點估計 43.8、39.9、39.3、36.2，都小於 50；只作描述。→ `reap.md` 第 7 節
-- 每一軌與報告第一輪都由另一個 agent 用自己的程式重算或檢查（`docs/experiments/05_audit/v4d_*.md`，八份），最後都通過；三份在第一輪找到文字錯誤，修正後通過（[`checks.md`](checks.md) 第 7 節）。報告第二輪與海報還沒有。
+- 每一軌與報告第一輪都由另一個 agent 用自己的程式重算或檢查（`docs/experiments/05_audit/v4d_*.md`，八份），最後都通過；三份在第一輪找到文字錯誤，修正後通過（[`checks.md`](checks.md) 第 7 節）。報告第二輪與海報由兩份查核檢查（數字 `41bc3ee`、用詞與規則 `7e92854`），都通過、0 個 major；兩份的 minor 與一行可修的 nit 在 2026-12-21 00:34 的修訂中處理（[`checks.md`](checks.md) 第 6 節）。
 
 ## 2. 新舊結果分列（不合併、不相減）
 
@@ -43,7 +43,7 @@
 - 報告第二輪（`a77dcd7`）：正文 E1 段加兩句重複置換的結果與描述用詞（判定不變）；E2 外洩檢查一句改為「沒有以介入檢驗」並加上其餘四折；附錄 A.1、J 的對應列與指標句；附錄 K 新增 K.3（重複置換，含 51 列的表、圖 `fig_v4d_perm` 與描述用詞表），K.4 更正 ReAP 目標 = 1 樣本的寫法並加上五折的表。現在 35 頁，正文到第 7 頁。
 - 海報（`cb01c43`）：E1 與 E2 的註腳各加一句、分析 B 的方塊加中間列 B 的值、Status 加一行；為了放得下，調整了幾個方塊的列高與欄寬（字級不變）。
 - V4 定稿的報告與海報封存在 [`docs/archive/`](../../../../docs/archive/README.md)（`report_v4_174974c.pdf`、`poster_v4_174974c.pdf`）。
-- 報告第二輪與海報的修改尚未經過獨立查核。
+- 報告第二輪與海報的修改經過兩份獨立查核（[`v4d_report_numbers.md`](../../../../docs/experiments/05_audit/v4d_report_numbers.md)、[`v4d_report_text.md`](../../../../docs/experiments/05_audit/v4d_report_text.md) 的「第二輪修訂（W2）」節），都通過。依查核意見的修訂（2026-12-21 00:34，只改文字，數字與判定不變）：正文 E1 段與海報 E1 註腳改用描述用詞的固定英文名稱（“control unstable”、“shift reproduced”、“original set in the tail”），正文加上跨 replicate 分布的條件（固定的測試配對、共用的初始權重）；附錄 J 的指標句註明不含其他初始化；時間表與 K.3 加上第 4.7 節的時間（16:35）；K.3 的檢查段改指 `checks_46.json` 與 `permutations.md` 第 4.2 節；K.4 的裝置一句改為只量過一個模型、這幾折沒有量；海報的四處事後內容都加上 exploratory。報告仍是 35 頁，正文到第 7 頁。
 
 ## 6. 與補充文件流程的差異
 
@@ -58,5 +58,5 @@
 - 另一位組員獨立核對配對分解表（補充文件第 2 節的要求；[`swap.md`](../../../../docs/experiments/12_v4_diagnostics/swap.md) 第 5 節）。
 - V4 定稿時的三項人工核對（[`../summary.md`](../summary.md) 第 6 節：V3 的 NEAR 重建、(d) 每一列的上界、從逐對檔重算一格與 I）。
 - 交件後是否刪除 server 上的檔案：置換 replicate 的模型檔（r = 1..50，只有逐次分數與 meta），以及 ReAP 四折的置換標籤模型與重建的畫面快取（21.5 GB）。
-- 決定是否接受報告第二輪與海報的版面調整，或另請查核。
+- 決定是否接受報告第二輪與海報的版面調整（兩份查核已通過）。
 - 12/22 排練、12/23 交件（補充文件第 5 節的時程）。
