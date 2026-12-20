@@ -402,7 +402,7 @@ def cmd_aggregate(_a) -> None:
                                     mean_score=float(M[:, k].mean()), median_score=float(np.median(M[:, k])),
                                     share_peak_at_call=float(np.mean(peak == k))))
     pd.DataFrame(profile).to_csv(out_root() / "percall_profile.csv", index=False, float_format="%.6g")
-    pd.DataFrame(rows_out).to_csv(out_root() / "aggregation.csv", index=False, float_format="%.17g")
+    pd.DataFrame(rows_out).to_csv(out_root() / "aggregation.csv", index=False)  # repr: round trip, points as 71.1
     # provenance: the repository copies of the stored episode-score files have the sha256 listed in manifest.json
     for k, v in manifest["inputs"].items():
         if k.startswith("out/final_1223_v4/e2/") and k.endswith(".csv.gz"):
@@ -451,7 +451,7 @@ def cmd_perm_eval(_a) -> None:
                                          "section 5.3 run" if tag == "PERM" else "E2 true-label model (existing)"),
                                  **st, value_pts=round(100 * st["value"], 1), lo_pts=round(100 * st["lo95"], 1),
                                  hi_pts=round(100 * st["hi95"], 1), status=checks["status"], reading="described only"))
-    pd.DataFrame(rows_out).to_csv(out_root() / "perm_folds.csv", index=False, float_format="%.17g")
+    pd.DataFrame(rows_out).to_csv(out_root() / "perm_folds.csv", index=False)
     wjson(out_root() / "perm_folds_checks.json", checks)
     print(pd.DataFrame(rows_out)[["id", "n_pairs", "value_pts", "lo_pts", "hi_pts"]].to_string(index=False))
 
