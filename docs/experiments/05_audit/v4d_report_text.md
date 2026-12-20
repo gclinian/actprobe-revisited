@@ -99,3 +99,67 @@
 **不通過（not pass）**：1 個 major（附錄 A.1 對 analysis B「no row applies」的敘述與 Table 6 矛盾）。改一句即可；不需要改任何數字、巨集或判定。其餘項目：決定 A–F 都有做到；暫不判定的量沒有讀法字或效果動詞；控制失敗與「規則讓問題保持開放」、與「估計不精確」分開寫；配對分解標了 post hoc、不是因果、沒有判斷模型是否辨認失敗；新附錄標了事後、探索性、只作描述，沒有取代原指標，沒有提到正在執行的工作，沒有 placeholder；舊巨集、限制、預先約定、RQ 編號、三段結構都在；32 頁、正文在第 7 頁結束、0 undefined、0 overfull；文體與隱私沒有問題。
 
 本查核在 scratch 中重建 PDF 並轉成 PNG，這些輸出都沒有 commit。
+
+## 第二輪：修訂 `ad4295b` 的查核（數字與用詞一起看）
+
+- 查核者：v4dround2（獨立查核，未參與產出）
+- 對象：commit `ad4295b`（`docs/report/main.tex`、`docs/report.pdf`、`docs/report/v4d_numbers.tex`、`docs/poster/v4d_numbers.tex`），對照 `d9caa70` 與 `174974c`；兩份第一輪查核（本文件上半與 [`v4d_report_numbers.md`](v4d_report_numbers.md)）的全部發現。
+- 性質：被查核的內容全部是事後（post hoc）的探索性分析，在看過 V4 的結果之後才提出。本查核不改變任何判定：G(Hybrid)、I、Δ7 仍暫不判定。本查核沒有看任何 r ≥ 1 的置換 replicate，也沒有看新的 ReAP 折。
+- 寫定時間：2026-12-20 17:01（台北時間）
+- **結論：通過（0 個 major，0 個 minor，2 個 nit）。**
+
+### R2.1 查了什麼、怎麼查
+
+1. **完整 diff。** 讀了 `git show ad4295b` 的每一行。`ad4295b` 只改這 4 個檔；`main.tex` 改了 18 行，`v4d_numbers.tex` 兩份各只加了 108 行 `VD-INIT` 巨集與 `init_reference.csv` 的來源標頭，刪掉的只有「Not there yet (skipped): init_reference.csv」一行。沒有任何既有巨集的值改變。兩份 `v4d_numbers.tex` 逐位元相同。`ad4295b` 之後這些檔沒有再變（HEAD 即 `ad4295b`）。
+2. **巨集呼叫。** 用自己的 script（scratch，不 commit）比對 `174974c`、`d9caa70`、`ad4295b` 三版的 `\V`、`\Vci`、`\Vlo`、`\Vhi`、`\Vnp`、`\Vns`、`\Vnt` 呼叫（跳過註解）：`174974c` 與 `d9caa70` 的每一個（巨集, id）組合在 `ad4295b` 都還在，沒有任何呼叫次數減少，`\label` 也沒有遺失。新增的只有 Table 34 的 12 個 `\Vci`（`VD-AGG-PERM-{MAX,LAST,MEAN,LAST5}-{HYB-M4,D4,D7}`）與 K.3 的 3 個 `\Vhi`（`VD-REAP-{MAX,LAST,MEAN}-PERM-F0S0`）。
+3. **新數字。** 以 Python 的 `csv` 與 `Decimal`（half-even，進位一次）自己讀 `audit/results/final_1223_v4/diagnostics/aggregation.csv` 與 `reap/aggregation.csv` 的未進位值，和 `v4d_numbers.tex` 的巨集逐格比對：置換標籤下四種聚合的 Hybrid M4、Hybrid M7、weight-0 M7、G(Hybrid)、I、Δ4、Δ7 共 28 列 × 3 個值全部一致；ReAP 置換模型的上界 43.4（0.43376）、45.5（0.45456）、40.4（0.40368）一致。
+4. **`--check`。** 在本機重跑：`v4d_report_numbers.py --check` 通過（1250 個巨集、516 個 id；兩份檔案都是最新且相同；414 個印出值等於 `*_pts`；與 v3/v4 的數字檔沒有共用 id；`main.tex` 有 126 個 `VD-` 呼叫、101 個 id，全部有定義）。`v4_report_numbers.py --check` 與 `v3_report_numbers.py --check` 也都通過。
+5. **PDF。** 用 `build_docs.sh` 在 scratch 重新編譯：32 頁，`main.log` 中 0 個 Overfull、0 個 undefined；重編的 PDF 與 commit 的 `docs/report.pdf` 以 `pdftotext -layout` 比對文字完全相同；文字中沒有 `??`，也沒有漏出的巨集名稱。**正文在第 7 頁結束**：第 7 頁右欄是 AI statement，References 從同一欄開始，第 8 頁是 References 的續頁，附錄 A 從其後開始。把第 1、7、10、11、30、31、32 頁轉成 PNG 看過。
+6. **隱私與用詞。** 對 `ad4295b` 的內容 diff 與 commit 訊息搜尋 `hosts.env` 的各個值、使用者名稱、絕對路徑、e-mail（值沒有印出）：0 筆。新增行沒有禁用字、equal / no effect / no difference / useless，沒有 emoji。
+
+### R2.2 第一輪各發現的處理
+
+| 第一輪發現 | 現在的 `main.tex` / PDF | 結果 |
+|---|---|---|
+| Major（A.1 對 analysis B 說沒有任何一列適用） | 改為「no row … that allows a reading applies: for the mechanism of B the fall-back row~4 (mechanism not judged) applies at both cutoffs, and for $K$ at $c=13$ no row applies」。與附錄 A（「the fourth row applies at both cutoffs」）、Table 6、Table 8 判準欄（「Otherwise row 4」）、Table 5 表註（「a case without a row」）一致。 | 已修正 |
+| 摘要換影像的句子（兩位查核者） | 「At mid-episode, replacing the frames changes the monitor's within-scene AUROC (\V{N-G-swap-25})」；PDF 印 −11.8，是 Mid 的值。 | 已修正 |
+| 摘要 motion score 的 cutoff 與 label-free | 「A simple label-free recent-motion score already reaches 73.4 within a scene at mid-episode (descriptive)」；`PG-b-c25-…` 是 c = 25。174974c 的摘要也寫 label-free。 | 已修正 |
+| 摘要 ReAP 的歸因限制 | 「these compare whole methods and cannot be attributed to images」；正文與結論仍保留「or to any single factor」。 | 已修正 |
+| 正文 ΔVision 的原因句 | 「under a stricter reading, which counts its inconsistent directions (Mid, logistic regression, tasks) as a failed check, it is not judged, because a failed check leaves a question not judged」；預先約定的讀法（limited）留在同一句前半，不再互相矛盾。 | 已修正 |
+| analysis B 段的區間來源 | 在 \Vci{VD-SWAP-B-A} 後加「(intervals of these two differences from the review's resampling, App.~K.1)」；Table 32 表註與 K.1 都用「the review's resampling」這個說法，讀者找得到。 | 已修正 |
+| K.2 的條件敘述無法從表核對（兩位查核者） | Table 34 加了置換的 Hybrid M4、Δ4、Δ7（四種聚合）；表註說明各列對應 (a)–(d)，mean 的 Hybrid M7 下界印成 50.0 但進位前低於 50（0.49959），−0.0 是進位前低於 0（max 的 Δ7 上界 −0.000185）；正文加「(under mean only the hybrid M4)」。我自己核對：last 下 (a) 的 M4、M7 下界 52.6、53.7；mean 只有 M4 的 51.2 高於 50；last5 是 50.6、53.1；三種聚合下 G(Hybrid)、I、Δ4、Δ7 的區間都含 0。敘述正確，且現在可從 Table 34 直接核對。 | 已修正 |
+| K.3 只轉述 App. J.2 的一半 | 改為「found the length path not supported but not ruled out」，與 App. J.2 原文（「it is not supported but not ruled out」）及 V4 計畫第 8 節 12/20 00:47 的紀錄一致。 | 已修正 |
+| Table 35 表註與正文不一致 | 正文改成只列上界 \Vhi{VD-REAP-…-PERM-F0S0}（43.4、45.5、40.4），不再用讀法字；與表註「described only, no reading」一致。 | 已修正 |
+| `v4d_numbers.tex` 過期 | 用既有、未修改的 script 重新產生；只加了 `VD-INIT` 與來源標頭；`--check` 通過（見 R2.1 第 4 點）。 | 已修正 |
+| Nit：Table 8 外洩檢查的出處 | 「V4 plan, Sec.~4.3 (details fixed 19 December, 16:43)」；`PLAN_1223_V4.md` 第 4.3 節是外洩檢查的規則，第 8 節有 2026-12-19 16:43 那一行。 | 已修正 |
+| Nit：Table 8 的 −0.0 | 表註加「An interval end printed as −0.0 lies below zero before rounding (as in Table 28)」；Table 28 的表註確有同樣說明。 | 已修正 |
+| Nit：Table 33 的 † 位置 | † 移到整個 I 列名稱之後。 | 已修正 |
+| Nit：Table 35 的 `\resizebox` | 改成 `table*`，沒有 `\resizebox`，字的大小與 Table 33、34 相同。 | 已修正 |
+| Nit：摘要拿掉「or to any single factor」 | 依決定 A；現在至少保留「cannot be attributed to images」，完整限制在第 5 節與結論。 | 可接受 |
+
+### R2.3 修訂後新增或改變的句子
+
+- 每一個新數字都是巨集，id、母體（815 對、151 場景；ReAP fold 0 的 170 對）與標籤方式都正確。
+- 沒有暫不判定的量得到讀法字或效果動詞：Table 34 中置換標籤的列只作描述；K.2 寫明「this is a computation, not a new reading」；Table 33 的 G(Hybrid)、I、Δ7 仍標 †。
+- 沒有遺失任何限制、預先約定的敘述、RQ 編號、三段結構或狀態說明；結論段仍有「cannot be attributed to images or to any single factor」。
+- `docs/poster/v4d_numbers.tex` 也一起 commit 了。它是同一支 script 產生的逐位元相同副本，屬於本輪診斷新增的檔案（`452cfb0`），`poster.tex` 沒有 `\input` 它，也沒有被改，所以海報的輸出不受影響。產出者在 deviations 中寫明了這一點；不算違反規則。
+
+### R2.4 發現
+
+Major：無。Minor：無。
+
+Nit：
+
+1. 產出者的修訂報告寫「all 111 VD- calls (89 ids) in main.tex are defined」，這是修訂前的數字。修訂後 `--check` 印的是 126 個呼叫、101 個 id（多了 Table 34 的 12 個 id 與 K.3 的 3 個 `\Vhi`），全部有定義。這只影響給協調者的報告，不在任何追蹤的檔案中。
+2. 第 32 頁三個 `table*`（Table 33–35）之間空白很大。這只是版面問題，沒有內容被切掉，產出者已在 deviations 中說明。
+
+### R2.5 判定
+
+**通過（pass）**：0 個 major，0 個 minor，2 個 nit。
+
+- 第一輪的 1 個 major、兩位查核者的 minor 與 nit 都已處理，處理方式正確，沒有改變任何數字或 V4 判定。
+- 三支 `--check` 都通過。
+- 32 頁，正文在第 7 頁結束，0 個 undefined、0 個 overfull，重編的 PDF 文字與 commit 版相同。
+- 沒有私人識別資訊。
+
+scratch 中的重編 PDF、PNG 與比對 script 都沒有 commit。
