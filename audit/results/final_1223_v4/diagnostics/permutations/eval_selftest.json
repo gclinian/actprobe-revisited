@@ -1,0 +1,443 @@
+{
+ "status": "post hoc exploratory diagnostic (docs/plan/PLAN_1223_V4_DIAG.md sections 4.3-4.6, 4.7), written after the V4 results were seen; described only; no V4 reading changes (G(Hybrid), I, Delta7 stay not judged)",
+ "commit": "35755a8468e0bc3a294874c3a88d7fba5caa0e15",
+ "time_taipei": "2026-12-20 16:44:13",
+ "scope": "r = 0 (E1 models) and synthetic tables only; no model file of r >= 1 is opened",
+ "table_e1_perm_rows": {
+  "V4-E1-PERM-HYB-M4": {
+   "max_abs_diff": 0.0,
+   "value": 0.5274028629856852,
+   "table_value": 0.5274028629856852
+  },
+  "V4-E1-PERM-HYB-M7": {
+   "max_abs_diff": 0.0,
+   "value": 0.46543967280163606,
+   "table_value": 0.46543967280163606
+  },
+  "V4-E1-PERM-BCE0-M4": {
+   "max_abs_diff": 0.0,
+   "value": 0.5006134969325153,
+   "table_value": 0.5006134969325153
+  },
+  "V4-E1-PERM-BCE0-M7": {
+   "max_abs_diff": 0.0,
+   "value": 0.5087934560327197,
+   "table_value": 0.5087934560327197
+  },
+  "V4-E1-PERM-G-HYB": {
+   "max_abs_diff": 0.0,
+   "value": -0.06196319018404908,
+   "table_value": -0.06196319018404908
+  },
+  "V4-E1-PERM-G-BCE0": {
+   "max_abs_diff": 0.0,
+   "value": 0.0081799591002045,
+   "table_value": 0.0081799591002045
+  },
+  "V4-E1-PERM-I": {
+   "max_abs_diff": 0.0,
+   "value": -0.07014314928425358,
+   "table_value": -0.07014314928425358
+  },
+  "V4-E1-PERM-D4": {
+   "max_abs_diff": 0.0,
+   "value": 0.026789366053169728,
+   "table_value": 0.026789366053169728
+  },
+  "V4-E1-PERM-D7": {
+   "max_abs_diff": 0.0,
+   "value": -0.04335378323108384,
+   "table_value": -0.04335378323108384
+  }
+ },
+ "table_e1_n_rows": 9,
+ "table_e1_max_abs_diff": 0.0,
+ "table_e1_ok_le_1e-12": true,
+ "aggregation_csv_max_perm_rows": {
+  "n_rows": 9,
+  "n_values": 54,
+  "max_abs_diff": 0.0
+ },
+ "aggregation_csv_ok_le_1e-12": true,
+ "estimates_detail_perm_all_aggs": {
+  "n_values": 432,
+  "max_abs_diff": 0.0
+ },
+ "estimates_detail_ok_le_1e-12": true,
+ "conditions_equal_aggregation_conditions_json": true,
+ "r0_meta_checks": {
+  "r": 0,
+  "n_models": 240,
+  "missing": [],
+  "one_y_fit_sha_per_fold_seed": true,
+  "y_fit_sha_equal_label_checks": true,
+  "keys_sha_equal_dataset": true,
+  "part_equal_split": true,
+  "n_bad_keys": 0,
+  "n_bad_part": 0,
+  "meta_fields_ok": true,
+  "bad_meta": [],
+  "gpu_models": [
+   "NVIDIA GeForce RTX 3090"
+  ],
+  "n_meta_without_gpu": 0,
+  "cuda_visible_devices": [],
+  "n_meta_without_cuda_visible_devices": 240,
+  "gpu_recorded_in_every_meta": true,
+  "cuda_visible_devices_recorded_in_every_meta": false
+ },
+ "r0_meta_ok": true,
+ "r0_timing": {
+  "r": 0,
+  "n_models": 240,
+  "first_written_at": null,
+  "last_written_at": null,
+  "sum_train_time_s": 1627.0963413715363,
+  "first_written_at_taipei": null,
+  "last_written_at_taipei": null
+ },
+ "r0_valid_calls_all_25": true,
+ "r0_n_selected": 60,
+ "synthetic_tests": {
+  "summary_median": {
+   "passed": true,
+   "detail": -0.0702
+  },
+  "summary_mean": {
+   "passed": true,
+   "detail": -0.052039999999999996
+  },
+  "summary_sd_ddof1": {
+   "passed": true,
+   "detail": 0.04551711765918401
+  },
+  "summary_min_max": {
+   "passed": true,
+   "detail": [
+    -0.1,
+    0.01
+   ]
+  },
+  "summary_n_negative": {
+   "passed": true,
+   "detail": 4
+  },
+  "summary_n_interval_excludes_0": {
+   "passed": true,
+   "detail": 2
+  },
+  "summary_n_below_r0_strict": {
+   "passed": true,
+   "detail": 2
+  },
+  "summary_n_below_plan_value": {
+   "passed": true,
+   "detail": 3
+  },
+  "summary_median_boot_se": {
+   "passed": true,
+   "detail": 0.03
+  },
+  "summary_share_negative_per_seed": {
+   "passed": true,
+   "detail": [
+    0.6,
+    0.6,
+    0.6
+   ]
+  },
+  "summary_n_below_only_for_max_I": {
+   "passed": true,
+   "detail": null
+  },
+  "summary_r0_outside": {
+   "passed": true,
+   "detail": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  "summary_refuses_r0_inside": {
+   "passed": true,
+   "detail": null
+  },
+  "shift_holds_at_exactly_80pct": {
+   "passed": true,
+   "detail": {
+    "holds": true,
+    "rule": "max 聚合的 I：k 個 replicate 中至少 80% 的 I < 0",
+    "n_I_negative": 16,
+    "k": 20,
+    "share_I_negative": 0.8,
+    "threshold": 0.8
+   }
+  },
+  "shift_not_at_75pct": {
+   "passed": true,
+   "detail": 0.75
+  },
+  "tail_holds_none_below_no_shift": {
+   "passed": true,
+   "detail": {
+    "holds": true,
+    "rule": "比原本 r = 0 的 I 小的 replicate 少於 5%，且「偏移重現」不成立",
+    "r0_I_value": -0.0702,
+    "n_below_r0": 0,
+    "share_below_r0": 0.0,
+    "threshold": 0.05,
+    "shift_reproduced": false,
+    "n_below_plan_value_minus_0_070": 0,
+    "holds_with_plan_value_minus_0_070": true,
+    "tail_probability_estimated": true
+   }
+  },
+  "tail_not_at_5pct": {
+   "passed": true,
+   "detail": 0.05
+  },
+  "tail_holds_at_2_5pct": {
+   "passed": true,
+   "detail": 0.025
+  },
+  "tail_not_when_shift_holds": {
+   "passed": true,
+   "detail": null
+  },
+  "tail_ties_not_below": {
+   "passed": true,
+   "detail": null
+  },
+  "unstable_holds_at_equality": {
+   "passed": true,
+   "detail": {
+    "holds": true,
+    "rule": "I 的跨 replicate 標準差（ddof 1）>= 各 replicate 場景重抽標準誤的中位數",
+    "sd_I_across_replicates": 0.011547005383792516,
+    "median_boot_se_I": 0.011547005383792516
+   }
+  },
+  "unstable_not_when_sd_below": {
+   "passed": true,
+   "detail": {
+    "holds": false,
+    "rule": "I 的跨 replicate 標準差（ddof 1）>= 各 replicate 場景重抽標準誤的中位數",
+    "sd_I_across_replicates": 0.011547005383792516,
+    "median_boot_se_I": 0.012
+   }
+  },
+  "unstable_uses_median_se": {
+   "passed": true,
+   "detail": 0.251
+  },
+  "agg_sensitive": {
+   "passed": true,
+   "detail": {
+    "outcome": "結果對聚合方式敏感",
+    "share_I_negative": {
+     "max": 1.0,
+     "last": 0.0,
+     "mean": 0.0,
+     "last5": 0.0
+    },
+    "reaches_80_percent": {
+     "max": true,
+     "last": false,
+     "mean": false,
+     "last5": false
+    },
+    "rule": "max 達 80% 而其他三種都未達：結果對聚合方式敏感；四種都達 80%：各種聚合都有偏移（接著檢查配對池、選模與長度遮罩，第 4.6 節）；其他情形只列表",
+    "follow_up_section_4_6": false
+   }
+  },
+  "agg_all_shifted": {
+   "passed": true,
+   "detail": "各種聚合都有偏移"
+  },
+  "agg_only_table_when_one_other_reaches": {
+   "passed": true,
+   "detail": "只列表"
+  },
+  "agg_only_table_when_max_below": {
+   "passed": true,
+   "detail": "只列表"
+  },
+  "agg_share_80pct_counts": {
+   "passed": true,
+   "detail": {
+    "max": 0.8,
+    "last": 0.8,
+    "mean": 0.0,
+    "last5": 0.0
+   }
+  },
+  "note_k_le_10": {
+   "passed": true,
+   "detail": "k <= 10: 只作診斷，不估尾端機率 (plan section 4.5)"
+  },
+  "k_all_in_time": {
+   "passed": true,
+   "detail": 50
+  },
+  "k_last_after_deadline": {
+   "passed": true,
+   "detail": {
+    "k": 49,
+    "used": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49
+    ],
+    "not_used": [
+     {
+      "r": 50,
+      "reason": "finished after the deadline (last written_at not before it)",
+      "last_written_at": 1797811205.0,
+      "last_written_at_taipei": "2026-12-21 08:00:05"
+     }
+    ],
+    "finished_after_deadline": [
+     {
+      "r": 50,
+      "last_written_at": 1797811205.0,
+      "last_written_at_taipei": "2026-12-21 08:00:05"
+     }
+    ],
+    "n_plan": 50,
+    "deadline_taipei": "2026-12-21 08:00",
+    "deadline_unix": 1797811200.0
+   }
+  },
+  "k_at_deadline_not_before": {
+   "passed": true,
+   "detail": null
+  },
+  "k_incomplete_and_not_started": {
+   "passed": true,
+   "detail": [
+    {
+     "r": 30,
+     "reason": "incomplete (117/240 model files)",
+     "last_written_at": null,
+     "last_written_at_taipei": null
+    },
+    {
+     "r": 31,
+     "reason": "not started (no model file)",
+     "last_written_at": null,
+     "last_written_at_taipei": null
+    }
+   ]
+  },
+  "k_consecutive": {
+   "passed": true,
+   "detail": [
+    {
+     "r": 5,
+     "reason": "finished after the deadline (last written_at not before it)",
+     "last_written_at": 1797811210.0,
+     "last_written_at_taipei": "2026-12-21 08:00:10"
+    },
+    {
+     "r": 6,
+     "reason": "would count, but r = 5 does not; r = 1..k must be consecutive",
+     "last_written_at": 1797807839.0,
+     "last_written_at_taipei": "2026-12-21 07:03:59"
+    }
+   ]
+  },
+  "k_missing_written_at": {
+   "passed": true,
+   "detail": {
+    "r": 3,
+    "reason": "written_at missing or not finite (239/240)",
+    "last_written_at": null,
+    "last_written_at_taipei": null
+   }
+  },
+  "k_none_started": {
+   "passed": true,
+   "detail": null
+  },
+  "deadline_is_0000_utc": {
+   "passed": true,
+   "detail": null
+  },
+  "guard_r_ge_1_refused": {
+   "passed": true,
+   "detail": null
+  },
+  "gate_refuses_without_done": {
+   "passed": true,
+   "detail": null
+  },
+  "gate_allows_first_run": {
+   "passed": true,
+   "detail": null
+  },
+  "gate_refuses_second_run": {
+   "passed": true,
+   "detail": null
+  },
+  "gate_refuses_blank_reason": {
+   "passed": true,
+   "detail": null
+  },
+  "gate_allows_rerun_with_reason": {
+   "passed": true,
+   "detail": null
+  }
+ },
+ "n_synthetic_tests": 43,
+ "n_synthetic_passed": 43,
+ "passed": true,
+ "seconds": 1.2
+}

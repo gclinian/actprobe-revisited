@@ -105,3 +105,18 @@ BCE 的遮罩（`rq3_train.DevData.inputs`）：每筆 episode 只有前 L = min
 ## 5. 結果
 
 尚未執行。N = 50 已在啟動前寫進計畫第 8 節；r = 1..50 正在訓練（第 3.1 節）。評估在訓練結束（或期限）之後只跑一次。
+
+### 5.1 評估程序（程式已寫好並自我測試；尚未對任何 r ≥ 1 執行）
+
+寫定時間：2026-12-20 16:44（台北時間）。事後（post hoc）的探索性分析；不論結果如何，原 V4 的判定不變。
+
+- 程式：[`complementarity/scripts/v4_diag_perm_eval.py`](../../../complementarity/scripts/v4_diag_perm_eval.py)，commit `35755a8`。估計直接呼叫 `comp.v4_diag.replicate_estimates(<models>, 'perm')`（與 A 相同的選模、OOF、四種聚合、815 對、seed 平均、場景重抽），不複製、不修改。這支程式只加上 replicate 的集合、檢查、表格、跨 replicate 的摘要與第 4.5 節的描述用詞。
+- replicate 的集合（計畫第 8 節 16:07 的定義）：依序看 r = 1..50。240 個模型檔都存在、且每個 meta 的 `written_at` 都早於 2026-12-21 08:00（台北時間）才計入 k；r = 1..k 必須連續。期限後才完成的 replicate 另列，不評估。r = 0 是 E1 的模型（`v4/e1/models`，perm），另列，不進入 r = 1..k 的摘要。
+- 安全機制：r ≥ 1 的模型檔只有 `--final` 會打開，且 `$COMP_WORK/v4/diag/perm/DONE` 必須存在。`--final` 會在評估紀錄（`v4/diag/perm_eval_log.txt`，另複製到 `permutations/eval_log.txt`）寫一行；第二次 `--final` 必須給 `--rerun-reason`（理由寫進紀錄），否則拒絕。`--progress` 只數檔名。
+- 先檢查、後估計：每個用到的 replicate 有 240 個模型；同一 (r, fold, seed) 的四個條件（含四格設定）只有一個 `y_fit_sha`，且等於 `label_checks.json` 的值；不同 r 的 `y_fit_sha` 都不同；`keys_sha` 與 `part` 等於資料集與該折的切分；每個 meta 都記錄 GPU 型號與 `cuda_visible_devices`（r = 0 的 E1 meta 沒有後者與 `written_at`，另註）；k ≥ 2，且用到的 replicate 都在 DONE 的完成清單中。任何一項不通過，只寫 `checks.json`，不計算任何估計。
+- 輸出（`diagnostics/`）：`permutations.csv`（每個 replicate 一列，r = 0 標明；max 聚合下九個量的值、區間與重抽標準誤；條件 (a)–(d)；last、mean、last5 下的 I 與 G(Hybrid) 附區間；四種聚合下三個 seed 各自的 I；0–1 尺度、完整精度）；`permutations/` 下的 `by_fold_seed.csv`、`selected.csv`、`timing.csv`、`summary.json`、`summary_table.csv`、`descriptors.json`、`checks.json`、`manifest.json`、`eval_log.txt`。
+- 摘要（r = 1..k，各聚合、各量）：中位數、平均、標準差（ddof 1）、最小、最大、負值次數、區間不含 0 的次數、各 replicate 重抽標準誤的中位數；每個 seed 的負值比例（第 4.7 節最後一點）；max 的 I 另列比 r = 0 的值小的次數。
+- 描述用詞（`descriptors.json`，機械判斷，照第 4.5 節）：偏移重現（I < 0 的比例 ≥ 80%）；原單次結果在尾端（比 r = 0 的 I 小的比例 < 5%，且偏移重現不成立）；控制不穩（I 的跨 replicate 標準差 ≥ 重抽標準誤的中位數）；聚合方式（四種聚合各自 I < 0 的比例，依第 4.5 節的規則寫出「結果對聚合方式敏感」、「各種聚合都有偏移」或「只列表」）。分母是 k。「比 r = 0 小」用 r = 0 未四捨五入的值；另列以計畫寫的 −7.0（−0.070）計算的次數與判斷，兩者不同時兩個都報。k ≤ 10 時註明只作診斷、不估尾端機率。
+- 自我測試（`--selftest`，server A 的 CPU，2026-12-20 16:44，commit `35755a8`；[`permutations/eval_selftest.json`](../../../audit/results/final_1223_v4/diagnostics/permutations/eval_selftest.json)）：(i) 只用 r = 0：`table_e1.csv` 的九列 `V4-E1-PERM-*`（值與區間）、`aggregation.csv` 中 perm 的 max 九列（值、區間、三個 seed）、`aggregation/estimates_detail.csv` 中 perm 四種聚合的全部值（含重抽標準誤、五折）都重現，最大絕對差 0.0；條件 (a)–(d) 與 `aggregation/conditions.json` 相同；r = 0 的 meta 檢查通過。(ii) 在記憶體中建的合成表上 43 項單元測試全部通過：摘要的各統計量；每個描述用詞成立與不成立的情況（包括剛好 80%、剛好 5%、標準差等於標準誤中位數、與 r = 0 同值不算「更小」）；k 的規則（全部準時、最後一個超過期限、剛好在期限、未完成、未開始、不連續、缺 `written_at`）；`--final` 的閘門。
+- 另在暫存資料夾做過一次端到端測試（不 commit）：用 E1 的 r = 0 檔案複製出假的 r = 1、2、3（改 meta 的 `replicate`、`y_fit_sha`、`written_at`；r = 3 設在期限後），以 `--final` 跑完整流程：k = 2、r = 3 列為期限後完成，各輸出檔都寫出，r = 1、2 的列與 r = 0 完全相同；第二次 `--final` 被拒絕。測試檔已刪除。
+- 2026-12-20 16:44 的進度（只數檔名）：r = 1..4 各 240/240，r = 5 為 145/240，DONE 不存在。沒有打開、也沒有評估任何 r ≥ 1 的模型檔。
