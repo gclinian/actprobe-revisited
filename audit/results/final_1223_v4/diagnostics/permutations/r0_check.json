@@ -1,0 +1,47 @@
+{
+ "status": "post hoc, exploratory (PLAN_1223_V4_DIAG section 4.2 step 1); no test number is computed here",
+ "n_expected": 240,
+ "n_compared": 240,
+ "n_percall_bitwise_equal": 240,
+ "n_all_fields_equal": 240,
+ "max_abs_percall_diff": 0.0,
+ "fields_compared": [
+  "percall (equal_nan)",
+  "part",
+  "keys_sha",
+  "val_loss",
+  "best_epoch",
+  "epochs_run",
+  "history",
+  "y_fit_sha",
+  "sched_sha1",
+  "val_rank_history",
+  "seed_int",
+  "init_sha1",
+  "lr",
+  "wd",
+  "lam"
+ ],
+ "mismatches": [],
+ "n_launches": 1,
+ "n_worker_starts": 4,
+ "T_seconds": 447.72341084480286,
+ "start": "2026-12-20 15:53:14",
+ "end": "2026-12-20 16:00:41",
+ "T_definition": "wall time from the first worker start to the last model written (meta written_at)",
+ "timezone": "CST",
+ "gpu_models": [
+  "NVIDIA GeForce RTX 3090"
+ ],
+ "cuda_visible_devices": [
+  "1"
+ ],
+ "workers": 4,
+ "threads": 1,
+ "commits": [
+  "22fc70972c5055bd4cdb1c5a84c27cca47ca34b1"
+ ],
+ "sum_train_time_s": 1605.1692507266998,
+ "e1_root": "$COMP_WORK/v4/e1/models (read only)",
+ "passed": true
+}
