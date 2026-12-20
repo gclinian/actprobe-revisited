@@ -108,3 +108,88 @@ Table 32（swap）、33（聚合，真實標籤）、34（聚合，置換標籤�
 ## 5. 判定
 
 **通過（0 個 major）。** 174974c 的每個巨集 id 都仍有呼叫；每個 VD 巨集都等於自己重讀表格、進位一次的結果；swap、聚合與 ReAP 的點估計由自己的程式重現；新表逐格正確；Table 8 的判準與觀察與來源文件相符；PDF 沒有未定義或殘留的巨集，正文仍在第 7 頁結束。5 個 minor 都不改變任何數字或判讀。V4 的判定不變。
+
+## 第二輪修訂（W2）的數字查核
+
+- 時間：2026-12-21 00:28（台北時間）。
+- 查核者：v4dexamnum2（獨立查核，不是產出者）。
+- 對象：報告第二輪 `a77dcd7`（`docs/report/main.tex`、`docs/report.pdf`），海報 `cb01c43`（`docs/poster/poster.tex`、`docs/poster.pdf`、`docs/poster_preview.png`），以及收尾文件 `a064833` 中的 `diagnostics/summary.md`、`diagnostics/checks.md` 與 `STATUS.md` 的新列與新條目。比較基準：`ad4295b` 與 `174974c` 的 `main.tex`、`cb01c43~1` 的 `poster.tex`。
+- 地位：被查核的內容都是事後（post hoc）的探索性診斷，在看過 V4 的結果之後才做。本查核不改 V4 的判定：G(Hybrid)、I、Δ7 仍是「暫不判定」。我沒有改任何產出者的檔案；所有重算程式都在本機 scratch（只用 Python 標準函式庫），不 commit，沒有使用 server。
+- **結論：通過（0 個 major，1 個 minor，3 個 nit）。**
+
+### W2.1 做了什麼、怎麼做
+
+1. **巨集完整性（a）**：以 regex 取出 `174974c`、`ad4295b` 與 HEAD 的 `main.tex`（去掉註解）中所有 `\V`、`\Vci`、`\Vlo`、`\Vhi`、`\Vnp`、`\Vns`、`\Vnt` 呼叫，以及 `cb01c43~1` 與 HEAD 的 `poster.tex`；檢查 VD- id 是否都在 `v4d_numbers.tex` 中定義；跑四支 `--check`；`cmp` 兩份 `v4d_numbers.tex`；掃描兩個 diff 新增行中巨集以外的數字，逐一判斷。
+2. **數值（b）**：自己讀 `permutations/by_fold_seed.csv`，先與 `permutations.csv` 中所有同名欄位逐格比較（3,672 格，全部相等），再自己算 r = 1..50 的中位數、平均、SD（ddof 1）、最小、最大、場景重抽 SE 的中位數、r = 0 的值、比未進位 r = 0 小的個數、負值個數與比例、區間在 0（水準量為 50）之上／之下的個數、三個 seed 與五折的比例與中位數，以及條件 (a)–(d)、(d) 對 M4／M7、四個全部成立的個數（條件也與 `permutations.csv` 的布林欄逐列比對）。`init_reference.csv`、`reap/perm_folds.csv` 直接讀值。全部用 `Decimal` 從 CSV 文字 ×100 做一次 half-even 進位，與巨集檔比較。之後用 `pdftotext -layout docs/report.pdf` 逐格比對 Table 35、36、37（51 列全部）、38、40，與正文、Table 8、K.2–K.4 的句子。
+3. **文字中的數量敘述（c）**：五折的點估計與區間是否含 50、四折的最小與最大、描述用詞依計畫第 4.5 節的條件重新判斷、各條件的個數、fold 2 最後一次呼叫的方向（`reap/perm_folds_profile.csv`）。
+4. **圖（d）**：sha256、建置紀錄中引用的檔名、`fig_v4d_perm_values.json` 的每個點、中位數與 r = 0 與自己從 `permutations.csv` 算的值比較；看第 34 頁的影像。
+5. **建置（e）**：`build_docs.sh` 在 scratch 重建；`pdftotext` 比較；頁數；正文結束頁；log 中的 overfull、underfull、undefined；另以 `git archive ad4295b` 在 scratch 建置第二輪前的報告作為比較。
+6. **海報（f）**：海報 diff 逐行讀；PDF 以 30 dpi 看全圖，以 80 dpi 看 Stage 3 下半、分析 B 方塊與底部三個方塊。
+7. **收尾文件（g）**：寫一支程式抽出 `summary.md`、`checks.md` 與 `STATUS.md` 新增行中的每個數字，到 VD／V4／V3 巨集的印出值、`diagnostics/` 下所有 CSV（含 ×100 進位）與 JSON 中查找；查不到的逐一人工追溯；另外逐項人工核對 `summary.md` 第 2、3 節表中的值與其所在的列是否相符。
+
+### W2.2 結果
+
+**(a) 巨集完整性**
+- `174974c` 的 810 個（巨集, id）組合、`ad4295b` 的 930 個組合在 HEAD（1,120 個組合）全部仍在。與 `ad4295b` 相比沒有任何呼叫次數減少；與 `174974c` 相比只有第一輪查核已記錄的兩個（`\V{N-A-25-wi-M7mM4}`、`\V{B-c25-D}`，2 → 1）。海報沒有任何呼叫消失。
+- `main.tex` 的 277 個 VD- id、`poster.tex` 的 6 個 VD- id 都有定義。
+- `v4d_report_numbers.py --check`（1,806 個巨集、1,022 個 id，main.tex 380 次 VD- 呼叫、poster 6 次，`v4d_perm_table.tex` 為最新）、`v4_report_numbers.py --check`、`v3_report_numbers.py --check`、`v3_progress_numbers.py --check` 都通過；`docs/report/v4d_numbers.tex` 與 `docs/poster/v4d_numbers.tex` 位元相同。
+- 新增行中巨集以外的數字只有：區間或水準的比較點 0 與 50；規則常數 80 %、5 %（計畫第 4.5 節）；成本表的「50, 20 or 10 replicates」與「eight hours」（第 4.2 節）；設計常數 240 fits、at most 100 epochs（`PLAN_1223_V4.md` 第 43 行）、25 calls、calls 0..24、p_24、2,000 resamples、15 true-label models、δ = 3；折號 0–4、seed 0–2；日期與時間（15:43、16:07、16:43、19:00、19:19、23:33、23:39，與計畫第 8 節一致）；版面參數。海報新增行只有日期「20 Dec 2026」與版面參數。沒有手打的結果數字。
+
+**(b) 數值**
+- 報告與海報呼叫的 VD-PERM、VD-INIT、VD-REAP-53 共 190 個（巨集, id）呼叫：自己的進位與巨集檔 0 個不同。巨集檔中全部 495 個 VD-PERM 點值欄位也 0 個不同。
+- Table 35（max 下 9 個量 × 11 欄）、Table 36（四種聚合 × 13 欄）：PDF 的每一格與自己的值相同。
+- Table 37（51 列）：自己從 `permutations.csv` 依表註的規則（一次進位；非 0 但進位成 0.0 的印兩位小數；絕對值 < 1e-12 印 0.0*）產生每一列的 15 格，與 PDF 逐列比較：51 列全部相同。特殊格：r = 5 Δ4 −0.04、r = 10 G(Hyb.) −0.02、r = 13 I +0.02、r = 23 −0.02、r = 30 +0.04、r = 36 +0.02、r = 43 last5 −0.02，以及 r = 39 last 的 0.0*（未進位值 −5.4e−18）。
+- Table 38：37 of 50（74.0 %）、5 of 50（10.0 %）below r = 0（−7.0）、SD 3.3、median SE 2.8、shares 74.0 / 64.0 / 70.0 / 68.0 %，都相同。
+- Table 40 與 `perm_folds.csv` 相同：permuted 30.0 [16.5, 43.4]、43.8 [29.6, 57.1]、39.9 [28.1, 51.9]、39.3 [27.9, 50.5]、36.2 [26.4, 46.1]；true 70.6、78.1、67.1、74.5、67.1 及其區間；配對／場景 170/30、96/18、143/28、196/37、210/38。
+- 正文 E1 句：50、37、median −2.1、10、0、17、SD 3.3、median 2.8；E2 句：36.2、43.8。Table 8：50、37、17；(b) 41、(c) 40、M7 的 (d) 42；四折 43.8、39.9、39.3、36.2。K.3：seed 的比例 76.0 / 72.0 / 66.0 %、中位數 −3.8 / −2.9 / −1.8；五折中位數 +0.3、+1.9、−0.9、−4.0、−4.2（範圍 −4.2 到 +1.9，即 F4 到 F1），比例 50、42、54、74、78 %（範圍 42 到 78 %，即 F1 到 F4）；last 下 50 / 47 / 44 / 50，四個中位數 58.9、57.1、57.9、57.2（範圍 57.1 到 58.9）；mean 與 last5 下八個個數 46、38、30、36、49、47、40、50（範圍 30 到 50）；max 下 Hybrid M4 在 50 之上 22、之下 0；未訓練參考 45.7 [42.6, 49.1]、45.7 [42.1, 49.0]、52.7 [49.2, 56.2]、51.7 [48.0, 55.4]。全部與 PDF 相同。
+- 未進位：SD 3.3235 points ≥ SE 中位數 2.7638 points。
+
+**(c) 文字中的數量敘述**
+- 「all five point values smaller than 50」成立（最大 43.75）；「three of the five intervals containing 50」成立（fold 1–3 上界 57.1、51.9、50.5（未進位 0.5055），fold 0、4 上界 43.4、46.1）；「folds 0 and 4 lie entirely below 50」成立。
+- 「between F4S0 and F1S0」：fold 1–4 的最小是 F4（36.2）、最大是 F1（43.8），成立。
+- 描述用詞依第 4.5 節的條件：偏移重現 37/50 = 74 % < 80 %，不成立；原單次結果在尾端 5/50 = 10 % 不少於 5 %，不成立；控制不穩 3.32 ≥ 2.76，成立；I < 0 的比例 74 / 64 / 70 / 68 %，max 未達 80 %，四種都未達，只列表。報告的判斷相同。
+- r = 39 的殘差算成 0 時，last 的負值由 32 變 31（62 %），不影響任何用詞，Table 36 的 caption 成立。
+- `perm_folds_profile.csv`：fold 0 置換模型成功端平均分數在 call 11、13–24 大於失敗端；fold 1–4 的型態不同；fold 2 在 call 24 是失敗端較大。「does not recur in the same form」「the other way round at the last call」成立。時間軸「19:00 / 19:19」「23:33 / 23:39」與計畫第 8 節相同。
+
+**(d) 圖**
+- `docs/report/fig/fig_v4d_perm.pdf` 與 `diagnostics/figures/fig_v4d_perm.pdf` 的 sha256 相同（d4952e41…）；`main.tex` 用 `fig/fig_v4d_perm.pdf`。`fig_v4d_perm_values.json` 四個面板各 50 個點，排序後與自己從 `permutations.csv` 算的值差 0；中位數與 r = 0 的值相同；x 範圍 [−16, +11] 包含所有點。第 34 頁影像中四個面板、中位數（實線）、r = 0（點線）、0（虛線）與 caption 的說法一致。
+
+**(e) 建置**
+- 重建的 `main.pdf`、`poster.pdf` 經 `pdftotext -layout` 與 commit 的 PDF 文字完全相同；重建的 `poster_preview.png` 與 commit 的位元相同。
+- 報告 35 頁（`ad4295b` 為 32 頁）。正文在第 7 頁結束：第 7 頁有 Conclusion 與 Statement on AI assistance，第 8 頁以 References 開始。
+- `main.log`：0 個 overfull、0 個 underfull、0 個 undefined；`ad4295b` 在 scratch 的建置也是 0 個 overfull、0 個 underfull、0 個 undefined，沒有增加。BibTeX 只有既有的「empty year in dinov3」警告。海報 log 0 個 overfull／underfull。
+
+**(f) 海報**
+- 改動的四處印出：E1 † 註腳「in 50 further permutations the permuted-label I is negative in 37 and all conditions hold in 17」；E2 ¶ 註腳「36.2 to 43.8」；分析 B 方塊「+11.0」（`VD-SWAP-B`，點值，沒有讀法）；Status「Post hoc diagnostics of 20 Dec 2026 (report appendix) change no reading.」。數字都正確。
+- 80 dpi 的裁切圖：這四處都沒有被切掉、重疊或超出框線；底部三個方塊寬度調整後，Recommendations 的 Code 一行在框內。
+
+**(g) 收尾文件**
+- `summary.md`：程式查找後只有 447.7（`permutations/r0_check.json` 的 447.72…）需要人工追溯，可以追溯。人工逐項核對：swap 列（+11.0 [−0.7, +21.5]、−11.6 [−18.6, −5.7]、−1.7 [−4.3, +0.6]、+22.6 [+12.3, +32.7]、+9.3 [−3.5, +20.5]）、E1 置換列（−2.1、−2.4、3.3、10、0、5、17、(a) 27、(b) 41、(c) 40、(d) 33）、聚合列（+1.3 [−3.9, +6.7]、−1.8 [−7.0, +3.3]、+0.8 [−4.5, +6.0]；74 / 64 / 70 / 68 %）、外洩檢查列（四折的值與區間、真實標籤 78.1、67.1、74.5、67.1）、ReAP 聚合（75.5 [71.4, 79.1]、73.2 [68.8, 77.2]）、未訓練參考（M4 52.7–53.5、M7 48.7–51.7）、第 3 節的描述用詞，都與來源相符。
+- `checks.md`：查不到的 14 個全部可以追溯：補充文件的值（11.00）、成本（447.7、22,386 = 50 × 447.7）、程式版本（509775c）、節號（5.10）、`facts.json` 已查核的 0.49、訓練步數 10,000、12,000 = 50 × 240、第一輪查核的 1,142、本次 `--check` 印出的 1,806 與 1,022，以及 GPU 型號。
+- `STATUS.md` 新增行：0 個查不到；D2、D3、D5 的數字與來源相符。
+
+### W2.3 發現
+
+**Major**
+
+無。
+
+**Minor**
+
+1. **正文 E1 句與海報沒有用描述用詞的固定英文名稱。** 正文寫「the control is called unstable across permutations; the shift of the original set is neither reproduced by that rule's 80 % threshold nor an isolated tail value」，海報寫「the control is unstable across permutations」。依規則，英文文字應用「control unstable」「shift reproduced」「original set in the tail」。意思與寫定的條件一致，判斷正確，Table 38 與 K.3 的文字也用了固定名稱，所以不是 major。建議正文改成例如「by the descriptors fixed in advance, “control unstable” holds and neither “shift reproduced” nor “original set in the tail” holds」；海報改成「“control unstable” holds」。這不改任何數字。
+
+**Nit**
+
+1. Table 37 最後的表註寫「permutations.md section 5.7 lists its effect on the counts」，報告其他地方以「in the repository」指向 repository 的檔案；讀者不知道 permutations.md 在哪。建議寫出路徑或改成「the repository's write-up」。
+2. Table 8 的 I 列只寫出 (c) 的次數，(b) 的次數在 G(Hybrid) 列；讀者需要兩列合看。可以接受。
+3. `summary.md` 第 1、5 節與 `STATUS.md`（D6 列與 00:22 的條目）寫「報告第二輪與海報尚未經過獨立查核」；本查核之後這句會過時，需要由協調者更新（本查核不改產出者的檔案）。
+
+### W2.4 沒有做的事與限制
+
+- 區間本身（場景重抽）沒有重抽；我只從每個 replicate 的 `lo95`、`hi95`、`boot_se` 重新做摘要與計數。逐 replicate 的估計與區間已由 `v4d_perm_results.md` 以獨立程式重算過。
+- ReAP 四折的值只從 `perm_folds.csv` 讀取與進位，沒有從逐次分數重算；它們已由 `v4d_reap.md` 獨立重算過。
+- 文字的用詞與讀法（除數字相關者外）不在本查核範圍。
+
+### W2.5 判定
+
+**通過（0 個 major）。** 先前所有巨集呼叫都在，VD- id 都有定義，四支 `--check` 通過；報告與海報呼叫的 190 個 VD-PERM／VD-INIT／VD-REAP-53 值與自己重讀表格、進位一次的結果相同；新表逐格、51 列逐列與 PDF 相同；正文、Table 8 與附錄的數字與數量敘述正確；描述用詞依寫定的條件判斷正確；圖與來源相同；重建的 PDF 文字相同，正文在第 7 頁結束，0 個 overfull、0 個未定義；海報的改動處數字正確、沒有切掉或重疊；收尾文件的數字都可以追溯。V4 的判定不變。
