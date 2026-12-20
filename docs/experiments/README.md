@@ -410,6 +410,7 @@
 | [`v4d_perm_results.md`](05_audit/v4d_perm_results.md) | 置換 replicate 的單次評估與寫作 | 通過；1 個 minor、3 個 nit |
 | [`v4d_report_numbers.md`](05_audit/v4d_report_numbers.md) | 報告第一輪與第二輪修訂、海報的數字 | 第一輪通過；5 個 minor、3 個 nit。第二輪修訂（W2）通過；1 個 minor、3 個 nit |
 | [`v4d_report_text.md`](05_audit/v4d_report_text.md) | 報告第一輪與第二輪修訂、海報的用詞與規則 | 第一輪不通過（1 個 major）；修正後第二輪通過。第二輪修訂（W2）通過；7 個 minor、5 個 nit |
+| [`v4d_final.md`](05_audit/v4d_final.md) | 整個診斷回合的最終查核（既有檔案未變動、封存檔、重建、交付項目、各文件數字一致、私人資訊） | 通過；2 個 minor（已處理）、4 個 nit |
 
 重跑方式見 [`12_v4_diagnostics/README.md`](12_v4_diagnostics/README.md)〈重跑〉與 [`../../complementarity/README.md`](../../complementarity/README.md)〈Phase 4 (V4, exploratory)〉。
 

@@ -4,6 +4,7 @@
 - 基準版本：commit `174974c`（V4 定稿）。V4 定稿的報告與海報存於 `docs/archive/report_v4_174974c.pdf`、`docs/archive/poster_v4_174974c.pdf`（與該 commit 的 `docs/report.pdf`、`docs/poster.pdf` 逐位元相同）。
 - 計畫：[`docs/plan/PLAN_1223_V4_DIAG.md`](../../../../docs/plan/PLAN_1223_V4_DIAG.md)。定義、次數的鎖定規則、停止規則與描述用詞都寫在該文件，之後只在它的第 8 節附加有時間的紀錄。
 - 原 V4 的判定（G(Hybrid)、I、Δ7 暫不判定）不因本資料夾的任何結果而改變。
+- 地位：本資料夾的診斷全部是事後（post hoc）的探索性分析，在看過 V4 的結果之後才提出（計畫第 0 節第 2 點）。（這一行是 2026-12-21 00:42 依最終查核 `docs/experiments/05_audit/v4d_final.md` 補記的，其餘內容沒有改。）
 
 ## 事先固定的設定
 
