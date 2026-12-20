@@ -22,7 +22,9 @@ aggregate  Per-call stage-2 sigmoid scores kept by v4_reap_score.py / v4_reap_pe
 perm_eval  Section 5.3 (only if it was launched): permuted-label seed-0 models of folds 1-4 trained and scored with
            complementarity/scripts/v4_diag_reap_perm.py, next to the true-label seed-0 model of the same fold, on the
            pairs of the 815 whose scene is in that test fold. Refuses unless every planned fold has its score file.
-           -> perm_folds.csv, perm_folds_checks.json
+           Also a descriptive per-call profile per fold (same definition as percall_profile.csv) and checks that
+           fold 0 reproduces V4-E2-PERM-F0S0 / V4-E2-TRUE-F0S0 of table_e2.csv and the fold-0 percall_profile.csv.
+           -> perm_folds.csv, perm_folds_profile.csv, perm_folds_checks.json
 """
 from __future__ import annotations
 
@@ -433,15 +435,29 @@ def cmd_perm_eval(_a) -> None:
     if miss:
         raise SystemExit(f"refused: permuted-label scores missing for folds {miss}")
     rows_out, checks = [], {"status": "post hoc, exploratory (PLAN_1223_V4_DIAG.md section 5.3); described only",
-                            "code_commit": git_head()}
+                            "code_commit": git_head(), "per_call_files": {}}
+    profile = []
     for f in (0,) + PERM53_FOLDS:
         rows = np.flatnonzero(d.fold == f)
         pp = (e2() / "scores" / "perm_test_f0_s0.npz") if f == 0 else (shadow_scores / f"perm_test_f{f}_s0.npz")
         pt = e2() / "scores" / f"test_f{f}_s0.npz"
-        xp = agg(load_percall(pp, rows, L), "max")
-        xt = agg(load_percall(pt, rows, L), "max")
+        checks["per_call_files"][f"f{f}"] = {"perm": sha256(pp), "true": sha256(pt)}
+        pcp, pct = load_percall(pp, rows, L), load_percall(pt, rows, L)
+        xp = agg(pcp, "max")
+        xt = agg(pct, "max")
         m = d.fold[fr] == f
         Pf = P.subset(m)
+        # descriptive per-call profile on this fold's pair ends (same definition as percall_profile.csv of 'aggregate')
+        ends = {"failure_end": np.unique(fr[m]), "success_end": np.unique(sr[m])}
+        for lab, pc in (("perm", pcp), ("true", pct)):
+            for e_name, erows in ends.items():
+                M = np.stack([pc[int(r)][:C25].astype(np.float64) for r in erows])
+                peak = M.argmax(1)
+                for k in range(C25):
+                    profile.append(dict(model=f"{lab}_f{f}_s0", fold=f, labels=lab, end=e_name, episodes=len(erows),
+                                        call=k, mean_score=float(M[:, k].mean()),
+                                        median_score=float(np.median(M[:, k])),
+                                        share_peak_at_call=float(np.mean(peak == k))))
         vp = CP.compare_scores([xp[int(r)] for r in fr[m]], [xp[int(r)] for r in sr[m]], TOL)
         vt = CP.compare_scores([xt[int(r)] for r in fr[m]], [xt[int(r)] for r in sr[m]], TOL)
         for tag, v in (("PERM", vp), ("TRUE", vt)):
@@ -451,9 +467,32 @@ def cmd_perm_eval(_a) -> None:
                                          "section 5.3 run" if tag == "PERM" else "E2 true-label model (existing)"),
                                  **st, value_pts=round(100 * st["value"], 1), lo_pts=round(100 * st["lo95"], 1),
                                  hi_pts=round(100 * st["hi95"], 1), status=checks["status"], reading="described only"))
+    # fold 0 must reproduce the existing E2 rows (max) and the fold-0 per-call profile of 'aggregate'
+    table = pd.read_csv(repo() / "audit" / "results" / "final_1223_v4" / "e2" / "table_e2.csv").set_index("id")
+    rep = {}
+    for tag, src in (("PERM", "V4-E2-PERM-F0S0"), ("TRUE", "V4-E2-TRUE-F0S0")):
+        r = next(x for x in rows_out if x["id"] == f"VD-REAP-53-{tag}-F0S0")
+        t = table.loc[src]
+        rep[src] = dict(value=r["value"], lo95=r["lo95"], hi95=r["hi95"], table_value=float(t.value),
+                        table_lo95=float(t.lo95), table_hi95=float(t.hi95),
+                        max_abs_diff=max(abs(r["value"] - t.value), abs(r["lo95"] - t.lo95), abs(r["hi95"] - t.hi95)))
+    checks["fold0_reproduces_table_e2"] = rep
+    prof = pd.DataFrame(profile)
+    old = out_root() / "percall_profile.csv"
+    if old.exists():
+        o = pd.read_csv(old)
+        n = prof[prof.fold == 0].copy()
+        mg = o.merge(n, on=["model", "end", "call"], suffixes=("_old", "_new"))
+        checks["fold0_profile_vs_percall_profile_csv"] = {
+            "rows_matched": int(len(mg)), "rows_old": int(len(o)),
+            "max_abs_diff_mean_score": float((mg.mean_score_old - mg.mean_score_new).abs().max()),
+            "note": "percall_profile.csv is written with 6 significant digits"}
+    prof.to_csv(out_root() / "perm_folds_profile.csv", index=False, float_format="%.6g")
     pd.DataFrame(rows_out).to_csv(out_root() / "perm_folds.csv", index=False)
     wjson(out_root() / "perm_folds_checks.json", checks)
-    print(pd.DataFrame(rows_out)[["id", "n_pairs", "value_pts", "lo_pts", "hi_pts"]].to_string(index=False))
+    print(pd.DataFrame(rows_out)[["id", "n_pairs", "n_scenes", "value_pts", "lo_pts", "hi_pts"]].to_string(index=False))
+    print(json.dumps({k: checks[k] for k in ("fold0_reproduces_table_e2", "fold0_profile_vs_percall_profile_csv")
+                      if k in checks}, indent=1))
 
 
 def main():
