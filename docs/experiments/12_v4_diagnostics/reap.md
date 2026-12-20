@@ -3,7 +3,7 @@
 ## 0. 狀態
 
 - **事後（post hoc）、探索性、只作描述。** 這些檢查是在看過 V4 的結果（包括 E2 外洩檢查 `V4-E2-PERM-F0S0` = 30.0 [16.5, 43.4]）之後才做的。它們不改變 E2 的任何數字或讀法，也不改變 V4 的判定：G(Hybrid)、I、Δ7 維持暫不判定。
-- 計畫：[`PLAN_1223_V4_DIAG.md`](../../plan/PLAN_1223_V4_DIAG.md) 第 5.1、5.2 節，以及第 5.3 節的**準備**（沒有啟動）。
+- 計畫：[`PLAN_1223_V4_DIAG.md`](../../plan/PLAN_1223_V4_DIAG.md) 第 5.1、5.2 節，以及第 5.3 節的準備；第 5.3 節的訓練在 2026-12-20 16:20 啟動（見第 4 節與第 6 節），尚無任何數字。
 - **ReAP 沒有同架構的無影像對照**，所以這裡的任何結果都不能拆出影像（Vision）的貢獻。
 - 寫定時間：2026-12-20 15:57（台北時間）。
 - 程式（新檔，既有程式都沒有改）：`complementarity/scripts/v4_diag_reap.py`（commit `c37155e`；`4adb2b9` 只改了 CSV 的數字格式）與 `v4_diag_reap_perm.py`（`c37155e`）。結果檔由 `4adb2b9` 的 mirror 在 server 上只用 CPU 產生。
@@ -49,12 +49,13 @@
 - 三種聚合方式下，置換標籤模型的區間都不含 50。這只是描述：只有一折、一個 seed、一次置換，區間只反映場景的重抽，不含置換與訓練的變異。
 - 這張表不取代 E2 的任何數字。E2 的分數仍是 max；不從三種聚合中挑選任何一種。
 
-## 4. 第 5.3 節的準備（沒有啟動，[`launch_plan.md`](../../../audit/results/final_1223_v4/diagnostics/reap/launch_plan.md)）
+## 4. 第 5.3 節的準備（2026-12-20 16:20 已啟動訓練，[`launch_plan.md`](../../../audit/results/final_1223_v4/diagnostics/reap/launch_plan.md)）
 
 - 做法與 fold 0 完全相同（`v4_reap_perm.py` 的置換方式、`default_rng([20261220, fold, 0])`、官方程式與設定、seed 0、評分），只換折；`v4_diag_reap_perm.py` 只把所有寫入移出 E2 的工作區（E2 的工作區這次只能讀）。
 - 已在 CPU 上確認：用這支包裝程式重做 fold 0 的準備，切分檔、標籤摘要與設定檔都與 E2 的外洩檢查逐位元相同（設定檔只差資料夾字串）。
 - 需要重建 21.5 GB 的畫面快取（E2 實測 448 s，CPU）。預計 server A（RTX 5090）做 fold 2、4，server D（RTX 4090）做 fold 1、3，從啟動到四折訓練完成約 2 小時 55 分；GPU 記憶體尖峰約 4.6 GB。要在 12/21 08:00 前完成，最晚 12/21 04:45 啟動。
 - 是否啟動由主流程依第 5.3 節的三個條件決定。
+- 決定與啟動的經過記在第 6 節（2026-12-20 16:31 那一行）與計畫第 8 節。
 
 ## 5. 限制
 
@@ -68,3 +69,4 @@
 - 程式測試：`v4_diag_reap.py` 的 `facts` 與 `aggregate` 先以**未 commit** 的版本在 server 的暫存資料夾試跑（輸出留在暫存資料夾，沒有使用）。試跑發現兩處程式錯誤並修正後才 commit：last 與 mean 對不足 25 次呼叫的 episode（不在 815 對中）原本會中止程式；calibration 檔的重算原本只用「有真成功的場景」，漏了只有真失敗的 calibration 場景。試跑印出的 points 與正式結果一致（只比對了印出的 points）。
 - 15:53 由 commit `c37155e` 的 mirror 執行 `facts`、`aggregate`（CPU），接著 `v4_diag_reap_perm.py setup`、`check`（CPU，全部相同）。
 - 15:55 由 commit `4adb2b9`（只改 CSV 格式）重跑 `facts`、`aggregate`，取回結果。
+- 16:31　第 5.3 節的決定：**啟動**（事後、探索性、只作描述）。條件 (1)：S 與 A 已通過查核（主流程提供）。條件 (2)：16:11 在 server B 上看到 tmux session `v4d_perm` 在執行，r = 1 約 163 秒寫出 75/240 個模型，推算 50 個 replicate 約在 12/20 23:30 前後完成，早於 12/21 06:00。條件 (3)：`launch_plan.md` 估計約 2 小時 55 分，16:11 的 `gpu_status.sh 8000` 顯示 server A index 0 與 server D index 0 閒置，遠早於 12/21 08:00。準備：16:11–16:19 在 server A 以 CPU 執行 `setup`、`check`（fold 0 的切分檔、標籤摘要、設定檔全部與 E2 外洩檢查相同）、`frames`（畫面快取重建，436 秒）、`selftest`（通過）。16:20 再跑 `gpu_status.sh 8000` 後啟動訓練（mirror 的 commit `0507fe7`；包裝程式與 `v4_reap_*.py` 自 `c37155e` 起沒有變）：server A index 0（tmux `v4d_reap_A`）依序做 fold 2、4；server D index 0（tmux `v4d_reap_D`）依序做 fold 1、3。nvidia-smi 確認行程在 index 0。每折完成時寫 `$COMP_WORK/v4/diag/reap/DONE_<fold>`；紀錄在 `$COMP_WORK/v4/diag/reap/logs/train_server{A,D}.log`。實測速度比 E2 慢（16:26–16:31：server A 約 3.2 step/s，server D 約 2.7 step/s），推算每折約 6,300 秒（A）與 7,500 秒（D），預計 fold 2 約 18:05、fold 1 約 18:25、fold 4 約 19:50、fold 3 約 20:30 完成訓練。這些時間是推算，不是量測。評分在四折都完成後一次做；目前沒有任何 test 數字。
