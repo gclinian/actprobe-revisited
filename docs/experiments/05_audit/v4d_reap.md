@@ -82,3 +82,57 @@
 ## 4. 結論
 
 不通過：1 個 major（M1，第 5.1 節一句程式事實的描述，只需改 `reap.md` 第 1、2 節與 `checks.md` 第 3 節的文字），2 個 minor，3 個 nit。第 5.2、5.3 節的所有數字、巨集與 `table_e2.csv` 的重現，以及標籤、切分檔、設定檔、訓練與評分的紀錄，都由獨立重算確認。V4 的判定不變。
+
+## 第二輪（round 2）：更正後的複查
+
+- 查核者：v4dreapexam2（獨立查核，未參與產出，也不是第一輪的查核者）
+- 對象：commit `46fb7c3`（依第一輪 `daed307` 的意見更正 `reap.md`、`diagnostics/reap/checks.md` 與計畫第 8 節）。
+- 性質：被查核的內容仍是事後（post hoc）的探索性分析，在看過 V4 的結果之後才做；第 5.3 節的置換標籤結果只作描述。本查核不改變 V4 的任何判定；G(Hybrid)、I、Δ7 仍暫不判定。ReAP 沒有同架構的無影像對照，本查核不拆算影像的貢獻。
+- 寫定時間：2026-12-20 19:33（台北時間）
+- **結論：通過（0 個 major，0 個 minor，1 個 nit）。** 第一輪的 M1、m1、m2 都已更正，更正沒有帶進新的錯誤；第 5.2、5.3 節的數字與巨集由我自己的程式重算，全部相同。
+
+### R2.1 查了什麼、怎麼查
+
+數值計算在 server D 以 CPU 執行（`nice -n 10 $COMP_PY -B`，暫存資料夾 `$COMP_WORK/audit_tmp/v4dreapexam2/`），沒有用 GPU，沒有用 server B，沒有讀取任何 r ≥ 1 的置換 replicate。自己寫的程式（不 commit）只 import `comp.rq3_data`（資料與切分）、`comp.pairs`（`build_pairs(25)`、`boot_weights()`），以及 `comp.v4_train.fit_labels_v4`（只用來和自己的置換比對）；置換、訓練目標的計數、逐次分數的聚合、配對值、加權重抽與百分位都是自己寫的，沒有 import `v4_diag_reap.py` 或 `v4_reap_*.py`。
+
+1. `git show 46fb7c3`：只改三個檔（`checks.md`、`reap.md`、計畫），都是本輪新增的檔；沒有任何 CSV、JSON、巨集或程式改變（`git diff 29c27b0 HEAD` 在 `diagnostics/` 之下只有 `checks.md`）。逐行讀三個檔的修改與修改後的全文。
+2. M1：自己重數 fold 0、seed 0 的訓練目標。切分檔讀 E2 的 `data_perm/fold0/train.json`（與 `make_split(d, 0).train` 相同）；置換用自己寫的任務內置換 `default_rng([20261220, 0, 0])`（train 與 validation 各自置換），與 `fit_labels_v4(d, sp, "perm", 0)` 完全相同。目標依 `v4_reap_common.CallDataset` 的規則自己實作：stage 1 對 k = 0..L − 1；stage 2 跳過 `k + 1 ≥ L` 且 `k ≠ n_calls − 1`，`kf = min(k + 1, n_calls − 1)`；失敗為正類，目標 = kf / (n_calls − 1)。
+3. m1：讀 `e2/perm/timing.jsonl`、`e2/scores/timing.jsonl`、`diagnostics/reap/perm53/timing.jsonl` 的 GPU 型號。
+4. m2 與用詞：在 `reap.md`、`checks.md`、計畫第 8 節搜尋「高於／低於／相同」等用詞，逐一看是不是用在沒有區間的點估計或平均值上。
+5. 檢查 (b)：由 `$COMP_WORK/v4/e2/scores/` 的 15 個真實標籤與 1 個置換標籤的逐次分數檔重算 max、last（call 24）、mean（call 0..24），815 對與 fold 0 的 170 對，三個 seed 先逐對平均；區間用 500 個場景的正式 `init` 權重（任務內重抽 2,000 次），自己算加權平均與 2.5／97.5 百分位。與 `aggregation.csv` 的 18 列比較，max 另與 `table_e2.csv` 比較。
+6. 檢查 (c)：由 shadow root 的 `perm_test_f{1..4}_s0.npz`、E2 的 `perm_test_f0_s0.npz` 與 `test_f{f}_s0.npz` 重算 `perm_folds.csv` 的 10 列（每折取 815 對中失敗端在該 test fold 的配對；區間的權重與 E2 外洩檢查相同，用全部 500 個場景的權重、不在該折的場景沒有配對）；另重算每折配對兩端的逐次平均（`reap.md` 第 7 節第二張表與其後的句子）。
+7. 檢查 (d)：見第 4 點；另以 `hosts.env` 的主機名稱與共用磁碟路徑、使用者名稱、`/home/`、`/mnt/`、e-mail 樣式、GPU UUID 樣式搜尋本軌的 tracked 檔（含 `.csv.gz` 解壓後的內容）與 `46fb7c3` 的 commit 訊息；時間戳與 commit 時間比對。
+8. 檢查 (f)：自己由 `perm_folds.csv` 讀未進位值，乘 100 進位一次，與 `docs/report/v4d_numbers.tex` 的 60 個 `VD-REAP-53-...` 巨集比較；執行 `python3 -B complementarity/scripts/v4d_report_numbers.py --check`；比較報告與海報兩份檔。
+9. 另外（第一輪的 (e)）：`git diff 174974c HEAD -- audit/results ':!audit/results/final_1223_v4/diagnostics' complementarity/results` 沒有輸出；`$COMP_WORK/v4/e2`（不含官方 clone）在 2026-12-20 00:00 之後沒有新增或修改的檔；`out/final_1223_v4/e2` 只有第一輪已記錄的 `perm/length_check.json`；shadow root 的 `data`、`reap`、`runs` 仍是指向 E2 工作區的 symlink。
+
+### R2.2 結果
+
+| 項目 | 結果 |
+|---|---|
+| M1：fold 0 置換下 stage 2 目標 = 1.0 的樣本 | 318 個 = 最後一次呼叫 159 個 + 倒數第二次呼叫 159 個，其他位置 0 個；來自 159 筆 episode，全部是真成功、`n_calls` ≤ 25、L = n_calls；159 = 標為失敗且在 25 次內結束的真成功數 |
+| M1：stage 1 目標 = 1.0 的樣本 | 159 個，全部是最後一次呼叫 |
+| M1：真失敗 | 標為失敗的真失敗都是 50 次呼叫；兩個 stage 的最高目標 24 / 49 = 0.4898 |
+| M1：真實標籤 | 目標 = 1.0 的樣本 0 個 |
+| M1：樣本總數 | stage 1 45,831、stage 2 44,755，與 `facts.json` 四組的 `detector_samples`、`predictor_samples` 之和相同；`facts.json` 的 159 與 318 也相同 |
+| M1 的新文字 | `reap.md` 第 1 節第 3 項、第 2 節、第 8 節，`checks.md` 摘要表第 3 列、第 3 節「結束點」列與討論、檔頭的更正說明，計畫 19:30 那一行：與上面的重數一致。新加的句子「k ≤ n_calls − 3 的樣本 kf ≤ n_calls − 2，目標小於 1」「倒數第二次呼叫的輸入畫面是倒數第二次呼叫的畫面」與程式一致（`_obs(row, k)`）。仍寫明是由程式推得、沒有檢驗的機制，不是對 30.0 的解釋。原來的錯誤寫法在更正說明中保留原文 |
+| m1：評分的 GPU 型號 | 置換標籤：fold 0–4 都是 RTX 4090；同折 seed 0 真實標籤：fold 0、1、2 是 RTX 5090，fold 3、4 是 RTX 4090。與 `reap.md` 第 7 節的新句子相同 |
+| m2：用詞 | `reap.md` 第 2、7 節與 `checks.md` 第 3 節對沒有區間的平均值與點估計都改為「較大／較小／小於 50」，並寫明是數值比較、不是判讀。剩下的「低於 50」只出現在 `checks.md` 檔頭（`V4-E2-PERM-F0S0` 的區間 [16.5, 43.4] 整個在 50 以下，可以用）與兩處假設語氣（「方向錯誤會讓真實標籤模型也低於 50」），都是既有文字，不是對點估計的判讀 |
+| (b) `aggregation.csv` 18 列 | value、lo95、hi95 最大差 5.6e−17；points、配對／場景／任務數全部相同 |
+| (b) max 與 `table_e2.csv` 6 列 | 最大差 0 |
+| (c) `perm_folds.csv` 10 列 | value、lo95、hi95 最大差 5.6e−17；points 與配對／場景／任務數全部相同（170／30／7、96／18／6、143／28／9、196／37／10、210／38／8）；fold 0 兩列與 `V4-E2-PERM-F0S0`、`V4-E2-TRUE-F0S0` 最大差 0；TRUE 列用同折 seed 0 的真實標籤分數 |
+| (c) 第 7 節逐次平均的表與句子 | 五折的 episode 數、call 24 的兩個平均（3 位小數）、「成功端平均較大的呼叫」清單、真實標籤五折 call 24 的值，全部與自己的重算相同 |
+| (d) 文字規則 | 只作描述、沒有通過規則、沒有跨折合併的估計（第 7 節新加一句寫明 5 折的計數與 30.0–43.8 只是逐折摘要）、沒有拿置換值去減真實值或校正 V4 數字、沒有歸因於影像、機制寫成沒有檢驗；沒有禁用字；先前的敘述都還在 |
+| (d) 隱私 | 三個被改的檔、本軌其餘 tracked 檔（含 `.csv.gz`）與 `46fb7c3` 的 commit 訊息：沒有主機名稱、路徑、使用者名稱或 GPU 識別碼；唯一的命中是第一輪本檔第 1 節第 6 點把 `/home/`、`/mnt/` 當成搜尋樣式列出，不是路徑；commit 訊息的 `@` 只在固定署名行 |
+| (d) 時間 | `daed307` 19:28:36、`46fb7c3` 19:30:52；更正寫的 19:30 不晚於 commit 時間 |
+| (f) 巨集 | 60 個 `VD-REAP-53-...` 巨集與自己的進位全部相同（唯一的 .x5 情形是 PERM-F1S0 的 43.75，兩種進位都是 43.8）；`--check` 通過（1,310 個巨集、526 個 id）；報告與海報兩份檔逐位元相同 |
+| 既有檔案 | 沒有修改 |
+
+### R2.3 發現
+
+- Major：無。
+- Minor：無。
+- **n1（不屬於本軌，給主流程）：** `docs/report/main.tex` 第 1663 行（ReAP 附錄 "Code review (inferred from code, not tested)" 段）仍寫 "every training sample with target 1 under permuted labels is the last call of a true success ..." 與 "a finished-looking frame"，和 M1 是同一個錯；同段 "higher on the successes" 是沒有區間的平均值，和 m2 是同一類用詞。這段是 W（報告修訂，`ad4295b`）加的，在 `174974c` 時不存在，不是本軌可以改的檔。產出者已在 `reap.md` 第 8 節與回報中交給報告修訂；請 W 改成「stage 1 是最後一次呼叫，stage 2 是最後一次與倒數第二次呼叫」，並改用中性的數值比較。
+
+### R2.4 結論
+
+通過：0 個 major、0 個 minor、1 個 nit（在本軌之外）。第一輪的 M1、m1、m2 都已更正，且由獨立重算確認；第 5.2、5.3 節的數字、巨集與 `table_e2.csv` 的重現在更正之後仍然成立。V4 的判定不變。
