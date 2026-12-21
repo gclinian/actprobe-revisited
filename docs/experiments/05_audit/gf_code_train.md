@@ -118,3 +118,70 @@
 ## 11. 能否啟動正式訓練
 
 訓練與存檔的程式本身我沒有發現會影響結果的錯誤。依規則，重大問題 1 未解決前判定為未通過；它只牽涉測試。修好 2b、重跑 `gf_tests.py --synthetic` 使 `unit_tests.json` 仍為 complete、all_passed 之後，我認為沒有其他理由阻擋正式啟動。
+
+---
+
+# 第二輪：修正後的複查（round 2）
+
+- 查核者：gfexamtrain2（獨立查核，沒有參與實作，也沒有改動實作者的檔案）
+- 時間：2026-12-21 22:36（台北時間）
+- 對象：commit `da0ad50`（修正第一輪問題的唯一一個 commit）。server 鏡像在 `da0ad50`，沒有未提交的改動。`4a22df8..da0ad50` 之間只有這個 commit 動到四個檔案：`gf_tests.py`、`gf_run.py`、`gf_driver.sh` 有改；`comp/gf.py` 沒有改（`git diff 8b38e6c HEAD -- complementarity/src/comp/gf.py` 為空，sha256 仍是 `c2a87bb8…`）。
+- 做法：逐行讀完三個檔案的完整 diff。CPU 工作都在 server D（四台中負載最低）以 `CUDA_VISIBLE_DEVICES=""` 執行，scratch 只在 `$COMP_WORK/audit_tmp/gfexamtrain2/`。我沒有啟動任何 GPU 工作。前向比較只用 fold 0 的 train 與 validation episode；沒有讀 test 列的分數，也沒有計算任何 test 指標。
+
+## 結論
+
+**通過（pass）：0 項重大、0 項次要、3 項細節。** 第一輪的重大問題與四項次要問題都已解決，我用自己的程式逐項確認。修正沒有帶進新的問題。我認為沒有理由阻擋正式訓練 `gf25_v1` 的啟動。
+
+## 1. 第一輪各項問題的確認
+
+| 第一輪問題 | 修正 | 我的確認 |
+|---|---|---|
+| 重大 1：2b 寫死 `"M6"` 欄位 | 2b 改用 `GF.slot_group_of("GF6")`，也經過 `GF.score_all(…, "GF6")` 評分；另外拿 `SLOT_GROUP` 與測試檔內寫死的對應 `{GF4: M4, GF6: M6, GF7: M7}`、各欄來源比對。必須失敗的對照：GF7 做同樣改動、GF6 改第 0 次畫面。新增 2e：用 `fit_gf` 實際訓練（2 個 epoch），GF6 的訓練資料改掉第 1 次以後的影像時，初始與最終 state sha1、history、gate 統計與 `score_all` 都相同；GF4 改掉所有影像時也相同。 | 突變 m2（GF6 讀當下畫面）現在 1b、2b、2e、6d 失敗。我另加的 m8（GF7 只讀 V0）也被 1b、2b、2e、6d 抓到。m1c（GF4 用 M7 欄位）現在連 2b、2e 也失敗。**已解決。** |
+| 次要 1：gate 的輸入沒有測試 | 新增 1b：用 float64 numpy 從 state dict 獨立算一次前向（手寫 LSTM 迴圈）。比對兩種情況：eval 模式，以及用固定的 dropout mask 取代 `model.drop`，並檢查 dropout 的呼叫次數（GF4 2 次，GF6、GF7 4 次）。 | 我讀過 `ref_forward`：欄位來源、標準化、投影、mask 的順序（A、P、V0、Vt）、gate、串接、LSTM 的 i、f、g、o 分段都與計畫第 3 節相同，而且不經過 `comp.gf`。我的執行結果：最大 logit 差 4.0e-8 到 7.8e-8；「dropout 之前」的變體差 0.0039 到 0.0043，「`cat(zA, zVt)`」的變體差 0.013 到 0.018，都大於 1e-3。m3、m4 現在被 1b 抓到。我另加的 m9（兩個 gate 對調）、m10（gate 輸入改成 `cat(zP, zA)`）也被 1b 抓到。**已解決。** |
+| 次要 2：`.pt` 只檢查是否存在 | 新函式 `check_fit_files`：要算完成，`.pt` 必須能用 `weights_only=True` 讀回，其 meta 等於 npz 的 meta，state dict 的 sha1 等於 meta 的 `state_sha1`。`fit_ok` 與 `--status` 都用它。 | 在 scratch 的試跑副本上逐一製造：`.pt` 截半、少最後 100 bytes、只剩前 1000 bytes、中間翻轉一個 byte（判為 state sha1 不符）、接近結尾翻轉一個 byte（讀不回）、把 GF6 的 `.pt` 放在 GF7 的檔名下（meta 不符）、沒有 `.pt`、npz 截半、另一個 config_sha、只剩 npz 或 `.pt` 的暫存檔：全部判為未完成。還原後判為完成。我也用自己寫的雜湊（鍵的位元組加張量的位元組）重算三個試跑 `.pt` 的 state sha1，都等於 meta。突變 r1（不檢查 sha1）、r2（不比 meta）、r4（回到只檢查存在）都被測試 7 抓到。**已解決。** |
+| 次要 3：status 與 DONE 不檢查一致性 | meta 多一個鍵 `runner_sha`（`gf_run.py` 的 sha256）。`--status` 列出 GPU 型號、code_sha、runner_sha、torch 版本與 commit 的相異值；只有 GPU 型號、code_sha、runner_sha 各只有一個值時才印 `uniform=yes`。`gf_driver.sh` 只有在 540 / 540 而且 `uniform=yes` 時才寫 DONE。正式 run 的關卡也檢查 `unit_tests.json` 的 runner_sha。 | 在副本上執行 `gf_run.py --status`：原樣是 `complete=3 expected=3 uniform=yes`；把一筆 fit 的 GPU 型號改掉（npz 與 `.pt` 一起改，sha1 仍相符）是 `uniform=no`；runner_sha 改掉也是 `uniform=no`；`.pt` 截半是 `complete=2`。r3（一致性不看 GPU 型號）被測試 7 抓到。我在本機用 driver 的同一段 sed 判斷五種 STATUS 行：只有 `complete=540 expected=540 uniform=yes` 會寫 DONE；539、`uniform=no`、試跑的 3 / 3、少了 uniform 欄位都不寫。關卡：`unit_tests.json` 沒有 runner_sha 或 runner_sha 不同都拒絕；相符時接受；直接用官方的 `precheck.json` 與 `unit_tests.json` 也接受。commit 只列出、不要求一致，我認為合理：文件的 commit 會在跑的途中改變鏡像的 HEAD，而程式本身由 code_sha 與 runner_sha 管住。**已解決。** |
+| 次要 4：單一 worker 時 `logs/` 是空的 | 主程序每次啟動都把 log 另外寫進 `logs/<時間>_<標籤>_main.log`。 | 試跑目錄的 `logs/` 有兩份：22:28:14 那份寫「3 jobs, 3 to do」並列出三筆 fit；22:28:18 那份寫「3 jobs, 0 to do」。fit 檔的 `finished_at` 是 22:28:15 到 22:28:16，早於第二次啟動，所以重啟時確實略過了它們。多 worker 時子程序的 `LOG_FILE` 維持 None，各自寫到原本的 worker log，不會重複寫入。**已解決。** |
+| 細節 1–3 | 6a 在 GPU 上也確認逐位元相同（實作者回報，我沒有重跑 GPU）；5、6a、6b 的對照加強；driver 改用 bash 陣列。 | 5：只移動一對時，點估計差 0.000818，不是 0。6a：翻轉一個 train 標籤後，結果與 `fit_lstm` 不同。6b：多抽一個亂數後，每個共用權重都不同。shellcheck 沒有輸出，`bash -n` 通過。 |
+| 細節 4（`checks.json` 與 `precheck.json`） | 沒有改程式。 | 仍待交付時說明（見下方細節 1）。 |
+
+## 2. 修正 commit 的逐行閱讀
+
+- `gf_run.py`：`make_meta` 與原本內嵌的 meta 欄位相同，只多 `runner_sha`，並把 `gpu_name`、`device`、`torch_version` 轉成 str。`save_fit` 的寫入順序不變（先 `.pt` 後 npz，各自先寫暫存檔再改名）。`check_fit_files` 原有的 npz 檢查順序與內容都不變，只在最後加上 `.pt` 的檢查。`uniformity` 用 `str(m.get(k))`，缺鍵會變成 `"None"` 而判為不一致。`cmd_status` 只拿完整的 fit 算一致性。訓練路徑（標籤、`fit_gf`、`score_all`、分工、續跑的判斷位置）都沒有改。
+- `gf_tests.py`：新的測試只用合成資料，或用 `--real` 原本就有的資料。測試 7 的暫存資料夾放在輸出檔旁邊，結束時刪掉。測試 5 新增的對照用的是人工分數，沒有用到訓練好的模型。舊結果只有在 gf.py、gf_tests.py、gf_run.py 三者的 sha 都相同時才保留。
+- `gf_driver.sh`：只改成陣列與 uniform 條件，步驟順序與失敗即停都不變。
+- 沒有發現新的問題。
+
+## 3. 測試、前向與試跑（我自己重跑）
+
+- `gf_tests.py --synthetic --real --out <我的 scratch>`（鏡像 `da0ad50`、CPU）：15 / 15 通過，每項的 `fails_on_bad_input` 都是 true。code_sha `c2a87bb8…`、runner_sha `7f2df827…`、tests_sha `1d6a5fad…`，與官方的 `unit_tests.json` 相同（官方檔 complete、all_passed，同樣 15 項）。6a 兩邊的 state sha1 都是 `73b66299…`。測試 5 是 815 對。
+- 突變（scratch 副本，17 個）：m1、m1b（GF4 讀影像）執行時失敗，不會產生 `unit_tests.json`；m1c 讓 2b、2e、4、6c 失敗；m1d 讓 2a 失敗；m2 讓 1b、2b、2e、6d 失敗；m3、m4、m9、m10 讓 1b 失敗；m5 讓 1、1b 失敗；m6 讓 6b 失敗；m7 讓 4、6a 失敗；m8 讓 1b、2b、2e、6d 失敗；r1–r4 讓 7 失敗。**全部抓到**；未改動的副本 15 項全部通過。
+- 自己的前向（與第一輪同一支 numpy 程式，不 import `comp.gf` 做參考計算），對重跑後的三個試跑模型（fold 0 的 2,400 筆 train 加 validation episode，sigmoid 後的最大絕對差）：
+
+| 組別 | 我的前向 vs `GatedMonitorLSTM`（eval，CPU） | 我的前向 vs 存檔的 `percall`（GPU） | NaN 位置 |
+|---|---|---|---|
+| GF4 | 1.21e-7 | 1.39e-7 | 一致 |
+| GF6 | 1.36e-7 | 1.41e-7 | 一致 |
+| GF7 | 1.13e-7 | 1.40e-7 | 一致 |
+
+- 擾動（走 `DevData.inputs` 加上 `SLOT_GROUP`）：GF4 換掉所有影像，以及完全不載入影像，輸出都逐位元相同；GF6 換掉第 1 次以後的影像，輸出逐位元相同，只改第 0 次則輸出改變；GF7 在 t = 0、3、11、20、23 之後改動輸入，呼叫 ≤ t 的輸出逐位元相同。初始值：15 個（fold、seed）下，三組的共用參數都等於 `MonitorLSTM`，三組之間完全相同。參數量 970,753 − 954,241 = 16,512。
+- 正式 run 的工作清單：540 筆（true、perm、bern 各 180），id 不重複，入選模型 135 個。1、2、3 個 worker 時，true、perm+bern、全部三種組合都沒有重疊、沒有遺漏，（fold、seed）也不跨 worker（3 個 worker 時 true 每個 60 筆）。
+- 試跑已用修正後的程式從空目錄重跑：三筆 meta 的 code_sha 等於已提交的 `gf.py` 的 sha256，runner_sha 等於已提交的 `gf_run.py`，commit 是 `da0ad50`，torch_version 是 str，GPU 是 RTX 4090（device cuda）。npz 只有 `meta`、`percall`（3000, 25）float32、`part`（3000,）int8（等於 `make_split(0).part`）、`keys_sha`。必要的 meta 鍵都在；多出的鍵是 batch、model_cls、patience、runner_sha、score_time_s、slot_group，slot_group 分別是 M4、M6、M7。`percall` 的 NaN 恰好在呼叫序號 ≥ L 的位置。y_fit_sha 與 seed_int 我重算過，正確。val_loss 等於 history 的最小值，loss 都有限（GF4 0.4455、GF6 0.5135、GF7 0.4768，第 1 個 epoch 最佳，共跑 2 個 epoch，與第一輪相同）。每筆訓練 1.20 / 0.15 / 0.16 秒。GF4 的 `unused_unchanged` 為 true；GF6、GF7 的兩個 gate 都改變。validation 上 gate 的最小與最大值：GF6 g0 0.024 / 0.977、gt 0.030 / 0.972；GF7 g0 0.016 / 0.985、gt 0.010 / 0.980，都在 (0, 1) 內。
+- 沒有 test 指標：`gf_run.py` 沒有 AUROC、配對值或準確率的計算。`sp.test` 只用在筆數與 precheck 的場景互斥檢查。`gf_tests.py` 新增的配對值計算只在測試 5，用的是人工分數。試跑的兩份 log 只有 best epoch、validation loss、epoch 數與秒數。`complementarity/results/gated_fusion/` 還不存在。
+
+## 4. 既有檔案與隱私
+
+`git diff 5e523b9 HEAD -- audit/results complementarity/results` 為空。`5e523b9` 之後，`complementarity/src`、`scripts`、`tools` 下的變動全部是新增檔案。四個檔案與本筆記沒有主機名、伺服器路徑、使用者名、e-mail 或硬體序號（`@` 只出現在矩陣乘法與 bash 陣列）。
+
+## 5. 問題清單（第二輪）
+
+重大：無。次要：無。
+
+細節：
+
+1. 第一輪細節 4 仍未處理：計畫第 2 節稱 `checks.json`，程式寫的是 `precheck.json`。交付時在 README 說明即可。
+2. 評估端（另一條線）的閘門會檢查 code_sha 與 GPU 型號，但不檢查 runner_sha。訓練端的 `--status` 與 DONE 已經檢查，所以不影響結果。
+3. `check_fit_files` 會讀回每個 `.pt` 並重算雜湊，所以正式 run 的 `--status` 與每次啟動都要讀約 540 × 3.9 MB。只是比較慢，不影響結果。
+
+## 6. 能否啟動正式訓練
+
+可以。第一輪的問題都已解決，修正沒有帶進新的問題。官方的 `unit_tests.json` 與 `precheck.json` 能通過正式 run 的關卡，試跑也已用目前的程式重跑。啟動前仍須照規則執行 `gpu_status.sh` 選 GPU（不可用 server B 的 index 0），而且 540 次訓練都用同一個 GPU 型號。
