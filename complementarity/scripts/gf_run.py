@@ -16,9 +16,12 @@ This program trains and stores; it never computes or prints a test quantity.
 Files ($COMP_WORK/gated_fusion/<run>/): run.json (pinned settings and config_sha), fits/<id>.npz and fits/<id>.pt (see
 comp.gf), logs/ (worker logs). Output directory $COMP_WORK/out/gated_fusion/<run>/: precheck.json, unit_tests.json.
 Job order: label scheme -> group -> fold -> seed -> configuration (fixed). Workers partition the jobs by (fold, seed).
-Resume skips a fit only if its npz reads back completely and its config_sha equals the run's. A STOP file in the run
-directory ends every worker after its current fit. The formal run starts only with a passing precheck.json and a
-unit_tests.json in which every test passed (same gf.py).
+Resume skips a fit only if its npz reads back completely with the run's config_sha AND its .pt reads back with the
+same meta and a state dict whose sha1 equals meta state_sha1. A STOP file in the run directory ends every worker after
+its current fit. The formal run starts only with a passing precheck.json and a unit_tests.json in which every test
+passed (same gf.py and gf_run.py). Every start writes a log file under logs/ (also with one worker). --status also
+reports the GPU models, code_sha (gf.py), runner_sha (gf_run.py), torch versions and commits of the complete fits and
+prints "uniform=yes" only if there is one GPU model, one code_sha and one runner_sha (plan section 4).
 """
 from __future__ import annotations
 
@@ -63,8 +66,20 @@ def now_tpe() -> str:
         return time.strftime("%Y-%m-%dT%H:%M:%S%z")
 
 
+LOG_FILE = None          # set by cmd_train in the main process: every log line is also appended to logs/<...>.log
+
+
 def log(msg: str) -> None:
-    print(f"[{now_tpe()}] {msg}", flush=True)
+    line = f"[{now_tpe()}] {msg}"
+    print(line, flush=True)
+    if LOG_FILE is not None:
+        with open(LOG_FILE, "a") as fh:
+            fh.write(line + "\n")
+
+
+def runner_sha() -> str:
+    """sha256 of this file (complementarity/scripts/gf_run.py), recorded in every fit (meta runner_sha)."""
+    return GF.sha256_file(Path(__file__).resolve())
 
 
 def ints(s):
@@ -167,13 +182,25 @@ def fit_paths(run: str, fid: str) -> tuple:
     return fd / f"{fid}.npz", fd / f"{fid}.pt"
 
 
-def fit_ok(run: str, fid: str, cfg_sha: str, keys_sha: str, L: np.ndarray, c: int = GF.C) -> tuple:
-    """(True, "") if the fit's npz reads back completely with this run's config_sha; else (False, reason)."""
-    npz, pt = fit_paths(run, fid)
+def _sha1_state_dict(sd: dict) -> str:
+    """The definition of comp.v4_train.state_sha1, applied to a saved state dict (same key order)."""
+    import hashlib
+    h = hashlib.sha1()
+    for k, v in sd.items():
+        h.update(k.encode())
+        h.update(v.detach().cpu().contiguous().numpy().tobytes())
+    return h.hexdigest()
+
+
+def check_fit_files(npz: Path, pt: Path, fid: str, cfg_sha: str, keys_sha: str, L: np.ndarray,
+                    c: int = GF.C) -> tuple:
+    """(True, "", meta) if both files of a fit read back completely: npz with every meta key, this run's config_sha
+    and keys_sha, the array shapes and the NaN pattern of L; .pt readable with the same meta and a state dict whose sha1
+    equals meta state_sha1. Else (False, reason, None)."""
     if not npz.exists():
-        return False, "missing"
+        return False, "missing", None
     if not pt.exists():
-        return False, "no .pt"
+        return False, "no .pt", None
     try:
         with np.load(npz, allow_pickle=False) as z:
             meta = json.loads(str(z["meta"]))
@@ -181,22 +208,81 @@ def fit_ok(run: str, fid: str, cfg_sha: str, keys_sha: str, L: np.ndarray, c: in
             part = z["part"]
             ks = str(z["keys_sha"])
     except Exception as e:  # noqa: BLE001
-        return False, f"unreadable ({type(e).__name__})"
+        return False, f"unreadable ({type(e).__name__})", None
     miss = [k for k in GF.META_KEYS if k not in meta]
     if miss:
-        return False, f"meta keys missing {miss}"
+        return False, f"meta keys missing {miss}", None
     n = len(L)
     if meta["status"] != "ok" or meta["id"] != fid:
-        return False, "status / id"
+        return False, "status / id", None
     if meta["config_sha"] != cfg_sha:
-        return False, "config_sha differs"
+        return False, "config_sha differs", None
     if ks != keys_sha or meta["keys_sha"] != keys_sha:
-        return False, "keys_sha differs"
+        return False, "keys_sha differs", None
     if pc.shape != (n, c) or pc.dtype != np.float32 or part.shape != (n,) or part.dtype != np.int8:
-        return False, "array shapes"
+        return False, "array shapes", None
     if not np.array_equal(np.isnan(pc), np.arange(c)[None, :] >= np.minimum(L, c)[:, None]):
-        return False, "NaN pattern differs from L"
-    return True, ""
+        return False, "NaN pattern differs from L", None
+    try:
+        import torch
+        obj = torch.load(pt, map_location="cpu", weights_only=True)
+        sd, pmeta = obj["state_dict"], obj["meta"]
+    except Exception as e:  # noqa: BLE001
+        return False, f".pt unreadable ({type(e).__name__})", None
+    if json.dumps(pmeta, sort_keys=True) != json.dumps(meta, sort_keys=True):
+        return False, ".pt meta differs from npz meta", None
+    if _sha1_state_dict(sd) != meta["state_sha1"]:
+        return False, ".pt state sha1 differs from meta", None
+    return True, "", meta
+
+
+def fit_ok(run: str, fid: str, cfg_sha: str, keys_sha: str, L: np.ndarray, c: int = GF.C) -> tuple:
+    """(True, "") if both files of the fit read back completely (check_fit_files); else (False, reason)."""
+    npz, pt = fit_paths(run, fid)
+    ok, why, _ = check_fit_files(npz, pt, fid, cfg_sha, keys_sha, L, c)
+    return ok, why
+
+
+UNIFORM_KEYS = ("gpu_name", "code_sha", "runner_sha")     # must each take one value over the fits of a run
+REPORT_KEYS = UNIFORM_KEYS + ("torch_version", "commit")
+
+
+def uniformity(metas: list) -> dict:
+    """Distinct values (with counts) of REPORT_KEYS over the given fit metas; uniform = one value of each UNIFORM_KEYS
+    key (plan section 4: one GPU model; one version of gf.py and gf_run.py). A missing key counts as the value None."""
+    vals = {k: {} for k in REPORT_KEYS}
+    for m in metas:
+        for k in REPORT_KEYS:
+            v = str(m.get(k))
+            vals[k][v] = vals[k].get(v, 0) + 1
+    return dict(values=vals, uniform=bool(metas) and all(len(vals[k]) == 1 and "None" not in vals[k]
+                                                         for k in UNIFORM_KEYS))
+
+
+def make_meta(run: str, job: dict, settings: dict, y_fit: np.ndarray, sp: RD.Split, info: dict, gpu: str,
+              device: str, torch_version: str, commit: str, csha: str, rsha: str, cfg_sha: str, ks: str,
+              score_time_s: float) -> dict:
+    """The meta of one fit (every key of comp.gf.META_KEYS, plus batch, patience, score_time_s, runner_sha and the
+    extra keys of fit_gf's info). Plain JSON types only (torch.__version__ is stored as str), so that the .pt reads
+    back with torch.load(weights_only=True)."""
+    meta = dict(run=run, id=job["id"], labels=job["labels"], group=job["group"], c=GF.C, fold=job["fold"],
+                seed=job["seed"], cfg=job["cfg"], lr=job["lr"], wd=job["wd"], max_epochs=settings["max_epochs"],
+                patience=settings["patience"], batch=settings["batch"], y_fit_sha=GF.y_fit_sha(y_fit),
+                gpu_name=str(gpu), device=str(device), torch_version=str(torch_version), commit=commit, code_sha=csha,
+                runner_sha=rsha, config_sha=cfg_sha, keys_sha=ks, n_train=int(len(sp.train)),
+                n_val=int(len(sp.val)), n_test=int(len(sp.test)), score_time_s=score_time_s)
+    meta.update(info)
+    meta.update(status="ok", finished_at=now_tpe())
+    miss = [k for k in GF.META_KEYS if k not in meta]
+    assert not miss, miss
+    return meta
+
+
+def save_fit(npz: Path, pt: Path, model, group: str, meta: dict, pc: np.ndarray, part: np.ndarray, ks: str) -> None:
+    """.pt first, then .npz; each through a temporary file and os.replace."""
+    GF.torch_save_atomic(pt, dict(state_dict={k: v.detach().cpu() for k, v in model.state_dict().items()},
+                                  dims=dict(model.dims), group=group, meta=meta))
+    GF.save_npz_atomic(npz, meta=np.array(json.dumps(meta)), percall=pc, part=part, keys_sha=np.array(ks))
 
 
 def data_identity(d: RD.Data) -> tuple:
@@ -241,6 +327,8 @@ def check_formal_gates(run: str, settings: dict) -> None:
         sys.exit("unit_tests.json: not every test passed (or a mode is missing)")
     if u.get("code_sha") != GF.code_sha():
         sys.exit("unit_tests.json was made with another version of comp/gf.py")
+    if u.get("runner_sha") != runner_sha():
+        sys.exit("unit_tests.json was made with another version of scripts/gf_run.py")
 
 
 def pick_device() -> str:
@@ -317,18 +405,21 @@ def cmd_train(a) -> None:
     if a.worker_id is not None:
         do_worker(a, partition(jobs, a.worker_id, a.workers), d, settings, cfg_sha)
         return
+    global LOG_FILE
     (run_dir(a.run) / "fits").mkdir(parents=True, exist_ok=True)
     (run_dir(a.run) / "logs").mkdir(parents=True, exist_ok=True)
+    stamp = time.strftime("%Y%m%d_%H%M%S")
+    LOG_FILE = run_dir(a.run) / "logs" / f"{stamp}_{'-'.join(labels)}_main.log"
     done = sum(fit_ok(a.run, j["id"], cfg_sha, ks, d.L)[0] for j in jobs)
     if done and not a.resume:
+        log(f"{done} fits of this job list exist: give --resume")
         sys.exit(f"{done} fits of this job list exist: give --resume")
     log(f"run {a.run}: {len(jobs)} jobs ({','.join(labels)}), {done} complete; workers {a.workers}; "
-        f"config_sha {cfg_sha}; commit {git_commit()}")
+        f"config_sha {cfg_sha}; commit {git_commit()}; code_sha {GF.code_sha()}; runner_sha {runner_sha()}")
     if a.workers <= 1:
         a.worker_id, a.workers = 0, 1
         do_worker(a, jobs, d, settings, cfg_sha)
     else:
-        stamp = time.strftime("%Y%m%d_%H%M%S")
         procs, files = [], []
         for i in range(a.workers):
             lf = open(run_dir(a.run) / "logs" / f"{stamp}_{'-'.join(labels)}_w{i}.log", "a")
@@ -371,6 +462,7 @@ def do_worker(a, jobs: list, d: RD.Data, settings: dict, cfg_sha: str) -> None:
     gpu = torch.cuda.get_device_name(0)
     commit = git_commit()
     csha = GF.code_sha()
+    rsha = runner_sha()
     for j in todo:
         if stop_requested(a.run):
             log("STOP file found; worker exits")
@@ -387,21 +479,10 @@ def do_worker(a, jobs: list, d: RD.Data, settings: dict, cfg_sha: str) -> None:
                                 batch=settings["batch"])
         t1 = time.time()
         pc = GF.score_all(model, dd, j["group"], d.N, GF.C)
-        meta = dict(run=a.run, id=j["id"], labels=j["labels"], group=j["group"], c=GF.C, fold=j["fold"],
-                    seed=j["seed"], cfg=j["cfg"], lr=j["lr"], wd=j["wd"], max_epochs=settings["max_epochs"],
-                    patience=settings["patience"], batch=settings["batch"], y_fit_sha=GF.y_fit_sha(y_fit),
-                    gpu_name=gpu, device=device, torch_version=torch.__version__, commit=commit, code_sha=csha,
-                    config_sha=cfg_sha, keys_sha=ks, n_train=int(len(sp.train)), n_val=int(len(sp.val)),
-                    n_test=int(len(sp.test)), score_time_s=time.time() - t1)
-        meta.update(info)
-        meta.update(status="ok", finished_at=now_tpe())
-        miss = [k for k in GF.META_KEYS if k not in meta]
-        assert not miss, miss
+        meta = make_meta(a.run, j, settings, y_fit, sp, info, gpu, device, torch.__version__, commit, csha, rsha,
+                         cfg_sha, ks, time.time() - t1)
         npz, pt = fit_paths(a.run, j["id"])
-        GF.torch_save_atomic(pt, dict(state_dict={k: v.detach().cpu() for k, v in model.state_dict().items()},
-                                      dims=dict(model.dims), group=j["group"], meta=meta))
-        GF.save_npz_atomic(npz, meta=np.array(json.dumps(meta)), percall=pc, part=sp.part(d.N),
-                           keys_sha=np.array(ks))
+        save_fit(npz, pt, model, j["group"], meta, pc, sp.part(d.N), ks)
         log(f"{j['id']}: best epoch {info['best_epoch']} val {info['val_loss']:.4f} epochs {info['epochs_run']} "
             f"{info['train_time_s']:.1f} s")
 
@@ -416,12 +497,15 @@ def cmd_status(a) -> None:
     d = RD.load_dataset(dataset_path())
     settings = rj["settings"]
     jobs = all_jobs(settings, list(GF.LABEL_SCHEMES) if not rj["smoke"] else ["true"])
-    cnt, bad = {}, []
+    cnt, bad, metas = {}, [], []
     for j in jobs:
-        ok, why = fit_ok(a.run, j["id"], rj["config_sha"], settings["keys_sha"], d.L)
+        npz, pt = fit_paths(a.run, j["id"])
+        ok, why, meta = check_fit_files(npz, pt, j["id"], rj["config_sha"], settings["keys_sha"], d.L)
         c = cnt.setdefault((j["labels"], j["group"]), [0, 0])
         c[0 if ok else 1] += 1
-        if not ok and why != "missing":
+        if ok:
+            metas.append(meta)
+        elif why != "missing":
             bad.append((j["id"], why))
     print(f"run {a.run}  config_sha {rj['config_sha']}")
     print(f"{'labels':<6} {'group':<5} {'complete':>8} {'missing':>8}")
@@ -429,8 +513,11 @@ def cmd_status(a) -> None:
         print(f"{lab:<6} {g:<5} {n_ok:>8} {n_miss:>8}")
     for fid, why in bad:
         print(f"incomplete file: {fid} ({why})")
+    u = uniformity(metas)
+    for k in REPORT_KEYS:
+        print(f"{k:<14} " + "; ".join(f"{v} ({n})" for v, n in sorted(u["values"][k].items())))
     n_ok = sum(v[0] for v in cnt.values())
-    print(f"STATUS complete={n_ok} expected={len(jobs)}")
+    print(f"STATUS complete={n_ok} expected={len(jobs)} uniform={'yes' if u['uniform'] else 'no'}")
 
 
 # ----------------------------------------------------------------------------------------------------------------

@@ -1,8 +1,13 @@
 """Gated fusion supplement (EXPLORATORY): unit tests of docs/plan/PLAN_GATED_FUSION.md section 6, items 1-6.
 
   --synthetic   tests that need no real cache (random tensors; the real slot dimensions A 350, P 8, V 3072):
-                1 bit-identity with MonitorLSTM (M6, M7 weights copied, gates exact ones), 2a-2d input reach,
-                3 gates and parameter counts, 6b initial weights equal to MonitorLSTM under the same seed
+                1 bit-identity with MonitorLSTM (M6, M7 weights copied, gates exact ones), 1b the gated forward pass
+                against an independent float64 numpy implementation (gate input = cat(zA, zP) after dropout, with
+                fixed dropout masks), 2a-2d input reach (through comp.gf.SLOT_GROUP and the scoring path
+                comp.gf.score_all), 2e the slot mapping of the training path (fit_gf on synthetic data: GF6 unchanged
+                by the images of calls >= 1, GF4 by every image), 3 gates and parameter counts, 6b initial weights
+                equal to MonitorLSTM under the same seed, 7 the runner's fit-file check (a damaged .pt is not
+                complete) and the uniformity summary of --status
   --real        tests on the real data (server): 4 splits, labels and standardisation statistics, 5 metric code on
                 the real 815 pairs with ARTIFICIAL scores, 6a fit_gf (MonitorLSTM, M7) = rq3_train.fit_lstm bit for
                 bit, 6c GF4 image projections and gates unchanged by training, 6d GF6 / GF7 gates changed by training
@@ -15,8 +20,10 @@ scores. Where possible a test also runs on an input for which it must fail ("fai
   CUDA_VISIBLE_DEVICES="" nice -n 10 $COMP_PY -B complementarity/scripts/gf_tests.py --synthetic
   CUDA_VISIBLE_DEVICES="" nice -n 10 $COMP_PY -B complementarity/scripts/gf_tests.py --real
 Output: unit_tests.json (default $COMP_WORK/out/gated_fusion/gf25_v1/unit_tests.json). Results of the other mode
-already in the file are kept if they were made with the same comp/gf.py (code_sha); all_passed is true only when every
-test of both modes is present and passed. Exit code 1 if a test of this call fails.
+already in the file are kept only if they were made with the same comp/gf.py (code_sha), the same gf_tests.py
+(tests_sha) and the same gf_run.py (runner_sha); all_passed is true only when every test of both modes is present and
+passed. Exit code 1 if a test of this call fails. Test 7 writes temporary fit files in a hidden folder next to the
+output file and removes it.
 """
 from __future__ import annotations
 
@@ -29,6 +36,7 @@ import argparse  # noqa: E402
 import csv  # noqa: E402
 import hashlib  # noqa: E402
 import json  # noqa: E402
+import shutil  # noqa: E402
 import sys  # noqa: E402
 import time  # noqa: E402
 from pathlib import Path  # noqa: E402
@@ -42,9 +50,16 @@ from comp.rq3_models import MonitorLSTM, arch_signature, n_params  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gf_run as GR  # noqa: E402
 
-SYNTHETIC = ("1_bitwise_equal_monitorlstm", "2a_gf4_ignores_images", "2b_gf6_ignores_later_images",
-             "2c_future_inputs_do_not_change_earlier_outputs", "2d_padding_calls", "3_gates_and_parameter_counts",
-             "6b_initial_weights_equal_monitorlstm")
+SYNTHETIC = ("1_bitwise_equal_monitorlstm", "1b_reference_forward_gate_input", "2a_gf4_ignores_images",
+             "2b_gf6_ignores_later_images", "2c_future_inputs_do_not_change_earlier_outputs", "2d_padding_calls",
+             "2e_slot_mapping_training_path", "3_gates_and_parameter_counts", "6b_initial_weights_equal_monitorlstm",
+             "7_runner_fit_files_and_uniformity")
+EXPECTED_SLOT_GROUP = {"GF4": "M4", "GF6": "M6", "GF7": "M7"}      # plan section 3 (written here, not imported)
+# the source of each slot per group, plan section 3: GF4 A, P only; GF6 both image slots from call 0; GF7 V0 from
+# call 0 and Vt from the current call
+EXPECTED_SOURCES = {"GF4": (("A", "A"), ("P", "P")),
+                    "GF6": (("A", "A"), ("P", "P"), ("V0", "V0"), ("Vt", "V0")),
+                    "GF7": (("A", "A"), ("P", "P"), ("V0", "V0"), ("Vt", "Vt"))}
 REAL = ("4_splits_labels_statistics", "5_metric_artificial_scores", "6a_fit_gf_equals_fit_lstm",
         "6c_gf4_unused_parameters_unchanged", "6d_gf6_gf7_gates_changed")
 C = GF.C
@@ -78,6 +93,20 @@ def copy_data(d: RD.Data) -> RD.Data:
     return RD.Data(keys=d.keys.copy(), A=d.A.copy(), P=d.P.copy(), L=d.L.copy(), fail=d.fail.copy(),
                    task_id=d.task_id.copy(), cell_id=d.cell_id.copy(), fold=d.fold.copy(), in_E=d.in_E.copy(),
                    n_tasks=d.n_tasks, V=np.array(d.V).copy(), tasks=d.tasks, n_calls=d.n_calls.copy())
+
+
+def synth_split(d: RD.Data) -> RD.Split:
+    """A fixed split of the synthetic data by scene (cell_id = i // 2): train scenes 1-3, validation 4, test 0, 5."""
+    cells = {"train": [1, 2, 3], "val": [4], "test": [0, 5]}
+    idx = {k: np.flatnonzero(np.isin(d.cell_id, v)) for k, v in cells.items()}
+    return RD.Split(0, idx["train"], idx["val"], idx["test"], np.array(cells["train"]), np.array(cells["val"]),
+                    np.array(cells["test"]))
+
+
+def synth_labels(d: RD.Data, sp: RD.Split) -> np.ndarray:
+    y = d.fail.astype(np.float64)
+    y[sp.test] = np.nan
+    return y
 
 
 def random_stats(model, seed: int) -> None:
@@ -137,6 +166,114 @@ def t1_bitwise() -> dict:
                 bad_input="sigmoid gates instead of exact ones", fails_on_bad_input=bool(bad_differs))
 
 
+class FixedDrop(torch.nn.Module):
+    """Replaces model.drop: multiplies its k-th input by masks[k] (fixed dropout masks, same in the reference)."""
+
+    def __init__(self, masks: list):
+        super().__init__()
+        self.masks, self.calls = masks, 0
+
+    def forward(self, x):
+        m = self.masks[self.calls]
+        self.calls += 1
+        return x * m
+
+
+def _sig(x):
+    return 1.0 / (1.0 + np.exp(-x))
+
+
+def ref_forward(sd: dict, d: RD.Data, group: str, masks: list, variant: str = "plan", c: int = C) -> np.ndarray:
+    """Independent float64 numpy forward pass of plan section 3 from a state dict (no comp.gf, no torch module).
+    Slot sources written here: A, P of calls 0..c-1; V0 = image of call 0; Vt = image of call 0 (GF6) or of the
+    current call (GF7); GF4 reads no image. Dropout = multiplication by masks[0..3] in the slot order A, P, V0, Vt.
+    variant "plan": u = cat(zA, zP) after dropout; "pre_dropout": u from the values before dropout; "a_vt":
+    u = cat(zA, zVt). Returns the logits (N, c)."""
+    w = {k: v.detach().cpu().double().numpy() for k, v in sd.items()}
+    mk = [np.asarray(m.detach().cpu().double().numpy()) for m in masks]
+    N = d.N
+    V = None if d.V is None else np.asarray(d.V[:, :c], np.float64)
+    src = {"A": np.asarray(d.A[:, :c], np.float64), "P": np.asarray(d.P[:, :c], np.float64)}
+    if group != "GF4":
+        src["V0"] = np.repeat(V[:, 0:1], c, axis=1)
+        src["Vt"] = src["V0"] if group == "GF6" else V
+
+    def proj(s):
+        x = (src[s] - w[f"mu_{s}"]) / w[f"sd_{s}"]
+        return x @ w[f"proj.{s}.weight"].T + w[f"proj.{s}.bias"]
+
+    pre = {s: proj(s) for s in src}
+    z = {s: pre[s] * mk[k] for k, s in enumerate(("A", "P", "V0", "Vt")) if s in src}
+    if group == "GF4":
+        v0 = vt = np.zeros_like(z["A"])
+    else:
+        if variant == "plan":
+            u = np.concatenate([z["A"], z["P"]], -1)
+        elif variant == "pre_dropout":
+            u = np.concatenate([pre["A"], pre["P"]], -1)
+        elif variant == "a_vt":
+            u = np.concatenate([z["A"], z["Vt"]], -1)
+        else:
+            raise KeyError(variant)
+        g0 = _sig(u @ w["gate0.weight"].T + w["gate0.bias"])
+        gt = _sig(u @ w["gatet.weight"].T + w["gatet.bias"])
+        v0, vt = g0 * z["V0"], gt * z["Vt"]
+    oh = np.eye(d.n_tasks)[d.task_id][:, None, :].repeat(c, 1)
+    tt = np.broadcast_to((np.arange(c) / 50.0)[None, :, None], (N, c, 1))
+    x = np.concatenate([z["A"], z["P"], v0, vt, oh, tt], -1)
+    Wi, Wh = w["lstm.weight_ih_l0"], w["lstm.weight_hh_l0"]
+    b = w["lstm.bias_ih_l0"] + w["lstm.bias_hh_l0"]
+    H = Wh.shape[1]
+    h, cs = np.zeros((N, H)), np.zeros((N, H))
+    out = np.zeros((N, c))
+    for t in range(c):
+        a = x[:, t] @ Wi.T + h @ Wh.T + b
+        i, f, g, o = _sig(a[:, :H]), _sig(a[:, H:2 * H]), np.tanh(a[:, 2 * H:3 * H]), _sig(a[:, 3 * H:])
+        cs = f * cs + i * g
+        h = o * np.tanh(cs)
+        out[:, t] = h @ w["head.weight"][0] + w["head.bias"][0]
+    return out
+
+
+def t1b_reference() -> dict:
+    """Plan section 3 against an independent float64 implementation (ref_forward), for GF4, GF6, GF7 with the slots
+    of the training path (comp.gf.slot_group_of): (i) eval mode (dropout off) and (ii) fixed dropout masks (FixedDrop
+    replaces model.drop; masks drawn once, 10 % zeros, kept values scaled by 1 / 0.9). Max |logit difference| <= 1e-4
+    (float32 against float64). Must fail: the reference with the gate input taken before dropout and with
+    cat(zA, zVt) must differ from the model by more than 1e-3 (GF6, GF7, fixed masks)."""
+    d = synth_data(7)
+    rng = np.random.default_rng(94)
+    masks = [torch.as_tensor(((rng.random((d.N, C, GF.PROJ)) >= 0.1) / 0.9).astype(np.float32)) for _ in range(4)]
+    ones = [torch.ones(d.N, C, GF.PROJ) for _ in range(4)]
+    tol, bad_tol = 1e-4, 1e-3
+    out, ok, bad = {}, True, True
+    for g in GF.GF_GROUPS:
+        m = gated(g, seed=21, stats_seed=22)
+        sd = m.state_dict()
+        y_eval, _, _, _ = logits(m, d, GF.slot_group_of(g))
+        r_eval = ref_forward(sd, d, g, ones)
+        fd = FixedDrop(masks)
+        m.drop = fd
+        y_mask, _, _, _ = logits(m, d, GF.slot_group_of(g))
+        r_mask = ref_forward(sd, d, g, masks)
+        e1 = float(np.abs(y_eval.double().numpy() - r_eval).max())
+        e2 = float(np.abs(y_mask.double().numpy() - r_mask).max())
+        n_drop = 2 if g == "GF4" else 4
+        r = dict(max_abs_diff_eval=e1, max_abs_diff_fixed_masks=e2, dropout_calls=fd.calls,
+                 dropout_calls_expected=n_drop)
+        ok &= e1 <= tol and e2 <= tol and fd.calls == n_drop
+        if g != "GF4":
+            for v in ("pre_dropout", "a_vt"):
+                dv = float(np.abs(y_mask.double().numpy() - ref_forward(sd, d, g, masks, v)).max())
+                r[f"max_abs_diff_variant_{v}"] = dv
+                bad &= dv > bad_tol
+        out[g] = r
+    return dict(expected=f"gated forward = independent float64 reference (plan section 3: gate input cat(zA, zP) "
+                         f"after dropout), max |logit diff| <= {tol}, eval mode and fixed dropout masks",
+                groups=out, passed=bool(ok), bad_input=f"reference with the gate input before dropout and with "
+                f"cat(zA, zVt) (GF6, GF7): difference > {bad_tol}", fails_on_bad_input=bool(bad))
+
+
 def t2a_gf4() -> dict:
     """Item 2: changing every image does not change GF4. (i) GF4 fed with the M7 slots (images present), images of
     all calls replaced; (ii) GF4 fed with the M4 slots (no image in the input at all) gives the same output as (i).
@@ -148,29 +285,56 @@ def t2a_gf4() -> dict:
     y_a, _, _, _ = logits(m4, d, "M7")
     y_b, _, _, _ = logits(m4, d2, "M7")
     y_c, _, _, _ = logits(m4, d, "M4")
+    # the scoring path of the fit files: comp.gf.score_all with the group name (slots from comp.gf.SLOT_GROUP)
+    s_a = GF.score_all(m4, RT.DevData(d, "cpu", True), "GF4", d.N)
+    s_b = GF.score_all(m4, RT.DevData(d2, "cpu", True), "GF4", d.N)
+    s_ok = bool(np.array_equal(s_a, s_b, equal_nan=True))
     m7 = gated("GF7")
     z_a, _, _, _ = logits(m7, d, "M7")
     z_b, _, _, _ = logits(m7, d2, "M7")
-    ok = eq(y_a, y_b) and eq(y_a, y_c)
-    return dict(expected="GF4 outputs bit-identical when all images change; identical without any image input",
-                images_changed_equal=eq(y_a, y_b), no_image_input_equal=eq(y_a, y_c), passed=bool(ok),
-                bad_input="GF7 with all images changed", fails_on_bad_input=not eq(z_a, z_b))
+    w_a = GF.score_all(m7, RT.DevData(d, "cpu", True), "GF7", d.N)
+    w_b = GF.score_all(m7, RT.DevData(d2, "cpu", True), "GF7", d.N)
+    ok = eq(y_a, y_b) and eq(y_a, y_c) and s_ok
+    return dict(expected="GF4 outputs bit-identical when all images change (M7 slots and the scoring path "
+                         "comp.gf.score_all('GF4')); identical without any image input",
+                images_changed_equal=eq(y_a, y_b), no_image_input_equal=eq(y_a, y_c), score_all_equal=s_ok,
+                passed=bool(ok), bad_input="GF7 with all images changed (logits and score_all)",
+                fails_on_bad_input=bool(not eq(z_a, z_b) and not np.array_equal(w_a, w_b, equal_nan=True)))
 
 
 def t2b_gf6() -> dict:
-    """Item 2: changing the images of calls >= 1 does not change GF6 (slots filled as M6). Must fail: GF7."""
+    """Item 2: changing the images of calls >= 1 does not change GF6. The slots come from the mapping that training
+    and scoring use (comp.gf.SLOT_GROUP, comp.gf.slot_group_of) and the scores from comp.gf.score_all("GF6"); the
+    mapping itself is compared with the plan (EXPECTED_SLOT_GROUP, EXPECTED_SOURCES, written in this file). Must fail:
+    GF7 with the same change; GF6 with the image of call 0 changed."""
     d = synth_data(3)
     d2 = copy_data(d)
     rng = np.random.default_rng(98)
     d2.V[:, 1:] = rng.standard_normal(d2.V[:, 1:].shape).astype(np.float16)
+    d3 = copy_data(d)
+    d3.V[:, 0] = rng.standard_normal(d3.V[:, 0].shape).astype(np.float16)
+    map_ok = dict(GF.SLOT_GROUP) == EXPECTED_SLOT_GROUP and GF.slot_group_of("GF6") == "M6" \
+        and tuple(RD.GROUPS[GF.slot_group_of("GF6")]) == EXPECTED_SOURCES["GF6"]
     m6 = gated("GF6")
     m7 = gated("GF7")
-    a, _, _, _ = logits(m6, d, "M6")
-    b, _, _, _ = logits(m6, d2, "M6")
-    za, _, _, _ = logits(m7, d, "M7")
-    zb, _, _, _ = logits(m7, d2, "M7")
-    return dict(expected="GF6 outputs bit-identical when the images of calls >= 1 change", equal=eq(a, b),
-                passed=eq(a, b), bad_input="GF7 with the same change", fails_on_bad_input=not eq(za, zb))
+    sg6, sg7 = GF.slot_group_of("GF6"), GF.slot_group_of("GF7")
+    a, _, _, _ = logits(m6, d, sg6)
+    b, _, _, _ = logits(m6, d2, sg6)
+    s = {k: GF.score_all(m, RT.DevData(dx, "cpu", True), g, dx.N)
+         for k, (m, g, dx) in {"6a": (m6, "GF6", d), "6b": (m6, "GF6", d2), "6c": (m6, "GF6", d3),
+                               "7a": (m7, "GF7", d), "7b": (m7, "GF7", d2)}.items()}
+    za, _, _, _ = logits(m7, d, sg7)
+    zb, _, _, _ = logits(m7, d2, sg7)
+    same = lambda u, v: bool(np.array_equal(u, v, equal_nan=True))  # noqa: E731
+    ok = map_ok and eq(a, b) and same(s["6a"], s["6b"])
+    bad = not eq(za, zb) and not same(s["7a"], s["7b"]) and not same(s["6a"], s["6c"])
+    return dict(expected="slot mapping = plan (GF6 -> M6: both image slots from call 0); GF6 logits (slots of "
+                         "comp.gf.slot_group_of('GF6')) and comp.gf.score_all('GF6') bit-identical when the images "
+                         "of calls >= 1 change", slot_group=dict(GF.SLOT_GROUP), slot_mapping_ok=bool(map_ok),
+                equal=eq(a, b), score_all_equal=same(s["6a"], s["6b"]), passed=bool(ok),
+                bad_input="GF7 with the same change (logits and score_all); GF6 with the image of call 0 changed",
+                gf7_changed=not same(s["7a"], s["7b"]), gf6_call0_changed=not same(s["6a"], s["6c"]),
+                fails_on_bad_input=bool(bad))
 
 
 def t2c_causal() -> dict:
@@ -237,6 +401,50 @@ def t2d_padding() -> dict:
             bad = res[0][1] != res[2][1]
     return dict(expected="valid-call scores and masked loss bit-identical after changing every padding call",
                 groups=out, passed=bool(ok), bad_input="last valid call changed (GF7)", fails_on_bad_input=bool(bad))
+
+
+def t2e_training_path() -> dict:
+    """Item 2 on the training path: fit_gf (2 epochs, CPU, the fixed synthetic split) with the group names. GF6
+    trained on data whose images of calls >= 1 differ gives the same initial and final state sha1, the same history,
+    the same validation gate statistics and the same comp.gf.score_all scores; GF4 the same with every image changed.
+    fit_gf records the slot group of the plan. Must fail: GF7 with the images of calls >= 1 changed."""
+    d = synth_data(8)
+    sp = synth_split(d)
+    y = synth_labels(d, sp)
+    rng = np.random.default_rng(93)
+    d_later = copy_data(d)
+    d_later.V[:, 1:] = rng.standard_normal(d_later.V[:, 1:].shape).astype(np.float16)
+    d_all = copy_data(d)
+    d_all.V = rng.standard_normal(d.V.shape).astype(np.float16)
+    gc = RT.grid_configs()[0]
+
+    def run(dx, g):
+        dd = RT.DevData(dx, "cpu", True)
+        m, info = GF.fit_gf(dd, dx, sp, y, g, C, gc["lr"], gc["wd"], 0, max_epochs=2)
+        return info, GF.score_all(m, dd, g, dx.N)
+
+    def same(r1, r2):
+        i1, i2 = r1[0], r2[0]
+        return bool(i1["init_sha1"] == i2["init_sha1"] and i1["state_sha1"] == i2["state_sha1"]
+                    and i1["history"] == i2["history"] and json.dumps(i1["gate_stats"]) == json.dumps(i2["gate_stats"])
+                    and np.array_equal(r1[1], r2[1], equal_nan=True))
+
+    res = {(g, k): run(dx, g) for g, k, dx in (("GF6", "base", d), ("GF6", "later", d_later), ("GF4", "base", d),
+                                               ("GF4", "all", d_all), ("GF7", "base", d), ("GF7", "later", d_later))}
+    sg = {g: res[(g, "base")][0]["slot_group"] for g in GF.GF_GROUPS}
+    sg_ok = sg == EXPECTED_SLOT_GROUP
+    src_ok = all(tuple(RD.GROUPS[sg[g]]) == EXPECTED_SOURCES[g] for g in GF.GF_GROUPS)
+    gf6 = same(res[("GF6", "base")], res[("GF6", "later")])
+    gf4 = same(res[("GF4", "base")], res[("GF4", "all")])
+    gf7_differs = not same(res[("GF7", "base")], res[("GF7", "later")])
+    ok = sg_ok and src_ok and gf6 and gf4
+    return dict(expected="fit_gf + score_all: GF6 unchanged by the images of calls >= 1, GF4 by every image; recorded "
+                         "slot groups GF4 M4, GF6 M6, GF7 M7 with the slot sources of the plan",
+                recorded_slot_group=sg, slot_group_ok=bool(sg_ok), slot_sources_ok=bool(src_ok),
+                gf6_unchanged=bool(gf6), gf4_unchanged=bool(gf4),
+                histories={f"{g}-{k}": v[0]["history"] for (g, k), v in res.items()},
+                passed=bool(ok), bad_input="GF7 trained with the images of calls >= 1 changed",
+                fails_on_bad_input=bool(gf7_differs))
 
 
 def t3_gates() -> dict:
@@ -309,14 +517,113 @@ def t6b_init() -> dict:
                     r &= all(torch.equal(st[k], v) for k, v in ref[src].items())
             ok &= r
             out[f"f{f}s{s}"] = r
-    torch.manual_seed(RT.seed_int(0, 0, C) + 1)
-    other = GF.make_model("GF7", 10).state_dict()
     torch.manual_seed(RT.seed_int(0, 0, C))
     ref0 = MonitorLSTM(RD.slot_dims("M7"), 10).state_dict()
-    bad = not all(torch.equal(other[k], v) for k, v in ref0.items() if k.endswith("weight"))
+    torch.manual_seed(RT.seed_int(0, 0, C) + 1)
+    other = GF.make_model("GF7", 10).state_dict()
+    bad_seed = not all(torch.equal(other[k], v) for k, v in ref0.items() if k.endswith("weight"))
+    # closer: the same seed, but one extra random number drawn before the model is built
+    torch.manual_seed(RT.seed_int(0, 0, C))
+    torch.rand(1)
+    shifted = GF.make_model("GF7", 10).state_dict()
+    bad_shift = {k: not torch.equal(shifted[k], v) for k, v in ref0.items() if k.endswith("weight")}
+    bad = bad_seed and all(bad_shift.values())
     return dict(expected="shared parameters and buffers of the gated models = MonitorLSTM under the same seed",
-                folds_seeds=out, passed=bool(ok), bad_input="gated model built with seed + 1",
+                folds_seeds=out, passed=bool(ok), bad_input="gated model built with seed + 1; gated model built with "
+                "the same seed after one extra random draw (every shared weight must differ)",
+                seed_plus_one_differs=bool(bad_seed), extra_draw_weights_differ=bad_shift,
                 fails_on_bad_input=bool(bad))
+
+
+def t7_runner(tmp_base: Path) -> dict:
+    """The runner's completeness check and status summary (examination minors 2 and 3). A synthetic fit (GF7, 1 epoch,
+    CPU) is written with gf_run.make_meta / gf_run.save_fit into a temporary folder; gf_run.check_fit_files must
+    accept it and reject: .pt cut in half, .pt without its last 100 bytes, .pt missing, .npz cut in half, .pt with
+    another meta, .pt with one changed weight, another config_sha. gf_run.uniformity must be uniform for two equal
+    metas (also with two different commits) and not uniform with a second GPU model, code_sha or runner_sha, or a
+    missing runner_sha."""
+    import copy as _copy
+    d = synth_data(9)
+    sp = synth_split(d)
+    y = synth_labels(d, sp)
+    gc = RT.grid_configs()[0]
+    dd = RT.DevData(d, "cpu", True)
+    model, info = GF.fit_gf(dd, d, sp, y, "GF7", C, gc["lr"], gc["wd"], 0, max_epochs=1)
+    pc = GF.score_all(model, dd, "GF7", d.N)
+    ks = RD.keys_sha(d.keys)
+    cfg = "c" * 40
+    job = dict(id=GF.fit_id("true", "GF7", 0, 0, gc["cfg"]), labels="true", group="GF7", fold=0, seed=0,
+               cfg=gc["cfg"], lr=gc["lr"], wd=gc["wd"])
+    settings = dict(max_epochs=1, patience=RT.PATIENCE, batch=RT.BATCH)
+    meta = GR.make_meta("unit_test", job, settings, y, sp, info, "TEST GPU", "cpu", torch.__version__, "test",
+                        GF.code_sha(), GR.runner_sha(), cfg, ks, 0.0)
+    tmp = tmp_base / f".gf_tests_tmp_{os.getpid()}"
+    shutil.rmtree(tmp, ignore_errors=True)
+    tmp.mkdir(parents=True)
+    try:
+        src = tmp / "src"
+        src.mkdir()
+        npz0, pt0 = src / f"{job['id']}.npz", src / f"{job['id']}.pt"
+        GR.save_fit(npz0, pt0, model, "GF7", meta, pc, sp.part(d.N), ks)
+
+        def case(name, damage, cfg_sha=cfg):
+            dst = tmp / name
+            dst.mkdir()
+            npz, pt = dst / npz0.name, dst / pt0.name
+            shutil.copy(npz0, npz)
+            shutil.copy(pt0, pt)
+            damage(npz, pt)
+            ok, why, _ = GR.check_fit_files(npz, pt, job["id"], cfg_sha, ks, d.L)
+            return dict(accepted=bool(ok), reason=why)
+
+        def cut(p, n=None):
+            b = p.read_bytes()
+            p.write_bytes(b[:len(b) // 2] if n is None else b[:-n])
+
+        def other_meta(npz, pt):
+            m2 = dict(meta, val_loss=meta["val_loss"] + 1.0)
+            GF.torch_save_atomic(pt, dict(state_dict={k: v.detach().cpu() for k, v in model.state_dict().items()},
+                                          dims=dict(model.dims), group="GF7", meta=m2))
+
+        def other_weight(npz, pt):
+            sd = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
+            sd["head.bias"] += 1.0
+            GF.torch_save_atomic(pt, dict(state_dict=sd, dims=dict(model.dims), group="GF7", meta=meta))
+
+        good = case("good", lambda n, p: None)
+        bad = {"pt_half": case("pt_half", lambda n, p: cut(p)),
+               "pt_minus_100_bytes": case("pt_minus_100_bytes", lambda n, p: cut(p, 100)),
+               "pt_missing": case("pt_missing", lambda n, p: p.unlink()),
+               "npz_half": case("npz_half", lambda n, p: cut(n)),
+               "pt_other_meta": case("pt_other_meta", other_meta),
+               "pt_other_weight": case("pt_other_weight", other_weight),
+               "other_config_sha": case("other_config_sha", lambda n, p: None, cfg_sha="d" * 40)}
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    files_ok = good["accepted"] and not any(v["accepted"] for v in bad.values())
+
+    def alt(**kw):
+        m2 = _copy.deepcopy(meta)
+        m2.update(kw)
+        return m2
+
+    no_runner = _copy.deepcopy(meta)
+    no_runner.pop("runner_sha")
+    uni = {"equal": GR.uniformity([meta, alt()])["uniform"],
+           "two_commits": GR.uniformity([meta, alt(commit="other")])["uniform"],
+           "two_gpu_models": GR.uniformity([meta, alt(gpu_name="OTHER GPU")])["uniform"],
+           "two_code_sha": GR.uniformity([meta, alt(code_sha="e" * 64)])["uniform"],
+           "two_runner_sha": GR.uniformity([meta, alt(runner_sha="f" * 64)])["uniform"],
+           "runner_sha_missing": GR.uniformity([meta, no_runner])["uniform"],
+           "no_fit": GR.uniformity([])["uniform"]}
+    uni_exp = {"equal": True, "two_commits": True, "two_gpu_models": False, "two_code_sha": False,
+               "two_runner_sha": False, "runner_sha_missing": False, "no_fit": False}
+    uni_ok = uni == uni_exp
+    return dict(expected="complete fit accepted; damaged or mismatching fit files rejected; uniform only with one GPU "
+                         "model, one code_sha and one runner_sha", good=good, damaged=bad, uniformity=uni,
+                uniformity_expected=uni_exp, passed=bool(good["accepted"] and uni_ok),
+                bad_input="the seven damaged / mismatching copies",
+                fails_on_bad_input=bool(files_ok))
 
 
 # ----------------------------------------------------------------------------------------------------------------
@@ -334,13 +641,21 @@ def t6a(dd, d, sp, y, fit_gf7) -> dict:
     s1 = GF.state_sha1(m1)
     same = s1 == i2["state_sha1"] and i1["history"] == i2["history"] and i1["val_loss"] == i2["val_loss"] \
         and i1["best_epoch"] == i2["best_epoch"]
-    bad = fit_gf7["state_sha1"] != s1 and fit_gf7["history"] != i1["history"]
+    # closer control: the same fit_gf call with ONE training label flipped must not reproduce fit_lstm
+    y1 = y.copy()
+    k = int(sp.train[0])
+    y1[k] = 1.0 - y1[k]
+    _, i3 = fit_small(dd, d, sp, y1, "M7", model_cls=MonitorLSTM)
+    bad_gf7 = fit_gf7["state_sha1"] != s1 and fit_gf7["history"] != i1["history"]
+    bad_flip = i3["state_sha1"] != s1 and i3["history"] != i1["history"]
+    bad = bad_gf7 and bad_flip
     return dict(expected="fit_gf with MonitorLSTM and the M7 slots = rq3_train.fit_lstm (fold 0, seed 0, "
                          + RT.grid_configs()[0]["cfg"] + ", 2 epochs, true labels): state sha1 and every epoch's train "
                          "and validation BCE identical", state_sha1_fit_lstm=s1, state_sha1_fit_gf=i2["state_sha1"],
                 history_fit_lstm=i1["history"], history_fit_gf=i2["history"], model_cls=i2["model_cls"],
-                passed=bool(same), bad_input="fit_gf with the gated GF7 model (same seed and data)",
-                fails_on_bad_input=bool(bad))
+                passed=bool(same), bad_input="fit_gf with the gated GF7 model (same seed and data); fit_gf with "
+                "MonitorLSTM and one training label flipped", gated_gf7_differs=bool(bad_gf7),
+                one_label_flipped_differs=bool(bad_flip), fails_on_bad_input=bool(bad))
 
 
 def init_model(group: str, fold: int = 0, seed: int = 0):
@@ -355,10 +670,13 @@ def t6c(model4, info4) -> dict:
     same = {k: bool(torch.equal(ref[k], fin[k])) for k in names}
     a_changed = not torch.equal(ref["proj.A.weight"], fin["proj.A.weight"])
     vbuf = all(bool((fin[f"mu_{s}"] == 0).all()) and bool((fin[f"sd_{s}"] == 1).all()) for s in ("V0", "Vt"))
-    ok = all(same.values()) and info4["unused_unchanged"] is True and vbuf
+    sg_ok = info4["slot_group"] == EXPECTED_SLOT_GROUP["GF4"]
+    ok = all(same.values()) and info4["unused_unchanged"] is True and vbuf and sg_ok
     return dict(expected="GF4 (2 epochs): image projections and gates bit-identical to the initial weights rebuilt "
-                         "from the seed; image statistics buffers untouched (0 / 1); info unused_unchanged true",
+                         "from the seed; image statistics buffers untouched (0 / 1); info unused_unchanged true; "
+                         "recorded slot group M4",
                 params_unchanged=same, info_unused_unchanged=info4["unused_unchanged"], image_buffers_default=vbuf,
+                slot_group=info4["slot_group"],
                 history=info4["history"], passed=bool(ok), bad_input="the same comparison on proj.A (trained)",
                 fails_on_bad_input=bool(a_changed))
 
@@ -373,12 +691,15 @@ def t6d(fits: dict, info4) -> dict:
         gs = info["gate_stats"]
         gs_ok = all(np.isfinite([v["mean"], v["min"], v["max"]]).all() and 0 < v["min"] <= v["mean"] <= v["max"] < 1
                     for v in gs.values())
-        r = all(ch.values()) and info["gate_changed"] == {"gate0": True, "gatet": True} and gs_ok
+        sg_ok = info["slot_group"] == EXPECTED_SLOT_GROUP[g]
+        r = all(ch.values()) and info["gate_changed"] == {"gate0": True, "gatet": True} and gs_ok and sg_ok
         out[g] = dict(gate_changed_vs_rebuilt_init=ch, info_gate_changed=info["gate_changed"],
+                      slot_group=info["slot_group"],
                       gate_stats_validation=gs, gate_stats_in_0_1=gs_ok, history=info["history"])
         ok &= r
     return dict(expected="GF6, GF7 (2 epochs): both gate weights differ from the initial weights rebuilt from the "
-                         "seed; info gate_changed true; validation gate statistics finite in (0, 1)", groups=out,
+                         "seed; info gate_changed true; validation gate statistics finite in (0, 1); recorded slot groups M6, "
+                         "M7", groups=out,
                 passed=bool(ok), bad_input="GF4 gates (not in the computation)",
                 fails_on_bad_input=bool(info4["unused_unchanged"]))
 
@@ -530,20 +851,29 @@ def t5(d: RD.Data) -> dict:
     rs2 = [sdict(np.where(valid, rng.random((d.N, C)), np.nan)) for _ in range(3)]
     B = CP.pair_value_matrix(rs2, pairs, 1e-6).mean(0)
     lo2, hi2 = CP.percentile_ci(CP.bootstrap_distribution(A - B, pairs, "init"), 0.95)
+    # closer: the same random set with the failing end of ONE pair moved below every score (pair value becomes 0)
+    i0 = int(np.flatnonzero(A > 0)[0])
+    fk = str(pairs.f_key[i0])
+    rs3 = [dict(r, **{fk: -1.0}) for r in rs]
+    B3 = CP.pair_value_matrix(rs3, pairs, 1e-6).mean(0)
+    one_pair_point = float((A - B3).mean())
     return dict(expected="AUROC 1 / 0 / 0.5 / 0.5 with intervals at the same value; self-difference 0, interval "
                          "[0, 0]", n_pairs=int(pairs.n_pairs), n_scenes=int(pairs.n_cells), n_tasks=int(pairs.n_tasks),
                 cases=out, self_difference=dict(point=float(diff.mean()), ci=[lo, hi], ok=bool(self_ok)),
-                passed=bool(ok and pairs.n_pairs == 815), bad_input="two independent random score sets",
-                bad_ci=[lo2, hi2], fails_on_bad_input=bool(not (lo2 == 0.0 and hi2 == 0.0)))
+                passed=bool(ok and pairs.n_pairs == 815), bad_input="two independent random score sets (interval "
+                "must not be [0, 0]); the same set with one failing episode moved below every score (point "
+                "difference must not be 0)", bad_ci=[lo2, hi2], one_pair_changed_point=one_pair_point,
+                fails_on_bad_input=bool(not (lo2 == 0.0 and hi2 == 0.0) and one_pair_point != 0.0))
 
 
 # ----------------------------------------------------------------------------------------------------------------
-def run_synthetic() -> dict:
+def run_synthetic(tmp_base: Path) -> dict:
     RT.setup_torch(1)
-    return {"1_bitwise_equal_monitorlstm": t1_bitwise(), "2a_gf4_ignores_images": t2a_gf4(),
-            "2b_gf6_ignores_later_images": t2b_gf6(), "2c_future_inputs_do_not_change_earlier_outputs": t2c_causal(),
-            "2d_padding_calls": t2d_padding(), "3_gates_and_parameter_counts": t3_gates(),
-            "6b_initial_weights_equal_monitorlstm": t6b_init()}
+    return {"1_bitwise_equal_monitorlstm": t1_bitwise(), "1b_reference_forward_gate_input": t1b_reference(),
+            "2a_gf4_ignores_images": t2a_gf4(), "2b_gf6_ignores_later_images": t2b_gf6(),
+            "2c_future_inputs_do_not_change_earlier_outputs": t2c_causal(), "2d_padding_calls": t2d_padding(),
+            "2e_slot_mapping_training_path": t2e_training_path(), "3_gates_and_parameter_counts": t3_gates(),
+            "6b_initial_weights_equal_monitorlstm": t6b_init(), "7_runner_fit_files_and_uniformity": t7_runner(tmp_base)}
 
 
 def run_real(device: str) -> dict:
@@ -582,11 +912,13 @@ def main() -> None:
     out = Path(a.out) if a.out else GR.out_dir(GR.FORMAL) / "unit_tests.json"
     csha = GF.code_sha()
     tsha = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    rsha = GR.runner_sha()
     prev = json.loads(out.read_text()) if out.exists() else {}
-    keep = prev.get("tests", {}) if prev.get("code_sha") == csha else {}
-    modes = prev.get("modes", {}) if prev.get("code_sha") == csha else {}
+    same_code = prev.get("code_sha") == csha and prev.get("tests_sha") == tsha and prev.get("runner_sha") == rsha
+    keep = prev.get("tests", {}) if same_code else {}
+    modes = prev.get("modes", {}) if same_code else {}
     new = {}
-    for mode, fn in (("synthetic", run_synthetic), ("real", lambda: run_real(a.device))):
+    for mode, fn in (("synthetic", lambda: run_synthetic(out.parent)), ("real", lambda: run_real(a.device))):
         if not getattr(a, mode):
             continue
         t0 = time.time()
@@ -601,7 +933,7 @@ def main() -> None:
     expected = list(SYNTHETIC) + list(REAL)
     complete = all(k in tests for k in expected)
     doc = dict(all_passed=bool(complete and all(test_ok(tests[k]) for k in expected)), complete=bool(complete),
-               expected_tests=expected, code_sha=csha, modes=modes, tests=tests)
+               expected_tests=expected, code_sha=csha, tests_sha=tsha, runner_sha=rsha, modes=modes, tests=tests)
     GF.write_json_atomic(out, doc)
     for k in expected:
         if k in new:
