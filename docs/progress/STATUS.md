@@ -7,7 +7,7 @@
 
 Gated Fusion 補充實驗（12/21 起，凍結後追加的探索性補充）：計畫 [`../plan/PLAN_GATED_FUSION.md`](../plan/PLAN_GATED_FUSION.md)。
 
-最後更新：2026-12-21 23:02
+最後更新：2026-12-21 23:14
 
 | 編號 | 工作 | 狀態 | 結果文件 |
 |---|---|---|---|
@@ -52,7 +52,7 @@ Gated Fusion 補充實驗（12/21 起，凍結後追加的探索性補充）：�
 | G0 | Gated Fusion 補充實驗（凍結後追加的探索性補充）：計畫與規則寫定 | 完成（12/21 21:48，早於任何程式與數字；V4 凍結之後才開始） | [`PLAN_GATED_FUSION.md`](../plan/PLAN_GATED_FUSION.md) |
 | G1 | 訓練端與評估端程式、單元測試、開工前檢查、試跑、兩邊的獨立程式查核 | 完成。兩邊第一輪都未通過（訓練端：測試 2b 的缺口；評估端：備援模式的判讀），修正後第二輪通過 | [`gf_code_train.md`](../experiments/05_audit/gf_code_train.md)、[`gf_code_eval.md`](../experiments/05_audit/gf_code_eval.md) |
 | G2 | 正式訓練 `gf25_v1`（GF4、GF6、GF7；5 折 × 3 seeds × 4 格 × true、perm、bern） | 完成：540 / 540 次，server D 的 RTX 4090，同一份程式（`fc11153`），沒有重啟、沒有錯誤 | `complementarity/results/gated_fusion/fits.csv` |
-| G3 | 單次正式評估與結果文件 | 評估完成（12/21 22:51，只執行一次）。負對照（perm）在 C1、C2、C3 都成立；C1 GF7 − GF6 = 4.8 [0.4, 8.7]，高於；C2 GF7 − GF4 = -3.3 [-7.3, 0.6]，無法區分；C3 GF6 − GF4 = -8.0 [-12.0, -3.9]，低於；D1–D5 僅描述。凍結後追加的探索性補充，先前的數字與結論不變。結果的獨立重算記錄在 `docs/experiments/05_audit/gf_results.md`；報告與海報依計畫第 9 節另行處理 | [`summary_zh.md`](../../complementarity/results/gated_fusion/summary_zh.md)、[`13_gated_fusion/README.md`](../experiments/13_gated_fusion/README.md) |
+| G3 | 單次正式評估與結果文件 | 評估完成（12/21 22:51，只執行一次）。負對照（perm）在 C1、C2、C3 都成立；C1 GF7 − GF6 = 4.8 [0.4, 8.7]，高於；C2 GF7 − GF4 = -3.3 [-7.3, 0.6]，無法區分；C3 GF6 − GF4 = -8.0 [-12.0, -3.9]，低於；D1–D5 僅描述。凍結後追加的探索性補充，先前的數字與結論不變。結果的獨立重算通過（[`gf_results.md`](../experiments/05_audit/gf_results.md)，0 個 major、0 個 minor）；結果文字、報告附錄 L 與海報一句的查核通過（[`gf_final.md`](../experiments/05_audit/gf_final.md)，0 個 major、5 個 minor，已處理）。報告與海報已更新（`2040bdf`，早於結果查核三分鐘提交，見計畫第 11 節） | [`summary_zh.md`](../../complementarity/results/gated_fusion/summary_zh.md)、[`13_gated_fusion/README.md`](../experiments/13_gated_fusion/README.md) |
 
 ## 紀錄
 
@@ -300,4 +300,9 @@ Gated Fusion 補充實驗（12/21 起，凍結後追加的探索性補充）：�
   - 結果（AUROC × 100，815 對，方括號是 95% 區間）：GF4 71.9 [67.4, 76.0]、GF6 63.8 [59.5, 68.2]、GF7 68.6 [63.9, 73.0]。負對照（perm）在三項 C 都成立。C1（主比較）GF7 − GF6 = 4.8 [0.4, 8.7]，高於：只支持在這個 gate 模型下更新影像比重複初始影像更有幫助。C2 GF7 − GF4 = -3.3 [-7.3, 0.6]，無法區分。C3 GF6 − GF4 = -8.0 [-12.0, -3.9]，低於。D1–D5 僅描述。
   - 限制：perm 只有一組標籤，C1 的 perm 差值是 4.5 [-0.3, 9.3]；GF4 的有效容量較小；只有一個時點、一個 Policy。
   - 不改變先前任何數字或結論；V4 的判定（G(Hybrid)、I、Δ7 暫不判定）不變；不與 E1、E2 合併下結論。
-  - 文件：[`summary_zh.md`](../../complementarity/results/gated_fusion/summary_zh.md)（含可貼進 RQ4 的段落）、[`13_gated_fusion/README.md`](../experiments/13_gated_fusion/README.md)、結果資料夾的 [`README.md`](../../complementarity/results/gated_fusion/README.md)。結果的獨立重算記錄在 `docs/experiments/05_audit/gf_results.md`。
+  - 文件：[`summary_zh.md`](../../complementarity/results/gated_fusion/summary_zh.md)（含可貼進 RQ4 的段落）、[`13_gated_fusion/README.md`](../experiments/13_gated_fusion/README.md)、結果資料夾的 [`README.md`](../../complementarity/results/gated_fusion/README.md)。結果的獨立重算記錄在 [`gf_results.md`](../experiments/05_audit/gf_results.md)（結果見下一則）。
+- 2026-12-21 23:14：**Gated Fusion 補充實驗（凍結後追加的探索性補充）：兩份獨立查核通過，依意見補上紀錄。** 沒有任何數字或判讀改變。
+  - 結果的獨立重算（計畫第 5 節步驟 7）：[`gf_results.md`](../experiments/05_audit/gf_results.md)（`993b5c3`）通過，0 個 major、0 個 minor、2 個 nit；OOF 分數、配對值與兩張結果表逐位元相同，判讀相同。
+  - 結果文字、報告與海報的查核：[`gf_final.md`](../experiments/05_audit/gf_final.md)（`3afc568`）通過，0 個 major、5 個 minor、6 個 nit。
+  - 報告與海報（`2040bdf`，23:03）：報告加上附錄 L 與時間表三列，數字都由巨集印出；正文沒有加句（加了正文就到第 8 頁）；海報在 Stage 3 加一句。這個 commit 早於結果查核（`993b5c3`，23:06）三分鐘，不符計畫第 9 節的順序；查核後數字沒有改變。記在計畫第 11 節。
+  - 依查核補上：各文件寫明兩份查核的結果並改成連結；摘要的限制加上 `12_v4_diagnostics` 的連結；報告附錄 L 寫明重算通過、Status 一句改為「沿用 V4 備案的設計」以免誤讀成備案啟動，表 42 的判讀欄加寬；計畫第 11 節更正署名行的說明（`sync.sh` 一律附上 `commit_trailer.txt`，所以那幾個 commit 兩組署名行都有）。

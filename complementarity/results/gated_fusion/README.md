@@ -4,7 +4,7 @@
 
 - 結果摘要：[`summary_zh.md`](summary_zh.md)
 - 說明文件：[`docs/experiments/13_gated_fusion/README.md`](../../../docs/experiments/13_gated_fusion/README.md)
-- 程式查核：[`gf_code_train.md`](../../../docs/experiments/05_audit/gf_code_train.md)、[`gf_code_eval.md`](../../../docs/experiments/05_audit/gf_code_eval.md)；結果的獨立重算（計畫第 5 節步驟 7）記錄在 `docs/experiments/05_audit/gf_results.md`。
+- 程式查核：[`gf_code_train.md`](../../../docs/experiments/05_audit/gf_code_train.md)、[`gf_code_eval.md`](../../../docs/experiments/05_audit/gf_code_eval.md)；結果的獨立重算（計畫第 5 節步驟 7）**通過**：[`gf_results.md`](../../../docs/experiments/05_audit/gf_results.md)（0 項重大、0 項次要）；結果文字、報告與海報的獨立查核**通過**：[`gf_final.md`](../../../docs/experiments/05_audit/gf_final.md)（0 項重大、5 項次要，已處理）。
 
 （本檔寫於 2026-12-21 22:58，台北時間。）
 

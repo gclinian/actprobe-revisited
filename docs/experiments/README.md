@@ -458,6 +458,7 @@ C1 為「高於」只支持：在這個 gate 模型下，更新影像比重複�
 |---|---|---|
 | [`gf_code_train.md`](05_audit/gf_code_train.md) | 訓練端程式（`comp/gf.py`、`gf_tests.py`、`gf_run.py`、`gf_driver.sh`） | 第一輪不通過（1 個 major：測試 2b 沒有走訓練實際使用的欄位對應；程式本身正確）；修正後第二輪通過 |
 | [`gf_code_eval.md`](05_audit/gf_code_eval.md) | 評估端程式（`gf_eval.py`、`fetch_gf.sh`） | 第一輪不通過（1 個 major：備援模式 `--allow-incomplete` 的判讀；正式模式正確）；修正後第二輪通過 |
-| `05_audit/gf_results.md` | 結果的獨立重算（計畫第 5 節步驟 7） | 紀錄在這個檔案 |
+| [`gf_results.md`](05_audit/gf_results.md) | 結果的獨立重算（計畫第 5 節步驟 7） | 通過（0 個 major、0 個 minor、2 個 nit）：OOF 分數、配對值與兩張結果表逐位元相同，判讀相同 |
+| [`gf_final.md`](05_audit/gf_final.md) | 結果文字、報告附錄 L 與海報的一句 | 通過（0 個 major、5 個 minor、6 個 nit）：數字與判讀都相符；minor 是紀錄的缺漏，已補上 |
 
 重跑方式見 [`../../complementarity/results/gated_fusion/README.md`](../../complementarity/results/gated_fusion/README.md) 與 [`../../complementarity/README.md`](../../complementarity/README.md)〈Gated fusion supplement〉。

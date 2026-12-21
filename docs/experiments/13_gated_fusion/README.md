@@ -258,7 +258,8 @@ bern 之下 GF4 的區間下界高於 50。bern 不屬於判定規則，這一�
 | 配對 | 815 對、151 個場景、10 個任務；失敗端失敗、成功端成功且執行到 c、同一場景、兩端都找得到 | `checks.json` → `pairs` |
 | 選模與 OOF | 135 個入選模型由第二份實作重現；9 個（標籤、組別）各 15 個模型，3,000 筆 episode 每個 seed 恰好一個分數 | `checks.json` → `selection`、`oof_coverage` |
 | 正式評估 | 只執行一次（`eval_log.txt` 兩行：閘門通過、完成），沒有錯誤、沒有重跑、沒有改程式 | [`eval_log.txt`](../../../complementarity/results/gated_fusion/eval_log.txt) |
-| 結果的獨立重算（計畫第 5 節步驟 7） | 記錄在 `docs/experiments/05_audit/gf_results.md` | — |
+| 結果的獨立重算（計畫第 5 節步驟 7）[`gf_results.md`](../05_audit/gf_results.md) | 通過：0 項重大、0 項次要、2 項小意見。用自己的程式從 540 個 fit 檔重算；選模、OOF 分數、配對值、`metrics.csv`、`contrasts.csv` 逐位元相同（`per_task.csv` 差 1.1e-16），判讀相同；135 個入選模型的前向計算與存下的分數相差最多 3.9e-7 | 計畫第 11 節 |
+| 結果文字、報告與海報的獨立查核 [`gf_final.md`](../05_audit/gf_final.md) | 通過：0 項重大、5 項次要、6 項細節。213 個巨集與文件中的每個「值 [下界, 上界]」都由未四捨五入的結果表重推，全部相符；次要都是紀錄的缺漏（含報告與海報早於結果查核三分鐘提交），已補上，沒有數字或判讀改變 | 計畫第 11 節 |
 
 ## 8. 限制
 
@@ -293,4 +294,5 @@ bern 之下 GF4 的區間下界高於 50。bern 不屬於判定規則，這一�
 | [`tables_zh.md`](../../../complementarity/results/gated_fusion/tables_zh.md) | 兩張結果表（評估程式產生） |
 | [`metrics.csv`](../../../complementarity/results/gated_fusion/metrics.csv)、[`contrasts.csv`](../../../complementarity/results/gated_fusion/contrasts.csv) | 未四捨五入的結果，0–1 尺度 |
 | [`gf_code_train.md`](../05_audit/gf_code_train.md)、[`gf_code_eval.md`](../05_audit/gf_code_eval.md) | 兩邊程式的獨立查核（兩輪） |
-| `docs/experiments/05_audit/gf_results.md` | 結果的獨立重算紀錄 |
+| [`gf_results.md`](../05_audit/gf_results.md) | 結果的獨立重算紀錄（通過） |
+| [`gf_final.md`](../05_audit/gf_final.md) | 結果文字、報告與海報的獨立查核（通過） |
