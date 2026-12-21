@@ -1,0 +1,109 @@
+{
+ "run": "gf25_v1",
+ "time": "2026-12-21T22:38:51+08:00",
+ "commit": "fc11153865805065995f5325b840223a0cc70ae2",
+ "checks": {
+  "n_episodes": {
+   "passed": true,
+   "value": 3000,
+   "expected": 3000
+  },
+  "vis_shape": {
+   "passed": true,
+   "value": [
+    3000,
+    25,
+    3072
+   ]
+  },
+  "pairs_c25": {
+   "passed": true,
+   "n_pairs": 815,
+   "n_scenes": 151,
+   "n_tasks": 10,
+   "expected": {
+    "n_pairs": 815,
+    "n_scenes": 151,
+    "n_tasks": 10
+   }
+  },
+  "dataset_sha256": {
+   "passed": true,
+   "value": "e523d020a5c75580852c745255458bc7229832369b135b96f894088f26802204",
+   "expected": "e523d020a5c75580852c745255458bc7229832369b135b96f894088f26802204",
+   "source": "audit/results/final_1223_v4/e1/manifest.json"
+  },
+  "vis_sha256": {
+   "passed": true,
+   "value": "e491d637918b1dbfe6c3a3fba6253dd01b48f0e09335d8c4026ab311368cebe5",
+   "expected": "e491d637918b1dbfe6c3a3fba6253dd01b48f0e09335d8c4026ab311368cebe5",
+   "source": "audit/results/final_1223_v4/e1/manifest.json"
+  },
+  "v3_assertions": {
+   "passed": true,
+   "error": ""
+  },
+  "key_order_vs_comp_data": {
+   "passed": true
+  },
+  "v3_keys_folds_scenes": {
+   "passed": true
+  },
+  "folds_vs_comp_data": {
+   "passed": true
+  },
+  "pair_keys_in_rows": {
+   "passed": true,
+   "n_missing": 0,
+   "n_keys": 1630
+  },
+  "splits": {
+   "passed": true,
+   "folds": {
+    "0": {
+     "train": 1920,
+     "val": 480,
+     "test": 600,
+     "scenes_disjoint": true
+    },
+    "1": {
+     "train": 1920,
+     "val": 480,
+     "test": 600,
+     "scenes_disjoint": true
+    },
+    "2": {
+     "train": 1920,
+     "val": 480,
+     "test": 600,
+     "scenes_disjoint": true
+    },
+    "3": {
+     "train": 1920,
+     "val": 480,
+     "test": 600,
+     "scenes_disjoint": true
+    },
+    "4": {
+     "train": 1920,
+     "val": 480,
+     "test": 600,
+     "scenes_disjoint": true
+    }
+   },
+   "expected": [
+    1920,
+    480,
+    600
+   ]
+  },
+  "test_once": {
+   "passed": true,
+   "n_not_once": 0
+  }
+ },
+ "dataset_sha256": "e523d020a5c75580852c745255458bc7229832369b135b96f894088f26802204",
+ "vis_sha256": "e491d637918b1dbfe6c3a3fba6253dd01b48f0e09335d8c4026ab311368cebe5",
+ "passed": true,
+ "seconds": 0.4
+}

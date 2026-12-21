@@ -1,0 +1,2 @@
+2026-12-21 22:51 | commit=40ce4002be70ae60d5b98e45c72b07a9ad2d143c | mode=formal | args=--run gf25_v1 --require-complete | outcome=gate passed (per-call scores are read next)
+2026-12-21 22:51 | commit=40ce4002be70ae60d5b98e45c72b07a9ad2d143c | mode=formal | args=--run gf25_v1 --require-complete | outcome=completed (2.0 s)

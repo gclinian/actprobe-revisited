@@ -1,0 +1,110 @@
+{
+ "item": "Gated fusion supplement (c = 25): GF4, GF6, GF7",
+ "status": "exploratory supplement started after the V4 freeze (docs/plan/PLAN_GATED_FUSION.md)",
+ "spec": "docs/plan/PLAN_GATED_FUSION.md sections 5-8",
+ "run": "gf25_v1",
+ "mode": "formal",
+ "fit_code_commit": [
+  "fc11153865805065995f5325b840223a0cc70ae2"
+ ],
+ "code_sha": [
+  "c2a87bb81a315e1d2996b8895eaba040370da19c1ea1407e2b66a60537513b2d"
+ ],
+ "evaluation_commit": "40ce4002be70ae60d5b98e45c72b07a9ad2d143c",
+ "evaluation_code_sha256": "c534585c5a3ddfb9b75711e0ed5b54396cdf5dbd63b7b8ac681f225f4b0943d1",
+ "evaluation_code_clean": true,
+ "dataset_sha256": "e523d020a5c75580852c745255458bc7229832369b135b96f894088f26802204",
+ "vis_sha256": "e491d637918b1dbfe6c3a3fba6253dd01b48f0e09335d8c4026ab311368cebe5",
+ "settings": {
+  "c": 25,
+  "groups": [
+   "GF4",
+   "GF6",
+   "GF7"
+  ],
+  "folds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "grid": [
+   {
+    "cfg": "lr0.001_wd0.0001",
+    "lr": 0.001,
+    "wd": 0.0001
+   },
+   {
+    "cfg": "lr0.001_wd0.01",
+    "lr": 0.001,
+    "wd": 0.01
+   },
+   {
+    "cfg": "lr0.0003_wd0.0001",
+    "lr": 0.0003,
+    "wd": 0.0001
+   },
+   {
+    "cfg": "lr0.0003_wd0.01",
+    "lr": 0.0003,
+    "wd": 0.01
+   }
+  ],
+  "max_epochs": 100,
+  "patience": 10,
+  "batch": 64,
+  "split_seed": 20261215,
+  "perm_seed": 20261220,
+  "bern_seed": 20261221,
+  "feats": "dinov3_vitb16",
+  "dataset_sha256": "e523d020a5c75580852c745255458bc7229832369b135b96f894088f26802204",
+  "vis_sha256": "e491d637918b1dbfe6c3a3fba6253dd01b48f0e09335d8c4026ab311368cebe5",
+  "keys_sha": "1dc1d9e44ac64fd5bb1acafe4352db75971ec2ac",
+  "n_episodes": 3000
+ },
+ "config_sha": "47b3c9a4c330a547034f3e6b3ee5b7fabfd820fb",
+ "counts": {
+  "fits": 540,
+  "selected": 135,
+  "pairs": 815,
+  "scenes": 151,
+  "tasks": 10,
+  "missing_by_labels": {
+   "true": 0,
+   "perm": 0,
+   "bern": 0
+  }
+ },
+ "gpu_model": [
+  "NVIDIA GeForce RTX 4090"
+ ],
+ "train_time_s_total": 1092.7429151535034,
+ "official_table": "complementarity/results/09_phase2_summary/official_table.csv",
+ "official_rows": {
+  "M4": "A-25-wi-M4",
+  "M6": "A-25-wi-M6",
+  "M7": "A-25-wi-M7"
+ },
+ "privacy_scan": true,
+ "files": {
+  "fits.csv": "a37885c5b2655394deba17cb3088d1dd842d445c8ae906bea4d8c4d5ccda64fc",
+  "selected.csv": "54b677452ff65fbe5a6dcbdcec0cda34eea56f3ee18d670246b9ec69e79500be",
+  "gate_stats.csv": "f00e53ac5d71fc61e2f6115e841d7b994e9f997ae26571c407f8a8ab97af2d5e",
+  "oof_scores.csv.gz": "06165667865b97d02dd31af954edab8e0465e83bf4373780b16e19809c8e5615",
+  "by_pair.csv.gz": "c18dd12a3ab7081edc343aff9bf776a349e6c6ba6fb9a9be44ce67b9d47e3a27",
+  "metrics.csv": "d7ea6626474a804e860df51eb020da575b1e26452f6220affadfc675cc38f89c",
+  "contrasts.csv": "322541f3ecb91f55a1af1eec67096d5e24e2b61279dcede4c80bb3c19819d012",
+  "per_task.csv": "42f419e6a8b4d0a48da8e725452ed72f514019315037c7007de6efaa6b261777",
+  "checks.json": "cbb9a78b124e0177b211a6b9a7a54e6b5682f301651ab9b7f000e52ee6634e6e",
+  "tables_zh.md": "464b4161a3ce28e48d464a81ea5c00f0661489685a7479659ecafb9d1a1376b0",
+  "precheck.json": "abd59db5f4cb87c6eec288bd533443a368a11037c8fa972d1ee420ea9c03e38e",
+  "unit_tests.json": "94c80d99e418e2eeb0971d0a3f5c4ae347ded69f957454d26415e600ac21b8ae"
+ },
+ "evaluated_at": "2026-12-21 22:51"
+}

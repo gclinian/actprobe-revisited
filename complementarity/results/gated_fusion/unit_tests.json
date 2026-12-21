@@ -1,0 +1,807 @@
+{
+ "all_passed": true,
+ "complete": true,
+ "expected_tests": [
+  "1_bitwise_equal_monitorlstm",
+  "1b_reference_forward_gate_input",
+  "2a_gf4_ignores_images",
+  "2b_gf6_ignores_later_images",
+  "2c_future_inputs_do_not_change_earlier_outputs",
+  "2d_padding_calls",
+  "2e_slot_mapping_training_path",
+  "3_gates_and_parameter_counts",
+  "6b_initial_weights_equal_monitorlstm",
+  "7_runner_fit_files_and_uniformity",
+  "4_splits_labels_statistics",
+  "5_metric_artificial_scores",
+  "6a_fit_gf_equals_fit_lstm",
+  "6c_gf4_unused_parameters_unchanged",
+  "6d_gf6_gf7_gates_changed"
+ ],
+ "code_sha": "c2a87bb81a315e1d2996b8895eaba040370da19c1ea1407e2b66a60537513b2d",
+ "tests_sha": "1d6a5fad9d5c5b80d85f4a916081f3f89ca37ea27f21cb281f22cd92cc56f7df",
+ "runner_sha": "7f2df8275b8565dfe52b0448d9017cafd67d625cf40f52d685ffc3bb4f00dfa0",
+ "modes": {
+  "synthetic": {
+   "time": "2026-12-21T22:26:56+08:00",
+   "seconds": 3.1,
+   "device": "cpu",
+   "torch": "2.10.0+cu128",
+   "commit": "da0ad50bdefff2eed68d1a4391dd8566ba830afb",
+   "tests_sha": "1d6a5fad9d5c5b80d85f4a916081f3f89ca37ea27f21cb281f22cd92cc56f7df",
+   "all_passed": true
+  },
+  "real": {
+   "time": "2026-12-21T22:27:47+08:00",
+   "seconds": 51.4,
+   "device": "cpu",
+   "torch": "2.10.0+cu128",
+   "commit": "da0ad50bdefff2eed68d1a4391dd8566ba830afb",
+   "tests_sha": "1d6a5fad9d5c5b80d85f4a916081f3f89ca37ea27f21cb281f22cd92cc56f7df",
+   "all_passed": true
+  }
+ },
+ "tests": {
+  "1_bitwise_equal_monitorlstm": {
+   "expected": "gated model with copied MonitorLSTM weights and exact-one gates = MonitorLSTM bit for bit (eval, real dims, M6 and M7 slot filling)",
+   "groups": {
+    "M6": {
+     "bitwise_equal": true,
+     "only_gate_keys_missing": true,
+     "max_abs_diff": 0.0
+    },
+    "M7": {
+     "bitwise_equal": true,
+     "only_gate_keys_missing": true,
+     "max_abs_diff": 0.0
+    }
+   },
+   "passed": true,
+   "bad_input": "sigmoid gates instead of exact ones",
+   "fails_on_bad_input": true,
+   "mode": "synthetic"
+  },
+  "1b_reference_forward_gate_input": {
+   "expected": "gated forward = independent float64 reference (plan section 3: gate input cat(zA, zP) after dropout), max |logit diff| <= 0.0001, eval mode and fixed dropout masks",
+   "groups": {
+    "GF4": {
+     "max_abs_diff_eval": 4.354489843705345e-08,
+     "max_abs_diff_fixed_masks": 3.966629133489441e-08,
+     "dropout_calls": 2,
+     "dropout_calls_expected": 2
+    },
+    "GF6": {
+     "max_abs_diff_eval": 7.303340116004975e-08,
+     "max_abs_diff_fixed_masks": 5.692805421161906e-08,
+     "dropout_calls": 4,
+     "dropout_calls_expected": 4,
+     "max_abs_diff_variant_pre_dropout": 0.00393663360851268,
+     "max_abs_diff_variant_a_vt": 0.013013740759492853
+    },
+    "GF7": {
+     "max_abs_diff_eval": 6.55960427642377e-08,
+     "max_abs_diff_fixed_masks": 7.831995381749057e-08,
+     "dropout_calls": 4,
+     "dropout_calls_expected": 4,
+     "max_abs_diff_variant_pre_dropout": 0.004287901585973825,
+     "max_abs_diff_variant_a_vt": 0.017710180302610845
+    }
+   },
+   "passed": true,
+   "bad_input": "reference with the gate input before dropout and with cat(zA, zVt) (GF6, GF7): difference > 0.001",
+   "fails_on_bad_input": true,
+   "mode": "synthetic"
+  },
+  "2a_gf4_ignores_images": {
+   "expected": "GF4 outputs bit-identical when all images change (M7 slots and the scoring path comp.gf.score_all('GF4')); identical without any image input",
+   "images_changed_equal": true,
+   "no_image_input_equal": true,
+   "score_all_equal": true,
+   "passed": true,
+   "bad_input": "GF7 with all images changed (logits and score_all)",
+   "fails_on_bad_input": true,
+   "mode": "synthetic"
+  },
+  "2b_gf6_ignores_later_images": {
+   "expected": "slot mapping = plan (GF6 -> M6: both image slots from call 0); GF6 logits (slots of comp.gf.slot_group_of('GF6')) and comp.gf.score_all('GF6') bit-identical when the images of calls >= 1 change",
+   "slot_group": {
+    "GF4": "M4",
+    "GF6": "M6",
+    "GF7": "M7"
+   },
+   "slot_mapping_ok": true,
+   "equal": true,
+   "score_all_equal": true,
+   "passed": true,
+   "bad_input": "GF7 with the same change (logits and score_all); GF6 with the image of call 0 changed",
+   "gf7_changed": true,
+   "gf6_call0_changed": true,
+   "fails_on_bad_input": true,
+   "mode": "synthetic"
+  },
+  "2c_future_inputs_do_not_change_earlier_outputs": {
+   "expected": "outputs at calls <= t bit-identical after changing every input at calls > t",
+   "cases": {
+    "t0": {
+     "GF4": true,
+     "GF6": true,
+     "GF7": true
+    },
+    "t1": {
+     "GF4": true,
+     "GF6": true,
+     "GF7": true
+    },
+    "t6": {
+     "GF4": true,
+     "GF6": true,
+     "GF7": true
+    },
+    "t12": {
+     "GF4": true,
+     "GF6": true,
+     "GF7": true
+    },
+    "t23": {
+     "GF4": true,
+     "GF6": true,
+     "GF7": true
+    }
+   },
+   "passed": true,
+   "bad_input": "change at call t itself (GF7)",
+   "fails_on_bad_input": true,
+   "mode": "synthetic"
+  },
+  "2d_padding_calls": {
+   "expected": "valid-call scores and masked loss bit-identical after changing every padding call",
+   "groups": {
+    "GF4": {
+     "valid_scores_equal": true,
+     "masked_loss_equal": true,
+     "n_padding_calls": 144
+    },
+    "GF6": {
+     "valid_scores_equal": true,
+     "masked_loss_equal": true,
+     "n_padding_calls": 144
+    },
+    "GF7": {
+     "valid_scores_equal": true,
+     "masked_loss_equal": true,
+     "n_padding_calls": 144
+    }
+   },
+   "passed": true,
+   "bad_input": "last valid call changed (GF7)",
+   "fails_on_bad_input": true,
+   "mode": "synthetic"
+  },
+  "2e_slot_mapping_training_path": {
+   "expected": "fit_gf + score_all: GF6 unchanged by the images of calls >= 1, GF4 by every image; recorded slot groups GF4 M4, GF6 M6, GF7 M7 with the slot sources of the plan",
+   "recorded_slot_group": {
+    "GF4": "M4",
+    "GF6": "M6",
+    "GF7": "M7"
+   },
+   "slot_group_ok": true,
+   "slot_sources_ok": true,
+   "gf6_unchanged": true,
+   "gf4_unchanged": true,
+   "histories": {
+    "GF6-base": [
+     [
+      0.6807955160908316,
+      0.6858131885528564
+     ],
+     [
+      0.4175323398633935,
+      0.7031494617462158
+     ]
+    ],
+    "GF6-later": [
+     [
+      0.6807955160908316,
+      0.6858131885528564
+     ],
+     [
+      0.4175323398633935,
+      0.7031494617462158
+     ]
+    ],
+    "GF4-base": [
+     [
+      0.692657295314745,
+      0.6825733184814453
+     ],
+     [
+      0.666857971542183,
+      0.6872726917266846
+     ]
+    ],
+    "GF4-all": [
+     [
+      0.692657295314745,
+      0.6825733184814453
+     ],
+     [
+      0.666857971542183,
+      0.6872726917266846
+     ]
+    ],
+    "GF7-base": [
+     [
+      0.6862962218536728,
+      0.6907298564910889
+     ],
+     [
+      0.4993451874831627,
+      0.7036829948425293
+     ]
+    ],
+    "GF7-later": [
+     [
+      0.6854625570363012,
+      0.6868902206420898
+     ],
+     [
+      0.4945592770631286,
+      0.6984524726867676
+     ]
+    ]
+   },
+   "passed": true,
+   "bad_input": "GF7 trained with the images of calls >= 1 changed",
+   "fails_on_bad_input": true,
+   "mode": "synthetic"
+  },
+  "3_gates_and_parameter_counts": {
+   "expected": "gates finite in (0, 1); non-zero gate gradients; +16,512 parameters; GF6 = GF7 architecture",
+   "groups": {
+    "GF6": {
+     "gate_range_ok": true,
+     "gate_min": {
+      "g0": 0.12387832254171371,
+      "gt": 0.1557801365852356
+     },
+     "gate_max": {
+      "g0": 0.8670362830162048,
+      "gt": 0.8584151268005371
+     },
+     "gate_weight_grad_abs_sum": {
+      "gate0": 0.31109750270843506,
+      "gatet": 0.3011033833026886
+     },
+     "grad_nonzero": true
+    },
+    "GF7": {
+     "gate_range_ok": true,
+     "gate_min": {
+      "g0": 0.12387832254171371,
+      "gt": 0.1557801365852356
+     },
+     "gate_max": {
+      "g0": 0.8670362830162048,
+      "gt": 0.8584151268005371
+     },
+     "gate_weight_grad_abs_sum": {
+      "gate0": 0.30499467253685,
+      "gatet": 0.2583857476711273
+     },
+     "grad_nonzero": true
+    }
+   },
+   "n_params": {
+    "GF4": 970753,
+    "GF6": 970753,
+    "GF7": 970753
+   },
+   "n_params_monitorlstm": {
+    "M6": 954241,
+    "M7": 954241
+   },
+   "increment": {
+    "GF6": 16512,
+    "GF7": 16512
+   },
+   "same_architecture": true,
+   "same_input_dims": true,
+   "lstm_input_width": {
+    "GF4": 267,
+    "GF6": 267,
+    "GF7": 267
+   },
+   "passed": true,
+   "bad_input": "GF4 (gates and image projections outside the computation)",
+   "gf4_gates_and_image_proj_no_grad": true,
+   "fails_on_bad_input": true,
+   "mode": "synthetic"
+  },
+  "6b_initial_weights_equal_monitorlstm": {
+   "expected": "shared parameters and buffers of the gated models = MonitorLSTM under the same seed",
+   "folds_seeds": {
+    "f0s0": true,
+    "f0s1": true,
+    "f0s2": true,
+    "f1s0": true,
+    "f1s1": true,
+    "f1s2": true,
+    "f2s0": true,
+    "f2s1": true,
+    "f2s2": true,
+    "f3s0": true,
+    "f3s1": true,
+    "f3s2": true,
+    "f4s0": true,
+    "f4s1": true,
+    "f4s2": true
+   },
+   "passed": true,
+   "bad_input": "gated model built with seed + 1; gated model built with the same seed after one extra random draw (every shared weight must differ)",
+   "seed_plus_one_differs": true,
+   "extra_draw_weights_differ": {
+    "proj.A.weight": true,
+    "proj.P.weight": true,
+    "proj.V0.weight": true,
+    "proj.Vt.weight": true,
+    "head.weight": true
+   },
+   "fails_on_bad_input": true,
+   "mode": "synthetic"
+  },
+  "7_runner_fit_files_and_uniformity": {
+   "expected": "complete fit accepted; damaged or mismatching fit files rejected; uniform only with one GPU model, one code_sha and one runner_sha",
+   "good": {
+    "accepted": true,
+    "reason": ""
+   },
+   "damaged": {
+    "pt_half": {
+     "accepted": false,
+     "reason": ".pt unreadable (RuntimeError)"
+    },
+    "pt_minus_100_bytes": {
+     "accepted": false,
+     "reason": ".pt unreadable (RuntimeError)"
+    },
+    "pt_missing": {
+     "accepted": false,
+     "reason": "no .pt"
+    },
+    "npz_half": {
+     "accepted": false,
+     "reason": "unreadable (BadZipFile)"
+    },
+    "pt_other_meta": {
+     "accepted": false,
+     "reason": ".pt meta differs from npz meta"
+    },
+    "pt_other_weight": {
+     "accepted": false,
+     "reason": ".pt state sha1 differs from meta"
+    },
+    "other_config_sha": {
+     "accepted": false,
+     "reason": "config_sha differs"
+    }
+   },
+   "uniformity": {
+    "equal": true,
+    "two_commits": true,
+    "two_gpu_models": false,
+    "two_code_sha": false,
+    "two_runner_sha": false,
+    "runner_sha_missing": false,
+    "no_fit": false
+   },
+   "uniformity_expected": {
+    "equal": true,
+    "two_commits": true,
+    "two_gpu_models": false,
+    "two_code_sha": false,
+    "two_runner_sha": false,
+    "runner_sha_missing": false,
+    "no_fit": false
+   },
+   "passed": true,
+   "bad_input": "the seven damaged / mismatching copies",
+   "fails_on_bad_input": true,
+   "mode": "synthetic"
+  },
+  "4_splits_labels_statistics": {
+   "expected": "scenes disjoint per fold, sizes 1920 / 480 / 600, every episode a test episode of exactly one fold; y_fit_sha identical for the three groups of every (labels, fold, seed) and equal to V4 E1 fits.csv; perm and bern differ from true; test labels NaN; standardisation buffers = train-only statistics (independent implementation)",
+   "split_sizes": {
+    "0": [
+     1920,
+     480,
+     600
+    ],
+    "1": [
+     1920,
+     480,
+     600
+    ],
+    "2": [
+     1920,
+     480,
+     600
+    ],
+    "3": [
+     1920,
+     480,
+     600
+    ],
+    "4": [
+     1920,
+     480,
+     600
+    ]
+   },
+   "splits_ok": true,
+   "test_once": true,
+   "y_fit_sha_same_for_groups": true,
+   "perm_bern_differ_from_true": true,
+   "labels_nan_on_test_only": true,
+   "v4_fits_csv_has_column": true,
+   "v4_y_fit_sha_equal": {
+    "true-f0-s0": true,
+    "true-f0-s1": true,
+    "true-f0-s2": true,
+    "true-f1-s0": true,
+    "true-f1-s1": true,
+    "true-f1-s2": true,
+    "true-f2-s0": true,
+    "true-f2-s1": true,
+    "true-f2-s2": true,
+    "true-f3-s0": true,
+    "true-f3-s1": true,
+    "true-f3-s2": true,
+    "true-f4-s0": true,
+    "true-f4-s1": true,
+    "true-f4-s2": true,
+    "perm-f0-s0": true,
+    "perm-f0-s1": true,
+    "perm-f0-s2": true,
+    "perm-f1-s0": true,
+    "perm-f1-s1": true,
+    "perm-f1-s2": true,
+    "perm-f2-s0": true,
+    "perm-f2-s1": true,
+    "perm-f2-s2": true,
+    "perm-f3-s0": true,
+    "perm-f3-s1": true,
+    "perm-f3-s2": true,
+    "perm-f4-s0": true,
+    "perm-f4-s1": true,
+    "perm-f4-s2": true,
+    "bern-f0-s0": true,
+    "bern-f0-s1": true,
+    "bern-f0-s2": true,
+    "bern-f1-s0": true,
+    "bern-f1-s1": true,
+    "bern-f1-s2": true,
+    "bern-f2-s0": true,
+    "bern-f2-s1": true,
+    "bern-f2-s2": true,
+    "bern-f3-s0": true,
+    "bern-f3-s1": true,
+    "bern-f3-s2": true,
+    "bern-f4-s0": true,
+    "bern-f4-s1": true,
+    "bern-f4-s2": true
+   },
+   "v4_all_equal": true,
+   "y_fit_sha": {
+    "true-f0-s0": "107cf6d1cce2d19dc9f51c673ba064e198adb4c9",
+    "true-f0-s1": "107cf6d1cce2d19dc9f51c673ba064e198adb4c9",
+    "true-f0-s2": "107cf6d1cce2d19dc9f51c673ba064e198adb4c9",
+    "true-f1-s0": "f9b37eb736d6e4b5bd6f1fea4a29d7cb1a005f52",
+    "true-f1-s1": "f9b37eb736d6e4b5bd6f1fea4a29d7cb1a005f52",
+    "true-f1-s2": "f9b37eb736d6e4b5bd6f1fea4a29d7cb1a005f52",
+    "true-f2-s0": "3bacfbf480f68cc4e02066ce6aed6b402023e129",
+    "true-f2-s1": "3bacfbf480f68cc4e02066ce6aed6b402023e129",
+    "true-f2-s2": "3bacfbf480f68cc4e02066ce6aed6b402023e129",
+    "true-f3-s0": "3e947978e98ec0a026e4216e7fef54a512b2fb0a",
+    "true-f3-s1": "3e947978e98ec0a026e4216e7fef54a512b2fb0a",
+    "true-f3-s2": "3e947978e98ec0a026e4216e7fef54a512b2fb0a",
+    "true-f4-s0": "9ed841d4467e29ec4796103068860e47acedb7e2",
+    "true-f4-s1": "9ed841d4467e29ec4796103068860e47acedb7e2",
+    "true-f4-s2": "9ed841d4467e29ec4796103068860e47acedb7e2",
+    "perm-f0-s0": "4f42070d126f3f640c48b561bbeb8f3bae4bed74",
+    "perm-f0-s1": "cfc2adb765df40f9934bfb5562cadf7f5e7b5499",
+    "perm-f0-s2": "9174337ed4494df1365671fec6dd60fd34a2c468",
+    "perm-f1-s0": "ae126d1e4a518bd35abf74e309c149a76ee9d896",
+    "perm-f1-s1": "927f0b1cac5678b0001f73b78b1bbcfba350f367",
+    "perm-f1-s2": "21e57911985f8f5f4245e68ea1bb40c13139058f",
+    "perm-f2-s0": "7d2b17f1f4ceeef58c341c253099b602ddbd8066",
+    "perm-f2-s1": "c2dd4d684dafa54edf2eb448277840c6c3acb293",
+    "perm-f2-s2": "45e9402b33ad752d7b9cf4b899aa5649cfe5abca",
+    "perm-f3-s0": "9a67dc159f9bf84a03c9bd26d081de695f097a2e",
+    "perm-f3-s1": "b68337ad15f24f2c02e8d08cb3dbc3aef5a04d27",
+    "perm-f3-s2": "c5f15acd149a82ea107c2a356d264be696206e0f",
+    "perm-f4-s0": "f70c85e0706e69b49676f75f84e72109df255674",
+    "perm-f4-s1": "147a2e9e30be6f916fb5ea7c2b3339f8b3ec6e20",
+    "perm-f4-s2": "e273356a5e7fd936eb8b9eecc0ac0001a17f922c",
+    "bern-f0-s0": "5429c7785d04ea5dcd461ca9966b63568585a345",
+    "bern-f0-s1": "4260013c6b19c7fbcf66d499c5c80339f3acb062",
+    "bern-f0-s2": "1bea51f5632cd9ba395caf26824265aa5f45357a",
+    "bern-f1-s0": "c8bbc61248161ec52d98f00357b9b280bbd504a0",
+    "bern-f1-s1": "02327f7b30c2b97bea3a16543f1df4a11c175716",
+    "bern-f1-s2": "28dfba583de263427b5a82c9e0978a4f6f53ed62",
+    "bern-f2-s0": "ac85d63f5cfe972b365ada9a4278437f2c6f49d4",
+    "bern-f2-s1": "bb7634ddf7581cb33affa0ca166c94143fffc695",
+    "bern-f2-s2": "61a6e317468e046e5059dbfce129759d45bba9f7",
+    "bern-f3-s0": "1b513535fa28155dc1d930fa010b65daec95f0fd",
+    "bern-f3-s1": "94d23cda3438b698b409140687226c0ee366cf7b",
+    "bern-f3-s2": "e1d223b070dba66658179c331a7f26ab224086a2",
+    "bern-f4-s0": "f6f7352c1cb17649fc0a43b3b9d341df9699636f",
+    "bern-f4-s1": "02de4a1698ffd8ea86bba6c7c1bad1fe0285f375",
+    "bern-f4-s2": "34c36b6b774c1f505865237a7d119c0293a11bdd"
+   },
+   "stats": {
+    "GF4": {
+     "A": {
+      "max_abs_mu": 6.7230959688302505e-09,
+      "max_abs_sd": 5.8877724473660464e-08,
+      "ok": true
+     },
+     "P": {
+      "max_abs_mu": 2.2746290406772118e-08,
+      "max_abs_sd": 5.0382768512768905e-09,
+      "ok": true
+     },
+     "image_buffers_default": true
+    },
+    "GF6": {
+     "A": {
+      "max_abs_mu": 6.7230959688302505e-09,
+      "max_abs_sd": 5.8877724473660464e-08,
+      "ok": true
+     },
+     "P": {
+      "max_abs_mu": 2.2746290406772118e-08,
+      "max_abs_sd": 5.0382768512768905e-09,
+      "ok": true
+     },
+     "V0": {
+      "max_abs_mu": 2.3213961419799034e-07,
+      "max_abs_sd": 2.9302949511311738e-08,
+      "ok": true
+     },
+     "Vt": {
+      "max_abs_mu": 2.3213961419799034e-07,
+      "max_abs_sd": 2.9302949511311738e-08,
+      "ok": true
+     }
+    },
+    "GF7": {
+     "A": {
+      "max_abs_mu": 6.7230959688302505e-09,
+      "max_abs_sd": 5.8877724473660464e-08,
+      "ok": true
+     },
+     "P": {
+      "max_abs_mu": 2.2746290406772118e-08,
+      "max_abs_sd": 5.0382768512768905e-09,
+      "ok": true
+     },
+     "V0": {
+      "max_abs_mu": 2.3213961419799034e-07,
+      "max_abs_sd": 2.9302949511311738e-08,
+      "ok": true
+     },
+     "Vt": {
+      "max_abs_mu": 1.1314621328750718e-07,
+      "max_abs_sd": 2.9546646018729916e-08,
+      "ok": true
+     }
+    }
+   },
+   "stats_train_only": true,
+   "passed": true,
+   "bad_input": "statistics over train + validation (must differ from the buffers more); V4 sha of perm seed 1 against ours of perm seed 0",
+   "fails_on_bad_input": true,
+   "mode": "real"
+  },
+  "5_metric_artificial_scores": {
+   "expected": "AUROC 1 / 0 / 0.5 / 0.5 with intervals at the same value; self-difference 0, interval [0, 0]",
+   "n_pairs": 815,
+   "n_scenes": 151,
+   "n_tasks": 10,
+   "cases": {
+    "all_right": {
+     "auroc": 1.0,
+     "ci": [
+      1.0,
+      1.0
+     ],
+     "expected": 1.0,
+     "ok": true
+    },
+    "all_wrong": {
+     "auroc": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "expected": 0.0,
+     "ok": true
+    },
+    "all_tied": {
+     "auroc": 0.5,
+     "ci": [
+      0.5,
+      0.5
+     ],
+     "expected": 0.5,
+     "ok": true
+    },
+    "tied_within_1e-6": {
+     "auroc": 0.5,
+     "ci": [
+      0.5,
+      0.5
+     ],
+     "expected": 0.5,
+     "ok": true
+    }
+   },
+   "self_difference": {
+    "point": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "ok": true
+   },
+   "passed": true,
+   "bad_input": "two independent random score sets (interval must not be [0, 0]); the same set with one failing episode moved below every score (point difference must not be 0)",
+   "bad_ci": [
+    -0.06397160223476236,
+    0.016317400442743053
+   ],
+   "one_pair_changed_point": 0.0008179959100204498,
+   "fails_on_bad_input": true,
+   "mode": "real"
+  },
+  "6a_fit_gf_equals_fit_lstm": {
+   "expected": "fit_gf with MonitorLSTM and the M7 slots = rq3_train.fit_lstm (fold 0, seed 0, lr0.001_wd0.0001, 2 epochs, true labels): state sha1 and every epoch's train and validation BCE identical",
+   "state_sha1_fit_lstm": "73b662992fae93c3a02ef446d3f3068c5d3eb063",
+   "state_sha1_fit_gf": "73b662992fae93c3a02ef446d3f3068c5d3eb063",
+   "history_fit_lstm": [
+    [
+     0.5229721194186931,
+     0.5487757955761828
+    ],
+    [
+     0.450241463420169,
+     0.48484997715919903
+    ]
+   ],
+   "history_fit_gf": [
+    [
+     0.5229721194186931,
+     0.5487757955761828
+    ],
+    [
+     0.450241463420169,
+     0.48484997715919903
+    ]
+   ],
+   "model_cls": "MonitorLSTM",
+   "passed": true,
+   "bad_input": "fit_gf with the gated GF7 model (same seed and data); fit_gf with MonitorLSTM and one training label flipped",
+   "gated_gf7_differs": true,
+   "one_label_flipped_differs": true,
+   "fails_on_bad_input": true,
+   "mode": "real"
+  },
+  "6c_gf4_unused_parameters_unchanged": {
+   "expected": "GF4 (2 epochs): image projections and gates bit-identical to the initial weights rebuilt from the seed; image statistics buffers untouched (0 / 1); info unused_unchanged true; recorded slot group M4",
+   "params_unchanged": {
+    "proj.V0.weight": true,
+    "proj.V0.bias": true,
+    "proj.Vt.weight": true,
+    "proj.Vt.bias": true,
+    "gate0.weight": true,
+    "gate0.bias": true,
+    "gatet.weight": true,
+    "gatet.bias": true
+   },
+   "info_unused_unchanged": true,
+   "image_buffers_default": true,
+   "slot_group": "M4",
+   "history": [
+    [
+     0.5487496919409931,
+     0.4992630378400441
+    ],
+    [
+     0.4740671274905529,
+     0.444480973207335
+    ]
+   ],
+   "passed": true,
+   "bad_input": "the same comparison on proj.A (trained)",
+   "fails_on_bad_input": true,
+   "mode": "real"
+  },
+  "6d_gf6_gf7_gates_changed": {
+   "expected": "GF6, GF7 (2 epochs): both gate weights differ from the initial weights rebuilt from the seed; info gate_changed true; validation gate statistics finite in (0, 1); recorded slot groups M6, M7",
+   "groups": {
+    "GF6": {
+     "gate_changed_vs_rebuilt_init": {
+      "gate0": true,
+      "gatet": true
+     },
+     "info_gate_changed": {
+      "gate0": true,
+      "gatet": true
+     },
+     "slot_group": "M6",
+     "gate_stats_validation": {
+      "g0": {
+       "mean": 0.4935930624281155,
+       "min": 0.012020080350339413,
+       "max": 0.9683839082717896
+      },
+      "gt": {
+       "mean": 0.4920098573292517,
+       "min": 0.017188215628266335,
+       "max": 0.9822568297386169
+      }
+     },
+     "gate_stats_in_0_1": true,
+     "history": [
+      [
+       0.5319266644199614,
+       0.5540865352126763
+      ],
+      [
+       0.45650838069654,
+       0.5117011379178921
+      ]
+     ]
+    },
+    "GF7": {
+     "gate_changed_vs_rebuilt_init": {
+      "gate0": true,
+      "gatet": true
+     },
+     "info_gate_changed": {
+      "gate0": true,
+      "gatet": true
+     },
+     "slot_group": "M7",
+     "gate_stats_validation": {
+      "g0": {
+       "mean": 0.49442639642844194,
+       "min": 0.01491525862365961,
+       "max": 0.9819322824478149
+      },
+      "gt": {
+       "mean": 0.5015291507380875,
+       "min": 0.00809626467525959,
+       "max": 0.9778263568878174
+      }
+     },
+     "gate_stats_in_0_1": true,
+     "history": [
+      [
+       0.5209169402175247,
+       0.5413165086281464
+      ],
+      [
+       0.4442345465073108,
+       0.47857897781333797
+      ]
+     ]
+    }
+   },
+   "passed": true,
+   "bad_input": "GF4 gates (not in the computation)",
+   "fails_on_bad_input": true,
+   "mode": "real"
+  }
+ }
+}

@@ -1,0 +1,15 @@
+id,labels,contrast,role,estimate,ci_lo,ci_hi,n_pairs,n_cells,n_tasks,level_ok,diff_ok,control_pass,reading_zh,reading_en,note
+C1,true,GF7 - GF6,main,0.047648261758691218,0.0040660146238504519,0.087251552213074818,815,151,10,True,True,True,高於,higher,
+C2,true,GF7 - GF4,exploratory,-0.032719836400817999,-0.073383297028807068,0.0057392296497251498,815,151,10,True,True,True,無法區分,cannot be distinguished,
+C3,true,GF6 - GF4,exploratory,-0.080368098159509196,-0.12026796928834545,-0.039023833065546111,815,151,10,True,True,True,低於,lower,
+C1,perm,GF7 - GF6,control,0.045398773006134971,-0.0032861455275248479,0.093436196333026994,815,151,10,,,,對照,control,
+C2,perm,GF7 - GF4,control,0.026380368098159513,-0.020242706967147348,0.075349271008466542,815,151,10,,,,對照,control,
+C3,perm,GF6 - GF4,control,-0.019018404907975461,-0.0589463054440671,0.025051563721943247,815,151,10,,,,對照,control,
+C1,bern,GF7 - GF6,control,-0.0040899795501022542,-0.045948432023909358,0.039039177564229553,815,151,10,,,,對照,control,
+C2,bern,GF7 - GF4,control,-0.014928425357873211,-0.064222105492300549,0.034794689261066956,815,151,10,,,,對照,control,
+C3,bern,GF6 - GF4,control,-0.010838445807770962,-0.052681692802004618,0.03013983614292455,815,151,10,,,,對照,control,
+D1,true,GF7 - M4,descriptive,-0.0098159509202454028,-0.052574178735429189,0.030098886438509075,815,151,10,,,,僅描述,descriptive only,"phase-1 models: different parameter count, input width and possibly training device; no label control"
+D2,true,GF7 - M7,descriptive,0.02167689161554192,0.0018620600414078676,0.04115783102290578,815,151,10,,,,僅描述,descriptive only,"phase-1 models: different parameter count, input width and possibly training device; no label control"
+D3,true,GF6 - M6,descriptive,0.0067484662576687126,-0.018835620025136154,0.032710685479787234,815,151,10,,,,僅描述,descriptive only,"phase-1 models: different parameter count, input width and possibly training device; no label control"
+D4,true,(GF7 - GF6) - (M7 - M6),descriptive,0.014928425357873207,-0.01591536429991439,0.046308111841811182,815,151,10,,,,僅描述,descriptive only,"phase-1 models: different parameter count, input width and possibly training device; no label control"
+D5,true,GF4 - M4,descriptive,0.022903885480572601,0.0052776927157786443,0.041264256863572775,815,151,10,,,,僅描述,descriptive only,"phase-1 models: different parameter count, input width and possibly training device; no label control"

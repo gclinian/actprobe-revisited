@@ -1,0 +1,569 @@
+{
+ "status": "exploratory supplement started after the V4 freeze (docs/plan/PLAN_GATED_FUSION.md)",
+ "mode": "formal",
+ "run": "gf25_v1",
+ "completeness_gate": {
+  "passed": true,
+  "mode": "formal",
+  "run_json": {
+   "run": "gf25_v1",
+   "smoke": false,
+   "config_sha": "47b3c9a4c330a547034f3e6b3ee5b7fabfd820fb",
+   "config_sha_recomputed": "47b3c9a4c330a547034f3e6b3ee5b7fabfd820fb"
+  },
+  "files": {
+   "expected": 540,
+   "present_expected": 540,
+   "missing": 0,
+   "unexpected_npz": [],
+   "other_files": []
+  },
+  "missing_by_labels": {
+   "true": 0,
+   "perm": 0,
+   "bern": 0
+  },
+  "code_sha": {
+   "c2a87bb81a315e1d2996b8895eaba040370da19c1ea1407e2b66a60537513b2d": 540
+  },
+  "gpu_name": {
+   "NVIDIA GeForce RTX 4090": 540
+  },
+  "commits": {
+   "fc11153865805065995f5325b840223a0cc70ae2": 540
+  },
+  "torch_version": {
+   "2.10.0+cu128": 540
+  },
+  "n_params": {
+   "970753": 540
+  },
+  "labels": {
+   "groups_checked": 45,
+   "not_unique": 0,
+   "equal_to_true": 0,
+   "recomputed_mismatch": 0,
+   "fits_per_group": [
+    12
+   ]
+  },
+  "selftest": {
+   "all_passed": true,
+   "gf_eval_sha256": "c534585c5a3ddfb9b75711e0ed5b54396cdf5dbd63b7b8ac681f225f4b0943d1",
+   "commit": "239fc4959c507fd84691b340b0adeed93401294b",
+   "finished_at": "2026-12-21 22:21",
+   "n_tests": 43
+  },
+  "gf_eval_sha256": "c534585c5a3ddfb9b75711e0ed5b54396cdf5dbd63b7b8ac681f225f4b0943d1",
+  "n_fits": 540
+ },
+ "precheck": {
+  "sha256": "abd59db5f4cb87c6eec288bd533443a368a11037c8fa972d1ee420ea9c03e38e",
+  "flags": [
+   {
+    "name": "checks.n_episodes.passed",
+    "passed": true
+   },
+   {
+    "name": "checks.vis_shape.passed",
+    "passed": true
+   },
+   {
+    "name": "checks.pairs_c25.passed",
+    "passed": true
+   },
+   {
+    "name": "checks.dataset_sha256.passed",
+    "passed": true
+   },
+   {
+    "name": "checks.vis_sha256.passed",
+    "passed": true
+   },
+   {
+    "name": "checks.v3_assertions.passed",
+    "passed": true
+   },
+   {
+    "name": "checks.key_order_vs_comp_data.passed",
+    "passed": true
+   },
+   {
+    "name": "checks.v3_keys_folds_scenes.passed",
+    "passed": true
+   },
+   {
+    "name": "checks.folds_vs_comp_data.passed",
+    "passed": true
+   },
+   {
+    "name": "checks.pair_keys_in_rows.passed",
+    "passed": true
+   },
+   {
+    "name": "checks.splits.passed",
+    "passed": true
+   },
+   {
+    "name": "checks.test_once.passed",
+    "passed": true
+   },
+   {
+    "name": "passed",
+    "passed": true
+   }
+  ],
+  "all_passed": true
+ },
+ "unit_tests": {
+  "sha256": "94c80d99e418e2eeb0971d0a3f5c4ae347ded69f957454d26415e600ac21b8ae",
+  "flags": [
+   {
+    "name": "all_passed",
+    "passed": true
+   },
+   {
+    "name": "modes.synthetic.all_passed",
+    "passed": true
+   },
+   {
+    "name": "modes.real.all_passed",
+    "passed": true
+   },
+   {
+    "name": "tests.1_bitwise_equal_monitorlstm.passed",
+    "passed": true
+   },
+   {
+    "name": "tests.1_bitwise_equal_monitorlstm.fails_on_bad_input",
+    "passed": true
+   },
+   {
+    "name": "tests.1b_reference_forward_gate_input.passed",
+    "passed": true
+   },
+   {
+    "name": "tests.1b_reference_forward_gate_input.fails_on_bad_input",
+    "passed": true
+   },
+   {
+    "name": "tests.2a_gf4_ignores_images.passed",
+    "passed": true
+   },
+   {
+    "name": "tests.2a_gf4_ignores_images.fails_on_bad_input",
+    "passed": true
+   },
+   {
+    "name": "tests.2b_gf6_ignores_later_images.passed",
+    "passed": true
+   },
+   {
+    "name": "tests.2b_gf6_ignores_later_images.fails_on_bad_input",
+    "passed": true
+   },
+   {
+    "name": "tests.2c_future_inputs_do_not_change_earlier_outputs.passed",
+    "passed": true
+   },
+   {
+    "name": "tests.2c_future_inputs_do_not_change_earlier_outputs.fails_on_bad_input",
+    "passed": true
+   },
+   {
+    "name": "tests.2d_padding_calls.passed",
+    "passed": true
+   },
+   {
+    "name": "tests.2d_padding_calls.fails_on_bad_input",
+    "passed": true
+   },
+   {
+    "name": "tests.2e_slot_mapping_training_path.passed",
+    "passed": true
+   },
+   {
+    "name": "tests.2e_slot_mapping_training_path.fails_on_bad_input",
+    "passed": true
+   },
+   {
+    "name": "tests.3_gates_and_parameter_counts.passed",
+    "passed": true
+   },
+   {
+    "name": "tests.3_gates_and_parameter_counts.fails_on_bad_input",
+    "passed": true
+   },
+   {
+    "name": "tests.6b_initial_weights_equal_monitorlstm.passed",
+    "passed": true
+   },
+   {
+    "name": "tests.6b_initial_weights_equal_monitorlstm.fails_on_bad_input",
+    "passed": true
+   },
+   {
+    "name": "tests.7_runner_fit_files_and_uniformity.passed",
+    "passed": true
+   },
+   {
+    "name": "tests.7_runner_fit_files_and_uniformity.fails_on_bad_input",
+    "passed": true
+   },
+   {
+    "name": "tests.4_splits_labels_statistics.stats.GF4.A.ok",
+    "passed": true
+   },
+   {
+    "name": "tests.4_splits_labels_statistics.stats.GF4.P.ok",
+    "passed": true
+   },
+   {
+    "name": "tests.4_splits_labels_statistics.stats.GF6.A.ok",
+    "passed": true
+   },
+   {
+    "name": "tests.4_splits_labels_statistics.stats.GF6.P.ok",
+    "passed": true
+   },
+   {
+    "name": "tests.4_splits_labels_statistics.stats.GF6.V0.ok",
+    "passed": true
+   },
+   {
+    "name": "tests.4_splits_labels_statistics.stats.GF6.Vt.ok",
+    "passed": true
+   },
+   {
+    "name": "tests.4_splits_labels_statistics.stats.GF7.A.ok",
+    "passed": true
+   },
+   {
+    "name": "tests.4_splits_labels_statistics.stats.GF7.P.ok",
+    "passed": true
+   },
+   {
+    "name": "tests.4_splits_labels_statistics.stats.GF7.V0.ok",
+    "passed": true
+   },
+   {
+    "name": "tests.4_splits_labels_statistics.stats.GF7.Vt.ok",
+    "passed": true
+   },
+   {
+    "name": "tests.4_splits_labels_statistics.passed",
+    "passed": true
+   },
+   {
+    "name": "tests.4_splits_labels_statistics.fails_on_bad_input",
+    "passed": true
+   },
+   {
+    "name": "tests.5_metric_artificial_scores.cases.all_right.ok",
+    "passed": true
+   },
+   {
+    "name": "tests.5_metric_artificial_scores.cases.all_wrong.ok",
+    "passed": true
+   },
+   {
+    "name": "tests.5_metric_artificial_scores.cases.all_tied.ok",
+    "passed": true
+   },
+   {
+    "name": "tests.5_metric_artificial_scores.cases.tied_within_1e-6.ok",
+    "passed": true
+   },
+   {
+    "name": "tests.5_metric_artificial_scores.self_difference.ok",
+    "passed": true
+   },
+   {
+    "name": "tests.5_metric_artificial_scores.passed",
+    "passed": true
+   },
+   {
+    "name": "tests.5_metric_artificial_scores.fails_on_bad_input",
+    "passed": true
+   },
+   {
+    "name": "tests.6a_fit_gf_equals_fit_lstm.passed",
+    "passed": true
+   },
+   {
+    "name": "tests.6a_fit_gf_equals_fit_lstm.fails_on_bad_input",
+    "passed": true
+   },
+   {
+    "name": "tests.6c_gf4_unused_parameters_unchanged.passed",
+    "passed": true
+   },
+   {
+    "name": "tests.6c_gf4_unused_parameters_unchanged.fails_on_bad_input",
+    "passed": true
+   },
+   {
+    "name": "tests.6d_gf6_gf7_gates_changed.passed",
+    "passed": true
+   },
+   {
+    "name": "tests.6d_gf6_gf7_gates_changed.fails_on_bad_input",
+    "passed": true
+   }
+  ],
+  "all_passed": true
+ },
+ "score_structure": {
+  "passed": true,
+  "fits_read": 540
+ },
+ "pairs": {
+  "n_pairs": 815,
+  "n_scenes": 151,
+  "n_tasks": 10,
+  "fail_side_fails": true,
+  "success_side_succeeds": true,
+  "same_scene": true,
+  "both_in_E": true,
+  "success_runs_to_c": true,
+  "both_ends_found": true,
+  "passed": true
+ },
+ "split_and_labels": {
+  "parts_equal_make_split": true,
+  "labels": {
+   "groups_checked": 45,
+   "not_unique": 0,
+   "equal_to_true": 0,
+   "recomputed_mismatch": 0,
+   "fits_per_group": [
+    12
+   ]
+  },
+  "n_train_val_test": {
+   "0": [
+    1920,
+    480,
+    600
+   ],
+   "1": [
+    1920,
+    480,
+    600
+   ],
+   "2": [
+    1920,
+    480,
+    600
+   ],
+   "3": [
+    1920,
+    480,
+    600
+   ],
+   "4": [
+    1920,
+    480,
+    600
+   ]
+  }
+ },
+ "selection": {
+  "reproduced": true,
+  "n_selected": 135,
+  "rule": "lowest val_loss, ties by smallest cfg name"
+ },
+ "oof_coverage": {
+  "bern.GF4": {
+   "n_models": 15,
+   "episodes_with_one_score_per_seed": 3000
+  },
+  "bern.GF6": {
+   "n_models": 15,
+   "episodes_with_one_score_per_seed": 3000
+  },
+  "bern.GF7": {
+   "n_models": 15,
+   "episodes_with_one_score_per_seed": 3000
+  },
+  "perm.GF4": {
+   "n_models": 15,
+   "episodes_with_one_score_per_seed": 3000
+  },
+  "perm.GF6": {
+   "n_models": 15,
+   "episodes_with_one_score_per_seed": 3000
+  },
+  "perm.GF7": {
+   "n_models": 15,
+   "episodes_with_one_score_per_seed": 3000
+  },
+  "true.GF4": {
+   "n_models": 15,
+   "episodes_with_one_score_per_seed": 3000
+  },
+  "true.GF6": {
+   "n_models": 15,
+   "episodes_with_one_score_per_seed": 3000
+  },
+  "true.GF7": {
+   "n_models": 15,
+   "episodes_with_one_score_per_seed": 3000
+  }
+ },
+ "phase1_reproduction": {
+  "rows": {
+   "A-25-wi-M4": {
+    "group": "M4",
+    "point": 0.6957055214723926,
+    "lo95": 0.6487923934015173,
+    "hi95": 0.7398213831944621,
+    "official_point": 0.6957055214723926,
+    "official_lo95": 0.6487923934015172,
+    "official_hi95": 0.7398213831944621,
+    "max_abs_diff": 1.1102230246251565e-16
+   },
+   "A-25-wi-M6": {
+    "group": "M6",
+    "point": 0.6314928425357874,
+    "lo95": 0.5878996388269992,
+    "hi95": 0.6760388714058027,
+    "official_point": 0.6314928425357874,
+    "official_lo95": 0.5878996388269991,
+    "official_hi95": 0.6760388714058025,
+    "max_abs_diff": 1.1102230246251565e-16
+   },
+   "A-25-wi-M7": {
+    "group": "M7",
+    "point": 0.6642126789366052,
+    "lo95": 0.6158867234312669,
+    "hi95": 0.7103086858844079,
+    "official_point": 0.6642126789366052,
+    "official_lo95": 0.6158867234312669,
+    "official_hi95": 0.7103086858844079,
+    "max_abs_diff": 0.0
+   }
+  },
+  "max_abs_diff": 1.1102230246251565e-16,
+  "tol": 1e-09,
+  "passed": true
+ },
+ "code_sha": {
+  "c2a87bb81a315e1d2996b8895eaba040370da19c1ea1407e2b66a60537513b2d": 540
+ },
+ "gpu_model": {
+  "NVIDIA GeForce RTX 4090": 540
+ },
+ "controls": {
+  "C1": {
+   "contrast": "GF7 - GF6",
+   "role": "main",
+   "level_ok": true,
+   "diff_ok": true,
+   "control_pass": true,
+   "reading": "higher",
+   "perm_x_ci_lo": 0.4704292232597623,
+   "perm_y_ci_lo": 0.4222051258630338,
+   "perm_diff": {
+    "estimate": 0.04539877300613497,
+    "ci_lo": -0.003286145527524848,
+    "ci_hi": 0.093436196333027
+   },
+   "reasons": [],
+   "bern_diagnostic": {}
+  },
+  "C2": {
+   "contrast": "GF7 - GF4",
+   "role": "exploratory",
+   "level_ok": true,
+   "diff_ok": true,
+   "control_pass": true,
+   "reading": "cannot be distinguished",
+   "perm_x_ci_lo": 0.4704292232597623,
+   "perm_y_ci_lo": 0.4483503836055547,
+   "perm_diff": {
+    "estimate": 0.026380368098159513,
+    "ci_lo": -0.020242706967147348,
+    "ci_hi": 0.07534927100846654
+   },
+   "reasons": [],
+   "bern_diagnostic": {}
+  },
+  "C3": {
+   "contrast": "GF6 - GF4",
+   "role": "exploratory",
+   "level_ok": true,
+   "diff_ok": true,
+   "control_pass": true,
+   "reading": "lower",
+   "perm_x_ci_lo": 0.4222051258630338,
+   "perm_y_ci_lo": 0.4483503836055547,
+   "perm_diff": {
+    "estimate": -0.01901840490797546,
+    "ci_lo": -0.0589463054440671,
+    "ci_hi": 0.025051563721943247
+   },
+   "reasons": [],
+   "bern_diagnostic": {}
+  }
+ },
+ "bern_diagnostic": {
+  "groups": {},
+  "statement": "no level condition fails: the diagnostic is not needed"
+ },
+ "train_time_s_total": 1092.7429151535034,
+ "counts": {
+  "fits": 540,
+  "selected": 135,
+  "complete_labels": [
+   "true",
+   "perm",
+   "bern"
+  ],
+  "missing_by_labels": {
+   "true": 0,
+   "perm": 0,
+   "bern": 0
+  },
+  "fits_by_labels_group": {
+   "bern.GF4": 60,
+   "bern.GF6": 60,
+   "bern.GF7": 60,
+   "perm.GF4": 60,
+   "perm.GF6": 60,
+   "perm.GF7": 60,
+   "true.GF4": 60,
+   "true.GF6": 60,
+   "true.GF7": 60
+  },
+  "gate_changed_true": {
+   "GF6": {
+    "gate0": 180,
+    "gatet": 180
+   },
+   "GF7": {
+    "gate0": 180,
+    "gatet": 180
+   }
+  },
+  "n_params_by_group": {
+   "GF4": [
+    970753
+   ],
+   "GF6": [
+    970753
+   ],
+   "GF7": [
+    970753
+   ]
+  }
+ },
+ "settings": {
+  "c": 25,
+  "tol": 1e-06,
+  "n_boot": 2000,
+  "boot_seed": 20261118,
+  "boot_scheme": "init",
+  "level": 0.95
+ }
+}
