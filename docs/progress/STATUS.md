@@ -5,7 +5,9 @@
 
 第四階段（V4，12/19 起，訓練目標與模型架構的兩項追加實驗）：計畫 [`../plan/PLAN_1223_V4.md`](../plan/PLAN_1223_V4.md)。
 
-最後更新：2026-12-21 00:42
+Gated Fusion 補充實驗（12/21 起，凍結後追加的探索性補充）：計畫 [`../plan/PLAN_GATED_FUSION.md`](../plan/PLAN_GATED_FUSION.md)。
+
+最後更新：2026-12-21 23:02
 
 | 編號 | 工作 | 狀態 | 結果文件 |
 |---|---|---|---|
@@ -47,6 +49,10 @@
 | D4 | 未訓練模型的參考值（計畫第 4.7 節） | 完成，獨立查核通過。只作描述；不能說明 I 的偏移 | [`init_reference.md`](../experiments/12_v4_diagnostics/init_reference.md)、[`init_reference.csv`](../../audit/results/final_1223_v4/diagnostics/init_reference.csv) |
 | D5 | ReAP 的必要驗證（程式檢查、max 與 last；seed 0 其餘四折的置換） | 完成，獨立查核第 2 輪通過（[`v4d_reap.md`](../experiments/05_audit/v4d_reap.md)；第 1 輪的 major 是一句程式事實的文字，已更正）。沒有發現與寫定定義不一致的實作；max / last / mean 71.1 / 75.5 / 73.2。置換標籤 fold 1–4（seed 0）的點估計 43.8、39.9、39.3、36.2，fold 1–3 的區間包含 50；逐折描述，不合併。由程式推得的路徑是可能的，沒有以介入檢驗 | [`reap.md`](../experiments/12_v4_diagnostics/reap.md)、`audit/results/final_1223_v4/diagnostics/reap/` |
 | D6 | 報告修訂（摘要、控制狀態、未通過結果的附錄表、事後診斷的附錄 K） | 完成。第一輪（`d9caa70`）兩份查核後修正，第 2 輪通過。第二輪（`a77dcd7`）加入 D3、D5 的結果（附錄 K.3、K.4，正文 E1、E2 各一兩句）；現在 35 頁，正文到第 7 頁。海報（`cb01c43`）只改與報告一致所必需的文字。第二輪與海報經過兩份獨立查核，都通過（`41bc3ee`、`7e92854`，0 個 major）；minor 在 12/21 00:34 修訂（只改文字，判定不變）。V4 定稿的 PDF 存在 `docs/archive/`；摘要與檢查總表見 [`diagnostics/summary.md`](../../audit/results/final_1223_v4/diagnostics/summary.md)、[`checks.md`](../../audit/results/final_1223_v4/diagnostics/checks.md) | [`docs/report.pdf`](../report.pdf)、[`docs/poster.pdf`](../poster.pdf)、[`v4d_report_text.md`](../experiments/05_audit/v4d_report_text.md)、[`v4d_report_numbers.md`](../experiments/05_audit/v4d_report_numbers.md) |
+| G0 | Gated Fusion 補充實驗（凍結後追加的探索性補充）：計畫與規則寫定 | 完成（12/21 21:48，早於任何程式與數字；V4 凍結之後才開始） | [`PLAN_GATED_FUSION.md`](../plan/PLAN_GATED_FUSION.md) |
+| G1 | 訓練端與評估端程式、單元測試、開工前檢查、試跑、兩邊的獨立程式查核 | 完成。兩邊第一輪都未通過（訓練端：測試 2b 的缺口；評估端：備援模式的判讀），修正後第二輪通過 | [`gf_code_train.md`](../experiments/05_audit/gf_code_train.md)、[`gf_code_eval.md`](../experiments/05_audit/gf_code_eval.md) |
+| G2 | 正式訓練 `gf25_v1`（GF4、GF6、GF7；5 折 × 3 seeds × 4 格 × true、perm、bern） | 完成：540 / 540 次，server D 的 RTX 4090，同一份程式（`fc11153`），沒有重啟、沒有錯誤 | `complementarity/results/gated_fusion/fits.csv` |
+| G3 | 單次正式評估與結果文件 | 評估完成（12/21 22:51，只執行一次）。負對照（perm）在 C1、C2、C3 都成立；C1 GF7 − GF6 = 4.8 [0.4, 8.7]，高於；C2 GF7 − GF4 = -3.3 [-7.3, 0.6]，無法區分；C3 GF6 − GF4 = -8.0 [-12.0, -3.9]，低於；D1–D5 僅描述。凍結後追加的探索性補充，先前的數字與結論不變。結果的獨立重算記錄在 `docs/experiments/05_audit/gf_results.md`；報告與海報依計畫第 9 節另行處理 | [`summary_zh.md`](../../complementarity/results/gated_fusion/summary_zh.md)、[`13_gated_fusion/README.md`](../experiments/13_gated_fusion/README.md) |
 
 ## 紀錄
 
@@ -289,3 +295,9 @@
   - 依查核補上的文字：`prereg.md` 的「事後、探索性」說明；報告附錄 K.1 寫明另一位組員對配對分解表的人工核對尚未完成（核對後請改掉那一句）；K.4 的裝置一句寫得更精確；`summary.md` 縮短。報告重建後仍是 35 頁，正文到第 7 頁。
   - server 上這一回合的工作都已結束，tmux session 已關閉；置換 replicate 的模型檔、ReAP 四折的置換標籤模型與畫面快取保留，交件後是否刪除由組員決定。
   - **留給組員**：配對分解表的人工核對；V4 的三項人工核對；12/22 排練、12/23 交件。
+- 2026-12-21 23:02：**Gated Fusion 補充實驗（凍結後追加的探索性補充）：正式訓練與單次評估完成，結果文件寫完。** 計畫 [`PLAN_GATED_FUSION.md`](../plan/PLAN_GATED_FUSION.md) 在 21:48 寫定（V4 凍結之後、任何程式與數字之前）。
+  - 三組 LSTM 監控器在 c = 25 各自從頭訓練，兩個影像投影各乘上由動作與手臂狀態決定的 sigmoid gate：GF4 沒有影像，GF6 兩欄都放初始畫面，GF7 放初始畫面與當下畫面。540 次訓練（22:38:49–22:45:43）全部在 server D 的 RTX 4090 上完成；正式評估在 22:51 只執行一次（commit `40ce400`）。
+  - 結果（AUROC × 100，815 對，方括號是 95% 區間）：GF4 71.9 [67.4, 76.0]、GF6 63.8 [59.5, 68.2]、GF7 68.6 [63.9, 73.0]。負對照（perm）在三項 C 都成立。C1（主比較）GF7 − GF6 = 4.8 [0.4, 8.7]，高於：只支持在這個 gate 模型下更新影像比重複初始影像更有幫助。C2 GF7 − GF4 = -3.3 [-7.3, 0.6]，無法區分。C3 GF6 − GF4 = -8.0 [-12.0, -3.9]，低於。D1–D5 僅描述。
+  - 限制：perm 只有一組標籤，C1 的 perm 差值是 4.5 [-0.3, 9.3]；GF4 的有效容量較小；只有一個時點、一個 Policy。
+  - 不改變先前任何數字或結論；V4 的判定（G(Hybrid)、I、Δ7 暫不判定）不變；不與 E1、E2 合併下結論。
+  - 文件：[`summary_zh.md`](../../complementarity/results/gated_fusion/summary_zh.md)（含可貼進 RQ4 的段落）、[`13_gated_fusion/README.md`](../experiments/13_gated_fusion/README.md)、結果資料夾的 [`README.md`](../../complementarity/results/gated_fusion/README.md)。結果的獨立重算記錄在 `docs/experiments/05_audit/gf_results.md`。

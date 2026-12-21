@@ -160,16 +160,21 @@ wam/                   part 4: files to overlay on the ActProbe repository (see 
   results/ figures/    summary tables and figures; results.tsv, predictions.tsv
   README_WAM.md        the authors' original usage notes for this part
 complementarity/       part 5: library, scripts, small result tables and figures (see complementarity/README.md)
+                       results/gated_fusion/: gated fusion supplement (exploratory, added after the V4 freeze;
+                       summary_zh.md, tables_zh.md, metrics.csv, contrasts.csv)
 docs/                  report (CVPR template) and poster (A0), PDFs and LaTeX sources; archive/: earlier versions
   plan/                part 5: plan and pre-registration (sample, primary comparisons, decision rules, change log);
                        phase 2: PLAN_1223.md and PREREGISTRATION_ADDENDUM.md (exploratory analyses, change log 1-5);
                        phase 3: PLAN_1223_V3.md (exploratory analyses S, A, B);
                        phase 4: PLAN_1223_V4.md (exploratory experiments E1, E2);
                        PLAN_1223_V4_DIAG.md (post hoc diagnostics before submission)
+                       PLAN_GATED_FUSION.md (gated fusion supplement GF4/GF6/GF7, exploratory, added after
+                       the V4 freeze; changes no earlier number or conclusion)
   experiments/         part 5: one result document per work item, audit notes, results index (Traditional Chinese);
                        phase 2 in 06_pairing/, 07_one_update/, 08_second_policy/; start at 09_phase2_summary/summary.md;
                        phase 3 in 10_final_v3/ (start at 10_final_v3/README.md); phase 4 in 11_final_v4/;
                        post hoc diagnostics in 12_v4_diagnostics/
+                       gated fusion supplement (exploratory, after the freeze) in 13_gated_fusion/
   progress/            part 5: progress log (STATUS.md)
   proposal/            part 5: the project proposal
 LICENSES/              full text of third-party licenses

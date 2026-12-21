@@ -431,3 +431,33 @@
 | `10_final_v3/` | 第三階段（v3，探索性）：S、A、B 與基準的文件和索引（從 `10_final_v3/README.md` 開始讀；結果檔在 `audit/results/final_1223_v3/`） |
 | `11_final_v4/` | 第四階段（V4，探索性）：E1、E2 的文件和索引（從 `audit/results/final_1223_v4/summary.md` 與 `11_final_v4/README.md` 開始讀；結果檔在 `audit/results/final_1223_v4/`） |
 | `12_v4_diagnostics/` | V4 交件前的診斷（事後，探索性）：配對分解、評分聚合、置換標籤的重複、未訓練模型的參考值、ReAP 的驗證（從 `audit/results/final_1223_v4/diagnostics/summary.md` 與 `12_v4_diagnostics/README.md` 開始讀；結果檔在 `audit/results/final_1223_v4/diagnostics/`；查核紀錄是 `05_audit/v4d_*.md`） |
+| `13_gated_fusion/` | Gated Fusion 補充實驗（凍結後追加，探索性）：GF4、GF6、GF7 三組 gate 模型（從 `complementarity/results/gated_fusion/summary_zh.md` 與 `13_gated_fusion/README.md` 開始讀；結果檔在 `complementarity/results/gated_fusion/`；查核紀錄是 `05_audit/gf_*.md`） |
+
+## Gated Fusion 補充實驗（凍結後追加，探索性）
+
+**地位：凍結後追加的探索性補充。** 本實驗在 V4 的凍結時間（12/21 18:00）之後才開始，是 RQ4 的補充；設定、比較、負對照與讀法寫在 [`../plan/PLAN_GATED_FUSION.md`](../plan/PLAN_GATED_FUSION.md)（2026-12-21 21:48 寫定，早於任何程式與數字）與它第 11 節的執行紀錄。**它不改變先前任何數字或結論**：V4 的判定（G(Hybrid)、I、Δ7 暫不判定）不變，也不與 E1、E2 合併下結論。
+
+**從這裡開始讀**：一頁摘要 [`summary_zh.md`](../../complementarity/results/gated_fusion/summary_zh.md)、說明文件 [`13_gated_fusion/README.md`](13_gated_fusion/README.md)、結果表 [`tables_zh.md`](../../complementarity/results/gated_fusion/tables_zh.md)（結果檔都在 `complementarity/results/gated_fusion/`）。
+
+**做法**：三組 LSTM 監控器在 c = 25 各自從頭訓練，兩個影像投影各乘上由動作與手臂狀態決定的 sigmoid gate；GF4 沒有影像，GF6 兩欄都放初始畫面，GF7 放初始畫面與當下畫面。5 折 × 3 seeds × 4 格設定 × 3 種標籤（true、perm、bern）= 540 次訓練，全部在同一個 GPU 型號（RTX 4090）上完成；正式評估只執行一次（2026-12-21 22:51）。
+
+**主要數字**（本節 AUROC 與差值都 ×100；815 對、151 個場景、10 個任務；方括號是 95% 區間）：GF4 71.9 [67.4, 76.0]、GF6 63.8 [59.5, 68.2]、GF7 68.6 [63.9, 73.0]。
+
+| 代號 | 比較 | 差值 | 負對照（perm） | 判讀 |
+|---|---|---|---|---|
+| C1（主比較） | GF7 − GF6 | 4.8 [0.4, 8.7] | 成立 | 高於 |
+| C2（探索性） | GF7 − GF4 | -3.3 [-7.3, 0.6] | 成立 | 無法區分 |
+| C3（探索性） | GF6 − GF4 | -8.0 [-12.0, -3.9] | 成立 | 低於 |
+| D1–D5 | 與第一階段的 M4、M6、M7 | 見 [`tables_zh.md`](../../complementarity/results/gated_fusion/tables_zh.md) 表 2 | — | 僅描述 |
+
+C1 為「高於」只支持：在這個 gate 模型下，更新影像比重複初始影像更有幫助；C2 無法區分，所以不能說有影像的版本勝過無影像的 GF4。perm 只有一組標籤，C1 的 perm 差值是 4.5 [-0.3, 9.3]，負對照成立的份量有限。
+
+### 查核紀錄
+
+| 檔案 | 對象 | 結果 |
+|---|---|---|
+| [`gf_code_train.md`](05_audit/gf_code_train.md) | 訓練端程式（`comp/gf.py`、`gf_tests.py`、`gf_run.py`、`gf_driver.sh`） | 第一輪不通過（1 個 major：測試 2b 沒有走訓練實際使用的欄位對應；程式本身正確）；修正後第二輪通過 |
+| [`gf_code_eval.md`](05_audit/gf_code_eval.md) | 評估端程式（`gf_eval.py`、`fetch_gf.sh`） | 第一輪不通過（1 個 major：備援模式 `--allow-incomplete` 的判讀；正式模式正確）；修正後第二輪通過 |
+| `05_audit/gf_results.md` | 結果的獨立重算（計畫第 5 節步驟 7） | 紀錄在這個檔案 |
+
+重跑方式見 [`../../complementarity/results/gated_fusion/README.md`](../../complementarity/results/gated_fusion/README.md) 與 [`../../complementarity/README.md`](../../complementarity/README.md)〈Gated fusion supplement〉。
