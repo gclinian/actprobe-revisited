@@ -1,0 +1,237 @@
+% gf_numbers.tex -- MACHINE-WRITTEN by complementarity/scripts/gf_report_numbers.py; do not edit by hand.
+% Regenerate: python3 -B complementarity/scripts/gf_report_numbers.py   (self-test: add --check)
+% docs/report/gf_numbers.tex and docs/poster/gf_numbers.tex are byte-identical.
+% Source: complementarity/results/gated_fusion/metrics.csv (sha256 d7ea6626474a804e860df51eb020da575b1e26452f6220affadfc675cc38f89c)
+% Source: complementarity/results/gated_fusion/contrasts.csv (sha256 322541f3ecb91f55a1af1eec67096d5e24e2b61279dcede4c80bb3c19819d012)
+% Source: complementarity/results/gated_fusion/checks.json (sha256 cbb9a78b124e0177b211a6b9a7a54e6b5682f301651ab9b7f000e52ee6634e6e)
+% Source: complementarity/results/gated_fusion/manifest.json (sha256 deb6c01dd605e55bec1598500f43ca00a2539048c29ad66f00bdd1e398e8ad15)
+% Source: complementarity/results/gated_fusion/fits.csv (sha256 a37885c5b2655394deba17cb3088d1dd842d445c8ae906bea4d8c4d5ccda64fc)
+% Source: complementarity/results/gated_fusion/selected.csv (sha256 54b677452ff65fbe5a6dcbdcec0cda34eea56f3ee18d670246b9ec69e79500be)
+% Source: complementarity/results/gated_fusion/unit_tests.json (sha256 94c80d99e418e2eeb0971d0a3f5c4ae347ded69f957454d26415e600ac21b8ae)
+% Source: complementarity/results/gated_fusion/precheck.json (sha256 abd59db5f4cb87c6eec288bd533443a368a11037c8fa972d1ee420ea9c03e38e)
+% Status: every number here belongs to the gated-fusion supplement, an EXPLORATORY SUPPLEMENT ADDED AFTER THE FREEZE
+% (docs/plan/PLAN_GATED_FUSION.md). It enters no earlier conclusion; the V4 readings (G(Hybrid), I, Delta7 not
+% judged) do not change. Only C1, C2, C3 under true labels have a reading (plan section 7); D1-D5 and the phase-1
+% rows (GF-P1-) are descriptive only; perm and bern rows are controls.
+% Same fields, formats and rounding as v3_numbers.tex (functions imported from v3_report_numbers.py):
+% AUROC levels: points (x 100, 1 decimal); differences: signed points; counts: integers; gate means: 0-1, 3 decimals.
+% Suffixes: -S0..-S2 one training seed.
+% Input after v3_numbers.tex, which defines \VthreeDef, \V, \Vci, \Vlo, \Vhi, \Vnp, \Vns, \Vnt.
+\ifcsname GfNumbersLoaded\endcsname\endinput\fi
+\ifcsname VthreeNumbersLoaded\endcsname\else
+  \errmessage{gf_numbers.tex: input v3_numbers.tex first}\fi
+\expandafter\def\csname GfNumbersLoaded\endcsname{}
+\VthreeDef{GF-TRUE-GF4}{v}{71.9} % same-scene AUROC of GF4 (gated fusion, c = 25, max over calls 0..24, mean of 3 seeds), true labels [AUROC (0-1); exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); levels get no reading of their own]
+\VthreeDef{GF-TRUE-GF4}{lo}{67.4}
+\VthreeDef{GF-TRUE-GF4}{hi}{76.0}
+\VthreeDef{GF-TRUE-GF4}{np}{815}
+\VthreeDef{GF-TRUE-GF4}{ns}{151}
+\VthreeDef{GF-TRUE-GF4}{nt}{10}
+\VthreeDef{GF-TRUE-GF4-S0}{v}{69.9} % GF-TRUE-GF4, training seed 0 only [AUROC (0-1); exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); no reading]
+\VthreeDef{GF-TRUE-GF4-S1}{v}{72.3} % GF-TRUE-GF4, training seed 1 only [AUROC (0-1); exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); no reading]
+\VthreeDef{GF-TRUE-GF4-S2}{v}{73.4} % GF-TRUE-GF4, training seed 2 only [AUROC (0-1); exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); no reading]
+\VthreeDef{GF-TRUE-GF6}{v}{63.8} % same-scene AUROC of GF6 (gated fusion, c = 25, max over calls 0..24, mean of 3 seeds), true labels [AUROC (0-1); exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); levels get no reading of their own]
+\VthreeDef{GF-TRUE-GF6}{lo}{59.5}
+\VthreeDef{GF-TRUE-GF6}{hi}{68.2}
+\VthreeDef{GF-TRUE-GF6}{np}{815}
+\VthreeDef{GF-TRUE-GF6}{ns}{151}
+\VthreeDef{GF-TRUE-GF6}{nt}{10}
+\VthreeDef{GF-TRUE-GF6-S0}{v}{62.9} % GF-TRUE-GF6, training seed 0 only [AUROC (0-1); exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); no reading]
+\VthreeDef{GF-TRUE-GF6-S1}{v}{63.8} % GF-TRUE-GF6, training seed 1 only [AUROC (0-1); exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); no reading]
+\VthreeDef{GF-TRUE-GF6-S2}{v}{64.8} % GF-TRUE-GF6, training seed 2 only [AUROC (0-1); exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); no reading]
+\VthreeDef{GF-TRUE-GF7}{v}{68.6} % same-scene AUROC of GF7 (gated fusion, c = 25, max over calls 0..24, mean of 3 seeds), true labels [AUROC (0-1); exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); levels get no reading of their own]
+\VthreeDef{GF-TRUE-GF7}{lo}{63.9}
+\VthreeDef{GF-TRUE-GF7}{hi}{73.0}
+\VthreeDef{GF-TRUE-GF7}{np}{815}
+\VthreeDef{GF-TRUE-GF7}{ns}{151}
+\VthreeDef{GF-TRUE-GF7}{nt}{10}
+\VthreeDef{GF-TRUE-GF7-S0}{v}{69.2} % GF-TRUE-GF7, training seed 0 only [AUROC (0-1); exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); no reading]
+\VthreeDef{GF-TRUE-GF7-S1}{v}{68.2} % GF-TRUE-GF7, training seed 1 only [AUROC (0-1); exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); no reading]
+\VthreeDef{GF-TRUE-GF7-S2}{v}{68.3} % GF-TRUE-GF7, training seed 2 only [AUROC (0-1); exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); no reading]
+\VthreeDef{GF-PERM-GF4}{v}{48.1} % same-scene AUROC of GF4 (gated fusion, c = 25, max over calls 0..24, mean of 3 seeds), perm labels, control [AUROC (0-1); exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); levels get no reading of their own]
+\VthreeDef{GF-PERM-GF4}{lo}{44.8}
+\VthreeDef{GF-PERM-GF4}{hi}{51.5}
+\VthreeDef{GF-PERM-GF4}{np}{815}
+\VthreeDef{GF-PERM-GF4}{ns}{151}
+\VthreeDef{GF-PERM-GF4}{nt}{10}
+\VthreeDef{GF-PERM-GF4-S0}{v}{45.3} % GF-PERM-GF4, training seed 0 only [AUROC (0-1); exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); no reading]
+\VthreeDef{GF-PERM-GF4-S1}{v}{48.3} % GF-PERM-GF4, training seed 1 only [AUROC (0-1); exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); no reading]
+\VthreeDef{GF-PERM-GF4-S2}{v}{50.7} % GF-PERM-GF4, training seed 2 only [AUROC (0-1); exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); no reading]
+\VthreeDef{GF-PERM-GF6}{v}{46.2} % same-scene AUROC of GF6 (gated fusion, c = 25, max over calls 0..24, mean of 3 seeds), perm labels, control [AUROC (0-1); exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); levels get no reading of their own]
+\VthreeDef{GF-PERM-GF6}{lo}{42.2}
+\VthreeDef{GF-PERM-GF6}{hi}{50.1}
+\VthreeDef{GF-PERM-GF6}{np}{815}
+\VthreeDef{GF-PERM-GF6}{ns}{151}
+\VthreeDef{GF-PERM-GF6}{nt}{10}
+\VthreeDef{GF-PERM-GF6-S0}{v}{44.0} % GF-PERM-GF6, training seed 0 only [AUROC (0-1); exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); no reading]
+\VthreeDef{GF-PERM-GF6-S1}{v}{49.8} % GF-PERM-GF6, training seed 1 only [AUROC (0-1); exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); no reading]
+\VthreeDef{GF-PERM-GF6-S2}{v}{44.8} % GF-PERM-GF6, training seed 2 only [AUROC (0-1); exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); no reading]
+\VthreeDef{GF-PERM-GF7}{v}{50.7} % same-scene AUROC of GF7 (gated fusion, c = 25, max over calls 0..24, mean of 3 seeds), perm labels, control [AUROC (0-1); exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); levels get no reading of their own]
+\VthreeDef{GF-PERM-GF7}{lo}{47.0}
+\VthreeDef{GF-PERM-GF7}{hi}{54.7}
+\VthreeDef{GF-PERM-GF7}{np}{815}
+\VthreeDef{GF-PERM-GF7}{ns}{151}
+\VthreeDef{GF-PERM-GF7}{nt}{10}
+\VthreeDef{GF-PERM-GF7-S0}{v}{47.1} % GF-PERM-GF7, training seed 0 only [AUROC (0-1); exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); no reading]
+\VthreeDef{GF-PERM-GF7-S1}{v}{51.8} % GF-PERM-GF7, training seed 1 only [AUROC (0-1); exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); no reading]
+\VthreeDef{GF-PERM-GF7-S2}{v}{53.3} % GF-PERM-GF7, training seed 2 only [AUROC (0-1); exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); no reading]
+\VthreeDef{GF-BERN-GF4}{v}{53.9} % same-scene AUROC of GF4 (gated fusion, c = 25, max over calls 0..24, mean of 3 seeds), bern labels, control [AUROC (0-1); exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); levels get no reading of their own]
+\VthreeDef{GF-BERN-GF4}{lo}{50.5}
+\VthreeDef{GF-BERN-GF4}{hi}{57.4}
+\VthreeDef{GF-BERN-GF4}{np}{815}
+\VthreeDef{GF-BERN-GF4}{ns}{151}
+\VthreeDef{GF-BERN-GF4}{nt}{10}
+\VthreeDef{GF-BERN-GF4-S0}{v}{56.3} % GF-BERN-GF4, training seed 0 only [AUROC (0-1); exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); no reading]
+\VthreeDef{GF-BERN-GF4-S1}{v}{53.4} % GF-BERN-GF4, training seed 1 only [AUROC (0-1); exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); no reading]
+\VthreeDef{GF-BERN-GF4-S2}{v}{52.1} % GF-BERN-GF4, training seed 2 only [AUROC (0-1); exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); no reading]
+\VthreeDef{GF-BERN-GF6}{v}{52.9} % same-scene AUROC of GF6 (gated fusion, c = 25, max over calls 0..24, mean of 3 seeds), bern labels, control [AUROC (0-1); exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); levels get no reading of their own]
+\VthreeDef{GF-BERN-GF6}{lo}{49.2}
+\VthreeDef{GF-BERN-GF6}{hi}{56.4}
+\VthreeDef{GF-BERN-GF6}{np}{815}
+\VthreeDef{GF-BERN-GF6}{ns}{151}
+\VthreeDef{GF-BERN-GF6}{nt}{10}
+\VthreeDef{GF-BERN-GF6-S0}{v}{53.3} % GF-BERN-GF6, training seed 0 only [AUROC (0-1); exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); no reading]
+\VthreeDef{GF-BERN-GF6-S1}{v}{54.1} % GF-BERN-GF6, training seed 1 only [AUROC (0-1); exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); no reading]
+\VthreeDef{GF-BERN-GF6-S2}{v}{51.2} % GF-BERN-GF6, training seed 2 only [AUROC (0-1); exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); no reading]
+\VthreeDef{GF-BERN-GF7}{v}{52.5} % same-scene AUROC of GF7 (gated fusion, c = 25, max over calls 0..24, mean of 3 seeds), bern labels, control [AUROC (0-1); exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); levels get no reading of their own]
+\VthreeDef{GF-BERN-GF7}{lo}{48.9}
+\VthreeDef{GF-BERN-GF7}{hi}{56.2}
+\VthreeDef{GF-BERN-GF7}{np}{815}
+\VthreeDef{GF-BERN-GF7}{ns}{151}
+\VthreeDef{GF-BERN-GF7}{nt}{10}
+\VthreeDef{GF-BERN-GF7-S0}{v}{53.1} % GF-BERN-GF7, training seed 0 only [AUROC (0-1); exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); no reading]
+\VthreeDef{GF-BERN-GF7-S1}{v}{53.0} % GF-BERN-GF7, training seed 1 only [AUROC (0-1); exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); no reading]
+\VthreeDef{GF-BERN-GF7-S2}{v}{51.3} % GF-BERN-GF7, training seed 2 only [AUROC (0-1); exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); no reading]
+\VthreeDef{GF-P1-M4}{v}{69.6} % same-scene AUROC of the phase-1 monitor M4 (stored scores) on the same pairs, reference [AUROC (0-1); descriptive only, no label control; listed with the exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1)]
+\VthreeDef{GF-P1-M4}{lo}{64.9}
+\VthreeDef{GF-P1-M4}{hi}{74.0}
+\VthreeDef{GF-P1-M4}{np}{815}
+\VthreeDef{GF-P1-M4}{ns}{151}
+\VthreeDef{GF-P1-M4}{nt}{10}
+\VthreeDef{GF-P1-M4-S0}{v}{67.7} % GF-P1-M4, training seed 0 only [AUROC (0-1); phase-1 reference, descriptive only; no reading]
+\VthreeDef{GF-P1-M4-S1}{v}{70.1} % GF-P1-M4, training seed 1 only [AUROC (0-1); phase-1 reference, descriptive only; no reading]
+\VthreeDef{GF-P1-M4-S2}{v}{70.9} % GF-P1-M4, training seed 2 only [AUROC (0-1); phase-1 reference, descriptive only; no reading]
+\VthreeDef{GF-P1-M6}{v}{63.1} % same-scene AUROC of the phase-1 monitor M6 (stored scores) on the same pairs, reference [AUROC (0-1); descriptive only, no label control; listed with the exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1)]
+\VthreeDef{GF-P1-M6}{lo}{58.8}
+\VthreeDef{GF-P1-M6}{hi}{67.6}
+\VthreeDef{GF-P1-M6}{np}{815}
+\VthreeDef{GF-P1-M6}{ns}{151}
+\VthreeDef{GF-P1-M6}{nt}{10}
+\VthreeDef{GF-P1-M6-S0}{v}{62.9} % GF-P1-M6, training seed 0 only [AUROC (0-1); phase-1 reference, descriptive only; no reading]
+\VthreeDef{GF-P1-M6-S1}{v}{63.6} % GF-P1-M6, training seed 1 only [AUROC (0-1); phase-1 reference, descriptive only; no reading]
+\VthreeDef{GF-P1-M6-S2}{v}{62.9} % GF-P1-M6, training seed 2 only [AUROC (0-1); phase-1 reference, descriptive only; no reading]
+\VthreeDef{GF-P1-M7}{v}{66.4} % same-scene AUROC of the phase-1 monitor M7 (stored scores) on the same pairs, reference [AUROC (0-1); descriptive only, no label control; listed with the exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1)]
+\VthreeDef{GF-P1-M7}{lo}{61.6}
+\VthreeDef{GF-P1-M7}{hi}{71.0}
+\VthreeDef{GF-P1-M7}{np}{815}
+\VthreeDef{GF-P1-M7}{ns}{151}
+\VthreeDef{GF-P1-M7}{nt}{10}
+\VthreeDef{GF-P1-M7-S0}{v}{66.9} % GF-P1-M7, training seed 0 only [AUROC (0-1); phase-1 reference, descriptive only; no reading]
+\VthreeDef{GF-P1-M7-S1}{v}{66.6} % GF-P1-M7, training seed 1 only [AUROC (0-1); phase-1 reference, descriptive only; no reading]
+\VthreeDef{GF-P1-M7-S2}{v}{65.8} % GF-P1-M7, training seed 2 only [AUROC (0-1); phase-1 reference, descriptive only; no reading]
+\VthreeDef{GF-C1-TRUE}{v}{$+4.8$} % GF7 - GF6 (main), true labels [difference in AUROC (0-1); exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); perm control: level condition True, difference condition True, passed True; reading: higher (高於), write 'above zero']
+\VthreeDef{GF-C1-TRUE}{lo}{$+0.4$}
+\VthreeDef{GF-C1-TRUE}{hi}{$+8.7$}
+\VthreeDef{GF-C1-TRUE}{np}{815}
+\VthreeDef{GF-C1-TRUE}{ns}{151}
+\VthreeDef{GF-C1-TRUE}{nt}{10}
+\VthreeDef{GF-C2-TRUE}{v}{$-3.3$} % GF7 - GF4 (exploratory), true labels [difference in AUROC (0-1); exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); perm control: level condition True, difference condition True, passed True; reading: cannot be distinguished (無法區分), write 'cannot be distinguished from zero']
+\VthreeDef{GF-C2-TRUE}{lo}{$-7.3$}
+\VthreeDef{GF-C2-TRUE}{hi}{$+0.6$}
+\VthreeDef{GF-C2-TRUE}{np}{815}
+\VthreeDef{GF-C2-TRUE}{ns}{151}
+\VthreeDef{GF-C2-TRUE}{nt}{10}
+\VthreeDef{GF-C3-TRUE}{v}{$-8.0$} % GF6 - GF4 (exploratory), true labels [difference in AUROC (0-1); exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); perm control: level condition True, difference condition True, passed True; reading: lower (低於), write 'below zero']
+\VthreeDef{GF-C3-TRUE}{lo}{$-12.0$}
+\VthreeDef{GF-C3-TRUE}{hi}{$-3.9$}
+\VthreeDef{GF-C3-TRUE}{np}{815}
+\VthreeDef{GF-C3-TRUE}{ns}{151}
+\VthreeDef{GF-C3-TRUE}{nt}{10}
+\VthreeDef{GF-C1-PERM}{v}{$+4.5$} % GF7 - GF6 under perm labels, control row [difference in AUROC (0-1); exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); reading: none (control)]
+\VthreeDef{GF-C1-PERM}{lo}{$-0.3$}
+\VthreeDef{GF-C1-PERM}{hi}{$+9.3$}
+\VthreeDef{GF-C1-PERM}{np}{815}
+\VthreeDef{GF-C1-PERM}{ns}{151}
+\VthreeDef{GF-C1-PERM}{nt}{10}
+\VthreeDef{GF-C2-PERM}{v}{$+2.6$} % GF7 - GF4 under perm labels, control row [difference in AUROC (0-1); exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); reading: none (control)]
+\VthreeDef{GF-C2-PERM}{lo}{$-2.0$}
+\VthreeDef{GF-C2-PERM}{hi}{$+7.5$}
+\VthreeDef{GF-C2-PERM}{np}{815}
+\VthreeDef{GF-C2-PERM}{ns}{151}
+\VthreeDef{GF-C2-PERM}{nt}{10}
+\VthreeDef{GF-C3-PERM}{v}{$-1.9$} % GF6 - GF4 under perm labels, control row [difference in AUROC (0-1); exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); reading: none (control)]
+\VthreeDef{GF-C3-PERM}{lo}{$-5.9$}
+\VthreeDef{GF-C3-PERM}{hi}{$+2.5$}
+\VthreeDef{GF-C3-PERM}{np}{815}
+\VthreeDef{GF-C3-PERM}{ns}{151}
+\VthreeDef{GF-C3-PERM}{nt}{10}
+\VthreeDef{GF-C1-BERN}{v}{$-0.4$} % GF7 - GF6 under bern labels, control row [difference in AUROC (0-1); exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); reading: none (control)]
+\VthreeDef{GF-C1-BERN}{lo}{$-4.6$}
+\VthreeDef{GF-C1-BERN}{hi}{$+3.9$}
+\VthreeDef{GF-C1-BERN}{np}{815}
+\VthreeDef{GF-C1-BERN}{ns}{151}
+\VthreeDef{GF-C1-BERN}{nt}{10}
+\VthreeDef{GF-C2-BERN}{v}{$-1.5$} % GF7 - GF4 under bern labels, control row [difference in AUROC (0-1); exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); reading: none (control)]
+\VthreeDef{GF-C2-BERN}{lo}{$-6.4$}
+\VthreeDef{GF-C2-BERN}{hi}{$+3.5$}
+\VthreeDef{GF-C2-BERN}{np}{815}
+\VthreeDef{GF-C2-BERN}{ns}{151}
+\VthreeDef{GF-C2-BERN}{nt}{10}
+\VthreeDef{GF-C3-BERN}{v}{$-1.1$} % GF6 - GF4 under bern labels, control row [difference in AUROC (0-1); exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); reading: none (control)]
+\VthreeDef{GF-C3-BERN}{lo}{$-5.3$}
+\VthreeDef{GF-C3-BERN}{hi}{$+3.0$}
+\VthreeDef{GF-C3-BERN}{np}{815}
+\VthreeDef{GF-C3-BERN}{ns}{151}
+\VthreeDef{GF-C3-BERN}{nt}{10}
+\VthreeDef{GF-D1}{v}{$-1.0$} % GF7 - M4, true labels [difference in AUROC (0-1); exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); descriptive only, no reading word; phase-1 models: different parameter count, input width and possibly training device; no label control]
+\VthreeDef{GF-D1}{lo}{$-5.3$}
+\VthreeDef{GF-D1}{hi}{$+3.0$}
+\VthreeDef{GF-D1}{np}{815}
+\VthreeDef{GF-D1}{ns}{151}
+\VthreeDef{GF-D1}{nt}{10}
+\VthreeDef{GF-D2}{v}{$+2.2$} % GF7 - M7, true labels [difference in AUROC (0-1); exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); descriptive only, no reading word; phase-1 models: different parameter count, input width and possibly training device; no label control]
+\VthreeDef{GF-D2}{lo}{$+0.2$}
+\VthreeDef{GF-D2}{hi}{$+4.1$}
+\VthreeDef{GF-D2}{np}{815}
+\VthreeDef{GF-D2}{ns}{151}
+\VthreeDef{GF-D2}{nt}{10}
+\VthreeDef{GF-D3}{v}{$+0.7$} % GF6 - M6, true labels [difference in AUROC (0-1); exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); descriptive only, no reading word; phase-1 models: different parameter count, input width and possibly training device; no label control]
+\VthreeDef{GF-D3}{lo}{$-1.9$}
+\VthreeDef{GF-D3}{hi}{$+3.3$}
+\VthreeDef{GF-D3}{np}{815}
+\VthreeDef{GF-D3}{ns}{151}
+\VthreeDef{GF-D3}{nt}{10}
+\VthreeDef{GF-D4}{v}{$+1.5$} % (GF7 - GF6) - (M7 - M6), true labels [difference in AUROC (0-1); exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); descriptive only, no reading word; phase-1 models: different parameter count, input width and possibly training device; no label control]
+\VthreeDef{GF-D4}{lo}{$-1.6$}
+\VthreeDef{GF-D4}{hi}{$+4.6$}
+\VthreeDef{GF-D4}{np}{815}
+\VthreeDef{GF-D4}{ns}{151}
+\VthreeDef{GF-D4}{nt}{10}
+\VthreeDef{GF-D5}{v}{$+2.3$} % GF4 - M4, true labels [difference in AUROC (0-1); exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); descriptive only, no reading word; phase-1 models: different parameter count, input width and possibly training device; no label control]
+\VthreeDef{GF-D5}{lo}{$+0.5$}
+\VthreeDef{GF-D5}{hi}{$+4.1$}
+\VthreeDef{GF-D5}{np}{815}
+\VthreeDef{GF-D5}{ns}{151}
+\VthreeDef{GF-D5}{nt}{10}
+\VthreeDef{GF-N-FITS}{v}{540} % fits of the formal run (true, perm, bern) [count; exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1)]
+\VthreeDef{GF-N-FITS-PER-LABELS}{v}{180} % fits per label scheme (3 groups x 5 folds x 3 seeds x 4 settings) [count; exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1)]
+\VthreeDef{GF-N-SELECTED}{v}{135} % selected models (lowest validation BCE per labels, group, fold, seed) [count; exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1)]
+\VthreeDef{GF-N-MODELS-PER-CELL}{v}{15} % selected models per labels and group (5 folds x 3 seeds) [count; exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1)]
+\VthreeDef{GF-N-PAIRS}{v}{815} % same-scene test pairs at c = 25 [count; exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1)]
+\VthreeDef{GF-N-SCENES}{v}{151} % scenes of the test pairs [count; exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1)]
+\VthreeDef{GF-N-TASKS}{v}{10} % tasks of the test pairs [count; exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1)]
+\VthreeDef{GF-N-PARAMS}{v}{970{,}753} % parameters of each GF4, GF6, GF7 model (same shapes in all three groups) [count; exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1)]
+\VthreeDef{GF-N-UNITTESTS}{v}{15} % unit tests of the training side (all passed) [count; exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1)]
+\VthreeDef{GF-N-PRECHECK}{v}{12} % data checks before training (all passed) [count; exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1)]
+\VthreeDef{GF-N-GATECHANGED}{v}{180} % GF6 and GF7 fits per group in which both gates changed in training [count; exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1)]
+\VthreeDef{GF-TRAIN-MIN}{v}{18.2} % summed training time of all fits, minutes [exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1)]
+\VthreeDef{GF-P1-REPRO-MAXDIFF}{v}{$1.1\times10^{-16}$} % largest absolute difference of the recomputed phase-1 M4, M6, M7 rows from official_table.csv [0-1 scale; exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1)]
+\VthreeDef{GF-GATE-GF6-G0-MEANMIN}{v}{0.483} % smallest per-model mean of gate g0 on the valid validation calls, GF6, selected true-label models [0-1 scale; exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); a training check, not evidence of image importance]
+\VthreeDef{GF-GATE-GF6-G0-MEANMAX}{v}{0.506} % largest per-model mean of gate g0 on the valid validation calls, GF6, selected true-label models [0-1 scale; exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); a training check, not evidence of image importance]
+\VthreeDef{GF-GATE-GF6-GT-MEANMIN}{v}{0.484} % smallest per-model mean of gate gt on the valid validation calls, GF6, selected true-label models [0-1 scale; exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); a training check, not evidence of image importance]
+\VthreeDef{GF-GATE-GF6-GT-MEANMAX}{v}{0.506} % largest per-model mean of gate gt on the valid validation calls, GF6, selected true-label models [0-1 scale; exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); a training check, not evidence of image importance]
+\VthreeDef{GF-GATE-GF7-G0-MEANMIN}{v}{0.484} % smallest per-model mean of gate g0 on the valid validation calls, GF7, selected true-label models [0-1 scale; exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); a training check, not evidence of image importance]
+\VthreeDef{GF-GATE-GF7-G0-MEANMAX}{v}{0.506} % largest per-model mean of gate g0 on the valid validation calls, GF7, selected true-label models [0-1 scale; exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); a training check, not evidence of image importance]
+\VthreeDef{GF-GATE-GF7-GT-MEANMIN}{v}{0.494} % smallest per-model mean of gate gt on the valid validation calls, GF7, selected true-label models [0-1 scale; exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); a training check, not evidence of image importance]
+\VthreeDef{GF-GATE-GF7-GT-MEANMAX}{v}{0.513} % largest per-model mean of gate gt on the valid validation calls, GF7, selected true-label models [0-1 scale; exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); a training check, not evidence of image importance]
+\endinput
