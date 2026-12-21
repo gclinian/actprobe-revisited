@@ -25,11 +25,16 @@ Modes
                                the 540 expected fits, metas consistent with run.json, one code_sha, one GPU model,
                                shared labels per (labels, fold, seed), parts equal to rq3_data.make_split,
                                precheck.json / unit_tests.json passed, the self-test of this program passed with the
-                               current file. A second formal evaluation after a completed one needs --rerun-reason;
-                               the earlier outputs are then moved into a subfolder (kept).
+                               current file. A second formal evaluation after one that passed the gate (scores read;
+                               completed or failed later) needs --rerun-reason; the earlier outputs are then moved
+                               into a subfolder (kept). A failure of the score-structure check after the gate writes
+                               gate_report.json and leaves the earlier outputs in place.
   --run R --allow-incomplete   only when the formal run cannot be completed: needs the 180 true fits; label schemes
-                               with all 180 fits are evaluated, every C reading is "not judged" (control not complete),
-                               the first line of tables_zh.md gives the missing counts. Refused when all 540 fits exist.
+                               with all 180 fits are evaluated. The C readings follow plan section 7: "not judged"
+                               (control not complete) when perm is incomplete; when perm is complete the perm control
+                               and the reading rule apply as in the formal mode (bern is only a diagnostic). The first
+                               line of tables_zh.md gives the missing counts and which label schemes are missing.
+                               Refused when all 540 fits exist.
   --selftest                   synthetic run in $COMP_WORK/gated_fusion/selftest_eval/ (540 fit files with ARTIFICIAL
                                scores) checked against planted values and a second, simple implementation; writes
                                $COMP_WORK/out/gated_fusion/selftest_eval/eval_selftest.json. No trained model is read.
@@ -410,7 +415,7 @@ def gate(run: str, rdir: Path, odir: Path, d: RD.Data, splits: dict, mode: str, 
 
     # per fit
     metas, parts = {}, {}
-    code_shas, gpus, commits = {}, {}, {}
+    code_shas, gpus, commits, torch_versions, n_params = {}, {}, {}, {}, {}
     for i in expd:
         if i not in present:
             continue
@@ -506,22 +511,30 @@ def gate(run: str, rdir: Path, odir: Path, d: RD.Data, splits: dict, mode: str, 
         if not (isinstance(m["train_time_s"], (int, float)) and math.isfinite(m["train_time_s"])
                 and m["train_time_s"] >= 0):
             q.append("train_time_s")
+        if m["seed_int"] != RT.seed_int(m["seed"], m["fold"], C):
+            q.append(f"seed_int {m['seed_int']!r} != rq3_train.seed_int(seed, fold, {C})")
+        if m["device"] != "cuda":
+            q.append(f"device {m['device']!r} (the training runs on a GPU only)")
         problems += [f"{i}: {x}" for x in q]
         metas[i] = m
         parts[i] = part
-        code_shas.setdefault(m["code_sha"], 0)
-        code_shas[m["code_sha"]] += 1
-        gpus.setdefault(m["gpu_name"], 0)
-        gpus[m["gpu_name"]] += 1
-        commits.setdefault(m["commit"], 0)
-        commits[m["commit"]] += 1
+        for dct, key in ((code_shas, "code_sha"), (gpus, "gpu_name"), (commits, "commit"),
+                         (torch_versions, "torch_version"), (n_params, "n_params")):
+            dct[m[key]] = dct.get(m[key], 0) + 1
     if len(code_shas) != 1:
         problems.append(f"{len(code_shas)} different code_sha values")
     if len(gpus) != 1:
         problems.append(f"{len(gpus)} different gpu_name values")
+    if len(torch_versions) != 1:
+        problems.append(f"{len(torch_versions)} different torch_version values")
+    if len(n_params) != 1:
+        # plan section 3: GF6 and GF7 have the same parameter count; GF4 has the same parameter shapes
+        problems.append(f"{len(n_params)} different n_params values (GF4, GF6 and GF7 must be equal)")
     info["code_sha"] = code_shas
     info["gpu_name"] = gpus
     info["commits"] = commits
+    info["torch_version"] = torch_versions
+    info["n_params"] = {str(k): v for k, v in n_params.items()}
 
     # labels: one y_fit_sha per (labels, fold, seed); perm / bern differ from true; recomputed from fit_labels_v4
     lab = {}
@@ -836,14 +849,20 @@ def log_line(odir: Path, mode: str, argv: list, outcome: str, reason: str | None
         fh.write(" | ".join(parts) + "\n")
 
 
-def completed_modes(odir: Path) -> list:
+GATE_PASSED = "gate passed (per-call scores are read next)"
+
+
+def evaluated_modes(odir: Path) -> list:
+    """Modes of earlier invocations that passed the completeness gate (so scores were read), whether they then
+    completed or failed later. A formal evaluation after any of them is a rerun and needs --rerun-reason."""
     p = odir / "eval_log.txt"
     if not p.exists():
         return []
     out = []
     for ln in p.read_text().splitlines():
         f = dict(x.split("=", 1) for x in ln.split(" | ")[1:] if "=" in x)
-        if f.get("outcome", "").startswith("completed"):
+        oc = f.get("outcome", "")
+        if oc.startswith("completed") or oc.startswith("gate passed"):
             out.append(f.get("mode"))
     return out
 
@@ -878,9 +897,10 @@ def evaluate(run: str, mode: str, argv: list, rerun_reason: str | None = None, r
     try:
         if run == SELFTEST_RUN and require_selftest:
             raise Refused("the self-test run is evaluated only inside --selftest")
-        done = completed_modes(odir)
+        done = evaluated_modes(odir)
         if mode == "formal" and "formal" in done and not rerun_reason:
-            raise Refused("a formal evaluation of this run is already completed; give --rerun-reason to repeat it")
+            raise Refused("a formal evaluation of this run already passed the gate (completed or failed later); "
+                          "give --rerun-reason to repeat it")
         if mode == "incomplete":
             if "formal" in done:
                 raise Refused("a formal evaluation of this run exists; --allow-incomplete is not used after it")
@@ -889,17 +909,27 @@ def evaluate(run: str, mode: str, argv: list, rerun_reason: str | None = None, r
         d = RD.load_dataset()
         assert d.N == N_EPISODES
         splits = {f: RD.make_split(d, f) for f in FOLDS}
+        def report(stage, problems):
+            (odir / "gate_report.json").write_text(json.dumps(dict(
+                time=taipei_now(), run=run, mode=mode, stage=stage, passed=False,
+                problems=[sanitize(p) for p in problems]), indent=1))
+
         try:
             G = gate(run, rdir, odir, d, splits, mode, require_selftest)
         except GateFailed as e:
-            (odir / "gate_report.json").write_text(json.dumps(dict(
-                time=taipei_now(), run=run, mode=mode, passed=False,
-                problems=[sanitize(p) for p in e.problems]), indent=1))
+            report("completeness gate (no score read)", e.problems)
             raise
+        log_line(odir, mode, argv, GATE_PASSED, rerun_reason)
+        # score structure: after the gate, before any earlier output is moved and before any metric
+        pcs, bad = check_scores(G["metas"], rdir, d)
+        if bad:
+            probs = [f"score structure: {b}" for b in bad]
+            report("score structure (after the gate; no metric computed; earlier outputs not moved)", probs)
+            raise GateFailed(probs)
         moved = move_previous(odir)
         if moved:
             log_line(odir, mode, argv, f"note: earlier outputs moved to {moved}", rerun_reason)
-        res = _evaluate_after_gate(run, mode, G, d, splits, rdir, odir, official)
+        res = _evaluate_after_gate(run, mode, G, pcs, d, splits, rdir, odir, official)
         res["seconds"] = round(time.time() - t0, 1)
         log_line(odir, mode, argv, f"completed ({res['seconds']} s)", rerun_reason)
         return res
@@ -914,12 +944,10 @@ def evaluate(run: str, mode: str, argv: list, rerun_reason: str | None = None, r
         raise
 
 
-def _evaluate_after_gate(run, mode, G, d, splits, rdir, odir, official) -> dict:
+def _evaluate_after_gate(run, mode, G, pcs, d, splits, rdir, odir, official) -> dict:
     from comp import v3
     metas, parts = G["metas"], G["parts"]
-    pcs, bad = check_scores(metas, rdir, d)
-    if bad:
-        raise GateFailed([f"score structure: {b}" for b in bad])
+    assert set(pcs) == set(metas), "score arrays and metas differ"
     sel = select(metas)
     sel_ok = select_check(metas, sel)
     assert sel_ok, "selection not reproduced by the second implementation"
@@ -968,7 +996,9 @@ def _evaluate_after_gate(run, mode, G, d, splits, rdir, odir, official) -> dict:
         mrows.append(dict(labels="true", source="phase1", group=g, **st, **base, seed0=ps[0], seed1=ps[1], seed2=ps[2],
                           sd_seeds=float(np.std(ps, ddof=1)) if p1["passed"] else np.nan, role="descriptive"))
     metrics = pd.DataFrame(mrows)
-    perm_complete = "perm" in complete_labels and mode == "formal"
+    # plan section 7: "not judged" when a control condition fails or the perm training is incomplete; bern is only a
+    # diagnostic, so a missing bern does not stop the reading (in either mode)
+    perm_complete = "perm" in complete_labels
     con, controls = build_contrasts(M, MPv if p1["passed"] else None, PR, stats, p1["passed"], perm_complete)
 
     # bern diagnostic (per group whose perm level condition fails)
@@ -1137,8 +1167,15 @@ def tables_zh(metrics: pd.DataFrame, con: pd.DataFrame, mode: str, missing: dict
     L = []
     if mode != "formal" or any(missing.values()):
         miss = sum(missing.values())
-        L.append(f"**未完成：缺 {miss} 次訓練（true {missing['true']}、perm {missing['perm']}、bern {missing['bern']}）；"
-                 f"對照未完成，所有 C 比較暫不判定。**")
+        incomplete = [lab for lab in LABELS if missing[lab]]
+        head = (f"**未完成：缺 {miss} 次訓練（true {missing['true']}、perm {missing['perm']}、bern {missing['bern']}）；"
+                f"未完成的標籤做法：{'、'.join(incomplete) if incomplete else '無'}（表中標為未完成）。")
+        if missing["perm"]:
+            head += "perm 未完成，對照未完成，所有 C 比較暫不判定。**"
+        else:
+            head += ("perm 已完成，C 比較依 perm 的負對照與讀法判定；bern 未完成，"
+                     "水準條件未成立時無法做 Bernoulli 診斷。**" if missing["bern"] else "**")
+        L.append(head)
         L.append("")
     L += ["# Gated fusion 補充實驗：結果表（自動產生）", "",
           "凍結後追加的探索性補充（`docs/plan/PLAN_GATED_FUSION.md`）。截點 c = 25；815 對、151 個場景、10 個任務。"
@@ -1196,9 +1233,21 @@ def tables_zh(metrics: pd.DataFrame, con: pd.DataFrame, mode: str, missing: dict
 # ----------------------------------------------------------------------------------------------------------------
 # self-test
 def selftest() -> bool:
-    import torch
+    """Runs the self-test body; an uncaught exception is recorded as a failed test, so eval_selftest.json is always
+    written (all_passed false in that case)."""
     t0 = time.time()
     tests = {}
+    obase = out_dir_of(SELFTEST_RUN)
+    try:
+        _selftest_body(tests)
+    except Exception as e:     # noqa: BLE001
+        tests["uncaught_exception"] = dict(passed=False, error=sanitize(f"{type(e).__name__}: {e}")[:400])
+        print(f"FAIL  uncaught_exception  {tests['uncaught_exception']['error']}", flush=True)
+    return finish_selftest(tests, t0, obase)
+
+
+def _selftest_body(tests: dict) -> None:
+    import torch
     base = run_dir_of(SELFTEST_RUN)
     obase = out_dir_of(SELFTEST_RUN)
     assert_not_protected(base)
@@ -1236,11 +1285,15 @@ def selftest() -> bool:
             (o / "unit_tests.json").write_text(json.dumps(dict(all_passed=unit_ok, tests={
                 "t1": dict(passed=True), "t2": dict(passed=unit_ok, fails_on_bad_input=True)})))
 
+    last_error = [""]
+
     def run_formal(o: Path, reason=None, mode="formal"):
+        """Exit code as main() would give it: 0 completed, EXIT_GATE, EXIT_REFUSED, 1 any other failure."""
         args = ["--run", SELFTEST_RUN, "--require-complete" if mode == "formal" else "--allow-incomplete"]
         if reason:
             args += ["--rerun-reason", reason]
         _SCORE_READS[0] = 0
+        last_error[0] = ""
         try:
             r = evaluate(SELFTEST_RUN, mode, args, reason, rdir=base, odir=o, require_selftest=False)
             return 0, r
@@ -1248,14 +1301,17 @@ def selftest() -> bool:
             return EXIT_GATE, None
         except Refused:
             return EXIT_REFUSED, None
+        except Exception as e:     # noqa: BLE001
+            last_error[0] = sanitize(f"{type(e).__name__}: {e}")[:300]
+            return 1, None
 
     # 1. full evaluation of the complete synthetic run
     o_main = obase / "formal"
     write_side_files(o_main)
     code, res = run_formal(o_main)
-    rec("formal_completes", code == 0 and res is not None, exit=code)
+    rec("formal_completes", code == 0 and res is not None, exit=code, error=last_error[0])
     if res is None:
-        return finish_selftest(tests, t0, obase)
+        return
     met = pd.read_csv(o_main / "metrics.csv", float_precision="round_trip")
     con = pd.read_csv(o_main / "contrasts.csv", float_precision="round_trip", keep_default_na=False,
                       na_values=[""])
@@ -1374,13 +1430,17 @@ def selftest() -> bool:
     rec("phase1_mismatch_marks_D_missing", p_ok["passed"] and not p_bad["passed"] and drows.estimate.isna().all()
         and drows.note.str.startswith("missing data").all() and len(drows) == 5)
 
-    # 7. completeness gate: each failure stops the formal mode before any score is read
+    # 7. completeness gate: each failure stops the formal mode before any score is read, and for the reason the case
+    #    is named after (the expected problem text must be among the reported problems)
     fdir = base / "fits"
     hold = base / "hold"
     hold.mkdir(exist_ok=True)
     victim = fit_id("true", "GF7", 2, 1, CFGS[1])
 
-    def gate_case(name, mutate, restore, side=None):
+    def group_ids(lab, f, s):
+        return [fit_id(lab, g, f, s, c) for g in GROUPS for c in CFGS]
+
+    def gate_case(name, mutate, restore, expect, side=None):
         o = obase / f"gate_{name}"
         write_side_files(o, **(side or {}))
         mutate()
@@ -1390,30 +1450,53 @@ def selftest() -> bool:
         finally:
             restore()
         rep = json.loads((o / "gate_report.json").read_text()) if (o / "gate_report.json").exists() else {}
-        ok = code == EXIT_GATE and reads == 0 and not (o / "metrics.csv").exists() and bool(rep.get("problems"))
-        rec(f"gate_{name}", ok, exit=code, score_reads=reads, first_problem=(rep.get("problems") or [""])[0][:160])
+        probs = rep.get("problems") or []
+        hit = [p for p in probs if expect in p]
+        ok = (code == EXIT_GATE and reads == 0 and not (o / "metrics.csv").exists() and bool(hit)
+              and str(rep.get("stage", "")).startswith("completeness gate"))
+        rec(f"gate_{name}", ok, exit=code, score_reads=reads, expected=expect, n_problems=len(probs),
+            matching_problem=(hit or [""])[0][:160], first_problem=(probs or [""])[0][:160], error=last_error[0])
 
-    def mv_out():
-        shutil.move(str(fdir / f"{victim}.npz"), str(hold / f"{victim}.npz"))
+    def move_out(ids):
+        def f():
+            for i in ids:
+                shutil.move(str(fdir / f"{i}.npz"), str(hold / f"{i}.npz"))
+        return f
 
-    def mv_back():
-        shutil.move(str(hold / f"{victim}.npz"), str(fdir / f"{victim}.npz"))
+    def move_back(ids):
+        def f():
+            for i in ids:
+                shutil.move(str(hold / f"{i}.npz"), str(fdir / f"{i}.npz"))
+        return f
 
-    gate_case("missing_fit", mv_out, mv_back)
-    for name, key, val in (("wrong_config_sha", "config_sha", "0" * 40), ("y_fit_sha_mismatch", "y_fit_sha", "f" * 40),
-                           ("two_code_sha", "code_sha", "e" * 64)):
-        bk = hold / "backup.npz"
+    def rewrite_case(ids, changes):
+        def mut():
+            for i in ids:
+                shutil.copy2(fdir / f"{i}.npz", hold / f"{i}.npz")
+                rewrite_npz(fdir / f"{i}.npz", meta_changes=changes)
+        return mut, move_back(ids)
 
-        def mut(key=key, val=val):
-            shutil.copy2(fdir / f"{victim}.npz", bk)
-            rewrite_meta(fdir / f"{victim}.npz", {key: val})
-
-        def res_():
-            shutil.move(str(bk), str(fdir / f"{victim}.npz"))
-
-        gate_case(name, mut, res_)
-    gate_case("precheck_failed", lambda: None, lambda: None, side=dict(precheck_ok=False))
-    gate_case("unit_tests_missing", lambda: None, lambda: None, side=dict(unit_present=False))
+    # one file missing (stopped by the missing-file check; the per-group count also fails)
+    gate_case("missing_fit", move_out([victim]), move_back([victim]), "1 expected fit file(s) missing")
+    # a whole (labels, fold, seed) group of 12 files missing: only the missing-file check can stop it
+    g_miss = group_ids("bern", 3, 0)
+    gate_case("missing_whole_group", move_out(g_miss), move_back(g_miss), "12 expected fit file(s) missing")
+    for name, ids, key, val, expect in (
+            ("wrong_config_sha", [victim], "config_sha", "0" * 40, "config_sha differs from run.json"),
+            ("y_fit_sha_mismatch", [victim], "y_fit_sha", "f" * 40, "y_fit_sha not unique"),
+            # all 12 files of one group carry the same wrong hash: only the recomputation from fit_labels_v4 stops it
+            ("y_fit_sha_group_wrong", group_ids("perm", 2, 1), "y_fit_sha", "f" * 40,
+             "differs from v4_train.fit_labels_v4 recomputed"),
+            ("two_code_sha", [victim], "code_sha", "e" * 64, "different code_sha values"),
+            ("wrong_seed_int", [victim], "seed_int", 12345, "seed_int"),
+            ("wrong_device", [victim], "device", "cpu", "device 'cpu'"),
+            ("two_torch_versions", [victim], "torch_version", "0.0.0", "different torch_version values"),
+            ("two_n_params", [victim], "n_params", 124, "different n_params values")):
+        mut, res_ = rewrite_case(ids, {key: val})
+        gate_case(name, mut, res_, expect)
+    gate_case("precheck_failed", lambda: None, lambda: None, "precheck.json: failed", side=dict(precheck_ok=False))
+    gate_case("unit_tests_missing", lambda: None, lambda: None, "unit_tests.json missing",
+              side=dict(unit_present=False))
     # the run is intact again
     rec("synthetic_run_restored", sorted(p.stem for p in fdir.glob("*.npz")) == sorted(expected_ids()) and
         not list(hold.iterdir()))
@@ -1432,33 +1515,119 @@ def selftest() -> bool:
         and sum("outcome=completed" in x for x in log) == 2,
         refused_exit=code2, rerun_exit=code3, log_lines=len(log))
 
-    # 9. --allow-incomplete: refused on a complete run; with 60 bern fits missing, true rows and "not judged"
-    o_inc = obase / "incomplete"
-    write_side_files(o_inc)
-    c_ref, _ = run_formal(o_inc, mode="incomplete")
-    moved = [p for p in fdir.glob("gf-bern-GF6-*.npz")]
-    for p in moved:
-        shutil.move(str(p), str(hold / p.name))
+    # 8b. a formal evaluation that fails AFTER writing outputs (forced privacy-scan failure) also counts: the next
+    #     formal evaluation needs --rerun-reason, and the earlier outputs are kept
+    o_fail = obase / "fail_after_outputs"
+    write_side_files(o_fail)
+    real_scan = globals()["privacy_scan"]
+    globals()["privacy_scan"] = lambda o: dict(passed=False, files=["selftest: forced failure"])
     try:
-        c_inc, r_inc = run_formal(o_inc, mode="incomplete")
+        code_a, _ = run_formal(o_fail)
+        err_a = last_error[0]
     finally:
-        for p in moved:
-            shutil.move(str(hold / p.name), str(fdir / p.name))
-    ok = c_ref == EXIT_REFUSED and c_inc == 0
+        globals()["privacy_scan"] = real_scan
+    written_a = (o_fail / "metrics.csv").exists()
+    sha_a = sha256(o_fail / "metrics.csv") if written_a else None
+    code_b, _ = run_formal(o_fail)
+    reason_c = "selftest: program error after the outputs were written"
+    code_c, _ = run_formal(o_fail, reason=reason_c)
+    subs = [p for p in o_fail.iterdir() if p.is_dir() and p.name.startswith("superseded_")]
+    log = (o_fail / "eval_log.txt").read_text().splitlines()
+    rec("rerun_guard_after_late_failure", code_a == 1 and written_a and code_b == EXIT_REFUSED and code_c == 0
+        and len(subs) == 1 and (subs[0] / "metrics.csv").exists() and sha256(subs[0] / "metrics.csv") == sha_a
+        and any("outcome=failed: RuntimeError: privacy scan failed" in x for x in log)
+        and any("outcome=refused" in x for x in log) and any(f"reason={reason_c}" in x for x in log),
+        first_exit=code_a, first_error=err_a, second_exit_without_reason=code_b, third_exit_with_reason=code_c)
+
+    # 8c. score-structure failure after the gate: gate_report.json written, no metric, earlier outputs NOT moved
+    sha_m = sha256(o_fail / "metrics.csv")
+    n_sub = len([p for p in o_fail.iterdir() if p.is_dir() and p.name.startswith("superseded_")])
+    shutil.copy2(fdir / f"{victim}.npz", hold / f"{victim}.npz")
+    try:
+        with np.load(fdir / f"{victim}.npz", allow_pickle=False) as z:
+            x = np.array(z["percall"])
+        assert d.L[0] >= 1
+        x[0, 0] = np.nan                                   # a valid call becomes NaN
+        rewrite_npz(fdir / f"{victim}.npz", arrays=dict(percall=x))
+        code_d, _ = run_formal(o_fail, reason="selftest: score structure check")
+        reads_d = _SCORE_READS[0]
+    finally:
+        move_back([victim])()
+    rep = json.loads((o_fail / "gate_report.json").read_text()) if (o_fail / "gate_report.json").exists() else {}
+    probs = rep.get("problems") or []
+    n_sub2 = len([p for p in o_fail.iterdir() if p.is_dir() and p.name.startswith("superseded_")])
+    log = (o_fail / "eval_log.txt").read_text().splitlines()
+    rec("score_structure_failure_reported", code_d == EXIT_GATE and reads_d > 0
+        and str(rep.get("stage", "")).startswith("score structure")
+        and any("score structure" in p and victim in p and "NaN pattern" in p for p in probs)
+        and sha256(o_fail / "metrics.csv") == sha_m and n_sub2 == n_sub
+        and "outcome=gate failed" in log[-1],
+        exit=code_d, stage=rep.get("stage"), first_problem=(probs or [""])[0][:160], superseded=[n_sub, n_sub2])
+    rec("synthetic_run_restored_after_score_case",
+        sorted(p.stem for p in fdir.glob("*.npz")) == sorted(expected_ids()) and not list(hold.iterdir()))
+
+    # 9. --allow-incomplete: refused on a complete run. Plan section 7: with only bern missing the C rows are judged
+    #    from perm exactly as in the formal run; with perm missing every C row is "not judged" (control not complete)
+    o_ref = obase / "incomplete_refused"
+    write_side_files(o_ref)
+    c_ref, _ = run_formal(o_ref, mode="incomplete")
+    rec("allow_incomplete_refused_on_complete_run", c_ref == EXIT_REFUSED, exit=c_ref)
+
+    def incomplete_case(lab):
+        o = obase / f"incomplete_{lab}_missing"
+        write_side_files(o)
+        ids = group_ids(lab, 3, 0)
+        move_out(ids)()
+        try:
+            c, _ = run_formal(o, mode="incomplete")
+        finally:
+            move_back(ids)()
+        if c != 0:
+            return c, None, None, None, ""
+        ci = pd.read_csv(o / "contrasts.csv", keep_default_na=False, na_values=[""])
+        mi = pd.read_csv(o / "metrics.csv")
+        first = (o / "tables_zh.md").read_text().splitlines()[0]
+        ck = json.loads((o / "checks.json").read_text())
+        return c, ci, mi, ck, first
+
+    c_b, ci, mi, ck, first = incomplete_case("bern")
+    ok = c_b == 0
     if ok:
-        ci = pd.read_csv(o_inc / "contrasts.csv", keep_default_na=False, na_values=[""])
-        mi = pd.read_csv(o_inc / "metrics.csv")
-        first = (o_inc / "tables_zh.md").read_text().splitlines()[0]
+        ctrue = ci[(ci.labels == "true") & ci.id.str.startswith("C")].set_index("id")
+        ok = (len(ctrue) == 3
+              and all(ctrue.loc[c].reading_zh == crow[(c, "true")].reading_zh for c in ("C1", "C2", "C3"))
+              and [ctrue.loc[c].reading_zh for c in ("C1", "C2", "C3")] == ["高於", "無法區分", "低於"]
+              and all(ctrue.loc[c].estimate == crow[(c, "true")].estimate and
+                      ctrue.loc[c].ci_lo == crow[(c, "true")].ci_lo and ctrue.loc[c].ci_hi == crow[(c, "true")].ci_hi
+                      for c in ("C1", "C2", "C3"))
+              and (ctrue.control_pass.astype(str) == "True").all() and (ctrue.note != "control not complete").all()
+              and first.startswith("**未完成：缺 12 次訓練（true 0、perm 0、bern 12）") and "perm 已完成" in first
+              and "暫不判定" not in first
+              and not ((mi.labels == "bern") & (mi.source == "gf")).any()
+              and ((mi.labels == "true") & (mi.source == "gf")).sum() == 3
+              and ((mi.labels == "perm") & (mi.source == "gf")).sum() == 3
+              and ck["bern_diagnostic"]["statement"].startswith("no level condition fails")
+              and ck["counts"]["complete_labels"] == ["true", "perm"])
+    rec("allow_incomplete_only_bern_missing", ok, exit=c_b, first_line=first[:120],
+        readings=None if ci is None else list(ci[(ci.labels == "true") & ci.id.str.startswith("C")].reading_en))
+
+    c_p, ci, mi, ck, first = incomplete_case("perm")
+    ok = c_p == 0
+    if ok:
         ctrue = ci[(ci.labels == "true") & ci.id.str.startswith("C")]
         ok = (len(ctrue) == 3 and (ctrue.reading_zh == "暫不判定").all() and (ctrue.note == "control not complete").all()
-              and first.startswith("**未完成：缺 60 次訓練") and not ((mi.labels == "bern") & (mi.source == "gf")).any()
-              and ((mi.labels == "true") & (mi.source == "gf")).sum() == 3)
-    rec("allow_incomplete", ok, refused_exit_on_complete=c_ref, exit=c_inc)
-    rec("synthetic_run_restored_after_incomplete", sorted(p.stem for p in fdir.glob("*.npz")) == sorted(expected_ids()))
+              and first.startswith("**未完成：缺 12 次訓練（true 0、perm 12、bern 0）") and "所有 C 比較暫不判定" in first
+              and not ((mi.labels == "perm") & (mi.source == "gf")).any()
+              and ((mi.labels == "bern") & (mi.source == "gf")).sum() == 3
+              and ck["bern_diagnostic"]["statement"].startswith("perm not complete")
+              and ck["counts"]["complete_labels"] == ["true", "bern"])
+    rec("allow_incomplete_perm_missing", ok, exit=c_p, first_line=first[:120])
+    rec("synthetic_run_restored_after_incomplete", sorted(p.stem for p in fdir.glob("*.npz")) == sorted(expected_ids())
+        and not list(hold.iterdir()))
 
     # 10. no private identifier in the outputs
-    rec("privacy_scan_outputs", privacy_scan(o_main)["passed"] and privacy_scan(o_inc)["passed"])
-    return finish_selftest(tests, t0, obase)
+    outs = [o_main, o_fail, obase / "incomplete_bern_missing", obase / "incomplete_perm_missing"]
+    rec("privacy_scan_outputs", all(privacy_scan(o)["passed"] for o in outs))
 
 
 def finish_selftest(tests: dict, t0: float, obase: Path) -> bool:
@@ -1473,12 +1642,17 @@ def finish_selftest(tests: dict, t0: float, obase: Path) -> bool:
     return allp
 
 
-def rewrite_meta(path: Path, changes: dict) -> None:
+def rewrite_npz(path: Path, meta_changes: dict | None = None, arrays: dict | None = None) -> None:
+    """Self-test helper: rewrite one synthetic fit file with changed meta keys and / or replaced arrays."""
     with np.load(path, allow_pickle=False) as z:
         arr = {k: np.array(z[k]) for k in z.files}
-    m = json.loads(str(arr["meta"]))
-    m.update(changes)
-    arr["meta"] = np.array(json.dumps(m))
+    if meta_changes:
+        m = json.loads(str(arr["meta"]))
+        m.update(meta_changes)
+        arr["meta"] = np.array(json.dumps(m))
+    for k, v in (arrays or {}).items():
+        assert k in arr and arr[k].shape == v.shape and arr[k].dtype == v.dtype, k
+        arr[k] = v
     tmp = path.with_name(path.name + ".tmp.npz")
     np.savez(tmp, **arr)
     os.replace(tmp, path)
