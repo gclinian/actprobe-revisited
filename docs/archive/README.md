@@ -10,6 +10,8 @@
 | [`poster_v3_9c1b141.pdf`](poster_v3_9c1b141.pdf) | 第三階段（v3）結束時的海報（A0 一頁），標題同上 |
 | [`report_v4_174974c.pdf`](report_v4_174974c.pdf) | 第四階段（V4）定稿的報告（29 頁），標題 *What Does Vision Add Beyond Actions? Understanding Multimodal Failure Detection in Vision-Language-Action Models* |
 | [`poster_v4_174974c.pdf`](poster_v4_174974c.pdf) | 第四階段（V4）定稿的海報（A0 一頁），標題同上 |
+| [`report_v4d_5e523b9.pdf`](report_v4d_5e523b9.pdf) | V4 交件前診斷回合結束時的報告（35 頁，正文到第 7 頁），標題同上 |
+| [`poster_v4d_5e523b9.pdf`](poster_v4d_5e523b9.pdf) | V4 交件前診斷回合結束時的海報（A0 一頁），標題同上 |
 
 兩份 PDF 都是 commit `7d653bc` 的 `docs/report.pdf` 與 `docs/poster.pdf`。對應的 LaTeX 原始檔在同一個 commit 的 `docs/report/` 與 `docs/poster/`：
 
@@ -37,3 +39,10 @@ git show 174974c:docs/poster/poster.tex
 ```
 
 目前的 `docs/report.pdf` 與 `docs/poster.pdf` 在 V4 定稿之後加入了交件前的事後診斷（探索性）：報告新增附錄 K 與 App. A.1 的未通過結果總表，正文只在摘要、控制狀態與 E1、E2 的段落改寫或加句；海報只改與報告一致所必需的文字。V4 的判定沒有改變。修改清單見 [`diagnostics/summary.md`](../../audit/results/final_1223_v4/diagnostics/summary.md) 第 5 節。
+
+診斷回合結束時的兩份 PDF 是 commit `5e523b9` 的 `docs/report.pdf` 與 `docs/poster.pdf`（逐位元相同），在 Gated Fusion 補充實驗（[`PLAN_GATED_FUSION.md`](../plan/PLAN_GATED_FUSION.md)，凍結後追加的探索性補充）開始之前存下。對應的 LaTeX 原始檔：
+
+```
+git show 5e523b9:docs/report/main.tex
+git show 5e523b9:docs/poster/poster.tex
+```

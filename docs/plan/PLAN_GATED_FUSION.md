@@ -170,3 +170,8 @@ logit = Linear(LSTM_256(x))                                  # 單層單向
 ## 11. 執行紀錄
 
 （依時間補上；每一筆寫日期、時間與做了什麼。）
+
+- 2026-12-21 21:44：列出四台 server 的 GPU 使用情況（server A 的 RTX 5090 與 server B 可用的那張 RTX 3090 都有別人的工作在跑，server C 的 RTX 4090 使用約四成，server D 的 RTX 4090 空著）。被排除的那張 GPU 不在候選內。
+- 2026-12-21 21:48：本計畫寫定並推送（commit `95870dd`），此時沒有任何 Gated Fusion 的程式或數字。
+- 2026-12-21 21:52：開始實作。訓練端（`comp/gf.py`、`gf_tests.py`、`gf_run.py`、`gf_driver.sh`）與評估端（`gf_eval.py`、`fetch_gf.sh`）由兩個 agent 各自依同一份檔案格式實作，互不引用對方的程式；各由另一個 agent 獨立查核。訓練端通過查核之後才啟動正式訓練。
+- 2026-12-21 21:53：把目前的報告與海報封存為 `docs/archive/report_v4d_5e523b9.pdf`、`poster_v4d_5e523b9.pdf`（與 commit `5e523b9` 的檔案逐位元相同）。
