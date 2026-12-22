@@ -608,6 +608,8 @@ def column(lay, panels, x, y, w, h, nums):
         lay.rect(g, "bar", x, y, w, BAR_H, fill="pink")
         lay.text(g, "bar_text", x + 8, y + BAR_H / 2, w - 16, p["bar"], "bar", weight="bold", valign="middle", lines=1,
                  h=line_h(s["bar"]))
+        lay.text(g, "bar_pairs", x + w - 158, y + BAR_H / 2, 150, p["pairs"], "chart_note", align="right", valign="middle",
+                 lines=1, h=line_h(s["chart_note"]))
         y += BAR_H + BLOCK_GAP - 1
         y += lay.text(g, "question", x, y, w, p["question"], "question", weight="bold", color="blue")
         for i, b in enumerate(p["blocks"]):
@@ -621,48 +623,61 @@ def column(lay, panels, x, y, w, h, nums):
 def method(lay, c, nums, top):
     s = lay.meta["sizes_pt"]
     g = "method"
-    # cell A: one scene, several runs (schematic)
-    A = c["runs"]
-    xa, wa = 25, 300
-    lay.text(g, "runs_head", xa, top, wa + 20, A["head"], "method_head", weight="bold", lines=1)
-    by = top + 19
-    lay.rect(g, "scene_box", xa, by, 60, 46, fill="white", stroke="grey", stroke_w=0.6, radius=3)
-    lay.text(g, "scene_label", xa + 3, by + 12, 54, A["scene_label"], "chart_note", align="center", lines=2)
-    first = {}
-    for i, o in enumerate(A["outcomes"]):
-        ry = by + 1 + i * 11
-        lay.line(g, f"run{i}", [(xa + 62, by + 23), (xa + 92, ry), (xa + 165, ry)], color="grey", width=0.6,
-                 arrow="end")
-        shape, col = ("circle", "blue") if o == "S" else ("cross", "wine")
-        lay.marker(g, f"run{i}_outcome", xa + 175, ry, shape, 8, col)
-        if o not in first:
-            first[o] = i
-            lab = A["legend_success"] if o == "S" else A["legend_failure"]
-            lay.text(g, f"legend_{o}", xa + 184, ry, 80, lab, "chart_note", weight="bold", color=col,
-                     valign="middle", lines=1, h=s["chart_note"] * 1.2 * PT)
-    lay.text(g, "runs_caption", xa, by + 54, wa + 12, subst(A["caption"], nums), "chart_note", color="grey")
-    lay.line(g, "sep1", [(345, top), (345, top + 98)], color="rule", width=0.4)
-    # cell B: one pair
-    B = c["pair"]
-    xb, wb = 356, 236
-    lay.text(g, "pair_head", xb, top, wb, B["head"], "method_head", weight="bold", lines=1)
-    yb = top + 24
-    lay.text(g, "pair_axis", xb + 98, yb - 9, 138, B["axis"] + " \u2192", "chart_note", color="grey", lines=1)
-    for j, (lab, ln, col) in enumerate(((B["bar_failure"], 105, "wine"), (B["bar_success"], 55, "blue"))):
-        yy = yb + 9 + j * 14
-        lay.text(g, f"pair_label{j}", xb, yy, 92, lab, "chart_note", align="right", valign="middle", lines=1,
-                 h=s["chart_note"] * 1.2 * PT)
-        lay.rect(g, f"pair_bar{j}", xb + 98, yy - 5, ln, 10, fill=col)
-    lay.text(g, "pair_text", xb, yb + 35, wb, subst(B["text"], nums), "method")
-    lay.line(g, "sep2", [(603, top), (603, top + 98)], color="rule", width=0.4)
-    # cell C: the detectors
-    C = c["detectors"]
-    xc, wc = 614, 202
-    lay.text(g, "detectors_head", xc, top, wc, C["head"], "method_head", weight="bold", lines=1)
-    y = top + 16
-    for i, t in enumerate(C["items"]):
-        y += lay.text(g, f"detector{i}", xc, y, wc, t, "chart_note") + 1.5
-    lay.text(g, "scope", 25, top + 101, 791, subst(c["scope"], nums), "chart_note", color="ink")
+    lay.rect(g, "bar", 25, top, 791, 16, fill="pink")
+    lay.text(g, "bar_label", 33, top + 8, 400, c["head"], "question", weight="bold", valign="middle", lines=1,
+             h=line_h(s["question"]))
+    top += 21
+    s = lay.meta["sizes_pt"]
+    limit = top + 108
+    # cell A: motivation
+    A, x, w = c["motivation"], 25, 250
+    lay.text(g, "motivation_head", x, top, w, A["head"], "method_head", weight="bold", lines=1)
+    if top + 16 + lay.text(g, "motivation", x, top + 16, w, subst(A["text"], nums), "method") > limit:
+        lay.overfull.append(f"{g}/motivation: runs into the data line")
+    lay.line(g, "sep1", [(286, top), (286, top + 105)], color="rule", width=0.4)
+    # cell B: related work, and what this study adds (tinted box)
+    B, x, w = c["related"], 298, 294
+    lay.text(g, "related_head", x, top, w, B["head"], "method_head", weight="bold", lines=1)
+    y = top + 15
+    for i, t in enumerate(B["items"]):
+        y += lay.text(g, f"related{i}", x, y, w, t, "chart_note") + 0.8
+    y += 2
+    lay.rect(g, "new_box", x - 4, y, w + 6, limit - 2 - y, fill="pale", radius=2)
+    y += 2
+    y += lay.text(g, "new_head", x, y, w - 4, B["new_head"], "method_head", weight="bold", color="wine", lines=1) + 0.5
+    for i, t in enumerate(B["new"]):
+        y += lay.text(g, f"new{i}", x, y, w - 4, t, "chart_note") + 0.8
+    if y > limit - 2:
+        lay.overfull.append(f"{g}/new: runs below its box")
+    lay.line(g, "sep2", [(603, top), (603, top + 105)], color="rule", width=0.4)
+    # cell C: AUROC, drawn for a constructed example (2 failed, 3 successful runs sorted by risk score)
+    C, x, w = c["auroc"], 614, 202
+    lay.text(g, "auroc_head", x, top, w, C["head"], "method_head", weight="bold", lines=1)
+    h = line_h(s["chart_note"])
+    for o, dx, col, shape in (("S", 0, "blue", "circle"), ("F", 96, "wine", "cross")):
+        lay.marker(g, f"key_{o}", x + dx + 4, top + 23, shape, 8, col)
+        lay.text(g, f"key_{o}_text", x + dx + 12, top + 23, 82, C["legend"][o], "chart_note", weight="bold", color=col,
+                 valign="middle", lines=1, h=h)
+    ya = top + 39
+    lay.line(g, "risk_axis", [(x, ya), (x + w, ya)], color="grey", width=0.7, arrow="end")
+    xs = [x + 20 + k * 38 for k in range(len(C["order"]))]
+    for k, o in enumerate(C["order"]):
+        lay.marker(g, f"run{k}", xs[k], ya, "circle" if o == "S" else "cross", 10, "blue" if o == "S" else "wine")
+    f, u = C["wrong_pair"]
+    lay.line(g, "wrong_pair", [(xs[f], ya + 8), (xs[u], ya + 8)], color="ink", width=0.8)
+    for k in (f, u):
+        lay.line(g, f"wrong_tick{k}", [(xs[k], ya + 6), (xs[k], ya + 8)], color="ink", width=0.8)
+    mid = (xs[f] + xs[u]) / 2
+    lay.text(g, "wrong_label", mid - 32, ya + 9, 64, C["wrong_label"], "chart_note", align="center", lines=1)
+    lay.text(g, "low", x, ya + 9, 50, C["low"], "chart_note", color="grey", lines=1)
+    lay.text(g, "high", x + w - 38, ya + 9, 38, C["high"], "chart_note", color="grey", align="right", lines=1)
+    fs = [k for k, o in enumerate(C["order"]) if o == "F"]
+    ss = [k for k, o in enumerate(C["order"]) if o == "S"]
+    right, n = sum(a > b for a in fs for b in ss), len(fs) * len(ss)
+    t = C["text"].replace("<RIGHT>", str(right)).replace("<N>", str(n)).replace("<AUROC>", f"{100 * right / n:.0f}")
+    if ya + 23 + lay.text(g, "auroc_text", x, ya + 23, w, t, "chart_note") > limit:
+        lay.overfull.append(f"{g}/auroc: runs into the data line")
+    lay.text(g, "scope", 25, top + 109, 791, subst(c["scope"], nums), "chart_note", color="ink")
 
 
 def layout(content):
@@ -1015,7 +1030,8 @@ def tex_render(items, content, src_rel):
             font = rf"\fontsize{{{it['size']}}}{{{it['lead']}}}\selectfont"
             if it["weight"] == "bold":
                 font += r"\bfseries"
-            body = tex_inline(it["text"])
+            # struts: the same line height whatever the glyphs, so texts of one row share a baseline
+            body = r"\strut{}" + tex_inline(it["text"]) + r"\strut{}"
             L_.append(rf"\node[anchor={anchor}, inner sep=0pt, outer sep=0pt, text width={it['w']:.2f}mm, "
                       rf"align={align}, text={it['color']}, font={font}] at ({it['x']:.2f},{Y(it['y'])}) {{{body}}};")
     L_ += [r"\end{tikzpicture}", r"\end{document}", ""]

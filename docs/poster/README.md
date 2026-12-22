@@ -1,5 +1,7 @@
 # A0 海報（v6，四個研究問題，加密版）
 
+> **2026-12-23 的改變。** 上方區塊由方法說明改為「Why this study」：動機、相關研究（Sentinel、SAFE、ActProbe）與本研究的新穎處（灰框）、AUROC 示意圖（虛構例子，數字由圖中的排列算出），下方是資料規模。各題使用的配對寫在該題標題列右側；M4、M7、GF4、GF7 的說明移到第 4 題。第 4 題的差值圖只放同一設計有無視覺的比較；外部偵測器 ReAP 與 M4 不只差在視覺，結果見報告附錄。原本的同場景示意圖已移除，因此下文提到的 `method/run0`…`run4` 折線已不存在。LaTeX 版的文字加上固定行高，同列文字對齊。
+>
 > **v6 的改變。** 依使用者要求放入更多內容，並同步 [`研究報告整理_新版.md`](../研究報告整理_新版.md) 的論述。版面改為兩欄各兩題，每題有一句重點、圖表與條列說明；正文約 550 字（原規格為 160–220 字），最小字級仍是 26 pt。第三題改成「移動量配平後，高於隨機的部分減少 62%」，第四題改成四步驟（有訊號、有用到、沒有確認的增益、可能是模態冗餘），並以多模態融合（串接與門控）的用語書寫。
 
 建立時間：2026-12-22 14:09（台北時間）。2026-12-22 18:30 起，通過查核的草稿 v5 已換到交付路徑：LaTeX 版 `poster.tex` → [`docs/poster.pdf`](../poster.pdf)（預覽 [`docs/poster_preview.png`](../poster_preview.png)），PowerPoint 版 [`docs/poster.pptx`](../poster.pptx)。內容沒有改動；原本的 `poster_v5.tex`、`poster_v5.pptx`、`poster_v5_preview.png` 已刪除（在 git 歷史裡）。舊版（Gated Fusion 補充實驗結束時）的海報 PDF 封存在 [`docs/archive/poster_gf_6242152.pdf`](../archive/poster_gf_6242152.pdf)，舊的 `poster.tex` 在 commit `6242152`。
