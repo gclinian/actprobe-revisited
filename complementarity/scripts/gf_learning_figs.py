@@ -81,9 +81,6 @@ def fig_a(dirp: Path) -> None:
                 a.set_ylabel(lab)
             if ri == 0:
                 a.set_title(g, color=COL[g], fontweight="bold")
-        if gi == 0:
-            ax[0, 0].legend(loc="upper right", frameon=False, handlelength=2.4, title="grid cell (median, IQR band)",
-                            title_fontsize=7.5, fontsize=7)
         # epoch distributions
         a = ax[3, gi]
         fg = f[f.group == g]
@@ -103,7 +100,12 @@ def fig_a(dirp: Path) -> None:
         a.set_xlim(0, 101)
         a.set_xlabel("epoch")
         a.grid(axis="y", visible=False)
-    ax[3, 0].text(0.0, -0.62, "bottom row: dots = fits (A10 stop: every fit that stopped; A100 / A-rank: the 15 "
+    from matplotlib.lines import Line2D
+    hd = [Line2D([], [], color="#333333", ls=CFG_LS[c], lw=1.4) for c in CFGS]
+    fig.legend(hd, [CFG_LABEL[c] for c in CFGS], loc="lower center", ncol=4, frameon=False, handlelength=2.6,
+               bbox_to_anchor=(0.5, 0.035), title="grid cell: median over the 15 (fold, seed) fits, band = IQR",
+               title_fontsize=8)
+    ax[3, 0].text(0.0, -0.95, "bottom row: dots = fits (A10 stop: every fit that stopped; A100 / A-rank: the 15 "
                   "selected fits); black tick = median", transform=ax[3, 0].transAxes, fontsize=7, color="#444444",
                   va="top")
     for e in ("pdf", "png"):
@@ -143,7 +145,8 @@ def fig_b(dirp: Path) -> None:
             a1.annotate(g, (xs[-1], ys[-1]), xytext=(10, 0 if g == "GF7" else -2), textcoords="offset points",
                         color=COL[g], fontweight="bold", va="center")
     a1.axhline(50, color="#555555", lw=0.8, ls=(0, (2, 2)))
-    a1.text(78, 50.6, "chance (50)", fontsize=7, color="#555555")
+    a1.text(0.01, 50, "chance (50)", fontsize=7, color="#555555", va="center", transform=a1.get_yaxis_transform(),
+            bbox=dict(facecolor="white", edgecolor="none", pad=0.6))
     a1.set_xticks([SCENES[p] for p in FRACTIONS])
     a1.set_xticklabels([f"{SCENES[p]}\n({p}%)" for p in FRACTIONS])
     a1.set_xlim(50, 370)
