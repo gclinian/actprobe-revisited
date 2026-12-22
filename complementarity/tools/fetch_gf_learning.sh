@@ -37,7 +37,8 @@ if find "$DST" -name 'oof_scores_perm_reps.csv.gz' | grep -q .; then
   exit 1
 fi
 fail=0
-for f in eval_log.txt plan.json precheck.json unit_tests.json fits.csv selected.csv history.csv.gz ucheck.csv.gz \
+for f in eval_log.txt plan.json precheck.json unit_tests.json splits.csv timing.json fits.csv selected.csv \
+         history.csv.gz ucheck.csv.gz \
          oof_scores.csv.gz by_pair.csv.gz metrics.csv contrasts.csv per_seed.csv training_summary.csv checks.json \
          tables_zh.md manifest.json; do
   if [ ! -s "$DST/$f" ]; then

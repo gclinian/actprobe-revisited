@@ -30,8 +30,10 @@ Modes
   --run R --formal            completeness gate first (no score read before it passes). K1 and K2 are required (exactly
                               the ids of plan.json, every check passed, uniform code / runner / GPU / torch); K3 and K4
                               are included only as WHOLE batches (DONE file, every fit present, every check passed,
-                              uniform with K1 / K2), otherwise left out and reported. A second formal evaluation after one
-                              that passed the gate needs --rerun-reason (earlier outputs moved into superseded_<time>/).
+                              uniform with K1 / K2), otherwise left out and reported.
+  single evaluation           once ANY evaluation of the run (formal or incomplete) has passed the gate, every further
+                              evaluation of either mode needs --rerun-reason (earlier outputs moved into
+                              superseded_<time>/); --allow-incomplete is always refused after a formal evaluation.
   --run R --allow-incomplete  only when K1 or K2 cannot be completed (refused when both are complete). Arms with all 60
                               fits are evaluated; a judged contrast whose permutation-0 arms are missing is "not judged"
                               (note "control not complete"); the first line of tables_zh.md gives the missing counts.
@@ -84,6 +86,7 @@ SELFTEST_RUN = "gf_learning_selftest"
 REF_RUN = "gf25_v1"
 C = 25
 TOL = 1e-6
+NEAR_TIE = 1e-5          # score-rounding window around TOL for the validation-AUROC consistency check (read_scores)
 GROUPS = ("GF4", "GF6", "GF7")
 BGROUPS = ("GF4", "GF7")
 FOLDS = (0, 1, 2, 3, 4)
@@ -532,6 +535,17 @@ class Truth:
             return float("nan")
         return float(CP.compare_scores(rmax[L["vf"]], rmax[L["vs"]], TOL).mean())
 
+    def val_auroc_slack(self, rmax: np.ndarray, labels: str, pct: int, u: int, fold: int, seed: int) -> float:
+        """Largest change of the validation AUROC that score rounding alone can cause: every validation pair whose
+        score difference lies within NEAR_TIE of the tie tolerance (|  |d| - TOL  | <= NEAR_TIE) may move by 0.5.
+        The hist value comes from scoring the validation rows only during training, the stored scores from scoring
+        all rows afterwards (different batches on the GPU), so last-digit differences are possible there."""
+        L = self.labels(labels, pct, u, fold, seed)
+        if not len(L["vf"]):
+            return 0.0
+        dd = np.abs(rmax[L["vf"]].astype(np.float64) - rmax[L["vs"]].astype(np.float64))
+        return float(0.5 * np.count_nonzero(np.abs(dd - TOL) <= NEAR_TIE) / len(L["vf"]))
+
 
 # ----------------------------------------------------------------------------------------------------------------
 # candidates (plan section 2), recomputed from hist / ucheck
@@ -963,13 +977,17 @@ def gf25_perm_hashes() -> dict:
 
 # ----------------------------------------------------------------------------------------------------------------
 # after the gate: scores, selection, out-of-fold scores
-def read_scores(recs: dict, rdir: Path, T: Truth) -> tuple:
+def read_scores(recs: dict, rdir: Path, T: Truth, check_val_auroc: bool = True) -> tuple:
     """Reads every per-call score array of the included fits and checks its structure (NaN exactly at call index >= L
-    for each candidate, finite values in [0, 1] elsewhere). Returns ({id: (4, N) float32 running max at 25},
-    {id: [problems]}, info). Validation-only consistency values are recorded (no test quantity)."""
+    for each candidate, finite values in [0, 1] elsewhere) and, with check_val_auroc, that the validation AUROC of the
+    stored A10, A100, ARANK scores equals the recorded value up to the score-rounding slack (Truth.val_auroc_slack).
+    Returns ({id: (4, N) float32 running max at 25}, {id: [problems]}, info). Validation pairs only (no test
+    quantity). check_val_auroc is False only for the synthetic self-test run, whose planted histories are not built
+    from its artificial scores (a dedicated self-test case runs the check)."""
     rmax, bad = {}, {}
     same_epoch_diff = []
     vauc_diff = []
+    vauc_within_slack = []
     reg = {}
     for i, r in recs.items():
         x = read_percall(rdir / "fits" / f"{i}.npz")
@@ -994,11 +1012,33 @@ def read_scores(recs: dict, rdir: Path, T: Truth) -> tuple:
                 ka, kb = CANDS.index(a_), CANDS.index(b_)
                 if not np.array_equal(x[ka], x[kb], equal_nan=True):
                     same_epoch_diff.append(f"{i}: {a_} / {b_}")
+        # validation AUROC recomputed from the stored candidate scores against the recorded (hist) value that the
+        # candidates and the ARANK selection use: beyond score-rounding slack it is a problem of the fit (a required
+        # batch stops the evaluation, K3 / K4 are excluded as whole batches); within the slack it is counted
+        lab_ = (m["labels"], m["fraction"], m["subset"], m["fold"], m["seed"])
         for k, cn in enumerate(("A10", "A100", "ARANK")):
             if cn == "ARANK" and rc[cn]["epoch"] is None:
                 continue
-            va = T.val_auroc(rm[k].astype(np.float64), m["labels"], m["fraction"], m["subset"], m["fold"], m["seed"])
-            vauc_diff.append(abs(va - rc[cn]["val_auroc"]) if math.isfinite(va) else float("inf"))
+            va = T.val_auroc(rm[k].astype(np.float64), *lab_)
+            vr = fnum(rc[cn]["val_auroc"])
+            if math.isnan(va) and math.isnan(vr):
+                dv = 0.0
+            elif math.isfinite(va) and math.isfinite(vr):
+                dv = abs(va - vr)
+            else:
+                dv = float("inf")
+            vauc_diff.append(dv)
+            if dv > 1e-9 and check_val_auroc:
+                slack = T.val_auroc_slack(rm[k], *lab_)
+                if dv > slack + 1e-9:
+                    q.append(f"validation AUROC of {cn} recomputed from the stored scores {va:.6f} differs from the "
+                             f"recorded value {vr:.6f} by more than the score-rounding slack {slack:.6f}")
+                else:
+                    vauc_within_slack.append(f"{i}: {cn} {dv:.3g} <= {slack:.3g}")
+        if q:
+            bad[i] = q
+            rmax.pop(i)
+            continue
         if m["labels"] == "true" and m["fraction"] == 100:
             reg[i] = x[0].copy()
     info = dict(fits_read=len(recs), bad=len(bad), same_epoch_scores_differ=len(same_epoch_diff),
@@ -1006,7 +1046,12 @@ def read_scores(recs: dict, rdir: Path, T: Truth) -> tuple:
                 val_auroc_recomputed_from_scores=dict(n=len(vauc_diff),
                                                       max_abs_diff=float(max(vauc_diff)) if vauc_diff else None,
                                                       n_above_1e_9=int(sum(v > 1e-9 for v in vauc_diff)),
-                                                      note="validation pairs only; informational"))
+                                                      n_above_1e_9_within_slack=len(vauc_within_slack),
+                                                      within_slack_examples=vauc_within_slack[:10],
+                                                      near_tie_window=NEAR_TIE, checked=check_val_auroc,
+                                                      note="validation pairs only; a difference above the "
+                                                           "score-rounding slack is a score-structure problem of the "
+                                                           "fit (stops K1 / K2, excludes K3 / K4)"))
     return rmax, bad, info, reg
 
 
@@ -1169,7 +1214,7 @@ def descriptive_specs(with_k3: bool) -> list:
     for g in ("GF7", "GF4"):
         out.append((f"B-OWN{g[2]}", f"{g}: 100 % - 25 % (subset 1)", "A100",
                     dif(a(t, g, 100, "A100"), a(t, g, 25, "A100"))))
-    for r, pre in (("A10", "B10"), ("U700", "BU")):
+    for r, pre in (("A10", "B10"), ("U700", "BU"), ("ARANK", "BRK")):     # data-amount curve under each other rule
         dd = {p: dif(a(t, "GF7", p, r), a(t, "GF4", p, r)) for p in FRACTIONS}
         for p in FRACTIONS:
             out.append((f"{pre}-D{p}", f"GF7 - GF4, {p} %" + (" (subset 1)" if p < 100 else ""), r, dd[p]))
@@ -1455,7 +1500,8 @@ def move_previous(odir: Path) -> str | None:
 # ----------------------------------------------------------------------------------------------------------------
 # the evaluation
 def evaluate(run: str, mode: str, argv: list, rerun_reason: str | None = None, rdir: Path | None = None,
-             odir: Path | None = None, require_selftest: bool = True, T: Truth | None = None) -> dict:
+             odir: Path | None = None, require_selftest: bool = True, T: Truth | None = None,
+             check_val_auroc: bool = True) -> dict:
     """mode 'formal' or 'incomplete'. Every invocation writes one line to eval_log.txt."""
     t0 = time.time()
     rdir = Path(rdir) if rdir else run_dir_of(run)
@@ -1465,9 +1511,11 @@ def evaluate(run: str, mode: str, argv: list, rerun_reason: str | None = None, r
         if run == SELFTEST_RUN and require_selftest:
             raise Refused("the self-test run is evaluated only inside --selftest")
         done = evaluated_modes(odir)
-        if mode == "formal" and "formal" in done and not rerun_reason:
-            raise Refused("a formal evaluation of this run already passed the gate (completed or failed later); "
-                          "give --rerun-reason to repeat it")
+        # single evaluation (plan sections 0.4 and 6.7): once any evaluation (formal or incomplete) has passed the
+        # gate, test scores have been read, so every further evaluation of either mode needs --rerun-reason
+        if done and not rerun_reason:
+            raise Refused(f"an evaluation of this run already passed the gate (mode {done[-1]}; completed or failed "
+                          "later); give --rerun-reason to evaluate again")
         if mode == "incomplete":
             if "formal" in done:
                 raise Refused("a formal evaluation of this run exists; --allow-incomplete is not used after it")
@@ -1489,7 +1537,7 @@ def evaluate(run: str, mode: str, argv: list, rerun_reason: str | None = None, r
             report("completeness gate (no score read)", e.problems)
             raise
         log_line(odir, mode, argv, GATE_PASSED, rerun_reason)
-        rmax, bad, sinfo, reg = read_scores(G["recs"], rdir, T)
+        rmax, bad, sinfo, reg = read_scores(G["recs"], rdir, T, check_val_auroc)
         if bad:
             bb = {}
             for i in bad:
@@ -1832,7 +1880,7 @@ def tables_zh(metrics, con, reps, tsum, mode, included, excluded, missing, refs_
     for r in con[con.role == "control"].itertuples():
         L.append(f"| {r.id} | {val(r)} |")
     L += ["", "## 表 3　實驗 B：訓練資料量（子集 1；100% 為實驗 A 的同一批訓練）", ""]
-    for rule, pre in (("A100", "B"), ("A10", "B10"), ("U700", "BU")):
+    for rule, pre in (("A100", "B"), ("A10", "B10"), ("U700", "BU"), ("ARANK", "BRK")):
         L += [f"規則 {rule}：", "", "| 比例 | 訓練場景數 | GF4 | GF7 | GF7 − GF4 |", "|---|---|---|---|---|"]
         cm = {r.id: r for r in con.itertuples()}
         for p in FRACTIONS:
@@ -2654,14 +2702,15 @@ def _selftest_body(tests: dict) -> None:
 
     last_error = [""]
 
-    def run_eval(o: Path, reason=None, mode="formal"):
+    def run_eval(o: Path, reason=None, mode="formal", vcheck=False):
         args = ["--run", SELFTEST_RUN, "--formal" if mode == "formal" else "--allow-incomplete"]
         if reason:
             args += ["--rerun-reason", reason]
         _SCORE_READS[0] = 0
         last_error[0] = ""
         try:
-            return 0, evaluate(SELFTEST_RUN, mode, args, reason, rdir=base, odir=o, require_selftest=False, T=T)
+            return 0, evaluate(SELFTEST_RUN, mode, args, reason, rdir=base, odir=o, require_selftest=False, T=T,
+                               check_val_auroc=vcheck)
         except GateFailed:
             return EXIT_GATE, None
         except Refused:
@@ -2791,6 +2840,19 @@ def _selftest_body(tests: dict) -> None:
     rec("metrics_contrasts_second_implementation", worst <= 1e-12 and not wrong and nmiss == 0
         and len(ind.metrics) == len(met), max_abs_diff=worst, wrong=wrong, n_metrics=len(met),
         n_independent=len(ind.metrics))
+    # data-amount curve under A-rank (plan section 5, descriptive): BRK-D25 .. BRK-D100 and BRK-DD
+    dk = {p: ind.m[a("true", "GF7", p, "ARANK")] - ind.m[a("true", "GF4", p, "ARANK")] for p in FRACTIONS}
+    want = dict({f"BRK-D{p}": dk[p] for p in FRACTIONS}, **{"BRK-DD": dk[100] - dk[25]})
+    wb, miss_b = 0.0, []
+    for cid, v in want.items():
+        r = crow.get((cid, "true"))
+        if r is None or r.role != "descriptive" or r.rule != "ARANK":
+            miss_b.append(cid)
+            continue
+        st = ind.stat(v)
+        wb = max(wb, *(abs(getattr(r, x) - st[x]) for x in ("estimate", "ci_lo", "ci_hi")))
+    rec("arank_data_amount_rows", not miss_b and wb <= 1e-12 and np.isfinite(crow[("BRK-DD", "true")].estimate)
+        and "BRK-DD" in (o_main / "tables_zh.md").read_text(), missing=miss_b, max_abs_diff=wb)
     got_r = {cid: crow[(cid, "true")].reading_en for cid in JUDGED_IDS}
     rec("end_to_end_readings", got_r == EXPECT_READING and crow[("A-DD", "true")].role == "main"
         and crow[("A-D10", "perm0")].reading_zh == "對照" and crow[("A-DRANK", "true")].reading_zh == "僅描述",
@@ -2959,6 +3021,71 @@ def _selftest_body(tests: dict) -> None:
     rec("score_structure_K1_stops", code_s == EXIT_GATE and str(rep.get("stage", "")).startswith("score structure")
         and not (o_s / "metrics.csv").exists() and any(victim in p for p in rep.get("problems", [])), exit=code_s)
 
+    # validation AUROC of the stored candidate scores against the recorded value (which the candidates and the ARANK
+    # selection use). (a) function level on one fit copied into a scratch run directory: consistent -> no problem;
+    # A100 validation scores reversed -> problem; one validation label-0 episode moved to TOL + 3e-6 below its label-1
+    # partners -> a record lower by those pairs' 0.5 is within the slack, one more pair (1 / n) beyond it is a problem.
+    # (b) end to end with the check on: the synthetic histories are not built from the artificial scores, so the
+    # evaluation must stop at the score-structure stage with no metric. (c) the check is on by default.
+    vdir = obase / "val_auroc_check"
+    (vdir / "fits").mkdir(parents=True, exist_ok=True)
+    vpath = vdir / "fits" / f"{victim}.npz"
+    with np.load(fdir / f"{victim}.npz") as z:
+        vm_ = json.loads(str(z["meta"]))
+        x0 = np.array(z["percall"])
+    Lv = T.labels("true", 100, 0, vm_["fold"], vm_["seed"])
+    nvp = len(Lv["vf"])
+    rm0 = np.nanmax(x0, axis=2)
+    cand0 = json.loads(json.dumps(plant["cand"][victim]))
+    for k_, cn in enumerate(("A10", "A100", "ARANK")):
+        if cand0[cn]["epoch"] is not None:
+            cand0[cn]["val_auroc"] = T.val_auroc(rm0[k_].astype(np.float64), "true", 100, 0, vm_["fold"], vm_["seed"])
+    ka = CANDS.index("A100")
+
+    def vcase(x, a100_val):
+        shutil.copy2(fdir / f"{victim}.npz", vpath)
+        rewrite_npz(vpath, arrays=dict(percall=x))
+        c_ = json.loads(json.dumps(cand0))
+        if a100_val is not None:
+            c_["A100"]["val_auroc"] = a100_val
+        _, bad_, inf_, _ = read_scores({victim: dict(meta=vm_, cand=c_)}, vdir, T, True)
+        return bad_.get(victim, []), inf_["val_auroc_recomputed_from_scores"]
+
+    def set_val(x, rows, v):
+        x[ka, rows, :] = np.where(T.valid[rows], np.float32(v), np.float32(np.nan))
+
+    p_ok, _ = vcase(x0.copy(), None)
+    xr = x0.copy()
+    set_val(xr, np.unique(Lv["vf"]), 0.1)
+    set_val(xr, np.unique(Lv["vs"]), 0.9)                   # stored A100 validation AUROC 0
+    p_rev, _ = vcase(xr, 0.75)
+    xn = x0.copy()
+    set_val(xn, np.unique(Lv["vf"]), 0.6)
+    set_val(xn, np.unique(Lv["vs"]), 0.4)
+    s0 = int(Lv["vs"][0])
+    set_val(xn, np.array([s0]), np.float32(0.6) - np.float32(TOL + 3e-6))   # still > TOL below: value 1, near a tie
+    kn = int(np.count_nonzero(Lv["vs"] == s0))
+    p_in, inf_in = vcase(xn, 1.0 - 0.5 * kn / nvp)
+    p_out, _ = vcase(xn, 1.0 - 0.5 * kn / nvp - 1.0 / nvp)
+    shutil.rmtree(vdir)
+    rec("val_auroc_check_function", nvp > 0 and not p_ok and any("validation AUROC of A100" in q for q in p_rev)
+        and not p_in and inf_in["n_above_1e_9_within_slack"] == 1
+        and any("validation AUROC of A100" in q for q in p_out),
+        n_val_pairs=nvp, pairs_near_tie=kn, consistent=p_ok[:1], reversed=p_rev[:1], within_slack=p_in[:1],
+        beyond_slack=p_out[:1])
+    o_v = obase / "val_auroc_check_on"
+    side(o_v)
+    code_v, _ = run_eval(o_v, vcheck=True)
+    rep = json.loads((o_v / "gate_report.json").read_text()) if (o_v / "gate_report.json").exists() else {}
+    hit = [p for p in rep.get("problems", []) if "validation AUROC of" in p]
+    rec("val_auroc_check_stops_evaluation", code_v == EXIT_GATE and str(rep.get("stage", "")).startswith(
+        "score structure") and not (o_v / "metrics.csv").exists() and bool(hit), exit=code_v,
+        n_problems=rep.get("n_problems"), problem=(hit or [""])[0][:200], error=last_error[0])
+    import inspect
+    rec("val_auroc_check_default_on", inspect.signature(evaluate).parameters["check_val_auroc"].default is True
+        and inspect.signature(read_scores).parameters["check_val_auroc"].default is True
+        and "check_val_auroc" not in inspect.getsource(main))
+
     # rerun guard
     sha_before = sha256(o_main / "metrics.csv")
     code2, _ = run_eval(o_main)
@@ -3004,6 +3131,21 @@ def _selftest_body(tests: dict) -> None:
               and not mi.arm_id.str.startswith("perm0-GF4-p025").any()
               and mi.arm_id.str.startswith("perm0-GF7-p025").any())
     rec("allow_incomplete_K2_missing", ok, exit=c_i, first_line=first[:120], error=last_error[0])
+    # single evaluation after an incomplete one: a second --allow-incomplete (K2 still incomplete) and a later --formal
+    # (K2 complete again) are both refused without --rerun-reason; the outputs are not touched
+    sha_i = sha256(o_i / "metrics.csv") if (o_i / "metrics.csv").exists() else None
+    move_out([vk2])()
+    try:
+        c_ii, _ = run_eval(o_i, mode="incomplete")
+    finally:
+        move_back([vk2])()
+    c_if, _ = run_eval(o_i, mode="formal")
+    log_i = (o_i / "eval_log.txt").read_text().splitlines()
+    rec("rerun_guard_after_incomplete", c_i == 0 and c_ii == EXIT_REFUSED and c_if == EXIT_REFUSED
+        and sha_i is not None and sha256(o_i / "metrics.csv") == sha_i
+        and sum("outcome=completed" in x for x in log_i) == 1 and sum("outcome=refused" in x for x in log_i) == 2
+        and not any(p.name.startswith("superseded_") for p in o_i.iterdir()),
+        incomplete_again_exit=c_ii, formal_after_incomplete_exit=c_if, log_lines=len(log_i))
     rec("synthetic_run_restored_after_incomplete", sorted(p.stem for p in fdir.glob("*.npz")) == sorted(
         i for b in BATCH_NAMES for i in expected_ids(b)) and not list(hold.iterdir()))
 

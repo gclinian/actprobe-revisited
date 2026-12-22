@@ -5,15 +5,17 @@
   nice -n 10 $COMP_PY -B complementarity/scripts/gf_learning_figs.py --selftest-dir     # synthetic self-test outputs
 
 Reads ONLY the small result files written by gf_learning_eval.py (history.csv.gz, fits.csv, metrics.csv,
-contrasts.csv, training_summary.csv) from the directory and writes fig_A.pdf / fig_A.png and fig_B.pdf / fig_B.png
-into the same directory. No score is recomputed here.
+contrasts.csv) from the directory and writes fig_A.pdf / fig_A.png and fig_B.pdf / fig_B.png into the same directory.
+No score is recomputed here. After drawing, the plotted content is checked against the tables (check_drawn); a
+mismatch exits with status 1.
 
 Figure A: columns GF4, GF6, GF7 (true labels, 100 % data); rows train BCE, validation BCE, validation same-scene
 AUROC (x 100); one line per grid cell = median over the 15 (fold, seed) fits with the interquartile band; x = epoch
-1..100; bottom row: A10 stop epochs (every fit that stopped) and the epochs of the selected A100 and A-rank weights.
+1..100 (axis labelled from 1); bottom row: A10 stop epochs (every fit that stopped) and, for each rule (A10, A100,
+A-rank, U700), the epoch of the weights of the 15 selected fits.
 Figure B: left, test same-scene AUROC x 100 (rule A100) against the number of training scenes (80, 160, 240, 320) for
 GF4 and GF7 with 95 % intervals and the chance line at 50; right, GF7 - GF4 per fraction with 95 % interval and the
-zero line. Subsets 2 and 3 (when present) as lighter markers.
+zero line (both lines explained in the note). Subsets 2 and 3 (when present) as lighter markers.
 """
 from __future__ import annotations
 
@@ -45,15 +47,22 @@ plt.rcParams.update({"font.size": 9, "axes.titlesize": 10, "axes.labelsize": 9, 
                      "grid.linewidth": 0.6})
 
 
-def fig_a(dirp: Path) -> None:
+EPOCH_ITEMS = (("A10 stop", None, "a10_stop_epoch"), ("A10 selected", "A10", "a10_epoch"),
+               ("A100 selected", "A100", "a100_epoch"), ("A-rank selected", "ARANK", "arank_epoch"),
+               ("U700 selected", "U700", "u700_epoch"))
+EPOCH_TICKS = (1, 20, 40, 60, 80, 100)
+
+
+def fig_a(dirp: Path) -> dict:
     fits = pd.read_csv(dirp / "fits.csv", dtype={"labels": str})
     hist = pd.read_csv(dirp / "history.csv.gz")
     f = fits[(fits.labels == "true") & (fits.fraction == 100)]
     h = hist.merge(f[["id", "group", "cfg"]], on="id")
-    fig, ax = plt.subplots(4, 3, figsize=(7.2, 8.2), sharex="col",
-                           gridspec_kw=dict(height_ratios=[1, 1, 1, 0.62], hspace=0.18, wspace=0.28))
+    fig, ax = plt.subplots(4, 3, figsize=(7.2, 8.8), sharex="col",
+                           gridspec_kw=dict(height_ratios=[1, 1, 1, 0.95], hspace=0.18, wspace=0.28))
     rows = (("train_bce", "train BCE", 1), ("val_bce", "validation BCE", 1),
             ("val_auroc", "validation same-scene\nAUROC (×100)", 100))
+    drawn = dict(epoch_rows={}, xlim={}, xticks={})
     ylim = {}
     for ri, (col, _, sc) in enumerate(rows):
         x = h[col].to_numpy() * sc
@@ -85,34 +94,39 @@ def fig_a(dirp: Path) -> None:
         a = ax[3, gi]
         fg = f[f.group == g]
         rng = np.random.default_rng(gi)
-        items = (("A10 stop", fg.loc[fg.a10_stopped.astype(str) == "True", "a10_stop_epoch"]),
-                 ("A100 selected", fg.loc[fg.selected_A100 == 1, "a100_epoch"]),
-                 ("A-rank selected", fg.loc[fg.selected_ARANK == 1, "arank_epoch"]))
-        for k, (nm, v) in enumerate(items):
-            v = pd.to_numeric(v, errors="coerce").dropna().to_numpy()
-            y = 2 - k + rng.uniform(-0.18, 0.18, len(v))
-            a.scatter(v, y, s=9, color=COL[g], alpha=0.6, lw=0, marker=MARK[g])
+        top = len(EPOCH_ITEMS) - 1
+        for k, (nm, rule, col) in enumerate(EPOCH_ITEMS):
+            pick = (fg.a10_stopped.astype(str) == "True") if rule is None else (fg[f"selected_{rule}"] == 1)
+            v = pd.to_numeric(fg.loc[pick, col], errors="coerce").dropna().to_numpy()
+            y = top - k + rng.uniform(-0.18, 0.18, len(v))
+            sc_ = a.scatter(v, y, s=9, color=COL[g], alpha=0.6, lw=0, marker=MARK[g])
+            drawn["epoch_rows"][(g, nm)] = sorted(np.asarray(sc_.get_offsets())[:, 0].tolist())
             if len(v):
-                a.plot([np.median(v)] * 2, [2 - k - 0.32, 2 - k + 0.32], color="#222222", lw=1.6)
-        a.set_yticks([2, 1, 0])
-        a.set_yticklabels([x[0] for x in items] if gi == 0 else [])
-        a.set_ylim(-0.6, 2.6)
-        a.set_xlim(0, 101)
+                a.plot([np.median(v)] * 2, [top - k - 0.32, top - k + 0.32], color="#222222", lw=1.6)
+        a.set_yticks(list(range(top, -1, -1)))
+        a.set_yticklabels([x[0] for x in EPOCH_ITEMS] if gi == 0 else [])
+        a.set_ylim(-0.6, top + 0.6)
+        a.set_xlim(0.5, 101)
+        a.set_xticks(EPOCH_TICKS)
         a.set_xlabel("epoch")
+        drawn["xlim"][g] = a.get_xlim()
+        drawn["xticks"][g] = [float(t) for t in a.get_xticks()]
         a.grid(axis="y", visible=False)
     from matplotlib.lines import Line2D
     hd = [Line2D([], [], color="#333333", ls=CFG_LS[c], lw=1.4) for c in CFGS]
     fig.legend(hd, [CFG_LABEL[c] for c in CFGS], loc="upper center", ncol=4, frameon=False, handlelength=2.6,
                bbox_to_anchor=(0.5, 0.045), title="grid cell: median over the 15 (fold, seed) fits, band = IQR",
                title_fontsize=8)
-    fig.text(0.5, -0.025, "bottom row: dots = fits (A10 stop: every fit that stopped; A100 / A-rank: the 15 selected "
-             "fits); black tick = median", ha="center", va="top", fontsize=7, color="#444444")
+    fig.text(0.5, -0.025, "bottom row: dots = fits (A10 stop: every fit that stopped; A10 / A100 / A-rank / U700: epoch "
+             "of the weights of the 15 selected fits); black tick = median", ha="center", va="top", fontsize=7,
+             color="#444444")
     for e in ("pdf", "png"):
         fig.savefig(dirp / f"fig_A.{e}", bbox_inches="tight", dpi=200)
     plt.close(fig)
+    return drawn
 
 
-def fig_b(dirp: Path) -> None:
+def fig_b(dirp: Path) -> dict:
     met = pd.read_csv(dirp / "metrics.csv", keep_default_na=False, na_values=[""], dtype={"labels": str})
     con = pd.read_csv(dirp / "contrasts.csv", keep_default_na=False, na_values=[""], dtype={"labels": str})
     m = met[(met.labels == "true") & (met.rule == "A100") & (met.role == "estimate")].copy()
@@ -175,13 +189,48 @@ def fig_b(dirp: Path) -> None:
     a2.set_xlim(50, 370)
     a2.set_xlabel("training scenes per fold")
     a2.set_ylabel("GF7 − GF4 (points)")
-    note = "dashed line: chance (50)"
+    note = "dashed lines: chance (50, left); zero difference (right)"
     if any(k.endswith(("-u2", "-u3")) for k in cm.index):
         note += "; open markers: subsets 2 and 3"
     a1.text(0.0, -0.36, note, transform=a1.transAxes, ha="left", va="top", fontsize=7, color="#555555")
+    hl = {nm: [float(ln.get_ydata()[0]) for ln in ax_.get_lines() if list(ln.get_xdata()) == [0, 1]
+               and len(set(ln.get_ydata())) == 1] for nm, ax_ in (("left", a1), ("right", a2))}
     for e in ("pdf", "png"):
         fig.savefig(dirp / f"fig_B.{e}", bbox_inches="tight", dpi=200)
     plt.close(fig)
+    return dict(note=note, hlines=hl)
+
+
+def check_drawn(dirp: Path, da: dict, db: dict) -> list:
+    """The plotted content against the tables: every epoch row of figure A holds exactly the epochs of fits.csv (A10
+    stop: every stopped fit; each rule: the selected fits), the epoch axis starts at 1, and the note of figure B names
+    both reference lines that are drawn."""
+    fits = pd.read_csv(dirp / "fits.csv", dtype={"labels": str})
+    f = fits[(fits.labels == "true") & (fits.fraction == 100)]
+    bad = []
+    required = (("A10 stop", None, "a10_stop_epoch"), ("A10 selected", "A10", "a10_epoch"),
+                ("A100 selected", "A100", "a100_epoch"), ("A-rank selected", "ARANK", "arank_epoch"),
+                ("U700 selected", "U700", "u700_epoch"))         # plan section 7, independent of EPOCH_ITEMS
+    for g in GROUPS:
+        fg = f[f.group == g]
+        for nm, rule, col in required:
+            pick = (fg.a10_stopped.astype(str) == "True") if rule is None else (fg[f"selected_{rule}"] == 1)
+            want = sorted(pd.to_numeric(fg.loc[pick, col], errors="coerce").dropna().astype(float).tolist())
+            got = da["epoch_rows"].get((g, nm))
+            if got != want:
+                bad.append(f"figure A {g} {nm}: drawn {got} != table {want}")
+            n_fs = fg[["fold", "seed"]].drop_duplicates().shape[0]
+            if rule is not None and (len(want) > n_fs if rule == "ARANK" else len(want) != n_fs):
+                bad.append(f"figure A {g} {nm}: {len(want)} selected fits, expected one per (fold, seed)")
+        lo = da["xlim"][g][0]
+        vis = [t for t in da["xticks"][g] if da["xlim"][g][0] <= t <= da["xlim"][g][1]]
+        if not (0 < lo <= 1) or min(vis) != 1:
+            bad.append(f"figure A {g}: epoch axis starts at {lo}, first tick {min(vis)} (epochs are labelled from 1)")
+    if db["hlines"]["left"] != [50] or db["hlines"]["right"] != [0]:
+        bad.append(f"figure B reference lines {db['hlines']}")
+    if "chance (50" not in db["note"] or "zero" not in db["note"]:
+        bad.append(f"figure B note does not explain both reference lines: {db['note']!r}")
+    return bad
 
 
 def main():
@@ -195,12 +244,18 @@ def main():
         d = Path(os.environ["COMP_WORK"]) / "out" / "gf_learning" / "gf_learning_selftest" / "formal"
     else:
         d = Path(a.dir)
-    for n in ("history.csv.gz", "fits.csv", "metrics.csv", "contrasts.csv", "training_summary.csv"):
+    for n in ("history.csv.gz", "fits.csv", "metrics.csv", "contrasts.csv"):
         if not (d / n).exists():
             raise SystemExit(f"missing {n} in the given directory")
-    fig_a(d)
-    fig_b(d)
+    da = fig_a(d)
+    db = fig_b(d)
     print("written: fig_A.pdf, fig_A.png, fig_B.pdf, fig_B.png")
+    bad = check_drawn(d, da, db)
+    for b in bad:
+        print("CHECK FAILED: " + b)
+    if bad:
+        raise SystemExit(1)
+    print("check_drawn: passed (figure A epoch rows equal fits.csv, epoch axis from 1; figure B lines and note)")
 
 
 if __name__ == "__main__":
