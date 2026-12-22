@@ -244,3 +244,90 @@
 - 修正 major 1（`14_gf_learning/README.md` 第 344 行），然後只需重查這一句。
 - minor 1 與 nit 1–3 可以一起處理。
 - `docs/poster_from_pptx.pdf` 仍由組員用 PowerPoint 匯出。
+
+## 第四輪
+
+- 查核者：r4（獨立查核；沒有參與報告、海報、整理稿、狀態檔或修正的製作）
+- 查核對象：HEAD `e7b7614`（第三輪 `346c93f` 之後的修正 commit；`git show --stat e7b7614` 列出 13 個檔），並一起重查第二次狀態檔與壓縮檔核對（以下稱「狀態／壓縮檔核對」：1 major、4 minor、5 nit）
+- 完成時間：2026-12-22 19:16（台北時間）
+- 方法：全部自己重做（本機 tectonic、poppler、python3 標準函式庫；編譯、圖檔與變異測試只在 scratch 與 `git clone --no-hardlinks` 的複本）。不採信任何文件或 commit 訊息的說法。
+
+### 結論
+
+**通過：0 項 major、1 項 minor、4 項 nit。** 第三輪的 1 項 major、1 項 minor、3 項 nit 都已解決；狀態／壓縮檔核對的 1 項 major、4 項 minor 都已解決，5 項 nit 中 4 項已解決，1 項（伺服器上有沒有 office 程式）我無法查證，不計。我自己的全面掃描沒有找到缺少「對照不穩定」的讀法。新的 minor 是狀態檔一句話把第三輪檢查者說成看過現在的兩張局部放大圖（第三輪看的是重新產生之前的版本）；圖本身我看過，沒有問題。
+
+### 第三輪項目的現況
+
+| 第三輪項目 | 現況 | 證據 |
+|---|---|---|
+| Major 1：`14_gf_learning/README.md` 第 344 行 A-OWN4 的讀法旁缺註記 | **已解決** | 第 344 行現在是「（A-OWN4 也是無法區分，對照不穩定）」；`git show e7b7614` 在這個檔只改了這一句。A-OWN4 我自己數是 3 of 5（見下面「違反組數」）。 |
+| Minor 1：`report_map.md` 第 167 行沒有記 `f80b592` 的註記 | **已解決** | 第 167 行括號內加「`f80b592` 在摘要與 Sec. 7 這兩處補上 control unstable across permutation sets 的註記」。我核對 `main.tex` 第 86 行（摘要）與第 336 行（Sec. 7）確實有這個子句；Limitations（第 342 行）原本就有「permutation controls that were unstable across permutation sets」。 |
+| Nit 1：附錄 O 的 Comparisons 段 | **已解決** | `main.tex` 第 2274 行同一句加上「\V{GL-N-UNSTABLE} of them, all but B-D25, carry the note control unstable across permutation sets」。巨集 `GL-N-UNSTABLE` 在 `docs/report/gfl_numbers.tex` 第 2137 行是 7；`contrasts.csv` 真實標籤的 8 項判讀比較中 `control_unstable` = True 的有 7 項（B-D25 以外）。編譯後的 PDF 印出「7 of them, all but B-D25, carry the note …」。 |
+| Nit 2：`summary_zh.md` 第 246 行例句 | **已解決** | 「（B-DD 是 0.0 [-4.8, 4.9]，對照不穩定）」。 |
+| Nit 3：計畫第 221 行「正負號因此相反」 | **已解決（另有 nit 3）** | 第 242 行追加一條更正，第 221 行原句未改（`git diff 346c93f HEAD -- docs/plan/PLAN_GF_LEARNING.md` 只有新增行，以及第 237 行狀態／壓縮檔核對要求的改寫；第 0–12 節與 `6e9746a` 相同）。更正的數值我核對過：`superseded_tables/tables_zh.md` 與 `tables_zh.md` 只有 4 格不同（第 58、102 行 B-Δ25 1.2 [-3.2, 5.8] → -2.9 [-7.5, 1.7]；第 61 行 B-Δ100 2.2 [-2.8, 7.0] → -2.8 [-6.8, 1.0]；第 63 行 B-DD 1.0 [-5.4, 7.2] → 0.0 [-4.8, 4.9]）。舊值就是 `perm_replicates.csv` 置換第 0 組的 B-D25 +1.21 [-3.19, +5.77]、B-D100 +2.17 [-2.82, +6.98]、B-DD +0.96 [-5.37, +7.20]；新值是 `contrasts.csv` 真實標籤的 -2.86 [-7.46, +1.70]、-2.82 [-6.85, +1.00]、+0.04 [-4.78, +4.92]。所以正負號相反的只有 B-Δ25、B-Δ100，B-DD 兩個值都是正的，更正正確。這條沒有時間戳記（見 nit 3）。 |
+
+### 狀態／壓縮檔核對項目的現況
+
+| 項目 | 現況 | 證據 |
+|---|---|---|
+| Major：四處指向當時不存在的第三輪 | **已解決** | `HANDOFF_STATUS.md` 第 80 行改成寫第三輪（`346c93f`）的實際內容；第 81 行不再指向第三輪；`STATUS.md` L6（第 64 行）與 `docs/experiments/README.md` 第 497 行改成寫已經發生的事。`346c93f` 確實是 `gfl_swap.md` 第三輪的 commit，內容（確認三處已補好、逐處看過、另找到 `14_gf_learning/README.md` 一項 major）與第三輪一節相符。我檢查了這幾行引用的節與檢查：計畫第 13 節 18:47 起的紀錄、第 5 節第 1 點、第 7 節最後三行、第 9 節都存在。第 81 行「這一次修訂之後沒有再核對」在寫入時是正確的。 |
+| Minor 1：「三種 `--check`」 | **已解決** | 第 122 行改為「四個 `--check`（`make_poster.py --check` 與三支數字程式）」；第 7 節程式區塊確實有 4 個 `--check`。我在解壓後的壓縮檔裡跑：`make_poster.py --tex`、`--pptx` rc 0，輸出與 commit 的 `poster.tex`、`poster.pptx` 逐位元相同；`--check` rc 1，與文字相符。 |
+| Minor 2：計畫寫成「5 項 minor」 | **已解決** | 計畫第 237 行改為「6 項 minor、3 項 nit」，括號列出的六項與狀態／壓縮檔核對建議的文字相同。 |
+| Minor 3：沒有說匯出檔要先 commit | **已解決** | `HANDOFF_STATUS.md` 第 5 節第 1 點（第 87 行）與第 10 節第 1 點都寫了先 commit 再重建；程式會印提醒（下面測試 D）。 |
+| Minor 4：清單有缺時仍寫出壓縮檔 | **已解決** | 測試 A：在 scratch 複本 `git rm` 並 commit `complementarity/tools/fetch_gf_learning.sh` 後執行，rc 1，印出「entry of the fixed list matched nothing」與「no zip written」，沒有寫出壓縮檔；先放一個壓縮檔再執行，該檔的 sha256 不變。加 `--force`：寫出壓縮檔（rc 仍為 1，與 docstring 相符），`BUNDLE_CONTENTS.txt` 第 13–14 行寫「Built with --force although the fixed list or a link is incomplete: entry matched nothing: …」。 |
+| Nit 1：伺服器上有沒有 office 程式 | **無法查證，不計** | 第 87 行現在寫「四台 GPU 伺服器也都沒有可用的（12/22 19:15 查過）」。我不能連 server，無法查證。附帶一提：寫這句的 commit `e7b7614` 的 author / committer 時間都是 19:10:15，早於句中的 19:15；計畫 19:08 那條沒有寫時間。請協調者確認實際查的時間。 |
+| Nit 2：PowerPoint 檢查清單 | **已解決** | 第 87 行加了 (e) 直式與圖表位置、(f) 可直接編輯。 |
+| Nit 3：兩張局部放大圖只重疊 1 px | **已解決** | 指令改為 `-H 2400`，下半從 `-y 2281` 開始，兩張重疊 119 列（2281–2399）。我照 `docs/poster/README.md` 的指令重新產生，兩張都與 commit 的檔案逐位元相同（3311 × 2400）；`-r 36` 的整頁預覽也相同。我以 100 dpi 把整頁畫成 3312 × 4682，逐列看接縫：上半的下緣（第 2399 列）前後 2390–2400 列全白；下半的上緣（第 2281 列）切到的一段在 2222–2324 列，整段都在上半裡面（是「column: ActProbe seed mean minus lookup」那一行與右側軸標題）。兩張圖我都看過：沒有重疊、沒有只被截一半而在另一張也不完整的字。整頁最後一欄與最後一列是白的，沒有遺漏內容。 |
+| Nit 4：壓縮檔裡有 3 個連結不能解析 | **已解決** | 第 165 行加了例外說明；`BUNDLE_CONTENTS.txt` 第 13–16 行確實列出 `docs/experiments/README.md` 的 3 個連結。 |
+| Nit 5：`--allow-dirty` 加刪除的檔會 traceback | **已解決（另有 nit 4）** | 測試 C：刪掉 `docs/poster_preview.png` 後 `--allow-dirty`：沒有 traceback，印出「tracked but deleted in the working tree, left out」；因為三份文件連到它，rc 1 且不寫出壓縮檔；加 `--force` 後寫出，清單有「Tracked but deleted in the working tree, left out: docs/poster_preview.png」。 |
+
+### 我自己的全面掃描（第 2 項）
+
+方法：程式列出所有 git 追蹤的 `*.md`、`*.tex`（排除 `docs/experiments/05_audit/`、`docs/archive/`；非 ASCII 檔名也列入），找出含讀法用詞（無法區分、無法確認差異、無法與零區分、無法與 0 區分、cannot be distinguished）的行；表格以一列為單位，其餘以句（。；或英文句點、分號）為單位；再要求同一單位裡有 8 項比較代號之一（含 A-Δ10 等寫法）、8 項的真實標籤區間之一（ASCII 或全形減號、可有 +），或兩個實驗的字詞（訓練輪次、資料量、新實驗、training length、data amount、patience、gf_learning 等）。共 123 處，逐一判斷。另外對 `main.tex` 所有含 distinguish 的句子人工讀過（因為區間是巨集），也看了海報的答案句。
+
+| 文件 | 處數 | 需要註記而缺少 |
+|---|---|---|
+| `complementarity/results/gf_learning_v1/summary_zh.md` | 18 | 0 |
+| `complementarity/results/gf_learning_v1/tables_zh.md` | 8 | 0 |
+| `complementarity/results/gf_learning_v1/superseded_tables/tables_zh.md` | 8 | 0（保留的舊檔） |
+| `complementarity/results/gf_learning_v1/README.md` | 1 | 0（第 236 行是 `gf25_v1` 的 C2） |
+| `docs/experiments/14_gf_learning/README.md` | 20 | 0 |
+| `docs/研究報告整理_更新版.md` | 10 | 0 |
+| `docs/report/main.tex` | 9 | 0 |
+| `docs/report/gfl_numbers.tex`、`docs/poster/gfl_numbers.tex` | 8、8 | 0（巨集註解；B-D25 寫 no note，其餘 7 項有 note） |
+| `docs/HANDOFF_STATUS.md` | 8 | 0 |
+| `docs/progress/STATUS.md` | 6 | 0 |
+| `docs/experiments/README.md` | 6 | 0 |
+| `docs/poster/README.md` | 3 | 0 |
+| `docs/experiments/15_four_questions/report_map.md` | 2 | 0 |
+| 其他（`gated_fusion` 結果、`13_gated_fusion`、`PLAN_GATED_FUSION`、`ledger_B`） | 7 | 0（都是 `gf25_v1` 的 C2 -3.3 [-7.3, 0.6]，與 A-D10 同值但不是本 run 的比較） |
+
+沒有註記的 37 處全部屬於三類：B-D25（0 of 5，不需要）；`gf25_v1` 的 C2（不是 `gf_learning_v1`）；或註記就在同一句分號之後（`summary_zh.md` 第 50、89 行，整理稿第 217、223 行，`report_map.md` 第 166、167 行）。A-DD、B-DD 每一處都與兩組各自的變化並列。沒有「相同」「equal」「the same」用在包含 0 的區間，沒有效果動詞。
+
+違反組數：我只用 `perm_replicates.csv` 的 level 列（區間下界 ≤ 0.5）與 contrast 列的區間（是否含 0）自己重算水準與差值條件（每項比較用到的置換模型組依計畫第 5 節）：與檔內 `level_ok`、`diff_ok` 0 處不一致；置換第 0 組 8 項都成立；違反組數 A-D10、A-D100、A-DD、A-OWN4、B-D100、B-DD 都是第 1、2、4 組（3 of 5），A-OWN7 是第 1、4 組（2 of 5），B-D25 是 0；與 `contrasts.csv` 的 `n_reps_violating`、`control_unstable` 相同。
+
+### 建置與檢查
+
+- 報告（在 `docs/report` 執行 tectonic，輸出在 scratch）：rc 0；**49 頁**；0 個 Overfull；log 中 0 個 `undefined`、0 個 Missing character；文字中 0 個「??」；References 從**第 8 頁**開始。`pdftotext` 與 `pdftotext -layout` 都與 commit 的 `docs/report.pdf` 逐位元相同。與 `346c93f` 的 `docs/report.pdf` 比較字詞多重集合：只多了附錄 O 的子句「zero; 7 of them, all but B-D25, carry the note control unstable across permutation sets.」（取代「zero.」），另一處「reposi- tory」→「repository」與幾段在浮動物件前後換位，只是排版。
+- `make_poster.py --check`：rc 0（215 字、最小 26 pt、246 個元件、PPTX 每個 part 等於產生器輸出）。8 支數字產生器 `--check` 全部 rc 0（gf_learning 2,467、gf 213、rqa 285、rqb 94、v3_report 3,319、v3_progress 1,284、v4d 1,806、v4 342 個巨集）。執行後 `git status --short` 是空的。
+- 第 7 節程式區塊整段當成一個 script，在 scratch 複本以 `bash -x` 執行（PATH 裡的 `tectonic` 指向本機執行檔）：rc 1，只有最後三行因為沒有 `docs/poster_from_pptx.pdf` 失敗（與註解相符）；其餘每一行都成功；`poster.tex`、`poster.pptx`、三張預覽圖與 commit 逐位元相同；`report.pdf`、`poster.pdf` 的位元組因建置時間不同而改變，但文字與 commit 的相同；留下未追蹤的 `docs/report/main.pdf`、`docs/poster/poster.pdf`（文中已提醒）。
+- 壓縮檔：從 repo 以 `--out` 建兩次，兩份與 `complementarity/local/bundle/actprobe_submission.zip` 逐位元相同（13,688,371 bytes，293 個項目＝292 個檔＋`BUNDLE_CONTENTS.txt`）。解壓後 292 個檔都與 `git cat-file` 的 HEAD blob 相同，兩張局部放大圖都在。在解壓的目錄單獨編譯：報告 rc 0、49 頁、0 Overfull，文字與壓縮檔內的 `docs/report.pdf` 相同；海報 rc 0、1 頁 2383.94 × 3370.39 pt，文字與壓縮檔內的 `docs/poster.pdf` 相同。測試 B（未 commit 的修改）rc 2、不寫檔；`--allow-dirty` rc 0，清單第 2 行註明。測試 D（沒有匯出檔）rc 0，只印一行「optional entry matched nothing (not committed yet?): docs/poster_from_pptx*」。測試 E（在複本 commit 一個 `docs/poster_from_pptx.pdf`）：rc 0，檔案在壓縮檔裡，沒有提醒。
+- 凍結檔案：`git diff 6e9746a HEAD -- audit/results` 空的；`complementarity/results` 在 `gf_learning_v1/` 以外 0 個差異；`18f03eb` 以來 `gf_learning_v1/` 只有 `README.md`、`summary_zh.md`（M）；`gf_learning_eval.py` 與 `40b0de2` 相同；`6e9746a` 以來 `complementarity/scripts`、`src`、`tools`、`audit/scripts`、`audit/src` 的 17 個變動全部是 A。
+- 隱私：用 `leak_patterns.txt` 掃 `346c93f..HEAD` 改動的 13 個檔案內容（含 PDF 與 PNG 原始位元組）、檔名、`e7b7614` 的 commit 訊息、`docs/report.pdf` 的文字與 metadata；壓縮檔內所有檔案的內容與名稱、45 個 PDF 的文字與 metadata、`.gz` 解壓內容、PPTX 各 part：0 個命中。
+- 連結：`346c93f..HEAD` 改動的 Markdown 檔共 415 個相對連結（去掉 code fence 與行內程式碼，略過 http、mailto 與錨點，要求目標被 git 追蹤），0 個失效。
+
+### Minor
+
+1. **`docs/HANDOFF_STATUS.md` 第 17 行**（預覽那一列）寫「兩張放大圖中間重疊一小段；我與第三輪的檢查者都看過，沒有重疊、被截掉或被線穿過的字」。第三輪（`346c93f`）看的是 `210862d` 的舊版（3311 × 2341，重疊 1 px）；現在的兩張是 `e7b7614` 重新產生的，第三輪沒有看過。圖本身沒有問題（我看過，見上），所以不影響結果，但這句對「誰檢查過什麼」的說法不正確。修正：改成「兩張放大圖中間重疊約 120 px（19:08 重新產生）；我與第四輪的檢查者都看過現在的版本，沒有重疊、被截掉或被線穿過的字」。
+
+### Nit
+
+1. 第二次狀態檔核對把第一次的 major 3（把換稿後的檢查寫成已全部通過）記為「部分解決」，剩下的部分就是它新找到的那項 major；第一次的 nit 6（伺服器）當時記為未解決。但 `HANDOFF_STATUS.md` 第 81 行寫「第二次確認都已改掉」，計畫第 241 行寫「第一次的 4 項 major、11 項 minor 都已解決」，`STATUS.md` 第 332 行寫「確認先前的問題都已改掉」。因為新 major 就在同一句交代，不會誤導結果。可把計畫第 241 行改成「第一次的 4 項 major 中 3 項已解決，第 4 項（把換稿後的檢查寫成已通過）只解決一部分，剩下的就是下面這項新的 major；11 項 minor 都已解決」，第 81 行改成「第二次確認大多已改掉」。
+2. 報告第 6.1 節（`main.tex` 第 319 行）第一句是 8 項的總括讀法「all of them cannot be distinguished from zero」，註記在同一段後面的「The note … applies to 7 of the 8 comparisons」。先前三輪都接受這是總括句；附錄 O 現在已把註記放進同一句，兩處寫法不一致。正文頁數已滿，不改也可以。
+3. 計畫第 242 行的更正沒有時間戳記（第 13 節其他每一條都以日期時間開頭）。修正：「- 2026-12-22 19:08：更正 17:48 那一條的一句話：……」。
+4. `make_bundle.py` 第 172、234 行對連結目標印「missing in the repository」；當目標是被追蹤、只是在工作目錄被刪掉的檔（`--allow-dirty`），這個說法不精確。可改成 `missing (not tracked, or deleted in the working tree)`。
+
+### 待辦（給狀態檔）
+
+- 修正 minor 1（`HANDOFF_STATUS.md` 第 17 行），nit 1–4 可一起處理；都只是文字，不需要重新評估或重建報告。
+- `docs/poster_from_pptx.pdf` 仍由組員用 PowerPoint 匯出；匯出後依第 5 節第 1 點 commit 再重建壓縮檔。
