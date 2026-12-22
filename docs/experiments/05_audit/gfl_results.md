@@ -167,3 +167,95 @@
 
 - M1 需要處理：在 `tables_zh.md` 修正之前，報告、海報、整理稿與結果文件都不要從它的表 3、表 4 取 B-D25、B-D100、B-DD；正確的值在 `contrasts.csv`（`labels == true` 的列）與表 2。
 - 修正 M1 時只重新產生 `tables_zh.md`，不重跑正式評估；改過的寫表程式需要另外查核。
+
+## 第 2 輪（修正之後）
+
+- 查核者：gflexamres2（沒有參與修正）。完成時間：2026-12-22 18:12（台北時間）。
+- 對象：修正的四個 commit `40b0de2`（`gf_learning_eval.py`）、`cb69e12`（重寫的 `tables_zh.md`、`superseded_tables/tables_zh.md`、`tables_fix.json`）、`10dda23`（兩個大檔的分段、`gf_learning_bigfiles.sh`、`fetch_gf_learning.sh`）、`3aeb886`（結果資料夾 README 與相關文件的句子）。
+- 方法：本機用只靠 Python 標準函式庫的自寫程式讀 csv、比對表格與雜湊；server D 的 CPU（`nice -n 10`，`CUDA_VISIBLE_DEVICES` 為空）上跑自我測試、變異測試與 `--tables-only`，全部在我自己的 scratch 工作目錄（以 `COMP_WORK` 指向 scratch，`rq3` 與 `gf25_v1` 以唯讀連結取用）。真正的輸出目錄、run 目錄、`gf25_v1` 都只讀；我沒有寫入 server 的 `eval_selftest.json`。
+
+### 結論
+
+**通過**：0 項重大，1 項次要，4 項小意見。第 1 輪的 M1 已更正，m1–m3 都在結果資料夾的 README 寫明。
+
+### (a) `gf_learning_eval.py` 的改動（`git diff 6325b23 HEAD`，+281 / −2，只有 `40b0de2` 一個 commit）
+
+| hunk | 位置 | 內容 | 歸類 |
+|---|---|---|---|
+| `@@ -37,6 +37,13` | 模組說明 | `--tables-only --reason` 的說明 | 新模式 |
+| `@@ -1879,10 +1886,14` | `tables_zh()` | 加 `con_true = con[con.labels == "true"]` 與「真實標籤列的 id 不重複」的 assert；表 3 的索引改用 `con_true` | 寫表查詢 |
+| `@@ -1890,7 +1901,7` | `tables_zh()` | 表 4 的索引改用 `con_true` | 寫表查詢 |
+| `@@ -1945,6 +1956,170` | `tables_zh()` 之後 | 新函式 `last_evaluation`、`tables_inputs`、`delta_cells_check`、`_private_hits`、`tables_only` 與三個常數 | 新模式 |
+| `@@ -3149,6 +3324,93` | `_selftest_body()` | 三項新測試 | 自我測試 |
+| `@@ -3162,7 +3424,9` | `main()` | `--tables-only` 加入互斥模式組、新選項 `--reason` | 新模式 |
+| `@@ -3175,6 +3439,21` | `main()` | `--tables-only` 的分支（在 `evaluate()` 之前 return）；`--reason` 用在其他模式時拒絕 | 新模式 |
+
+- 沒有任何 hunk 碰到閘門、標籤、子集、候選、選模、評分、配對、bootstrap、指標、比較、負對照與讀法、`evaluated_modes`、`move_previous`、`OUTPUT_FILES`。正式與 incomplete 模式的程式路徑沒有改。
+- 我逐行讀了 `tables_only()` 與 `tables_inputs()`：讀 `eval_log.txt`、`manifest.json`、`checks.json`、`metrics.csv`、`contrasts.csv`、`perm_replicates.csv`、`training_summary.csv` 與舊的 `tables_zh.md`；不開 run 目錄、fit 檔或任何分數檔（`oof_scores*`、`by_pair.csv.gz`）。寫入的只有：把舊檔移到 `superseded_tables/tables_zh.md`、新的 `tables_zh.md`、`tables_fix.json`；不寫 `eval_log.txt`。它要求最後一行評估紀錄是完成的 formal、`tables_zh.md` 的 sha256 等於 `manifest.json`、`superseded_tables/tables_zh.md` 與 `tables_fix.json` 都還不存在；新表的 35 個差值格不等於真實標籤列時拒絕寫入。
+
+### (b) 重寫後的 `tables_zh.md`
+
+- 我自己寫的比對程式（不 import 評估程式，id 與模型組名由表的列名自己組出）把每個數字格與 `metrics.csv`、`contrasts.csv`（只取 `labels = true`；對照段只取 `perm0`）、`perm_replicates.csv`、`training_summary.csv` 由未四捨五入的值 ×100、四捨五入一次（Decimal、half-up）的結果比對。**560 個數字格，0 個不同**：表 1 18、表 2 差值 8 與「n / 5」8、對照段 8、表 3 52（另有場景數 16）、表 4 39、表 5 比較 40 與水準 80、表 6 246、表 7 45。另外 200 個非數字格（表 2、表 5 的條件旗標、讀法、我自己從 `perm_replicates.csv` 數的不符合組數、表 5 水準列與 `perm_replicates.csv` 的二次比對）也是 0 個不同。half-up 與 Python 格式化的結果在這份資料上沒有任何差別（0 個恰好在 .05 上的值）。`per_seed.csv` 與 `metrics.csv` 的 seed 欄 194 列逐字相同，三個 seed 的平均等於點估計。表 7 正好涵蓋 45 個描述列。（第 1 輪寫 338 格，計數範圍不同；這次把表 6 與場景數也算進去。）
+- 同一支程式跑在 `superseded_tables/tables_zh.md` 上，正好找到第 58、61、63、102 行這 4 格，其餘 556 格相同，所以比對程式能抓到 M1。
+- `diff superseded_tables/tables_zh.md tables_zh.md` 只有第 58、61、63、102 行，內容就是 M1 表中的「正確」欄。
+
+### (c) 其他檔案沒有變動
+
+- `manifest.json` 列的 19 個檔案：repo 中的 16 個（`tables_zh.md` 以 `superseded_tables/tables_zh.md` 代入）sha256 全部相同；`history.csv.gz`、`oof_scores.csv.gz` 用 `gf_learning_bigfiles.sh verify` 與我自己 `cat` 分段後的 sha256 都等於 `manifest.json`（`df71c2fc…`，6,752,851 bytes，3 段；`f9868ae7…`，11,120,527 bytes，5 段；每段最多 2,500,000 bytes），也等於 server 上的整檔；`oof_scores_perm_reps.csv.gz` 只在 server，sha256 等於 `manifest.json`（`024b7bfe…`）。
+- server 輸出目錄的 28 個檔案中，25 個與 repo 的對應檔 sha256 相同，另 3 個是不以整檔提交的大檔（見上）。除了 `tables_zh.md`、`superseded_tables/`、`tables_fix.json`（17:59:38）之外，所有檔案的修改時間都不晚於 17:17:56（圖）。我查核前後各列一次輸出目錄所有檔案的 sha256，相同。
+- `eval_log.txt` 仍是兩行（17:12 gate passed、17:12 completed，commit `a71fd74`，mode formal），repo 與 server 相同。
+- `superseded_tables/tables_zh.md` 的 sha256 `b13b1d0d…` 等於 `manifest.json` 記錄的 `tables_zh.md`；新檔 `7dc4e13e…`。
+- `tables_fix.json`：舊檔與新檔的 sha256、寫出舊檔的程式（`7f4b901d…`、`a71fd74`、17:12）、寫出新檔的程式（`a8a25c4d…`、`40b0de2`、`code_clean = true`）、4 個改動的行（58、61、63、102，舊與新）、35 格核對通過，全部正確；`inputs_sha256` 的 7 個檔案與 repo 的檔案相同。我在 scratch 重跑同一模式得到的紀錄，除了時間、原因、指令列與 commit 之外每個欄位都相同。
+
+### (d) 自我測試、變異測試、在沒有 fit 檔的地方執行 `--tables-only`
+
+- HEAD 的自我測試，從鏡像（當時在 `3aeb886`，執行中前進到 `36f20d0`，`gf_learning_eval.py` 的 sha256 都是 `a8a25c4d…`，工作目錄乾淨）執行：**59 / 59 通過**（265 秒），含 `tables_delta_cells_true_label`、`tables_only_mode`、`tables_only_needs_completed_formal`。
+- 變異：把 scratch 中的程式複本的兩處 `con_true.itertuples()` 改回 `con.itertuples()`、刪掉 assert，跑自我測試：`tables_delta_cells_true_label` **失敗**（第 61、63 行），`tables_only` 拒絕寫入；共 57 項中 55 項通過，結束代碼 1。同一個變異程式對真實 csv（我的 scratch 複本）產生的表 sha256 是 `b13b1d0d…`，與原本寫錯的檔逐位元相同；HEAD 的程式產生 `7dc4e13e…`。
+- `--tables-only`：在 scratch 的 `COMP_WORK` 中只放輸出目錄的小檔（csv、json、圖、`eval_log.txt`、`manifest.json`；`tables_zh.md` 放原本寫錯的那一份），沒有 `gated_fusion/`、沒有 fit 檔，也沒有任何分數檔與 `by_pair.csv.gz`。執行成功（「4 changed lines」「Delta cells checked 35」），新 `tables_zh.md` 的 sha256 是 `7dc4e13e…`，等於已提交的檔案；前後的 sha256 清單只差在 `tables_zh.md` 移到 `superseded_tables/`、新的 `tables_zh.md` 與 `tables_fix.json`；`eval_log.txt` 沒有新行。第二次呼叫被拒絕（代碼 3）。之後在同一個 scratch 目錄呼叫 `--formal`（沒有 `--rerun-reason`）被閘門拒絕（「an evaluation of this run already passed the gate」）；這個 scratch 目錄裡沒有任何 fit 或分數檔，所以不可能算出任何指標。
+
+### (e) 第 1 輪的次要項目
+
+- m1：結果資料夾 README 第 7 節的檔案表列出 3 段與 5 段、大小、`join` 與 `verify` 指令、合併後的 sha256 與 `manifest.json`、server 檔相同；我照著執行 `verify`，結果相符。
+- m2：README 第 7 節寫明 `oof_scores_perm_reps.csv.gz` 依設計留在 server，`perm_replicates.csv` 與「對照不穩定」的組數只能在 server 上重算，不能只靠 repo。`summary_zh.md` 與 `docs/experiments/14_gf_learning/README.md` 有同樣的句子。
+- m3：README 第 4 節寫明 `plan.json` 記錄的是 `f838656` 版本（`3de2ffcc…`，我用 `git show f838656:… | sha256sum` 核對相同）；我執行 `git diff 6e9746a HEAD -- docs/plan/PLAN_GF_LEARNING.md`：只有一段從第 191 行開始的新增（32 行），沒有刪除的行，與 README 的說法一致。
+- README「tables_zh.md 的更正」一節的事實（4 行與新值、19 個 manifest 檔、`b13b1d0d…`、35 格、59 項、17:59、舊索引的程式重現原檔）都與我的結果相同，沒有寫查核結果。
+
+### (f) 沒有再算任何 test 指標
+
+- server 上所有 `eval_log.txt`（`audit_tmp` 我的目錄除外）：17:12 之後只有 `gf_learning_selftest/` 之下的合成資料子目錄（17:56–17:59，修正者的自我測試）。`gf_learning_v1` 的 `eval_log.txt` 仍是兩行，沒有 `superseded_<時間>/` 資料夾，閘門狀態不變（`evaluated_modes` = 兩次 formal，之後的 formal 需要 `--rerun-reason`，我在 scratch 複本上確認會被拒絕）。
+- 17:12 之後有改動的 `audit_tmp` 目錄：`gflformal`（17:12，正式評估本身）、`gfldocs`、`gflexamres`、`gflreport`、`gfltables`（修正者）與我的。`gfltables` 的五個檔：修正後與舊索引的程式複本、`selftest.log`（合成資料）、`dry.py` 與 `mut_syn.py`。我讀了後兩支：只呼叫 `tables_inputs()`、`tables_zh()`、`delta_cells_check()`，讀的是評估已寫出的 csv 與 json，不讀分數或 fit 檔，不計算指標。
+- run 目錄 `gf_learning_v1/` 沒有任何檔案晚於 17:02。
+
+### (g) 既有檔案與隱私
+
+- `git diff 6e9746a HEAD`：`audit/results/` 空；`complementarity/results/` 只有 `gf_learning_v1/` 之下的檔案；`6e9746a` 已存在於 `complementarity/src`、`scripts`、`tools` 與 `env.sh` 的檔案沒有一個被修改；`docs/report/main.tex`、`docs/poster/poster.tex`、`docs/report.pdf`、`docs/poster.pdf`、`docs/研究報告整理.md` 沒有改。server 上 `rq3/` 與 `gf25_v1/` 沒有晚於 12-21 的檔案。
+- 隱私：`01ab69f` 之後改到的 17 個檔案（含修正的 4 個 commit）、兩個大檔解壓後的內容（246,001 行與 900,001 行），以及 commit 訊息，對 server 名稱、儲存主機、鏡像路徑與它的各段、本機使用者與主機名、家目錄、`/home/`、`/Users/`、`/mnt/`、e-mail、IPv4、GPU UUID 掃描：0 筆。唯一的「/home/」在 `gf_learning_eval.py` 的隱私掃描程式本身（`_private_hits` 與既有的 `privacy_scan`），不是外洩。
+
+### 發現
+
+**次要**
+
+- **m4　`docs/experiments/README.md` 第 471 行仍寫「`tables_zh.md` 表 3、表 4 有 4 列寫錯，印成置換第 0 組的值」**，沒有說已更正。這句現在與檔案不符（讀者會以為表還是錯的）。不影響任何數字；它指向 `contrasts.csv` 是對的。修正者也列為待辦（不是它的檔案）。
+
+**小意見**
+
+- n4　結果資料夾 README 第 3 節最後一點說評估之後「每一次（不論模式）都要 `--rerun-reason`」；`--tables-only` 是例外（不算評估，要 `--reason`，而且 `superseded_tables/` 已存在時拒絕）。第 2 節的指令清單停在第 11 步，`--tables-only` 的指令只在開頭的更正一節。
+- n5　`superseded_tables/` 與 `tables_fix.json` 不在 `OUTPUT_FILES`：若日後以 `--rerun-reason` 再評估，它們不會移進 `superseded_<時間>/`，`privacy_scan()` 也不掃 `tables_fix.json`（`tables_only()` 自己檢查新表與原因；我掃過 `tables_fix.json`，0 筆）。計畫不再評估，所以只記錄。
+- n6　`fetch_gf_learning.sh`（本回合查核過的工具）在 `10dda23` 加了最後三步（`split`、`verify`、刪除本機的兩個整檔），註解改為「server 上不刪任何東西」。我讀過：不碰 server、不影響任何數字，與計畫第 13 節 17:48 的決定二一致；但這支工具的改動沒有另外的查核紀錄。
+- n7　修正者重跑自我測試時覆寫了 server 的 `eval_selftest.json`（56 項 → 59 項的紀錄）。只有正式評估的閘門讀這個檔，正式評估不再執行，所以沒有影響；我自己的自我測試寫在 scratch，沒有再覆寫。
+
+### 八項判讀比較（我從 `contrasts.csv`、`perm_replicates.csv` 重新推導負對照與讀法；×100，四捨五入一次）
+
+| 代號 | 差值 [95% 區間] | 負對照（第 0 組） | 五組中不符合 | 讀法 |
+|---|---|---|---|---|
+| A-D10 | −3.3 [−7.3, +0.6] | 成立 | 3（第 1、2、4 組），對照不穩定 | 無法區分 |
+| A-D100 | −2.8 [−6.8, +1.0] | 成立 | 3（1、2、4），對照不穩定 | 無法區分 |
+| A-DD（A 主要讀法） | +0.4 [−0.4, +1.3] | 成立 | 3（1、2、4），對照不穩定 | 無法區分 |
+| A-OWN7 | 0.0 [0.0, 0.0] | 成立 | 2（1、4），對照不穩定 | 無法區分 |
+| A-OWN4 | −0.4 [−1.3, +0.4] | 成立 | 3（1、2、4），對照不穩定 | 無法區分 |
+| B-D25 | −2.9 [−7.5, +1.7] | 成立 | 0 | 無法區分 |
+| B-D100 | −2.8 [−6.8, +1.0] | 成立 | 3（1、2、4），對照不穩定 | 無法區分 |
+| B-DD（B 主要讀法） | 0.0 [−4.8, +4.9] | 成立 | 3（1、2、4），對照不穩定 | 無法區分 |
+
+- 與第 1 輪的重算、`contrasts.csv`、`checks.json` 相同。A-DD 與 B-DD 要和兩組各自的變化並列（A-OWN7、A-OWN4；B-OWN7 7.2 [3.4, 10.9]、B-OWN4 7.2 [3.6, 10.9]，描述）。
+- 給協調者：m4 只需在 `docs/experiments/README.md` 第 471 行改一句；本輪沒有需要重算或重跑的項目。
