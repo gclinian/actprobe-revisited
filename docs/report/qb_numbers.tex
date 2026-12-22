@@ -1,0 +1,124 @@
+% qb_numbers.tex -- MACHINE-WRITTEN by complementarity/scripts/rqb_report_numbers.py; do not edit by hand.
+% Regenerate: python3 -B complementarity/scripts/rqb_report_numbers.py   (self-test: add --check)
+% docs/report/qb_numbers.tex and docs/poster/qb_numbers.tex are byte-identical.
+% Source: complementarity/results/04_controls/probe_auroc.csv (sha256 df7bb70fbebe7bc355de512e8d32f87bea2a853d03e5b21106eae5cf44cccbcc)
+% Source: complementarity/results/04_controls/probe_differences.csv (sha256 dd7e1c39eba1a1a8a2bbef8cd4033418d877507bf23247633db385b5299a12b9)
+% Source: complementarity/results/04_controls/label_summary.json (sha256 b7388e24848b975bfad97fad944b39f95ecf3dcaa8a1bbd428ebe7c6dca4dd26)
+% Source: complementarity/results/04_controls/strata_info.json (sha256 1c3dfb1b179e2a96d89afe9a250892e3e4afbbd24b69c4a6bf2b786f6d2989b4)
+% Source: complementarity/results/03_rq3_vision/auroc_main.csv (sha256 62d9140fc7180d0473149488bbe4f97d26cb28331737f7da80a6dc718343586d)
+% Source: complementarity/results/03_rq3_novision/auroc_main.csv (sha256 c989231dee901ab2d7e8943433ff44faeae7d7979eb65079502dd1a7e997d6ce)
+% Source: complementarity/results/03_rq3_vision/swap_main_lstm_M7.csv (sha256 4cf463d6e7c539ad3d1ca27bc82223cf03fb3934529e3acf22d0b6c8d721d664)
+% Source: complementarity/results/03_rq3_vision/swap_main_lstm_M7_repeats.csv (sha256 4671a9759984e33e134dc774bbbf313324c185b00b4f6eb2e9a9c90e4c560ac3)
+% Source: complementarity/results/08_second_policy/inventory.json (sha256 3ca9b53ff3412e1a301b2245de30d3c3f494ff010bb9c61f28255ae697ce2de9)
+% Source: complementarity/results/08_second_policy/pi05_episodes.csv (sha256 df8bd0c02649eca863ce127cc34ae6543b7d46251a32e4f522c9dede6c9eee19)
+% Source: complementarity/results/08_second_policy/pi05_cells.csv (sha256 409aa7ce2ab957319256acffdc3607697b3ab6b615a3c3ebe88953dd175b9ce5)
+% Source: complementarity/results/gated_fusion/fits.csv (sha256 a37885c5b2655394deba17cb3088d1dd842d445c8ae906bea4d8c4d5ccda64fc)
+% Source: complementarity/results/gated_fusion/selected.csv (sha256 54b677452ff65fbe5a6dcbdcec0cda34eea56f3ee18d670246b9ec69e79500be)
+% Source: complementarity/results/gated_fusion/contrasts.csv (sha256 322541f3ecb91f55a1af1eec67096d5e24e2b61279dcede4c80bb3c19819d012)
+% Source: audit/results/final_1223_v3/progress/progress_table.csv (sha256 5456de589abfbc9c4930b6a0cff9425a8036c3d0da27e8bd4a2c48d0c0813eb7)
+% Source: audit/results/final_1223_v3/main_table.csv (sha256 7a7abe16c4d2cdda8b4b5888d4e5fba2e0a82272471177639b975f61e79b94d2)
+% Part B of the number ledger of the four-question report (docs/experiments/15_four_questions/ledger_B.csv):
+% only quantities that no other macro file prints. The comment of each id names its source row, column,
+% unrounded value and status. No new analysis: every value is read from an existing result table.
+% Same fields, formats and rounding as v3_numbers.tex (functions imported from v3_report_numbers.py):
+% AUROC levels: points (x 100, 1 decimal); differences: signed points; counts: integers.
+% Input after v3_numbers.tex, which defines \VthreeDef, \V, \Vci, \Vlo, \Vhi, \Vnp, \Vns, \Vnt.
+\ifcsname QbNumbersLoaded\endcsname\endinput\fi
+\ifcsname VthreeNumbersLoaded\endcsname\else
+  \errmessage{qb_numbers.tex: input v3_numbers.tex first}\fi
+\expandafter\def\csname QbNumbersLoaded\endcsname{}
+\VthreeDef{QB-LIFT-IMG-POOLED}{v}{99.5} % AUROC of the object-lift label (a tracked object >= 2 cm above its rest height), linear probe on the image features (agent + wrist DINOv3, 3,072 values), pooled over calls; complementarity/results/04_controls/probe_auroc.csv row=image, kind=pooled, columns auroc/lo95/hi95; unrounded 0.9946011239793076 [0.9933143878125372, 0.9957340313484442] [AUROC (0-1); phase-1 positive control; the pre-registered gate is this pooled value >= 80 (passed); not a failure prediction]
+\VthreeDef{QB-LIFT-IMG-POOLED}{lo}{99.3}
+\VthreeDef{QB-LIFT-IMG-POOLED}{hi}{99.6}
+\VthreeDef{QB-LIFT-IMG-STRAT}{v}{96.4} % AUROC of the object-lift label (a tracked object >= 2 cm above its rest height), linear probe on the image features, within strata of equal task and call index; complementarity/results/04_controls/probe_auroc.csv row=image, kind=within (task, call) strata, columns auroc/lo95/hi95; unrounded 0.9638988641480786 [0.9562499385731785, 0.9704945664538372] [AUROC (0-1); phase-1 positive control, stratified value reported with the gate (not the gate; exploratory column 0 of probe_auroc.csv); population: calls of the 155 (task, call) strata with both classes]
+\VthreeDef{QB-LIFT-IMG-STRAT}{lo}{95.6}
+\VthreeDef{QB-LIFT-IMG-STRAT}{hi}{97.0}
+\VthreeDef{QB-LIFT-PROPLIN-STRAT}{v}{71.8} % AUROC of the object-lift label (a tracked object >= 2 cm above its rest height), linear probe on proprioception (call_state, 8 values), within strata of equal task and call index; complementarity/results/04_controls/probe_auroc.csv row=proprio, kind=within (task, call) strata, columns auroc/lo95/hi95; unrounded 0.7178956962694788 [0.6989304980609368, 0.7352523308526244] [AUROC (0-1); phase-1 positive control, stratified value reported with the gate (not the gate; exploratory column 0 of probe_auroc.csv); population: calls of the 155 (task, call) strata with both classes]
+\VthreeDef{QB-LIFT-PROPLIN-STRAT}{lo}{69.9}
+\VthreeDef{QB-LIFT-PROPLIN-STRAT}{hi}{73.5}
+\VthreeDef{QB-LIFT-PROPTC-STRAT}{v}{95.7} % AUROC of the object-lift label (a tracked object >= 2 cm above its rest height), non-linear probe (HistGradientBoosting) on proprioception + task id + call index, within strata of equal task and call index; complementarity/results/04_controls/probe_auroc.csv row=proprio_tc_hgb, kind=within (task, call) strata, columns auroc/lo95/hi95; unrounded 0.9573179025240612 [0.9479473898407803, 0.9651989974706839] [AUROC (0-1); exploratory, added after the independent review of the positive control (post hoc; exploratory column 1 of probe_auroc.csv); different classifier type than the image probe]
+\VthreeDef{QB-LIFT-PROPTC-STRAT}{lo}{94.8}
+\VthreeDef{QB-LIFT-PROPTC-STRAT}{hi}{96.5}
+\VthreeDef{QB-LIFT-IMGmPROPTC-STRAT}{v}{$+0.7$} % image probe minus non-linear proprioception probe, within strata, same resamples; complementarity/results/04_controls/probe_differences.csv row=image|strat - proprio_tc_hgb|strat, columns auroc/lo95/hi95; unrounded 0.006580961624017334 [0.0018180525632967043, 0.011727140894221779] [difference in AUROC (0-1); exploratory, added after the independent review of the positive control (post hoc; exploratory column 1 of probe_auroc.csv); different classifier type than the image probe]
+\VthreeDef{QB-LIFT-IMGmPROPTC-STRAT}{lo}{$+0.2$}
+\VthreeDef{QB-LIFT-IMGmPROPTC-STRAT}{hi}{$+1.2$}
+\VthreeDef{QB-LIFT-CM}{v}{2} % lift threshold in cm (complementarity/results/04_controls/label_summary.json definition.lift_m = 0.02 m) [count; phase-1 positive control, stratified value reported with the gate (not the gate]
+\VthreeDef{QB-LIFT-NSTRATA}{v}{250} % (task, call) strata (complementarity/results/04_controls/strata_info.json n_strata) [count; phase-1 positive control, stratified value reported with the gate (not the gate]
+\VthreeDef{QB-LIFT-NSTRATA-USED}{v}{155} % strata with both classes (complementarity/results/04_controls/strata_info.json n_strata_used) [count; phase-1 positive control, stratified value reported with the gate (not the gate]
+\VthreeDef{QB-LIFT-NCALLS-USED}{v}{43{,}704} % calls in the used strata (complementarity/results/04_controls/strata_info.json rows_in_used) [count; phase-1 positive control, stratified value reported with the gate (not the gate]
+\VthreeDef{QB-LIFT-NPOS-USED}{v}{22{,}720} % positive calls in the used strata (complementarity/results/04_controls/strata_info.json pos_in_used) [count; phase-1 positive control, stratified value reported with the gate (not the gate]
+\VthreeDef{QB-SEVEN-M1-C13}{v}{58.5} % same-scene AUROC of M1 (LSTM, mean of 3 seeds), c = 13 (130 steps); complementarity/results/03_rq3_vision/auroc_main.csv probe=lstm, group=M1, c=13, columns point/init_lo/init_hi; unrounded 0.5854341736694677 [0.5456731769890313, 0.6247902323580035] [AUROC (0-1); phase-1 level of an input group (pre-registered study; levels are secondary and get no reading of their own; only M7 - M6 at c = 13 is primary); mean of 3 training seeds]
+\VthreeDef{QB-SEVEN-M1-C13}{lo}{54.6}
+\VthreeDef{QB-SEVEN-M1-C13}{hi}{62.5}
+\VthreeDef{QB-SEVEN-M1-C13}{np}{1{,}190}
+\VthreeDef{QB-SEVEN-M1-C13}{ns}{188}
+\VthreeDef{QB-SEVEN-M1-C13}{nt}{10}
+\VthreeDef{QB-SEVEN-M1-C25}{v}{72.7} % same-scene AUROC of M1 (LSTM, mean of 3 seeds), c = 25 (250 steps); complementarity/results/03_rq3_vision/auroc_main.csv probe=lstm, group=M1, c=25, columns point/init_lo/init_hi; unrounded 0.727402862985685 [0.6852045673925122, 0.7694528877930518] [AUROC (0-1); phase-1 level of an input group (pre-registered study; levels are secondary and get no reading of their own; only M7 - M6 at c = 13 is primary); mean of 3 training seeds]
+\VthreeDef{QB-SEVEN-M1-C25}{lo}{68.5}
+\VthreeDef{QB-SEVEN-M1-C25}{hi}{76.9}
+\VthreeDef{QB-SEVEN-M1-C25}{np}{815}
+\VthreeDef{QB-SEVEN-M1-C25}{ns}{151}
+\VthreeDef{QB-SEVEN-M1-C25}{nt}{10}
+\VthreeDef{QB-SEVEN-M2-C13}{v}{56.8} % same-scene AUROC of M2 (LSTM, mean of 3 seeds), c = 13 (130 steps); complementarity/results/03_rq3_vision/auroc_main.csv probe=lstm, group=M2, c=13, columns point/init_lo/init_hi; unrounded 0.5679271708683473 [0.5302615150681582, 0.6052316561952702] [AUROC (0-1); phase-1 level of an input group (pre-registered study; levels are secondary and get no reading of their own; only M7 - M6 at c = 13 is primary); mean of 3 training seeds]
+\VthreeDef{QB-SEVEN-M2-C13}{lo}{53.0}
+\VthreeDef{QB-SEVEN-M2-C13}{hi}{60.5}
+\VthreeDef{QB-SEVEN-M2-C13}{np}{1{,}190}
+\VthreeDef{QB-SEVEN-M2-C13}{ns}{188}
+\VthreeDef{QB-SEVEN-M2-C13}{nt}{10}
+\VthreeDef{QB-SEVEN-M2-C25}{v}{68.7} % same-scene AUROC of M2 (LSTM, mean of 3 seeds), c = 25 (250 steps); complementarity/results/03_rq3_vision/auroc_main.csv probe=lstm, group=M2, c=25, columns point/init_lo/init_hi; unrounded 0.6871165644171779 [0.637137702054524, 0.7350064858490566] [AUROC (0-1); phase-1 level of an input group (pre-registered study; levels are secondary and get no reading of their own; only M7 - M6 at c = 13 is primary); mean of 3 training seeds]
+\VthreeDef{QB-SEVEN-M2-C25}{lo}{63.7}
+\VthreeDef{QB-SEVEN-M2-C25}{hi}{73.5}
+\VthreeDef{QB-SEVEN-M2-C25}{np}{815}
+\VthreeDef{QB-SEVEN-M2-C25}{ns}{151}
+\VthreeDef{QB-SEVEN-M2-C25}{nt}{10}
+\VthreeDef{QB-SEVEN-M3-C13}{v}{53.8} % same-scene AUROC of M3 (LSTM, mean of 3 seeds), c = 13 (130 steps); complementarity/results/03_rq3_vision/auroc_main.csv probe=lstm, group=M3, c=13, columns point/init_lo/init_hi; unrounded 0.538235294117647 [0.5064011028282971, 0.5697281926955179] [AUROC (0-1); phase-1 level of an input group (pre-registered study; levels are secondary and get no reading of their own; only M7 - M6 at c = 13 is primary); mean of 3 training seeds]
+\VthreeDef{QB-SEVEN-M3-C13}{lo}{50.6}
+\VthreeDef{QB-SEVEN-M3-C13}{hi}{57.0}
+\VthreeDef{QB-SEVEN-M3-C13}{np}{1{,}190}
+\VthreeDef{QB-SEVEN-M3-C13}{ns}{188}
+\VthreeDef{QB-SEVEN-M3-C13}{nt}{10}
+\VthreeDef{QB-SEVEN-M3-C25}{v}{66.2} % same-scene AUROC of M3 (LSTM, mean of 3 seeds), c = 25 (250 steps); complementarity/results/03_rq3_vision/auroc_main.csv probe=lstm, group=M3, c=25, columns point/init_lo/init_hi; unrounded 0.6623721881390594 [0.6140555578768506, 0.7072908210496331] [AUROC (0-1); phase-1 level of an input group (pre-registered study; levels are secondary and get no reading of their own; only M7 - M6 at c = 13 is primary); mean of 3 training seeds]
+\VthreeDef{QB-SEVEN-M3-C25}{lo}{61.4}
+\VthreeDef{QB-SEVEN-M3-C25}{hi}{70.7}
+\VthreeDef{QB-SEVEN-M3-C25}{np}{815}
+\VthreeDef{QB-SEVEN-M3-C25}{ns}{151}
+\VthreeDef{QB-SEVEN-M3-C25}{nt}{10}
+\VthreeDef{QB-SEVEN-M5-C13}{v}{55.9} % same-scene AUROC of M5 (LSTM, mean of 3 seeds), c = 13 (130 steps); complementarity/results/03_rq3_vision/auroc_main.csv probe=lstm, group=M5, c=13, columns point/init_lo/init_hi; unrounded 0.5592436974789916 [0.5217040002441177, 0.5966536150444618] [AUROC (0-1); phase-1 level of an input group (pre-registered study; levels are secondary and get no reading of their own; only M7 - M6 at c = 13 is primary); mean of 3 training seeds]
+\VthreeDef{QB-SEVEN-M5-C13}{lo}{52.2}
+\VthreeDef{QB-SEVEN-M5-C13}{hi}{59.7}
+\VthreeDef{QB-SEVEN-M5-C13}{np}{1{,}190}
+\VthreeDef{QB-SEVEN-M5-C13}{ns}{188}
+\VthreeDef{QB-SEVEN-M5-C13}{nt}{10}
+\VthreeDef{QB-SEVEN-M5-C25}{v}{67.3} % same-scene AUROC of M5 (LSTM, mean of 3 seeds), c = 25 (250 steps); complementarity/results/03_rq3_vision/auroc_main.csv probe=lstm, group=M5, c=25, columns point/init_lo/init_hi; unrounded 0.67280163599182 [0.624997537431048, 0.7166777643260696] [AUROC (0-1); phase-1 level of an input group (pre-registered study; levels are secondary and get no reading of their own; only M7 - M6 at c = 13 is primary); mean of 3 training seeds]
+\VthreeDef{QB-SEVEN-M5-C25}{lo}{62.5}
+\VthreeDef{QB-SEVEN-M5-C25}{hi}{71.7}
+\VthreeDef{QB-SEVEN-M5-C25}{np}{815}
+\VthreeDef{QB-SEVEN-M5-C25}{ns}{151}
+\VthreeDef{QB-SEVEN-M5-C25}{nt}{10}
+\VthreeDef{QB-SEVEN-NGROUPS}{v}{7} % input groups M1-M7 (complementarity/results/03_rq3_vision/auroc_main.csv, probe=lstm, distinct group) [count; phase-1 level of an input group (pre-registered study]
+\VthreeDef{QB-SEVEN-NSEEDS}{v}{3} % training seeds per LSTM level (complementarity/results/03_rq3_vision/auroc_main.csv n_seeds, equal in all LSTM rows) [count]
+\VthreeDef{QB-SWAP-C25-SWAPPED}{v}{54.6} % same-scene AUROC of M7 at c = 25 after the visual swap, mean over the 20 repeats; complementarity/results/03_rq3_vision/swap_main_lstm_M7_repeats.csv c=25, column auroc_swapped, mean; unrounded 0.5458588957055215 (original 0.6642126789366052, difference -0.11835378323108385 = N-G-swap-25) [AUROC (0-1); pre-registered secondary of phase 1 (auxiliary); the 20 repeats share models and pairs (not independent)]
+\VthreeDef{QB-SWAP-NREPEATS}{v}{20} % swap repeats (complementarity/results/03_rq3_vision/swap_main_lstm_M7.csv c=25, n_repeats) [count; pre-registered secondary of phase 1 (auxiliary); the 20 repeats share models and pairs (not independent)]
+\VthreeDef{QB-SWAP-C25-NDOWN}{v}{20} % repeats with a negative change at c = 25 (complementarity/results/03_rq3_vision/swap_main_lstm_M7.csv c=25, n_repeats_delta_below_0) [count; pre-registered secondary of phase 1 (auxiliary); the 20 repeats share models and pairs (not independent)]
+\VthreeDef{QB-PI05-NEPISODES}{v}{1{,}500} % pi0.5 rollouts: complementarity/results/08_second_policy/inventory.json episodes.n [count; descriptive count of the second-policy data (exploratory follow-up of the phase-2 addendum)]
+\VthreeDef{QB-PI05-NSCENES}{v}{500} % pi0.5 rollouts: complementarity/results/08_second_policy/inventory.json episodes.n_scenes [count; descriptive count of the second-policy data (exploratory follow-up of the phase-2 addendum)]
+\VthreeDef{QB-PI05-NREP}{v}{3} % pi0.5 rollouts: complementarity/results/08_second_policy/inventory.json episodes.replicates_per_scene (one key) [count; descriptive count of the second-policy data (exploratory follow-up of the phase-2 addendum)]
+\VthreeDef{QB-PI05-NTASKS}{v}{10} % pi0.5 rollouts: complementarity/results/08_second_policy/inventory.json episodes.n_tasks [count; descriptive count of the second-policy data (exploratory follow-up of the phase-2 addendum)]
+\VthreeDef{QB-PI05-REPLAN}{v}{5} % pi0.5 rollouts: complementarity/results/08_second_policy/inventory.json per_episode_checks.replan (environment steps per policy call) [count; descriptive count of the second-policy data (exploratory follow-up of the phase-2 addendum)]
+\VthreeDef{QB-GF-TRUE-NFITS}{v}{180} % true-label fits (complementarity/results/gated_fusion/fits.csv labels=true, rows) [count; exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); training description only, no reading]
+\VthreeDef{QB-GF-TRUE-NSTOPPED}{v}{180} % true-label fits stopped early by the patience rule (epochs_run = best_epoch + 1 + 10 < 100; complementarity/results/gated_fusion/fits.csv) [count; exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); training description only, no reading]
+\VthreeDef{QB-GF-TRUE-EPRUN-MAX}{v}{51} % largest epochs_run over the true-label fits (complementarity/results/gated_fusion/fits.csv; limit 100) [count; exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); training description only, no reading]
+\VthreeDef{QB-GF-SEL-N}{v}{45} % selected true-label models (complementarity/results/gated_fusion/selected.csv labels=true, rows) [count; exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); training description only, no reading]
+\VthreeDef{QB-GF-SEL-GF4-BESTEP1-MED}{v}{8} % median best epoch counted from 1 (best_epoch + 1) over the 15 selected true-label models of GF4 (complementarity/results/gated_fusion/selected.csv); unrounded 8 [count; exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); training description only, no reading]
+\VthreeDef{QB-GF-SEL-GF4-EPRUN-MED}{v}{18} % median epochs run (epochs_run) over the 15 selected true-label models of GF4 (complementarity/results/gated_fusion/selected.csv); unrounded 18 [count; exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); training description only, no reading]
+\VthreeDef{QB-GF-TRUE-GF4-BESTEP1-MED}{v}{11} % median best epoch counted from 1 (best_epoch + 1) over the 60 true-label fits of GF4 (complementarity/results/gated_fusion/fits.csv); unrounded 11.0 [count; exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); training description only, no reading]
+\VthreeDef{QB-GF-TRUE-GF4-EPRUN-MED}{v}{21} % median epochs run (epochs_run) over the 60 true-label fits of GF4 (complementarity/results/gated_fusion/fits.csv); unrounded 21.0 [count; exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); training description only, no reading]
+\VthreeDef{QB-GF-SEL-GF6-BESTEP1-MED}{v}{2} % median best epoch counted from 1 (best_epoch + 1) over the 15 selected true-label models of GF6 (complementarity/results/gated_fusion/selected.csv); unrounded 2 [count; exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); training description only, no reading]
+\VthreeDef{QB-GF-SEL-GF6-EPRUN-MED}{v}{12} % median epochs run (epochs_run) over the 15 selected true-label models of GF6 (complementarity/results/gated_fusion/selected.csv); unrounded 12 [count; exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); training description only, no reading]
+\VthreeDef{QB-GF-TRUE-GF6-BESTEP1-MED}{v}{2} % median best epoch counted from 1 (best_epoch + 1) over the 60 true-label fits of GF6 (complementarity/results/gated_fusion/fits.csv); unrounded 2.0 [count; exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); training description only, no reading]
+\VthreeDef{QB-GF-TRUE-GF6-EPRUN-MED}{v}{12} % median epochs run (epochs_run) over the 60 true-label fits of GF6 (complementarity/results/gated_fusion/fits.csv); unrounded 12.0 [count; exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); training description only, no reading]
+\VthreeDef{QB-GF-SEL-GF7-BESTEP1-MED}{v}{3} % median best epoch counted from 1 (best_epoch + 1) over the 15 selected true-label models of GF7 (complementarity/results/gated_fusion/selected.csv); unrounded 3 [count; exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); training description only, no reading]
+\VthreeDef{QB-GF-SEL-GF7-EPRUN-MED}{v}{13} % median epochs run (epochs_run) over the 15 selected true-label models of GF7 (complementarity/results/gated_fusion/selected.csv); unrounded 13 [count; exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); training description only, no reading]
+\VthreeDef{QB-GF-TRUE-GF7-BESTEP1-MED}{v}{2} % median best epoch counted from 1 (best_epoch + 1) over the 60 true-label fits of GF7 (complementarity/results/gated_fusion/fits.csv); unrounded 2.0 [count; exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); training description only, no reading]
+\VthreeDef{QB-GF-TRUE-GF7-EPRUN-MED}{v}{12} % median epochs run (epochs_run) over the 60 true-label fits of GF7 (complementarity/results/gated_fusion/fits.csv); unrounded 12.0 [count; exploratory supplement added after the freeze (PLAN_GATED_FUSION.md, run gf25_v1); training description only, no reading]
+\endinput
