@@ -8,8 +8,11 @@
 # Target:  complementarity/results/gf_learning_v1/                        (tracked; commit it with tools/sync.sh)
 # Same include rules as fetch_gf.sh (text tables, compressed tables, json, figures), size limit 25 MB per file,
 # including superseded_* subfolders of a repeated evaluation. oof_scores_perm_reps.csv.gz always stays on the server.
-# Nothing is deleted on either side. Files of these types above 25 MB are listed, and the script exits 1 when a file
+# Nothing is deleted on the server. Files of these types above 25 MB are listed, and the script exits 1 when a file
 # that a completed evaluation always writes is absent after the copy.
+# history.csv.gz and oof_scores.csv.gz are above the 3 MB commit limit: at the end the script cuts them into parts
+# (tools/gf_learning_bigfiles.sh split), checks the parts against manifest.json (verify) and deletes the whole copies, so
+# the working tree keeps only the parts; "bash complementarity/tools/gf_learning_bigfiles.sh join" recreates them.
 set -euo pipefail
 REPO=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)
 # shellcheck disable=SC1090
@@ -48,3 +51,7 @@ for f in eval_log.txt plan.json precheck.json unit_tests.json splits.csv timing.
 done
 [ "$fail" -eq 0 ] || { echo "fetch_gf_learning: incomplete copy (see above)" >&2; exit 1; }
 echo "fetch_gf_learning: all expected files present"
+bash "$REPO/complementarity/tools/gf_learning_bigfiles.sh" split
+bash "$REPO/complementarity/tools/gf_learning_bigfiles.sh" verify
+rm -f "$DST/history.csv.gz" "$DST/oof_scores.csv.gz"
+echo "fetch_gf_learning: history.csv.gz and oof_scores.csv.gz kept as parts only (join with gf_learning_bigfiles.sh)"
