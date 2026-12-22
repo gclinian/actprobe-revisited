@@ -37,6 +37,13 @@ Modes
   --run R --allow-incomplete  only when K1 or K2 cannot be completed (refused when both are complete). Arms with all 60
                               fits are evaluated; a judged contrast whose permutation-0 arms are missing is "not judged"
                               (note "control not complete"); the first line of tables_zh.md gives the missing counts.
+  --run R --tables-only --reason <text>
+                              NOT an evaluation and not counted by the single-evaluation guard: needs a completed formal
+                              evaluation in the output directory; rebuilds the arguments of tables_zh() from metrics.csv,
+                              contrasts.csv, perm_replicates.csv, training_summary.csv and checks.json (no fit file, no
+                              score file), moves the old tables_zh.md unchanged into superseded_tables/ (refused when a
+                              copy is there), writes the new tables_zh.md and tables_fix.json; no other file is touched
+                              (eval_log.txt gets no line).
   --selftest                  synthetic run in $COMP_WORK/gated_fusion/gf_learning_selftest/ (fit files in the shared
                               format with ARTIFICIAL scores) checked against planted values and a second implementation;
                               writes $COMP_WORK/out/gf_learning/gf_learning_selftest/eval_selftest.json.
@@ -1879,10 +1886,14 @@ def tables_zh(metrics, con, reps, tsum, mode, included, excluded, missing, refs_
     L += ["", "置換第 0 組之下的同一批比較（對照）：", "", "| 代號 | 差值 [95% 區間] |", "|---|---|"]
     for r in con[con.role == "control"].itertuples():
         L.append(f"| {r.id} | {val(r)} |")
+    # tables 3 and 4 show true-label rows only: the permutation-0 control rows share the ids of the judged rows, so the
+    # lookup is restricted to labels == "true" (where every id is unique)
+    con_true = con[con.labels == "true"]
+    assert not con_true.id.duplicated().any(), "duplicate true-label contrast ids"
     L += ["", "## 表 3　實驗 B：訓練資料量（子集 1；100% 為實驗 A 的同一批訓練）", ""]
     for rule, pre in (("A100", "B"), ("A10", "B10"), ("U700", "BU"), ("ARANK", "BRK")):
         L += [f"規則 {rule}：", "", "| 比例 | 訓練場景數 | GF4 | GF7 | GF7 − GF4 |", "|---|---|---|---|---|"]
-        cm = {r.id: r for r in con.itertuples()}
+        cm = {r.id: r for r in con_true.itertuples()}
         for p in FRACTIONS:
             dd = cm.get(f"{pre}-D{p}")
             L.append(f"| {p}% | {SCENES_PER_TASK[p] * 10} | {cell(a('true', 'GF4', p, rule))} | "
@@ -1890,7 +1901,7 @@ def tables_zh(metrics, con, reps, tsum, mode, included, excluded, missing, refs_
         dd = cm.get(f"{pre}-DD")
         L += ["", f"{pre}-DD（100% 的差值 − 25% 的差值）：{val(dd) if dd is not None else '未完成'}", ""]
     if "K3" in included:
-        cm = {r.id: r for r in con.itertuples()}
+        cm = {r.id: r for r in con_true.itertuples()}
         L += ["## 表 4　另外兩組子集與三組平均（規則 A100，僅描述）", "",
               "| 比例 | 子集 | GF4 | GF7 | GF7 − GF4 |", "|---|---|---|---|---|"]
         for p in (25, 50, 75):
@@ -1943,6 +1954,170 @@ def tables_zh(metrics, con, reps, tsum, mode, included, excluded, missing, refs_
           "數字照樣列出。「暫不判定」的量不配效果動詞。五組置換完成時，若兩組以上不符合某項比較的條件，該比較加註「對照不穩定」，"
           "判讀不因此改變。沒有多重比較校正；兩個實驗都是探索性的。", ""]
     return "\n".join(L)
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# --tables-only: rewrite tables_zh.md from the small files of a completed formal evaluation (not an evaluation)
+SUPERSEDED_TABLES = "superseded_tables"
+TABLES_ONLY_CSV = ("metrics.csv", "contrasts.csv", "perm_replicates.csv", "training_summary.csv")
+REP_COLS = ("kind", "perm_rep", "id", "arm_id", "contrast", "rule", "estimate", "ci_lo", "ci_hi", "level_ok", "diff_ok")
+
+
+def last_evaluation(odir: Path) -> dict | None:
+    """Fields of the last eval_log.txt line whose outcome is 'gate passed' or 'completed' (None without such a line)."""
+    p = odir / "eval_log.txt"
+    if not p.exists():
+        return None
+    last = None
+    for ln in p.read_text().splitlines():
+        f = dict(x.split("=", 1) for x in ln.split(" | ")[1:] if "=" in x)
+        oc = f.get("outcome", "")
+        if oc.startswith("completed") or oc.startswith("gate passed"):
+            last = f
+    return last
+
+
+def tables_inputs(odir: Path) -> dict:
+    """The arguments of tables_zh() rebuilt from files a completed evaluation wrote; no fit file and no score file.
+    metrics.csv -> metrics (floats read round-trip; only arm_id, estimate, ci_lo, ci_hi are used); contrasts.csv and
+    perm_replicates.csv -> con and reps with every cell kept as its csv text (True / False / blank are the strings
+    that tables_zh() prints like the in-memory values; numbers go through fnum); training_summary.csv -> tsum (quantile
+    and share columns as floats); checks.json -> mode, batches included / excluded, the missing counts of the
+    completeness gate per batch, and refs_ok = both reference checks passed."""
+    chk = json.loads((odir / "checks.json").read_text())
+    metrics = pd.read_csv(odir / "metrics.csv", float_precision="round_trip", dtype={"labels": str, "arm_id": str})
+    con = pd.read_csv(odir / "contrasts.csv", dtype=str, keep_default_na=False)
+    rp = odir / "perm_replicates.csv"
+    reps = pd.read_csv(rp, dtype=str, keep_default_na=False) if rp.exists() else pd.DataFrame(columns=list(REP_COLS))
+    tsum = pd.read_csv(odir / "training_summary.csv", float_precision="round_trip",
+                       dtype={"labels": str, "group": str})
+    for c_ in tsum.columns:
+        if c_.endswith(("_q1", "_median", "_q3")) or c_.startswith("share_"):
+            tsum[c_] = tsum[c_].astype(float)
+    b = chk["batches"]
+    missing = {k: chk["completeness_gate"]["files"]["batches"][k]["missing"] for k in BATCH_NAMES}
+    refs_ok = bool(chk["reference_gf25_v1"]["passed"] and chk["reference_phase1"]["passed"])
+    return dict(metrics=metrics, con=con, reps=reps, tsum=tsum, mode=chk["mode"], included=b["included"],
+                excluded=b["excluded"], missing=missing, refs_ok=refs_ok)
+
+
+def delta_cells_check(text: str, con: pd.DataFrame) -> dict:
+    """Every GF7 - GF4 cell and every difference-of-differences line of tables 3 and 4 of a tables_zh.md text against
+    the once-rounded true-label row of contrasts.csv (same number format as the table)."""
+    ct = {r.id: r for r in con[con.labels == "true"].itertuples()}
+
+    def want(cid):
+        r = ct.get(cid)
+        if r is None:
+            return "未完成"
+        return f"{pts(r.estimate)} {ci_txt(r.ci_lo, r.ci_hi)}" if math.isfinite(fnum(r.estimate)) else "缺資料"
+
+    pre_of = {"A100": "B", "A10": "B10", "U700": "BU", "ARANK": "BRK"}
+    sec, pre, n_checked, bad = None, None, 0, []
+    for n, ln in enumerate(text.splitlines(), 1):
+        if ln.startswith("## "):
+            sec = 3 if ln.startswith("## 表 3") else 4 if ln.startswith("## 表 4") else None
+            continue
+        cells = [x.strip() for x in ln.strip().strip("|").split("|")] if ln.startswith("|") else []
+        cid = got = None
+        if sec == 3:
+            m = re.fullmatch(r"規則 (\S+)：", ln)
+            if m:
+                pre = pre_of[m[1]]
+                continue
+            m = re.fullmatch(r"(\S+)-DD（100% 的差值 − 25% 的差值）：(.*)", ln)
+            if m:
+                cid, got = (f"{m[1]}-DD" if m[1] == pre else f"?{m[1]}"), m[2]
+            elif len(cells) == 5 and re.fullmatch(r"\d+%", cells[0]):
+                cid, got = f"{pre}-D{cells[0][:-1]}", cells[4]
+        elif sec == 4:
+            m = re.fullmatch(r"B-DD（子集 (\S+)）：(.*)", ln)
+            if m:
+                cid, got = "B-DD-" + ("pool" if m[1] == "pool" else f"u{m[1]}"), m[2]
+            elif len(cells) == 5 and re.fullmatch(r"\d+%", cells[0]):
+                u = cells[1]
+                cid, got = f"B-D{cells[0][:-1]}" + ("" if u == "1" else "-pool" if u == "三組平均" else f"-u{u}"), cells[4]
+        if cid is None:
+            continue
+        n_checked += 1
+        if got != want(cid):
+            bad.append(dict(line=n, id=cid, table=got, true_label=want(cid)))
+    return dict(n_checked=n_checked, mismatches=bad, passed=n_checked > 0 and not bad)
+
+
+def _private_hits(text: str) -> bool:
+    needles = [v for v in (os.environ.get(k) for k in ("COMP_WORK", "COMP_REPO", "ACTPROBE_AUDIT_ROOT", "HOME"))
+               if v and len(v) > 1]
+    return (any(x in text for x in needles) or "/home/" in text
+            or any(re.search(rf"\b{re.escape(w)}\b", text) for w in private_words()))
+
+
+def tables_only(run: str, argv: list, reason: str, odir: Path | None = None) -> dict:
+    """Rewrite tables_zh.md with the current tables_zh() from the small files of a COMPLETED FORMAL evaluation. Not an
+    evaluation: no fit file, no score file, no eval_log.txt line. The old tables_zh.md is moved unchanged into
+    superseded_tables/ (refused when a copy is already there); tables_fix.json records the change. Every other file of
+    the output directory keeps its bytes."""
+    import difflib
+    odir = Path(odir) if odir else out_dir_of(run)
+    if not reason or not str(reason).strip():
+        raise Refused("--tables-only needs --reason")
+    last = last_evaluation(odir)
+    if last is None or last.get("mode") != "formal" or not last.get("outcome", "").startswith("completed"):
+        raise Refused("--tables-only needs a completed formal evaluation in the output directory (eval_log.txt: the "
+                      "last evaluation line is not a completed formal one)")
+    need = ("manifest.json", "checks.json", "metrics.csv", "contrasts.csv", "training_summary.csv", "tables_zh.md")
+    miss = [n for n in need if not (odir / n).exists()]
+    if miss:
+        raise Refused(f"--tables-only: files of the evaluation missing: {miss}")
+    sup = odir / SUPERSEDED_TABLES
+    if (sup / "tables_zh.md").exists() or (odir / "tables_fix.json").exists():
+        raise Refused(f"{SUPERSEDED_TABLES}/tables_zh.md or tables_fix.json exists already; an earlier superseded copy "
+                      "is not overwritten")
+    man = json.loads((odir / "manifest.json").read_text())
+    old_text = (odir / "tables_zh.md").read_text()
+    old_sha = hashlib.sha256((odir / "tables_zh.md").read_bytes()).hexdigest()
+    if man.get("mode") != "formal" or man.get("files", {}).get("tables_zh.md") != old_sha:
+        raise Refused("tables_zh.md is not the file the formal evaluation recorded in manifest.json")
+    inp = tables_inputs(odir)
+    if inp["mode"] != "formal":
+        raise Refused("checks.json is not from a formal evaluation")
+    new_text = tables_zh(**inp)
+    if _private_hits(new_text) or _private_hits(str(reason)):
+        raise RuntimeError("private identifier in the new tables_zh.md or in the reason")
+    dc = delta_cells_check(new_text, inp["con"])
+    if not dc["passed"]:
+        raise RuntimeError(f"new tables_zh.md: a Delta cell differs from its true-label row: {dc['mismatches'][:3]}")
+    ol, nl = old_text.splitlines(), new_text.splitlines()
+    changes = []
+    for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(a=ol, b=nl, autojunk=False).get_opcodes():
+        if tag != "equal":
+            changes.append(dict(op=tag, old_lines=[i1 + 1, i2], new_lines=[j1 + 1, j2], old=ol[i1:i2], new=nl[j1:j2]))
+    inputs = {n: hashlib.sha256((odir / n).read_bytes()).hexdigest()
+              for n in ("eval_log.txt", "manifest.json", "checks.json") + TABLES_ONLY_CSV if (odir / n).exists()}
+    sup.mkdir(exist_ok=True)
+    shutil.move(str(odir / "tables_zh.md"), str(sup / "tables_zh.md"))
+    (odir / "tables_zh.md").write_text(new_text)
+    new_sha = hashlib.sha256((odir / "tables_zh.md").read_bytes()).hexdigest()
+    rec = dict(item="tables_zh.md rewritten from the files of the completed formal evaluation (--tables-only)",
+               status=STATUS, run=run, mode="tables-only", time=taipei_now(), reason=sanitize(reason),
+               args=sanitize(" ".join(argv)),
+               note="not an evaluation: no fit file and no score file opened, no eval_log.txt line written; only "
+                    "tables_zh.md was replaced (the old file is in superseded_tables/), every other file keeps its "
+                    "bytes",
+               old=dict(file=f"{SUPERSEDED_TABLES}/tables_zh.md", sha256=old_sha,
+                        written_by=dict(script="complementarity/scripts/gf_learning_eval.py",
+                                        sha256=man.get("evaluation_code_sha256"), commit=man.get("evaluation_commit"),
+                                        at=man.get("evaluated_at"))),
+               new=dict(file="tables_zh.md", sha256=new_sha,
+                        written_by=dict(script="complementarity/scripts/gf_learning_eval.py",
+                                        sha256=sha256(Path(__file__)), commit=git_head(),
+                                        code_clean=git_file_clean("complementarity/scripts/gf_learning_eval.py"))),
+               inputs_sha256=inputs, n_changed_lines=sum(max(c_["old_lines"][1] - c_["old_lines"][0] + 1,
+                                                             c_["new_lines"][1] - c_["new_lines"][0] + 1)
+                                                         for c_ in changes),
+               changed_lines=changes, delta_cells_true_label=dc)
+    (odir / "tables_fix.json").write_text(json.dumps(rec, indent=1, ensure_ascii=False, default=_json_default))
+    return rec
 
 
 # ----------------------------------------------------------------------------------------------------------------
@@ -3149,6 +3324,93 @@ def _selftest_body(tests: dict) -> None:
     rec("synthetic_run_restored_after_incomplete", sorted(p.stem for p in fdir.glob("*.npz")) == sorted(
         i for b in BATCH_NAMES for i in expected_ids(b)) and not list(hold.iterdir()))
 
+    # tables_zh.md, tables 3 and 4 (fault found after the formal evaluation, plan section 13): (i) every GF7 - GF4 cell
+    # and every difference-of-differences line equals the once-rounded TRUE-LABEL row of contrasts.csv; the old lookup
+    # by id alone (permutation-0 control rows share the ids of the judged rows; emulated here by giving the true rows of
+    # those ids the control row's values, which is what the old dict returned) must fail the same check
+    inp = tables_inputs(o_main)
+    dc = delta_cells_check((o_main / "tables_zh.md").read_text(), inp["con"])
+    c_old = inp["con"].copy()
+    ctl_ = c_old[c_old.labels == "perm0"].set_index("id")
+    for ix in c_old.index[(c_old.labels == "true") & c_old.id.isin(ctl_.index)]:
+        for x in ("estimate", "ci_lo", "ci_hi"):
+            c_old.at[ix, x] = ctl_.at[c_old.at[ix, "id"], x]
+    dc_old = delta_cells_check(tables_zh(**dict(inp, con=c_old)), inp["con"])
+    rec("tables_delta_cells_true_label", dc["passed"] and dc["n_checked"] == 35 and not dc_old["passed"]
+        and {x["id"] for x in dc_old["mismatches"]} <= {"B-D25", "B-D100", "B-DD"},
+        n_checked=dc["n_checked"], mismatches=dc["mismatches"][:3], old_index_mismatches=dc_old["mismatches"])
+    # (ii) --tables-only on a copy of the formal outputs, with the fits directory absent and np.load / pd.read_csv
+    # watched: byte-identical tables_zh.md to the full evaluation's, no other file changed, old file moved unchanged,
+    # a second call refused, eval_log.txt and the guard decision unchanged; refused without a completed formal run
+    o_t = obase / "tables_only"
+    if o_t.exists():
+        shutil.rmtree(o_t)
+    shutil.copytree(o_main, o_t, ignore=shutil.ignore_patterns("superseded_*"))
+
+    def listing(o):
+        return {p.relative_to(o).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+                for p in o.rglob("*") if p.is_file()}
+    before = listing(o_t)
+    modes_before = evaluated_modes(o_t)
+    away = base / "fits_away"
+    loads, csvs, err_t = [], [], ""
+    orig_load, orig_csv = np.load, pd.read_csv
+
+    def spy_load(*a__, **k__):
+        loads.append(str(a__[0]) if a__ else "?")
+        return orig_load(*a__, **k__)
+
+    def spy_csv(*a__, **k__):
+        csvs.append(Path(a__[0]).name if a__ else "?")
+        return orig_csv(*a__, **k__)
+    (base / "fits").rename(away)
+    np.load, pd.read_csv = spy_load, spy_csv
+    try:
+        tables_only(SELFTEST_RUN, ["--tables-only", "--reason", "selftest"], "selftest: tables-only check", odir=o_t)
+    except Exception as e:     # noqa: BLE001
+        err_t = sanitize(f"{type(e).__name__}: {e}")[:300]
+    finally:
+        np.load, pd.read_csv = orig_load, orig_csv
+        away.rename(base / "fits")
+    after = listing(o_t)
+    fixj = json.loads((o_t / "tables_fix.json").read_text()) if (o_t / "tables_fix.json").exists() else {}
+    try:
+        tables_only(SELFTEST_RUN, ["--tables-only"], "second call", odir=o_t)
+        second_refused = False
+    except Refused:
+        second_refused = True
+    after2 = listing(o_t)
+    code_g, _ = run_eval(o_t)
+    ok_t = (not err_t and not loads and set(csvs) <= set(TABLES_ONLY_CSV)
+            and (o_t / "tables_zh.md").read_bytes() == (o_main / "tables_zh.md").read_bytes()
+            and all(after.get(k) == v for k, v in before.items() if k != "tables_zh.md")
+            and set(after) - set(before) == {f"{SUPERSEDED_TABLES}/tables_zh.md", "tables_fix.json"}
+            and after[f"{SUPERSEDED_TABLES}/tables_zh.md"] == before["tables_zh.md"]
+            and fixj.get("n_changed_lines") == 0 and fixj.get("old", {}).get("sha256") == before["tables_zh.md"]
+            and fixj.get("delta_cells_true_label", {}).get("passed") is True
+            and second_refused and after2 == after and evaluated_modes(o_t) == modes_before
+            and code_g == EXIT_REFUSED and (base / "fits").is_dir())
+    rec("tables_only_mode", ok_t, error=err_t, np_load_calls=len(loads), csv_read=sorted(set(csvs)),
+        changed=sorted(k for k in before if after.get(k) != before[k]), added=sorted(set(after) - set(before)),
+        second_refused=second_refused, guard_exit=code_g)
+    # refused without a completed formal evaluation: only the gate line in eval_log.txt; and the incomplete run
+    o_n = obase / "tables_only_no_formal"
+    if o_n.exists():
+        shutil.rmtree(o_n)
+    shutil.copytree(o_main, o_n, ignore=shutil.ignore_patterns("superseded_*"))
+    gl = [x for x in (o_n / "eval_log.txt").read_text().splitlines() if GATE_PASSED in x][:1]
+    (o_n / "eval_log.txt").write_text("\n".join(gl) + "\n")
+    bn = listing(o_n)
+    refused_n = []
+    for o in (o_n, o_i):
+        try:
+            tables_only(SELFTEST_RUN, ["--tables-only"], "selftest: must be refused", odir=o)
+            refused_n.append(False)
+        except Refused:
+            refused_n.append(True)
+    rec("tables_only_needs_completed_formal", all(refused_n) and len(gl) == 1 and listing(o_n) == bn
+        and not (o_i / SUPERSEDED_TABLES).exists(), refused=refused_n)
+
     # no private identifier in the outputs
     outs = [o_main, o_i] + [p for p in obase.iterdir() if p.is_dir() and p.name.startswith("batch_")]
     rec("privacy_scan_outputs", all(privacy_scan(o)["passed"] for o in outs), n_dirs=len(outs))
@@ -3162,7 +3424,9 @@ def main():
     g.add_argument("--formal", action="store_true")
     g.add_argument("--allow-incomplete", action="store_true")
     g.add_argument("--selftest", action="store_true")
+    g.add_argument("--tables-only", action="store_true")
     ap.add_argument("--rerun-reason", default=None)
+    ap.add_argument("--reason", default=None, help="with --tables-only: why tables_zh.md is rewritten")
     a_ = ap.parse_args()
     argv = sys.argv[1:]
     if a_.selftest:
@@ -3175,6 +3439,21 @@ def main():
         ap.error("the self-test run is evaluated only by --selftest")
     if a_.run != RUN_FORMAL:
         ap.error(f"only {RUN_FORMAL} is evaluated (the smoke run is never evaluated)")
+    if a_.tables_only:
+        if a_.rerun_reason:
+            ap.error("--tables-only takes --reason, not --rerun-reason")
+        if not a_.reason:
+            ap.error("--tables-only needs --reason")
+        try:
+            r = tables_only(a_.run, argv, a_.reason)
+        except Refused as e:
+            print(f"REFUSED: {e}", file=sys.stderr)
+            sys.exit(EXIT_REFUSED)
+        print(f"tables-only: tables_zh.md rewritten ({r['n_changed_lines']} changed line(s)); old file in "
+              f"{SUPERSEDED_TABLES}/; record tables_fix.json; Delta cells checked {r['delta_cells_true_label']['n_checked']}")
+        return
+    if a_.reason:
+        ap.error("--reason is used only with --tables-only")
     mode = "formal" if a_.formal else "incomplete"
     try:
         res = evaluate(a_.run, mode, argv, a_.rerun_reason)
