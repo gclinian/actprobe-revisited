@@ -7,7 +7,9 @@
 
 Gated Fusion 補充實驗（12/21 起，凍結後追加的探索性補充）：計畫 [`../plan/PLAN_GATED_FUSION.md`](../plan/PLAN_GATED_FUSION.md)。
 
-最後更新：2026-12-21 23:21
+訓練輪次與資料量的補充實驗、四題報告與 A0 海報（12/22 起，追加的探索性訓練診斷）：計畫 [`../plan/PLAN_GF_LEARNING.md`](../plan/PLAN_GF_LEARNING.md)。
+
+最後更新：2026-12-22 13:59
 
 | 編號 | 工作 | 狀態 | 結果文件 |
 |---|---|---|---|
@@ -53,6 +55,13 @@ Gated Fusion 補充實驗（12/21 起，凍結後追加的探索性補充）：�
 | G1 | 訓練端與評估端程式、單元測試、開工前檢查、試跑、兩邊的獨立程式查核 | 完成。兩邊第一輪都未通過（訓練端：測試 2b 的缺口；評估端：備援模式的判讀），修正後第二輪通過 | [`gf_code_train.md`](../experiments/05_audit/gf_code_train.md)、[`gf_code_eval.md`](../experiments/05_audit/gf_code_eval.md) |
 | G2 | 正式訓練 `gf25_v1`（GF4、GF6、GF7；5 折 × 3 seeds × 4 格 × true、perm、bern） | 完成：540 / 540 次，server D 的 RTX 4090，同一份程式（`fc11153`），沒有重啟、沒有錯誤 | `complementarity/results/gated_fusion/fits.csv` |
 | G3 | 單次正式評估與結果文件 | 評估完成（12/21 22:51，只執行一次）。負對照（perm）在 C1、C2、C3 都成立；C1 GF7 − GF6 = 4.8 [0.4, 8.7]，高於；C2 GF7 − GF4 = -3.3 [-7.3, 0.6]，無法區分；C3 GF6 − GF4 = -8.0 [-12.0, -3.9]，低於；D1–D5 僅描述。凍結後追加的探索性補充，先前的數字與結論不變。結果的獨立重算通過（[`gf_results.md`](../experiments/05_audit/gf_results.md)，0 個 major、0 個 minor）；結果文字、報告附錄 L 與海報一句的查核通過（[`gf_final.md`](../experiments/05_audit/gf_final.md)，0 個 major、5 個 minor，已處理）。報告與海報已更新（`2040bdf`，早於結果查核三分鐘提交，見計畫第 11 節） | [`summary_zh.md`](../../complementarity/results/gated_fusion/summary_zh.md)、[`13_gated_fusion/README.md`](../experiments/13_gated_fusion/README.md) |
+| L0 | 訓練輪次（A）與資料量（B）補充實驗、四題報告、A0 海報：計畫與規則寫定 | 完成（12/22 13:46，早於任何程式與數字；`6e9746a`） | [`PLAN_GF_LEARNING.md`](../plan/PLAN_GF_LEARNING.md) |
+| L1 | A、B 的訓練端與評估端程式、測試、試跑、兩邊的獨立查核 | 進行中 | |
+| L2 | 正式訓練 `gf_learning_v1`（K1 540、K2 240 必做；K3 720、K4 960 有餘裕時做；每次 100 輪） | 尚未開始（等訓練端通過查核） | |
+| L3 | 單次正式評估、獨立重算、結果文件與圖 | 尚未開始 | |
+| L4 | 整理稿數字清單、英文報告依四個研究問題改寫（草稿 `main_rq4.tex`） | 進行中 | |
+| L5 | 海報重做：內容檔、LaTeX 版；PowerPoint 版 | LaTeX 版進行中；PowerPoint 版暫緩（本機沒有 LibreOffice 與 python-pptx，安裝被自動檢查擋下，等使用者決定） | |
+| L6 | 繁中整理稿更新版、換稿、總查核、`HANDOFF_STATUS.md` | 尚未開始 | |
 
 ## 紀錄
 
@@ -311,3 +320,6 @@ Gated Fusion 補充實驗（12/21 起，凍結後追加的探索性補充）：�
   - 報告：正文 E2 那一句後面加上括號指向附錄 L（正文仍到第 7 頁）；附錄的導覽段與附錄 J 各加一句指向附錄 L。38 頁，0 個 overfull、0 個未定義的參照，三支數字檢查都通過。
   - 摘要在可貼進 RQ4 的段落後面附上一句可選的說明。
   - 留給組員：是否採用可貼進 RQ4 的段落；人工核對（[`13_gated_fusion/README.md`](../experiments/13_gated_fusion/README.md) 第 10 節）；交件後是否刪除 server 上本實驗的模型檔與測試用的合成檔（共約 2.4 GB）。
+- 2026-12-22 13:59：**新一回合開始：訓練輪次與資料量的補充實驗、報告依四個研究問題改寫、A0 海報重做**（組內 12/22 的交接檔）。計畫 [`PLAN_GF_LEARNING.md`](../plan/PLAN_GF_LEARNING.md) 在 13:46 寫定並 commit（`6e9746a`），早於本回合任何程式與數字；作者的整理稿 [`../研究報告整理.md`](../研究報告整理.md) 原樣放入；`6242152` 的報告與海報 PDF 封存在 `docs/archive/`。
+  - 實驗與文件兩條線同時進行；目前都沒有任何新數字。
+  - PowerPoint 版海報暫緩：需要的工具（LibreOffice、python-pptx）本機沒有，安裝被自動檢查擋下，等使用者決定。

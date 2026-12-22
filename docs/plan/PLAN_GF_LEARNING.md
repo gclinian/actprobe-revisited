@@ -191,3 +191,8 @@ GPU 訓練期間同時進行第 8 步中不需要新數字的部分。
 ## 13. 執行紀錄
 
 （依時間附加。）
+
+- 2026-12-22 13:41：盤點。git 乾淨，`main` = `origin/main` = `6242152`。GPU：server A 的 RTX 5090、server B 的第二張 RTX 3090、server D 的 RTX 4090 都空閒；server C 的 RTX 4090 有別人的工作；被排除的那一張不用。server 上 `gf25_v1` 的 1,080 個檔案都在。本機有 tectonic、poppler；沒有 LibreOffice、python-pptx、numpy、matplotlib（數值與出圖在 server 上做）。`gf25_v1` 的摘要顯示每次訓練約十幾秒，所以本回合的運算量不是瓶頸。
+- 2026-12-22 13:46：本文件寫定並 commit（`6e9746a`），同時放入作者整理稿、它引用的圖，並封存 `6242152` 的報告與海報 PDF。
+- 2026-12-22 13:59：兩條工作流程同時進行。(1) 實驗：訓練端與評估端的程式分頭實作、各自獨立查核，訓練端通過後才啟動正式訓練。(2) 文件：整理稿的數字清單（分兩半）、英文報告草稿 `main_rq4.tex`、海報的內容檔與 LaTeX 版，各有獨立查核。
+- 2026-12-22 13:59：**PowerPoint 版海報暫緩。** 原本要讓 agent 在本機下載並安裝 LibreOffice 與 python-pptx（第 12 節第 10 點），這一步被執行環境的自動檢查擋下，所以沒有做任何下載或安裝。現在的做法：海報的版面先做成與輸出格式無關的元件清單，LaTeX 版先完成；PPTX 之後用只靠 Python 標準函式庫的程式從同一份清單產生。PPTX 匯出成 PDF 與開啟檢查需要 LibreOffice 或 PowerPoint，等使用者決定是否安裝，或由組員用 PowerPoint 匯出；在那之前 `docs/poster_from_pptx.pdf` 列為未完成。
