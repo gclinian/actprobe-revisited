@@ -150,3 +150,24 @@
 17. 附錄 C.2 標題加「superseded」，開頭加一句：此文為舊版、用早期編號；早期 RQ3（影像）即現在的 RQ4，動作分析現在在 RQ3；Stage 1–3 不是本報告的章節。其餘舊文不刪（是否刪減由協調者決定）。
 
 沒有改的查核意見與理由見協調者回報；簡記：`QA-RQ1-NINE-SAME-MEANDIFF` 印成 $-0.0$ 是巨集規則（保留原值的正負號），與 `main.tex` 相同；結果區塊的占位句依任務保留；`main.bib` 的 dinov3 缺年份是 `main.tex` 共用的既有檔，不在本工作範圍；Code 連結與 GPU 型號沿用 `main.tex`，是公開 repo 位址與型號，不是主機名稱或硬體識別碼。
+
+## 8. 訓練輪次與資料量實驗的結果段、附錄與數字巨集（2026-12-22 17:39，台北時間）
+
+依據：`docs/plan/PLAN_GF_LEARNING.md` 第 5、8 節；`complementarity/results/gf_learning_v1/` 的單次正式評估結果（`822ae03`）。本步驟只改 `main_rq4.tex`，`main.tex` 沒有動（換稿由協調者做）。地位：追加的探索性訓練診斷，不進入任何先前的結論。
+
+新檔：
+1. `complementarity/scripts/gf_learning_report_numbers.py`（只用標準函式庫）產生 `docs/report/gfl_numbers.tex` 與位元相同的 `docs/poster/gfl_numbers.tex`：1,128 個 `GL-` id、2,467 個巨集（各組各規則的水準與三個 seed、置換 0–4 組的水準與超過 50 的記號、8 項判讀比較的真實標籤與置換 0–4 組的值與違反記號、45 項描述列、批次與總數、訓練曲線的選中輪次中位數與範圍、過度擬合跡象的比例、A10 = A100 的次數、與 `gf25_v1` 的回歸）。`--check` 用第二條路徑重算每個巨集，依計畫第 5 節由未四捨五入的值重算 8 項的對照、讀法與違反組數（全部與 `contrasts.csv` 相同），並檢查 `GL-` 沒有與其他 `docs/report/*_numbers.tex` 重複。
+2. `complementarity/scripts/gf_learning_report_figs.py`：正文兩張單欄小圖（`docs/report/fig/fig_gfl_A_main.pdf`、`fig_gfl_B_main.pdf`），在 server D 以 CPU 執行，只讀 `history.csv.gz`、`selected.csv`、`fits.csv`、`metrics.csv`、`contrasts.csv`（讀前比對 `manifest.json` 的 sha256），畫完後與表格逐值比對（1,952 個值，差異 0）。圖 A：三組各取 A100 選中的 15 個訓練，整段 100 輪的中位數與四分位帶（train BCE、validation BCE、validation 同場景 AUROC）；圖 B：GF4、GF7 的水準與差值，子集 1 實心、子集 2、3 淡色空心。字級 6.5–7 pt（實際列印大小）。
+3. `docs/report/fig/fig_gfl_A_full.pdf`、`fig_gfl_B_full.pdf`：結果資料夾 `fig_A.pdf`、`fig_B.pdf` 的原樣複本（sha256 相同），放在附錄、全寬。
+
+`main_rq4.tex` 的修改：
+1. 在 `\input{qb_numbers}` 之後加 `\input{gfl_numbers}`。
+2. Sec. 6.1 設計段：選模規則由三種改為四種（加上 U700），寫出 A-DD、B-DD、置換第 0 組決定對照、只有 8 項比較有讀法；其餘設計事實不變。
+3. `%%% GL-RESULTS-BEGIN/END` 之間：換成圖 4（訓練輪次）、圖 5（資料量）與結果段（8 項的對照都成立、讀法都是 cannot be distinguished from zero；A-DD 與 A-D10、A-D100、A-OWN7、A-OWN4 並列，說明 A-DD 的點估計只來自 GF4 自己的變化、不是影像模型進步；B-DD 與 B-D25、B-D100、兩組在 25% 與 100% 的水準及各自的變化並列；7 項的「control unstable」註記；過度擬合跡象的比例；限制；指向附錄 O）。占位句已刪。
+4. 摘要最後一句、Sec. 7 的 RQ4 答案（新增一句）與 Limitations（一個子句）：各用一個子句寫兩個實驗的結果（A-DD、B-DD 無法與 0 區分，限於測過的設定）。AI 協助說明原本沒有提到這兩個實驗，沒有改。
+5. `tab:status`：原本合在一列的 gated fusion 與兩個訓練實驗拆成兩列；新列寫明地位與結果。`tab:notjudged` 沒有新增列（8 項都已判讀）。
+6. `tab:timeline`：新增 22 Dec 14:58 / 17:01（2,460 次訓練開始 / 結束）與 17:12（評估執行一次）兩列；13:46 計畫列原本就有。
+7. 附錄總覽段：加一個子句指向附錄 O。
+8. 新附錄 O「Training length and data amount: exploratory training diagnostics」（`app:gfl`）：地位、設計、完整訓練矩陣（表 48）、8 項判讀比較與置換第 0 組對照（表 49）、描述性比較（表 50，四種規則下的資料量曲線、GF6、A-rank − A100、各組自己的變化、與 `gf25_v1` 及第一階段的比較）、各 seed（表 51）、三組子集（表 52）、五組置換全表（表 53）、訓練曲線的數字（表 54）與完整圖 A、B（圖 19、20）、查核（單元測試、兩邊獨立查核第一輪的發現、評估端兩個已知的測試缺口、與 `gf25_v1` 的逐位元回歸、單次評估、獨立重算只寫指向 `gfl_results.md`，結果由協調者補）、限制與沒有做的項目。
+
+編譯（tectonic，scratch）：49 頁，0 overfull，0 個未定義的參照、引用或巨集，pdftotext 沒有「??」；正文到第 8 頁，References 從第 8 頁開始。改稿前的每一種巨集呼叫都還在、次數沒有減少（改前 1,787 次、1,336 種；改後 2,514 次、1,936 種）；沒有刪除任何 label。所有既有的 `--check`（v3、v3 progress、v4、v4d、gf、rqa、rqb、make_poster）與新的 `gf_learning_report_numbers.py --check` 都通過。
