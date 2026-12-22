@@ -96,3 +96,78 @@
 - `docs/poster_from_pptx.pdf`：由組員用 PowerPoint 開啟 `docs/poster.pptx`，檢查後匯出（步驟在 `docs/poster/README.md`）。
 - `docs/HANDOFF_STATUS.md`（計畫第 10 節）尚未寫；可交件的壓縮檔尚未做。
 - 上方 minor 2 與 nit 1–3；`docs/experiments/README.md` 的查核表還沒有 `gfl_final_*` 與本筆記的列。
+
+## 第二輪
+
+- 查核者：fin_a（獨立查核；沒有參與報告、海報、整理稿或修正的製作）
+- 查核對象：HEAD `14cf2db`（修正 commit `f80b592`，以及 `82cd6b7`、`14cf2db`）
+- 完成時間：2026-12-22 18:52（台北時間）
+- 方法：全部自己重做（本機 tectonic、poppler、python3 標準函式庫；編譯與變異測試只在 scratch 與 `git archive` 的複本）。不採信任何文件或 commit 訊息的說法。
+
+### 結論
+
+**未通過：1 項 major（新發現，修正前就存在）、0 項 minor、3 項 nit。** 第一輪的 1 項 major、3 項 minor、5 項 nit 都已解決或依原判定保留（見下表）。報告與海報的建置、數字產生器、凍結檔案、隱私與連結都沒有問題。新的 major 在結果資料夾的 `summary_zh.md`：A-OWN7、A-OWN4 在兩處文字中給了讀法「無法區分」，卻沒有加註「對照不穩定」（計畫第 5 節）；同一份檔案的表格與其他五份來源都有這個註記。
+
+### 第一輪項目的現況
+
+| 第一輪項目 | 現況 | 證據 |
+|---|---|---|
+| Major 1：報告摘要與第 7 節 RQ4 答案句，A-DD、B-DD 沒有對照註記 | **已解決** | `main.tex` 第 86 行（摘要）與第 336 行（第 7 節）：同一句裡有 A-DD +0.4 [−0.4, +1.3]、B-DD +0.0 [−4.8, +4.9]、讀法 cannot be distinguished from zero、兩組各自的變化（GF7 0.0 / GF4 −0.4；GF7 +7.2 / GF4 +7.2，後兩者標明 descriptive），以及「for both the control is unstable across permutation sets」。我從 `perm_replicates.csv` 自己數：違反條件的置換組 A-DD 是第 1、2、4 組（第 4 組水準與差值都不成立），B-DD 是第 1、2、4 組，各 3 of 5，與 `contrasts.csv` 的 `n_reps_violating` = 3、`control_unstable` = True 相同；`diff_ok` 我用區間重算，`level_ok` 與 level 列的下界 ≤ 0.5 一致。新句子只多了這個註記，沒有多說別的。正文其他地方：第 6.1 節（第 319 行）用一句總括「applies to 7 of the 8 comparisons (all but Δ at 25 %)」，涵蓋 A-D10、A-D100、A-DD、A-OWN7、A-OWN4、B-D100、B-DD；Limitations（第 342 行）也有。海報第 4 題第 3 列（A-D100）有「control unstable」，第 4 列（B-D25，0 of 5）沒有，正確。 |
+| Minor 1：整理稿更新版沒有 A-Δ100、B-Δ25 | **已解決** | `研究報告整理_更新版.md` 第 225 行新段「GF7 − GF4 本身」：A100、全部訓練場景 −2.8 [−6.8, +1.0]，目前無法確認差異（對照不穩定）；25% −2.9 [−7.5, +1.7]，目前無法確認差異（沒有註記）。與 `contrasts.csv` 的 A-D100（−0.02822 [−0.06846, +0.00996]，3 of 5）、B-D25（−0.02863 [−0.07457, +0.01699]，0 of 5）相同。用詞照規則（目前無法確認差異；沒有效果動詞，沒有「相同」）。差異表第 33 列的數值與區間相同，出處寫明 A-D100、B-D25、真實標籤；該列是變更紀錄，不重寫讀法，可以接受。 |
+| Minor 2：結果 README 的「一張 GPU」出處 | **已解決** | `complementarity/results/gf_learning_v1/README.md` 第 36 行改成 `logs/driver_<時間>.log`；檔名格式與 `gf_learning_driver.sh` 第 32 行的 `driver_$(date …)` 一致，也與 `gfl_final_round2.md` 的 m-A 指出的檔案相同（server 上的檔案本身依規則沒有查看）。 |
+| Minor 3：`docs/poster_from_pptx.pdf` 沒有產生 | **已記錄（照原判定保留）** | 檔案確實不存在。提到它的文件：`README.md` 第 130 行、`HANDOFF_STATUS.md` 第 7、16、78 行、`docs/poster/README.md` 第 126 行、`PLAN_GF_LEARNING.md` 第 207、233 行、`STATUS.md` 第 63、330 行，都明說沒有產生、原因是本機沒有能開啟 PowerPoint 檔的程式；`docs/poster/README.md` 第 76 行與 PLAN 第 161 行是步驟與原定計畫，不是說已產生。`make_bundle.py` 第 39 行只在檔案存在時才收。沒有任何文件把它當成已產生。 |
+| Nit 1：原始檔註解的 DRAFT / draft v5 | **已解決** | `main.tex` 第 3 行、`poster.tex` 第 1 行、`make_poster.py` docstring 與 `poster_content.json` 的 `_about` 都已改。`git grep` 在 `docs/report`、`docs/poster`、兩支產生器裡只剩「authors' draft」（指作者的整理稿）與 AI assistance 段的「drafts of this text」，不是草稿標記。 |
+| Nit 2：`gf_learning_report_numbers.py` 的死檔名 | **已解決** | `USERS` 只剩 `main.tex`、`poster.tex`；docstring 也改了；`git grep main_rq4\|poster_v5` 在 `complementarity/scripts`、`docs/report` 沒有命中。 |
+| Nit 3：`report_map.md` 標題、STATUS 的草稿檔名 | **已解決** | `report_map.md` 第 1 行改為 `main.tex`（括號註明草稿檔名）；`STATUS.md` L4 寫正式檔名並註明草稿檔名；第 326–327 行是有日期的歷史紀錄，保留合理。 |
+| Nit 4：`make_poster.py --check` 在 PPTX 缺檔時仍通過 | **已解決** | repo 中 `--check` rc 0（「check: passed」）。在 `git archive` 複本刪掉 `docs/poster.pptx` 後 `--check` rc 1，訊息「FAIL docs/poster.pptx is missing: run --pptx to write it」與「check: FAILED」。同一複本執行 `--pptx` 後，檔案與 commit 的 `docs/poster.pptx` 逐位元相同；`--tex` 輸出也與 `docs/poster/poster.tex` 逐位元相同。 |
+| Nit 5：公開 repo 網址中的擁有者帳號 | **照原判定不改** | 交付必要的程式碼位置，`6e9746a` 之前就有。 |
+| 第一輪「待辦」：查核表的列 | **已解決** | `docs/experiments/README.md` 第 494–499 行新增 `gfl_final_numbers`（2 major，與筆記第 86–87 行相符）、`gfl_final_text`（1 major，第 44 行）、`gfl_final_round2`（通過，0 major、2 minor，第 9 行）、`gfl_swap`、`rq4_report_text` / `rq4_report_numbers`（文字第一輪 1 major 後通過；數字兩輪通過）、`rq4_poster`（第一輪 3 major 後通過）/ `rq4_poster_pptx`（兩輪通過）。每一列的判定都與所連結筆記的結論句相符。 |
+| 第一輪查核中提到的「every result file except tables_zh.md」措辭（`gfl_final_round2.md` nit 1） | **已解決** | 描述重算第 1 輪的地方：`main.tex` 第 2421 行、結果 README 第 7 行、`summary_zh.md` 第 266 行、`14_gf_learning/README.md` 第 415 行、整理稿更新版第 284 行、`HANDOFF_STATUS.md` 第 66 行，都寫成「除了 `tables_zh.md` 之外」；`docs/experiments/README.md` 第 493 行寫「其餘每一個結果檔」，意思相同。`git grep` 沒有留下舊的「與每一個結果檔都一致，只找到一個錯」。 |
+| 14_gf_learning README 多出的括號 | **已解決** | 第 409 行全形左右括號各 4 個，成對。 |
+| 結果 README 的 `--tables-only` 拒絕條件 | **正確** | 第 109 行寫「`superseded_tables/tables_zh.md` 或 `tables_fix.json` 已經存在時拒絕（代碼 3）」；`gf_learning_eval.py` 第 2073–2075 行正是這個條件，`EXIT_REFUSED` = 3（第 142 行），第 3449–3451 行以此代碼結束。 |
+
+### 八項判讀比較的一致性
+
+數字是 AUROC × 100 的差；「不穩定」= 加註對照不穩定。(a) 由我從 `contrasts.csv` 未四捨五入值取整一次，並由 `perm_replicates.csv` 自己數違反組數；(b) 是 `gfl_numbers.tex` 巨集在我編譯的 PDF 文字中的樣子；(c) 海報 PDF 文字；(d) 整理稿更新版；(e) `summary_zh.md`；(f) `HANDOFF_STATUS.md` 第 3 節。
+
+| 比較 | (a) contrasts.csv | (b) 報告 | (c) 海報 | (d) 整理稿更新版 | (e) summary_zh.md | (f) HANDOFF §3 |
+|---|---|---|---|---|---|---|
+| A-D10 | −3.3 [−7.3, +0.6]；無法區分；3/5 不穩定 | 同值（p. 7）；cannot be distinguished；不穩定（總括句） | 沒有畫（−3.3 那列是 `gf25_v1`，同值） | 沒有單獨寫（−3.3 以 `gf25_v1` 出現，同值） | 表第 39 行與第 52 行：同值；無法區分；不穩定 | 同值；無法區分；不穩定 |
+| A-D100 | −2.8 [−6.8, +1.0]；無法區分；3/5 不穩定 | 同值（p. 7）；同讀法；不穩定 | 同值；control unstable | 第 225 行：同值；目前無法確認差異；不穩定 | 第 40、52 行：同 | 同 |
+| A-DD | +0.4 [−0.4, +1.3]；無法區分；3/5 不穩定 | 同值（p. 1、7、8）；同讀法；不穩定（摘要、第 6.1、7 節） | 沒有畫（已記錄的偏離） | 第 18、217、248 行：同值；目前無法確認差異；不穩定 | 第 41、50 行：同；**第 240 行讀法旁沒有註記**（註記在下一條第 242 行） | 同 |
+| A-OWN7 | 0.0 [0.0, 0.0]；無法區分；2/5 不穩定 | 同值；讀法與註記在第 6.1 節的總括句；摘要與第 7 節只列值（見 nit 1） | 沒有畫 | 第 217 行：同值；目前無法確認差異；不穩定 | 第 42 行表格有註記；**第 50、240 行給讀法但沒有註記** | 同（GF7 自己的變化） |
+| A-OWN4 | −0.4 [−1.3, +0.4]；無法區分；3/5 不穩定 | 同上 | 沒有畫 | 第 217 行：同 | 第 43 行表格有註記；**第 50、240 行沒有註記** | 同（GF4 自己的變化） |
+| B-D25 | −2.9 [−7.5, +1.7]；無法區分；0/5，沒有註記 | 同值（p. 7）；同讀法；明寫除外 | 同值；沒有註記 | 第 225 行：同值；目前無法確認差異；沒有註記 | 第 44、89 行：同 | 同 |
+| B-D100 | −2.8 [−6.8, +1.0]（= A-D100）；無法區分；3/5 不穩定 | 同值（p. 7）；同讀法；不穩定 | 與 A-D100 同一列 | 第 225 行（A100、全部訓練場景） | 第 45、89 行：同 | 與 A-D100 同一列 |
+| B-DD | +0.0 [−4.8, +4.9]；無法區分；3/5 不穩定 | 同值（p. 1、7、8）；同讀法；不穩定 | 沒有畫 | 第 18、223、248 行：同 | 第 46、89 行：同；**第 241 行讀法旁沒有註記**（在第 242 行） | 同 |
+
+數值、區間、正負號與讀法在六個來源之間沒有任何矛盾；唯一的不一致是 (e) 的文字段落少了註記（見 major 1）。`gfl_numbers.tex` 第 1596–1643 行的值與上表 (a) 相同。
+
+### 建置數字
+
+- 報告（`docs/report` 執行 tectonic，輸出在 scratch）：rc 0；**49 頁**（letter）；0 個 Overfull；log 中 0 個 `undefined`；文字中 0 個「??」；References 從**第 8 頁**開始（正文在第 8 頁結束）。`pdftotext` 與 `pdftotext -layout` 都與 commit 的 `docs/report.pdf` 逐位元相同。
+- 與 `18f03eb` 的 `docs/report.pdf` 比較（字詞多重集合，扣掉斷字與欄位重排）：只有三處文字改變，都來自 `f80b592`：摘要句尾「zero.」→「zero, and for both the control is unstable across permutation sets.」；第 7 節 RQ4 句尾「settings.」→「settings; for both, the control is unstable across permutation sets.」；附錄 O 重算一句「matched every result file but found one fault, four cells」→「matched every result file except tables_zh.md, in which it found one fault: four cells」。其他差異（例如 run-/ning、fea-/tures、表 1 與欄位文字的抽取順序）都是換行與浮動物件位置改變造成的。
+- 海報（`docs/poster` 執行 tectonic，輸出在 scratch）：rc 0；**1 頁，2383.94 × 3370.39 pt（A0）**；0 個 Overfull；`pdftotext` 與 `docs/poster.pdf` 逐位元相同。`make_poster.py --check` 與缺檔測試見上表 nit 4。
+- 數字產生器：8 支 `--check` 全部 rc 0（`gf_learning_report_numbers` 2,467 個巨集，並重算 8 項比較的違反組數；`gf_report_numbers` 213；`rqa` 285；`rqb` 94；`v3_report` 3,319；`v3_progress` 1,284；`v4d` 1,806；`v4` 342）。`audit/scripts` 下名稱含 numbers 的 `e3_report_numbers.py`、`g0f_G5_numbers.py` 沒有 `--check` 選項，所以沒有可跑的檢查。執行後 `git status --short` 是空的。
+
+### 凍結檔案、隱私、連結
+
+- `git diff --stat 6e9746a HEAD -- audit/results`：空的。`git diff --name-status 6e9746a HEAD -- complementarity/results`：全部在 `gf_learning_v1/` 之下。`git diff --name-status 18f03eb HEAD -- complementarity/results/gf_learning_v1`：只有 `README.md`、`summary_zh.md`（M）。`gf_learning_eval.py` 與 `40b0de2` 的版本逐位元相同。`6e9746a` 以來 `complementarity/scripts`、`src`、`tools`、`audit/scripts`、`audit/src` 的 17 個變動全部是新增（A），沒有修改或刪除；`make_poster.py`、`gf_learning_report_numbers.py` 都不在 `6e9746a`。
+- 隱私：用 `leak_patterns.txt` 掃 `18f03eb..HEAD` 改動的 17 個檔案內容（含兩份 PDF 的原始位元組）、檔名、`18f03eb` 到 HEAD 的 commit 訊息、`docs/report.pdf` 的 metadata、`docs/poster.pptx` 的所有 part，以及我編譯的兩份 PDF 的文字：0 個命中。
+- 連結：`18f03eb..HEAD` 改動的 Markdown 檔共 457 個相對連結（去掉 code fence 與行內程式碼，略過 http、mailto 與錨點，要求目標被 git 追蹤），0 個失效。
+
+### Major
+
+1. **`complementarity/results/gf_learning_v1/summary_zh.md` 的文字段落，A-OWN7、A-OWN4 有讀法卻沒有「對照不穩定」；A-DD、B-DD 的註記不在讀法旁。** 第 50 行：「GF7 的 A100 − A10（A-OWN7）= 0.0 [0.0, 0.0]，GF4 的 A100 − A10（A-OWN4）= -0.4 [-1.3, 0.4]，兩項的讀法都是無法區分。」第 240 行（第 6 節「可以說」）：「……GF4 的（A-OWN4）是 -0.4 [-1.3, 0.4]；兩者都無法區分。」依 `perm_replicates.csv`，A-OWN7 有 2 of 5、A-OWN4 有 3 of 5 組違反條件，計畫第 5 節要求在比較旁加註。同一檔的表格（第 42–43 行）與第 181 行、報告第 6.1 節、整理稿更新版第 217 行、14_gf_learning README 第 338–339 行、HANDOFF 第 3 節都有註記，只有這兩句沒有。第 6 節是「可以說的話」，最容易被照抄。另外第 240、241 行的 A-DD、B-DD 讀法旁沒有註記，只在下一條（第 242 行）總括。這是修正前就存在的問題，先前幾輪沒有指出。
+   - 修正：第 50 行改成「……兩項的讀法都是無法區分（都加註「對照不穩定」：A-OWN7 2 / 5、A-OWN4 3 / 5）」；第 240 行改成「A-DD = 0.4 [-0.4, 1.3]，無法區分（對照不穩定）；……兩者都無法區分（都加註「對照不穩定」）」；第 241 行改成「B-DD = 0.0 [-4.8, 4.9]，無法區分（對照不穩定）」。`summary_zh.md` 是文件，可以修改；不需要重新評估。
+
+### Nit
+
+1. 報告摘要（`main.tex` 第 86 行）與第 7 節（第 336 行）把 A-OWN7、A-OWN4 當作並列的各組變化寫出（第 7 節含區間），沒有讀法，句尾「for both」只涵蓋 A-DD、B-DD。這兩項是判讀比較且對照不穩定；因為這裡沒有給讀法，不算違反規則，第 6.1 節的總括句也涵蓋它們。整理稿更新版第 18、248 行的寫法相同。如果版面允許，可以把「for both」改成「for these four comparisons」；不改也可以。
+2. `main.tex` 第 2421 行同一句兩次寫 `tables_zh.md`（「except tables_zh.md, in which it found one fault: four cells of the Chinese summary table tables_zh.md printed …」）。可改成「except tables_zh.md, in which four cells were printed from the permuted-label control rows」。只在附錄，不影響頁數判定。
+3. 本次提交用的 `complementarity/tools/sync.sh` 最後會嘗試更新 server 上的鏡像（`ssh`）。這是既有的工具行為，與本輪「不連 server」的規則並存時，應由協調者決定是否在查核筆記的提交時略過鏡像步驟。
+
+### 待辦（給狀態檔）
+
+- 修正 major 1（`summary_zh.md` 第 50、240、241 行），然後只需重查 `summary_zh.md` 的這三句與第 5 節表 (e) 欄。
+- `docs/poster_from_pptx.pdf` 仍由組員用 PowerPoint 匯出。
