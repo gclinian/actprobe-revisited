@@ -160,7 +160,7 @@ def fig_b(dirp: Path) -> dict:
     a1.axhline(50, color="#555555", lw=0.8, ls=(0, (2, 2)))
     a1.set_xticks([SCENES[p] for p in FRACTIONS])
     a1.set_xticklabels([f"{SCENES[p]}\n({p}%)" for p in FRACTIONS])
-    a1.set_xlim(50, 370)
+    a1.set_xlim(38, 370)          # leftmost open marker (GF4, 25 %, subset 3) sits at 51: keep it inside the axes
     a1.set_xlabel("training scenes per fold")
     a1.set_ylabel("test same-scene AUROC (×100)\nrule A100")
     cm = con[con.labels == "true"].set_index("id")
