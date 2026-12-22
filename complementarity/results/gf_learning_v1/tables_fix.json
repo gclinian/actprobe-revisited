@@ -1,0 +1,115 @@
+{
+ "item": "tables_zh.md rewritten from the files of the completed formal evaluation (--tables-only)",
+ "status": "exploratory training diagnostic added to RQ4 after all earlier results were seen (docs/plan/PLAN_GF_LEARNING.md); same rollouts and test scenes as before",
+ "run": "gf_learning_v1",
+ "mode": "tables-only",
+ "time": "2026-12-22 17:59",
+ "reason": "tables 3 and 4 of tables_zh.md showed permutation-0 values in four true-label cells because the writer looked up contrast rows by id alone; rewritten from the existing csv files with the corrected writer, no second evaluation",
+ "args": "--run gf_learning_v1 --tables-only --reason tables 3 and 4 of tables_zh.md showed permutation-0 values in four true-label cells because the writer looked up contrast rows by id alone; rewritten from the existing csv files with the corrected writer, no second evaluation",
+ "note": "not an evaluation: no fit file and no score file opened, no eval_log.txt line written; only tables_zh.md was replaced (the old file is in superseded_tables/), every other file keeps its bytes",
+ "old": {
+  "file": "superseded_tables/tables_zh.md",
+  "sha256": "b13b1d0d9d0256d46bd93be6f12165daaf5c1ef49c105346758ac116fa17cfb0",
+  "written_by": {
+   "script": "complementarity/scripts/gf_learning_eval.py",
+   "sha256": "7f4b901d16da9eb704ebe71529a065bc9cebca8c814e24055f220a5c24970fad",
+   "commit": "a71fd74d132ab46bea16846dffd1df727ca4616d",
+   "at": "2026-12-22 17:12"
+  }
+ },
+ "new": {
+  "file": "tables_zh.md",
+  "sha256": "7dc4e13edf9e0fcb8dfe32583e3ade4f92390d6b658aa00938d6d2958f89fe98",
+  "written_by": {
+   "script": "complementarity/scripts/gf_learning_eval.py",
+   "sha256": "a8a25c4d417ec1ea181708d2c35b1b84a4d4a2c0a776316325cbc3463edc2c5e",
+   "commit": "40b0de2219ee2fe5f552643996757e43f197147a",
+   "code_clean": true
+  }
+ },
+ "inputs_sha256": {
+  "eval_log.txt": "c6406a335465dc5c61c58e499564075210a42faff870d71ba15010d3bb7b6191",
+  "manifest.json": "d50ab55993cefae9748068387119b3eb3ca380b3f2b0bacccc55d7cced87e74f",
+  "checks.json": "08cc669723ae11066d3f5cf0f392ae366e1055a35d955596b969f396bebba7d6",
+  "metrics.csv": "1839fce01e2849fb4148423945a0c8e5a340d2494b03584adb541b396e42c79c",
+  "contrasts.csv": "b57bb65fd92a135ef8faec7da6c33ebe24f73ef972238f7ccd1118f20ededed4",
+  "perm_replicates.csv": "60302a42ff66609dfcf18515c04aed9deebd3ed8f5bc0c72d55066a6fbcf2feb",
+  "training_summary.csv": "17c5ebd47511e85833de77a9a2f8867abd9fe77e846e8b9d8291d7deb04b178a"
+ },
+ "n_changed_lines": 4,
+ "changed_lines": [
+  {
+   "op": "replace",
+   "old_lines": [
+    58,
+    58
+   ],
+   "new_lines": [
+    58,
+    58
+   ],
+   "old": [
+    "| 25% | 80 | 64.3 [59.8, 68.7] | 61.4 [56.7, 66.0] | 1.2 [-3.2, 5.8] |"
+   ],
+   "new": [
+    "| 25% | 80 | 64.3 [59.8, 68.7] | 61.4 [56.7, 66.0] | -2.9 [-7.5, 1.7] |"
+   ]
+  },
+  {
+   "op": "replace",
+   "old_lines": [
+    61,
+    61
+   ],
+   "new_lines": [
+    61,
+    61
+   ],
+   "old": [
+    "| 100% | 320 | 71.4 [66.9, 75.5] | 68.6 [63.9, 73.0] | 2.2 [-2.8, 7.0] |"
+   ],
+   "new": [
+    "| 100% | 320 | 71.4 [66.9, 75.5] | 68.6 [63.9, 73.0] | -2.8 [-6.8, 1.0] |"
+   ]
+  },
+  {
+   "op": "replace",
+   "old_lines": [
+    63,
+    63
+   ],
+   "new_lines": [
+    63,
+    63
+   ],
+   "old": [
+    "B-DD（100% 的差值 − 25% 的差值）：1.0 [-5.4, 7.2]"
+   ],
+   "new": [
+    "B-DD（100% 的差值 − 25% 的差值）：0.0 [-4.8, 4.9]"
+   ]
+  },
+  {
+   "op": "replace",
+   "old_lines": [
+    102,
+    102
+   ],
+   "new_lines": [
+    102,
+    102
+   ],
+   "old": [
+    "| 25% | 1 | 64.3 [59.8, 68.7] | 61.4 [56.7, 66.0] | 1.2 [-3.2, 5.8] |"
+   ],
+   "new": [
+    "| 25% | 1 | 64.3 [59.8, 68.7] | 61.4 [56.7, 66.0] | -2.9 [-7.5, 1.7] |"
+   ]
+  }
+ ],
+ "delta_cells_true_label": {
+  "n_checked": 35,
+  "mismatches": [],
+  "passed": true
+ }
+}
