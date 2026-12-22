@@ -692,7 +692,8 @@ def layout(content):
     y = mg - 3
     y += lay.text("header", "title", mg, y, W - 2 * mg, hd["title"], "title", weight="bold", color="wine",
                   align="center", lines=1) + 1
-    y += lay.text("header", "subtitle", mg, y, W - 2 * mg, hd["subtitle"], "subtitle", align="center", lines=1) + 3
+    y += lay.text("header", "subtitle", mg, y, W - 2 * mg, hd["subtitle"], "subtitle", weight="bold", color="blue",
+                  align="center", lines=1) + 3
     authors = " \u00b7 ".join(hd["authors"] + [hd["course"]])
     lay.text("header", "authors", mg, y, W - 2 * mg, authors, "authors", align="center", lines=1)
     y = mg + b["header"]
