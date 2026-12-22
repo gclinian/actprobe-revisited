@@ -1,0 +1,7 @@
+step,calls,n_pairs,n_scenes,n_tasks,auroc,ci_lo,ci_hi,task_lo,task_hi,window,source_file,source_key
+30,3,1190,188,10,0.48403361344537815,0.44260752909078954,0.5263609028266844,0.43783553685119575,0.5287887996553893,q=0.05,audit/results/rep/A4_matched_pairs.csv,detector=stac_single; fail_type=ALL; pairs=E; window=q=0.05
+50,5,1190,188,10,0.5092436974789916,0.46958900125290853,0.5491725299401198,0.48893804299530563,0.5406712095953582,q=0.10,audit/results/rep/A4_matched_pairs.csv,detector=stac_single; fail_type=ALL; pairs=E; window=q=0.10
+80,8,1190,188,10,0.5462184873949579,0.5020693500470453,0.5891701101928374,0.49786275317874934,0.6020775497438341,q=0.15,audit/results/rep/A4_matched_pairs.csv,detector=stac_single; fail_type=ALL; pairs=E; window=q=0.15
+130,13,1190,188,10,0.6067226890756302,0.5613294102852409,0.6499567847882455,0.5407181662473907,0.6860627936816568,q=0.25,audit/results/rep/A4_matched_pairs.csv,detector=stac_single; fail_type=ALL; pairs=E; window=q=0.25
+180,18,1178,187,10,0.6612903225806451,0.618164721971366,0.7028677003040453,0.5873579735097395,0.7476969543964407,q=0.35,audit/results/rep/A4_matched_pairs.csv,detector=stac_single; fail_type=ALL; pairs=E; window=q=0.35
+250,25,815,151,10,0.754601226993865,0.7075043327147115,0.8004929218291287,0.680411923718231,0.8329223964712023,q=0.50,audit/results/rep/A4_matched_pairs.csv,detector=stac_single; fail_type=ALL; pairs=E; window=q=0.50
