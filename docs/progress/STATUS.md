@@ -9,7 +9,7 @@ Gated Fusion 補充實驗（12/21 起，凍結後追加的探索性補充）：�
 
 訓練輪次與資料量的補充實驗、四題報告與 A0 海報（12/22 起，追加的探索性訓練診斷）：計畫 [`../plan/PLAN_GF_LEARNING.md`](../plan/PLAN_GF_LEARNING.md)。
 
-最後更新：2026-12-22 18:43
+最後更新：2026-12-22 19:01
 
 | 編號 | 工作 | 狀態 | 結果文件 |
 |---|---|---|---|
@@ -58,10 +58,10 @@ Gated Fusion 補充實驗（12/21 起，凍結後追加的探索性補充）：�
 | L0 | 訓練輪次（A）與資料量（B）補充實驗、四題報告、A0 海報：計畫與規則寫定 | 完成（12/22 13:46，早於任何程式與數字；`6e9746a`） | [`PLAN_GF_LEARNING.md`](../plan/PLAN_GF_LEARNING.md) |
 | L1 | A、B 的訓練端與評估端程式、測試、試跑、兩邊的獨立查核 | 完成。兩邊第一輪都未通過（訓練端：3 項測試沒涵蓋到的缺口，程式本身沒錯；評估端：未完成時的評估可重複執行），修正後第二輪都通過。評估端還有 2 項已知的測試缺口，不影響數字 | [`gfl_code_train.md`](../experiments/05_audit/gfl_code_train.md)、[`gfl_code_eval.md`](../experiments/05_audit/gfl_code_eval.md) |
 | L2 | 正式訓練 `gf_learning_v1`（K1 540、K2 240、K3 720、K4 960；每次 100 輪） | 完成：2,460 / 2,460 次，四批都整批完成（12/22 14:58–17:01，server D 的 RTX 4090，5 個 worker，沒有重啟）；訓練期間沒有讀過 test 表現 | |
-| L3 | 單次正式評估、獨立重算、結果文件與圖 | 完成。評估 12/22 17:12，只執行一次，四批都納入。8 項判讀比較都是「無法區分」，負對照都成立，7 項加註「對照不穩定」；A-DD = +0.4 [−0.4, +1.3]，B-DD = +0.0 [−4.8, +4.9]。獨立重算第一輪找到 `tables_zh.md` 4 格印成對照組的數值（其餘全部一致）；只重寫那一份表（沒有第二次評估），第二輪通過 | [`summary_zh.md`](../../complementarity/results/gf_learning_v1/summary_zh.md)、[`14_gf_learning/README.md`](../experiments/14_gf_learning/README.md)、[`gfl_results.md`](../experiments/05_audit/gfl_results.md) |
+| L3 | 單次正式評估、獨立重算、結果文件與圖 | 完成。評估 12/22 17:12，只執行一次，四批都納入。8 項判讀比較都是「無法區分」，負對照都成立，7 項加註「對照不穩定」（只有 25% 資料的 GF7 − GF4 沒有註記）；A-DD = +0.4 [−0.4, +1.3]（GF7 自己的變化 0.0 [0.0, 0.0]、GF4 −0.4 [−1.3, +0.4]），B-DD = +0.0 [−4.8, +4.9]（GF7 +7.2、GF4 +7.2，僅描述），兩項都無法區分，都加註「對照不穩定」。獨立重算第一輪找到 `tables_zh.md` 4 格印成對照組的數值（其餘全部一致）；只重寫那一份表（沒有第二次評估），第二輪通過 | [`summary_zh.md`](../../complementarity/results/gf_learning_v1/summary_zh.md)、[`14_gf_learning/README.md`](../experiments/14_gf_learning/README.md)、[`gfl_results.md`](../experiments/05_audit/gfl_results.md) |
 | L4 | 整理稿數字清單、英文報告依四個研究問題改寫 | 完成並已換成正式的 `docs/report/main.tex`、`docs/report.pdf`（49 頁，正文到第 8 頁）。草稿階段的檔名是 `main_rq4.tex` | [`ledger_A.md`](../experiments/15_four_questions/ledger_A.md)、[`ledger_B.md`](../experiments/15_four_questions/ledger_B.md)、[`report_map.md`](../experiments/15_four_questions/report_map.md)、[`rq4_report_text.md`](../experiments/05_audit/rq4_report_text.md)、[`rq4_report_numbers.md`](../experiments/05_audit/rq4_report_numbers.md) |
-| L5 | 海報重做：內容檔、LaTeX 版；PowerPoint 版 | LaTeX 版完成（`docs/poster/poster.tex`、`docs/poster.pdf`，A0 直式）。PowerPoint 版 `docs/poster.pptx` 完成但只做過結構檢查：本機沒有能開啟的程式，**尚未實際開啟，`docs/poster_from_pptx.pdf` 沒有產生**（留給組員用 PowerPoint 匯出） | [`poster/README.md`](../poster/README.md)、[`rq4_poster.md`](../experiments/05_audit/rq4_poster.md)、[`rq4_poster_pptx.md`](../experiments/05_audit/rq4_poster_pptx.md) |
-| L6 | 繁中整理稿更新版、換稿、總查核、`HANDOFF_STATUS.md` | 完成：[`研究報告整理_更新版.md`](../研究報告整理_更新版.md)；草稿已換到交付路徑；總查核與換稿後的檢查找到的問題都已修正；狀態檔寫定 | [`HANDOFF_STATUS.md`](../HANDOFF_STATUS.md)、[`gfl_final_round2.md`](../experiments/05_audit/gfl_final_round2.md)、[`gfl_swap.md`](../experiments/05_audit/gfl_swap.md) |
+| L5 | 海報重做：內容檔、LaTeX 版；PowerPoint 版 | LaTeX 版完成（`docs/poster/poster.tex`、`docs/poster.pdf`，A0 直式）。PowerPoint 版 `docs/poster.pptx` 完成但只做過結構檢查：本機沒有能開啟的程式，**尚未實際開啟，`docs/poster_from_pptx.pdf` 與 PowerPoint 版的預覽圖沒有產生**（留給組員用 PowerPoint 匯出）。LaTeX 版另有整頁預覽與兩張局部放大圖 | [`poster/README.md`](../poster/README.md)、[`rq4_poster.md`](../experiments/05_audit/rq4_poster.md)、[`rq4_poster_pptx.md`](../experiments/05_audit/rq4_poster_pptx.md) |
+| L6 | 繁中整理稿更新版、換稿、總查核、`HANDOFF_STATUS.md` | 完成：[`研究報告整理_更新版.md`](../研究報告整理_更新版.md)；草稿已換到交付路徑；總查核與換稿後第一、二輪檢查找到的問題都已修正（第二輪的 1 項 major 在 `summary_zh.md`），第三輪的結果見 `gfl_swap.md` 最後一節；狀態檔寫定並經過一次逐句核對 | [`HANDOFF_STATUS.md`](../HANDOFF_STATUS.md)、[`gfl_final_round2.md`](../experiments/05_audit/gfl_final_round2.md)、[`gfl_swap.md`](../experiments/05_audit/gfl_swap.md) |
 
 ## 紀錄
 
@@ -326,5 +326,6 @@ Gated Fusion 補充實驗（12/21 起，凍結後追加的探索性補充）：�
 - 2026-12-22 14:53：文件線第一部分完成。整理稿 205 個數字逐一對回結果表：200 個相符，4 個是定義或示意，1 個沒有來源（「40 公分」的舉例，報告不採用），沒有數值不同的。英文報告草稿 `main_rq4.tex`（42 頁，正文到第 7 頁）與海報 LaTeX 版草稿 `poster_v5.tex`（A0）都通過獨立查核，各經過一輪修正。整理稿裡 19 處說法比結果表能支持的更強，報告改用結果表能支持的寫法，清單在兩份 ledger 的第 4 節。兩個新實驗還沒有任何結果。
 - 2026-12-22 15:22：PowerPoint 版海報草稿 `docs/poster/poster_v5.pptx` 完成（原生文字框與圖形，沒有圖片），結構查核通過；尚未在 PowerPoint 開啟，也還沒有匯出的 PDF。正式訓練已啟動，K1 完成 420 / 540。
 - 2026-12-22 17:10：正式訓練 `gf_learning_v1` 在 17:01 完成，2,460 / 2,460 次，四批（含原本列為有餘裕才做的另外兩組資料子集與另外四組置換）都完成，早於 19:30 的截止時間。評估端第二輪查核通過。單次正式評估與後續文件已啟動；到此為止還沒有任何新結果的數字。
-- 2026-12-22 17:48：**新實驗的結果出來了**（單次正式評估，17:12）。訓練更久（A）或訓練資料量不同（B）之下，GF7 − GF4 的變化都無法與零區分：A-DD = +0.4 [−0.4, +1.3]，B-DD = +0.0 [−4.8, +4.9]；GF7 − GF4 本身在 100 輪訓練下是 −2.8 [−6.8, +1.0]，在四分之一資料下是 −2.9 [−7.5, +1.7]，也都無法區分。8 項裡有 7 項的對照在五組置換之間不穩定，已加註。獨立重算找到一個寫表的錯誤（`tables_zh.md` 4 格），結果檔本身與重算一致；修正與總查核進行中。
-- 2026-12-22 18:43：**本回合的交付完成，剩一項留給組員。** 報告（四個研究問題，49 頁）、A0 海報（LaTeX 與 PowerPoint 兩套來源）、繁中整理稿更新版、新實驗的結果與文件都在交付路徑，清單、已驗證與未完成的項目寫在 [`../HANDOFF_STATUS.md`](../HANDOFF_STATUS.md)。沒有完成的是 `docs/poster_from_pptx.pdf`：PowerPoint 版尚未實際開啟過，要由組員用 PowerPoint 開啟並匯出。
+- 2026-12-22 17:48：**新實驗的結果出來了**（單次正式評估，17:12）。訓練更久（A）或訓練資料量不同（B）之下，GF7 − GF4 的變化都無法與零區分：A-DD = +0.4 [−0.4, +1.3]（GF7 自己的變化 0.0 [0.0, 0.0]、GF4 −0.4 [−1.3, +0.4]），B-DD = +0.0 [−4.8, +4.9]（GF7 +7.2、GF4 +7.2，僅描述），兩項都加註「對照不穩定」；GF7 − GF4 本身在 100 輪訓練下是 −2.8 [−6.8, +1.0]（對照不穩定），在四分之一資料下是 −2.9 [−7.5, +1.7]（沒有註記），也都無法區分。8 項裡有 7 項的對照在五組置換之間不穩定，已加註。獨立重算找到一個寫表的錯誤（`tables_zh.md` 4 格），結果檔本身與重算一致；修正與總查核進行中。
+- 2026-12-22 18:43：**本回合的交付完成，剩一項留給組員。** 報告（四個研究問題，49 頁）、A0 海報（LaTeX 與 PowerPoint 兩套來源）、繁中整理稿更新版、新實驗的結果與文件都在交付路徑，清單、已驗證與未完成的項目寫在 [`../HANDOFF_STATUS.md`](../HANDOFF_STATUS.md)。沒有完成的是 `docs/poster_from_pptx.pdf` 與 PowerPoint 版的預覽圖：PowerPoint 版尚未實際開啟過，要由組員用 PowerPoint 開啟並匯出。
+- 2026-12-22 19:01：**收尾複查找到的問題已修正。** 三份獨立複查（報告的修正、狀態檔的逐句核對、交件壓縮檔）的結果：報告的修正都成立；結果摘要 `summary_zh.md` 有三處讀法旁邊缺「對照不穩定」（已補）；狀態檔有 4 項 major（開頭的結論句沒有並列兩組各自的變化與註記、本檔 L3 與 17:48 那一條同樣的問題、把換稿後的檢查寫成已全部通過、沒有交代 PowerPoint 版的預覽圖），都已改掉；壓縮檔通過。另外補了 LaTeX 版海報的兩張局部放大圖。

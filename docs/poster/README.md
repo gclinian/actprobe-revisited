@@ -10,6 +10,7 @@
 | `../../complementarity/scripts/make_poster.py` | 產生器（只用 Python 標準函式庫）。`layout()` 把內容檔轉成一串以毫米為單位的基本圖形（文字框、矩形、線、標記），各自帶區塊名稱；LaTeX 輸出只是把這串圖形翻譯成 TikZ。 |
 | `poster.tex` | 由產生器寫出的 LaTeX 版（`make_poster.py --tex` 的預設輸出）：一個 TikZ 圖、單位毫米，每個圖形一行並附註解名稱，可以手改後直接編譯。 |
 | `../poster.pdf`、`../poster_preview.png` | 交付用的 PDF（由 `poster.tex` 編譯）與整頁預覽（36 dpi）。 |
+| `../poster_preview_detail_top.png`、`../poster_preview_detail_bottom.png` | 局部放大圖（100 dpi，上半與下半），用來檢查重疊、截字與過小的字。PowerPoint 版的預覽要等匯出 PDF 之後才能做。 |
 | `../poster.pptx` | 由產生器寫出的 PowerPoint 版（`make_poster.py --pptx` 的預設輸出）：單張 841 × 1189 mm 投影片，內容與版面和 `poster.tex` 來自同一串基本圖形（說明見下面「PowerPoint 版」）。 |
 | `fonts/` | 作者姓名用的 Noto Sans CJK TC 子集字型（說明見 `fonts/README.md`）。 |
 
@@ -24,6 +25,8 @@ export TECTONIC_CACHE_DIR=complementarity/local/tex/cache
 complementarity/local/tex/bin/tectonic -X compile --keep-logs --outdir <暫存目錄> docs/poster/poster.tex
 cp <暫存目錄>/poster.pdf docs/poster.pdf
 pdftoppm -r 36 -png -singlefile docs/poster.pdf docs/poster_preview
+pdftoppm -r 100 -x 0 -y 0    -W 3311 -H 2341 -png -singlefile docs/poster.pdf docs/poster_preview_detail_top
+pdftoppm -r 100 -x 0 -y 2340 -W 3311 -H 2341 -png -singlefile docs/poster.pdf docs/poster_preview_detail_bottom
 ```
 
 編譯的中間產物（log 等）不要寫進 `docs/`，只複製 PDF。輸出應為單頁、2383.94 × 3370.39 pt（A0 直式）。
@@ -117,7 +120,7 @@ AUROC 一律 × 100；區間為 95%。所有列都由 `--check` 對結果表與�
 - 02：Replicated-scene study of the earlier audit; exploratory, not pre-specified.
 - 03：Added after the main results were seen; descriptive.
 - 04：各列列註（M7 − M4 exploratory；GF7 − GF4 exploratory, added after the freeze；兩個訓練診斷列 exploratory, added later，long training 那一列另註 control unstable）。答案句也寫「exploratory, added later」。
-- 第 4 題新增的兩列（2026-12-22 17:44）是 `gf_learning_v1` 的判讀比較 A-D100 與 B-D25（追加的探索性訓練診斷，在所有先前結果之後才做）。兩者置換第 0 組的對照都成立，讀法都是「無法區分」，所以都畫出來；答案句只說這些列都無法與零區分，不寫效果動詞。主要讀法 A-DD（+0.4 [−0.4, +1.3]）與 B-DD（+0.0 [−4.8, +4.9]）是差中之差，放不進這個座標軸，海報不畫也不寫；報告把它們與兩組各自的變化並列。結論帶沒有改。
+- 第 4 題新增的兩列（2026-12-22 17:44）是 `gf_learning_v1` 的判讀比較 A-D100 與 B-D25（追加的探索性訓練診斷，在所有先前結果之後才做）。兩者置換第 0 組的對照都成立，讀法都是「無法區分」（A-D100 另加註「對照不穩定」，海報該列的說明有寫 control unstable；B-D25 沒有註記），所以都畫出來；答案句只說這些列都無法與零區分，不寫效果動詞。主要讀法 A-DD（+0.4 [−0.4, +1.3]）與 B-DD（+0.0 [−4.8, +4.9]）是差中之差（兩者都加註「對照不穩定」），放不進這個座標軸，海報不畫也不寫；報告把它們與兩組各自的變化並列。結論帶沒有改。
 - 限制句：02–04 只呈現一個策略（SmolVLA），報告另有 π0.5 的 M7 − M4（配對較少；兩個訓練診斷列只有 SmolVLA）；訓練診斷只測了 100 輪、一個 gate 模型、25–100% 的訓練場景；全部重用同一批 runs、在看過先前結果之後提出，不是獨立驗證。
 - 2026-12-22 18:20 修訂（依 `docs/experiments/05_audit/gfl_final_text.md` 的 minor 3、4 與 nit 4）：限制句補上訓練診斷的範圍（數字由 `{n:…}` 印出；`make_poster.py` 的限制句現在也代入數字，`--check` 另外拒絕任何沒有代入的 `{n:…}`），π0.5 只指 M7 − M4；第 4 列列註加「100 epochs」，讓第 3、4 列（都是 A100，全部與 25% 的訓練場景）一起呈現問題 B。4 格設定（lr × weight decay）放不進限制句，寫在報告。
 
