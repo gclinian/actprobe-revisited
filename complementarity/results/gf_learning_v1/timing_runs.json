@@ -1,0 +1,545 @@
+[
+ {
+  "time": "2026-12-22T14:09:22+08:00",
+  "commit": "1d2993159aa82a55e3e330ea47161cd564b0d857",
+  "workers": 1,
+  "epochs": 20,
+  "wall_s": 9.75,
+  "short_jobs": 4,
+  "short_jobs_per_min": 24.604,
+  "gpu_name": "NVIDIA GeForce RTX 4090",
+  "per_worker": [
+   {
+    "worker": 0,
+    "start": 1797919752.548832,
+    "end": 1797919762.3034117,
+    "jobs": [
+     {
+      "group": "GF7",
+      "fraction": 100,
+      "epochs": 20,
+      "train_s": 5.148021697998047,
+      "score_s": 0.07850790023803711
+     },
+     {
+      "group": "GF4",
+      "fraction": 100,
+      "epochs": 20,
+      "train_s": 2.585000514984131,
+      "score_s": 0.04065370559692383
+     },
+     {
+      "group": "GF7",
+      "fraction": 25,
+      "epochs": 20,
+      "train_s": 1.02842116355896,
+      "score_s": 0.07776117324829102
+     },
+     {
+      "group": "GF4",
+      "fraction": 25,
+      "epochs": 20,
+      "train_s": 0.7555041313171387,
+      "score_s": 0.03846621513366699
+     }
+    ],
+    "peak_alloc_mib": 1069.5,
+    "peak_reserved_mib": 1306.0,
+    "nvidia_smi_process_mib": 1776.0,
+    "gpu_name": "NVIDIA GeForce RTX 4090"
+   }
+  ]
+ },
+ {
+  "time": "2026-12-22T14:09:40+08:00",
+  "commit": "1d2993159aa82a55e3e330ea47161cd564b0d857",
+  "workers": 4,
+  "epochs": 20,
+  "wall_s": 11.28,
+  "short_jobs": 16,
+  "short_jobs_per_min": 85.115,
+  "gpu_name": "NVIDIA GeForce RTX 4090",
+  "per_worker": [
+   {
+    "worker": 0,
+    "start": 1797919768.9855514,
+    "end": 1797919778.881726,
+    "jobs": [
+     {
+      "group": "GF7",
+      "fraction": 100,
+      "epochs": 20,
+      "train_s": 5.301949739456177,
+      "score_s": 0.16324067115783691
+     },
+     {
+      "group": "GF4",
+      "fraction": 100,
+      "epochs": 20,
+      "train_s": 2.053715229034424,
+      "score_s": 0.07377099990844727
+     },
+     {
+      "group": "GF7",
+      "fraction": 25,
+      "epochs": 20,
+      "train_s": 1.0159425735473633,
+      "score_s": 0.1590895652770996
+     },
+     {
+      "group": "GF4",
+      "fraction": 25,
+      "epochs": 20,
+      "train_s": 1.022963523864746,
+      "score_s": 0.10205268859863281
+     }
+    ],
+    "peak_alloc_mib": 1069.5,
+    "peak_reserved_mib": 1306.0,
+    "nvidia_smi_process_mib": 1776.0,
+    "gpu_name": "NVIDIA GeForce RTX 4090"
+   },
+   {
+    "worker": 1,
+    "start": 1797919768.8958597,
+    "end": 1797919779.702643,
+    "jobs": [
+     {
+      "group": "GF7",
+      "fraction": 100,
+      "epochs": 20,
+      "train_s": 5.2243781089782715,
+      "score_s": 0.2123880386352539
+     },
+     {
+      "group": "GF4",
+      "fraction": 100,
+      "epochs": 20,
+      "train_s": 2.958362579345703,
+      "score_s": 0.0877077579498291
+     },
+     {
+      "group": "GF7",
+      "fraction": 25,
+      "epochs": 20,
+      "train_s": 1.1374187469482422,
+      "score_s": 0.20254731178283691
+     },
+     {
+      "group": "GF4",
+      "fraction": 25,
+      "epochs": 20,
+      "train_s": 0.9379673004150391,
+      "score_s": 0.04271054267883301
+     }
+    ],
+    "peak_alloc_mib": 1069.5,
+    "peak_reserved_mib": 1306.0,
+    "nvidia_smi_process_mib": 1776.0,
+    "gpu_name": "NVIDIA GeForce RTX 4090"
+   },
+   {
+    "worker": 2,
+    "start": 1797919768.9011316,
+    "end": 1797919779.6658857,
+    "jobs": [
+     {
+      "group": "GF7",
+      "fraction": 100,
+      "epochs": 20,
+      "train_s": 5.301703453063965,
+      "score_s": 0.1891939640045166
+     },
+     {
+      "group": "GF4",
+      "fraction": 100,
+      "epochs": 20,
+      "train_s": 3.2302680015563965,
+      "score_s": 0.1050567626953125
+     },
+     {
+      "group": "GF7",
+      "fraction": 25,
+      "epochs": 20,
+      "train_s": 1.1722056865692139,
+      "score_s": 0.13445830345153809
+     },
+     {
+      "group": "GF4",
+      "fraction": 25,
+      "epochs": 20,
+      "train_s": 0.5836243629455566,
+      "score_s": 0.04488348960876465
+     }
+    ],
+    "peak_alloc_mib": 1069.5,
+    "peak_reserved_mib": 1306.0,
+    "nvidia_smi_process_mib": 1776.0,
+    "gpu_name": "NVIDIA GeForce RTX 4090"
+   },
+   {
+    "worker": 3,
+    "start": 1797919768.804822,
+    "end": 1797919780.083746,
+    "jobs": [
+     {
+      "group": "GF7",
+      "fraction": 100,
+      "epochs": 20,
+      "train_s": 5.27109956741333,
+      "score_s": 0.20523405075073242
+     },
+     {
+      "group": "GF4",
+      "fraction": 100,
+      "epochs": 20,
+      "train_s": 3.284636974334717,
+      "score_s": 0.10561227798461914
+     },
+     {
+      "group": "GF7",
+      "fraction": 25,
+      "epochs": 20,
+      "train_s": 1.3936784267425537,
+      "score_s": 0.1288762092590332
+     },
+     {
+      "group": "GF4",
+      "fraction": 25,
+      "epochs": 20,
+      "train_s": 0.8471143245697021,
+      "score_s": 0.040340423583984375
+     }
+    ],
+    "peak_alloc_mib": 1069.5,
+    "peak_reserved_mib": 1306.0,
+    "nvidia_smi_process_mib": 1776.0,
+    "gpu_name": "NVIDIA GeForce RTX 4090"
+   }
+  ]
+ },
+ {
+  "time": "2026-12-22T14:10:09+08:00",
+  "commit": "eadeeecf97c89ac1b71e28baacb8f2f068c97986",
+  "workers": 8,
+  "epochs": 20,
+  "wall_s": 19.33,
+  "short_jobs": 32,
+  "short_jobs_per_min": 99.33,
+  "gpu_name": "NVIDIA GeForce RTX 4090",
+  "per_worker": [
+   {
+    "worker": 0,
+    "start": 1797919789.0318723,
+    "end": 1797919808.2227578,
+    "jobs": [
+     {
+      "group": "GF7",
+      "fraction": 100,
+      "epochs": 20,
+      "train_s": 8.7619948387146,
+      "score_s": 0.3656935691833496
+     },
+     {
+      "group": "GF4",
+      "fraction": 100,
+      "epochs": 20,
+      "train_s": 5.157902479171753,
+      "score_s": 0.10710930824279785
+     },
+     {
+      "group": "GF7",
+      "fraction": 25,
+      "epochs": 20,
+      "train_s": 2.6728529930114746,
+      "score_s": 0.41733670234680176
+     },
+     {
+      "group": "GF4",
+      "fraction": 25,
+      "epochs": 20,
+      "train_s": 1.5838170051574707,
+      "score_s": 0.12029004096984863
+     }
+    ],
+    "peak_alloc_mib": 1069.5,
+    "peak_reserved_mib": 1306.0,
+    "nvidia_smi_process_mib": 1776.0,
+    "gpu_name": "NVIDIA GeForce RTX 4090"
+   },
+   {
+    "worker": 1,
+    "start": 1797919789.0941665,
+    "end": 1797919808.219299,
+    "jobs": [
+     {
+      "group": "GF7",
+      "fraction": 100,
+      "epochs": 20,
+      "train_s": 8.72145700454712,
+      "score_s": 0.3498411178588867
+     },
+     {
+      "group": "GF4",
+      "fraction": 100,
+      "epochs": 20,
+      "train_s": 5.158278703689575,
+      "score_s": 0.10573482513427734
+     },
+     {
+      "group": "GF7",
+      "fraction": 25,
+      "epochs": 20,
+      "train_s": 2.6613962650299072,
+      "score_s": 0.4160928726196289
+     },
+     {
+      "group": "GF4",
+      "fraction": 25,
+      "epochs": 20,
+      "train_s": 1.5861639976501465,
+      "score_s": 0.12239360809326172
+     }
+    ],
+    "peak_alloc_mib": 1069.5,
+    "peak_reserved_mib": 1306.0,
+    "nvidia_smi_process_mib": 1776.0,
+    "gpu_name": "NVIDIA GeForce RTX 4090"
+   },
+   {
+    "worker": 2,
+    "start": 1797919788.9584837,
+    "end": 1797919808.208729,
+    "jobs": [
+     {
+      "group": "GF7",
+      "fraction": 100,
+      "epochs": 20,
+      "train_s": 8.494821071624756,
+      "score_s": 0.5004265308380127
+     },
+     {
+      "group": "GF4",
+      "fraction": 100,
+      "epochs": 20,
+      "train_s": 5.235547304153442,
+      "score_s": 0.1571660041809082
+     },
+     {
+      "group": "GF7",
+      "fraction": 25,
+      "epochs": 20,
+      "train_s": 2.547905683517456,
+      "score_s": 0.5004587173461914
+     },
+     {
+      "group": "GF4",
+      "fraction": 25,
+      "epochs": 20,
+      "train_s": 1.6552345752716064,
+      "score_s": 0.15509390830993652
+     }
+    ],
+    "peak_alloc_mib": 1069.5,
+    "peak_reserved_mib": 1306.0,
+    "nvidia_smi_process_mib": 1776.0,
+    "gpu_name": "NVIDIA GeForce RTX 4090"
+   },
+   {
+    "worker": 3,
+    "start": 1797919788.9585197,
+    "end": 1797919808.205632,
+    "jobs": [
+     {
+      "group": "GF7",
+      "fraction": 100,
+      "epochs": 20,
+      "train_s": 8.604392766952515,
+      "score_s": 0.47043609619140625
+     },
+     {
+      "group": "GF4",
+      "fraction": 100,
+      "epochs": 20,
+      "train_s": 5.188973426818848,
+      "score_s": 0.14911723136901855
+     },
+     {
+      "group": "GF7",
+      "fraction": 25,
+      "epochs": 20,
+      "train_s": 2.5584330558776855,
+      "score_s": 0.496018648147583
+     },
+     {
+      "group": "GF4",
+      "fraction": 25,
+      "epochs": 20,
+      "train_s": 1.622746467590332,
+      "score_s": 0.15342140197753906
+     }
+    ],
+    "peak_alloc_mib": 1069.5,
+    "peak_reserved_mib": 1306.0,
+    "nvidia_smi_process_mib": 1776.0,
+    "gpu_name": "NVIDIA GeForce RTX 4090"
+   },
+   {
+    "worker": 4,
+    "start": 1797919789.0790687,
+    "end": 1797919808.2417727,
+    "jobs": [
+     {
+      "group": "GF7",
+      "fraction": 100,
+      "epochs": 20,
+      "train_s": 8.754883527755737,
+      "score_s": 0.3359503746032715
+     },
+     {
+      "group": "GF4",
+      "fraction": 100,
+      "epochs": 20,
+      "train_s": 5.162549257278442,
+      "score_s": 0.11333203315734863
+     },
+     {
+      "group": "GF7",
+      "fraction": 25,
+      "epochs": 20,
+      "train_s": 2.705409049987793,
+      "score_s": 0.37300920486450195
+     },
+     {
+      "group": "GF4",
+      "fraction": 25,
+      "epochs": 20,
+      "train_s": 1.642451524734497,
+      "score_s": 0.0707087516784668
+     }
+    ],
+    "peak_alloc_mib": 1069.5,
+    "peak_reserved_mib": 1306.0,
+    "nvidia_smi_process_mib": 1776.0,
+    "gpu_name": "NVIDIA GeForce RTX 4090"
+   },
+   {
+    "worker": 5,
+    "start": 1797919788.9757843,
+    "end": 1797919808.209649,
+    "jobs": [
+     {
+      "group": "GF7",
+      "fraction": 100,
+      "epochs": 20,
+      "train_s": 8.596250057220459,
+      "score_s": 0.4709339141845703
+     },
+     {
+      "group": "GF4",
+      "fraction": 100,
+      "epochs": 20,
+      "train_s": 5.1799538135528564,
+      "score_s": 0.1493830680847168
+     },
+     {
+      "group": "GF7",
+      "fraction": 25,
+      "epochs": 20,
+      "train_s": 2.5639522075653076,
+      "score_s": 0.5089938640594482
+     },
+     {
+      "group": "GF4",
+      "fraction": 25,
+      "epochs": 20,
+      "train_s": 1.6040382385253906,
+      "score_s": 0.15677499771118164
+     }
+    ],
+    "peak_alloc_mib": 1069.5,
+    "peak_reserved_mib": 1306.0,
+    "nvidia_smi_process_mib": 1776.0,
+    "gpu_name": "NVIDIA GeForce RTX 4090"
+   },
+   {
+    "worker": 6,
+    "start": 1797919788.9122548,
+    "end": 1797919808.203641,
+    "jobs": [
+     {
+      "group": "GF7",
+      "fraction": 100,
+      "epochs": 20,
+      "train_s": 8.401941776275635,
+      "score_s": 0.5153560638427734
+     },
+     {
+      "group": "GF4",
+      "fraction": 100,
+      "epochs": 20,
+      "train_s": 5.298944473266602,
+      "score_s": 0.1893939971923828
+     },
+     {
+      "group": "GF7",
+      "fraction": 25,
+      "epochs": 20,
+      "train_s": 2.5750622749328613,
+      "score_s": 0.49741029739379883
+     },
+     {
+      "group": "GF4",
+      "fraction": 25,
+      "epochs": 20,
+      "train_s": 1.6597940921783447,
+      "score_s": 0.15092992782592773
+     }
+    ],
+    "peak_alloc_mib": 1069.5,
+    "peak_reserved_mib": 1306.0,
+    "nvidia_smi_process_mib": 1776.0,
+    "gpu_name": "NVIDIA GeForce RTX 4090"
+   },
+   {
+    "worker": 7,
+    "start": 1797919789.0346344,
+    "end": 1797919808.204645,
+    "jobs": [
+     {
+      "group": "GF7",
+      "fraction": 100,
+      "epochs": 20,
+      "train_s": 8.558287382125854,
+      "score_s": 0.46454644203186035
+     },
+     {
+      "group": "GF4",
+      "fraction": 100,
+      "epochs": 20,
+      "train_s": 5.167706727981567,
+      "score_s": 0.1472327709197998
+     },
+     {
+      "group": "GF7",
+      "fraction": 25,
+      "epochs": 20,
+      "train_s": 2.5606822967529297,
+      "score_s": 0.5050888061523438
+     },
+     {
+      "group": "GF4",
+      "fraction": 25,
+      "epochs": 20,
+      "train_s": 1.6107149124145508,
+      "score_s": 0.15114188194274902
+     }
+    ],
+    "peak_alloc_mib": 1069.5,
+    "peak_reserved_mib": 1306.0,
+    "nvidia_smi_process_mib": 1776.0,
+    "gpu_name": "NVIDIA GeForce RTX 4090"
+   }
+  ]
+ }
+]

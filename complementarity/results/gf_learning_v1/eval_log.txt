@@ -1,0 +1,2 @@
+2026-12-22 17:12 | commit=a71fd74d132ab46bea16846dffd1df727ca4616d | mode=formal | args=--run gf_learning_v1 --formal | outcome=gate passed (per-call scores are read next)
+2026-12-22 17:12 | commit=a71fd74d132ab46bea16846dffd1df727ca4616d | mode=formal | args=--run gf_learning_v1 --formal | outcome=completed (23.3 s)

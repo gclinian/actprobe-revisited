@@ -1,0 +1,873 @@
+{
+ "status": "exploratory training diagnostic added to RQ4 after all earlier results were seen (docs/plan/PLAN_GF_LEARNING.md); same rollouts and test scenes as before",
+ "mode": "formal",
+ "run": "gf_learning_v1",
+ "completeness_gate": {
+  "passed": true,
+  "mode": "formal",
+  "plan_json": {
+   "run": "gf_learning_v1",
+   "smoke": false,
+   "config_sha": "f31c21d1cad08eb52c4b40a3d516925068e00ebd",
+   "config_sha_recomputed": "f31c21d1cad08eb52c4b40a3d516925068e00ebd",
+   "plan_doc": "docs/plan/PLAN_GF_LEARNING.md",
+   "plan_doc_sha256": "3de2ffcc38621170e2789c7502a488241a88989283705acd8619cca63d773d4e",
+   "plan_doc_sha256_now": "0cefa8e8fc6f1df714940be6e6675a6b1d4e98cb399b18769b296de15693b40d",
+   "written_at": "2026-12-22T14:05:29+08:00",
+   "sha256": "26c5345004c64de35a21dd6f74bc9c9920bab95d209f6dd3114a2e0bfb10d44a",
+   "out_copy": "identical"
+  },
+  "files": {
+   "unexpected_npz": [],
+   "other_files": [],
+   "batches": {
+    "K1": {
+     "expected": 540,
+     "present": 540,
+     "missing": 0,
+     "missing_examples": [],
+     "done_file": "DONE_K1"
+    },
+    "K2": {
+     "expected": 240,
+     "present": 240,
+     "missing": 0,
+     "missing_examples": [],
+     "done_file": "DONE_K2"
+    },
+    "K3": {
+     "expected": 720,
+     "present": 720,
+     "missing": 0,
+     "missing_examples": [],
+     "done_file": "DONE_K3"
+    },
+    "K4": {
+     "expected": 960,
+     "present": 960,
+     "missing": 0,
+     "missing_examples": [],
+     "done_file": "DONE_K4"
+    }
+   }
+  },
+  "labels": {
+   "groups_checked": 300,
+   "not_unique": 0,
+   "perm_equal_true": 0,
+   "perm_equal_other_perm": 0,
+   "perm0_100_vs_gf25_mismatch": 0,
+   "recomputed": "own implementation of plan section 3 (checked against v4_train.fit_labels_v4)"
+  },
+  "uniformity": {
+   "values": {
+    "code_sha": {
+     "K1": [
+      "00f050b354d58918b4400efdfad727665dd53232f30bfa5fe65d20e3d6f8cdee"
+     ],
+     "K2": [
+      "00f050b354d58918b4400efdfad727665dd53232f30bfa5fe65d20e3d6f8cdee"
+     ],
+     "K3": [
+      "00f050b354d58918b4400efdfad727665dd53232f30bfa5fe65d20e3d6f8cdee"
+     ],
+     "K4": [
+      "00f050b354d58918b4400efdfad727665dd53232f30bfa5fe65d20e3d6f8cdee"
+     ]
+    },
+    "runner_sha": {
+     "K1": [
+      "60c8fdde4474d1a0b485c8432eae982c33ba859267387ac9c9cff466d1f371a3"
+     ],
+     "K2": [
+      "60c8fdde4474d1a0b485c8432eae982c33ba859267387ac9c9cff466d1f371a3"
+     ],
+     "K3": [
+      "60c8fdde4474d1a0b485c8432eae982c33ba859267387ac9c9cff466d1f371a3"
+     ],
+     "K4": [
+      "60c8fdde4474d1a0b485c8432eae982c33ba859267387ac9c9cff466d1f371a3"
+     ]
+    },
+    "gpu_name": {
+     "K1": [
+      "NVIDIA GeForce RTX 4090"
+     ],
+     "K2": [
+      "NVIDIA GeForce RTX 4090"
+     ],
+     "K3": [
+      "NVIDIA GeForce RTX 4090"
+     ],
+     "K4": [
+      "NVIDIA GeForce RTX 4090"
+     ]
+    },
+    "torch_version": {
+     "K1": [
+      "2.10.0+cu128"
+     ],
+     "K2": [
+      "2.10.0+cu128"
+     ],
+     "K3": [
+      "2.10.0+cu128"
+     ],
+     "K4": [
+      "2.10.0+cu128"
+     ]
+    }
+   },
+   "commits": {
+    "K1": [
+     "fa02f4c525d5acdaf61f09589e1aef61e7fae63c"
+    ],
+    "K2": [
+     "71d65757ee8f980c6f0b543e11a498b8b7b9e29d"
+    ],
+    "K3": [
+     "71d65757ee8f980c6f0b543e11a498b8b7b9e29d"
+    ],
+    "K4": [
+     "a046e454f2b68ee4f0879bbd0fedfe7256465f99"
+    ]
+   }
+  },
+  "selftest": {
+   "all_passed": true,
+   "sha256": "7f4b901d16da9eb704ebe71529a065bc9cebca8c814e24055f220a5c24970fad",
+   "commit": "6325b233e0539d28cbe809ed2e8255c4d1b75af6",
+   "finished_at": "2026-12-22 15:08",
+   "n_tests": 56
+  },
+  "gf_learning_eval_sha256": "7f4b901d16da9eb704ebe71529a065bc9cebca8c814e24055f220a5c24970fad",
+  "batch_problems": {
+   "K1": 0,
+   "K2": 0,
+   "K3": 0,
+   "K4": 0
+  },
+  "included": [
+   "K1",
+   "K2",
+   "K3",
+   "K4"
+  ],
+  "excluded": {}
+ },
+ "precheck": {
+  "sha256": "c48f65544c383787f8d8ee34a2cfab0546f9b120ab3a53f02d549d6b4adbbed4",
+  "n_flags": 13,
+  "failed": [],
+  "all_passed": true
+ },
+ "unit_tests": {
+  "sha256": "9eb2ea31af68f8758e5d8f34b4b96f02dd5346d7ea242ac4949cdec75e8fd3a0",
+  "n_flags": 93,
+  "failed": [],
+  "all_passed": true
+ },
+ "batches": {
+  "included": [
+   "K1",
+   "K2",
+   "K3",
+   "K4"
+  ],
+  "excluded": {},
+  "fits_per_batch": {
+   "K1": 540,
+   "K2": 240,
+   "K3": 720,
+   "K4": 960
+  },
+  "expected_per_batch": {
+   "K1": 540,
+   "K2": 240,
+   "K3": 720,
+   "K4": 960
+  }
+ },
+ "score_structure": {
+  "passed": true,
+  "fits_read": 2460,
+  "bad": 0,
+  "same_epoch_scores_differ": 0,
+  "same_epoch_scores_differ_examples": [],
+  "val_auroc_recomputed_from_scores": {
+   "n": 7380,
+   "max_abs_diff": 0.001984126984127088,
+   "n_above_1e_9": 5,
+   "n_above_1e_9_within_slack": 5,
+   "within_slack_examples": [
+    "gl-perm0-GF7-p100-u0-f1-s1-lr0.001_wd0.01: ARANK 0.00198 <= 0.0595",
+    "gl-perm1-GF4-p100-u0-f4-s0-lr0.001_wd0.0001: ARANK 0.00173 <= 0.00173",
+    "gl-perm3-GF7-p100-u0-f2-s2-lr0.001_wd0.0001: A10 0.00191 <= 0.00573",
+    "gl-perm3-GF7-p100-u0-f2-s2-lr0.001_wd0.0001: A100 0.00191 <= 0.00573",
+    "gl-perm3-GF7-p100-u0-f2-s2-lr0.001_wd0.0001: ARANK 0.00191 <= 0.00573"
+   ],
+   "near_tie_window": 1e-05,
+   "checked": true,
+   "note": "validation pairs only; a difference above the score-rounding slack is a score-structure problem of the fit (stops K1 / K2, excludes K3 / K4)"
+  }
+ },
+ "pairs": {
+  "n_pairs": 815,
+  "n_scenes": 151,
+  "n_tasks": 10,
+  "fail_side_fails": true,
+  "success_side_succeeds": true,
+  "same_scene": true,
+  "both_in_E": true,
+  "success_runs_to_c": true,
+  "passed": true
+ },
+ "split_subset_labels": {
+  "parts_equal_recomputed": true,
+  "subset_sha_equal": true,
+  "y_fit_sha_recomputed": true,
+  "n_val_pairs_recomputed": true,
+  "labels": {
+   "groups_checked": 300,
+   "not_unique": 0,
+   "perm_equal_true": 0,
+   "perm_equal_other_perm": 0,
+   "perm0_100_vs_gf25_mismatch": 0,
+   "recomputed": "own implementation of plan section 3 (checked against v4_train.fit_labels_v4)"
+  },
+  "n_train_val_test": {
+   "0": [
+    1920,
+    480,
+    600
+   ],
+   "1": [
+    1920,
+    480,
+    600
+   ],
+   "2": [
+    1920,
+    480,
+    600
+   ],
+   "3": [
+    1920,
+    480,
+    600
+   ],
+   "4": [
+    1920,
+    480,
+    600
+   ]
+  }
+ },
+ "candidates": {
+  "recomputed_from_hist_ucheck": true,
+  "n_fits": 2460,
+  "rule": "A10 strict new minimum + patience 10; A100 earliest min; ARANK max val_auroc, then lower val_bce, then earlier epoch; U700 earliest min of 14 checks"
+ },
+ "selection": {
+  "n_rows": 2460,
+  "arms_without_full_selection": {},
+  "rule": "A10 / A100 / U700: lowest candidate val_bce, ties smallest cfg name; ARANK: highest val_auroc, then lower val_bce, then earlier epoch, then smallest cfg name"
+ },
+ "oof_coverage": {
+  "n_arms": 164,
+  "episodes_one_score_per_seed": [
+   3000
+  ]
+ },
+ "regression_vs_gf25_v1": {
+  "n_cells": 180,
+  "n_bit_identical": 180,
+  "max_abs_diff": 0.0,
+  "n_a10_val_epoch_stop_equal": 180,
+  "n_selected": 45,
+  "n_selection_equal": 45,
+  "selection_differences": [],
+  "all_identical": true,
+  "note": "if not identical, the paired comparisons of experiment A stay inside the new run (plan section 4); the size of the difference is given above",
+  "cells_not_identical": []
+ },
+ "reference_gf25_v1": {
+  "rows": {
+   "GF4": {
+    "estimate": 0.7186094069529654,
+    "ci_lo": 0.6743135637975516,
+    "ci_hi": 0.7600021929824561,
+    "max_abs_diff": 0.0
+   },
+   "GF6": {
+    "estimate": 0.638241308793456,
+    "ci_lo": 0.5948911039092845,
+    "ci_hi": 0.6822916666666666,
+    "max_abs_diff": 0.0
+   },
+   "GF7": {
+    "estimate": 0.6858895705521473,
+    "ci_lo": 0.6388497435034084,
+    "ci_hi": 0.7302621836548008,
+    "max_abs_diff": 0.0
+   }
+  },
+  "max_abs_diff": 0.0,
+  "tol": 1e-12,
+  "passed": true,
+  "source": "complementarity/results/gated_fusion/metrics.csv"
+ },
+ "reference_phase1": {
+  "rows": {
+   "M4": {
+    "estimate": 0.6957055214723926,
+    "ci_lo": 0.6487923934015173,
+    "ci_hi": 0.7398213831944621,
+    "max_abs_diff": 0.0
+   },
+   "M6": {
+    "estimate": 0.6314928425357874,
+    "ci_lo": 0.5878996388269992,
+    "ci_hi": 0.6760388714058027,
+    "max_abs_diff": 0.0
+   },
+   "M7": {
+    "estimate": 0.6642126789366052,
+    "ci_lo": 0.6158867234312669,
+    "ci_hi": 0.7103086858844079,
+    "max_abs_diff": 0.0
+   }
+  },
+  "max_abs_diff": 0.0,
+  "tol": 1e-12,
+  "passed": true,
+  "source": "complementarity/results/gated_fusion/metrics.csv (phase1 rows)"
+ },
+ "controls": {
+  "A-D10": {
+   "contrast": "GF7 - GF4, 100 %",
+   "rule": "A10",
+   "role": "judged",
+   "arms": [
+    "true-GF4-p100-u0-A10",
+    "true-GF7-p100-u0-A10"
+   ],
+   "level_ok": true,
+   "diff_ok": true,
+   "control_pass": true,
+   "reading": "cannot be distinguished",
+   "perm0": {
+    "arms_ci_lo": {
+     "perm0-GF7-p100-u0-A10": 0.4704292232597623,
+     "perm0-GF4-p100-u0-A10": 0.4483503836055547
+    },
+    "diff": {
+     "estimate": 0.026380368098159513,
+     "ci_lo": -0.020242706967147348,
+     "ci_hi": 0.07534927100846654
+    },
+    "level_ok": true,
+    "diff_ok": true
+   },
+   "replicates": {
+    "0": {
+     "level_ok": true,
+     "diff_ok": true
+    },
+    "1": {
+     "level_ok": false,
+     "diff_ok": true
+    },
+    "2": {
+     "level_ok": false,
+     "diff_ok": true
+    },
+    "3": {
+     "level_ok": true,
+     "diff_ok": true
+    },
+    "4": {
+     "level_ok": false,
+     "diff_ok": true
+    }
+   },
+   "n_reps_violating": 3,
+   "control_unstable": true
+  },
+  "A-D100": {
+   "contrast": "GF7 - GF4, 100 %",
+   "rule": "A100",
+   "role": "judged",
+   "arms": [
+    "true-GF4-p100-u0-A100",
+    "true-GF7-p100-u0-A100"
+   ],
+   "level_ok": true,
+   "diff_ok": true,
+   "control_pass": true,
+   "reading": "cannot be distinguished",
+   "perm0": {
+    "arms_ci_lo": {
+     "perm0-GF7-p100-u0-A100": 0.4711194217247811,
+     "perm0-GF4-p100-u0-A100": 0.45588097935403327
+    },
+    "diff": {
+     "estimate": 0.021676891615541927,
+     "ci_lo": -0.028228169754790283,
+     "ci_hi": 0.06977176771871538
+    },
+    "level_ok": true,
+    "diff_ok": true
+   },
+   "replicates": {
+    "0": {
+     "level_ok": true,
+     "diff_ok": true
+    },
+    "1": {
+     "level_ok": false,
+     "diff_ok": true
+    },
+    "2": {
+     "level_ok": false,
+     "diff_ok": true
+    },
+    "3": {
+     "level_ok": true,
+     "diff_ok": true
+    },
+    "4": {
+     "level_ok": false,
+     "diff_ok": true
+    }
+   },
+   "n_reps_violating": 3,
+   "control_unstable": true
+  },
+  "A-DD": {
+   "contrast": "A-D100 - A-D10",
+   "rule": "A100 - A10",
+   "role": "main",
+   "arms": [
+    "true-GF4-p100-u0-A10",
+    "true-GF4-p100-u0-A100",
+    "true-GF7-p100-u0-A10",
+    "true-GF7-p100-u0-A100"
+   ],
+   "level_ok": true,
+   "diff_ok": true,
+   "control_pass": true,
+   "reading": "cannot be distinguished",
+   "perm0": {
+    "arms_ci_lo": {
+     "perm0-GF7-p100-u0-A100": 0.4711194217247811,
+     "perm0-GF4-p100-u0-A100": 0.45588097935403327,
+     "perm0-GF7-p100-u0-A10": 0.4704292232597623,
+     "perm0-GF4-p100-u0-A10": 0.4483503836055547
+    },
+    "diff": {
+     "estimate": -0.004703476482617586,
+     "ci_lo": -0.028824370508456258,
+     "ci_hi": 0.020454706685886354
+    },
+    "level_ok": true,
+    "diff_ok": true
+   },
+   "replicates": {
+    "0": {
+     "level_ok": true,
+     "diff_ok": true
+    },
+    "1": {
+     "level_ok": false,
+     "diff_ok": true
+    },
+    "2": {
+     "level_ok": false,
+     "diff_ok": true
+    },
+    "3": {
+     "level_ok": true,
+     "diff_ok": true
+    },
+    "4": {
+     "level_ok": false,
+     "diff_ok": false
+    }
+   },
+   "n_reps_violating": 3,
+   "control_unstable": true
+  },
+  "A-OWN7": {
+   "contrast": "GF7 (A100) - GF7 (A10), 100 %",
+   "rule": "A100 - A10",
+   "role": "judged",
+   "arms": [
+    "true-GF7-p100-u0-A10",
+    "true-GF7-p100-u0-A100"
+   ],
+   "level_ok": true,
+   "diff_ok": true,
+   "control_pass": true,
+   "reading": "cannot be distinguished",
+   "perm0": {
+    "arms_ci_lo": {
+     "perm0-GF7-p100-u0-A100": 0.4711194217247811,
+     "perm0-GF7-p100-u0-A10": 0.4704292232597623
+    },
+    "diff": {
+     "estimate": 0.003476482617586914,
+     "ci_lo": -0.017962412665802494,
+     "ci_hi": 0.026392609647498417
+    },
+    "level_ok": true,
+    "diff_ok": true
+   },
+   "replicates": {
+    "0": {
+     "level_ok": true,
+     "diff_ok": true
+    },
+    "1": {
+     "level_ok": false,
+     "diff_ok": true
+    },
+    "2": {
+     "level_ok": true,
+     "diff_ok": true
+    },
+    "3": {
+     "level_ok": true,
+     "diff_ok": true
+    },
+    "4": {
+     "level_ok": false,
+     "diff_ok": true
+    }
+   },
+   "n_reps_violating": 2,
+   "control_unstable": true
+  },
+  "A-OWN4": {
+   "contrast": "GF4 (A100) - GF4 (A10), 100 %",
+   "rule": "A100 - A10",
+   "role": "judged",
+   "arms": [
+    "true-GF4-p100-u0-A10",
+    "true-GF4-p100-u0-A100"
+   ],
+   "level_ok": true,
+   "diff_ok": true,
+   "control_pass": true,
+   "reading": "cannot be distinguished",
+   "perm0": {
+    "arms_ci_lo": {
+     "perm0-GF4-p100-u0-A100": 0.45588097935403327,
+     "perm0-GF4-p100-u0-A10": 0.4483503836055547
+    },
+    "diff": {
+     "estimate": 0.008179959100204498,
+     "ci_lo": -0.00665526656214096,
+     "ci_hi": 0.02389855564666479
+    },
+    "level_ok": true,
+    "diff_ok": true
+   },
+   "replicates": {
+    "0": {
+     "level_ok": true,
+     "diff_ok": true
+    },
+    "1": {
+     "level_ok": false,
+     "diff_ok": true
+    },
+    "2": {
+     "level_ok": false,
+     "diff_ok": true
+    },
+    "3": {
+     "level_ok": true,
+     "diff_ok": true
+    },
+    "4": {
+     "level_ok": false,
+     "diff_ok": true
+    }
+   },
+   "n_reps_violating": 3,
+   "control_unstable": true
+  },
+  "B-D25": {
+   "contrast": "GF7 - GF4, 25 % (subset 1)",
+   "rule": "A100",
+   "role": "judged",
+   "arms": [
+    "true-GF4-p025-u1-A100",
+    "true-GF7-p025-u1-A100"
+   ],
+   "level_ok": true,
+   "diff_ok": true,
+   "control_pass": true,
+   "reading": "cannot be distinguished",
+   "perm0": {
+    "arms_ci_lo": {
+     "perm0-GF7-p025-u1-A100": 0.4883186164118367,
+     "perm0-GF4-p025-u1-A100": 0.47274107901444345
+    },
+    "diff": {
+     "estimate": 0.012065439672801633,
+     "ci_lo": -0.03194225096378609,
+     "ci_hi": 0.05771304724550268
+    },
+    "level_ok": true,
+    "diff_ok": true
+   },
+   "replicates": {
+    "0": {
+     "level_ok": true,
+     "diff_ok": true
+    },
+    "1": {
+     "level_ok": true,
+     "diff_ok": true
+    },
+    "2": {
+     "level_ok": true,
+     "diff_ok": true
+    },
+    "3": {
+     "level_ok": true,
+     "diff_ok": true
+    },
+    "4": {
+     "level_ok": true,
+     "diff_ok": true
+    }
+   },
+   "n_reps_violating": 0,
+   "control_unstable": false
+  },
+  "B-D100": {
+   "contrast": "GF7 - GF4, 100 % (= A-D100)",
+   "rule": "A100",
+   "role": "judged",
+   "arms": [
+    "true-GF4-p100-u0-A100",
+    "true-GF7-p100-u0-A100"
+   ],
+   "level_ok": true,
+   "diff_ok": true,
+   "control_pass": true,
+   "reading": "cannot be distinguished",
+   "perm0": {
+    "arms_ci_lo": {
+     "perm0-GF7-p100-u0-A100": 0.4711194217247811,
+     "perm0-GF4-p100-u0-A100": 0.45588097935403327
+    },
+    "diff": {
+     "estimate": 0.021676891615541927,
+     "ci_lo": -0.028228169754790283,
+     "ci_hi": 0.06977176771871538
+    },
+    "level_ok": true,
+    "diff_ok": true
+   },
+   "replicates": {
+    "0": {
+     "level_ok": true,
+     "diff_ok": true
+    },
+    "1": {
+     "level_ok": false,
+     "diff_ok": true
+    },
+    "2": {
+     "level_ok": false,
+     "diff_ok": true
+    },
+    "3": {
+     "level_ok": true,
+     "diff_ok": true
+    },
+    "4": {
+     "level_ok": false,
+     "diff_ok": true
+    }
+   },
+   "n_reps_violating": 3,
+   "control_unstable": true
+  },
+  "B-DD": {
+   "contrast": "B-D100 - B-D25",
+   "rule": "A100",
+   "role": "main",
+   "arms": [
+    "true-GF4-p025-u1-A100",
+    "true-GF4-p100-u0-A100",
+    "true-GF7-p025-u1-A100",
+    "true-GF7-p100-u0-A100"
+   ],
+   "level_ok": true,
+   "diff_ok": true,
+   "control_pass": true,
+   "reading": "cannot be distinguished",
+   "perm0": {
+    "arms_ci_lo": {
+     "perm0-GF7-p100-u0-A100": 0.4711194217247811,
+     "perm0-GF4-p100-u0-A100": 0.45588097935403327,
+     "perm0-GF7-p025-u1-A100": 0.4883186164118367,
+     "perm0-GF4-p025-u1-A100": 0.47274107901444345
+    },
+    "diff": {
+     "estimate": 0.00961145194274028,
+     "ci_lo": -0.05373456744287356,
+     "ci_hi": 0.07199469741860001
+    },
+    "level_ok": true,
+    "diff_ok": true
+   },
+   "replicates": {
+    "0": {
+     "level_ok": true,
+     "diff_ok": true
+    },
+    "1": {
+     "level_ok": false,
+     "diff_ok": true
+    },
+    "2": {
+     "level_ok": false,
+     "diff_ok": true
+    },
+    "3": {
+     "level_ok": true,
+     "diff_ok": true
+    },
+    "4": {
+     "level_ok": false,
+     "diff_ok": true
+    }
+   },
+   "n_reps_violating": 3,
+   "control_unstable": true
+  }
+ },
+ "replicate_summary": {
+  "A-D10": {
+   "n_reps_violating": 3,
+   "control_unstable": true
+  },
+  "A-D100": {
+   "n_reps_violating": 3,
+   "control_unstable": true
+  },
+  "A-DD": {
+   "n_reps_violating": 3,
+   "control_unstable": true
+  },
+  "A-OWN7": {
+   "n_reps_violating": 2,
+   "control_unstable": true
+  },
+  "A-OWN4": {
+   "n_reps_violating": 3,
+   "control_unstable": true
+  },
+  "B-D25": {
+   "n_reps_violating": 0,
+   "control_unstable": false
+  },
+  "B-D100": {
+   "n_reps_violating": 3,
+   "control_unstable": true
+  },
+  "B-DD": {
+   "n_reps_violating": 3,
+   "control_unstable": true
+  }
+ },
+ "train_time_s_total": 32974.73737859726,
+ "uniformity": {
+  "values": {
+   "code_sha": {
+    "K1": [
+     "00f050b354d58918b4400efdfad727665dd53232f30bfa5fe65d20e3d6f8cdee"
+    ],
+    "K2": [
+     "00f050b354d58918b4400efdfad727665dd53232f30bfa5fe65d20e3d6f8cdee"
+    ],
+    "K3": [
+     "00f050b354d58918b4400efdfad727665dd53232f30bfa5fe65d20e3d6f8cdee"
+    ],
+    "K4": [
+     "00f050b354d58918b4400efdfad727665dd53232f30bfa5fe65d20e3d6f8cdee"
+    ]
+   },
+   "runner_sha": {
+    "K1": [
+     "60c8fdde4474d1a0b485c8432eae982c33ba859267387ac9c9cff466d1f371a3"
+    ],
+    "K2": [
+     "60c8fdde4474d1a0b485c8432eae982c33ba859267387ac9c9cff466d1f371a3"
+    ],
+    "K3": [
+     "60c8fdde4474d1a0b485c8432eae982c33ba859267387ac9c9cff466d1f371a3"
+    ],
+    "K4": [
+     "60c8fdde4474d1a0b485c8432eae982c33ba859267387ac9c9cff466d1f371a3"
+    ]
+   },
+   "gpu_name": {
+    "K1": [
+     "NVIDIA GeForce RTX 4090"
+    ],
+    "K2": [
+     "NVIDIA GeForce RTX 4090"
+    ],
+    "K3": [
+     "NVIDIA GeForce RTX 4090"
+    ],
+    "K4": [
+     "NVIDIA GeForce RTX 4090"
+    ]
+   },
+   "torch_version": {
+    "K1": [
+     "2.10.0+cu128"
+    ],
+    "K2": [
+     "2.10.0+cu128"
+    ],
+    "K3": [
+     "2.10.0+cu128"
+    ],
+    "K4": [
+     "2.10.0+cu128"
+    ]
+   }
+  },
+  "commits": {
+   "K1": [
+    "fa02f4c525d5acdaf61f09589e1aef61e7fae63c"
+   ],
+   "K2": [
+    "71d65757ee8f980c6f0b543e11a498b8b7b9e29d"
+   ],
+   "K3": [
+    "71d65757ee8f980c6f0b543e11a498b8b7b9e29d"
+   ],
+   "K4": [
+    "a046e454f2b68ee4f0879bbd0fedfe7256465f99"
+   ]
+  }
+ },
+ "settings": {
+  "c": 25,
+  "tol": 1e-06,
+  "n_boot": 2000,
+  "boot_seed": 20261118,
+  "boot_scheme": "init",
+  "level": 0.95
+ }
+}

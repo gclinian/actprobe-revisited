@@ -1,0 +1,181 @@
+{
+ "item": "Training-length and data-amount supplement of RQ4: GF4, GF6, GF7 (c = 25)",
+ "status": "exploratory training diagnostic added to RQ4 after all earlier results were seen (docs/plan/PLAN_GF_LEARNING.md); same rollouts and test scenes as before",
+ "spec": "docs/plan/PLAN_GF_LEARNING.md sections 2-7",
+ "run": "gf_learning_v1",
+ "mode": "formal",
+ "fit_code_commits": {
+  "K1": [
+   "fa02f4c525d5acdaf61f09589e1aef61e7fae63c"
+  ],
+  "K2": [
+   "71d65757ee8f980c6f0b543e11a498b8b7b9e29d"
+  ],
+  "K3": [
+   "71d65757ee8f980c6f0b543e11a498b8b7b9e29d"
+  ],
+  "K4": [
+   "a046e454f2b68ee4f0879bbd0fedfe7256465f99"
+  ]
+ },
+ "code_sha": [
+  "00f050b354d58918b4400efdfad727665dd53232f30bfa5fe65d20e3d6f8cdee"
+ ],
+ "runner_sha": [
+  "60c8fdde4474d1a0b485c8432eae982c33ba859267387ac9c9cff466d1f371a3"
+ ],
+ "evaluation_commit": "a71fd74d132ab46bea16846dffd1df727ca4616d",
+ "evaluation_code_sha256": "7f4b901d16da9eb704ebe71529a065bc9cebca8c814e24055f220a5c24970fad",
+ "evaluation_code_clean": true,
+ "dataset_sha256": "e523d020a5c75580852c745255458bc7229832369b135b96f894088f26802204",
+ "vis_sha256": "e491d637918b1dbfe6c3a3fba6253dd01b48f0e09335d8c4026ab311368cebe5",
+ "keys_sha": "1dc1d9e44ac64fd5bb1acafe4352db75971ec2ac",
+ "settings": {
+  "c": 25,
+  "groups": [
+   "GF4",
+   "GF6",
+   "GF7"
+  ],
+  "folds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "grid": [
+   {
+    "cfg": "lr0.001_wd0.0001",
+    "lr": 0.001,
+    "wd": 0.0001
+   },
+   {
+    "cfg": "lr0.001_wd0.01",
+    "lr": 0.001,
+    "wd": 0.01
+   },
+   {
+    "cfg": "lr0.0003_wd0.0001",
+    "lr": 0.0003,
+    "wd": 0.0001
+   },
+   {
+    "cfg": "lr0.0003_wd0.01",
+    "lr": 0.0003,
+    "wd": 0.01
+   }
+  ],
+  "max_epochs": 100,
+  "patience_sim": 10,
+  "batch": 64,
+  "split_seed": 20261215,
+  "perm_seed": 20261220,
+  "perm_reps": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "subset_seeds": [
+   20261222,
+   20261223,
+   20261224
+  ],
+  "fractions": [
+   25,
+   50,
+   75,
+   100
+  ],
+  "scenes_per_task": {
+   "25": 8,
+   "50": 16,
+   "75": 24,
+   "100": 32
+  },
+  "u_step": 50,
+  "u_max": 700,
+  "candidates": [
+   "A10",
+   "A100",
+   "ARANK",
+   "U700"
+  ],
+  "tol": 1e-06,
+  "feats": "dinov3_vitb16",
+  "dataset_sha256": "e523d020a5c75580852c745255458bc7229832369b135b96f894088f26802204",
+  "vis_sha256": "e491d637918b1dbfe6c3a3fba6253dd01b48f0e09335d8c4026ab311368cebe5",
+  "keys_sha": "1dc1d9e44ac64fd5bb1acafe4352db75971ec2ac",
+  "n_episodes": 3000
+ },
+ "config_sha": "f31c21d1cad08eb52c4b40a3d516925068e00ebd",
+ "batches": {
+  "included": [
+   "K1",
+   "K2",
+   "K3",
+   "K4"
+  ],
+  "excluded": []
+ },
+ "counts": {
+  "fits": 2460,
+  "fits_per_batch": {
+   "K1": 540,
+   "K2": 240,
+   "K3": 720,
+   "K4": 960
+  },
+  "selections": 2460,
+  "arms": 164,
+  "pairs": 815,
+  "scenes": 151,
+  "tasks": 10
+ },
+ "gpu_model": [
+  "NVIDIA GeForce RTX 4090"
+ ],
+ "train_time_s_total": 32974.73737859726,
+ "reference_rows": {
+  "gf25_v1": {
+   "GF4": "ref-gf25_v1-GF4",
+   "GF6": "ref-gf25_v1-GF6",
+   "GF7": "ref-gf25_v1-GF7"
+  },
+  "phase1": {
+   "M4": "ref-phase1-M4",
+   "M6": "ref-phase1-M6",
+   "M7": "ref-phase1-M7"
+  }
+ },
+ "privacy_scan": true,
+ "files": {
+  "fits.csv": "6cbf8644f13b055e6760ce812b0e50a98831298797d3f590b82d97cfa3ed7bab",
+  "selected.csv": "611bed92ef7a4df063240bf0e62f0db93be928059981127409d037744c893225",
+  "history.csv.gz": "df71c2fcad624fbe147e28e3edcbb0539db2d580bbcbbdc3c8003b90cda0cf54",
+  "ucheck.csv.gz": "6d008ce05035e82b3b89cfa11509893af41b7e837d2ce1510ec8df1b354a37ea",
+  "oof_scores.csv.gz": "f9868ae71efe79d1e6dd3fdd897403d5eedff0e6fe23c1ecfb891fd823fd3977",
+  "oof_scores_perm_reps.csv.gz": "024b7bfef356ed119188624589d0f06cfcc63952376bc52ba14420cb2aa7c483",
+  "by_pair.csv.gz": "151f1f94b46506eff97a61cb906736186a44ed4778a736ab915457d20bee576e",
+  "metrics.csv": "1839fce01e2849fb4148423945a0c8e5a340d2494b03584adb541b396e42c79c",
+  "contrasts.csv": "b57bb65fd92a135ef8faec7da6c33ebe24f73ef972238f7ccd1118f20ededed4",
+  "perm_replicates.csv": "60302a42ff66609dfcf18515c04aed9deebd3ed8f5bc0c72d55066a6fbcf2feb",
+  "per_seed.csv": "42e8d610f06cf8dd92b872ed389627bf84d912ade0ef07bd87921a339ff0406e",
+  "training_summary.csv": "17c5ebd47511e85833de77a9a2f8867abd9fe77e846e8b9d8291d7deb04b178a",
+  "checks.json": "08cc669723ae11066d3f5cf0f392ae366e1055a35d955596b969f396bebba7d6",
+  "tables_zh.md": "b13b1d0d9d0256d46bd93be6f12165daaf5c1ef49c105346758ac116fa17cfb0",
+  "plan.json": "26c5345004c64de35a21dd6f74bc9c9920bab95d209f6dd3114a2e0bfb10d44a",
+  "precheck.json": "c48f65544c383787f8d8ee34a2cfab0546f9b120ab3a53f02d549d6b4adbbed4",
+  "unit_tests.json": "9eb2ea31af68f8758e5d8f34b4b96f02dd5346d7ea242ac4949cdec75e8fd3a0",
+  "splits.csv": "86a489486babf1b4d8bf3d1daab5931deb16f6e0f3bcc0c902fb2d374c7cba72",
+  "timing.json": "f16d9dcf4cc69090770e81c2f92338c27528fc1728398e2f4b273e008cf3bcd9"
+ },
+ "evaluated_at": "2026-12-22 17:12"
+}

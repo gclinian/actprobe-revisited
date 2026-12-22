@@ -1,0 +1,189 @@
+{
+ "time": "2026-12-22T14:10:11+08:00",
+ "commit": "eadeeecf97c89ac1b71e28baacb8f2f068c97986",
+ "smoke_100_epoch_fits_single_worker": {
+  "gl-true-GF7-p100-u0-f0-s0-lr0.001_wd0.0001": {
+   "group": "GF7",
+   "fraction": 100,
+   "job_seconds": 18.89,
+   "train_time_s": 18.63393998146057,
+   "score_time_s": 0.08003735542297363,
+   "gpu_peak_alloc_mib": 1033.1,
+   "gpu_peak_reserved_mib": 1298.0,
+   "gpu_name": "NVIDIA GeForce RTX 4090"
+  },
+  "gl-true-GF4-p025-u1-f0-s0-lr0.001_wd0.0001": {
+   "group": "GF4",
+   "fraction": 25,
+   "job_seconds": 3.95,
+   "train_time_s": 3.7438769340515137,
+   "score_time_s": 0.039420127868652344,
+   "gpu_peak_alloc_mib": 668.2,
+   "gpu_peak_reserved_mib": 1298.0,
+   "gpu_name": "NVIDIA GeForce RTX 4090"
+  }
+ },
+ "save_overhead_s": 0.17,
+ "short_job_epochs": 20,
+ "per_epoch_s_single_worker": {
+  "GF7-p100": 0.2574,
+  "GF4-p100": 0.1293,
+  "GF7-p025": 0.0514,
+  "GF4-p025": 0.0378
+ },
+ "score_s_single_worker": {
+  "GF7-p100": 0.079,
+  "GF4-p100": 0.041,
+  "GF7-p025": 0.078,
+  "GF4-p025": 0.038
+ },
+ "t100_estimate_s": {
+  "GF4-p025": 4.0,
+  "GF4-p050": 7.0,
+  "GF4-p075": 10.1,
+  "GF4-p100": 13.1,
+  "GF6-p025": 5.4,
+  "GF6-p050": 12.3,
+  "GF6-p075": 19.1,
+  "GF6-p100": 26.0,
+  "GF7-p025": 5.4,
+  "GF7-p050": 12.3,
+  "GF7-p075": 19.1,
+  "GF7-p100": 26.0
+ },
+ "timing_runs": {
+  "1": {
+   "wall_s": 9.75,
+   "short_jobs": 4,
+   "short_jobs_per_min": 24.604,
+   "fits100_per_min_estimate": 4.95,
+   "slowdown_vs_1_worker": 1.0,
+   "peak_alloc_mib": [
+    1069.5
+   ],
+   "peak_reserved_mib": [
+    1306.0
+   ],
+   "nvidia_smi_process_mib": [
+    1776.0
+   ],
+   "gpu_name": "NVIDIA GeForce RTX 4090",
+   "time": "2026-12-22T14:09:22+08:00"
+  },
+  "4": {
+   "wall_s": 11.28,
+   "short_jobs": 16,
+   "short_jobs_per_min": 85.115,
+   "fits100_per_min_estimate": 18.07,
+   "slowdown_vs_1_worker": 1.095,
+   "peak_alloc_mib": [
+    1069.5,
+    1069.5,
+    1069.5,
+    1069.5
+   ],
+   "peak_reserved_mib": [
+    1306.0,
+    1306.0,
+    1306.0,
+    1306.0
+   ],
+   "nvidia_smi_process_mib": [
+    1776.0,
+    1776.0,
+    1776.0,
+    1776.0
+   ],
+   "gpu_name": "NVIDIA GeForce RTX 4090",
+   "time": "2026-12-22T14:09:40+08:00"
+  },
+  "8": {
+   "wall_s": 19.33,
+   "short_jobs": 32,
+   "short_jobs_per_min": 99.33,
+   "fits100_per_min_estimate": 20.1,
+   "slowdown_vs_1_worker": 1.969,
+   "peak_alloc_mib": [
+    1069.5,
+    1069.5,
+    1069.5,
+    1069.5,
+    1069.5,
+    1069.5,
+    1069.5,
+    1069.5
+   ],
+   "peak_reserved_mib": [
+    1306.0,
+    1306.0,
+    1306.0,
+    1306.0,
+    1306.0,
+    1306.0,
+    1306.0,
+    1306.0
+   ],
+   "nvidia_smi_process_mib": [
+    1776.0,
+    1776.0,
+    1776.0,
+    1776.0,
+    1776.0,
+    1776.0,
+    1776.0,
+    1776.0
+   ],
+   "gpu_name": "NVIDIA GeForce RTX 4090",
+   "time": "2026-12-22T14:10:09+08:00"
+  }
+ },
+ "ESTIMATE": {
+  "note": "estimate, not a measurement; method in gf_learning.py cmd_timing_report",
+  "batches": {
+   "K1": {
+    "n_fits": 540,
+    "serial_single_worker_s": 7380.0,
+    "wall_s_by_workers": {
+     "1": 7380.0,
+     "4": 2155.9,
+     "8": 1937.8
+    }
+   },
+   "K2": {
+    "n_fits": 240,
+    "serial_single_worker_s": 2910.3,
+    "wall_s_by_workers": {
+     "1": 2910.3,
+     "4": 850.2,
+     "8": 764.2
+    }
+   },
+   "K3": {
+    "n_fits": 720,
+    "serial_single_worker_s": 6946.3,
+    "wall_s_by_workers": {
+     "1": 6946.3,
+     "4": 2029.2,
+     "8": 1823.9
+    }
+   },
+   "K4": {
+    "n_fits": 960,
+    "serial_single_worker_s": 11641.3,
+    "wall_s_by_workers": {
+     "1": 11641.3,
+     "4": 3400.8,
+     "8": 3056.7
+    }
+   }
+  },
+  "total_wall_s_by_workers": {
+   "1": 28877.9,
+   "4": 8436.1,
+   "8": 7582.6
+  },
+  "recommended_workers": 8,
+  "longest_fit_s_at_recommended": 51.2,
+  "any_fit_over_5_min": false
+ }
+}
