@@ -34,7 +34,7 @@ python3 -B complementarity/scripts/make_poster.py --pptx docs/poster/poster_v5.p
 python3 -B complementarity/scripts/make_poster.py --verify-pptx 某個檔案.pptx   # 只做結構查核，可查任何路徑的檔案
 ```
 
-`--check` 會：(1) 從結果表重新讀出每個有出處的數字，與內容檔逐位比對（含區間端點、配對數、場景數），有報告巨集的再比對 `docs/report/*_numbers.tex`（含 `qa_numbers.tex`、`qb_numbers.tex`）印出的字串；derived 數字（差值、第 k 小、計數、加總）也比對巨集；(2) 文案中的手打數字：每個文案字串去掉 `{n:ID}` 和 `meta.literal_numbers` 列出的名稱／定義後，若還有阿拉伯數字或數字英文字（one、four、five…），就不通過；(3) 計算英文正文字數（目標 160–220）；(4) 檢查每個文字框的字級不低於 26 pt，且在各角色的字級範圍內；(5) 以 Helvetica 字寬估計每個文字框的行數是否放得下、文字框之間是否重疊、結論帶的文字是否超出色帶；(6) 所有圖形都在頁面內；(7) 在記憶體裡產生 PowerPoint 套件並做結構查核（見下面「PowerPoint 版」），repo 裡的 `poster_v5.pptx` 必須與它逐部件相同。任一項不通過就以狀態碼 1 結束。`--dump-layout OUT.json` 輸出基本圖形清單（`--tex` 與 `--pptx` 用的就是這一串）；圖表上的數值標籤與直接標籤下面各有一個白色矩形（名稱 `…_bg`），畫在格線與參考線之後，線不會穿過文字。
+`--check` 會：(1) 從結果表重新讀出每個有出處的數字，與內容檔逐位比對（含區間端點、配對數、場景數），有報告巨集的再比對 `docs/report/*_numbers.tex`（含 `qa_numbers.tex`、`qb_numbers.tex`、`gfl_numbers.tex`）印出的字串；出處是 JSON 檔（例如 `plan.json`）時依 `json_path` 讀值；derived 數字（差值、第 k 小、計數、加總）也比對巨集；(2) 文案中的手打數字：每個文案字串去掉 `{n:ID}` 和 `meta.literal_numbers` 列出的名稱／定義後，若還有阿拉伯數字或數字英文字（one、four、five…），就不通過；(3) 計算英文正文字數（目標 160–220）；(4) 檢查每個文字框的字級不低於 26 pt，且在各角色的字級範圍內；(5) 以 Helvetica 字寬估計每個文字框的行數是否放得下、文字框之間是否重疊、結論帶的文字是否超出色帶；(6) 所有圖形都在頁面內；(7) 在記憶體裡產生 PowerPoint 套件並做結構查核（見下面「PowerPoint 版」），repo 裡的 `poster_v5.pptx` 必須與它逐部件相同。任一項不通過就以狀態碼 1 結束。`--dump-layout OUT.json` 輸出基本圖形清單（`--tex` 與 `--pptx` 用的就是這一串）；圖表上的數值標籤與直接標籤下面各有一個白色矩形（名稱 `…_bg`），畫在格線與參考線之後，線不會穿過文字。
 
 ## PowerPoint 版（`poster_v5.pptx`）
 
@@ -51,7 +51,7 @@ python3 -B complementarity/scripts/make_poster.py --verify-pptx 某個檔案.ppt
 - 矩形：`rect` → 矩形；有圓角的用圓角矩形（`roundRect`，調整值換算成同樣的圓角半徑）。
 - 線：兩點的線 → 直線接點（connector），右到左或下到上的線用 flipH / flipV；虛線用自訂虛線（3 mm 實、2 mm 空，同 TikZ）。方法帶裡的五條三點折線（`method/run0`…`run4`）各是一個開放的手繪多邊形（freeform），箭頭在終點。
 - 標記：圓、方塊、三角形、菱形用 PowerPoint 的內建圖形，尺寸與 TikZ 版相同，實心標記有 0.6 mm 白邊；叉號是兩條短線組成的群組。RQ1 的「Task lookup」空心方塊**沒有填白**，只有外框，和 LaTeX 版一樣：π0 那一列的兩個標記幾乎重疊，填白會把底下的 ActProbe 圓點蓋掉。
-- 群組：每個區塊一個群組（`header`、`method`、`rq1`…`rq4`、`conclusion`、`footer`），圖表與各列再分子群組（例如 `rq2/chart/row0`）；群組不縮放子物件。每個物件的名稱就是基本圖形的名稱（例如 `rq2/key_number`），在「選取範圍」窗格裡可以照名稱找到。共 257 個具名物件：149 個 `p:sp`（102 個文字框、20 個矩形、22 個標記、5 條折線）、85 條直線接點（77 條線加 4 個叉號各兩條）、23 個群組（19 個區塊群組加 4 個叉號）。
+- 群組：每個區塊一個群組（`header`、`method`、`rq1`…`rq4`、`conclusion`、`footer`），圖表與各列再分子群組（例如 `rq2/chart/row0`）；群組不縮放子物件。每個物件的名稱就是基本圖形的名稱（例如 `rq2/key_number`），在「選取範圍」窗格裡可以照名稱找到。共 275 個具名物件：159 個 `p:sp`（108 個文字框、22 個矩形、24 個標記、5 條折線）、91 條直線接點（83 條線加 4 個叉號各兩條）、25 個群組（21 個區塊群組加 4 個叉號）。（2026-12-22 17:44 第 4 題加兩列之後；之前是 257 個。）
 
 **字型。** 拉丁字母用 Arial（與 LaTeX 版的 TeX Gyre Heros 字寬相同）；作者姓名的中文 run 標成 zh-TW，東亞字型設為 Noto Sans CJK TC。海報上的非 ASCII 字元：中間點 ·、乘號 ×、en dash –、減號 −、左右箭頭 ← →、½、π、右單引號 ’，都在 Arial 的 WGL4 字集內，直接用 Arial 顯示，沒有用特殊符號字型；中文只有九個姓名字。
 - 電腦上沒有 Arial（一般 Windows 與 macOS 都有）：PowerPoint 會換成系統的無襯線字型，LibreOffice 通常換成字寬相同的 Liberation Sans。
@@ -64,7 +64,7 @@ python3 -B complementarity/scripts/make_poster.py --verify-pptx 某個檔案.ppt
 - 投影片文字不含連續空格、行首行尾空格、直引號 `'`／`` ` `` 或 `--`（直接查投影片上的字，不經過 `pptx_typeset()`）。
 - 投影片大小是 30,276,000 × 42,804,000 EMU。
 - 每個元素的子元素順序符合程式裡的順序表 `OOXML_ORDER`（依 ECMA-376 的 schema 序列寫成），沒有出現表外的元素或屬性，所以沒有圖片（`p:pic`）或物件（`p:graphicFrame`）。
-- 版面的 230 個基本圖形在投影片上各出現一次、順序（前後疊放）相同；位置與大小誤差在 1 EMU 以內；文字框的字級、行距、粗體、顏色、對齊、下標、字型與文字都和基本圖形一致；物件 id 不重複；群組範圍等於子物件範圍、不縮放；沒有物件超出投影片。
+- 版面的 246 個基本圖形（加列之前 230 個）在投影片上各出現一次、順序（前後疊放）相同；位置與大小誤差在 1 EMU 以內；文字框的字級、行距、粗體、顏色、對齊、下標、字型與文字都和基本圖形一致；物件 id 不重複；群組範圍等於子物件範圍、不縮放；沒有物件超出投影片。
 - 用 27 種故意改壞的檔案（例如調換子元素順序、改字級、刪物件、拿掉 content type、改投影片大小）測過，`--check` 全部抓到。查核後另用 `--verify-pptx`（只做結構查核，不和產生器輸出比對）測了 18 種：刪 slide→slideLayout、slideLayout→slideMaster、slideMaster→theme、presentation→theme、套件→officeDocument 的 relationship，slide 多一條 slideLayout，`sldId` 指到 theme，題條改回兩個空格，撇號改回 `'`，`sz=99`，`prst="elipse"`，顏色 `980D2G`，母片的 `schemeClr` 與 `defRPr sz`、theme 的小寫顏色、`sldMasterId` 太小、箭頭 `len="xl"`、`clrMap` 錯值，全部抓到；直接改 renderer 讓它漏寫 slide 的 rels，結構查核也抓到。
 - 另用暫存的小程式把 `slide1.xml` 畫成 PDF（不經過版面程式，直接讀 XML），和 LaTeX 版的整頁與局部放大圖並排比對：各區塊、位置、圖表與文字都對得上，沒有缺物件，沒有物件超出頁面。這張圖是 TeX 排的字，不代表 PowerPoint 的實際換行。
 
@@ -79,7 +79,7 @@ python3 -B complementarity/scripts/make_poster.py --verify-pptx 某個檔案.ppt
 
 - 文案直接改 `poster_content.json`，再跑上面的指令。行內標記：`**粗體**`、`==酒紅粗體==`、`π_{0.5}`（下標）、`{n:ID}`（數字 ID 的顯示值）、`{n:ID:ci}`（區間）、`{n:ID:np}`、`{n:ID:ns}`（配對數、場景數）。文案裡不要直接打數字（包括設計常數，例如第 130／250 步）：先在 `numbers` 建一項並寫出處。
 - 數字一律放在 `numbers` 區塊：`value` 存結果表中未四捨五入的原值，`scale` 是顯示時乘上的倍數，產生器只四捨五入一次（half to even，與 `v3_report_numbers.py` 相同）。差值、第 k 小、計數與加總用 `derived` 從未四捨五入的值計算，不從顯示值相減。對某張圖所有列的運算用 `of_rows: [panel, 欄位]`，集合由圖的列自動決定，不能手選。
-- RQ4 圖的列是資料：在 `panels[3].figure.rows` 加一列（並在 `numbers` 加上它的數字與出處）即可，最多 `max_rows`（4）列，不必改版面。已用 4 列試排並通過查核（兩行的列註會很靠近下一列的列名，加列時請目視確認）。
+- RQ4 圖的列是資料：在 `panels[3].figure.rows` 加一列（並在 `numbers` 加上它的數字與出處）即可，最多 `max_rows`（4）列，不必改版面。已用 4 列試排並通過查核（兩行的列註會很靠近下一列的列名，加列時請目視確認）。2026-12-22 17:44 起已是 4 列（見下表）；為了讓列與列之間留出空隙，第 4 題的問句刪去 camera 一字、排成一行。
 - 字放不下時先刪句子，不要把字級降到規則以下（`--check` 會擋）。
 
 ## 海報上的數字與出處
@@ -100,6 +100,10 @@ AUROC 一律 × 100；區間為 95%。所有列都由 `--check` 對結果表與�
 | 03 近期移動的定義 | last 5 call intervals | `progress_table.csv`；id=PG-b-c25-MOTIONL5-NEAR；`inputs` 欄的 `m_last5`（正則取出 5；定義見 main.tex「the last five call intervals」） | 無（定義） |
 | 04 M7 − M4（第 250 步） | −3.1 [−7.7, +1.3]，815 對 | `complementarity/results/09_phase2_summary/official_table.csv`；id=A-25-wi-M7mM4；`point`、`lo95`、`hi95` | P2:A-25-wi-M7mM4 |
 | 04 GF7 − GF4（第 250 步） | −3.3 [−7.3, +0.6]，815 對 | `complementarity/results/gated_fusion/contrasts.csv`；id=C2, labels=true；`estimate`、`ci_lo`、`ci_hi` | GF-C2-TRUE |
+| 04 GF7 − GF4, long training（第 250 步） | −2.8 [−6.8, +1.0]，815 對 | `complementarity/results/gf_learning_v1/contrasts.csv`；id=A-D100, labels=true（規則 A100：100 輪內 validation BCE 最低的權重，100% 訓練場景）；`estimate`、`ci_lo`、`ci_hi`、`n_pairs`、`n_cells`。判讀比較；置換第 0 組對照成立；讀法「無法區分」；對照不穩定（5 組中 3 組不符） | GL-A-D100 |
+| 04 GF7 − GF4, fewer scenes（第 250 步） | −2.9 [−7.5, +1.7]，815 對 | 同上檔；id=B-D25, labels=true（規則 A100，25% 訓練場景、子集 1）；同上欄。判讀比較；置換第 0 組對照成立；讀法「無法區分」；沒有對照不穩定的註記（0 / 5） | GL-B-D25 |
+| 04 列註「100 epochs」 | 100 | `complementarity/results/gf_learning_v1/plan.json`；`settings.max_epochs`（設計常數） | GL-N-EPOCHS |
+| 04 列註「25 %」 | 25 | `contrasts.csv`；id=B-D25, labels=true；`contrast` 欄的「25 %」（正則 `(\d+) %`；設計常數） | 無 |
 | 切點（第 130 步、第 250 步） | 130 / 250 | `audit/results/rep/A4_matched_pairs.csv`；detector=stac_single, window=q=0.25／q=0.50, fail_type=ALL, pairs=E；`cut_steps` | QA-CUT-EARLY-STEPS / QA-CUT-MID-STEPS |
 | 方法帶資料範圍 | 500 場景、2,750 次、902 次失敗 | `audit/results/rep/A1_icc.csv`；task=pooled；`n_inits`、`n_episodes`、`n_fail` | QA-N-SCENES-E / QA-N-RUNS-E / QA-N-FAIL-E |
 | 方法帶中段配對 | 815 對、151 場景 | `progress_table.csv`；id=PG-b-c25-ALL-NPAIRS / PG-b-c25-ALL-NSCENES | 同 id |
@@ -110,10 +114,11 @@ AUROC 一律 × 100；區間為 95%。所有列都由 `--check` 對結果表與�
 - 01：Earlier audit of the released ActProbe data; exploratory, not pre-specified.
 - 02：Replicated-scene study of the earlier audit; exploratory, not pre-specified.
 - 03：Added after the main results were seen; descriptive.
-- 04：各列列註（M7 − M4 exploratory；GF7 − GF4 exploratory, added after the freeze）。
+- 04：各列列註（M7 − M4 exploratory；GF7 − GF4 exploratory, added after the freeze；兩個訓練診斷列 exploratory, added later，long training 那一列另註 control unstable）。答案句也寫「exploratory, added later」。
+- 第 4 題新增的兩列（2026-12-22 17:44）是 `gf_learning_v1` 的判讀比較 A-D100 與 B-D25（追加的探索性訓練診斷，在所有先前結果之後才做）。兩者置換第 0 組的對照都成立，讀法都是「無法區分」，所以都畫出來；答案句只說這些列都無法與零區分，不寫效果動詞。主要讀法 A-DD（+0.4 [−0.4, +1.3]）與 B-DD（+0.0 [−4.8, +4.9]）是差中之差，放不進這個座標軸，海報不畫也不寫；報告把它們與兩組各自的變化並列。結論帶沒有改。
 - 限制句：02–04 只呈現一個策略（SmolVLA），報告另有 π0.5（04，配對較少）；全部重用同一批 runs、在看過先前結果之後提出，不是獨立驗證。
 
 ## 待辦
 
 - PowerPoint 版還沒有人用 PowerPoint 開過（見上一節「還要在 PowerPoint 裡確認的事」）；`docs/poster_from_pptx.pdf` 尚未產生。
-- 訓練輪次（A）與資料量（B）兩個新實驗還沒有結果，海報上沒有它們的任何數字；結果出來後依上面的方法在 RQ4 圖加列。
+- 訓練輪次（A）與資料量（B）的兩列已加入（見上）；PowerPoint 版同樣是由同一份內容檔產生，還沒有人用 PowerPoint 開過。

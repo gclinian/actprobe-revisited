@@ -21,7 +21,8 @@ Numbers: stored unrounded in the content file with their source; rounded once he
         value of float(raw) * scale, the rule of complementarity/scripts/v3_report_numbers.py). Derived numbers
         (differences, maxima, sums) are computed from the unrounded values.
 --check: (1) every number with a source is re-read from its result table and must equal the content value
-        (also interval ends and counts); cross-checks and report macros (docs/report/*_numbers.tex) where given;
+        (also interval ends and counts; a JSON source is read at its 'json_path'); cross-checks and report macros
+        (docs/report/*_numbers.tex, including gfl_numbers.tex) where given;
         (2) English body words counted; (3) every text primitive at or above the type-size floor and inside the
         role's range; (4) estimated line count of every text box fits its height (Helvetica metrics); (5) every
         primitive inside the page; (6) the PowerPoint package built in memory (see verify_pptx: parts, content types,
@@ -48,7 +49,7 @@ CONTENT = REPO / "docs/poster/poster_content.json"
 PPTX_OUT = REPO / "docs/poster/poster_v5.pptx"
 MACRO_FILES = ["docs/report/v3_numbers.tex", "docs/report/v3_progress_numbers.tex", "docs/report/v4_numbers.tex",
                "docs/report/v4d_numbers.tex", "docs/report/gf_numbers.tex", "docs/report/qa_numbers.tex",
-               "docs/report/qb_numbers.tex"]
+               "docs/report/qb_numbers.tex", "docs/report/gfl_numbers.tex"]
 PT = 25.4 / 72.27  # mm per TeX point
 NUMBER_WORDS = (r"\b(zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|"
                 r"sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|hundred|thousand|half|halves|"
@@ -491,6 +492,11 @@ def layout(content):
 
 def read_row(spec):
     path = REPO / spec["file"]
+    if spec["file"].endswith(".json"):  # a design constant in a JSON result file (e.g. plan.json): 'json_path'
+        node = json.loads(path.read_text())
+        for k in spec["json_path"]:
+            node = node[k]
+        return {spec["column"]: str(node)}
     with open(path, newline="") as fh:
         rows = [r for r in csv.DictReader(fh) if all(r.get(k) == v for k, v in spec["key"].items())]
     if len(rows) != 1:

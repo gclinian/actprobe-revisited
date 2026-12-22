@@ -415,15 +415,15 @@
 % rq4/bar_text
 \node[anchor=west, inner sep=0pt, outer sep=0pt, text width=365.00mm, align=flush left, text=ink, font=\fontsize{48}{57.6}\selectfont\bfseries] at (441.00,478.00) {04  Do images add anything?};
 % rq4/question
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=385.00mm, align=flush left, text=ink, font=\fontsize{34}{40.8}\selectfont\bfseries] at (431.00,454.00) {Given actions and arm state, do camera images add predictive value?};
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=385.00mm, align=flush left, text=ink, font=\fontsize{34}{40.8}\selectfont\bfseries] at (431.00,454.00) {Given actions and arm state, do images add predictive value?};
 % rq4/chart/grid_-10
-\draw[draw=rule, line width=0.3mm] (601.90,401.32) -- (601.90,253.93);
+\draw[draw=rule, line width=0.3mm] (601.90,415.66) -- (601.90,253.93);
 % rq4/chart/grid_-5
-\draw[draw=rule, line width=0.3mm] (659.15,401.32) -- (659.15,253.93);
+\draw[draw=rule, line width=0.3mm] (659.15,415.66) -- (659.15,253.93);
 % rq4/chart/grid_0
-\draw[draw=rule, line width=0.3mm] (716.40,401.32) -- (716.40,253.93);
+\draw[draw=rule, line width=0.3mm] (716.40,415.66) -- (716.40,253.93);
 % rq4/chart/grid_5
-\draw[draw=rule, line width=0.3mm] (773.65,401.32) -- (773.65,253.93);
+\draw[draw=rule, line width=0.3mm] (773.65,415.66) -- (773.65,253.93);
 % rq4/chart/axis
 \draw[draw=ink, line width=0.5mm] (579.00,253.93) -- (808.00,253.93);
 % rq4/chart/tick_-10
@@ -443,49 +443,81 @@
 % rq4/chart/ticklabel_5
 \node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=40.00mm, align=flush center, text=ink, font=\fontsize{28}{33.6}\selectfont] at (753.65,249.43) {+5};
 % rq4/chart/ref_line
-\draw[draw=grey, line width=0.7mm, dashed, dash pattern=on 3mm off 2mm] (716.40,403.32) -- (716.40,253.93);
+\draw[draw=grey, line width=0.7mm, dashed, dash pattern=on 3mm off 2mm] (716.40,417.66) -- (716.40,253.93);
 % rq4/chart/hint_left
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=110.00mm, align=flush right, text=grey, font=\fontsize{26}{31.2}\selectfont] at (603.40,413.32) {$\leftarrow$ lower with images};
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=110.00mm, align=flush right, text=grey, font=\fontsize{26}{31.2}\selectfont] at (603.40,427.66) {$\leftarrow$ lower with images};
 % rq4/chart/hint_right
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=110.00mm, align=flush left, text=grey, font=\fontsize{26}{31.2}\selectfont] at (719.40,413.32) {higher with images $\rightarrow$};
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=110.00mm, align=flush left, text=grey, font=\fontsize{26}{31.2}\selectfont] at (719.40,427.66) {higher with images $\rightarrow$};
 % rq4/chart/axis_title
 \node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=229.00mm, align=flush center, text=ink, font=\fontsize{26}{31.2}\selectfont] at (579.00,236.93) {Image minus no image, AUROC difference ×100, 815 same-scene pairs, step 250};
 % rq4/chart/row0/label
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=140.00mm, align=flush left, text=ink, font=\fontsize{30}{36.0}\selectfont\bfseries] at (431.00,364.63) {M7 − M4};
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=140.00mm, align=flush left, text=ink, font=\fontsize{30}{36.0}\selectfont\bfseries] at (431.00,401.44) {M7 − M4};
 % rq4/chart/row0/note
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=140.00mm, align=flush left, text=grey, font=\fontsize{26}{31.2}\selectfont] at (431.00,351.97) {LSTM monitor; exploratory};
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=140.00mm, align=flush left, text=grey, font=\fontsize{26}{31.2}\selectfont] at (431.00,388.79) {LSTM monitor; exploratory};
 % rq4/chart/row0/ci
-\draw[draw=wine, line width=1.4mm] (627.67,358.63) -- (731.17,358.63);
+\draw[draw=wine, line width=1.4mm] (627.67,395.44) -- (731.17,395.44);
 % rq4/chart/row0/ci_cap_lo
-\draw[draw=wine, line width=1.4mm] (627.67,362.13) -- (627.67,355.13);
+\draw[draw=wine, line width=1.4mm] (627.67,398.94) -- (627.67,391.94);
 % rq4/chart/row0/ci_cap_hi
-\draw[draw=wine, line width=1.4mm] (731.17,362.13) -- (731.17,355.13);
+\draw[draw=wine, line width=1.4mm] (731.17,398.94) -- (731.17,391.94);
 % rq4/chart/row0/point
-\filldraw[fill=wine, draw=white, line width=0.6mm] (680.34,358.63) circle (4.50);
+\filldraw[fill=wine, draw=white, line width=0.6mm] (680.34,395.44) circle (4.50);
 % rq4/chart/row0/value_bg
-\fill[fill=white] (639.04,376.43) rectangle (721.63,363.97);
+\fill[fill=white] (639.04,413.24) rectangle (721.63,400.78);
 % rq4/chart/row0/value
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=80.99mm, align=flush left, text=wine, font=\fontsize{28}{33.6}\selectfont] at (639.84,375.63) {\textbf{−3.1} [−7.7, +1.3]};
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=80.99mm, align=flush left, text=wine, font=\fontsize{28}{33.6}\selectfont] at (639.84,412.44) {\textbf{−3.1} [−7.7, +1.3]};
 % rq4/chart/row1/label
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=140.00mm, align=flush left, text=ink, font=\fontsize{30}{36.0}\selectfont\bfseries] at (431.00,302.63) {GF7 − GF4};
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=140.00mm, align=flush left, text=ink, font=\fontsize{30}{36.0}\selectfont\bfseries] at (431.00,361.01) {GF7 − GF4};
 % rq4/chart/row1/note
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=140.00mm, align=flush left, text=grey, font=\fontsize{26}{31.2}\selectfont] at (431.00,289.97) {gated fusion; exploratory, added after the freeze};
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=140.00mm, align=flush left, text=grey, font=\fontsize{26}{31.2}\selectfont] at (431.00,348.36) {gated fusion; exploratory, added after the freeze};
 % rq4/chart/row1/ci
-\draw[draw=blue, line width=1.4mm] (632.38,296.63) -- (722.97,296.63);
+\draw[draw=blue, line width=1.4mm] (632.38,355.01) -- (722.97,355.01);
 % rq4/chart/row1/ci_cap_lo
-\draw[draw=blue, line width=1.4mm] (632.38,300.13) -- (632.38,293.13);
+\draw[draw=blue, line width=1.4mm] (632.38,358.51) -- (632.38,351.51);
 % rq4/chart/row1/ci_cap_hi
-\draw[draw=blue, line width=1.4mm] (722.97,300.13) -- (722.97,293.13);
+\draw[draw=blue, line width=1.4mm] (722.97,358.51) -- (722.97,351.51);
 % rq4/chart/row1/point
-\filldraw[fill=blue, draw=white, line width=0.6mm] (678.94,302.03) -- (673.54,296.63) -- (678.94,291.23) -- (684.34,296.63) -- cycle;
+\filldraw[fill=blue, draw=white, line width=0.6mm] (678.94,360.41) -- (673.54,355.01) -- (678.94,349.61) -- (684.34,355.01) -- cycle;
 % rq4/chart/row1/value_bg
-\fill[fill=white] (637.64,314.43) rectangle (720.23,301.97);
+\fill[fill=white] (637.64,372.81) rectangle (720.23,360.35);
 % rq4/chart/row1/value
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=80.99mm, align=flush left, text=blue, font=\fontsize{28}{33.6}\selectfont] at (638.44,313.63) {\textbf{−3.3} [−7.3, +0.6]};
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=80.99mm, align=flush left, text=blue, font=\fontsize{28}{33.6}\selectfont] at (638.44,372.01) {\textbf{−3.3} [−7.3, +0.6]};
+% rq4/chart/row2/label
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=140.00mm, align=flush left, text=ink, font=\fontsize{30}{36.0}\selectfont\bfseries] at (431.00,320.58) {GF7 − GF4, long training};
+% rq4/chart/row2/note
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=140.00mm, align=flush left, text=grey, font=\fontsize{26}{31.2}\selectfont] at (431.00,307.93) {100 epochs; exploratory, added later; control unstable};
+% rq4/chart/row2/ci
+\draw[draw=blue, line width=1.4mm] (638.02,314.58) -- (727.80,314.58);
+% rq4/chart/row2/ci_cap_lo
+\draw[draw=blue, line width=1.4mm] (638.02,318.08) -- (638.02,311.08);
+% rq4/chart/row2/ci_cap_hi
+\draw[draw=blue, line width=1.4mm] (727.80,318.08) -- (727.80,311.08);
+% rq4/chart/row2/point
+\filldraw[fill=blue, draw=white, line width=0.6mm] (680.04,310.53) rectangle (688.14,318.63);
+% rq4/chart/row2/value_bg
+\fill[fill=white] (642.79,332.38) rectangle (725.38,319.92);
+% rq4/chart/row2/value
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=80.99mm, align=flush left, text=blue, font=\fontsize{28}{33.6}\selectfont] at (643.59,331.58) {\textbf{−2.8} [−6.8, +1.0]};
+% rq4/chart/row3/label
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=140.00mm, align=flush left, text=ink, font=\fontsize{30}{36.0}\selectfont\bfseries] at (431.00,280.15) {GF7 − GF4, fewer scenes};
+% rq4/chart/row3/note
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=140.00mm, align=flush left, text=grey, font=\fontsize{26}{31.2}\selectfont] at (431.00,267.49) {25 \% of training scenes; exploratory, added later};
+% rq4/chart/row3/ci
+\draw[draw=blue, line width=1.4mm] (631.02,274.15) -- (735.85,274.15);
+% rq4/chart/row3/ci_cap_lo
+\draw[draw=blue, line width=1.4mm] (631.02,277.65) -- (631.02,270.65);
+% rq4/chart/row3/ci_cap_hi
+\draw[draw=blue, line width=1.4mm] (735.85,277.65) -- (735.85,270.65);
+% rq4/chart/row3/point
+\filldraw[fill=blue, draw=white, line width=0.6mm] (683.62,279.32) -- (679.12,271.56) -- (688.12,271.56) -- cycle;
+% rq4/chart/row3/value_bg
+\fill[fill=white] (642.32,291.95) rectangle (724.91,279.49);
+% rq4/chart/row3/value
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=80.99mm, align=flush left, text=blue, font=\fontsize{28}{33.6}\selectfont] at (643.12,291.15) {\textbf{−2.9} [−7.5, +1.7]};
 % rq4/answer_rule
 \draw[draw=rule, line width=0.4mm] (431.00,204.00) -- (816.00,204.00);
 % rq4/answer
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=385.00mm, align=flush left, text=ink, font=\fontsize{33}{39.6}\selectfont] at (431.00,200.00) {Neither difference can be distinguished from zero: on these data we could not show that images improve the ranking given actions and arm state.};
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=385.00mm, align=flush left, text=ink, font=\fontsize{33}{39.6}\selectfont] at (431.00,200.00) {No difference can be distinguished from zero, also with long training or fewer training scenes (exploratory, added later): we could not show that images improve the ranking given actions and arm state.};
 % ===================================================== conclusion
 % conclusion/band
 \fill[fill=yellow, rounded corners=3mm] (25.00,119.00) rectangle (816.00,51.00);

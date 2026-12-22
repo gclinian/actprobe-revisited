@@ -143,7 +143,7 @@
     {
       "id": "rq4",
       "bar": "04  Do images add anything?",
-      "question": "Given actions and arm state, do camera images add predictive value?",
+      "question": "Given actions and arm state, do images add predictive value?",
       "figure": {
         "kind": "diff_rows",
         "axis": {"min": -12, "max": 8, "ticks": [-10, -5, 0, 5], "ref": 0,
@@ -154,12 +154,16 @@
           {"label": "M7 − M4", "number": "rq4_m7m4", "shape": "circle", "color": "wine",
            "note": "LSTM monitor; exploratory"},
           {"label": "GF7 − GF4", "number": "rq4_gf7gf4", "shape": "diamond", "color": "blue",
-           "note": "gated fusion; exploratory, added after the freeze"}
+           "note": "gated fusion; exploratory, added after the freeze"},
+          {"label": "GF7 − GF4, long training", "number": "rq4_gfl_a_d100", "shape": "square", "color": "blue",
+           "note": "{n:gl_epochs} epochs; exploratory, added later; control unstable"},
+          {"label": "GF7 − GF4, fewer scenes", "number": "rq4_gfl_b_d25", "shape": "triangle", "color": "blue",
+           "note": "{n:gl_pct_low} % of training scenes; exploratory, added later"}
         ],
-        "_rows_pending": "COORDINATOR BLOCK, not rendered: rows from the training-length (A) and data-amount (B) experiments are added here as further entries of 'rows' (same fields; numbers in 'numbers' with their source) once their results exist. Up to max_rows rows fit without a layout change."
+        "_rows_note": "Rows 3 and 4 are the judged contrasts A-D100 and B-D25 of gf_learning_v1 (PLAN_GF_LEARNING.md section 5; rule A100; exploratory training diagnostic added after all earlier results). Both have a passed permutation-0 control and read 'cannot be distinguished from zero'; A-D100 carries the note 'control unstable across permutation sets' (3 of 5 sets violate), B-D25 does not (0 of 5). The main readings A-DD and B-DD are not plotted (a difference of differences does not fit this axis) and are given in the report next to each group's own change."
       },
       "key": null,
-      "answer": "Neither difference can be distinguished from zero: on these data we could not show that images improve the ranking given actions and arm state."
+      "answer": "No difference can be distinguished from zero, also with long training or fewer training scenes (exploratory, added later): we could not show that images improve the ranking given actions and arm state."
     }
   ],
 
@@ -253,6 +257,18 @@
       "ci_lo": -0.073383297028807068, "ci_hi": 0.0057392296497251498, "n_pairs": 815, "n_scenes": 151,
       "status": "exploratory supplement added after the freeze (gf25_v1); permuted-label control passed; reading: cannot be distinguished",
       "source": {"file": "complementarity/results/gated_fusion/contrasts.csv", "key": {"id": "C2", "labels": "true"}, "column": "estimate", "ci_lo_column": "ci_lo", "ci_hi_column": "ci_hi", "n_pairs_column": "n_pairs", "n_scenes_column": "n_cells", "macro": "GF-C2-TRUE"}},
+    "rq4_gfl_a_d100": {"label": "A-D100: GF7 - GF4, 100 % of the training scenes, rule A100 (lowest validation BCE in 100 epochs), true labels, within-scene, c = 25 (step 250), SmolVLA", "value": -0.028220858895705529, "scale": 100, "decimals": 1, "signed": true,
+      "ci_lo": -0.06845525088946143, "ci_hi": 0.0099600537437958669, "n_pairs": 815, "n_scenes": 151,
+      "status": "exploratory training diagnostic added after all earlier results (gf_learning_v1, PLAN_GF_LEARNING.md); judged; permutation-0 control passed; reading: cannot be distinguished from zero; control unstable across permutation sets (3 of 5)",
+      "source": {"file": "complementarity/results/gf_learning_v1/contrasts.csv", "key": {"id": "A-D100", "labels": "true"}, "column": "estimate", "ci_lo_column": "ci_lo", "ci_hi_column": "ci_hi", "n_pairs_column": "n_pairs", "n_scenes_column": "n_cells", "macro": "GL-A-D100"}},
+    "rq4_gfl_b_d25": {"label": "B-D25: GF7 - GF4, 25 % of the training scenes (subset 1), rule A100, true labels, within-scene, c = 25 (step 250), SmolVLA", "value": -0.02862985685071575, "scale": 100, "decimals": 1, "signed": true,
+      "ci_lo": -0.074568090612545324, "ci_hi": 0.016988804103727165, "n_pairs": 815, "n_scenes": 151,
+      "status": "exploratory training diagnostic added after all earlier results (gf_learning_v1, PLAN_GF_LEARNING.md); judged; permutation-0 control passed; reading: cannot be distinguished from zero; no control-unstable note (0 of 5)",
+      "source": {"file": "complementarity/results/gf_learning_v1/contrasts.csv", "key": {"id": "B-D25", "labels": "true"}, "column": "estimate", "ci_lo_column": "ci_lo", "ci_hi_column": "ci_hi", "n_pairs_column": "n_pairs", "n_scenes_column": "n_cells", "macro": "GL-B-D25"}},
+    "gl_epochs": {"label": "epochs of every fit of gf_learning_v1 (no early stopping); design constant", "value": 100, "integer": true,
+      "source": {"file": "complementarity/results/gf_learning_v1/plan.json", "json_path": ["settings", "max_epochs"], "column": "max_epochs", "macro": "GL-N-EPOCHS"}},
+    "gl_pct_low": {"label": "smallest share of the training scenes (percent) in the data-amount experiment; the fraction of the B-D25 row; design constant", "value": 25, "integer": true,
+      "source": {"file": "complementarity/results/gf_learning_v1/contrasts.csv", "key": {"id": "B-D25", "labels": "true"}, "column": "contrast", "regex": "(\\d+) %"}},
 
     "data_scenes": {"label": "starting scenes in the exact-replicate set E", "value": 500, "integer": true,
       "source": {"file": "audit/results/rep/A1_icc.csv", "key": {"task": "pooled"}, "column": "n_inits", "macro": "QA-N-SCENES-E"}},
