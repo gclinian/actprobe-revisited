@@ -2798,7 +2798,7 @@ def _selftest_body(tests: dict) -> None:
     got_n = {cid: int(crow[(cid, "true")].n_reps_violating) for cid in JUDGED_IDS}
     uns = {cid: str(crow[(cid, "true")].control_unstable) for cid in JUDGED_IDS}
     rec("unstable_note_2_of_5", got_n == EXPECT_NREPS and uns["B-D25"] == "True" and uns["A-D100"] == "False"
-        and "2 of 5" in crow[("B-D25", "true")].note and "unstable" not in crow[("A-D100", "true")].note
+        and "2 of 5" in crow[("B-D25", "true")].note and "unstable" not in str(crow[("A-D100", "true")].note)
         and (o_main / "perm_replicates.csv").exists(), n_reps_violating=got_n)
 
     # batch inclusion: K3 missing one fit -> K3 left out entirely, K1 / K2 results unchanged
