@@ -144,8 +144,6 @@ def fig_b(dirp: Path) -> None:
             a1.annotate(g, (xs[-1], ys[-1]), xytext=(10, 0 if g == "GF7" else -2), textcoords="offset points",
                         color=COL[g], fontweight="bold", va="center")
     a1.axhline(50, color="#555555", lw=0.8, ls=(0, (2, 2)))
-    a1.text(0.01, 50, "chance (50)", fontsize=7, color="#555555", va="center", transform=a1.get_yaxis_transform(),
-            bbox=dict(facecolor="white", edgecolor="none", pad=0.6))
     a1.set_xticks([SCENES[p] for p in FRACTIONS])
     a1.set_xticklabels([f"{SCENES[p]}\n({p}%)" for p in FRACTIONS])
     a1.set_xlim(50, 370)
@@ -177,9 +175,10 @@ def fig_b(dirp: Path) -> None:
     a2.set_xlim(50, 370)
     a2.set_xlabel("training scenes per fold")
     a2.set_ylabel("GF7 − GF4 (points)")
+    note = "dashed line: chance (50)"
     if any(k.endswith(("-u2", "-u3")) for k in cm.index):
-        a1.text(0.99, 0.02, "open markers: subsets 2 and 3", transform=a1.transAxes, ha="right", fontsize=7,
-                color="#555555")
+        note += "; open markers: subsets 2 and 3"
+    a1.text(0.99, 0.02, note, transform=a1.transAxes, ha="right", fontsize=7, color="#555555")
     for e in ("pdf", "png"):
         fig.savefig(dirp / f"fig_B.{e}", bbox_inches="tight", dpi=200)
     plt.close(fig)
