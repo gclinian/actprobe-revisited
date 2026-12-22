@@ -1,6 +1,6 @@
-# A0 海報（草稿 v5，四個研究問題）
+# A0 海報（v5，四個研究問題）
 
-建立時間：2026-12-22 14:09（台北時間）。這是新版海報的草稿；通過查核之前，交付用的 `poster.tex`、`docs/poster.pdf`、`docs/poster_preview.png` 維持舊版不動。
+建立時間：2026-12-22 14:09（台北時間）。2026-12-22 18:30 起，通過查核的草稿 v5 已換到交付路徑：LaTeX 版 `poster.tex` → [`docs/poster.pdf`](../poster.pdf)（預覽 [`docs/poster_preview.png`](../poster_preview.png)），PowerPoint 版 [`docs/poster.pptx`](../poster.pptx)。內容沒有改動；原本的 `poster_v5.tex`、`poster_v5.pptx`、`poster_v5_preview.png` 已刪除（在 git 歷史裡）。舊版（Gated Fusion 補充實驗結束時）的海報 PDF 封存在 [`docs/archive/poster_gf_6242152.pdf`](../archive/poster_gf_6242152.pdf)，舊的 `poster.tex` 在 commit `6242152`。
 
 ## 檔案
 
@@ -8,9 +8,9 @@
 |---|---|
 | `poster_content.json` | 唯一的內容來源：全部英文文案、每張圖的數值（未四捨五入）、95% 區間、配對數與場景數，以及每個數字的出處（結果表路徑、篩選列的鍵、欄位，有報告巨集時另記巨集 id）。`meta` 區塊放尺寸、顏色、字型與字級規則。 |
 | `../../complementarity/scripts/make_poster.py` | 產生器（只用 Python 標準函式庫）。`layout()` 把內容檔轉成一串以毫米為單位的基本圖形（文字框、矩形、線、標記），各自帶區塊名稱；LaTeX 輸出只是把這串圖形翻譯成 TikZ。 |
-| `poster_v5.tex` | 由產生器寫出的 LaTeX 版：一個 TikZ 圖、單位毫米，每個圖形一行並附註解名稱，可以手改後直接編譯。 |
-| `poster_v5_preview.png` | 整頁預覽（36 dpi）。 |
-| `poster_v5.pptx` | 由產生器寫出的 PowerPoint 版：單張 841 × 1189 mm 投影片，內容與版面和 `poster_v5.tex` 來自同一串基本圖形（說明見下面「PowerPoint 版」）。 |
+| `poster.tex` | 由產生器寫出的 LaTeX 版（`make_poster.py --tex` 的預設輸出）：一個 TikZ 圖、單位毫米，每個圖形一行並附註解名稱，可以手改後直接編譯。 |
+| `../poster.pdf`、`../poster_preview.png` | 交付用的 PDF（由 `poster.tex` 編譯）與整頁預覽（36 dpi）。 |
+| `../poster.pptx` | 由產生器寫出的 PowerPoint 版（`make_poster.py --pptx` 的預設輸出）：單張 841 × 1189 mm 投影片，內容與版面和 `poster.tex` 來自同一串基本圖形（說明見下面「PowerPoint 版」）。 |
 | `fonts/` | 作者姓名用的 Noto Sans CJK TC 子集字型（說明見 `fonts/README.md`）。 |
 
 ## 重建
@@ -19,28 +19,29 @@
 
 ```bash
 python3 -B complementarity/scripts/make_poster.py --check                       # 查核（見下）
-python3 -B complementarity/scripts/make_poster.py --tex docs/poster/poster_v5.tex
+python3 -B complementarity/scripts/make_poster.py --tex                         # 寫出 docs/poster/poster.tex
 export TECTONIC_CACHE_DIR=complementarity/local/tex/cache
-complementarity/local/tex/bin/tectonic -X compile --keep-logs --outdir <暫存目錄> docs/poster/poster_v5.tex
-pdftoppm -r 36 -png -singlefile <暫存目錄>/poster_v5.pdf docs/poster/poster_v5_preview
+complementarity/local/tex/bin/tectonic -X compile --keep-logs --outdir <暫存目錄> docs/poster/poster.tex
+cp <暫存目錄>/poster.pdf docs/poster.pdf
+pdftoppm -r 36 -png -singlefile docs/poster.pdf docs/poster_preview
 ```
 
-編譯產物不要寫進 `docs/`。輸出應為單頁、2383.94 × 3370.39 pt（A0 直式）。
+編譯的中間產物（log 等）不要寫進 `docs/`，只複製 PDF。輸出應為單頁、2383.94 × 3370.39 pt（A0 直式）。
 
 PowerPoint 版：
 
 ```bash
-python3 -B complementarity/scripts/make_poster.py --pptx docs/poster/poster_v5.pptx
+python3 -B complementarity/scripts/make_poster.py --pptx                        # 寫出 docs/poster.pptx
 python3 -B complementarity/scripts/make_poster.py --verify-pptx 某個檔案.pptx   # 只做結構查核，可查任何路徑的檔案
 ```
 
-`--check` 會：(1) 從結果表重新讀出每個有出處的數字，與內容檔逐位比對（含區間端點、配對數、場景數），有報告巨集的再比對 `docs/report/*_numbers.tex`（含 `qa_numbers.tex`、`qb_numbers.tex`、`gfl_numbers.tex`）印出的字串；出處是 JSON 檔（例如 `plan.json`）時依 `json_path` 讀值；derived 數字（差值、第 k 小、計數、加總）也比對巨集；(2) 文案中的手打數字：每個文案字串去掉 `{n:ID}` 和 `meta.literal_numbers` 列出的名稱／定義後，若還有阿拉伯數字或數字英文字（one、four、five…），就不通過；(3) 計算英文正文字數（目標 160–220）；(4) 檢查每個文字框的字級不低於 26 pt，且在各角色的字級範圍內；(5) 以 Helvetica 字寬估計每個文字框的行數是否放得下、文字框之間是否重疊、結論帶的文字是否超出色帶；(6) 所有圖形都在頁面內；(7) 在記憶體裡產生 PowerPoint 套件並做結構查核（見下面「PowerPoint 版」），repo 裡的 `poster_v5.pptx` 必須與它逐部件相同。任一項不通過就以狀態碼 1 結束。`--dump-layout OUT.json` 輸出基本圖形清單（`--tex` 與 `--pptx` 用的就是這一串）；圖表上的數值標籤與直接標籤下面各有一個白色矩形（名稱 `…_bg`），畫在格線與參考線之後，線不會穿過文字。
+`--check` 會：(1) 從結果表重新讀出每個有出處的數字，與內容檔逐位比對（含區間端點、配對數、場景數），有報告巨集的再比對 `docs/report/*_numbers.tex`（含 `qa_numbers.tex`、`qb_numbers.tex`、`gfl_numbers.tex`）印出的字串；出處是 JSON 檔（例如 `plan.json`）時依 `json_path` 讀值；derived 數字（差值、第 k 小、計數、加總）也比對巨集；(2) 文案中的手打數字：每個文案字串去掉 `{n:ID}` 和 `meta.literal_numbers` 列出的名稱／定義後，若還有阿拉伯數字或數字英文字（one、four、five…），就不通過；(3) 計算英文正文字數（目標 160–220）；(4) 檢查每個文字框的字級不低於 26 pt，且在各角色的字級範圍內；(5) 以 Helvetica 字寬估計每個文字框的行數是否放得下、文字框之間是否重疊、結論帶的文字是否超出色帶；(6) 所有圖形都在頁面內；(7) 在記憶體裡產生 PowerPoint 套件並做結構查核（見下面「PowerPoint 版」），repo 裡的 `docs/poster.pptx` 必須與它逐部件相同。任一項不通過就以狀態碼 1 結束。`--dump-layout OUT.json` 輸出基本圖形清單（`--tex` 與 `--pptx` 用的就是這一串）；圖表上的數值標籤與直接標籤下面各有一個白色矩形（名稱 `…_bg`），畫在格線與參考線之後，線不會穿過文字。
 
-## PowerPoint 版（`poster_v5.pptx`）
+## PowerPoint 版（`docs/poster.pptx`）
 
 2026-12-22 15:02（台北時間）加入；2026-12-22 15:16 依獨立查核（`docs/experiments/05_audit/rq4_poster_pptx.md`）修正：連續空格與撇號改成和 TeX 排出的一樣、結構查核加上必要 relationship 與屬性值的檢查、新增 `--verify-pptx`。
 
-**怎麼寫出來的。** 本機沒有 PowerPoint、LibreOffice 或 python-pptx，也不下載安裝，所以 `make_poster.py --pptx` 只用 Python 標準函式庫（`zipfile` 與字串）直接寫出 Office Open XML 套件，沒有用任何 office 程式庫或範本。投影片內容來自和 `--tex` 相同的基本圖形清單，renderer 裡沒有手打的文字或數字。重新產生的檔案每次都一樣（zip 內的時間固定）；`--check` 會比對 repo 裡的 `poster_v5.pptx` 與產生器的輸出，兩者不同就不通過，所以改了內容檔之後要重跑 `--pptx`。
+**怎麼寫出來的。** 本機沒有 PowerPoint、LibreOffice 或 python-pptx，也不下載安裝，所以 `make_poster.py --pptx` 只用 Python 標準函式庫（`zipfile` 與字串）直接寫出 Office Open XML 套件，沒有用任何 office 程式庫或範本。投影片內容來自和 `--tex` 相同的基本圖形清單，renderer 裡沒有手打的文字或數字。重新產生的檔案每次都一樣（zip 內的時間固定）；`--check` 會比對 repo 裡的 `docs/poster.pptx` 與產生器的輸出，兩者不同就不通過，所以改了內容檔之後要重跑 `--pptx`。
 
 **套件內容。** `[Content_Types].xml`、`_rels/.rels`、`docProps/core.xml`（只有標題，沒有作者欄、路徑或時間）、`docProps/app.xml`、`ppt/presentation.xml`（投影片 30,276,000 × 42,804,000 EMU）、`ppt/_rels/presentation.xml.rels`、`ppt/presProps.xml`、`ppt/viewProps.xml`、`ppt/tableStyles.xml`、`ppt/theme/theme1.xml`（色彩配置用海報的顏色，字型配置為 Arial）、一個空白母片與一個空白版面配置（各帶 rels）、`ppt/slides/slide1.xml` 與它的 rels。沒有圖片、內嵌物件或巨集。
 
@@ -72,7 +73,7 @@ python3 -B complementarity/scripts/make_poster.py --verify-pptx 某個檔案.ppt
 1. 開檔時沒有出現「PowerPoint 發現內容有問題，要修復嗎」之類的提示。若出現，請記下訊息，不要按修復後直接存檔蓋掉。
 2. 每個文字框的換行與 LaTeX 版相同、沒有字超出框（PowerPoint 與 TeX 的字距與斷行規則不完全一樣；固定行距下第一行基線的位置也可能差 1–2 mm）。特別看標題、題條、RQ1 與 RQ4 的列名、結論帶。
 3. 下標（π0、π0.5）、箭頭與減號顯示正常；作者那一行（見上面字型）。方法帶五條折線的箭頭大小（PowerPoint 的 `stealth lg` 約為線寬的 5 倍，TikZ 是 3.5 × 3 mm）與轉角接合，可能和 LaTeX 版略有不同。
-4. 匯出 PDF：檔案 > 匯出 > 建立 PDF/XPS（Mac：檔案 > 匯出，格式選 PDF），存成 `docs/poster_from_pptx.pdf`。確認只有一頁、A0 直式（約 2384 × 3370 pt），再和 `poster_v5.tex` 編出的 PDF 比對。
+4. 匯出 PDF：檔案 > 匯出 > 建立 PDF/XPS（Mac：檔案 > 匯出，格式選 PDF），存成 `docs/poster_from_pptx.pdf`。確認只有一頁、A0 直式（約 2384 × 3370 pt），再和 `docs/poster.pdf`（由 `poster.tex` 編出）比對。
 5. 若需要舊式 `.ppt`，另存後要重新檢查，不能只改副檔名。
 
 ## 如何修改內容
@@ -122,5 +123,9 @@ AUROC 一律 × 100；區間為 95%。所有列都由 `--check` 對結果表與�
 
 ## 待辦
 
-- PowerPoint 版還沒有人用 PowerPoint 開過（見上一節「還要在 PowerPoint 裡確認的事」）；`docs/poster_from_pptx.pdf` 尚未產生。
+- **`docs/poster_from_pptx.pdf` 沒有產生。** 這台機器上沒有任何能開啟 PowerPoint 檔的程式（沒有 PowerPoint、LibreOffice），安裝需要使用者同意，目前沒有得到同意；也沒有用其他方式做替代品。請組員在有 PowerPoint 的電腦上做：
+  1. 用 PowerPoint 開啟 [`docs/poster.pptx`](../poster.pptx)。
+  2. 檢查：開檔時沒有修復提示；每個文字框的換行（沒有字超出框）；作者那一行（缺字、是否仍置中在一行內）；下標（π0、π0.5）。細節見上面「還要在 PowerPoint 裡確認的事」。
+  3. 檔案 > 匯出 > 建立 PDF/XPS（Mac：檔案 > 匯出，格式選 PDF），存成 `docs/poster_from_pptx.pdf`。
+  4. 確認只有一頁，約 2384 × 3370 pt（A0 直式），再和 [`docs/poster.pdf`](../poster.pdf) 並排比對。
 - 訓練輪次（A）與資料量（B）的兩列已加入（見上）；PowerPoint 版同樣是由同一份內容檔產生，還沒有人用 PowerPoint 開過。

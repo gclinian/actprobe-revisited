@@ -3,8 +3,8 @@
 
     python3 -B complementarity/scripts/make_poster.py --check                 # sources, words, type sizes, fit
     python3 -B complementarity/scripts/make_poster.py --dump-layout OUT.json  # the primitive list as JSON
-    python3 -B complementarity/scripts/make_poster.py --tex docs/poster/poster_v5.tex
-    python3 -B complementarity/scripts/make_poster.py --pptx docs/poster/poster_v5.pptx
+    python3 -B complementarity/scripts/make_poster.py --tex    # writes docs/poster/poster.tex (or --tex PATH)
+    python3 -B complementarity/scripts/make_poster.py --pptx   # writes docs/poster.pptx (or --pptx PATH)
 
 Input:  docs/poster/poster_content.json (all copy text and every plotted number with its source).
 Layout: layout(content) turns the content into a flat list of primitives in millimetres, measured from the
@@ -27,7 +27,7 @@ Numbers: stored unrounded in the content file with their source; rounded once he
         role's range; (4) estimated line count of every text box fits its height (Helvetica metrics); (5) every
         primitive inside the page; (6) the PowerPoint package built in memory (see verify_pptx: parts, content types,
         relationships, slide size, child order and attributes against OOXML_ORDER, every primitive once with its
-        geometry, size, weight, colour and text), and docs/poster/poster_v5.pptx, if present, equal to it part by
+        geometry, size, weight, colour and text), and docs/poster.pptx, if present, equal to it part by
         part. Exit status 1 on any failure.
 --pptx:  a single-slide .pptx (Office Open XML written with zipfile; no office library): text boxes, preset shapes,
         connectors and one freeform per polyline, grouped by the layout's group paths, named by primitive.
@@ -46,7 +46,8 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 CONTENT = REPO / "docs/poster/poster_content.json"
-PPTX_OUT = REPO / "docs/poster/poster_v5.pptx"
+TEX_OUT = REPO / "docs/poster/poster.tex"
+PPTX_OUT = REPO / "docs/poster.pptx"
 MACRO_FILES = ["docs/report/v3_numbers.tex", "docs/report/v3_progress_numbers.tex", "docs/report/v4_numbers.tex",
                "docs/report/v4d_numbers.tex", "docs/report/gf_numbers.tex", "docs/report/qa_numbers.tex",
                "docs/report/qb_numbers.tex", "docs/report/gfl_numbers.tex"]
@@ -712,10 +713,10 @@ def tex_render(items, content, src_rel):
         return f"{H - y:.2f}"
 
     L_ = [
-        "% poster_v5.tex -- A0 portrait poster, draft v5 (four research questions).",
+        "% poster.tex -- A0 portrait poster, draft v5 (four research questions).",
         f"% WRITTEN BY complementarity/scripts/make_poster.py from {src_rel}; numbers come from that file and",
         "% are rounded once by the generator. Edit by hand if needed, but the content file is the source.",
-        "% Build: complementarity/local/tex/bin/tectonic -X compile docs/poster/poster_v5.tex",
+        "% Build: complementarity/local/tex/bin/tectonic -X compile docs/poster/poster.tex",
         "% Coordinates: millimetres; every primitive is one commented node or path; y = 1189 - (mm from the top).",
         r"\documentclass{article}",
         r"\usepackage[paperwidth=841mm,paperheight=1189mm,margin=0mm]{geometry}",
@@ -1924,8 +1925,8 @@ def main():
     ap.add_argument("--content", default=str(CONTENT))
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--dump-layout")
-    ap.add_argument("--tex")
-    ap.add_argument("--pptx")
+    ap.add_argument("--tex", nargs="?", const=str(TEX_OUT))
+    ap.add_argument("--pptx", nargs="?", const=str(PPTX_OUT))
     ap.add_argument("--verify-pptx", metavar="FILE",
                     help="structural check of any .pptx against the layout (without the comparison with the generator)")
     a = ap.parse_args()

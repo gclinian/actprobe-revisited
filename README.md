@@ -118,22 +118,38 @@ All numbers are AUROC × 100 (50 = chance). Details, intervals and caveats are i
   so these compare whole methods and cannot be attributed to images or to any single factor. No earlier number or
   reading changes.
 
-Documents: [report (CVPR template, PDF)](docs/report.pdf) · [poster (A0, PDF)](docs/poster.pdf) · LaTeX sources in
-`docs/report/` and `docs/poster/`.
-The report, *What Does Vision Add Beyond Actions? Understanding Multimodal Failure Detection in Vision-Language-Action
-Models*, tells the study in three stages: why the core experiments compare runs from the same scene (RQ1), whether
-adding images helps (RQ3), and what may limit the value of images (the motion analyses and the two V4 experiments).
-The research questions keep their numbers (RQ1: which pairs are compared; RQ2: what carries over to another run from
-the same initial state; RQ3: whether outcome cues in images become extra predictive value). Its main text ends on
-page 7; the earlier studies (reproduction and audit, replicated scenes, LEVELS, world-action models, the
-pre-registered complementarity study and its follow-up, the v3 analyses and the details of E1 and E2) are kept in its
-appendices with their numbers unchanged. The four descriptive additions made after the v3 results (not pre-specified:
-progress-matched pairs, a split of the swap contrast by donor motion, a motion score under score replacement, and the
-gains the intervals exclude) are described in Stage 3 and the appendices; see
-[`docs/experiments/10_final_v3/progress.md`](docs/experiments/10_final_v3/progress.md). The previous versions of the
-report and the poster (*Revisiting ActProbe*, and the v3 version *What Do Multimodal Robot Failure Detectors Actually
-Learn?*) are in [`docs/archive/`](docs/archive/README.md). The V4 versions before the post hoc diagnostics (commit
-`174974c`) are archived there too; the current report adds the diagnostics in its appendix K.
+Documents (the four-question versions, swapped into these paths on 22 Dec 2026 after their independent examinations):
+
+- Report (CVPR template, English, 49 pages, main text on pages 1-8): [`docs/report.pdf`](docs/report.pdf); source
+  [`docs/report/main.tex`](docs/report/main.tex) with the number macro files `docs/report/*_numbers.tex`.
+- Poster (A0 portrait, English): [`docs/poster.pdf`](docs/poster.pdf); LaTeX source
+  [`docs/poster/poster.tex`](docs/poster/poster.tex), PowerPoint source [`docs/poster.pptx`](docs/poster.pptx), both
+  written by [`complementarity/scripts/make_poster.py`](complementarity/scripts/make_poster.py) from the content file
+  [`docs/poster/poster_content.json`](docs/poster/poster_content.json); build notes in
+  [`docs/poster/README.md`](docs/poster/README.md). The PDF export of the PowerPoint version
+  (`docs/poster_from_pptx.pdf`) has not been made: no program on the build machine opens PowerPoint files; the steps for
+  a team member are in the poster README.
+- Chinese drafts (Traditional Chinese): the authors' original [`docs/研究報告整理.md`](docs/研究報告整理.md) and the
+  updated version with the gated-fusion and training-diagnostic results
+  [`docs/研究報告整理_更新版.md`](docs/研究報告整理_更新版.md).
+- Training-length and data-amount experiment of RQ4 (exploratory training diagnostic added after all earlier results):
+  plan [`docs/plan/PLAN_GF_LEARNING.md`](docs/plan/PLAN_GF_LEARNING.md), results
+  [`complementarity/results/gf_learning_v1/`](complementarity/results/gf_learning_v1/README.md), write-up
+  [`docs/experiments/14_gf_learning/README.md`](docs/experiments/14_gf_learning/README.md).
+- Number ledgers of the Chinese draft and the map from the draft to the report:
+  [`ledger_A.md`](docs/experiments/15_four_questions/ledger_A.md),
+  [`ledger_B.md`](docs/experiments/15_four_questions/ledger_B.md),
+  [`report_map.md`](docs/experiments/15_four_questions/report_map.md).
+
+The report, *What Do Robot Failure Detectors Learn? From Task Difficulty and Scene Differences to Multimodal
+Information*, is organised by four research questions: RQ1 task difficulty, RQ2 the initial scene, RQ3 whether a
+detector only sees that the arm is stuck, RQ4 whether images add value beyond actions and arm state. The earlier
+studies (reproduction and audit, replicated scenes, LEVELS, world-action models, the pre-registered complementarity
+study and its follow-up, the v3 and V4 analyses, the post hoc diagnostics, gated fusion and the training diagnostics)
+are kept in its appendices with their numbers unchanged. The previous versions of the report and the poster are in
+[`docs/archive/`](docs/archive/README.md); the version before the four-question rewrite (commit `6242152`) is
+[`report_gf_6242152.pdf`](docs/archive/report_gf_6242152.pdf) and
+[`poster_gf_6242152.pdf`](docs/archive/poster_gf_6242152.pdf).
 
 ![Poster preview](docs/poster_preview.png)
 
@@ -165,7 +181,7 @@ complementarity/       part 5: library, scripts, small result tables and figures
                        results/gf_learning_v1/: training-length and data-amount supplement (RQ4, exploratory
                        training diagnostic added after all earlier results; summary_zh.md, README.md, metrics.csv,
                        contrasts.csv, figures A and B)
-docs/                  report (CVPR template) and poster (A0), PDFs and LaTeX sources; archive/: earlier versions
+docs/                  report (CVPR template) and poster (A0): PDFs, LaTeX sources, poster.pptx; archive/: earlier versions
   plan/                part 5: plan and pre-registration (sample, primary comparisons, decision rules, change log);
                        phase 2: PLAN_1223.md and PREREGISTRATION_ADDENDUM.md (exploratory analyses, change log 1-5);
                        phase 3: PLAN_1223_V3.md (exploratory analyses S, A, B);

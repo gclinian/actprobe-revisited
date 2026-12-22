@@ -1,7 +1,7 @@
 # 英文報告草稿對照表：整理稿 → `docs/report/main_rq4.tex`
 
 - 寫成時間：2026-12-22 14:27（台北時間）。
-- 草稿：[`docs/report/main_rq4.tex`](../../report/main_rq4.tex)（commit `053d0d8`）。`docs/report/main.tex` 沒有改動；換稿由協調者在查核後進行。
+- 草稿：`docs/report/main_rq4.tex`（commit `053d0d8`；換稿後的檔案是 [`docs/report/main.tex`](../../report/main.tex)，見第 9 節）。`docs/report/main.tex` 沒有改動；換稿由協調者在查核後進行。
 - 依據：作者整理稿 [`docs/研究報告整理.md`](../../研究報告整理.md)、[`PLAN_GF_LEARNING.md`](../../plan/PLAN_GF_LEARNING.md) 第 8 節、組內交接檔第 4 節（改稿地圖）、數字清單 [`ledger_A.md`](ledger_A.md) 與 [`ledger_B.md`](ledger_B.md)。
 - 新增檔案：時間曲線圖 `docs/report/fig/fig_rq2_time.pdf`，由 [`complementarity/scripts/rq_report_figs.py`](../../../complementarity/scripts/rq_report_figs.py) 在伺服器的 CPU 上，從已提交的 [`data/stac_time_curve.csv`](data/stac_time_curve.csv) 畫出。程式會先核對六個點的值、區間、配對數與場景數都等於報告巨集（`QA-TC-S30/S50/S80/S180`、`P2:G-stac-13`、`P2:G-stac-25`），不相等就停止。
 
@@ -171,3 +171,9 @@
 8. 新附錄 O「Training length and data amount: exploratory training diagnostics」（`app:gfl`）：地位、設計、完整訓練矩陣（表 48）、8 項判讀比較與置換第 0 組對照（表 49）、描述性比較（表 50，四種規則下的資料量曲線、GF6、A-rank − A100、各組自己的變化、與 `gf25_v1` 及第一階段的比較）、各 seed（表 51）、三組子集（表 52）、五組置換全表（表 53）、訓練曲線的數字（表 54）與完整圖 A、B（圖 19、20）、查核（單元測試、兩邊獨立查核第一輪的發現、評估端兩個已知的測試缺口、與 `gf25_v1` 的逐位元回歸、單次評估、獨立重算只寫指向 `gfl_results.md`，結果由協調者補）、限制與沒有做的項目。
 
 編譯（tectonic，scratch）：49 頁，0 overfull，0 個未定義的參照、引用或巨集，pdftotext 沒有「??」；正文到第 8 頁，References 從第 8 頁開始。改稿前的每一種巨集呼叫都還在、次數沒有減少（改前 1,787 次、1,336 種；改後 2,514 次、1,936 種）；沒有刪除任何 label。所有既有的 `--check`（v3、v3 progress、v4、v4d、gf、rqa、rqb、make_poster）與新的 `gf_learning_report_numbers.py --check` 都通過。
+
+## 9. 換稿到交付路徑（2026-12-22 18:31，台北時間）
+
+- 草稿 `docs/report/main_rq4.tex` 在本節所屬的 commit 成為 [`docs/report/main.tex`](../../report/main.tex)：內容逐字相同，只有第 1 行註解裡的檔名（`tectonic main_rq4.tex` → `tectonic main.tex`）。`main_rq4.tex` 已刪除，留在 git 歷史裡。換稿前的 `main.tex`（三段講法）在 commit `6242152`，PDF 封存為 [`docs/archive/report_gf_6242152.pdf`](../../archive/report_gf_6242152.pdf)。
+- 重建 [`docs/report.pdf`](../../report.pdf)（tectonic，在 `docs/report` 編譯）：49 頁，0 overfull，0 個未定義的參照、引用或巨集，沒有「??」；正文到第 8 頁，References 從第 8 頁開始；pdftotext 的全文與換稿前由 `main_rq4.tex` 編出的 PDF 逐字相同。
+- 換稿前通過的查核：本文件第 1–8 節列的各輪，以及 `gfl_final_numbers.md`、`gfl_final_text.md`、`gfl_final_round2.md`（第二輪通過）；結果的獨立重算 `gfl_results.md` 第一輪未通過（`tables_zh.md` 的 4 格），表格重寫後第二輪通過。

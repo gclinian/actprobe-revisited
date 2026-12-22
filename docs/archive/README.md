@@ -38,7 +38,7 @@ git show 174974c:docs/report/main.tex
 git show 174974c:docs/poster/poster.tex
 ```
 
-目前的 `docs/report.pdf` 與 `docs/poster.pdf` 在 V4 定稿之後加入了交件前的事後診斷（探索性）：報告新增附錄 K 與 App. A.1 的未通過結果總表，正文只在摘要、控制狀態與 E1、E2 的段落改寫或加句；海報只改與報告一致所必需的文字。V4 的判定沒有改變。修改清單見 [`diagnostics/summary.md`](../../audit/results/final_1223_v4/diagnostics/summary.md) 第 5 節。
+診斷回合時的 `docs/report.pdf` 與 `docs/poster.pdf` 在 V4 定稿之後加入了交件前的事後診斷（探索性）：報告新增附錄 K 與 App. A.1 的未通過結果總表，正文只在摘要、控制狀態與 E1、E2 的段落改寫或加句；海報只改與報告一致所必需的文字。V4 的判定沒有改變。修改清單見 [`diagnostics/summary.md`](../../audit/results/final_1223_v4/diagnostics/summary.md) 第 5 節。
 
 診斷回合結束時的兩份 PDF 是 commit `5e523b9` 的 `docs/report.pdf` 與 `docs/poster.pdf`（逐位元相同），在 Gated Fusion 補充實驗（[`PLAN_GATED_FUSION.md`](../plan/PLAN_GATED_FUSION.md)，凍結後追加的探索性補充）開始之前存下。對應的 LaTeX 原始檔：
 
@@ -53,3 +53,5 @@ Gated Fusion 補充實驗結束時的兩份 PDF 是 commit `6242152` 的 `docs/r
 git show 6242152:docs/report/main.tex
 git show 6242152:docs/poster/poster.tex
 ```
+
+2026-12-22 18:30（台北時間）起，`docs/report.pdf` 與 `docs/poster.pdf` 是依四個研究問題改寫的版本（報告原始檔 `docs/report/main.tex`，海報原始檔 `docs/poster/poster.tex` 與 `docs/poster.pptx`）；它們的草稿 `main_rq4.tex`、`poster_v5.tex`、`poster_v5.pptx` 通過獨立查核後換到交付路徑，草稿檔已刪除，留在 git 歷史裡。
