@@ -9,7 +9,7 @@ Gated Fusion 補充實驗（12/21 起，凍結後追加的探索性補充）：�
 
 訓練輪次與資料量的補充實驗、四題報告與 A0 海報（12/22 起，追加的探索性訓練診斷）：計畫 [`../plan/PLAN_GF_LEARNING.md`](../plan/PLAN_GF_LEARNING.md)。
 
-最後更新：2026-12-22 13:59
+最後更新：2026-12-22 14:53
 
 | 編號 | 工作 | 狀態 | 結果文件 |
 |---|---|---|---|
@@ -59,8 +59,8 @@ Gated Fusion 補充實驗（12/21 起，凍結後追加的探索性補充）：�
 | L1 | A、B 的訓練端與評估端程式、測試、試跑、兩邊的獨立查核 | 進行中 | |
 | L2 | 正式訓練 `gf_learning_v1`（K1 540、K2 240 必做；K3 720、K4 960 有餘裕時做；每次 100 輪） | 尚未開始（等訓練端通過查核） | |
 | L3 | 單次正式評估、獨立重算、結果文件與圖 | 尚未開始 | |
-| L4 | 整理稿數字清單、英文報告依四個研究問題改寫（草稿 `main_rq4.tex`） | 進行中 | |
-| L5 | 海報重做：內容檔、LaTeX 版；PowerPoint 版 | LaTeX 版進行中；PowerPoint 版暫緩（本機沒有 LibreOffice 與 python-pptx，安裝被自動檢查擋下，等使用者決定） | |
+| L4 | 整理稿數字清單、英文報告依四個研究問題改寫（草稿 `main_rq4.tex`） | 草稿完成並通過兩份獨立查核（文字第一輪未通過，修正後通過）；兩個新實驗的結果段等正式評估後才填；尚未換成正式的 `main.tex` | [`ledger_A.md`](../experiments/15_four_questions/ledger_A.md)、[`ledger_B.md`](../experiments/15_four_questions/ledger_B.md)、[`report_map.md`](../experiments/15_four_questions/report_map.md)、[`rq4_report_text.md`](../experiments/05_audit/rq4_report_text.md)、[`rq4_report_numbers.md`](../experiments/05_audit/rq4_report_numbers.md) |
+| L5 | 海報重做：內容檔、LaTeX 版；PowerPoint 版 | LaTeX 版草稿 `poster_v5.tex` 完成並通過獨立查核（第一輪未通過，修正後通過）；PowerPoint 版進行中（只用 Python 標準函式庫產生，本機無法開啟驗證） | [`poster/README.md`](../poster/README.md)、[`rq4_poster.md`](../experiments/05_audit/rq4_poster.md) |
 | L6 | 繁中整理稿更新版、換稿、總查核、`HANDOFF_STATUS.md` | 尚未開始 | |
 
 ## 紀錄
@@ -323,3 +323,4 @@ Gated Fusion 補充實驗（12/21 起，凍結後追加的探索性補充）：�
 - 2026-12-22 13:59：**新一回合開始：訓練輪次與資料量的補充實驗、報告依四個研究問題改寫、A0 海報重做**（組內 12/22 的交接檔）。計畫 [`PLAN_GF_LEARNING.md`](../plan/PLAN_GF_LEARNING.md) 在 13:46 寫定並 commit（`6e9746a`），早於本回合任何程式與數字；作者的整理稿 [`../研究報告整理.md`](../研究報告整理.md) 原樣放入；`6242152` 的報告與海報 PDF 封存在 `docs/archive/`。
   - 實驗與文件兩條線同時進行；目前都沒有任何新數字。
   - PowerPoint 版海報暫緩：需要的工具（LibreOffice、python-pptx）本機沒有，安裝被自動檢查擋下，等使用者決定。
+- 2026-12-22 14:53：文件線第一部分完成。整理稿 205 個數字逐一對回結果表：200 個相符，4 個是定義或示意，1 個沒有來源（「40 公分」的舉例，報告不採用），沒有數值不同的。英文報告草稿 `main_rq4.tex`（42 頁，正文到第 7 頁）與海報 LaTeX 版草稿 `poster_v5.tex`（A0）都通過獨立查核，各經過一輪修正。整理稿裡 19 處說法比結果表能支持的更強，報告改用結果表能支持的寫法，清單在兩份 ledger 的第 4 節。兩個新實驗還沒有任何結果。
