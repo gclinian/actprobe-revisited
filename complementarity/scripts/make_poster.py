@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A0 poster (draft v5): one content file, one layout, renderers.
+"""A0 poster (four research questions): one content file, one layout, renderers.
 
     python3 -B complementarity/scripts/make_poster.py --check                 # sources, words, type sizes, fit
     python3 -B complementarity/scripts/make_poster.py --dump-layout OUT.json  # the primitive list as JSON
@@ -713,7 +713,7 @@ def tex_render(items, content, src_rel):
         return f"{H - y:.2f}"
 
     L_ = [
-        "% poster.tex -- A0 portrait poster, draft v5 (four research questions).",
+        "% poster.tex -- A0 portrait poster (four research questions).",
         f"% WRITTEN BY complementarity/scripts/make_poster.py from {src_rel}; numbers come from that file and",
         "% are rounded once by the generator. Edit by hand if needed, but the content file is the source.",
         "% Build: complementarity/local/tex/bin/tectonic -X compile docs/poster/poster.tex",
@@ -1939,7 +1939,9 @@ def main():
         perr, pnotes = verify_pptx(pptx_bytes(parts), items, content)
         errors += perr
         notes += pnotes
-        if PPTX_OUT.exists():  # the committed file must be what the generator writes now (part by part)
+        if not PPTX_OUT.exists():  # the deliverable must exist and be what the generator writes now (part by part)
+            errors.append(f"{PPTX_OUT.relative_to(REPO)} is missing: run --pptx to write it")
+        else:
             with zipfile.ZipFile(PPTX_OUT) as z:
                 old = {n: z.read(n) for n in z.namelist()}
             if old != parts:

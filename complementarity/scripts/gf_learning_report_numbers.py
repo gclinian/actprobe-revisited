@@ -63,7 +63,7 @@ splits.csv, flags recomputed from the unrounded perm_replicates.csv values with 
 compared; (3) the control conditions, readings and numbers of violating permutation sets of the eight judged
 contrasts are recomputed from the unrounded values (plan section 5) and equal those of contrasts.csv; (4) no GL- id
 is defined in any other docs/report/*_numbers.tex file and every id has the prefix; (5) every GL- id that
-docs/report/main_rq4.tex (and, if they use any, docs/report/main.tex and the poster sources) uses with a field is
+docs/report/main.tex (and, if it uses any, docs/poster/poster.tex) uses with a field is
 defined. Python standard library only; deterministic.
 """
 import csv
@@ -94,7 +94,7 @@ UNITTESTS = R + "unit_tests.json"
 PRECHECK = R + "precheck.json"
 SOURCES = [METRICS, CONTRASTS, PERMREP, TSUM, CHECKS, MANIFEST, SELECTED, FITS, SPLITS, UNITTESTS, PRECHECK]
 OUTS = ["docs/report/gfl_numbers.tex", "docs/poster/gfl_numbers.tex"]
-USERS = ["docs/report/main_rq4.tex", "docs/report/main.tex", "docs/poster/poster.tex", "docs/poster/poster_v5.tex"]
+USERS = ["docs/report/main.tex", "docs/poster/poster.tex"]
 PREFIX = "GL-"
 STATUS = "exploratory training diagnostic added after all earlier results (PLAN_GF_LEARNING.md, run gf_learning_v1)"
 JUDGED = ["A-D10", "A-D100", "A-DD", "A-OWN7", "A-OWN4", "B-D25", "B-D100", "B-DD"]

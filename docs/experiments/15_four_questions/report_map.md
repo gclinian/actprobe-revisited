@@ -1,4 +1,4 @@
-# 英文報告草稿對照表：整理稿 → `docs/report/main_rq4.tex`
+# 英文報告對照表：整理稿 → `docs/report/main.tex`（草稿階段的檔名是 `main_rq4.tex`）
 
 - 寫成時間：2026-12-22 14:27（台北時間）。
 - 草稿：`docs/report/main_rq4.tex`（commit `053d0d8`；換稿後的檔案是 [`docs/report/main.tex`](../../report/main.tex)，見第 9 節）。`docs/report/main.tex` 沒有改動；換稿由協調者在查核後進行。

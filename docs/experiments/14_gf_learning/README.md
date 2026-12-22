@@ -406,13 +406,13 @@ PDF 版：[`fig_A.pdf`](../../../complementarity/results/gf_learning_v1/fig_A.pd
 
 ## 7. 檢查
 
-- **單元測試**（計畫第 4 節）：16 項（合成資料 8 項在 CPU、真實資料 8 項在 RTX 4090），全部通過；每項都另外確認放進錯的輸入時會失敗（`unit_tests.json`，`37c4a42`）。開工前的資料檢查 12 項全部通過（`precheck.json` 的 `checks`；`checks.json` → `precheck.n_flags` = 13 是另把整體的 `passed` 也算一個旗標）：3,000 筆、815 對 / 151 場景 / 10 任務、每折 1,920 / 480 / 600、資料檔雜湊與 V4 manifest 一致）。
+- **單元測試**（計畫第 4 節）：16 項（合成資料 8 項在 CPU、真實資料 8 項在 RTX 4090），全部通過；每項都另外確認放進錯的輸入時會失敗（`unit_tests.json`，`37c4a42`）。開工前的資料檢查 12 項全部通過（`precheck.json` 的 `checks`；`checks.json` → `precheck.n_flags` = 13 是另把整體的 `passed` 也算一個旗標）：3,000 筆、815 對 / 151 場景 / 10 任務、每折 1,920 / 480 / 600、資料檔雜湊與 V4 manifest 一致。
 - **訓練端的獨立查核**（[`gfl_code_train.md`](../05_audit/gfl_code_train.md)）：第一輪未通過，3 項 major 都是測試缺口（程式本身經查核者重算確認正確）：測試 1 沒有涵蓋 GF6；置換訓練裡 validation 配對的來源沒有測試；runner 的子集與標籤接線（`Ctx.for_job`）沒有測試。修正（`37c4a42`，`gfl.py` 沒有改）後第二輪通過（0 major、0 minor、3 nit），變異測試與同機回歸都重做。
 - **評估端的獨立查核**（[`gfl_code_eval.md`](../05_audit/gfl_code_eval.md)）：第一輪未通過，1 項 major：`--allow-incomplete` 不受單次評估的防護（可能在訓練未完成時多次計算 test 指標）。修正（`6325b23`）後第二輪通過（0 major、2 minor、3 nit）。**兩個已知的測試缺口**（不是程式錯誤，查核者讀過程式確認現行寫法正確）：(1) 「通過閘門之後才失敗的評估也算一次」沒有測試（變異 n04 沒被抓到）；(2) validation AUROC 一致性檢查的測試只用真實標籤、只改 A100（變異 n09、n11 沒被抓到）。計畫第 13 節 17:10 的決定是不為補測試而再改評估程式。正式評估時這兩條路徑都沒有走到：閘門通過、評估完成；validation AUROC 的檢查對 A10、A100、A-rank 三種候選都做了，各用該次訓練自己的標籤（7,380 次，5 個差異高於 1e-9，都在分數取整的容許範圍內，都在置換標籤的訓練）。
 - **單次評估**：`eval_log.txt` 只有一次正式評估的兩行（閘門通過、完成）。之前一次啟動失敗（工作目錄錯誤，Python 找不到程式檔），評估程式沒有執行、沒有讀任何分數。
 - **評估時的檢查**（`checks.json`）：閘門 0 個問題；2,460 個 fit 讀取無誤；標籤 300 組都正確（置換與真實不同、各置換彼此不同、第 0 組 100% 與 `gf25_v1` 一致）；配對 815 / 151 / 10，失敗端失敗、成功端成功、同場景、成功端跑到 c；OOF 每筆 episode 每個 seed 恰一個分數；與 `gf25_v1` 的同機回歸逐位元一致；參考列與先前的結果檔差 0。
 - **圖**：`check_drawn` 把畫上的內容與表對照，兩次出圖都通過。
-- **結果的獨立重算**（計畫第 6 節第 7 步）：[`gfl_results.md`](../05_audit/gfl_results.md)。第 1 輪（12/22 17:31，`8b63a72`）與每一個結果檔都一致（`metrics.csv`、`contrasts.csv`、`perm_replicates.csv`、各 seed、選模、逐筆分數，以及 129 個入選模型的前向計算），只找到一個錯：`tables_zh.md` 有 4 格印成置換對照列的值；寫表函式修正後只重寫這一個檔，沒有第二次評估。第 2 輪（18:12，`30c5859`）通過（0 major、1 minor、4 nit）。
+- **結果的獨立重算**（計畫第 6 節第 7 步）：[`gfl_results.md`](../05_audit/gfl_results.md)。第 1 輪（12/22 17:31，`8b63a72`）除了 `tables_zh.md` 之外與每一個結果檔都一致（`metrics.csv`、`contrasts.csv`、`perm_replicates.csv`、各 seed、選模、逐筆分數，以及 129 個入選模型的前向計算）；`tables_zh.md` 有 4 格印成置換對照列的值；寫表函式修正後只重寫這一個檔，沒有第二次評估。第 2 輪（18:12，`30c5859`）通過（0 major、1 minor、4 nit）。
 - **本檔的數字**：由程式從 `metrics.csv`、`contrasts.csv`、`perm_replicates.csv`、`training_summary.csv`、`selected.csv`、`per_seed.csv` 產生，另用一支小程式把三份結果文件裡每一個「估計 [下界, 上界]」對回這些檔案（四捨五入一次）。
 
 ## 8. 限制

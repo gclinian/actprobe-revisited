@@ -4,7 +4,7 @@
 
 - 結果摘要：[`summary_zh.md`](summary_zh.md)
 - 說明文件：[`docs/experiments/14_gf_learning/README.md`](../../../docs/experiments/14_gf_learning/README.md)
-- 程式查核：[`gfl_code_train.md`](../../../docs/experiments/05_audit/gfl_code_train.md)（訓練端）、[`gfl_code_eval.md`](../../../docs/experiments/05_audit/gfl_code_eval.md)（評估端）。結果的獨立重算（計畫第 6 節第 7 步）：[`gfl_results.md`](../../../docs/experiments/05_audit/gfl_results.md)。第 1 輪（12/22 17:31，`8b63a72`）與每一個結果檔都一致，只找到一個錯：`tables_zh.md` 有 4 格印成置換對照列的值；寫表函式修正後只重寫這一個檔，沒有第二次評估（見下一節）；第 2 輪（18:12，`30c5859`）通過（0 major、1 minor、4 nit）。
+- 程式查核：[`gfl_code_train.md`](../../../docs/experiments/05_audit/gfl_code_train.md)（訓練端）、[`gfl_code_eval.md`](../../../docs/experiments/05_audit/gfl_code_eval.md)（評估端）。結果的獨立重算（計畫第 6 節第 7 步）：[`gfl_results.md`](../../../docs/experiments/05_audit/gfl_results.md)。第 1 輪（12/22 17:31，`8b63a72`）除了 `tables_zh.md` 之外與每一個結果檔都一致；`tables_zh.md` 有 4 格印成置換對照列的值；寫表函式修正後只重寫這一個檔，沒有第二次評估（見下一節）；第 2 輪（18:12，`30c5859`）通過（0 major、1 minor、4 nit）。
 
 （本檔寫於 2026-12-22 17:25，台北時間。）
 
@@ -33,7 +33,7 @@ CUDA_VISIBLE_DEVICES="" nice -n 10 $COMP_PY -B complementarity/scripts/gf_learni
 
 | 項目 | 內容 | 來源 |
 |---|---|---|
-| 訓練裝置 | server D 的一張 NVIDIA GeForce RTX 4090；2,460 次訓練全部是這個型號；5 個 worker 共用這張 GPU，依 (fold, seed) 分工 | 型號：`fits.csv` 的 `gpu_name`、`manifest.json` 的 `gpu_model`、`checks.json` → `uniformity`。一張：結果檔只記錄型號；「一張」的出處是 server 上 run 目錄的 driver log（`logs/20261222_145855_K1_main.log`）：整個 run 只有一次 `driver start`，四批都在同一個 `CUDA_VISIBLE_DEVICES` 值下由 driver 啟動 worker，沒有重啟 |
+| 訓練裝置 | server D 的一張 NVIDIA GeForce RTX 4090；2,460 次訓練全部是這個型號；5 個 worker 共用這張 GPU，依 (fold, seed) 分工 | 型號：`fits.csv` 的 `gpu_name`、`manifest.json` 的 `gpu_model`、`checks.json` → `uniformity`。一張：結果檔只記錄型號；「一張」的出處是 server 上 run 目錄的 driver log（`logs/driver_20261222_145851.log`）：整個 run 只有一次 `driver start`，四批都在同一個 `CUDA_VISIBLE_DEVICES` 值下由 driver 啟動 worker，沒有重啟 |
 | torch | 2.10.0+cu128（每個 fit 的 meta；單元測試的兩個模式也是） | `checks.json` → `uniformity.values.torch_version`、`unit_tests.json` → `modes` |
 | Python | 3.12.16。fit 的 meta 沒有記錄 Python 版本；這是正式評估之後在 server D 上執行 `$COMP_PY --version` 得到的值（同一個環境） | 事後讀取，不在結果檔中 |
 | CPU 工作 | 單元測試的合成模式、開工前檢查、評估程式的自我測試、正式評估與出圖都在 CPU 上（`CUDA_VISIBLE_DEVICES=""`、`nice -n 10`）；正式評估在 server D | 各程式開頭的說明、`eval_log.txt` |
@@ -106,7 +106,7 @@ CUDA_VISIBLE_DEVICES="" nice -n 10 $COMP_PY -B complementarity/scripts/gf_learni
 - 用同樣的參數再啟動 driver：`bash complementarity/tools/gf_learning_driver.sh gf_learning_v1 <index> 5 [K1,K2,K3,K4]`，或對單一批次 `$P --run gf_learning_v1 --batch <B> --resume --workers 5`。`--resume` 只略過「npz 完整讀得回來、`config_sha`、`code_sha`（`gfl.py`）、`runner_sha`（`gf_learning.py`）都等於目前的值，而且 .pt 讀得回來、各候選權重的 sha1 等於 meta 的 `cand_state_sha1`」的訓練；其餘重做。結果檔先寫暫存檔再原子改名，寫到一半的檔不會被當成完成。
 - 要停下來時，在 run 目錄（`$COMP_WORK/gated_fusion/gf_learning_v1/`）放一個 `STOP` 檔；每個 worker 做完手上那一次就結束。
 - **確認完整**：`$P --run gf_learning_v1 --status` 對每一批印出 `BATCH <B> complete=n expected=n uniform=yes|no`，最後一行 `STATUS complete=… expected=… uniform=…`；它不計算任何指標。driver 只在某一批 `complete = expected` 而且一致時寫 `DONE_<B>`。正式訓練用一種 GPU 型號（計畫第 6 節第 4 步），續跑時也要用同一個型號，否則 `uniform=no`，不會寫 `DONE`。
-- 正式評估已經執行過一次。評估程式只要在 `eval_log.txt` 看到任何一次通過閘門的評估，之後每一次評估（不論模式）都要 `--rerun-reason "<原因>"`，原因寫進 `eval_log.txt`，先前的輸出移到 `superseded_*` 子資料夾保留。例外是 `--tables-only`：它不是評估，不讀分數、不寫 `eval_log.txt`，用 `--reason` 而不是 `--rerun-reason`；`superseded_tables/` 已經存在時它會拒絕執行（以代碼 3 結束），所以實際上只能用一次。另外，`superseded_tables/` 與 `tables_fix.json` 不在評估程式的 `OUTPUT_FILES` 裡，日後若以 `--rerun-reason` 再評估，它們不會被移進 `superseded_<時間>/`（計畫不再評估）。
+- 正式評估已經執行過一次。評估程式只要在 `eval_log.txt` 看到任何一次通過閘門的評估，之後每一次評估（不論模式）都要 `--rerun-reason "<原因>"`，原因寫進 `eval_log.txt`，先前的輸出移到 `superseded_*` 子資料夾保留。例外是 `--tables-only`：它不是評估，不讀分數、不寫 `eval_log.txt`，用 `--reason` 而不是 `--rerun-reason`；`superseded_tables/tables_zh.md` 或 `tables_fix.json` 已經存在時它會拒絕執行（以代碼 3 結束），所以實際上只能用一次。另外，`superseded_tables/` 與 `tables_fix.json` 不在評估程式的 `OUTPUT_FILES` 裡，日後若以 `--rerun-reason` 再評估，它們不會被移進 `superseded_<時間>/`（計畫不再評估）。
 
 ## 4. 版本
 

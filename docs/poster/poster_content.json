@@ -1,5 +1,5 @@
 {
-  "_about": "Content of the A0 poster (draft v5). All copy text and every plotted number. Renderers: complementarity/scripts/make_poster.py (--tex; a PowerPoint renderer can consume the same primitive list, see --dump-layout). Numbers are stored UNROUNDED as they stand in the result table named in 'source'; the renderer rounds once (half to even, as docs/report/v3_numbers.tex). Inline marks in text: **bold**, ==wine-red bold==, _{x} subscript, {n:ID} value of number ID, {n:ID:ci} its 95% interval, {n:ID:np} its pair count, {n:ID:ns} its scene count. Check: python3 -B complementarity/scripts/make_poster.py --check",
+  "_about": "Content of the A0 poster (four research questions). All copy text and every plotted number. Renderers: complementarity/scripts/make_poster.py (--tex; a PowerPoint renderer can consume the same primitive list, see --dump-layout). Numbers are stored UNROUNDED as they stand in the result table named in 'source'; the renderer rounds once (half to even, as docs/report/v3_numbers.tex). Inline marks in text: **bold**, ==wine-red bold==, _{x} subscript, {n:ID} value of number ID, {n:ID:ci} its 95% interval, {n:ID:np} its pair count, {n:ID:ns} its scene count. Check: python3 -B complementarity/scripts/make_poster.py --check",
   "meta": {
     "page_mm": [841, 1189],
     "margin_mm": 25,

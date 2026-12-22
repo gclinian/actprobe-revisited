@@ -263,4 +263,4 @@ A-D10 = -3.3 [-7.3, 0.6]、A-D100 = -2.8 [-6.8, 1.0]，讀法都是無法區分�
 - 版本、實際指令、續跑、檔案、不連 server 重算：[`README.md`](README.md)
 - 全部的表（含五組置換與 41 個條件的訓練紀錄）：[`tables_zh.md`](tables_zh.md)（表 3、表 4 的 4 行已更正，見 [`README.md`](README.md)「tables_zh.md 的更正」）
 - 說明文件、查核與給組員的人工核對：[`docs/experiments/14_gf_learning/README.md`](../../../docs/experiments/14_gf_learning/README.md)
-- 程式查核：[`gfl_code_train.md`](../../../docs/experiments/05_audit/gfl_code_train.md)、[`gfl_code_eval.md`](../../../docs/experiments/05_audit/gfl_code_eval.md)；結果的獨立重算：[`gfl_results.md`](../../../docs/experiments/05_audit/gfl_results.md)。第 1 輪（12/22 17:31）與每一個結果檔都一致，只找到一個錯：`tables_zh.md` 有 4 格印成置換對照列的值；寫表函式修正後只重寫這一個檔，沒有第二次評估；第 2 輪（18:12）通過。
+- 程式查核：[`gfl_code_train.md`](../../../docs/experiments/05_audit/gfl_code_train.md)、[`gfl_code_eval.md`](../../../docs/experiments/05_audit/gfl_code_eval.md)；結果的獨立重算：[`gfl_results.md`](../../../docs/experiments/05_audit/gfl_results.md)。第 1 輪（12/22 17:31）除了 `tables_zh.md` 之外與每一個結果檔都一致；`tables_zh.md` 有 4 格印成置換對照列的值；寫表函式修正後只重寫這一個檔，沒有第二次評估；第 2 輪（18:12）通過。
