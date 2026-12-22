@@ -102,12 +102,11 @@ def fig_a(dirp: Path) -> None:
         a.grid(axis="y", visible=False)
     from matplotlib.lines import Line2D
     hd = [Line2D([], [], color="#333333", ls=CFG_LS[c], lw=1.4) for c in CFGS]
-    fig.legend(hd, [CFG_LABEL[c] for c in CFGS], loc="lower center", ncol=4, frameon=False, handlelength=2.6,
-               bbox_to_anchor=(0.5, 0.035), title="grid cell: median over the 15 (fold, seed) fits, band = IQR",
+    fig.legend(hd, [CFG_LABEL[c] for c in CFGS], loc="upper center", ncol=4, frameon=False, handlelength=2.6,
+               bbox_to_anchor=(0.5, 0.045), title="grid cell: median over the 15 (fold, seed) fits, band = IQR",
                title_fontsize=8)
-    ax[3, 0].text(0.0, -0.95, "bottom row: dots = fits (A10 stop: every fit that stopped; A100 / A-rank: the 15 "
-                  "selected fits); black tick = median", transform=ax[3, 0].transAxes, fontsize=7, color="#444444",
-                  va="top")
+    fig.text(0.5, -0.025, "bottom row: dots = fits (A10 stop: every fit that stopped; A100 / A-rank: the 15 selected "
+             "fits); black tick = median", ha="center", va="top", fontsize=7, color="#444444")
     for e in ("pdf", "png"):
         fig.savefig(dirp / f"fig_A.{e}", bbox_inches="tight", dpi=200)
     plt.close(fig)
