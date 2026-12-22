@@ -9,7 +9,7 @@ Gated Fusion 補充實驗（12/21 起，凍結後追加的探索性補充）：�
 
 訓練輪次與資料量的補充實驗、四題報告與 A0 海報（12/22 起，追加的探索性訓練診斷）：計畫 [`../plan/PLAN_GF_LEARNING.md`](../plan/PLAN_GF_LEARNING.md)。
 
-最後更新：2026-12-22 14:53
+最後更新：2026-12-22 15:22
 
 | 編號 | 工作 | 狀態 | 結果文件 |
 |---|---|---|---|
@@ -56,11 +56,11 @@ Gated Fusion 補充實驗（12/21 起，凍結後追加的探索性補充）：�
 | G2 | 正式訓練 `gf25_v1`（GF4、GF6、GF7；5 折 × 3 seeds × 4 格 × true、perm、bern） | 完成：540 / 540 次，server D 的 RTX 4090，同一份程式（`fc11153`），沒有重啟、沒有錯誤 | `complementarity/results/gated_fusion/fits.csv` |
 | G3 | 單次正式評估與結果文件 | 評估完成（12/21 22:51，只執行一次）。負對照（perm）在 C1、C2、C3 都成立；C1 GF7 − GF6 = 4.8 [0.4, 8.7]，高於；C2 GF7 − GF4 = -3.3 [-7.3, 0.6]，無法區分；C3 GF6 − GF4 = -8.0 [-12.0, -3.9]，低於；D1–D5 僅描述。凍結後追加的探索性補充，先前的數字與結論不變。結果的獨立重算通過（[`gf_results.md`](../experiments/05_audit/gf_results.md)，0 個 major、0 個 minor）；結果文字、報告附錄 L 與海報一句的查核通過（[`gf_final.md`](../experiments/05_audit/gf_final.md)，0 個 major、5 個 minor，已處理）。報告與海報已更新（`2040bdf`，早於結果查核三分鐘提交，見計畫第 11 節） | [`summary_zh.md`](../../complementarity/results/gated_fusion/summary_zh.md)、[`13_gated_fusion/README.md`](../experiments/13_gated_fusion/README.md) |
 | L0 | 訓練輪次（A）與資料量（B）補充實驗、四題報告、A0 海報：計畫與規則寫定 | 完成（12/22 13:46，早於任何程式與數字；`6e9746a`） | [`PLAN_GF_LEARNING.md`](../plan/PLAN_GF_LEARNING.md) |
-| L1 | A、B 的訓練端與評估端程式、測試、試跑、兩邊的獨立查核 | 進行中 | |
-| L2 | 正式訓練 `gf_learning_v1`（K1 540、K2 240 必做；K3 720、K4 960 有餘裕時做；每次 100 輪） | 尚未開始（等訓練端通過查核） | |
+| L1 | A、B 的訓練端與評估端程式、測試、試跑、兩邊的獨立查核 | 訓練端：第一輪未通過（3 項都是測試沒涵蓋到的缺口，程式本身沒錯），修正後第二輪通過。評估端：第一輪未通過（未完成時的評估可重複執行），已修，第二輪查核進行中 | [`gfl_code_train.md`](../experiments/05_audit/gfl_code_train.md)、[`gfl_code_eval.md`](../experiments/05_audit/gfl_code_eval.md) |
+| L2 | 正式訓練 `gf_learning_v1`（K1 540、K2 240 必做；K3 720、K4 960 有餘裕時做；每次 100 輪） | 進行中（server D 的 RTX 4090；15:22 時 K1 完成 420 / 540）；截止 19:30 | |
 | L3 | 單次正式評估、獨立重算、結果文件與圖 | 尚未開始 | |
 | L4 | 整理稿數字清單、英文報告依四個研究問題改寫（草稿 `main_rq4.tex`） | 草稿完成並通過兩份獨立查核（文字第一輪未通過，修正後通過）；兩個新實驗的結果段等正式評估後才填；尚未換成正式的 `main.tex` | [`ledger_A.md`](../experiments/15_four_questions/ledger_A.md)、[`ledger_B.md`](../experiments/15_four_questions/ledger_B.md)、[`report_map.md`](../experiments/15_four_questions/report_map.md)、[`rq4_report_text.md`](../experiments/05_audit/rq4_report_text.md)、[`rq4_report_numbers.md`](../experiments/05_audit/rq4_report_numbers.md) |
-| L5 | 海報重做：內容檔、LaTeX 版；PowerPoint 版 | LaTeX 版草稿 `poster_v5.tex` 完成並通過獨立查核（第一輪未通過，修正後通過）；PowerPoint 版進行中（只用 Python 標準函式庫產生，本機無法開啟驗證） | [`poster/README.md`](../poster/README.md)、[`rq4_poster.md`](../experiments/05_audit/rq4_poster.md) |
+| L5 | 海報重做：內容檔、LaTeX 版；PowerPoint 版 | 兩版草稿都完成並通過獨立查核（`poster_v5.tex`、`poster_v5.pptx`）。PowerPoint 版只做過結構檢查：本機沒有能開啟 PPTX 的程式，是否能正常開啟、換行與匯出的 PDF 都還沒驗證 | [`poster/README.md`](../poster/README.md)、[`rq4_poster.md`](../experiments/05_audit/rq4_poster.md)、[`rq4_poster_pptx.md`](../experiments/05_audit/rq4_poster_pptx.md) |
 | L6 | 繁中整理稿更新版、換稿、總查核、`HANDOFF_STATUS.md` | 尚未開始 | |
 
 ## 紀錄
@@ -324,3 +324,4 @@ Gated Fusion 補充實驗（12/21 起，凍結後追加的探索性補充）：�
   - 實驗與文件兩條線同時進行；目前都沒有任何新數字。
   - PowerPoint 版海報暫緩：需要的工具（LibreOffice、python-pptx）本機沒有，安裝被自動檢查擋下，等使用者決定。
 - 2026-12-22 14:53：文件線第一部分完成。整理稿 205 個數字逐一對回結果表：200 個相符，4 個是定義或示意，1 個沒有來源（「40 公分」的舉例，報告不採用），沒有數值不同的。英文報告草稿 `main_rq4.tex`（42 頁，正文到第 7 頁）與海報 LaTeX 版草稿 `poster_v5.tex`（A0）都通過獨立查核，各經過一輪修正。整理稿裡 19 處說法比結果表能支持的更強，報告改用結果表能支持的寫法，清單在兩份 ledger 的第 4 節。兩個新實驗還沒有任何結果。
+- 2026-12-22 15:22：PowerPoint 版海報草稿 `docs/poster/poster_v5.pptx` 完成（原生文字框與圖形，沒有圖片），結構查核通過；尚未在 PowerPoint 開啟，也還沒有匯出的 PDF。正式訓練已啟動，K1 完成 420 / 540。
