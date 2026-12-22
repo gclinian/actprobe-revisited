@@ -107,3 +107,64 @@ Sec. 7 RQ2 相應改成「a single outcome is sensitive to tiny displacements, w
 ## 6. 判定
 
 1 個 major（Sec. 4 與 Sec. 7 的物體微移用語：近似相等、無效果與母體錯置），11 個 minor，9 個 nit。**不通過。** 修正 major 1 後，其餘項目不會誤導讀者對結果的判讀；minor 1（A、B 撞名）建議在填入 A、B 結果之前處理。
+
+---
+
+## 第 2 輪（2026-12-22 14:48，台北時間）
+
+- 查核對象：commit `1fe847d` 的 `docs/report/main_rq4.tex`，以及同一 commit 的 `report_map.md` 第 7 節、`ledger_A.md` §4-2、`ledger_A.csv`、`rqa_report_numbers.py`、`qa_numbers.tex`
+- **結論：通過（0 個 major）**
+
+### 1. 做了什麼
+
+1. `git diff 579a706 1fe847d -- docs/report/main_rq4.tex` 逐段讀完所有改動；正文（摘要到 AI 協助說明）重新整段讀一次。
+2. 在 scratch 用 tectonic 重新編譯：42 頁，log 0 個 overfull，0 個未定義的參照或引用（只有 `h` 改成 `ht` 的浮動警告）；`pdftotext` 全文沒有 `??`、沒有 `[missing figure`。第 1、3、4、6、7 頁轉 PNG 看過：沒有重疊、截字或缺字，三個中文作者名正常；正文與 AI 協助說明在第 7 頁左欄結束，參考文獻從第 7 頁右欄開始。
+3. 用 `qa_numbers.tex` 的註解對回來源欄位，核對被改寫的句子與數字接到的量。
+4. `PREREGISTRATION.md` 第 5.4、6 節核對 Sec. 2 的預先登記清單；`main.tex` 核對 freeze（App. V4 Status：21 Dec 18:00）與 ΔFusion 的讀法（limited (below δ)）。
+5. `audit/scripts/cv_lib.py` 核對表 2 最後一欄的 seed ensemble 定義（`seed 'ens' = mean of seeds 0-2 per step`）。
+6. `PLAN_GF_LEARNING.md` 第 2–3 節核對 Sec. 6.1 的設計描述（100 輪不 early stop、A10/A100/A-rank、A-DD、B-DD、25/50/75/100%、置換對照在 25% 與 100%）。
+7. grep：stage、禁用字、私密識別（主機名、NAS 路徑、/home、e-mail）、`Sec.~\ref` 指向附錄的標籤、Early/Mid 與 last five 的用法；規則 1 受保護的檔案在 `579a706..1fe847d` 沒有任何改動（`rqa_report_numbers.py` 是 `6e9746a` 之後的 `6109c33` 才新增的檔案）。
+
+### 2. 第 1 輪 major 的驗證
+
+**已修正。** 第 231 行（Sec. 4）現在是：新噪聲種子不移動的重跑有 18.7% 結果不同；差 −2.9 [−6.0, +0.1] cannot be distinguished from zero；500 個場景的失敗率變化 −0.6 [−4.0, +2.8] 也無法與 0 區分；最後一句「the change in the overall failure rate cannot be distinguished from zero at any of the four distances」。我自己核對 `qa_numbers.tex` 中四個 `QA-PT-FAILDIFF-*` 的來源區間（`perturb/S0_status.csv`）：0.1 mm [−4.0, +2.8]、1 mm [−3.8, +3.8]、3 mm [−5.0, +3.6]、10 mm [−1.4, +8.0]，四個都含 0，句子成立。第 328 行（Sec. 7 RQ2）同樣改寫，母體寫成「the overall failure rate of the 500 scenes」。「about as often」與「the failure rate of a scene is not」在全檔 0 處。表 3 說明加了「failure rate over the 500 scenes, one run per scene and distance」，0 mm 列說明為「the rerun against the original recording」（`QA-PT-FLIP-0` 的來源是 `S1_rerun_floor.csv` 重跑對原始紀錄，0/500，相符）。`ledger_A.md` §4-2 的建議句已改，並有日期註記。
+
+### 3. 第 1 輪 minor 與 nit 的驗證
+
+| 第 1 輪 | 狀態 | 驗證 |
+|---|---|---|
+| m1 A、B 撞名 | 已修 | 正文與 `tab:status` 改稱 training-length / data-amount experiments；Sec. 6.1 只剩選模規則名 A10、A100、A-rank（計畫的名稱），不會與 analysis A 混淆到結果判讀（見 nit 3） |
+| m2 附錄的 stage | 部分修正 | C.2 標題加 superseded，開頭有舊新編號對照（舊 RQ3＝現 RQ4）。仍有 stage 的地方：C.2 內文（標明是舊版）、`app:sec4b` 第 1501 行「formed the swap part of Stage~2」（沒有對照句）、附錄總覽「three-stage main text」。留給協調者決定，仍列 minor |
+| m3 表 2 與 3.6 | 已修 | 說明寫明最後一欄是 seed ensemble 的差、可能不同於兩欄相減；摘要、Sec. 3、Sec. 7 都寫「seed means … differ by 3.6 points or less (rounded)」。`cv_lib.py` 確認 ensemble 定義 |
+| m4 RQ2 地位 | 已修 | Sec. 4 開頭一句；表 3、圖 2 說明都標地位；同場景 STAC 值是 phase 1 預先登記次要值（`P2:G-stac-13` 註解相符） |
+| m5 摘要 (4) | 已修 | 線性 probe 與「proprioception, task and time 的非線性分類器」；兩個 Early 預先登記比較的讀法（limited (below 3 points)，ΔVision 限預先登記監控器、較嚴格讀法不判定），與 `main.tex` 第 72、192、348 行一致 |
+| m6 AI 說明 | 已修 | 「every number of the authors' draft that enters this report …; numbers without a source were left out」 |
+| m7 未來工作 | 已修 | 限制段最後一句 |
+| m8 180 次 | 已修 | 「In the gated-fusion experiment above, 180 of the 180 true-label fits stopped early」 |
+| m9 內部名稱 | 已修 | Sec. 2 Status 定義 phase 1、phase 2、v3 specification（S、A、B）、V4 plan、freeze（21 Dec 2026 18:00，與 `main.tex` App. V4 Status 相符） |
+| m10 Early/Mid、last five | 已修 | 正文只在摘要與 Sec. 2 定義處、以及 Sec. 4 段落標題用 first quarter / mid-episode；移動量統一為 last five (call) intervals |
+| m11 預先登記清單 | 正文已修，摘要仍不一致 | 見下方新 minor 1 |
+| nit 1–7 | 已修 | `\Vnp{P2:G-stac-13}`（1,190，與 `QA-TC-S30/S50/S80` 相同；180 步 1,178、250 步 815 相符）；附錄 5 處改為 App.；AUROC、LSTM、DINOv3 有解釋；五個偵測器列名；π₀.₅ 補方向句；App. A 補不判定；Where 欄統一 |
+| nit 8 占位句 | 未改（依任務） | 交付前必須換掉，並同步更新摘要與 Sec. 7 RQ4 |
+| nit 9 Code 連結、GPU 型號 | 未改 | 沿用 `main.tex`，不是私密識別 |
+
+### 4. 修正後新發現或留下的問題
+
+沒有 major。修正沒有引入新的判讀錯誤：新句子都沒有把區間含 0 的差寫成相等或無效果；GF 三個數字（+4.8、−3.3、置換 +4.5）與「exploratory supplement added after the freeze」仍在同一段；實驗 training length / data amount 在 `GL-RESULTS` 區塊外只有設計與限制，沒有結果、預期值或方向；新段落對附錄的改動只有交叉引用、C.2 開頭的對照句與 App. A 的限定語（新增附錄），既有附錄的數字與限定語沒有改。
+
+Minor：
+
+1. **摘要最後一句的預先登記清單與 Sec. 2 不一致**（第 83 行）：「Pre-registered were these two Early comparisons and, as secondary items, the Mid cutoff and a random frame swap; everything else is exploratory on the same rollouts」。Sec. 2 第 147 行另列打亂標籤對照與物體抬高的 positive control（含門檻 80），Sec. 4 與圖 2 把 STAC-Single 在 Early、Mid 的同場景值標為 phase 1 預先登記次要值，而摘要 (2) 正印出其中的 60.7。另外「on the same rollouts」不適用於 RQ1 的公開資料。方向是更保守（沒有把探索性的寫成預先登記），不誤導結果，但與正文矛盾。建議：「Pre-registered were these two Early comparisons and, as secondary items or checks, the Mid cutoff, a random frame swap, a shuffled-label control, the lift probe and STAC-Single's same-scene values; the other analyses are exploratory, and those on SmolVLA re-use the same rollouts.」
+2. **附錄仍有舊 stage 說法**（承第 1 輪 m2）：`app:sec4b` 第 1501 行「formed the swap part of Stage~2」沒有新舊對照；C.2 全段保留舊摘要與結論。由協調者決定刪減或在第 1501 行加「(earlier three-stage version, App.~\ref{app:threestage})」。
+
+Nit：
+
+1. Sec. 2 第 147 行把打亂標籤對照與 positive control 稱為「secondary」；`PREREGISTRATION.md` 第 6 節把它們列為「檢查」，隨機替換是「輔助」。可寫「as secondary items and checks」。
+2. 摘要 (4)「a recurrent (LSTM) monitor with images minus the same monitor without images」：M4 與 M7 參數量不同（Sec. 6 有寫），「the same monitor」可改為「the matching monitor」。
+3. Sec. 6.1 的選模規則名 A10、A100、A-rank 仍以字母 A 開頭，結果填入後讀者可能聯想到 analysis A；可在第一次出現時寫「selection rules (named as in the plan)」。
+4. 摘要約 330 字，延伸到第 1 頁右欄上方；版面正常，若之後要放 training length / data amount 的一句，可同時精簡。
+5. `GL-RESULTS` 區塊的占位句（第 313 行）仍在，交付前必須換掉（計畫第 0 節第 5 點）。
+
+### 5. 判定
+
+第 1 輪的 major 已修正並經我自己核對來源區間；第 1 輪 11 個 minor 中 10 個已修，1 個（附錄的 stage）交協調者決定；新發現 2 個 minor、5 個 nit，都不會誤導讀者對結果的判讀。編譯 42 頁、0 overfull、0 未定義參照，正文第 7 頁結束，渲染頁正常，受保護檔案與私密識別檢查乾淨。**通過（0 個 major）。**
