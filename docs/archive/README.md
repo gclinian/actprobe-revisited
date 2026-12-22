@@ -46,3 +46,10 @@ git show 174974c:docs/poster/poster.tex
 git show 5e523b9:docs/report/main.tex
 git show 5e523b9:docs/poster/poster.tex
 ```
+
+Gated Fusion 補充實驗結束時的兩份 PDF 是 commit `6242152` 的 `docs/report.pdf` 與 `docs/poster.pdf`（逐位元相同），在報告依四個研究問題改寫、海報重做（[`PLAN_GF_LEARNING.md`](../plan/PLAN_GF_LEARNING.md)）之前封存為 `report_gf_6242152.pdf` 與 `poster_gf_6242152.pdf`。當時的 LaTeX 原始檔：
+
+```
+git show 6242152:docs/report/main.tex
+git show 6242152:docs/poster/poster.tex
+```
