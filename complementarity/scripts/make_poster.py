@@ -825,6 +825,9 @@ PPTX_CHARS = {
     "·": "middle dot, Arial", "×": "multiplication sign, Arial", "–": "en dash, Arial",
     "−": "minus sign, Arial", "←": "leftwards arrow, Arial", "→": "rightwards arrow, Arial",
     "½": "vulgar fraction one half, Arial", "π": "Greek pi, Arial, italic run (as TeX math italic)",
+    "’": "right single quotation mark (TeX's ' ), Arial", "‘": "left single quotation mark (TeX's ` ), Arial",
+    "“": "left double quotation mark (TeX's `` ), Arial", "”": "right double quotation mark (TeX's '' ), Arial",
+    "—": "em dash (TeX's --- ), Arial",
     "CJK": f"U+4E00-U+9FFF, runs with lang zh-TW and ea font {PPTX_EA} (authors' names)",
 }
 
@@ -998,6 +1001,57 @@ OOXML_ORDER = {
 # group (it is written anyway), and the full slot lists of p:nvPr and p:presentationPr (only empty elements are
 # written there, so the order inside them is not exercised).
 
+# Attribute values (ECMA-376 Part 1 simple types, restricted to what this renderer writes): "tag@attr" -> test.
+def _int_in(lo, hi=None):
+    return lambda v: bool(re.fullmatch(r"-?\d+", v)) and int(v) >= lo and (hi is None or int(v) <= hi)
+
+
+def _one_of(*vals):
+    return lambda v: v in vals
+
+
+_BOOL = _one_of("0", "1")
+_COORD = _int_in(-27273042329600, 27273042316900)  # ST_Coordinate
+_POS = _int_in(0, 27273042316900)  # ST_PositiveCoordinate
+_HEX = (lambda v: bool(re.fullmatch(r"[0-9A-F]{6}", v)))  # noqa: E731
+OOXML_VALUES = {
+    "a:srgbClr@val": _HEX,
+    "a:schemeClr@val": _one_of("bg1", "tx1", "bg2", "tx2", "accent1", "accent2", "accent3", "accent4", "accent5",
+                               "accent6", "hlink", "folHlink", "phClr", "dk1", "lt1", "dk2", "lt2"),
+    "a:rPr@sz": _int_in(100, 400000), "a:defRPr@sz": _int_in(100, 400000),
+    "a:rPr@b": _BOOL, "a:rPr@i": _BOOL, "a:rPr@kern": _int_in(0, 400000), "a:defRPr@kern": _int_in(0, 400000),
+    "a:rPr@baseline": _int_in(-100000, 100000),
+    "a:rPr@lang": (lambda v: bool(re.fullmatch(r"[a-z]{2,3}-[A-Z]{2}", v))),  # noqa: E731
+    "a:rPr@altLang": (lambda v: bool(re.fullmatch(r"[a-z]{2,3}-[A-Z]{2}", v))),  # noqa: E731
+    "a:spcPts@val": _int_in(0, 158400),
+    "a:pPr@algn": _one_of("l", "ctr", "r", "just", "dist"), "a:lvl1pPr@algn": _one_of("l", "ctr", "r"),
+    "a:lvl1pPr@marL": _int_in(0, 51206400), "a:lvl1pPr@rtl": _BOOL,
+    "a:bodyPr@wrap": _one_of("square", "none"), "a:bodyPr@anchor": _one_of("t", "ctr", "b"),
+    "a:bodyPr@rtlCol": _BOOL,
+    **{f"a:bodyPr@{k}": _COORD for k in ("lIns", "tIns", "rIns", "bIns")},
+    "a:off@x": _COORD, "a:off@y": _COORD, "a:chOff@x": _COORD, "a:chOff@y": _COORD,
+    "a:ext@cx": _POS, "a:ext@cy": _POS, "a:chExt@cx": _POS, "a:chExt@cy": _POS,
+    "a:xfrm@flipH": _BOOL, "a:xfrm@flipV": _BOOL,
+    "a:pt@x": _COORD, "a:pt@y": _COORD, "a:path@w": _POS, "a:path@h": _POS, "a:path@fill": _one_of("none", "norm"),
+    "a:prstGeom@prst": _one_of("rect", "roundRect", "ellipse", "triangle", "diamond", "line"),
+    "a:gd@name": _one_of("adj"), "a:gd@fmla": (lambda v: bool(re.fullmatch(r"val (\d+)", v)) and  # noqa: E731
+                                                int(v.split()[1]) <= 50000),
+    "a:ln@w": _int_in(0, 20116800), "a:ln@cap": _one_of("flat", "rnd", "sq"), "a:miter@lim": _int_in(0),
+    "a:ds@d": _int_in(1), "a:ds@sp": _int_in(1),
+    **{f"a:{e}@{k}": f for e in ("headEnd", "tailEnd") for k, f in
+       (("type", _one_of("none", "triangle", "stealth", "diamond", "oval", "arrow")),
+        ("w", _one_of("sm", "med", "lg")), ("len", _one_of("sm", "med", "lg")))},
+    "p:cNvPr@id": _int_in(0, 4294967295), "p:cNvSpPr@txBox": _BOOL,
+    "p:sldSz@cx": _int_in(914400, 51206400), "p:sldSz@cy": _int_in(914400, 51206400),
+    "p:notesSz@cx": _int_in(1), "p:notesSz@cy": _int_in(1),
+    "p:sldId@id": _int_in(256, 2147483647),
+    "p:sldMasterId@id": _int_in(2147483648, 4294967295), "p:sldLayoutId@id": _int_in(2147483648, 4294967295),
+    "p:sldLayout@type": _one_of("blank"), "p:sldLayout@preserve": _BOOL, "p:presentation@saveSubsetFonts": _BOOL,
+    **{f"p:clrMap@{k}": _one_of("dk1", "lt1", "dk2", "lt2", "accent1", "accent2", "accent3", "accent4",
+                                "accent5", "accent6", "hlink", "folHlink")
+       for k in "bg1 tx1 bg2 tx2 accent1 accent2 accent3 accent4 accent5 accent6 hlink folHlink".split()},
+}
+
 
 def _ser(e):
     tag, at, ch, tx = e
@@ -1028,6 +1082,21 @@ def pt100(size_pt):
 def _xml(root, ns):
     root[1] = {**{f"xmlns:{k}" if k else "xmlns": v for k, v in ns.items()}, **root[1]}
     return (XML_DECL + _ser(root)).encode("utf-8")
+
+
+# TeX typography that the LaTeX version gets for free and PowerPoint does not: fontspec's Ligatures=TeX turns
+# straight quotes and dashes into typographic ones, and TeX collapses a run of spaces into one inter-word space
+# (and drops spaces at the ends of a line). The PowerPoint text gets the same treatment, so both versions show the
+# same characters and the same gaps. The order of TEX_LIGATURES matters (longest first).
+TEX_LIGATURES = [("---", "—"), ("--", "–"), ("``", "“"), ("''", "”"), ("`", "‘"),
+                 ("'", "’")]
+
+
+def pptx_typeset(line):
+    """One text line (inline marks kept) -> the characters TeX prints for it."""
+    for a, b in TEX_LIGATURES:
+        line = line.replace(a, b)
+    return re.sub(r" {2,}", " ", line).strip(" ")
 
 
 def pptx_runs(line, base_bold, base_color):
@@ -1162,7 +1231,7 @@ def _text_shape(sid, it, cols):
     paras = []
     for line in it["text"].split("\n"):
         runs = []
-        for txt, bold, color, ital, sub, cjk in pptx_runs(line, it["weight"] == "bold", it["color"]):
+        for txt, bold, color, ital, sub, cjk in pptx_runs(pptx_typeset(line), it["weight"] == "bold", it["color"]):
             at = {"lang": "zh-TW" if cjk else "en-US"}
             if cjk:
                 at["altLang"] = "en-US"
@@ -1403,6 +1472,10 @@ def _check_order(root, part, errors):
         for k in spec.get("req", "").split():
             if not any(_qn(a) == k for a in el.attrib):
                 errors.append(f"{part}: {tag} lacks required attribute {k}")
+        for k, v in el.attrib.items():
+            test = OOXML_VALUES.get(f"{tag}@{_qn(k)}")
+            if test is not None and not test(v):
+                errors.append(f"{part}: {tag} {_qn(k)}={v!r} outside its allowed values")
         if (el.text or "").strip() and not spec.get("text"):
             errors.append(f"{part}: {tag} carries text")
         kids = [_qn(c.tag) for c in el]
@@ -1458,6 +1531,19 @@ REL_CT = {"officeDocument": CT + "presentationml.presentation.main+xml", "slide"
           "extended-properties": CT + "extended-properties+xml"}
 IMPLICIT_RELS = {"officeDocument", "core-properties", "extended-properties", "presProps", "viewProps", "theme",
                  "tableStyles", "slideLayout@slide", "slideMaster@slideLayout"}
+# Relationships each part must have (ECMA-376 Part 1, 13.3: a slide has exactly one slideLayout, a layout exactly
+# one slideMaster, a master exactly one theme and its layouts; the presentation its master(s), one theme and here
+# its one slide; the package one officeDocument). Keyed by the source's content type ("" = the package root);
+# value: relationship type -> (min, max) count. Without them PowerPoint offers to repair the file.
+REQUIRED_RELS = {
+    "": {"officeDocument": (1, 1)},
+    CT + "presentationml.presentation.main+xml": {"slideMaster": (1, None), "theme": (1, 1), "slide": (1, None)},
+    CT + "presentationml.slideMaster+xml": {"theme": (1, 1), "slideLayout": (1, None)},
+    CT + "presentationml.slideLayout+xml": {"slideMaster": (1, 1)},
+    CT + "presentationml.slide+xml": {"slideLayout": (1, 1)},
+}
+# An explicit r:id on these elements must point to a relationship of this type.
+RID_TYPE = {"p:sldMasterId": "slideMaster", "p:sldId": "slide", "p:sldLayoutId": "slideLayout"}
 
 
 def verify_pptx(data, items, content):
@@ -1508,18 +1594,21 @@ def verify_pptx(data, items, content):
             errors.append("content types: macro-enabled type")
     # relationships: every target exists, every part is reached, every explicit r:id resolves and every rel is used
     reached = set()
+    rel_types = {}  # source part -> relationship types, one entry per relationship
     for n in names:
         if not n.endswith(".rels"):
             continue
         d, f = n.rsplit("_rels/", 1)
         src = d + f[:-5]
         ids = {}
+        rel_types[src] = []
         for e in roots.get(n, []):
             rid, typ, tgt = e.get("Id"), e.get("Type").rsplit("/", 1)[-1], e.get("Target")
             if rid in ids:
                 errors.append(f"{n}: duplicate Id {rid}")
             dst = _resolve(src, tgt)
             ids[rid] = (typ, dst)
+            rel_types[src].append(typ)
             want = REL_CT.get(typ)
             if ct is not None and want and ovr.get("/" + dst) != want:
                 errors.append(f"content types: {dst} is {ovr.get('/' + dst)}, its relationship ({typ}) needs {want}")
@@ -1534,6 +1623,9 @@ def verify_pptx(data, items, content):
                         used.add(v)
                         if v not in ids:
                             errors.append(f"{src}: r:id {v} has no relationship")
+                        elif _qn(el.tag) in RID_TYPE and ids[v][0] != RID_TYPE[_qn(el.tag)]:
+                            errors.append(f"{src}: {_qn(el.tag)} r:id {v} is a {ids[v][0]} relationship, "
+                                          f"needs {RID_TYPE[_qn(el.tag)]}")
         stype = re.sub(r"\d*\.xml$", "", src.rsplit("/", 1)[-1])
         for rid, (typ, dst) in ids.items():
             if rid not in used and typ not in IMPLICIT_RELS and f"{typ}@{stype}" not in IMPLICIT_RELS:
@@ -1541,6 +1633,16 @@ def verify_pptx(data, items, content):
     for n in names:
         if n != "[Content_Types].xml" and not n.endswith(".rels") and n not in reached:
             errors.append(f"pptx: part {n} is not reached by any relationship")
+    # mandatory relationships, by the source's content type
+    srcs = [("", "")] + [(n, ovr.get("/" + n)) for n in names if n != "[Content_Types].xml" and not n.endswith(".rels")]
+    for src, ctype in srcs:
+        for typ, (lo, hi) in REQUIRED_RELS.get(ctype, {}).items():
+            k = rel_types.get(src, []).count(typ)
+            if k < lo or (hi is not None and k > hi):
+                want = f"exactly {lo}" if hi == lo else f"at least {lo}" if hi is None else f"{lo}-{hi}"
+                errors.append(f"{src or 'package'}: {k} {typ} relationship(s), needs {want}")
+    if not any(c == CT + "presentationml.slide+xml" for _, c in srcs):
+        errors.append("pptx: no slide part")
     # docProps: no path, no person other than the printed authors
     for n in ("docProps/core.xml", "docProps/app.xml"):
         txt = z.read(n).decode("utf-8") if n in names else ""
@@ -1671,7 +1773,7 @@ def _verify_slide(sld, items, content):
                     bp.find(a_("noAutofit")) is None:
                 bad.append("bodyPr")
             paras = el.findall(f"{p_('txBody')}/{a_('p')}")
-            lines = it["text"].split("\n")
+            lines = [pptx_typeset(ln) for ln in it["text"].split("\n")]
             if len(paras) != len(lines):
                 bad.append("paragraph count")
             for para, line in zip(paras, lines):
@@ -1679,6 +1781,10 @@ def _verify_slide(sld, items, content):
                 txt = "".join(r.find(a_("t")).text or "" for r in runs)
                 if txt != plain(line):
                     bad.append(f"text {txt!r} != {plain(line)!r}")
+                # what TeX never prints (checked on the slide text itself, not through pptx_typeset): a run of
+                # spaces, a space at either end of a line, a straight quote or a dash ligature left as hyphens
+                if re.search(r" {2}|^ | $|['`]|--", txt):
+                    bad.append(f"spaces / quotes not as TeX prints them in {txt!r}")
                 ppr = para.find(a_("pPr"))
                 if ppr.get("algn") != {"left": "l", "center": "ctr", "right": "r"}[it["align"]]:
                     bad.append("align")
@@ -1788,7 +1894,8 @@ def _verify_slide(sld, items, content):
             errors.append(f"slide: {nm}: {', '.join(sorted(set(bad)))}")
     slide_text = ["".join(t.text or "" for t in sp.iter(a_("t"))) for n, sp in
                   ((n, shapes[n]) for n in order) if _qn(sp.tag) == "p:sp" and sp.find(p_("txBody")) is not None]
-    want_text = [plain(it["text"]).replace("\n", "") for it in items if it["kind"] == "text"]
+    want_text = ["".join(pptx_typeset(ln) for ln in plain(it["text"]).split("\n")) for it in items
+                 if it["kind"] == "text"]
     if slide_text != want_text:
         errors.append("slide: text of the slide differs from the layout's text primitives (or their order)")
     kinds = {}
@@ -1810,6 +1917,8 @@ def main():
     ap.add_argument("--dump-layout")
     ap.add_argument("--tex")
     ap.add_argument("--pptx")
+    ap.add_argument("--verify-pptx", metavar="FILE",
+                    help="structural check of any .pptx against the layout (without the comparison with the generator)")
     a = ap.parse_args()
     content = json.loads(Path(a.content).read_text())
     items, nums = layout(content)
@@ -1834,6 +1943,14 @@ def main():
             print("FAIL ", e)
         print("check:", "FAILED" if errors else "passed")
         rc = 1 if errors else 0
+    if a.verify_pptx:
+        perr, pnotes = verify_pptx(Path(a.verify_pptx).read_bytes(), items, content)
+        for n in pnotes:
+            print("ok   ", n)
+        for e in perr:
+            print("FAIL ", e)
+        print(f"verify {a.verify_pptx}:", "FAILED" if perr else "passed")
+        rc = rc or (1 if perr else 0)
     if a.dump_layout:
         Path(a.dump_layout).write_text(json.dumps(items, ensure_ascii=False, indent=1))
     if a.tex:
