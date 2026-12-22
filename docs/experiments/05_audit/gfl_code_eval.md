@@ -142,3 +142,118 @@
 ## 9. 判定
 
 **未通過（not_pass）**，1 項重大（不完整模式不受單次執行的防護，且沒有測試）。統計、選模、對照與讀法的程式本身正確，修正只需要改 `evaluate()` 的防護並補一項測試，再重跑 `--selftest`。修正之後需要再查一次這一項。
+
+---
+
+# 第 2 輪（2026-12-22 15:47，台北時間）
+
+- 查核者：gflexameval（同第 1 輪，沒有參與實作與修正）
+- 對象：修正 commit `6325b23` 之後的三個檔案。`gf_learning_eval.py` sha256 `7f4b901d…a5c24970fad`，本機、server 上的 mirror 與製作者的 `eval_selftest.json` 三者相同。這一輪查核期間 mirror 已因其他工作線前進到 `f1a4382` 之後，但這三個檔案沒有再改動。
+- 做法：全部是 CPU 工作，在 server D（當時負載最低），`CUDA_VISIBLE_DEVICES=""`，`nice -n 10`；沒有用 GPU。scratch 只在 `$COMP_WORK/audit_tmp/gflexameval/r2/` 與本機 scratch。**沒有讀 `gf_learning_v1` 或 `gf_learning_smoke` 的任何訓練結果檔，也沒有對它們執行評估。** 讀到的分數只有合成資料與既有的 `gf25_v1`、第一階段結果。沒有改動製作者的任何檔案。
+
+## 結論（第 2 輪）
+
+**通過（pass）：0 項重大、2 項次要、3 項細節。**
+
+第 1 輪的重大 1、次要 1–3、細節 1–4 都已修正，我逐項用自己的程式或執行結果確認（下表）。修正沒有改變任何統計結果：重算的差距與第 1 輪相同等級。剩下的 2 項次要都是自我測試的缺口；程式現在的行為正確（我直接執行確認過），不會改變任何數字。
+
+## R2-1. 第 1 輪各項的確認
+
+| 第 1 輪 | 修正內容 | 我的確認 | 結果 |
+|---|---|---|---|
+| 重大 1：`--allow-incomplete` 不受單次執行的防護 | `evaluate()` 第 1516 行：只要 `eval_log.txt` 裡有任何一次通過 gate 的評估（formal 或 incomplete；`evaluated_modes` 第 1479 行把「completed」與「gate passed」都算進去），之後兩種模式都要 `--rerun-reason`；formal 之後一律拒絕 `--allow-incomplete`。`eval_log.txt` 不在 `OUTPUT_FILES` 裡，不會被搬進 `superseded_*`，紀錄不會因重跑而消失 | 用未修改的程式、獨立的 scratch `COMP_WORK` 重跑第 1 輪的流程並加長（見 R2-2）；並用變異 x16、n01–n03 確認新測試 `rerun_guard_after_incomplete` 會抓到舊的防護 | 已修正 |
+| 次要 1：validation AUROC 的核對只是資訊 | `read_scores` 第 1015–1041 行：由 A10、A100、ARANK 的儲存分數重算 validation AUROC，與 hist 的紀錄值相差超過 `Truth.val_auroc_slack`（第 538 行）時，該檔記為分數結構問題：K1、K2 停止評估，K3、K4 整批排除 | 讀程式：重算用的是該次訓練自己的標籤（`lab_`，第 1018 行，含置換）、自己的 validation 配對、與訓練端 `gfl.val_auroc` 相同的 tol 與比較方式（兩邊都是 `score_lstm` 的 float32 sigmoid 轉 float64、前 25 次的最大值）。容許值：每個分數差在 1e-6 ± 1e-5 之內的配對可以變動 0.5，只有這類配對在 GPU 分批不同時可能翻轉，合理。合成資料的檢查預設關閉只在 self-test 的 `run_eval` 裡；`main()` 不傳這個參數，`evaluate` 與 `read_scores` 的預設都是開啟。變異 n05、n06、n07、n10、n12 都被抓到 | 已修正（測試缺口見次要 R2-2） |
+| 次要 2：A-rank 沒有資料量曲線 | `descriptive_specs` 第 1217 行加上 ARANK（BRK-D25、D50、D75、D100、BRK-DD），`tables_zh.md` 表 3 第 1883 行也加上 | 我的重算程式加上同樣定義（GF7 − GF4，各比例；D100 − D25）：45 個描述列全部對上，最大差 5.6e-16，沒有多出或缺少；表 3 的「規則 ARANK」四列存在。變異 n13（BRK 正負號反轉）、n14（BRK 實際用 A100 的值）、n15（BRK-DD 用 D50）都被 `arank_data_amount_rows` 抓到 | 已修正 |
+| 次要 3：圖 A 少了 A10 最佳輪次與 U700 | 圖 A 最下列改為五列：A10 停止（每個停止的訓練）與 A10、A100、A-rank、U700 選中權重的輪次；畫完後 `check_drawn` 以獨立的清單對照 `fits.csv` | 用 hook 攔下畫圖資料：15 組（3 組別 × 5 列）的點與我從 `fits.csv` 自己取的值完全相同（點數 60/15/15/15/15）；36 條中位數線差 0；圖 B 的線與誤差棒與表的差 1.4e-14，18 個淡色記號全部對上。另做 6 個圖的變異（少了 U700 列、橫軸從 0、舊註記、A10 列畫 A100 的輪次、各列都用 A100 的選中旗標、刻度從 0），`check_drawn` 全部以 1 結束；未修改的複本通過 | 已修正 |
+| 細節 1：橫軸從 0 | `set_xlim(0.5, 101)`、刻度 1, 20, …, 100 | 看過 PNG：刻度從 1 開始 | 已修正 |
+| 細節 2：要求 `training_summary.csv` | 不再要求 | 在只複製 `fits.csv`、`history.csv.gz`、`metrics.csv`、`contrasts.csv` 的目錄執行成功 | 已修正 |
+| 細節 3：fetch 必有檔案缺 `splits.csv`、`timing.json` | 第 40 行加入 | `bash -n` 通過；其餘部分沒有改（仍無 `--delete`、仍先排除 `oof_scores_perm_reps.csv.gz`） | 已修正 |
+| 細節 4：圖 B 註記沒說明零線 | 「dashed lines: chance (50, left); zero difference (right)」 | 看過 PNG：註記完整，與兩條虛線相符 | 已修正 |
+
+## R2-2. 單次評估防護的實測
+
+未修改的程式（`6325b23`）、合成資料、獨立的 scratch `COMP_WORK`，先移走 1 個 K1 檔。依序執行（我沒有關掉 validation AUROC 的檢查，所以通過 gate 的評估都在分數結構階段停止；這正好也測到「通過 gate 之後才失敗」也算一次評估）：
+
+| 步驟 | 結果 |
+|---|---|
+| 0. `--formal`（缺檔） | gate 失敗（沒有讀分數，不算一次評估） |
+| 1. `--allow-incomplete` | 通過 gate，之後在分數結構階段停止 |
+| 2. 再一次 `--allow-incomplete`，沒有理由 | 拒絕 |
+| 2b. 同上，理由為空字串 | 拒絕 |
+| 3. `--allow-incomplete`，有理由 | 執行 |
+| 4. 補回檔案後 `--formal`，沒有理由 | 拒絕（「mode incomplete」） |
+| 5. `--formal`，有理由 | 執行 |
+| 6. `--allow-incomplete`，有理由 | 拒絕（formal 之後不用不完整模式） |
+| 7. `--formal`，沒有理由 | 拒絕 |
+
+`eval_log.txt` 共 12 行，每次呼叫一行（通過 gate 的另有一行「gate passed」），與上表一致。第 1 輪的漏洞已經關閉。
+
+## R2-3. 重算（合成資料，自己的程式，不 import 評估程式）
+
+與第 1 輪同一支程式，只在描述列加上 BRK 的定義。對象是製作者 15:04–15:08 以 `6325b23` 重跑 self-test 後的 `formal/` 輸出。
+
+| 檔案 | 結果 |
+|---|---|
+| `selected.csv` | 2,460 個選模，0 個不同 |
+| 折外分數（兩個檔） | 164 個模型組，最大差 0 |
+| `by_pair.csv.gz` | 130 欄，欄位集合相同，最大差 1.1e-16 |
+| `metrics.csv` | 194 列，最大差 5.0e-16 |
+| 判讀列與對照列 | 最大差 1.1e-16；條件、讀法、不符合組數全部一致；讀法與第 1 輪相同 |
+| 描述列 | 45 項（第 1 輪 40 項 + BRK 5 項），最大差 5.6e-16 |
+| `perm_replicates.csv` | 120 列，最大差 4.4e-16，條件全部一致 |
+| 各列角色 | main 2、judged 6、control 8、descriptive 45 |
+
+## R2-4. 變異測試（第 2 輪）
+
+第 1 輪表中的 29 個變異（第 1 輪文字寫 28 個，是少算了一個；x16 依新的防護改寫）加上 15 個針對修正的新變異（n01–n15），各在獨立的 `COMP_WORK` 執行 `--selftest`。未修改的複本：56 項全部通過。
+
+- 第 1 輪的 29 個：全部仍被抓到（m01–m13、m11b、x14–x24、x27–x29；x16 也列在下表；被抓到的測試與第 1 輪相同或更多，m02a、m04、x19 另外也被 `arank_data_amount_rows` 抓到）。
+- 新變異：
+
+| 變異 | 自我測試 | 抓到的測試 |
+|---|---|---|
+| x16 拿掉整個防護 | 抓到 | `rerun_guard`、`rerun_guard_after_incomplete` |
+| n01 改回第 1 輪的防護（只管 formal 之後的 formal） | 抓到 | `rerun_guard_after_incomplete` |
+| n02 只有已有 formal 時才要理由 | 抓到 | `rerun_guard_after_incomplete` |
+| n03 只有 formal 模式需要理由 | 抓到 | `rerun_guard_after_incomplete` |
+| n04 `evaluated_modes` 只算「completed」，不算「gate passed」 | **未抓到** | — （次要 R2-1） |
+| n05 validation AUROC 不一致時不停止 | 抓到 | `val_auroc_check_function`、`val_auroc_check_stops_evaluation` |
+| n06 容許值設為 1 | 抓到 | 同上 |
+| n07 容許值設為 0 | 抓到 | `val_auroc_check_function` |
+| n08 容許窗改為「\|差\| ≤ 1e-5」（從 0 起算，而不是 1e-6 ± 1e-5） | 未抓到 | — （與原式幾乎等價：窗只差 [1e-5, 1.1e-5]；不列為問題） |
+| n09 檢查一律用真實標籤的 validation 配對（置換的訓練也用） | **未抓到** | — （次要 R2-2） |
+| n10 檢查預設關閉 | 抓到 | `val_auroc_check_default_on` |
+| n11 只檢查 A100，不檢查 A10 與 ARANK | **未抓到** | — （次要 R2-2） |
+| n12 不一致的檔不移出 | 抓到 | `val_auroc_check_function`、`val_auroc_check_stops_evaluation` |
+| n13 BRK 正負號反轉 | 抓到 | `arank_data_amount_rows` |
+| n14 BRK 實際用 A100 的值 | 抓到 | `arank_data_amount_rows` |
+| n15 BRK-DD 用 D50 取代 D25 | 抓到 | `arank_data_amount_rows` |
+
+44 個變異中 40 個被抓到。未抓到的 4 個：n08 等價，不算問題；n04、n09、n11 見下方次要。三者都不會讓評估在沒有警示的情況下算出錯的數字：n04 只在「通過 gate 之後失敗」時放寬重跑；n09 在正式資料上會讓 K2 的置換訓練全部被判為不一致而停止評估（會停下來，不是靜默錯誤）；n11 讓 A10 與 ARANK 回到修正前「只記錄」的狀態（`checks.json` 仍有計數）。
+
+## R2-5. 隱私與規則
+
+- `6325b23` 只改這條線新增的三個檔案（eval 176 行、figs 107 行、fetch 3 行），沒有動到 `6e9746a` 已存在的程式或任何既有結果檔，也沒有改計畫、STATUS、報告或海報。
+- 三個檔案與 commit 訊息：沒有主機名稱、server 絕對路徑、使用者名稱、e-mail、GPU UUID；`/home/` 只出現在隱私掃描的比對字串（第 1814 行）。沒有禁用詞。
+- 製作者與我都沒有讀 `gf_learning_v1` / `gf_learning_smoke` 的分數；新的 validation AUROC 檢查只用 validation 配對，不計算 test 指標。
+
+## R2-6. 問題清單（第 2 輪）
+
+### 重大
+
+無。
+
+### 次要
+
+1. `gf_learning_eval.py` 第 1479 行（`evaluated_modes`）與第 3144 行的測試：「通過 gate 之後才失敗的評估也算一次」這條規則沒有測試。變異 n04（只算 completed）通過全部 56 項。現在的程式是對的（R2-2 第 2 步：通過 gate 後在分數結構階段停止，下一次沒有理由就被拒絕），但若之後有人改動這一行，自我測試不會發現。補法：在 `rerun_guard_after_incomplete` 或另一項測試裡，讓一次評估在 gate 之後失敗（例如開啟 validation AUROC 檢查），再確認沒有理由的下一次被拒絕。
+2. `gf_learning_eval.py` 第 1018–1036 行與第 3071 行的測試 `val_auroc_check_function`：只用一個真實標籤的訓練、只改 A100。變異 n09（置換的訓練也用真實標籤的配對）與 n11（只檢查 A100）都通過全部測試。程式現在是對的（第 1018 行用該次訓練自己的標籤；三個候選都檢查）。補法：函式層級的測試再加一個置換訓練的檔，以及 A10、ARANK 各一個不一致的例子。
+
+### 細節
+
+1. `--rerun-reason` 只要不是空字串就接受，只有空白（例如 `" "`）也算理由（第 1516 行 `not rerun_reason`）。建議 `.strip()` 之後再判斷。
+2. `6325b23` 的 commit 訊息結尾署名行重複兩次（`sync.sh` 會自己附上）；與計畫紀錄 14:53 那一條是同一個外觀問題，不需要改寫歷史。
+3. 營運上的提醒，不是程式錯誤：新的 validation AUROC 檢查從未在真實的訓練結果上執行過。若 GPU 重新評分的差異超出 1e-5 的窗，正式評估會在分數結構階段停止，而且這一次已經算作一次評估（之後要 `--rerun-reason`）。`gate_report.json` 會列出是哪些檔；那時需要先診斷，不能直接重跑。
+
+## R2-7. 判定
+
+**通過（pass）**：0 項重大、2 項次要、3 項細節。第 1 輪的重大與所有次要、細節都已修正並經我獨立確認；重算全部一致；第 1 輪的 29 個變異與 11 個有意義的新變異都被抓到。兩項次要是測試缺口，不影響現在的程式行為，可以在正式評估之前補上，也可以不補而不影響結果。
