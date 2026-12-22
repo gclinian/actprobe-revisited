@@ -94,3 +94,88 @@
 ## 11. 重現方式
 
 暫存程式（不進 repo）：解析七個巨集檔、列出全部巨集呼叫與前後文、列出直接打字的數字、由結果表重算 QA / QB 與 v3 / PG 巨集、比較 main.tex 與 main_rq4.tex 的巨集與附錄、清單抽查。server 上只在 `audit_tmp/examrnum/` 寫入圖的重建結果，沒有啟動 GPU 工作，沒有讀 `gf_learning_v1` 或 `gf_learning_smoke`。
+
+## 第 2 輪（2026-12-22 14:49，Asia/Taipei）
+
+- 對象：commit `1fe847d`（`main_rq4.tex`、`rqa_report_numbers.py`、`qa_numbers.tex` 的報告與海報兩份、`ledger_A.md`、`ledger_A.csv`、`report_map.md`）。
+- 方法：同第 1 輪，全部用自己的暫存程式重做；撰寫者的說明只用來找要看的地方。
+- **結論：通過（0 個 major）**；第 1 輪的 7 個 minor 都已修好。新發現 1 個 minor、4 個 nit（見 R2-5）。
+
+### R2-1. `--check` 與重算
+
+- 六支 `*_report_numbers.py --check` 全部通過，巨集數與第 1 輪相同（v3 3,319、v4 342、v4d 1,806、gf 213、rqa 285 / 133 id、rqb 94 / 44 id）。`make_poster.py --check` 也通過。
+- 第 1 輪的重算程式對目前的檔案重跑：QA / QB 共 219 個欄位 0 不符；正文與新附錄用到的 v3 / PG 巨集 150 個欄位 0 不符。
+- 這次新用到的 id 只有 `PG-b-c25-SAFE-NEARmALL`。我直接對照 `final_1223_v3/progress/progress_table.csv` 第 115 列：原值 −0.10828 [−0.14398, −0.07286]，取整一次是 −10.8 [−14.4, −7.3]；c = 25、408 對、110 個場景。`PG-b-c25-SAFE-NEAR` 是 58.5 [53.6, 63.7]（第 111 列）。兩者都與巨集相同，也與第 267 行說的 Mid、NEAR、「NEAR 減 ALL」一致。
+
+### R2-2. 第 1 輪 minor 的修正，逐項確認
+
+1. **QA-N-BOOT**：來源已改成 `final_1223_v3/main_table.csv` 的 interval 欄，報告與海報兩份 `qa_numbers.tex` 相同。我自己數過：interval 欄含「scenes resampled within task」的 285 列，全部是「2,000 resamples」，所以值 2,000 不變。`ledger_A.csv` 那一列也已改成同一個來源。已修好。
+2. **表 3 圖說**（第 226 行）：現在寫明「row 0: the rerun against the original recording」，也說明失敗率是 500 個場景合計、每個場景每個距離跑一次。這與 `S0_status.csv` 相符：每個距離 finished = 500，五個水準共 2,500 次。已修好。
+3. **第 192 行**：已改成「all same-task pairs」。已修好。
+4. **第 285 行**：已補回「as large as ΔVision, so its point estimate may be a label-free offset」，文字與 main.tex 相同；數值是 −1.8 [−5.3, +1.7] 和 −1.9 [−5.8, +1.9]。已修好。
+5. **RQ2 的地位標籤**：第 4 節開頭（第 189 行）、表 3 圖說、圖 2 圖說都加上了標籤。圖 2 的其他點來自 `audit/results/rep/A4_matched_pairs.csv`，也就是 replicated-scene study，標籤正確。`P2:G-stac-13/25` 在 `v3_numbers.tex` 的標註是「pre-registered secondary (phase 1)」，所以菱形與同場景那一列的標籤也正確。已修好。
+6. **代號衝突**：正文與狀態表都改成 training length / data amount，A、B 只留給 v3 的分析；選模規則仍叫 A10 / A100 / A-rank。已修好。
+7. **SAFE-LSTM 的 NEAR − ALL**：已印出，數字見 R2-1。已修好。
+
+第 1 輪的 nit 也確認過：
+- 摘要改成「call intervals」。
+- 第 241 行與圖 2 改用 `\Vnp{P2:G-stac-13}`。「at every cutoff up to 130 steps」是 1,190 對，與 `stac_time_curve.csv` 前四列相同。
+- −0.0 保留，理由是與 main.tex 一致。
+- 「stopped early」的重複已刪除：現在寫 180 of the 180，最多 51 輪，與 `qb_numbers.tex` 相同。
+- 限制段加上「carried mostly by one task」，與 main.tex 第 163 行一致。
+
+### R2-3. 修改後的內容（新文字逐句核對）
+
+- **第 231 行與第 328 行（位移）**：
+  - FLIP-0P1 是 15.8%。FRESH 是 18.7%，它的定義是未位移的重跑與種子 2–5 的重複比較，結果不同的比例。
+  - FLIPMFRESH-0P1 是 −2.9 [−6.0, +0.1]，方向是「位移後翻轉比例減 FRESH」，與句子裡兩個量出現的先後一致。
+  - FAILDIFF 四個距離的區間是 0.1 mm [−4.0, +2.8]、1 mm [−3.8, +3.8]、3 mm [−5.0, +3.6]、10 mm [−1.4, +8.0]，全部含 0。所以「at any of the four distances … cannot be distinguished from zero」成立。
+  - 句中沒有「about as often」「the failure rate of a scene is not」這類說法。
+- **第 79、177、327 行（lookup）**：GAPMAX4 是第四小的 |ActProbe 種子平均 − lookup|，原值 0.036195，印成 3.6。「3.6 points or less (rounded)」在 4 / 5 個設定成立。
+- **表 2 圖說**：補上的說明（最後一欄是 ensemble 差值，可能不等於兩欄相減）與 `bootstrap.csv` 的 `ens` 列一致。
+- **第 147 行（Sec. 2 Status）**：
+  - 凍結時間「18:00 on 21 December 2026」與 main.tex 第 1399、509 行一致。
+  - 「earlier audit 與 replicated-scene study 在 phase 1 之前」與 `qa_numbers.tex` 的標註（before phase 1）一致。
+  - 有一個 minor，見 R2-5 第 1 點。
+- **摘要 (4)**：ΔFusion 與 ΔVision 在 Early 的讀法是「limited (below δ)」，ΔVision 在較嚴格的讀法下不判定。這與 main.tex 第 348 行一致。QA-DELTA 是 3。
+- **第 317 行（π0.5）**：「most of the natural-input differences」對應 main.tex 的「five of six」（App. L.2 原樣保留），沒有寫數字，這樣處理可以接受。
+- **巨集呼叫**：
+  - 正文（第 72–345 行）共 207 次呼叫（第 1 輪 202 次），兩個新附錄 28 次，都沒有未定義。
+  - main.tex 的 (形式, id) 有 1,177 個、1,557 次呼叫；main_rq4.tex 有 1,336 個、1,787 次。main.tex 的每個 (形式, id) 都還在，次數也沒有變少。
+- **直接打字的數字**：重新掃描正文與新附錄。這次新增的只有日期與時間（18:00、21 December 2026）、「phase 1 / 2」、「four distances」（文字），以及圖 2 圖說原有的「130 steps」，沒有直接打字的結果值。
+- **既有附錄**：`1fe847d` 在附錄裡只改了這些：
+  - 交叉引用：`Sec.~\ref{sec:rq1/2/3}` 改成 `App.~\ref{…}`，共 5 處。
+  - 狀態表兩格：post hoc 列的 Where 由 `App.~\ref{app:diag}` 改成 `\ref{app:diag}`，只是格式；新實驗列改成全名。
+  - C.2 的標題加上「superseded」，開頭加了一句新舊題號的對照。
+  - App. A 加上「not judged under the stricter reading」，與 main.tex 第 348 行一致。
+  - 沒有改到任何數字、表格內容、地位標籤或限定語。
+
+### R2-4. 建置
+
+- tectonic 編譯成功，42 頁，letter 尺寸。
+- 正文與 AI 聲明在第 7 頁結束，參考文獻從第 7 頁開始，附錄 A 從第 8 頁開始。新實驗的結果區塊仍是空的，8 頁上限還有餘裕。
+- log：0 個 Overfull、0 個 Underfull、0 個未定義的參照或引用、0 個 Missing character，PDF 文字裡沒有「??」。
+- BibTeX 只有既有的 `dinov3` 缺年份警告。其他警告只有 23 個「`h` changed to `ht`」和 3 個 caption 的 hypcap 資訊。
+- 第 1–8 頁以 75 dpi 轉成 PNG 逐頁看過：沒有重疊、截字或缺字，三位作者的中文名正確。表 3、圖 2 的新圖說與第 5 頁 SAFE 那一句都完整顯示。
+
+### R2-5. 新發現
+
+**Major**：無。
+
+**Minor**
+
+1. **第 147 行 Sec. 2 的 phase 1 次要項目，比報告自己的狀態表多。** 這段寫「the Mid cutoff, the random swap, a shuffled-label control and a positive control (the lift probe …) as secondary」，但同一份報告的狀態表（第 408 行，沿用 main.tex 第 137 行）只把「Random visual swap」列為 pre-registered secondary。`PREREGISTRATION.md` 第 6 節也把 Positive Control 與 Negative Control 列為「檢查」，不是次要分析；Mid 是第 1 節的「次要時點」，這一項正確。這個說法不會降低任何地位，因為兩個控制都確實是事先約定的；而且 `v3_numbers.tex` 也把 `P2:G-negctl` 標成 pre-registered secondary。不過正文和狀態表互相矛盾。建議改成「as secondary, the Mid cutoff and the random swap; as pre-registered checks, a shuffled-label control and a positive control …」，或在狀態表補上同樣的內容。
+
+**Nit**
+
+- 第 79、177、327 行「the seed means of a lookup table」：lookup 沒有訓練種子（`rqa_audit_cv_seen.csv` 的 task_prior 列 n_seeds = 1）。建議寫成「the lookup table and the seed mean of ActProbe」。
+- `ledger_A.md` 第 4-3 點的建議英文句還是舊寫法（「is within … points」），跟正文的新寫法不同步。只有第 4-2 點已更新。
+- 第 231、328 行「the four distances」直接打成文字，但同一段已經用了 `\V{QA-PT-N-LEVELS}`。值相同，屬於設計常數。
+- `GL-RESULTS` 的占位句仍會印在 PDF 上。依計畫第 0 節第 5 點，交付前必須換掉，並同時更新摘要與第 7 節 RQ4 的回答。
+
+### R2-6. 規則 1 與隱私
+
+- `1fe847d` 的七個檔案在 `6e9746a` 時都還不存在，是這個 workflow 新增的。
+- 從 `6e9746a` 到 HEAD，`audit/results/`、`complementarity/results/`、`wam/results/`、`main.tex`、`poster.tex`、兩個 PDF、`研究報告整理.md`、既有的 `*_numbers.tex`、`main.bib`、`v4d_perm_table.tex` 都沒有變動。
+- 對 `1fe847d` 的新增行與 commit 訊息搜尋 server 名稱、絕對路徑、使用者名稱、e-mail、GPU 型號：沒有找到。只有標準的 noreply 署名行。
+- 圖 `fig_rq2_time.pdf` 從第 1 輪後沒有改動（sha256 前綴 `04c58a36`）。
