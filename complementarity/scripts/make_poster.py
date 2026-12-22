@@ -50,7 +50,7 @@ TEX_OUT = REPO / "docs/poster/poster.tex"
 PPTX_OUT = REPO / "docs/poster.pptx"
 MACRO_FILES = ["docs/report/v3_numbers.tex", "docs/report/v3_progress_numbers.tex", "docs/report/v4_numbers.tex",
                "docs/report/v4d_numbers.tex", "docs/report/gf_numbers.tex", "docs/report/qa_numbers.tex",
-               "docs/report/qb_numbers.tex", "docs/report/gfl_numbers.tex"]
+               "docs/report/qb_numbers.tex", "docs/report/gfl_numbers.tex", "docs/report/qs_numbers.tex"]
 PT = 25.4 / 72.27  # mm per TeX point
 NUMBER_WORDS = (r"\b(zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|"
                 r"sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|hundred|thousand|half|halves|"
@@ -81,9 +81,25 @@ class Numbers:
     def __init__(self, spec):
         self.spec = spec
         self.cache = {}
+        self.mac = None  # report macros, read when a "m:ID" number is used
+        self.used_macros = set()
+
+    def macro(self, mid, field):
+        """Printed string of a report macro (docs/report/*_numbers.tex)."""
+        if self.mac is None:
+            self.mac = macros()
+        self.used_macros.add(mid)
+        if field == "ci":
+            return f"{self.macro(mid, 'lo')}, {self.macro(mid, 'hi')}"
+        return self.mac[(mid, field)][0]
+
+    def macro_float(self, mid, field):
+        return float(self.macro(mid, field).replace(MINUS, "-").replace("+", "").replace("%", "").replace(",", ""))
 
     def scaled(self, nid):
         """Unrounded value on the display scale (after scale and negation)."""
+        if nid.startswith("m:"):
+            return self.macro_float(nid[2:], "v")
         if nid in self.cache:
             return self.cache[nid]
         e = self.spec[nid]
@@ -111,6 +127,8 @@ class Numbers:
         return v
 
     def ci_scaled(self, nid):
+        if nid.startswith("m:"):
+            return self.macro_float(nid[2:], "lo"), self.macro_float(nid[2:], "hi")
         e = self.spec[nid]
         lo, hi = e["ci_lo"] * e.get("scale", 1), e["ci_hi"] * e.get("scale", 1)
         if e.get("negate"):
@@ -118,6 +136,8 @@ class Numbers:
         return lo, hi
 
     def disp(self, nid, field="v"):
+        if nid.startswith("m:"):
+            return self.macro(nid[2:], field)
         e = self.spec[nid]
         dec, signed, integer = e.get("decimals", 1), e.get("signed", False), e.get("integer", False)
         if field == "v":
@@ -144,13 +164,15 @@ def resolve_sets(content):
         if d and "of_rows" in d:
             assert "of" not in d, f"{nid}: give either 'of' or 'of_rows'"
             pid, key = d["of_rows"]
-            d["of"] = [r[key] for r in panels[pid]["figure"]["rows"]]
+            rows = next(b["rows"] for b in panels[pid]["blocks"] if b["kind"] == "dumbbell")
+            d["of"] = [r[key] for r in rows]
 
 
 def subst(text, nums):
     def rep(m):
         nid, field = m.group(1), m.group(2) or "v"
         return nums.disp(nid, field)
+    text = re.sub(r"\{m:([^{}|]+)(?:\|([a-z]+))?\}", lambda m: nums.macro(m.group(1), m.group(2) or "v"), text)
     return re.sub(r"\{n:([A-Za-z0-9_]+)(?::([a-z]+))?\}", rep, text)
 
 
@@ -185,17 +207,26 @@ def width_mm(s, size, bold=False):
 
 
 def n_lines(text, w, size, bold=False):
+    """Estimated line count; words inside **bold** or ==wine bold== marks are measured as bold."""
     lines = 0
-    for para in plain(text).split("\n"):
-        cur = ""
+    for para in text.split("\n"):
+        words = []
+        for k, part in enumerate(re.split(r"\*\*|==", para)):
+            b = bold or k % 2 == 1
+            for j, word in enumerate(plain(part).split(" ")):
+                if j == 0 and words:  # the mark ends or begins inside a word
+                    words[-1] += width_mm(word, size, b)
+                else:
+                    words.append(width_mm(word, size, b))
+        space = width_mm(" ", size, bold)
         lines += 1
-        for word in para.split(" "):
-            trial = (cur + " " + word).strip()
-            if width_mm(trial, size, bold) <= w or not cur:
-                cur = trial
+        cur = None
+        for ww in words:
+            if cur is None or cur + space + ww <= w:
+                cur = ww if cur is None else cur + space + ww
             else:
                 lines += 1
-                cur = word
+                cur = ww
     return lines
 
 
@@ -207,6 +238,7 @@ class L:
         self.items = []
         self.meta = meta
         self.names = set()
+        self.overfull = []
 
     def _add(self, kind, group, name, **kw):
         full = f"{group}/{name}"
@@ -273,7 +305,7 @@ def draw_axis(lay, g, ax, X, x0, x1, y_top, y_axis, nums, hints=None):
 
 def fig_dumbbell(lay, g, fig, x, y, w, h, nums):
     m = lay.meta["sizes_pt"]
-    label_w, right_w = 108, 78
+    label_w, right_w = 104, 108
     x0, x1 = x + label_w + 6, x + w - right_w - 6
     ax = fig["axis"]
     X = axis_x(ax, x0, x1)
@@ -281,14 +313,16 @@ def fig_dumbbell(lay, g, fig, x, y, w, h, nums):
     status = fig.get("status")
     status_h = n_lines(status, w, m["chart_note"]) * m["chart_note"] * 1.2 * PT if status else 0
     title_h = n_lines(subst(ax["title"], nums), x1 - x0, m["axis_title"]) * m["axis_title"] * 1.2 * PT
-    y_top = y + 24
+    y_top = y + 25
     y_axis = y + h - note_h - status_h - title_h - 22
     rows = fig["rows"]
     pitch = (y_axis - y_top) / len(rows)
     ser = {s["key"]: s for s in fig["series"]}
-    rc = fig["right_column"]
-    lay.text(g, "gap_head", x + w - right_w, y_top - 24, right_w, rc["head"], "chart_note", weight="bold",
-             align="right", lines=2)
+    rcs = fig["right_columns"]
+    cw = right_w / len(rcs)
+    for c, rc in enumerate(rcs):
+        lay.text(g, f"col{c}_head", x + w - right_w + c * cw, y_top - 25, cw - 1, rc["head"], "chart_note", weight="bold",
+                 align="right", lines=2)
     draw_axis(lay, g, ax, X, x0, x1, y_top, y_axis, nums)
     for i, r in enumerate(rows):
         cy = y_top + pitch * (i + 0.5)
@@ -300,19 +334,20 @@ def fig_dumbbell(lay, g, fig, x, y, w, h, nums):
             s = ser[key]
             lay.marker(g, f"row{i}_{key}", X(nums.scaled(r[key])), cy, s["shape"], 8.5, s["color"],
                        open_=s.get("open", False))
-        lay.text(g, f"row{i}_gap", x + w - right_w, cy, right_w, nums.disp(r[rc["key"]]), "value",
-                 align="right", valign="middle", lines=1, h=m["value"] * 1.2 * PT)
+        for c, rc in enumerate(rcs):
+            lay.text(g, f"row{i}_col{c}", x + w - right_w + c * cw, cy, cw - 1, nums.disp(r[rc["key"]]), "value",
+                     align="right", valign="middle", lines=1, h=m["value"] * 1.2 * PT)
         if i == fig["direct_label_row"]:
             lh = m["chart_note"] * 1.2 * PT
             s = ser["lookup"]
             tw = width_mm(s["label"], m["chart_note"], True) + 1
-            lay.label_bg(g, "direct_lookup_bg", X(va) - 7 - tw, cy - 16, tw, lh)
-            lay.text(g, "direct_lookup", X(va) - 7 - tw, cy - 16, tw, s["label"], "chart_note", weight="bold",
+            lay.label_bg(g, "direct_lookup_bg", X(va) - 7 - tw, cy - 14.5, tw, lh)
+            lay.text(g, "direct_lookup", X(va) - 7 - tw, cy - 14.5, tw, s["label"], "chart_note", weight="bold",
                      color=s["color"], align="right", lines=1)
             s = ser["actprobe"]
             tw = width_mm(s["label"], m["chart_note"], True) + 1
-            lay.label_bg(g, "direct_actprobe_bg", X(vb) + 6, cy - 16, tw, lh)
-            lay.text(g, "direct_actprobe", X(vb) + 6, cy - 16, tw, s["label"], "chart_note", weight="bold",
+            lay.label_bg(g, "direct_actprobe_bg", X(vb) + 6, cy - 14.5, tw, lh)
+            lay.text(g, "direct_actprobe", X(vb) + 6, cy - 14.5, tw, s["label"], "chart_note", weight="bold",
                      color=s["color"], lines=1)
     lay.text(g, "note", x, y + h - note_h - status_h, w, fig["note"], "chart_note", color="grey")
     if status:
@@ -332,95 +367,271 @@ def sketch_pair(lay, g, kind, x, y):
         lay.marker(g, "succ", x + 29, y + 8.5, "circle", 8, "blue")
 
 
-def fig_ci_rows(lay, g, fig, x, y, w, h, nums, diff=False):
+def fig_diff_rows(lay, g, fig, x, y, w, h, nums):
+    """Differences with intervals against zero; values stand in a column at the right, the shaded band is the threshold."""
     m = lay.meta["sizes_pt"]
     ax = fig["axis"]
-    label_w = 128 if not diff else 140
-    x0, x1 = x + label_w + 8, x + w - 8
+    x0, x1 = x + 122, x + w - 82
     X = axis_x(ax, x0, x1)
-    title_h = n_lines(subst(ax["title"], nums), x1 - x0, m["axis_title"]) * m["axis_title"] * 1.2 * PT
-    status = fig.get("status")
-    status_h = n_lines(status, w, m["chart_note"]) * m["chart_note"] * 1.2 * PT if status else 0
-    y_top = y + 18
-    y_axis = y + h - title_h - status_h - 22
-    rows = fig["rows"]
-    nmax = fig.get("max_rows", len(rows))
-    assert len(rows) <= nmax, "more rows than max_rows"
-    pitch = min(62.0, (y_axis - y_top) / len(rows))
-    block = pitch * len(rows)
-    off = y_top + (y_axis - y_top - block) / 2
-    draw_axis(lay, g, ax, X, x0, x1, y_top, y_axis, nums, hints=diff)
-    for i, r in enumerate(rows):
-        cy = off + pitch * (i + 0.5)
-        nid = r["number"]
-        v = nums.scaled(nid)
-        lo, hi = nums.ci_scaled(nid)
+    title, note = subst(ax["title"], nums), subst(fig["note"], nums)
+    title_h = (n_lines(title, w, m["axis_title"]) + n_lines(note, w, m["chart_note"])) * line_h(m["axis_title"])
+    y_top, y_axis = y + 14, y + h - title_h - 19
+    t = nums.scaled(fig["threshold"])
+    lay.rect(g, "threshold_band", X(-t), y_top, X(t) - X(-t), y_axis - y_top, fill="pale")
+    for v in ax["ticks"]:
+        lay.line(g, f"grid_{v}", [(X(v), y_top), (X(v), y_axis)], color="rule", width=0.3)
+        lay.line(g, f"tick_{v}", [(X(v), y_axis), (X(v), y_axis + 3)], color="ink", width=0.5)
+        lay.text(g, f"ticklabel_{v}", X(v) - 20, y_axis + 4.5, 40, fmt_num(float(v), 0, signed=True), "tick", align="center", lines=1)
+    lay.line(g, "axis", [(x0, y_axis), (x1, y_axis)], color="ink", width=0.5)
+    lay.line(g, "ref_line", [(X(0), y_top - 2), (X(0), y_axis)], color="grey", width=0.7, dash="dashed")
+    lay.text(g, "hint_left", X(0) - 113, y_top - 12, 110, "\u2190 " + ax["left_hint"], "chart_note", color="grey", align="right", lines=1)
+    lay.text(g, "hint_right", X(0) + 3, y_top - 12, 110, ax["right_hint"] + " \u2192", "chart_note", color="grey", lines=1)
+    lay.text(g, "axis_title", x, y_axis + 17, w, title, "axis_title", align="center")
+    lay.text(g, "note", x, y_axis + 17 + n_lines(title, w, m["axis_title"]) * line_h(m["axis_title"]), w, note, "chart_note",
+             color="grey", align="center")
+    pitch = (y_axis - y_top) / len(fig["rows"])
+    for i, r in enumerate(fig["rows"]):
+        cy = y_top + pitch * (i + 0.5)
         gi = f"{g}/row{i}"
-        ly = cy - 6
-        if r.get("sketch"):
-            sketch_pair(lay, gi, r["sketch"], x, cy - 26)
-            ly = cy - 6
-        lay.text(gi, "label", x, ly, label_w, r["label"], "row_label", weight="bold", lines=1)
-        lay.text(gi, "note", x, ly + m["row_label"] * 1.2 * PT, label_w, subst(r["note"], nums), "row_note",
-                 color="grey")
+        lay.text(gi, "label", x, cy, 120, subst(r["label"], nums), "row_label", valign="middle", lines=1, h=line_h(m["row_label"]))
+        lo, hi = nums.ci_scaled(r["number"])
+        lay.line(gi, "ci", [(X(lo), cy), (X(hi), cy)], color=r["color"], width=1.4)
+        for end, xv in (("lo", lo), ("hi", hi)):
+            lay.line(gi, f"ci_cap_{end}", [(X(xv), cy - 3), (X(xv), cy + 3)], color=r["color"], width=1.4)
+        lay.marker(gi, "point", X(nums.scaled(r["number"])), cy, r["shape"], 8.5, r["color"])
+        lay.text(gi, "value", x + w - 80, cy, 79, f"**{nums.disp(r['number'])}** [{nums.disp(r['number'], 'ci')}]", "value",
+                 color=r["color"], align="right", valign="middle", lines=1, h=line_h(m["value"]))
+
+
+def line_h(size):
+    return size * 1.2 * PT
+
+
+def fig_far_near(lay, g, fig, x, y, w, h, nums):
+    """Per row: AUROC on all pairs, on pairs that moved very differently and, with its interval, on matched pairs."""
+    m = lay.meta["sizes_pt"]
+    label_w, right_w = 118, 46
+    x0, x1 = x + label_w + 4, x + w - right_w - 6
+    ax = fig["axis"]
+    X = axis_x(ax, x0, x1)
+    title = subst(ax["title"], nums)
+    title_h = n_lines(title, w, m["axis_title"]) * line_h(m["axis_title"])
+    lx = x  # legend line
+    for k, sr in enumerate(fig["series"]):
+        lab = subst(sr["label"], nums)
+        lay.marker(g, f"legend{k}", lx + 4, y + 5.5, sr["shape"], sr["d"], sr["color"])
+        tw = width_mm(lab, m["chart_note"], True) + 2
+        lay.text(g, f"legend{k}_label", lx + 11, y, tw, lab, "chart_note", weight="bold", color=sr["color"], lines=1)
+        lx += tw + 20
+    y_top = y + 26
+    y_axis = y + h - title_h - 19
+    lay.text(g, "lost_head", x + w - right_w - 14, y_top - 13, right_w + 14, fig["right_head"], "chart_note", weight="bold",
+             align="right", lines=1)
+    for t in ax["ticks"]:
+        lay.line(g, f"grid_{t}", [(X(t), y_top), (X(t), y_axis)], color="rule", width=0.3)
+        lay.line(g, f"tick_{t}", [(X(t), y_axis), (X(t), y_axis + 3)], color="ink", width=0.5)
+        lay.text(g, f"ticklabel_{t}", X(t) - 20, y_axis + 4.5, 40, fmt_num(float(t), 0), "tick", align="center", lines=1)
+    lay.line(g, "axis", [(x0, y_axis), (x1, y_axis)], color="ink", width=0.5)
+    lay.line(g, "ref_line", [(X(50), y_top - 2), (X(50), y_axis)], color="grey", width=0.7, dash="dashed")
+    lay.text(g, "ref_label", X(50) - 14, y_top - 13, 75, ax["ref_label"], "chart_note", color="grey", lines=1)
+    lay.text(g, "axis_title", x, y_axis + 17, w, title, "axis_title", align="center")
+    pitch = (y_axis - y_top) / len(fig["rows"])
+    for i, r in enumerate(fig["rows"]):
+        cy = y_top + pitch * (i + 0.5) + 4
+        gi = f"{g}/row{i}"
+        if r.get("band"):
+            lay.rect(gi, "band", x, cy - pitch / 2 - 4, w, pitch, fill="pale")
+            for t in ax["ticks"]:
+                lay.line(gi, f"grid_{t}", [(X(t), cy - pitch / 2 - 4), (X(t), cy + pitch / 2 - 4)], color="rule", width=0.3)
+        if r.get("band"):
+            lay.line(gi, "ref", [(X(50), cy - pitch / 2 - 4), (X(50), cy + pitch / 2 - 4)], color="grey", width=0.7, dash="dashed")
+        lay.text(gi, "label", x + 1, cy, label_w, r["label"], "row_label", weight="bold" if not r.get("band") else "normal",
+                 valign="middle", lines=1, h=line_h(m["row_label"]))
+        va, vn, vf = (nums.scaled(r[k]) for k in ("all", "near", "far"))
+        lo, hi = nums.ci_scaled(r["near"])
+        lay.line(gi, "link", [(X(vn), cy), (X(vf), cy)], color="rule", width=1.4)
+        lay.line(gi, "ci", [(X(lo), cy), (X(hi), cy)], color="wine", width=1.4)
+        for sr, v in zip(fig["series"], (vn, va, vf)):
+            lay.marker(gi, sr["key"], X(v), cy, sr["shape"], sr["d"], sr["color"])
+            lab = nums.disp(r[sr["key"]])
+            tw = width_mm(lab, m["value"], True) + 1
+            lay.text(gi, sr["key"] + "_value", X(v) - tw / 2, cy - 15.5, tw, lab, "value", weight="bold", color=sr["color"],
+                     align="center", lines=1)
+        lay.text(gi, "lost", x + w - right_w, cy, right_w - 1, subst(r["lost"], nums), "value", weight="bold", align="right",
+                 valign="middle", lines=1, h=line_h(m["value"]))
+
+
+def fig_pairs(lay, g, fig, x, y, w, h, nums):
+    """Compact interval rows with the schematic of the pairing; used at half width."""
+    m = lay.meta["sizes_pt"]
+    ax = fig["axis"]
+    X = axis_x(ax, x + 4, x + w - 6)
+    title = subst(ax["title"], nums)
+    title_h = n_lines(title, w, m["axis_title"]) * line_h(m["axis_title"])
+    y_axis = y + h - title_h - 19
+    pitch = (y_axis - y) / len(fig["rows"])
+    for t in ax["ticks"]:
+        lay.line(g, f"tick_{t}", [(X(t), y_axis), (X(t), y_axis + 3)], color="ink", width=0.5)
+        lay.text(g, f"ticklabel_{t}", X(t) - 20 if t != ax["ticks"][0] else X(t) - 6, y_axis + 4.5, 40 if t != ax["ticks"][0] else 20,
+                 fmt_num(float(t), 0), "tick", align="center" if t != ax["ticks"][0] else "left", lines=1)
+    lay.line(g, "axis", [(x, y_axis), (x + w, y_axis)], color="ink", width=0.5)
+    lay.text(g, "axis_title", x, y_axis + 17, w, title, "axis_title", align="center")
+    for i, r in enumerate(fig["rows"]):
+        yy = y + pitch * i
+        gi = f"{g}/row{i}"
+        sketch_pair(lay, gi, r["sketch"], x, yy + 2)
+        lay.text(gi, "label", x + 46, yy, w - 46, r["label"], "row_label", weight="bold", lines=1)
+        lay.text(gi, "note", x + 46, yy + line_h(m["row_label"]), w - 46, subst(r["note"], nums), "row_note", color="grey", lines=1)
+        cy = yy + min(pitch - 8, 40)
+        lo, hi = nums.ci_scaled(r["number"])
+        v = nums.scaled(r["number"])
+        lay.line(gi, "ref", [(X(50), cy - 6), (X(50), cy + 6)], color="grey", width=0.7)
         lay.line(gi, "ci", [(X(lo), cy), (X(hi), cy)], color=r["color"], width=1.4)
         for end, xv in (("lo", lo), ("hi", hi)):
             lay.line(gi, f"ci_cap_{end}", [(X(xv), cy - 3.5), (X(xv), cy + 3.5)], color=r["color"], width=1.4)
         lay.marker(gi, "point", X(v), cy, r["shape"], 9, r["color"])
-        txt = f"**{nums.disp(nid)}** [{nums.disp(nid, 'ci')}]"
+        txt = f"**{nums.disp(r['number'])}** [{nums.disp(r['number'], 'ci')}]"
         tw = width_mm(plain(txt), m["value"], True) + 4
-        tx = min(max(X(v) - tw / 2, x0), x1 - tw)
-        lay.label_bg(gi, "value_bg", tx, cy - 17, tw, m["value"] * 1.2 * PT * 0.92, pad=0.8)
-        lay.text(gi, "value", tx, cy - 17, tw, txt, "value", color=r["color"], lines=1)
-    if status:
-        lay.text(g, "status", x, y + h - status_h, w, status, "chart_note", color="grey")
+        lay.text(gi, "value", min(max(X(v) - tw / 2, x), x + w - tw), cy - 16, tw, txt, "value", color=r["color"], lines=1)
 
 
-def panel(lay, p, px, py, nums):
-    m = lay.meta
-    s = m["sizes_pt"]
-    W, H = m["column_mm"], m["bands_mm"]["row"]
-    g = p["id"]
-    lay.rect(g, "bar", px, py, W, 32, fill="pink")
-    lay.text(g, "bar_text", px + 10, py + 16, W - 20, p["bar"], "bar", weight="bold", valign="middle", lines=1,
-             h=s["bar"] * 1.2 * PT)
-    qh = lay.text(g, "question", px, py + 40, W, p["question"], "question", weight="bold")
-    fy = py + 40 + qh + 6
-    fh = py + 284 - fy
-    f = p["figure"]
-    if f["kind"] == "dumbbell":
-        fig_dumbbell(lay, f"{g}/chart", f, px, fy, W, fh, nums)
+def fig_curve(lay, g, fig, x, y, w, h, nums):
+    """AUROC against observation time (vertical value axis); used at half width."""
+    m = lay.meta["sizes_pt"]
+    ax = fig["axis"]
+    title_h = n_lines(subst(ax["title"], nums), w, m["axis_title"]) * line_h(m["axis_title"])
+    x0, x1, y0, y1 = x + 18, x + w - 10, y + h - title_h - 19, y + 16
+    X = lambda v: x0 + 8 + (v - ax["x_min"]) / (ax["x_max"] - ax["x_min"]) * (x1 - x0 - 8)
+    Yv = lambda v: y0 - (v - ax["min"]) / (ax["max"] - ax["min"]) * (y0 - y1)
+    lay.text(g, "head", x, y - 2, w, subst(fig["head"], nums), "chart_note", weight="bold", lines=1)
+    for t in ax["ticks"]:
+        lay.line(g, f"grid_{t}", [(x0, Yv(t)), (x1, Yv(t))], color="grey" if t == 50 else "rule", width=0.7 if t == 50 else 0.3,
+                 dash="dashed" if t == 50 else None)
+        lay.text(g, f"ticklabel_{t}", x, Yv(t), 15, fmt_num(float(t), 0), "tick", align="right", valign="middle", lines=1,
+                 h=line_h(m["tick"]))
+    lay.line(g, "axis", [(x0, y0), (x1, y0)], color="ink", width=0.5)
+    pts = fig["points"]
+    lay.line(g, "curve", [(X(p["x"]), Yv(nums.scaled(p["number"]))) for p in pts], color="wine", width=0.9)
+    for i, p in enumerate(pts):
+        lo, hi = nums.ci_scaled(p["number"])
+        lay.line(g, f"p{i}_ci", [(X(p["x"]), Yv(lo)), (X(p["x"]), Yv(hi))], color="wine", width=1.2)
+        lay.marker(g, f"p{i}", X(p["x"]), Yv(nums.scaled(p["number"])), "circle", 7.5, "wine")
+        if p.get("show"):
+            lay.text(g, f"p{i}_value", X(p["x"]) - 32, Yv(nums.scaled(p["number"])) - 13, 27, nums.disp(p["number"]), "value",
+                     weight="bold", color="wine", align="right", lines=1)
+        if p.get("tick", True):
+            lay.text(g, f"p{i}_x", X(p["x"]) - 12, y0 + 4.5, 24, f"{p['x']}", "tick", align="center", lines=1)
+    lay.text(g, "axis_title", x, y0 + 17, w, subst(ax["title"], nums), "axis_title", align="center")
+
+
+def block_height(lay, b, w, nums):
+    """Natural height of a panel block; figures give a minimum height ('h') and may grow."""
+    s = lay.meta["sizes_pt"]
+    k = b["kind"]
+    if k == "hero":
+        return n_lines(subst(b["text"], nums), w, s["hero"], True) * line_h(s["hero"])
+    if k == "bullets":
+        return sum(n_lines(subst(t, nums), w - 9, s["bullet"], False) * line_h(s["bullet"]) + 2.5 for t in b["items"]) - 2.5
+    if k == "table":
+        return len(b["rows"]) * 13.5 + 16.5
+    if k == "cards":
+        return 2 * b["card_h"] + 6
+    if k == "note":
+        return n_lines(subst(b["text"], nums), w, s["chart_note"]) * line_h(s["chart_note"])
+    return b["h"]
+
+
+def draw_block(lay, g, b, x, y, w, h, nums):
+    s = lay.meta["sizes_pt"]
+    k = b["kind"]
+    if k == "hero":
+        lay.text(g, "takeaway", x, y, w, subst(b["text"], nums), "hero", weight="bold")
+    elif k == "bullets":
+        for i, t in enumerate(b["items"]):
+            t = subst(t, nums)
+            lay.marker(g, f"dot{i}", x + 3, y + line_h(s["bullet"]) * 0.46, "square", 3.6, "wine")
+            y += lay.text(g, f"item{i}", x + 9, y, w - 9, t, "bullet") + 2.5
+    elif k == "table":
+        xs = [x + w * sum(b["widths"][:c]) for c in range(len(b["widths"]))]
+        lay.line(g, "top", [(x, y), (x + w, y)], color="ink", width=0.7)
+        for r, cells in enumerate([b["head"]] + b["rows"]):
+            yy = y + 1.5 + r * 13.5 + (1 if r else 0)
+            for c, t in enumerate(cells):
+                lay.text(g, f"r{r}c{c}", xs[c], yy, w * b["widths"][c] - 1, subst(t, nums), "table",
+                         weight="bold" if r == 0 else "normal", align="left" if c == 0 else "center", lines=1)
+            if r == 0:
+                lay.line(g, "mid", [(x, y + 14), (x + w, y + 14)], color="ink", width=0.4)
+        lay.line(g, "bottom", [(x, y + h), (x + w, y + h)], color="ink", width=0.7)
+    elif k == "cards":
+        cw, ch = (w - 6) / 2, b["card_h"]
+        for i, c in enumerate(b["items"]):
+            cx, cy = x + (i % 2) * (cw + 6), y + (i // 2) * (ch + 6)
+            gi = f"{g}/card{i}"
+            lay.rect(gi, "box", cx, cy, cw, ch, fill="pale", radius=2.5)
+            lay.text(gi, "head", cx + 5, cy + 3, cw - 10, c["head"], "card_head", weight="bold", lines=1)
+            tw = width_mm(c["verdict"], s["card_head"], True) + 2
+            lay.text(gi, "verdict", cx + cw - 5 - tw, cy + 3, tw, c["verdict"], "card_head", weight="bold", color="wine",
+                     align="right", lines=1)
+            ty = cy + 3 + line_h(s["card_head"]) + 1
+            if ty + lay.text(gi, "text", cx + 5, ty, cw - 10, subst(c["text"], nums), "card") > cy + ch:
+                lay.overfull.append(f"{gi}/text: runs below its card")
+    elif k == "note":
+        lay.text(g, "text", x, y, w, subst(b["text"], nums), "chart_note", color="grey")
+    elif k == "row":
+        cw = (w - 15) / 2
+        for i, f in enumerate(b["figures"]):
+            FIGS[f["kind"]](lay, f"{g}/fig{i}", f, x + i * (cw + 15), y, cw, h, nums)
     else:
-        fig_ci_rows(lay, f"{g}/chart", f, px, fy, W, fh, nums, diff=f["kind"] == "diff_rows")
-    ay = py + 294
-    lay.line(g, "answer_rule", [(px, ay - 4), (px + W, ay - 4)], color="rule", width=0.4)
-    ah = py + H - ay
-    if p.get("key"):
-        k = p["key"]
-        kw = 100
-        lay.text(g, "key_number", px, ay, kw, nums.disp(k["number"]), "key", weight="bold", color="wine", lines=1)
-        lay.text(g, "key_caption", px, ay + s["key"] * 1.2 * PT, kw, subst(k["caption"], nums), "key_caption",
-                 color="ink")
-        lay.text(g, "answer", px + kw + 10, ay, W - kw - 10, subst(p["answer"], nums), "body", h=ah)
-    else:
-        lay.text(g, "answer", px, ay, W, subst(p["answer"], nums), "body", h=ah)
+        FIGS[k](lay, g, b, x, y, w, h, nums)
 
 
-def method(lay, c, nums):
+FIGS = {"dumbbell": fig_dumbbell, "far_near": fig_far_near, "pairs": fig_pairs, "curve": fig_curve,
+        "diff_rows": fig_diff_rows}
+GROW = {"dumbbell", "far_near", "row", "diff_rows"}  # blocks that take up the space left in a column
+BAR_H, BLOCK_GAP, PANEL_GAP = 24, 6, 11
+
+
+def column(lay, panels, x, y, w, h, nums):
+    """Panels below one another; the space left over goes to the figures, so both columns end on the same line."""
+    s = lay.meta["sizes_pt"]
+    used = PANEL_GAP * (len(panels) - 1)
+    for p in panels:
+        used += BAR_H + sum(BLOCK_GAP + block_height(lay, b, w, nums) for b in p["blocks"])
+        used += BLOCK_GAP - 1 + n_lines(p["question"], w, s["question"], True) * line_h(s["question"])
+    n_grow = sum(b["kind"] in GROW for p in panels for b in p["blocks"])
+    extra = (h - used) / n_grow
+    if extra < 0:
+        lay.overfull.append(f"column {[p['id'] for p in panels]}: {-extra * n_grow:.1f} mm too tall")
+    print(f"column {[p['id'] for p in panels]}: {h - used:.0f} mm shared by {n_grow} figures", file=sys.stderr)
+    for p in panels:
+        g = p["id"]
+        lay.rect(g, "bar", x, y, w, BAR_H, fill="pink")
+        lay.text(g, "bar_text", x + 8, y + BAR_H / 2, w - 16, p["bar"], "bar", weight="bold", valign="middle", lines=1,
+                 h=line_h(s["bar"]))
+        y += BAR_H + BLOCK_GAP - 1
+        y += lay.text(g, "question", x, y, w, p["question"], "question", weight="bold", color="blue")
+        for i, b in enumerate(p["blocks"]):
+            y += BLOCK_GAP
+            bh = block_height(lay, b, w, nums) + (extra if b["kind"] in GROW else 0)
+            draw_block(lay, f"{g}/{b.get('name', b['kind'] + str(i))}", b, x, y, w, bh, nums)
+            y += bh
+        y += PANEL_GAP
+
+
+def method(lay, c, nums, top):
     s = lay.meta["sizes_pt"]
     g = "method"
-    top = 25 + 135 + 15
     # cell A: one scene, several runs (schematic)
     A = c["runs"]
     xa, wa = 25, 300
     lay.text(g, "runs_head", xa, top, wa + 20, A["head"], "method_head", weight="bold", lines=1)
-    by = top + 22
-    lay.rect(g, "scene_box", xa, by + 6, 60, 46, fill="white", stroke="grey", stroke_w=0.6, radius=3)
-    lay.text(g, "scene_label", xa + 3, by + 13, 54, A["scene_label"], "chart_note", align="center", lines=2)
+    by = top + 19
+    lay.rect(g, "scene_box", xa, by, 60, 46, fill="white", stroke="grey", stroke_w=0.6, radius=3)
+    lay.text(g, "scene_label", xa + 3, by + 12, 54, A["scene_label"], "chart_note", align="center", lines=2)
     first = {}
     for i, o in enumerate(A["outcomes"]):
-        ry = by + 1 + i * 12.5
-        lay.line(g, f"run{i}", [(xa + 62, by + 29), (xa + 92, ry), (xa + 165, ry)], color="grey", width=0.6,
+        ry = by + 1 + i * 11
+        lay.line(g, f"run{i}", [(xa + 62, by + 23), (xa + 92, ry), (xa + 165, ry)], color="grey", width=0.6,
                  arrow="end")
         shape, col = ("circle", "blue") if o == "S" else ("cross", "wine")
         lay.marker(g, f"run{i}_outcome", xa + 175, ry, shape, 8, col)
@@ -429,28 +640,29 @@ def method(lay, c, nums):
             lab = A["legend_success"] if o == "S" else A["legend_failure"]
             lay.text(g, f"legend_{o}", xa + 184, ry, 80, lab, "chart_note", weight="bold", color=col,
                      valign="middle", lines=1, h=s["chart_note"] * 1.2 * PT)
-    lay.text(g, "runs_caption", xa, by + 66, wa + 10, subst(A["caption"], nums), "chart_note", color="grey")
-    lay.line(g, "sep1", [(345, top), (345, top + 125)], color="rule", width=0.4)
+    lay.text(g, "runs_caption", xa, by + 54, wa + 12, subst(A["caption"], nums), "chart_note", color="grey")
+    lay.line(g, "sep1", [(345, top), (345, top + 98)], color="rule", width=0.4)
     # cell B: one pair
     B = c["pair"]
-    xb, wb = 360, 230
-    lay.text(g, "pair_head", xb, top, wb + 10, B["head"], "method_head", weight="bold", lines=1)
-    yb = top + 26
-    lay.text(g, "pair_axis", xb + 98, yb - 9, 140, B["axis"] + " \u2192", "chart_note", color="grey", lines=1)
+    xb, wb = 356, 236
+    lay.text(g, "pair_head", xb, top, wb, B["head"], "method_head", weight="bold", lines=1)
+    yb = top + 24
+    lay.text(g, "pair_axis", xb + 98, yb - 9, 138, B["axis"] + " \u2192", "chart_note", color="grey", lines=1)
     for j, (lab, ln, col) in enumerate(((B["bar_failure"], 105, "wine"), (B["bar_success"], 55, "blue"))):
-        yy = yb + 8 + j * 15
+        yy = yb + 9 + j * 14
         lay.text(g, f"pair_label{j}", xb, yy, 92, lab, "chart_note", align="right", valign="middle", lines=1,
                  h=s["chart_note"] * 1.2 * PT)
         lay.rect(g, f"pair_bar{j}", xb + 98, yy - 5, ln, 10, fill=col)
-    lay.text(g, "pair_text", xb, yb + 38, wb, B["text"], "method")
-    lay.line(g, "sep2", [(605, top), (605, top + 92)], color="rule", width=0.4)
-    # cell C: AUROC
-    C = c["auroc"]
-    xc, wc = 620, 196
-    lay.text(g, "auroc_key", xc, top - 4, wc, C["key"], "key", weight="bold", color="wine", lines=1)
-    lay.text(g, "auroc_text", xc, top + 23, wc, C["text"], "method")
-    # data scope line under cells B and C
-    lay.text(g, "scope", xb, top + 100, 816 - xb, subst(c["scope"], nums), "chart_note", color="ink")
+    lay.text(g, "pair_text", xb, yb + 35, wb, subst(B["text"], nums), "method")
+    lay.line(g, "sep2", [(603, top), (603, top + 98)], color="rule", width=0.4)
+    # cell C: the detectors
+    C = c["detectors"]
+    xc, wc = 614, 202
+    lay.text(g, "detectors_head", xc, top, wc, C["head"], "method_head", weight="bold", lines=1)
+    y = top + 16
+    for i, t in enumerate(C["items"]):
+        y += lay.text(g, f"detector{i}", xc, y, wc, t, "chart_note") + 1.5
+    lay.text(g, "scope", 25, top + 101, 791, subst(c["scope"], nums), "chart_note", color="ink")
 
 
 def layout(content):
@@ -459,32 +671,35 @@ def layout(content):
     nums = Numbers(content["numbers"])
     lay = L(meta)
     hd = content["header"]
-    W = meta["page_mm"][0]
+    W, H = meta["page_mm"]
     mg = meta["margin_mm"]
-    s = meta["sizes_pt"]
-    y = mg + 14
-    th = lay.text("header", "title", mg, y, W - 2 * mg, hd["title"], "title", weight="bold", color="wine",
-                  align="center", lines=1)
-    y += th + 6
-    sh = lay.text("header", "subtitle", mg, y, W - 2 * mg, hd["subtitle"], "subtitle", align="center", lines=1)
-    y += sh + 10
+    b = meta["bands_mm"]
+    y = mg - 3
+    y += lay.text("header", "title", mg, y, W - 2 * mg, hd["title"], "title", weight="bold", color="wine",
+                  align="center", lines=1) + 1
+    y += lay.text("header", "subtitle", mg, y, W - 2 * mg, hd["subtitle"], "subtitle", align="center", lines=1) + 3
     authors = " \u00b7 ".join(hd["authors"] + [hd["course"]])
     lay.text("header", "authors", mg, y, W - 2 * mg, authors, "authors", align="center", lines=1)
-    lay.line("header", "rule", [(mg, mg + 133), (W - mg, mg + 133)], color="wine", width=1.5)
-    method(lay, content["method"], nums)
-    b = meta["bands_mm"]
-    rows_y = [mg + b["header"] + b["gap"] + b["method"] + b["gap"],
-              mg + b["header"] + b["gap"] + b["method"] + b["gap"] + b["row"] + b["gap"]]
+    y = mg + b["header"]
+    lay.line("header", "rule", [(mg, y - 6), (W - mg, y - 6)], color="wine", width=1.5)
+    method(lay, content["method"], nums, y)
+    y0 = y + b["method"] + b["gap"]
+    cy = H - mg - b["conclusion"]
     cols_x = [mg, mg + meta["column_mm"] + meta["gutter_mm"]]
-    for i, p in enumerate(content["panels"]):
-        panel(lay, p, cols_x[i % 2], rows_y[i // 2], nums)
-    cy = rows_y[1] + b["row"] + b["gap"]
+    for i in (0, 1):
+        column(lay, [p for p in content["panels"] if p["column"] == i], cols_x[i], y0, meta["column_mm"], cy - b["gap"] - y0, nums)
     c = content["conclusion"]
-    lay.rect("conclusion", "band", mg, cy, W - 2 * mg, 68, fill="yellow", radius=3)
-    hh = lay.text("conclusion", "sentence", mg + 15, cy + 6, W - 2 * mg - 30, c["sentence"], "conclusion",
-                  weight="bold")
-    lay.text("conclusion", "limit", mg + 15, cy + 6 + hh + 3, W - 2 * mg - 30, subst(c["limit"], nums), "limit")
-    lay.text("footer", "footer", mg, cy + 74, W - 2 * mg, c["footer"], "footer", color="grey", align="center")
+    s = meta["sizes_pt"]
+    w = W - 2 * mg
+    bh = b["conclusion_band"]
+    lay.rect("conclusion", "band", mg, cy, w, bh, fill="yellow", radius=3)
+    hh = lay.text("conclusion", "sentence", mg + 10, cy + 5, w - 20, subst(c["sentence"], nums), "conclusion", weight="bold")
+    cw = (w - 20 - 2 * 14) / 3
+    for i, t in enumerate(c["checks"]):
+        lay.text("conclusion", f"check{i}", mg + 10 + i * (cw + 14), cy + 5 + hh + 3, cw, t, "check")
+    lh = lay.text("footer", "limit", mg, cy + bh + 3, w, subst(c["limit"], nums), "limit")
+    lay.text("footer", "footer", mg, cy + bh + 3 + lh + 1.5, w, c["footer"], "footer", color="grey", align="center")
+    nums.overfull = lay.overfull
     return lay.items, nums
 
 
@@ -494,11 +709,11 @@ def layout(content):
 def read_row(spec):
     path = REPO / spec["file"]
     if spec["file"].endswith(".json"):  # a design constant in a JSON result file (e.g. plan.json): 'json_path'
-        node = json.loads(path.read_text())
+        node = json.loads(path.read_text(encoding="utf-8"))
         for k in spec["json_path"]:
             node = node[k]
         return {spec["column"]: str(node)}
-    with open(path, newline="") as fh:
+    with open(path, newline="", encoding="utf-8") as fh:
         rows = [r for r in csv.DictReader(fh) if all(r.get(k) == v for k, v in spec["key"].items())]
     if len(rows) != 1:
         raise ValueError(f"{spec['file']} {spec['key']}: {len(rows)} rows match (need 1)")
@@ -509,15 +724,16 @@ def macros():
     out = {}
     for f in MACRO_FILES:
         for m in re.finditer(r"\\VthreeDef\{([^}]*)\}\{(v|lo|hi|np|ns)\}\{(.*?)\}(?: %|$)",
-                             (REPO / f).read_text(), re.M):
-            v = m.group(3).replace("$", "").replace("{,}", ",").replace("-", MINUS)
+                             (REPO / f).read_text(encoding="utf-8"), re.M):
+            v = m.group(3).replace("$", "").replace("{,}", ",").replace("\\%", "%").replace("-", MINUS)
             out[(m.group(1), m.group(2))] = (v, f)
     return out
 
 
 def check(content, items, nums):
-    errors, notes = [], []
+    errors, notes = list(nums.overfull), []
     mac = macros()
+    notes.append(f"{len(nums.used_macros)} report macros printed or plotted as they stand in docs/report")
 
     def cmp_macro(nid, e, macro_id):
         for fld in ("v", "lo", "hi", "np", "ns"):
@@ -595,7 +811,7 @@ def check(content, items, nums):
         for path, t in copy_strings(content[part], part):
             if t in lit["whole_strings"]:
                 continue
-            t2 = re.sub(r"\{n:[^}]*\}", " ", t)
+            t2 = re.sub(r"\{[nm]:[^}]*\}", " ", t)
             for a in allowed:
                 t2 = t2.replace(a, " ")
             if re.search(r"\d", t2):
@@ -653,7 +869,7 @@ def check(content, items, nums):
             if a_[1] < b_[3] and b_[1] < a_[3] and a_[2] < b_[4] and b_[2] < a_[4]:
                 errors.append(f"text boxes overlap (estimate): {a_[0]} and {b_[0]}")
     for it in items:  # a {n:ID} reference that a layout call did not substitute would be printed as it stands
-        if it["kind"] == "text" and "{n:" in it["text"]:
+        if it["kind"] == "text" and re.search(r"\{[nm]:", it["text"]):
             errors.append(f"{it['name']}: unsubstituted number reference in the printed text ({it['text']!r})")
     words = 0
     for it in items:
@@ -1930,7 +2146,9 @@ def main():
     ap.add_argument("--verify-pptx", metavar="FILE",
                     help="structural check of any .pptx against the layout (without the comparison with the generator)")
     a = ap.parse_args()
-    content = json.loads(Path(a.content).read_text())
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    content = json.loads(Path(a.content).read_text(encoding="utf-8"))
     items, nums = layout(content)
     rc = 0
     if a.check:
@@ -1964,13 +2182,13 @@ def main():
         print(f"verify {a.verify_pptx}:", "FAILED" if perr else "passed")
         rc = rc or (1 if perr else 0)
     if a.dump_layout:
-        Path(a.dump_layout).write_text(json.dumps(items, ensure_ascii=False, indent=1))
+        Path(a.dump_layout).write_text(json.dumps(items, ensure_ascii=False, indent=1), encoding="utf-8")
     if a.tex:
         try:
-            rel = str(Path(a.content).resolve().relative_to(REPO))
+            rel = Path(a.content).resolve().relative_to(REPO).as_posix()
         except ValueError:
             rel = Path(a.content).name
-        Path(a.tex).write_text(tex_render(items, content, rel))
+        Path(a.tex).write_text(tex_render(items, content, rel), encoding="utf-8", newline="\n")
     if a.pptx:
         data = pptx_bytes(pptx_parts(items, content))
         perr, _ = verify_pptx(data, items, content)

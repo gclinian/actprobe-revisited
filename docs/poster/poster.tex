@@ -25,508 +25,801 @@
 \definecolor{grey}{HTML}{6B6B6B}
 \definecolor{rule}{HTML}{C8C8C8}
 \definecolor{white}{HTML}{FFFFFF}
+\definecolor{pale}{HTML}{F6F1EE}
 \begin{document}
 \begin{tikzpicture}[x=1mm,y=1mm]
 \useasboundingbox (0,0) rectangle (841,1189);
 % ===================================================== header
 % header/title
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=791.00mm, align=flush center, text=wine, font=\fontsize{96}{115.2}\selectfont\bfseries] at (25.00,1150.00) {What Do Robot Failure Detectors Learn?};
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=791.00mm, align=flush center, text=wine, font=\fontsize{92}{110.4}\selectfont\bfseries] at (25.00,1167.00) {What Do Robot Failure Detectors Learn?};
 % header/subtitle
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=791.00mm, align=flush center, text=ink, font=\fontsize{44}{52.8}\selectfont] at (25.00,1103.51) {From task difficulty and starting scenes to camera images: an experimental analysis};
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=791.00mm, align=flush center, text=ink, font=\fontsize{38}{45.6}\selectfont] at (25.00,1127.20) {From Task Difficulty and Scene Differences to Multimodal Information: An Experimental Analysis};
 % header/authors
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=791.00mm, align=flush center, text=ink, font=\fontsize{40}{48.0}\selectfont] at (25.00,1074.95) {{\cjk 林冠辰} · {\cjk 邱品諺} · {\cjk 蔡承恩} · Course Final Project, 2026};
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=791.00mm, align=flush center, text=ink, font=\fontsize{38}{45.6}\selectfont] at (25.00,1108.17) {{\cjk 林冠辰} · {\cjk 邱品諺} · {\cjk 蔡承恩} · Multimodal Artificial Intelligence, Course Final Project, 2026};
 % header/rule
-\draw[draw=wine, line width=1.5mm] (25.00,1031.00) -- (816.00,1031.00);
+\draw[draw=wine, line width=1.5mm] (25.00,1080.00) -- (816.00,1080.00);
 % ===================================================== method
 % method/runs_head
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=320.00mm, align=flush left, text=ink, font=\fontsize{33}{39.6}\selectfont\bfseries] at (25.00,1014.00) {Same task, same starting scene, several runs};
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=320.00mm, align=flush left, text=ink, font=\fontsize{32}{38.4}\selectfont\bfseries] at (25.00,1074.00) {Same task, same starting scene, several runs};
 % method/scene_box
-\draw[fill=white, draw=grey, line width=0.6mm, rounded corners=3mm] (25.00,986.00) rectangle (85.00,940.00);
+\draw[fill=white, draw=grey, line width=0.6mm, rounded corners=3mm] (25.00,1055.00) rectangle (85.00,1009.00);
 % method/scene_label
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=54.00mm, align=flush center, text=ink, font=\fontsize{26}{31.2}\selectfont] at (28.00,979.00) {one starting scene};
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=54.00mm, align=flush center, text=ink, font=\fontsize{26}{31.2}\selectfont] at (28.00,1043.00) {one starting scene};
 % method/run0
-\draw[draw=grey, line width=0.6mm, -{Stealth[length=3.5mm,width=3mm]}] (87.00,963.00) -- (117.00,991.00) -- (190.00,991.00);
+\draw[draw=grey, line width=0.6mm, -{Stealth[length=3.5mm,width=3mm]}] (87.00,1032.00) -- (117.00,1054.00) -- (190.00,1054.00);
 % method/run0_outcome
-\filldraw[fill=blue, draw=white, line width=0.6mm] (200.00,991.00) circle (4.00);
+\filldraw[fill=blue, draw=white, line width=0.6mm] (200.00,1054.00) circle (4.00);
 % method/legend_S
-\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=80.00mm, align=flush left, text=blue, font=\fontsize{26}{31.2}\selectfont\bfseries] at (209.00,991.00) {success};
+\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=80.00mm, align=flush left, text=blue, font=\fontsize{26}{31.2}\selectfont\bfseries] at (209.00,1054.00) {success};
 % method/run1
-\draw[draw=grey, line width=0.6mm, -{Stealth[length=3.5mm,width=3mm]}] (87.00,963.00) -- (117.00,978.50) -- (190.00,978.50);
+\draw[draw=grey, line width=0.6mm, -{Stealth[length=3.5mm,width=3mm]}] (87.00,1032.00) -- (117.00,1043.00) -- (190.00,1043.00);
 % method/run1_outcome
-\draw[draw=wine, line width=1.6mm] (196.00,974.50) -- (204.00,982.50) (196.00,982.50) -- (204.00,974.50);
+\draw[draw=wine, line width=1.6mm] (196.00,1039.00) -- (204.00,1047.00) (196.00,1047.00) -- (204.00,1039.00);
 % method/legend_F
-\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=80.00mm, align=flush left, text=wine, font=\fontsize{26}{31.2}\selectfont\bfseries] at (209.00,978.50) {failure};
+\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=80.00mm, align=flush left, text=wine, font=\fontsize{26}{31.2}\selectfont\bfseries] at (209.00,1043.00) {failure};
 % method/run2
-\draw[draw=grey, line width=0.6mm, -{Stealth[length=3.5mm,width=3mm]}] (87.00,963.00) -- (117.00,966.00) -- (190.00,966.00);
+\draw[draw=grey, line width=0.6mm, -{Stealth[length=3.5mm,width=3mm]}] (87.00,1032.00) -- (117.00,1032.00) -- (190.00,1032.00);
 % method/run2_outcome
-\filldraw[fill=blue, draw=white, line width=0.6mm] (200.00,966.00) circle (4.00);
+\filldraw[fill=blue, draw=white, line width=0.6mm] (200.00,1032.00) circle (4.00);
 % method/run3
-\draw[draw=grey, line width=0.6mm, -{Stealth[length=3.5mm,width=3mm]}] (87.00,963.00) -- (117.00,953.50) -- (190.00,953.50);
+\draw[draw=grey, line width=0.6mm, -{Stealth[length=3.5mm,width=3mm]}] (87.00,1032.00) -- (117.00,1021.00) -- (190.00,1021.00);
 % method/run3_outcome
-\filldraw[fill=blue, draw=white, line width=0.6mm] (200.00,953.50) circle (4.00);
+\filldraw[fill=blue, draw=white, line width=0.6mm] (200.00,1021.00) circle (4.00);
 % method/run4
-\draw[draw=grey, line width=0.6mm, -{Stealth[length=3.5mm,width=3mm]}] (87.00,963.00) -- (117.00,941.00) -- (190.00,941.00);
+\draw[draw=grey, line width=0.6mm, -{Stealth[length=3.5mm,width=3mm]}] (87.00,1032.00) -- (117.00,1010.00) -- (190.00,1010.00);
 % method/run4_outcome
-\draw[draw=wine, line width=1.6mm] (196.00,937.00) -- (204.00,945.00) (196.00,945.00) -- (204.00,937.00);
+\draw[draw=wine, line width=1.6mm] (196.00,1006.00) -- (204.00,1014.00) (196.00,1014.00) -- (204.00,1006.00);
 % method/runs_caption
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=310.00mm, align=flush left, text=grey, font=\fontsize{26}{31.2}\selectfont] at (25.00,926.00) {Schematic. Real case: one task, 50 scenes × 5 runs: 9 always succeed, 12 always fail, 29 mixed.};
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=312.00mm, align=flush left, text=grey, font=\fontsize{26}{31.2}\selectfont] at (25.00,1001.00) {Schematic. Real case: one task, 50 scenes × 5 runs: 9 always succeed, 12 always fail, 29 mixed.};
 % method/sep1
-\draw[draw=rule, line width=0.4mm] (345.00,1014.00) -- (345.00,889.00);
+\draw[draw=rule, line width=0.4mm] (345.00,1074.00) -- (345.00,976.00);
 % method/pair_head
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=240.00mm, align=flush left, text=ink, font=\fontsize{33}{39.6}\selectfont\bfseries] at (360.00,1014.00) {Score each failure–success pair};
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=236.00mm, align=flush left, text=ink, font=\fontsize{32}{38.4}\selectfont\bfseries] at (356.00,1074.00) {Score each failure–success pair};
 % method/pair_axis
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=140.00mm, align=flush left, text=grey, font=\fontsize{26}{31.2}\selectfont] at (458.00,997.00) {risk score (schematic) $\rightarrow$};
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=138.00mm, align=flush left, text=grey, font=\fontsize{26}{31.2}\selectfont] at (454.00,1059.00) {risk score (schematic) $\rightarrow$};
 % method/pair_label0
-\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=92.00mm, align=flush right, text=ink, font=\fontsize{26}{31.2}\selectfont] at (360.00,980.00) {failed run};
+\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=92.00mm, align=flush right, text=ink, font=\fontsize{26}{31.2}\selectfont] at (356.00,1041.00) {failed run};
 % method/pair_bar0
-\fill[fill=wine] (458.00,985.00) rectangle (563.00,975.00);
+\fill[fill=wine] (454.00,1046.00) rectangle (559.00,1036.00);
 % method/pair_label1
-\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=92.00mm, align=flush right, text=ink, font=\fontsize{26}{31.2}\selectfont] at (360.00,965.00) {successful run};
+\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=92.00mm, align=flush right, text=ink, font=\fontsize{26}{31.2}\selectfont] at (356.00,1027.00) {successful run};
 % method/pair_bar1
-\fill[fill=blue] (458.00,970.00) rectangle (513.00,960.00);
+\fill[fill=blue] (454.00,1032.00) rectangle (509.00,1022.00);
 % method/pair_text
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=230.00mm, align=flush left, text=ink, font=\fontsize{32}{38.4}\selectfont] at (360.00,950.00) {Failure gets the higher risk score: 1. Tie: ½. Reversed: 0.};
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=236.00mm, align=flush left, text=ink, font=\fontsize{30}{36.0}\selectfont] at (356.00,1015.00) {Failure gets the higher risk: 1; tie: ½; reversed: 0. \textbf{AUROC} (×100) is the mean over all pairs. \textbf{\color{wine}50 = random ordering}, not a success rate.};
 % method/sep2
-\draw[draw=rule, line width=0.4mm] (605.00,1014.00) -- (605.00,922.00);
-% method/auroc_key
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=196.00mm, align=flush left, text=wine, font=\fontsize{62}{74.4}\selectfont\bfseries] at (620.00,1018.00) {50};
-% method/auroc_text
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=196.00mm, align=flush left, text=ink, font=\fontsize{32}{38.4}\selectfont] at (620.00,991.00) {\textbf{AUROC} (×100) is the mean over all pairs. \textbf{\color{wine}50 = random ordering}, not a success rate.};
+\draw[draw=rule, line width=0.4mm] (603.00,1074.00) -- (603.00,976.00);
+% method/detectors_head
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=202.00mm, align=flush left, text=ink, font=\fontsize{32}{38.4}\selectfont\bfseries] at (614.00,1074.00) {Detectors compared};
+% method/detector0
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=202.00mm, align=flush left, text=ink, font=\fontsize{26}{31.2}\selectfont] at (614.00,1058.00) {\textbf{Task lookup}: past failure rate of the task};
+% method/detector1
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=202.00mm, align=flush left, text=ink, font=\fontsize{26}{31.2}\selectfont] at (614.00,1045.53) {\textbf{STAC-Single}: action consistency, no training};
+% method/detector2
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=202.00mm, align=flush left, text=ink, font=\fontsize{26}{31.2}\selectfont] at (614.00,1033.07) {\textbf{ActProbe, SAFE-LSTM}: learned};
+% method/detector3
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=202.00mm, align=flush left, text=ink, font=\fontsize{26}{31.2}\selectfont] at (614.00,1020.60) {\textbf{M4} (ours): action + proprioception};
+% method/detector4
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=202.00mm, align=flush left, text=ink, font=\fontsize{26}{31.2}\selectfont] at (614.00,1008.14) {\textbf{M7} (ours): M4 + vision, concatenated};
+% method/detector5
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=202.00mm, align=flush left, text=ink, font=\fontsize{26}{31.2}\selectfont] at (614.00,995.67) {\textbf{GF4, GF7} (ours): as M4, M7; gated fusion};
 % method/scope
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=456.00mm, align=flush left, text=ink, font=\fontsize{26}{31.2}\selectfont] at (360.00,914.00) {Data for 02–04: SmolVLA on LIBERO-10 (simulation), 500 starting scenes, 2,750 runs, 902 failures; 815 same-scene pairs in 151 scenes at mid-episode (step 250). 01 uses the released ActProbe data.};
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=791.00mm, align=flush left, text=ink, font=\fontsize{26}{31.2}\selectfont] at (25.00,973.00) {\textbf{Data for 02–04:} SmolVLA on LIBERO-10 (simulation), 500 starting scenes, 2,750 runs, 902 failures. \textbf{Early} = step 130 (1,190 same-scene pairs), \textbf{mid-episode} = step 250 (815 pairs from 151 scenes). 01 uses the released ActProbe data. Brackets: 95\% intervals.};
 % ===================================================== rq1
 % rq1/bar
-\fill[fill=pink] (25.00,869.00) rectangle (410.00,837.00);
+\fill[fill=pink] (25.00,939.00) rectangle (410.00,915.00);
 % rq1/bar_text
-\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=365.00mm, align=flush left, text=ink, font=\fontsize{48}{57.6}\selectfont\bfseries] at (35.00,853.00) {01  Task difficulty};
+\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=369.00mm, align=flush left, text=ink, font=\fontsize{46}{55.2}\selectfont\bfseries] at (33.00,927.00) {01  Task difficulty};
 % rq1/question
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=385.00mm, align=flush left, text=ink, font=\fontsize{34}{40.8}\selectfont\bfseries] at (25.00,829.00) {How far does knowing only the task get you?};
-% rq1/chart/gap_head
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=78.00mm, align=flush right, text=ink, font=\fontsize{26}{31.2}\selectfont\bfseries] at (332.00,808.66) {ActProbe − lookup};
-% rq1/chart/grid_50
-\draw[draw=rule, line width=0.3mm] (139.00,784.66) -- (139.00,661.83);
-% rq1/chart/grid_60
-\draw[draw=rule, line width=0.3mm] (185.75,784.66) -- (185.75,661.83);
-% rq1/chart/grid_70
-\draw[draw=rule, line width=0.3mm] (232.50,784.66) -- (232.50,661.83);
-% rq1/chart/grid_80
-\draw[draw=rule, line width=0.3mm] (279.25,784.66) -- (279.25,661.83);
-% rq1/chart/grid_90
-\draw[draw=rule, line width=0.3mm] (326.00,784.66) -- (326.00,661.83);
-% rq1/chart/axis
-\draw[draw=ink, line width=0.5mm] (139.00,661.83) -- (326.00,661.83);
-% rq1/chart/tick_50
-\draw[draw=ink, line width=0.5mm] (139.00,661.83) -- (139.00,658.83);
-% rq1/chart/ticklabel_50
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=40.00mm, align=flush center, text=ink, font=\fontsize{28}{33.6}\selectfont] at (119.00,657.33) {50};
-% rq1/chart/tick_60
-\draw[draw=ink, line width=0.5mm] (185.75,661.83) -- (185.75,658.83);
-% rq1/chart/ticklabel_60
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=40.00mm, align=flush center, text=ink, font=\fontsize{28}{33.6}\selectfont] at (165.75,657.33) {60};
-% rq1/chart/tick_70
-\draw[draw=ink, line width=0.5mm] (232.50,661.83) -- (232.50,658.83);
-% rq1/chart/ticklabel_70
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=40.00mm, align=flush center, text=ink, font=\fontsize{28}{33.6}\selectfont] at (212.50,657.33) {70};
-% rq1/chart/tick_80
-\draw[draw=ink, line width=0.5mm] (279.25,661.83) -- (279.25,658.83);
-% rq1/chart/ticklabel_80
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=40.00mm, align=flush center, text=ink, font=\fontsize{28}{33.6}\selectfont] at (259.25,657.33) {80};
-% rq1/chart/tick_90
-\draw[draw=ink, line width=0.5mm] (326.00,661.83) -- (326.00,658.83);
-% rq1/chart/ticklabel_90
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=40.00mm, align=flush center, text=ink, font=\fontsize{28}{33.6}\selectfont] at (306.00,657.33) {90};
-% rq1/chart/ref_line
-\draw[draw=grey, line width=0.7mm, dashed, dash pattern=on 3mm off 2mm] (139.00,786.66) -- (139.00,661.83);
-% rq1/chart/ref_label
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=80.00mm, align=flush left, text=grey, font=\fontsize{26}{31.2}\selectfont] at (141.00,796.66) {50 = random};
-% rq1/chart/axis_title
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=187.00mm, align=flush center, text=ink, font=\fontsize{26}{31.2}\selectfont] at (139.00,644.83) {AUROC ×100, seen tasks, all pairs pooled (most pairs compare different tasks)};
-% rq1/chart/row0_label
-\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=108.00mm, align=flush left, text=ink, font=\fontsize{30}{36.0}\selectfont] at (25.00,772.38) {$\pi_{0}$};
-% rq1/chart/row0_link
-\draw[draw=grey, line width=1.6mm] (295.23,772.38) -- (294.45,772.38);
-% rq1/chart/row0_actprobe
-\filldraw[fill=wine, draw=white, line width=0.6mm] (294.45,772.38) circle (4.25);
-% rq1/chart/row0_lookup
-\draw[draw=blue, line width=1.1mm] (291.96,769.10) rectangle (298.50,775.66);
-% rq1/chart/row0_gap
-\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=78.00mm, align=flush right, text=ink, font=\fontsize{28}{33.6}\selectfont] at (332.00,772.38) {−0.2};
-% rq1/chart/row1_label
-\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=108.00mm, align=flush left, text=ink, font=\fontsize{30}{36.0}\selectfont] at (25.00,747.81) {OpenVLA};
-% rq1/chart/row1_link
-\draw[draw=grey, line width=1.6mm] (229.61,747.81) -- (256.50,747.81);
-% rq1/chart/row1_actprobe
-\filldraw[fill=wine, draw=white, line width=0.6mm] (256.50,747.81) circle (4.25);
-% rq1/chart/row1_lookup
-\draw[draw=blue, line width=1.1mm] (226.34,744.53) rectangle (232.88,751.09);
-% rq1/chart/row1_gap
-\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=78.00mm, align=flush right, text=ink, font=\fontsize{28}{33.6}\selectfont] at (332.00,747.81) {+5.8};
-% rq1/chart/direct_lookup_bg
-\fill[fill=white] (167.70,765.01) rectangle (223.81,751.64);
-% rq1/chart/direct_lookup
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=53.71mm, align=flush right, text=blue, font=\fontsize{26}{31.2}\selectfont\bfseries] at (168.90,763.81) {Task lookup};
-% rq1/chart/direct_actprobe_bg
-\fill[fill=white] (261.30,765.01) rectangle (304.92,751.64);
-% rq1/chart/direct_actprobe
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=41.22mm, align=flush left, text=wine, font=\fontsize{26}{31.2}\selectfont\bfseries] at (262.50,763.81) {ActProbe};
-% rq1/chart/row2_label
-\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=108.00mm, align=flush left, text=ink, font=\fontsize{30}{36.0}\selectfont] at (25.00,723.24) {GR00T};
-% rq1/chart/row2_link
-\draw[draw=grey, line width=1.6mm] (280.30,723.24) -- (295.14,723.24);
-% rq1/chart/row2_actprobe
-\filldraw[fill=wine, draw=white, line width=0.6mm] (295.14,723.24) circle (4.25);
-% rq1/chart/row2_lookup
-\draw[draw=blue, line width=1.1mm] (277.03,719.96) rectangle (283.57,726.52);
-% rq1/chart/row2_gap
-\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=78.00mm, align=flush right, text=ink, font=\fontsize{28}{33.6}\selectfont] at (332.00,723.24) {+3.2};
-% rq1/chart/row3_label
-\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=108.00mm, align=flush left, text=ink, font=\fontsize{30}{36.0}\selectfont] at (25.00,698.68) {$\pi_{0.5}$ single-stage};
-% rq1/chart/row3_link
-\draw[draw=grey, line width=1.6mm] (255.81,698.68) -- (263.45,698.68);
-% rq1/chart/row3_actprobe
-\filldraw[fill=wine, draw=white, line width=0.6mm] (263.45,698.68) circle (4.25);
-% rq1/chart/row3_lookup
-\draw[draw=blue, line width=1.1mm] (252.54,695.40) rectangle (259.08,701.96);
-% rq1/chart/row3_gap
-\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=78.00mm, align=flush right, text=ink, font=\fontsize{28}{33.6}\selectfont] at (332.00,698.68) {+1.6};
-% rq1/chart/row4_label
-\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=108.00mm, align=flush left, text=ink, font=\fontsize{30}{36.0}\selectfont] at (25.00,674.11) {$\pi_{0.5}$ multi-stage};
-% rq1/chart/row4_link
-\draw[draw=grey, line width=1.6mm] (247.56,674.11) -- (264.49,674.11);
-% rq1/chart/row4_actprobe
-\filldraw[fill=wine, draw=white, line width=0.6mm] (264.49,674.11) circle (4.25);
-% rq1/chart/row4_lookup
-\draw[draw=blue, line width=1.1mm] (244.29,670.83) rectangle (250.83,677.39);
-% rq1/chart/row4_gap
-\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=78.00mm, align=flush right, text=ink, font=\fontsize{28}{33.6}\selectfont] at (332.00,674.11) {+3.6};
-% rq1/chart/note
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=385.00mm, align=flush left, text=grey, font=\fontsize{26}{31.2}\selectfont] at (25.00,617.90) {Task lookup: each task's failure rate in the training split; it never watches the robot. Right column: ActProbe seed mean minus lookup, no interval.};
-% rq1/chart/status
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=385.00mm, align=flush left, text=grey, font=\fontsize{26}{31.2}\selectfont] at (25.00,595.97) {Earlier audit of the released ActProbe data; exploratory, not pre-specified.};
-% rq1/answer_rule
-\draw[draw=rule, line width=0.4mm] (25.00,579.00) -- (410.00,579.00);
-% rq1/key_number
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=100.00mm, align=flush left, text=wine, font=\fontsize{62}{74.4}\selectfont\bfseries] at (25.00,575.00) {3.6};
-% rq1/key_caption
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=100.00mm, align=flush left, text=ink, font=\fontsize{26}{31.2}\selectfont] at (25.00,548.85) {points or less in 4 of 5 settings};
-% rq1/answer
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=275.00mm, align=flush left, text=ink, font=\fontsize{33}{39.6}\selectfont] at (135.00,575.00) {A table of per-task failure rates comes within 3.6 points of ActProbe in 4 of 5 settings; most pooled pairs compare different tasks.};
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=385.00mm, align=flush left, text=blue, font=\fontsize{32}{38.4}\selectfont\bfseries] at (25.00,910.00) {How far does knowing only the task get you?};
+% rq1/hero0/takeaway
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=385.00mm, align=flush left, text=ink, font=\fontsize{32}{38.4}\selectfont\bfseries] at (25.00,890.50) {A table of past failure rates, which never watches the robot, comes \textbf{\color{wine}within 3.6 points of ActProbe} in 4 of 5 settings.};
+% rq1/dumbbell1/col0_head
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=53.00mm, align=flush right, text=ink, font=\fontsize{26}{31.2}\selectfont\bfseries] at (302.00,857.51) {cross-task pairs};
+% rq1/dumbbell1/col1_head
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=53.00mm, align=flush right, text=ink, font=\fontsize{26}{31.2}\selectfont\bfseries] at (356.00,857.51) {ActProbe − lookup};
+% rq1/dumbbell1/grid_50
+\draw[draw=rule, line width=0.3mm] (135.00,832.51) -- (135.00,703.95);
+% rq1/dumbbell1/grid_60
+\draw[draw=rule, line width=0.3mm] (175.25,832.51) -- (175.25,703.95);
+% rq1/dumbbell1/grid_70
+\draw[draw=rule, line width=0.3mm] (215.50,832.51) -- (215.50,703.95);
+% rq1/dumbbell1/grid_80
+\draw[draw=rule, line width=0.3mm] (255.75,832.51) -- (255.75,703.95);
+% rq1/dumbbell1/grid_90
+\draw[draw=rule, line width=0.3mm] (296.00,832.51) -- (296.00,703.95);
+% rq1/dumbbell1/axis
+\draw[draw=ink, line width=0.5mm] (135.00,703.95) -- (296.00,703.95);
+% rq1/dumbbell1/tick_50
+\draw[draw=ink, line width=0.5mm] (135.00,703.95) -- (135.00,700.95);
+% rq1/dumbbell1/ticklabel_50
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=40.00mm, align=flush center, text=ink, font=\fontsize{26}{31.2}\selectfont] at (115.00,699.45) {50};
+% rq1/dumbbell1/tick_60
+\draw[draw=ink, line width=0.5mm] (175.25,703.95) -- (175.25,700.95);
+% rq1/dumbbell1/ticklabel_60
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=40.00mm, align=flush center, text=ink, font=\fontsize{26}{31.2}\selectfont] at (155.25,699.45) {60};
+% rq1/dumbbell1/tick_70
+\draw[draw=ink, line width=0.5mm] (215.50,703.95) -- (215.50,700.95);
+% rq1/dumbbell1/ticklabel_70
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=40.00mm, align=flush center, text=ink, font=\fontsize{26}{31.2}\selectfont] at (195.50,699.45) {70};
+% rq1/dumbbell1/tick_80
+\draw[draw=ink, line width=0.5mm] (255.75,703.95) -- (255.75,700.95);
+% rq1/dumbbell1/ticklabel_80
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=40.00mm, align=flush center, text=ink, font=\fontsize{26}{31.2}\selectfont] at (235.75,699.45) {80};
+% rq1/dumbbell1/tick_90
+\draw[draw=ink, line width=0.5mm] (296.00,703.95) -- (296.00,700.95);
+% rq1/dumbbell1/ticklabel_90
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=40.00mm, align=flush center, text=ink, font=\fontsize{26}{31.2}\selectfont] at (276.00,699.45) {90};
+% rq1/dumbbell1/ref_line
+\draw[draw=grey, line width=0.7mm, dashed, dash pattern=on 3mm off 2mm] (135.00,834.51) -- (135.00,703.95);
+% rq1/dumbbell1/ref_label
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=80.00mm, align=flush left, text=grey, font=\fontsize{26}{31.2}\selectfont] at (137.00,844.51) {50 = random};
+% rq1/dumbbell1/axis_title
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=161.00mm, align=flush center, text=ink, font=\fontsize{26}{31.2}\selectfont] at (135.00,686.95) {AUROC ×100, seen tasks, pooled pairs};
+% rq1/dumbbell1/row0_label
+\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=104.00mm, align=flush left, text=ink, font=\fontsize{28}{33.6}\selectfont] at (25.00,819.66) {$\pi_{0}$};
+% rq1/dumbbell1/row0_link
+\draw[draw=grey, line width=1.6mm] (269.51,819.66) -- (268.84,819.66);
+% rq1/dumbbell1/row0_actprobe
+\filldraw[fill=wine, draw=white, line width=0.6mm] (268.84,819.66) circle (4.25);
+% rq1/dumbbell1/row0_lookup
+\draw[draw=blue, line width=1.1mm] (266.24,816.38) rectangle (272.78,822.94);
+% rq1/dumbbell1/row0_col0
+\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=53.00mm, align=flush right, text=ink, font=\fontsize{27}{32.4}\selectfont] at (302.00,819.66) {94\%};
+% rq1/dumbbell1/row0_col1
+\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=53.00mm, align=flush right, text=ink, font=\fontsize{27}{32.4}\selectfont] at (356.00,819.66) {−0.2};
+% rq1/dumbbell1/row1_label
+\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=104.00mm, align=flush left, text=ink, font=\fontsize{28}{33.6}\selectfont] at (25.00,793.94) {OpenVLA};
+% rq1/dumbbell1/row1_link
+\draw[draw=grey, line width=1.6mm] (213.01,793.94) -- (236.16,793.94);
+% rq1/dumbbell1/row1_actprobe
+\filldraw[fill=wine, draw=white, line width=0.6mm] (236.16,793.94) circle (4.25);
+% rq1/dumbbell1/row1_lookup
+\draw[draw=blue, line width=1.1mm] (209.74,790.66) rectangle (216.28,797.22);
+% rq1/dumbbell1/row1_col0
+\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=53.00mm, align=flush right, text=ink, font=\fontsize{27}{32.4}\selectfont] at (302.00,793.94) {91\%};
+% rq1/dumbbell1/row1_col1
+\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=53.00mm, align=flush right, text=ink, font=\fontsize{27}{32.4}\selectfont] at (356.00,793.94) {+5.8};
+% rq1/dumbbell1/direct_lookup_bg
+\fill[fill=white] (151.10,809.64) rectangle (207.21,796.27);
+% rq1/dumbbell1/direct_lookup
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=53.71mm, align=flush right, text=blue, font=\fontsize{26}{31.2}\selectfont\bfseries] at (152.30,808.44) {Task lookup};
+% rq1/dumbbell1/direct_actprobe_bg
+\fill[fill=white] (240.96,809.64) rectangle (284.58,796.27);
+% rq1/dumbbell1/direct_actprobe
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=41.22mm, align=flush left, text=wine, font=\fontsize{26}{31.2}\selectfont\bfseries] at (242.16,808.44) {ActProbe};
+% rq1/dumbbell1/row2_label
+\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=104.00mm, align=flush left, text=ink, font=\fontsize{28}{33.6}\selectfont] at (25.00,768.23) {GR00T};
+% rq1/dumbbell1/row2_link
+\draw[draw=grey, line width=1.6mm] (256.66,768.23) -- (269.43,768.23);
+% rq1/dumbbell1/row2_actprobe
+\filldraw[fill=wine, draw=white, line width=0.6mm] (269.43,768.23) circle (4.25);
+% rq1/dumbbell1/row2_lookup
+\draw[draw=blue, line width=1.1mm] (253.39,764.95) rectangle (259.94,771.51);
+% rq1/dumbbell1/row2_col0
+\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=53.00mm, align=flush right, text=ink, font=\fontsize{27}{32.4}\selectfont] at (302.00,768.23) {97\%};
+% rq1/dumbbell1/row2_col1
+\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=53.00mm, align=flush right, text=ink, font=\fontsize{27}{32.4}\selectfont] at (356.00,768.23) {+3.2};
+% rq1/dumbbell1/row3_label
+\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=104.00mm, align=flush left, text=ink, font=\fontsize{28}{33.6}\selectfont] at (25.00,742.52) {$\pi_{0.5}$ single-stage};
+% rq1/dumbbell1/row3_link
+\draw[draw=grey, line width=1.6mm] (235.57,742.52) -- (242.15,742.52);
+% rq1/dumbbell1/row3_actprobe
+\filldraw[fill=wine, draw=white, line width=0.6mm] (242.15,742.52) circle (4.25);
+% rq1/dumbbell1/row3_lookup
+\draw[draw=blue, line width=1.1mm] (232.30,739.24) rectangle (238.84,745.80);
+% rq1/dumbbell1/row3_col0
+\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=53.00mm, align=flush right, text=ink, font=\fontsize{27}{32.4}\selectfont] at (302.00,742.52) {96\%};
+% rq1/dumbbell1/row3_col1
+\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=53.00mm, align=flush right, text=ink, font=\fontsize{27}{32.4}\selectfont] at (356.00,742.52) {+1.6};
+% rq1/dumbbell1/row4_label
+\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=104.00mm, align=flush left, text=ink, font=\fontsize{28}{33.6}\selectfont] at (25.00,716.81) {$\pi_{0.5}$ multi-stage};
+% rq1/dumbbell1/row4_link
+\draw[draw=grey, line width=1.6mm] (228.47,716.81) -- (243.04,716.81);
+% rq1/dumbbell1/row4_actprobe
+\filldraw[fill=wine, draw=white, line width=0.6mm] (243.04,716.81) circle (4.25);
+% rq1/dumbbell1/row4_lookup
+\draw[draw=blue, line width=1.1mm] (225.20,713.53) rectangle (231.74,720.09);
+% rq1/dumbbell1/row4_col0
+\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=53.00mm, align=flush right, text=ink, font=\fontsize{27}{32.4}\selectfont] at (302.00,716.81) {84\%};
+% rq1/dumbbell1/row4_col1
+\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=53.00mm, align=flush right, text=ink, font=\fontsize{27}{32.4}\selectfont] at (356.00,716.81) {+3.6};
+% rq1/dumbbell1/note
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=385.00mm, align=flush left, text=grey, font=\fontsize{26}{31.2}\selectfont] at (25.00,670.98) {Gap: difference of training-seed means, no interval.};
+% rq1/bullets2/dot0
+\filldraw[fill=wine, draw=white, line width=0.6mm] (26.38,646.77) rectangle (29.62,650.01);
+% rq1/bullets2/item0
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=376.00mm, align=flush left, text=ink, font=\fontsize{29}{34.8}\selectfont] at (34.00,654.02) {\textbf{\color{wine}Most pooled pairs compare different tasks} (84\%–97\%), so ranking the harder task first already orders many of them. ActProbe is established above the lookup only on GR00T and OpenVLA.};
+% rq1/bullets2/dot1
+\filldraw[fill=wine, draw=white, line width=0.6mm] (26.38,607.58) rectangle (29.62,610.82);
+% rq1/bullets2/item1
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=376.00mm, align=flush left, text=ink, font=\fontsize{29}{34.8}\selectfont] at (34.00,614.83) {\textbf{\color{wine}Within a task, the lead over a training-free rule disappears}, in ActProbe's data and in SAFE's:};
+% rq1/table3/top
+\draw[draw=ink, line width=0.7mm] (25.00,584.37) -- (410.00,584.37);
+% rq1/table3/r0c0
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=153.00mm, align=flush left, text=ink, font=\fontsize{27}{32.4}\selectfont\bfseries] at (25.00,582.87) {Mean lead};
+% rq1/table3/r0c1
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=114.50mm, align=flush center, text=ink, font=\fontsize{27}{32.4}\selectfont\bfseries] at (179.00,582.87) {pooled pairs};
+% rq1/table3/r0c2
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=114.50mm, align=flush center, text=ink, font=\fontsize{27}{32.4}\selectfont\bfseries] at (294.50,582.87) {same-task pairs};
+% rq1/table3/mid
+\draw[draw=ink, line width=0.4mm] (25.00,570.37) -- (410.00,570.37);
+% rq1/table3/r1c0
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=153.00mm, align=flush left, text=ink, font=\fontsize{27}{32.4}\selectfont] at (25.00,568.37) {ActProbe − STAC-Single};
+% rq1/table3/r1c1
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=114.50mm, align=flush center, text=ink, font=\fontsize{27}{32.4}\selectfont] at (179.00,568.37) {+9.2 (ahead 7/9)};
+% rq1/table3/r1c2
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=114.50mm, align=flush center, text=ink, font=\fontsize{27}{32.4}\selectfont] at (294.50,568.37) {−0.0 (ahead 3/9)};
+% rq1/table3/r2c0
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=153.00mm, align=flush left, text=ink, font=\fontsize{27}{32.4}\selectfont] at (25.00,554.87) {SAFE-LSTM − STAC-Single};
+% rq1/table3/r2c1
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=114.50mm, align=flush center, text=ink, font=\fontsize{27}{32.4}\selectfont] at (179.00,554.87) {+9.0 [+4.9, +13.5]};
+% rq1/table3/r2c2
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=114.50mm, align=flush center, text=ink, font=\fontsize{27}{32.4}\selectfont] at (294.50,554.87) {+1.0 [−9.0, +10.9]};
+% rq1/table3/bottom
+\draw[draw=ink, line width=0.7mm] (25.00,540.87) -- (410.00,540.87);
 % ===================================================== rq2
 % rq2/bar
-\fill[fill=pink] (431.00,869.00) rectangle (816.00,837.00);
+\fill[fill=pink] (25.00,529.87) rectangle (410.00,505.87);
 % rq2/bar_text
-\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=365.00mm, align=flush left, text=ink, font=\fontsize{48}{57.6}\selectfont\bfseries] at (441.00,853.00) {02  Starting scene};
+\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=369.00mm, align=flush left, text=ink, font=\fontsize{46}{55.2}\selectfont\bfseries] at (33.00,517.87) {02  Starting scene};
 % rq2/question
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=385.00mm, align=flush left, text=ink, font=\fontsize{34}{40.8}\selectfont\bfseries] at (431.00,829.00) {With the task fixed, how much does the starting scene matter?};
-% rq2/chart/grid_50
-\draw[draw=rule, line width=0.3mm] (567.00,790.66) -- (567.00,628.93);
-% rq2/chart/grid_60
-\draw[draw=rule, line width=0.3mm] (647.33,790.66) -- (647.33,628.93);
-% rq2/chart/grid_70
-\draw[draw=rule, line width=0.3mm] (727.67,790.66) -- (727.67,628.93);
-% rq2/chart/grid_80
-\draw[draw=rule, line width=0.3mm] (808.00,790.66) -- (808.00,628.93);
-% rq2/chart/axis
-\draw[draw=ink, line width=0.5mm] (567.00,628.93) -- (808.00,628.93);
-% rq2/chart/tick_50
-\draw[draw=ink, line width=0.5mm] (567.00,628.93) -- (567.00,625.93);
-% rq2/chart/ticklabel_50
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=40.00mm, align=flush center, text=ink, font=\fontsize{28}{33.6}\selectfont] at (547.00,624.43) {50};
-% rq2/chart/tick_60
-\draw[draw=ink, line width=0.5mm] (647.33,628.93) -- (647.33,625.93);
-% rq2/chart/ticklabel_60
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=40.00mm, align=flush center, text=ink, font=\fontsize{28}{33.6}\selectfont] at (627.33,624.43) {60};
-% rq2/chart/tick_70
-\draw[draw=ink, line width=0.5mm] (727.67,628.93) -- (727.67,625.93);
-% rq2/chart/ticklabel_70
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=40.00mm, align=flush center, text=ink, font=\fontsize{28}{33.6}\selectfont] at (707.67,624.43) {70};
-% rq2/chart/tick_80
-\draw[draw=ink, line width=0.5mm] (808.00,628.93) -- (808.00,625.93);
-% rq2/chart/ticklabel_80
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=40.00mm, align=flush center, text=ink, font=\fontsize{28}{33.6}\selectfont] at (788.00,624.43) {80};
-% rq2/chart/ref_line
-\draw[draw=grey, line width=0.7mm, dashed, dash pattern=on 3mm off 2mm] (567.00,792.66) -- (567.00,628.93);
-% rq2/chart/ref_label
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=80.00mm, align=flush left, text=grey, font=\fontsize{26}{31.2}\selectfont] at (569.00,802.66) {50 = random};
-% rq2/chart/axis_title
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=241.00mm, align=flush center, text=ink, font=\fontsize{26}{31.2}\selectfont] at (567.00,611.93) {AUROC ×100, STAC-Single, same task, step 130};
-% rq2/chart/row0/box_a
-\draw[fill=white, draw=grey, line width=0.5mm, rounded corners=2mm] (431.00,766.80) rectangle (448.00,749.80);
-% rq2/chart/row0/box_b
-\draw[fill=white, draw=grey, line width=0.5mm, rounded corners=2mm] (454.00,766.80) rectangle (471.00,749.80);
-% rq2/chart/row0/fail
-\draw[draw=wine, line width=1.6mm] (435.50,754.30) -- (443.50,762.30) (435.50,762.30) -- (443.50,754.30);
-% rq2/chart/row0/succ
-\filldraw[fill=blue, draw=white, line width=0.6mm] (462.50,758.30) circle (4.00);
-% rq2/chart/row0/label
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=128.00mm, align=flush left, text=ink, font=\fontsize{30}{36.0}\selectfont\bfseries] at (431.00,746.80) {Different scenes};
-% rq2/chart/row0/note
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=128.00mm, align=flush left, text=grey, font=\fontsize{26}{31.2}\selectfont] at (431.00,734.14) {137,592 pairs};
-% rq2/chart/row0/ci
-\draw[draw=blue, line width=1.4mm] (703.70,740.80) -- (764.48,740.80);
-% rq2/chart/row0/ci_cap_lo
-\draw[draw=blue, line width=1.4mm] (703.70,744.30) -- (703.70,737.30);
-% rq2/chart/row0/ci_cap_hi
-\draw[draw=blue, line width=1.4mm] (764.48,744.30) -- (764.48,737.30);
-% rq2/chart/row0/point
-\filldraw[fill=blue, draw=white, line width=0.6mm] (731.36,736.75) rectangle (739.46,744.85);
-% rq2/chart/row0/value_bg
-\fill[fill=white] (694.56,758.60) rectangle (776.27,746.14);
-% rq2/chart/row0/value
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=80.11mm, align=flush left, text=blue, font=\fontsize{28}{33.6}\selectfont] at (695.36,757.80) {\textbf{71.0} [67.0, 74.6]};
-% rq2/chart/row1/box
-\draw[fill=white, draw=grey, line width=0.5mm, rounded corners=2mm] (431.00,704.80) rectangle (471.00,687.80);
-% rq2/chart/row1/fail
-\draw[draw=wine, line width=1.6mm] (438.00,692.30) -- (446.00,700.30) (438.00,700.30) -- (446.00,692.30);
-% rq2/chart/row1/succ
-\filldraw[fill=blue, draw=white, line width=0.6mm] (460.00,696.30) circle (4.00);
-% rq2/chart/row1/label
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=128.00mm, align=flush left, text=ink, font=\fontsize{30}{36.0}\selectfont\bfseries] at (431.00,684.80) {Same scene};
-% rq2/chart/row1/note
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=128.00mm, align=flush left, text=grey, font=\fontsize{26}{31.2}\selectfont] at (431.00,672.14) {1,190 pairs, 188 scenes};
-% rq2/chart/row1/ci
-\draw[draw=wine, line width=1.4mm] (616.27,678.80) -- (687.47,678.80);
-% rq2/chart/row1/ci_cap_lo
-\draw[draw=wine, line width=1.4mm] (616.27,682.30) -- (616.27,675.30);
-% rq2/chart/row1/ci_cap_hi
-\draw[draw=wine, line width=1.4mm] (687.47,682.30) -- (687.47,675.30);
-% rq2/chart/row1/point
-\filldraw[fill=wine, draw=white, line width=0.6mm] (652.73,678.80) circle (4.50);
-% rq2/chart/row1/value_bg
-\fill[fill=white] (611.88,696.60) rectangle (693.59,684.14);
-% rq2/chart/row1/value
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=80.11mm, align=flush left, text=wine, font=\fontsize{28}{33.6}\selectfont] at (612.68,695.80) {\textbf{60.7} [56.1, 65.0]};
-% rq2/chart/status
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=385.00mm, align=flush left, text=grey, font=\fontsize{26}{31.2}\selectfont] at (431.00,595.97) {Replicated-scene study of the earlier audit; exploratory, not pre-specified.};
-% rq2/answer_rule
-\draw[draw=rule, line width=0.4mm] (431.00,579.00) -- (816.00,579.00);
-% rq2/key_number
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=100.00mm, align=flush left, text=wine, font=\fontsize{62}{74.4}\selectfont\bfseries] at (431.00,575.00) {−10.3};
-% rq2/key_caption
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=100.00mm, align=flush left, text=ink, font=\fontsize{26}{31.2}\selectfont] at (431.00,548.85) {points [−15.6, −5.2], same scene minus different scenes};
-% rq2/answer
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=275.00mm, align=flush left, text=ink, font=\fontsize{33}{39.6}\selectfont] at (541.00,575.00) {On runs that share a starting scene, the same detector falls from 71.0 to 60.7: part of its score comes from recognising hard scenes.};
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=385.00mm, align=flush left, text=blue, font=\fontsize{32}{38.4}\selectfont\bfseries] at (25.00,500.87) {With the task fixed, how much does the starting scene matter?};
+% rq2/hero0/takeaway
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=385.00mm, align=flush left, text=ink, font=\fontsize{32}{38.4}\selectfont\bfseries] at (25.00,481.37) {Once both runs share the starting scene, STAC-Single \textbf{\color{wine}falls from 71.0 to 60.7}: part of its score comes from recognising hard scenes.};
+% rq2/row1/fig0/tick_50
+\draw[draw=ink, line width=0.5mm] (39.94,296.85) -- (39.94,293.85);
+% rq2/row1/fig0/ticklabel_50
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=20.00mm, align=flush left, text=ink, font=\fontsize{26}{31.2}\selectfont] at (33.94,292.35) {50};
+% rq2/row1/fig0/tick_60
+\draw[draw=ink, line width=0.5mm] (94.62,296.85) -- (94.62,293.85);
+% rq2/row1/fig0/ticklabel_60
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=40.00mm, align=flush center, text=ink, font=\fontsize{26}{31.2}\selectfont] at (74.62,292.35) {60};
+% rq2/row1/fig0/tick_70
+\draw[draw=ink, line width=0.5mm] (149.31,296.85) -- (149.31,293.85);
+% rq2/row1/fig0/ticklabel_70
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=40.00mm, align=flush center, text=ink, font=\fontsize{26}{31.2}\selectfont] at (129.31,292.35) {70};
+% rq2/row1/fig0/tick_80
+\draw[draw=ink, line width=0.5mm] (204.00,296.85) -- (204.00,293.85);
+% rq2/row1/fig0/ticklabel_80
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=40.00mm, align=flush center, text=ink, font=\fontsize{26}{31.2}\selectfont] at (184.00,292.35) {80};
+% rq2/row1/fig0/axis
+\draw[draw=ink, line width=0.5mm] (25.00,296.85) -- (210.00,296.85);
+% rq2/row1/fig0/axis_title
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=185.00mm, align=flush center, text=ink, font=\fontsize{26}{31.2}\selectfont] at (25.00,279.85) {AUROC ×100, same task, early};
+% rq2/row1/fig0/row0/box_a
+\draw[fill=white, draw=grey, line width=0.5mm, rounded corners=2mm] (25.00,446.38) rectangle (42.00,429.38);
+% rq2/row1/fig0/row0/box_b
+\draw[fill=white, draw=grey, line width=0.5mm, rounded corners=2mm] (48.00,446.38) rectangle (65.00,429.38);
+% rq2/row1/fig0/row0/fail
+\draw[draw=wine, line width=1.6mm] (29.50,433.88) -- (37.50,441.88) (29.50,441.88) -- (37.50,433.88);
+% rq2/row1/fig0/row0/succ
+\filldraw[fill=blue, draw=white, line width=0.6mm] (56.50,437.88) circle (4.00);
+% rq2/row1/fig0/row0/label
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=139.00mm, align=flush left, text=ink, font=\fontsize{28}{33.6}\selectfont\bfseries] at (71.00,448.38) {Different scenes};
+% rq2/row1/fig0/row0/note
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=139.00mm, align=flush left, text=grey, font=\fontsize{26}{31.2}\selectfont] at (71.00,436.57) {137,592 pairs};
+% rq2/row1/fig0/row0/ref
+\draw[draw=grey, line width=0.7mm] (39.94,414.38) -- (39.94,402.38);
+% rq2/row1/fig0/row0/ci
+\draw[draw=blue, line width=1.4mm] (133.00,408.38) -- (174.38,408.38);
+% rq2/row1/fig0/row0/ci_cap_lo
+\draw[draw=blue, line width=1.4mm] (133.00,411.88) -- (133.00,404.88);
+% rq2/row1/fig0/row0/ci_cap_hi
+\draw[draw=blue, line width=1.4mm] (174.38,411.88) -- (174.38,404.88);
+% rq2/row1/fig0/row0/point
+\filldraw[fill=blue, draw=white, line width=0.6mm] (150.54,404.33) rectangle (158.64,412.43);
+% rq2/row1/fig0/row0/value
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=77.39mm, align=flush left, text=blue, font=\fontsize{27}{32.4}\selectfont] at (115.89,424.38) {\textbf{71.0} [67.0, 74.6]};
+% rq2/row1/fig0/row1/box
+\draw[fill=white, draw=grey, line width=0.5mm, rounded corners=2mm] (25.00,370.61) rectangle (65.00,353.61);
+% rq2/row1/fig0/row1/fail
+\draw[draw=wine, line width=1.6mm] (32.00,358.11) -- (40.00,366.11) (32.00,366.11) -- (40.00,358.11);
+% rq2/row1/fig0/row1/succ
+\filldraw[fill=blue, draw=white, line width=0.6mm] (54.00,362.11) circle (4.00);
+% rq2/row1/fig0/row1/label
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=139.00mm, align=flush left, text=ink, font=\fontsize{28}{33.6}\selectfont\bfseries] at (71.00,372.61) {Same scene};
+% rq2/row1/fig0/row1/note
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=139.00mm, align=flush left, text=grey, font=\fontsize{26}{31.2}\selectfont] at (71.00,360.80) {1,190 pairs};
+% rq2/row1/fig0/row1/ref
+\draw[draw=grey, line width=0.7mm] (39.94,338.61) -- (39.94,326.61);
+% rq2/row1/fig0/row1/ci
+\draw[draw=wine, line width=1.4mm] (73.48,332.61) -- (121.95,332.61);
+% rq2/row1/fig0/row1/ci_cap_lo
+\draw[draw=wine, line width=1.4mm] (73.48,336.11) -- (73.48,329.11);
+% rq2/row1/fig0/row1/ci_cap_hi
+\draw[draw=wine, line width=1.4mm] (121.95,336.11) -- (121.95,329.11);
+% rq2/row1/fig0/row1/point
+\filldraw[fill=wine, draw=white, line width=0.6mm] (98.30,332.61) circle (4.50);
+% rq2/row1/fig0/row1/value
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=77.39mm, align=flush left, text=wine, font=\fontsize{27}{32.4}\selectfont] at (59.61,348.61) {\textbf{60.7} [56.1, 65.0]};
+% rq2/row1/fig1/head
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=185.00mm, align=flush left, text=ink, font=\fontsize{26}{31.2}\selectfont\bfseries] at (225.00,450.38) {Same scene, over the episode};
+% rq2/row1/fig1/grid_40
+\draw[draw=rule, line width=0.3mm] (243.00,296.85) -- (400.00,296.85);
+% rq2/row1/fig1/ticklabel_40
+\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=15.00mm, align=flush right, text=ink, font=\fontsize{26}{31.2}\selectfont] at (225.00,296.85) {40};
+% rq2/row1/fig1/grid_50
+\draw[draw=grey, line width=0.7mm, dashed, dash pattern=on 3mm off 2mm] (243.00,330.73) -- (400.00,330.73);
+% rq2/row1/fig1/ticklabel_50
+\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=15.00mm, align=flush right, text=ink, font=\fontsize{26}{31.2}\selectfont] at (225.00,330.73) {50};
+% rq2/row1/fig1/grid_60
+\draw[draw=rule, line width=0.3mm] (243.00,364.61) -- (400.00,364.61);
+% rq2/row1/fig1/ticklabel_60
+\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=15.00mm, align=flush right, text=ink, font=\fontsize{26}{31.2}\selectfont] at (225.00,364.61) {60};
+% rq2/row1/fig1/grid_70
+\draw[draw=rule, line width=0.3mm] (243.00,398.50) -- (400.00,398.50);
+% rq2/row1/fig1/ticklabel_70
+\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=15.00mm, align=flush right, text=ink, font=\fontsize{26}{31.2}\selectfont] at (225.00,398.50) {70};
+% rq2/row1/fig1/grid_80
+\draw[draw=rule, line width=0.3mm] (243.00,432.38) -- (400.00,432.38);
+% rq2/row1/fig1/ticklabel_80
+\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=15.00mm, align=flush right, text=ink, font=\fontsize{26}{31.2}\selectfont] at (225.00,432.38) {80};
+% rq2/row1/fig1/axis
+\draw[draw=ink, line width=0.5mm] (243.00,296.85) -- (400.00,296.85);
+% rq2/row1/fig1/curve
+\draw[draw=wine, line width=0.9mm] (251.00,325.31) -- (264.55,333.78) -- (284.86,346.32) -- (318.73,366.99) -- (352.59,385.28) -- (400.00,417.13);
+% rq2/row1/fig1/p0_ci
+\draw[draw=wine, line width=1.2mm] (251.00,311.42) -- (251.00,339.54);
+% rq2/row1/fig1/p0
+\filldraw[fill=wine, draw=white, line width=0.6mm] (251.00,325.31) circle (3.75);
+% rq2/row1/fig1/p0_x
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=24.00mm, align=flush center, text=ink, font=\fontsize{26}{31.2}\selectfont] at (239.00,292.35) {30};
+% rq2/row1/fig1/p1_ci
+\draw[draw=wine, line width=1.2mm] (264.55,320.57) -- (264.55,347.33);
+% rq2/row1/fig1/p1
+\filldraw[fill=wine, draw=white, line width=0.6mm] (264.55,333.78) circle (3.75);
+% rq2/row1/fig1/p2_ci
+\draw[draw=wine, line width=1.2mm] (284.86,331.41) -- (284.86,360.89);
+% rq2/row1/fig1/p2
+\filldraw[fill=wine, draw=white, line width=0.6mm] (284.86,346.32) circle (3.75);
+% rq2/row1/fig1/p2_x
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=24.00mm, align=flush center, text=ink, font=\fontsize{26}{31.2}\selectfont] at (272.86,292.35) {80};
+% rq2/row1/fig1/p3_ci
+\draw[draw=wine, line width=1.2mm] (318.73,351.40) -- (318.73,381.55);
+% rq2/row1/fig1/p3
+\filldraw[fill=wine, draw=white, line width=0.6mm] (318.73,366.99) circle (3.75);
+% rq2/row1/fig1/p3_value
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=27.00mm, align=flush right, text=wine, font=\fontsize{27}{32.4}\selectfont\bfseries] at (286.73,379.99) {60.7};
+% rq2/row1/fig1/p3_x
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=24.00mm, align=flush center, text=ink, font=\fontsize{26}{31.2}\selectfont] at (306.73,292.35) {130};
+% rq2/row1/fig1/p4_ci
+\draw[draw=wine, line width=1.2mm] (352.59,370.71) -- (352.59,399.51);
+% rq2/row1/fig1/p4
+\filldraw[fill=wine, draw=white, line width=0.6mm] (352.59,385.28) circle (3.75);
+% rq2/row1/fig1/p4_x
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=24.00mm, align=flush center, text=ink, font=\fontsize{26}{31.2}\selectfont] at (340.59,292.35) {180};
+% rq2/row1/fig1/p5_ci
+\draw[draw=wine, line width=1.2mm] (400.00,401.21) -- (400.00,432.38);
+% rq2/row1/fig1/p5
+\filldraw[fill=wine, draw=white, line width=0.6mm] (400.00,417.13) circle (3.75);
+% rq2/row1/fig1/p5_value
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=27.00mm, align=flush right, text=wine, font=\fontsize{27}{32.4}\selectfont\bfseries] at (368.00,430.13) {75.5};
+% rq2/row1/fig1/p5_x
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=24.00mm, align=flush center, text=ink, font=\fontsize{26}{31.2}\selectfont] at (388.00,292.35) {250};
+% rq2/row1/fig1/axis_title
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=185.00mm, align=flush center, text=ink, font=\fontsize{26}{31.2}\selectfont] at (225.00,279.85) {simulation step (fewer pairs after 130)};
+% rq2/bullets2/dot0
+\filldraw[fill=wine, draw=white, line width=0.6mm] (26.38,253.64) rectangle (29.62,256.88);
+% rq2/bullets2/item0
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=376.00mm, align=flush left, text=ink, font=\fontsize{29}{34.8}\selectfont] at (34.00,260.88) {\textbf{\color{wine}All five detectors tested lose} 46\%–59\% of their early AUROC above chance when same-task pairs become same-scene pairs.};
+% rq2/bullets2/dot1
+\filldraw[fill=wine, draw=white, line width=0.6mm] (26.38,226.68) rectangle (29.62,229.92);
+% rq2/bullets2/item1
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=376.00mm, align=flush left, text=ink, font=\fontsize{29}{34.8}\selectfont] at (34.00,233.92) {\textbf{\color{wine}A scene's history predicts the next run.} Without watching the robot, the outcome of 1 other run from the scene ranks same-task pairs at 74.0, of 4 runs at 84.6.};
+% rq2/bullets2/dot2
+\filldraw[fill=wine, draw=white, line width=0.6mm] (26.38,199.72) rectangle (29.62,202.96);
+% rq2/bullets2/item2
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=376.00mm, align=flush left, text=ink, font=\fontsize{29}{34.8}\selectfont] at (34.00,206.96) {\textbf{\color{wine}Tiny changes flip single outcomes}, about as often as a new noise seed does (18.7\%):};
+% rq2/table3/top
+\draw[draw=ink, line width=0.7mm] (25.00,176.50) -- (410.00,176.50);
+% rq2/table3/r0c0
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=137.60mm, align=flush left, text=ink, font=\fontsize{27}{32.4}\selectfont\bfseries] at (25.00,175.00) {Objects moved by};
+% rq2/table3/r0c1
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=60.60mm, align=flush center, text=ink, font=\fontsize{27}{32.4}\selectfont\bfseries] at (163.60,175.00) {0.1 mm};
+% rq2/table3/r0c2
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=60.60mm, align=flush center, text=ink, font=\fontsize{27}{32.4}\selectfont\bfseries] at (225.20,175.00) {1 mm};
+% rq2/table3/r0c3
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=60.60mm, align=flush center, text=ink, font=\fontsize{27}{32.4}\selectfont\bfseries] at (286.80,175.00) {3 mm};
+% rq2/table3/r0c4
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=60.60mm, align=flush center, text=ink, font=\fontsize{27}{32.4}\selectfont\bfseries] at (348.40,175.00) {10 mm};
+% rq2/table3/mid
+\draw[draw=ink, line width=0.4mm] (25.00,162.50) -- (410.00,162.50);
+% rq2/table3/r1c0
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=137.60mm, align=flush left, text=ink, font=\fontsize{27}{32.4}\selectfont] at (25.00,160.50) {Outcome changed};
+% rq2/table3/r1c1
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=60.60mm, align=flush center, text=ink, font=\fontsize{27}{32.4}\selectfont] at (163.60,160.50) {15.8\%};
+% rq2/table3/r1c2
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=60.60mm, align=flush center, text=ink, font=\fontsize{27}{32.4}\selectfont] at (225.20,160.50) {20.4\%};
+% rq2/table3/r1c3
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=60.60mm, align=flush center, text=ink, font=\fontsize{27}{32.4}\selectfont] at (286.80,160.50) {25.0\%};
+% rq2/table3/r1c4
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=60.60mm, align=flush center, text=ink, font=\fontsize{27}{32.4}\selectfont] at (348.40,160.50) {27.2\%};
+% rq2/table3/r2c0
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=137.60mm, align=flush left, text=ink, font=\fontsize{27}{32.4}\selectfont] at (25.00,147.00) {Failure rate};
+% rq2/table3/r2c1
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=60.60mm, align=flush center, text=ink, font=\fontsize{27}{32.4}\selectfont] at (163.60,147.00) {28.6\%};
+% rq2/table3/r2c2
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=60.60mm, align=flush center, text=ink, font=\fontsize{27}{32.4}\selectfont] at (225.20,147.00) {29.2\%};
+% rq2/table3/r2c3
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=60.60mm, align=flush center, text=ink, font=\fontsize{27}{32.4}\selectfont] at (286.80,147.00) {28.6\%};
+% rq2/table3/r2c4
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=60.60mm, align=flush center, text=ink, font=\fontsize{27}{32.4}\selectfont] at (348.40,147.00) {32.4\%};
+% rq2/table3/bottom
+\draw[draw=ink, line width=0.7mm] (25.00,133.00) -- (410.00,133.00);
 % ===================================================== rq3
 % rq3/bar
-\fill[fill=pink] (25.00,494.00) rectangle (410.00,462.00);
+\fill[fill=pink] (431.00,939.00) rectangle (816.00,915.00);
 % rq3/bar_text
-\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=365.00mm, align=flush left, text=ink, font=\fontsize{48}{57.6}\selectfont\bfseries] at (35.00,478.00) {03  A stalled arm?};
+\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=369.00mm, align=flush left, text=ink, font=\fontsize{46}{55.2}\selectfont\bfseries] at (439.00,927.00) {03  Arm motion};
 % rq3/question
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=385.00mm, align=flush left, text=ink, font=\fontsize{34}{40.8}\selectfont\bfseries] at (25.00,454.00) {Does the detector only see that the arm has stopped moving?};
-% rq3/chart/grid_40
-\draw[draw=rule, line width=0.3mm] (161.00,415.66) -- (161.00,264.90);
-% rq3/chart/grid_50
-\draw[draw=rule, line width=0.3mm] (221.25,415.66) -- (221.25,264.90);
-% rq3/chart/grid_60
-\draw[draw=rule, line width=0.3mm] (281.50,415.66) -- (281.50,264.90);
-% rq3/chart/grid_70
-\draw[draw=rule, line width=0.3mm] (341.75,415.66) -- (341.75,264.90);
-% rq3/chart/grid_80
-\draw[draw=rule, line width=0.3mm] (402.00,415.66) -- (402.00,264.90);
-% rq3/chart/axis
-\draw[draw=ink, line width=0.5mm] (161.00,264.90) -- (402.00,264.90);
-% rq3/chart/tick_40
-\draw[draw=ink, line width=0.5mm] (161.00,264.90) -- (161.00,261.90);
-% rq3/chart/ticklabel_40
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=40.00mm, align=flush center, text=ink, font=\fontsize{28}{33.6}\selectfont] at (141.00,260.40) {40};
-% rq3/chart/tick_50
-\draw[draw=ink, line width=0.5mm] (221.25,264.90) -- (221.25,261.90);
-% rq3/chart/ticklabel_50
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=40.00mm, align=flush center, text=ink, font=\fontsize{28}{33.6}\selectfont] at (201.25,260.40) {50};
-% rq3/chart/tick_60
-\draw[draw=ink, line width=0.5mm] (281.50,264.90) -- (281.50,261.90);
-% rq3/chart/ticklabel_60
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=40.00mm, align=flush center, text=ink, font=\fontsize{28}{33.6}\selectfont] at (261.50,260.40) {60};
-% rq3/chart/tick_70
-\draw[draw=ink, line width=0.5mm] (341.75,264.90) -- (341.75,261.90);
-% rq3/chart/ticklabel_70
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=40.00mm, align=flush center, text=ink, font=\fontsize{28}{33.6}\selectfont] at (321.75,260.40) {70};
-% rq3/chart/tick_80
-\draw[draw=ink, line width=0.5mm] (402.00,264.90) -- (402.00,261.90);
-% rq3/chart/ticklabel_80
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=40.00mm, align=flush center, text=ink, font=\fontsize{28}{33.6}\selectfont] at (382.00,260.40) {80};
-% rq3/chart/ref_line
-\draw[draw=grey, line width=0.7mm, dashed, dash pattern=on 3mm off 2mm] (221.25,417.66) -- (221.25,264.90);
-% rq3/chart/ref_label
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=80.00mm, align=flush left, text=grey, font=\fontsize{26}{31.2}\selectfont] at (223.25,427.66) {50 = random};
-% rq3/chart/axis_title
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=241.00mm, align=flush center, text=ink, font=\fontsize{26}{31.2}\selectfont] at (161.00,247.90) {AUROC ×100, 408 same-scene pairs with similar path length, step 250};
-% rq3/chart/row0/label
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=128.00mm, align=flush left, text=ink, font=\fontsize{30}{36.0}\selectfont\bfseries] at (25.00,396.53) {Total path length};
-% rq3/chart/row0/note
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=128.00mm, align=flush left, text=grey, font=\fontsize{26}{31.2}\selectfont] at (25.00,383.88) {rule, no training};
-% rq3/chart/row0/ci
-\draw[draw=blue, line width=1.4mm] (205.25,390.53) -- (284.67,390.53);
-% rq3/chart/row0/ci_cap_lo
-\draw[draw=blue, line width=1.4mm] (205.25,394.03) -- (205.25,387.03);
-% rq3/chart/row0/ci_cap_hi
-\draw[draw=blue, line width=1.4mm] (284.67,394.03) -- (284.67,387.03);
-% rq3/chart/row0/point
-\filldraw[fill=blue, draw=white, line width=0.6mm] (239.35,386.48) rectangle (247.45,394.58);
-% rq3/chart/row0/value_bg
-\fill[fill=white] (202.55,408.33) rectangle (284.26,395.87);
-% rq3/chart/row0/value
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=80.11mm, align=flush left, text=blue, font=\fontsize{28}{33.6}\selectfont] at (203.35,407.53) {\textbf{53.7} [47.3, 60.5]};
-% rq3/chart/row1/label
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=128.00mm, align=flush left, text=ink, font=\fontsize{30}{36.0}\selectfont\bfseries] at (25.00,346.28) {Recent motion};
-% rq3/chart/row1/note
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=128.00mm, align=flush left, text=grey, font=\fontsize{26}{31.2}\selectfont] at (25.00,333.63) {rule: motion in the last 5 call intervals};
-% rq3/chart/row1/ci
-\draw[draw=blue, line width=1.4mm] (273.25,340.28) -- (348.15,340.28);
-% rq3/chart/row1/ci_cap_lo
-\draw[draw=blue, line width=1.4mm] (273.25,343.78) -- (273.25,336.78);
-% rq3/chart/row1/ci_cap_hi
-\draw[draw=blue, line width=1.4mm] (348.15,343.78) -- (348.15,336.78);
-% rq3/chart/row1/point
-\filldraw[fill=blue, draw=white, line width=0.6mm] (309.85,345.45) -- (305.35,337.69) -- (314.35,337.69) -- cycle;
-% rq3/chart/row1/value_bg
-\fill[fill=white] (269.00,358.08) rectangle (350.71,345.62);
-% rq3/chart/row1/value
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=80.11mm, align=flush left, text=blue, font=\fontsize{28}{33.6}\selectfont] at (269.80,357.28) {\textbf{64.7} [58.6, 71.1]};
-% rq3/chart/row2/label
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=128.00mm, align=flush left, text=ink, font=\fontsize{30}{36.0}\selectfont\bfseries] at (25.00,296.02) {ActProbe};
-% rq3/chart/row2/note
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=128.00mm, align=flush left, text=grey, font=\fontsize{26}{31.2}\selectfont] at (25.00,283.37) {learned detector};
-% rq3/chart/row2/ci
-\draw[draw=wine, line width=1.4mm] (249.87,290.02) -- (302.95,290.02);
-% rq3/chart/row2/ci_cap_lo
-\draw[draw=wine, line width=1.4mm] (249.87,293.52) -- (249.87,286.52);
-% rq3/chart/row2/ci_cap_hi
-\draw[draw=wine, line width=1.4mm] (302.95,293.52) -- (302.95,286.52);
-% rq3/chart/row2/point
-\filldraw[fill=wine, draw=white, line width=0.6mm] (275.89,290.02) circle (4.50);
-% rq3/chart/row2/value_bg
-\fill[fill=white] (235.03,307.82) rectangle (316.74,295.36);
-% rq3/chart/row2/value
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=80.11mm, align=flush left, text=wine, font=\fontsize{28}{33.6}\selectfont] at (235.83,307.02) {\textbf{59.1} [54.7, 63.6]};
-% rq3/chart/status
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=385.00mm, align=flush left, text=grey, font=\fontsize{26}{31.2}\selectfont] at (25.00,220.97) {Added after the main results were seen; descriptive.};
-% rq3/answer_rule
-\draw[draw=rule, line width=0.4mm] (25.00,204.00) -- (410.00,204.00);
-% rq3/key_number
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=100.00mm, align=flush left, text=wine, font=\fontsize{62}{74.4}\selectfont\bfseries] at (25.00,200.00) {64.7};
-% rq3/key_caption
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=100.00mm, align=flush left, text=ink, font=\fontsize{26}{31.2}\selectfont] at (25.00,173.85) {recent motion alone};
-% rq3/answer
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=275.00mm, align=flush left, text=ink, font=\fontsize{33}{39.6}\selectfont] at (135.00,200.00) {ActProbe stays above chance, but a rule that only checks recent motion reaches 64.7; we cannot rule out that it relies on recent stalls.};
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=385.00mm, align=flush left, text=blue, font=\fontsize{32}{38.4}\selectfont\bfseries] at (431.00,910.00) {Does a detector only see that the arm is stuck?};
+% rq3/hero0/takeaway
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=385.00mm, align=flush left, text=ink, font=\fontsize{32}{38.4}\selectfont\bfseries] at (431.00,890.50) {Once both same-scene runs have moved similar distances, \textbf{\color{wine}ActProbe loses 62\% of its AUROC above chance}.};
+% rq3/far_near1/legend0
+\filldraw[fill=wine, draw=white, line width=0.6mm] (435.00,852.01) circle (4.50);
+% rq3/far_near1/legend0_label
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=87.84mm, align=flush left, text=wine, font=\fontsize{26}{31.2}\selectfont\bfseries] at (442.00,857.51) {similar motion (408)};
+% rq3/far_near1/legend1
+\filldraw[fill=grey, draw=white, line width=0.6mm] (542.84,856.21) -- (538.64,852.01) -- (542.84,847.81) -- (547.04,852.01) -- cycle;
+% rq3/far_near1/legend1_label
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=61.22mm, align=flush left, text=grey, font=\fontsize{26}{31.2}\selectfont\bfseries] at (549.84,857.51) {all pairs (815)};
+% rq3/far_near1/legend2
+\filldraw[fill=blue, draw=white, line width=0.6mm] (620.46,848.41) rectangle (627.66,855.61);
+% rq3/far_near1/legend2_label
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=116.11mm, align=flush left, text=blue, font=\fontsize{26}{31.2}\selectfont\bfseries] at (631.06,857.51) {very different motion (407)};
+% rq3/far_near1/lost_head
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=60.00mm, align=flush right, text=ink, font=\fontsize{26}{31.2}\selectfont\bfseries] at (756.00,844.51) {lost, \%};
+% rq3/far_near1/grid_50
+\draw[draw=rule, line width=0.3mm] (574.10,831.51) -- (574.10,716.18);
+% rq3/far_near1/tick_50
+\draw[draw=ink, line width=0.5mm] (574.10,716.18) -- (574.10,713.18);
+% rq3/far_near1/ticklabel_50
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=40.00mm, align=flush center, text=ink, font=\fontsize{26}{31.2}\selectfont] at (554.10,711.68) {50};
+% rq3/far_near1/grid_60
+\draw[draw=rule, line width=0.3mm] (616.30,831.51) -- (616.30,716.18);
+% rq3/far_near1/tick_60
+\draw[draw=ink, line width=0.5mm] (616.30,716.18) -- (616.30,713.18);
+% rq3/far_near1/ticklabel_60
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=40.00mm, align=flush center, text=ink, font=\fontsize{26}{31.2}\selectfont] at (596.30,711.68) {60};
+% rq3/far_near1/grid_70
+\draw[draw=rule, line width=0.3mm] (658.50,831.51) -- (658.50,716.18);
+% rq3/far_near1/tick_70
+\draw[draw=ink, line width=0.5mm] (658.50,716.18) -- (658.50,713.18);
+% rq3/far_near1/ticklabel_70
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=40.00mm, align=flush center, text=ink, font=\fontsize{26}{31.2}\selectfont] at (638.50,711.68) {70};
+% rq3/far_near1/grid_80
+\draw[draw=rule, line width=0.3mm] (700.70,831.51) -- (700.70,716.18);
+% rq3/far_near1/tick_80
+\draw[draw=ink, line width=0.5mm] (700.70,716.18) -- (700.70,713.18);
+% rq3/far_near1/ticklabel_80
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=40.00mm, align=flush center, text=ink, font=\fontsize{26}{31.2}\selectfont] at (680.70,711.68) {80};
+% rq3/far_near1/grid_90
+\draw[draw=rule, line width=0.3mm] (742.90,831.51) -- (742.90,716.18);
+% rq3/far_near1/tick_90
+\draw[draw=ink, line width=0.5mm] (742.90,716.18) -- (742.90,713.18);
+% rq3/far_near1/ticklabel_90
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=40.00mm, align=flush center, text=ink, font=\fontsize{26}{31.2}\selectfont] at (722.90,711.68) {90};
+% rq3/far_near1/axis
+\draw[draw=ink, line width=0.5mm] (553.00,716.18) -- (764.00,716.18);
+% rq3/far_near1/ref_line
+\draw[draw=grey, line width=0.7mm, dashed, dash pattern=on 3mm off 2mm] (574.10,833.51) -- (574.10,716.18);
+% rq3/far_near1/ref_label
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=75.00mm, align=flush left, text=grey, font=\fontsize{26}{31.2}\selectfont] at (560.10,844.51) {50 = random};
+% rq3/far_near1/axis_title
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=385.00mm, align=flush center, text=ink, font=\fontsize{26}{31.2}\selectfont] at (431.00,699.18) {AUROC ×100, same-scene pairs, mid-episode (step 250)};
+% rq3/far_near1/row0/label
+\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=118.00mm, align=flush left, text=ink, font=\fontsize{28}{33.6}\selectfont\bfseries] at (432.00,815.98) {STAC-Single};
+% rq3/far_near1/row0/link
+\draw[draw=rule, line width=1.4mm] (618.41,815.98) -- (744.59,815.98);
+% rq3/far_near1/row0/ci
+\draw[draw=wine, line width=1.4mm] (591.40,815.98) -- (647.11,815.98);
+% rq3/far_near1/row0/near
+\filldraw[fill=wine, draw=white, line width=0.6mm] (618.41,815.98) circle (4.50);
+% rq3/far_near1/row0/near_value
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=20.76mm, align=flush center, text=wine, font=\fontsize{27}{32.4}\selectfont\bfseries] at (608.03,831.48) {60.5};
+% rq3/far_near1/row0/all
+\filldraw[fill=grey, draw=white, line width=0.6mm] (681.71,820.18) -- (677.51,815.98) -- (681.71,811.78) -- (685.91,815.98) -- cycle;
+% rq3/far_near1/row0/all_value
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=20.76mm, align=flush center, text=grey, font=\fontsize{27}{32.4}\selectfont\bfseries] at (671.33,831.48) {75.5};
+% rq3/far_near1/row0/far
+\filldraw[fill=blue, draw=white, line width=0.6mm] (740.99,812.38) rectangle (748.19,819.58);
+% rq3/far_near1/row0/far_value
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=20.76mm, align=flush center, text=blue, font=\fontsize{27}{32.4}\selectfont\bfseries] at (734.21,831.48) {90.4};
+% rq3/far_near1/row0/lost
+\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=45.00mm, align=flush right, text=ink, font=\fontsize{27}{32.4}\selectfont\bfseries] at (770.00,815.98) {59};
+% rq3/far_near1/row1/label
+\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=118.00mm, align=flush left, text=ink, font=\fontsize{28}{33.6}\selectfont\bfseries] at (432.00,792.91) {ActProbe};
+% rq3/far_near1/row1/link
+\draw[draw=rule, line width=1.4mm] (612.50,792.91) -- (738.26,792.91);
+% rq3/far_near1/row1/ci
+\draw[draw=wine, line width=1.4mm] (593.93,792.91) -- (631.49,792.91);
+% rq3/far_near1/row1/near
+\filldraw[fill=wine, draw=white, line width=0.6mm] (612.50,792.91) circle (4.50);
+% rq3/far_near1/row1/near_value
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=20.76mm, align=flush center, text=wine, font=\fontsize{27}{32.4}\selectfont\bfseries] at (602.12,808.41) {59.1};
+% rq3/far_near1/row1/all
+\filldraw[fill=grey, draw=white, line width=0.6mm] (675.38,797.11) -- (671.18,792.91) -- (675.38,788.71) -- (679.58,792.91) -- cycle;
+% rq3/far_near1/row1/all_value
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=20.76mm, align=flush center, text=grey, font=\fontsize{27}{32.4}\selectfont\bfseries] at (665.00,808.41) {74.0};
+% rq3/far_near1/row1/far
+\filldraw[fill=blue, draw=white, line width=0.6mm] (734.66,789.31) rectangle (741.86,796.51);
+% rq3/far_near1/row1/far_value
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=20.76mm, align=flush center, text=blue, font=\fontsize{27}{32.4}\selectfont\bfseries] at (727.88,808.41) {88.9};
+% rq3/far_near1/row1/lost
+\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=45.00mm, align=flush right, text=ink, font=\fontsize{27}{32.4}\selectfont\bfseries] at (770.00,792.91) {62};
+% rq3/far_near1/row2/label
+\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=118.00mm, align=flush left, text=ink, font=\fontsize{28}{33.6}\selectfont\bfseries] at (432.00,769.85) {SAFE-LSTM};
+% rq3/far_near1/row2/link
+\draw[draw=rule, line width=1.4mm] (609.97,769.85) -- (701.54,769.85);
+% rq3/far_near1/row2/ci
+\draw[draw=wine, line width=1.4mm] (589.29,769.85) -- (631.91,769.85);
+% rq3/far_near1/row2/near
+\filldraw[fill=wine, draw=white, line width=0.6mm] (609.97,769.85) circle (4.50);
+% rq3/far_near1/row2/near_value
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=20.76mm, align=flush center, text=wine, font=\fontsize{27}{32.4}\selectfont\bfseries] at (599.59,785.35) {58.5};
+% rq3/far_near1/row2/all
+\filldraw[fill=grey, draw=white, line width=0.6mm] (655.97,774.05) -- (651.77,769.85) -- (655.97,765.65) -- (660.17,769.85) -- cycle;
+% rq3/far_near1/row2/all_value
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=20.76mm, align=flush center, text=grey, font=\fontsize{27}{32.4}\selectfont\bfseries] at (645.59,785.35) {69.4};
+% rq3/far_near1/row2/far
+\filldraw[fill=blue, draw=white, line width=0.6mm] (697.94,766.25) rectangle (705.14,773.45);
+% rq3/far_near1/row2/far_value
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=20.76mm, align=flush center, text=blue, font=\fontsize{27}{32.4}\selectfont\bfseries] at (691.16,785.35) {80.2};
+% rq3/far_near1/row2/lost
+\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=45.00mm, align=flush right, text=ink, font=\fontsize{27}{32.4}\selectfont\bfseries] at (770.00,769.85) {56};
+% rq3/far_near1/row3/band
+\fill[fill=pale] (431.00,762.31) rectangle (816.00,739.24);
+% rq3/far_near1/row3/grid_50
+\draw[draw=rule, line width=0.3mm] (574.10,762.31) -- (574.10,739.25);
+% rq3/far_near1/row3/grid_60
+\draw[draw=rule, line width=0.3mm] (616.30,762.31) -- (616.30,739.25);
+% rq3/far_near1/row3/grid_70
+\draw[draw=rule, line width=0.3mm] (658.50,762.31) -- (658.50,739.25);
+% rq3/far_near1/row3/grid_80
+\draw[draw=rule, line width=0.3mm] (700.70,762.31) -- (700.70,739.25);
+% rq3/far_near1/row3/grid_90
+\draw[draw=rule, line width=0.3mm] (742.90,762.31) -- (742.90,739.25);
+% rq3/far_near1/row3/ref
+\draw[draw=grey, line width=0.7mm, dashed, dash pattern=on 3mm off 2mm] (574.10,762.31) -- (574.10,739.25);
+% rq3/far_near1/row3/label
+\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=118.00mm, align=flush left, text=ink, font=\fontsize{28}{33.6}\selectfont] at (432.00,746.78) {Rule: recent motion};
+% rq3/far_near1/row3/link
+\draw[draw=rule, line width=1.4mm] (636.13,746.78) -- (709.56,746.78);
+% rq3/far_near1/row3/ci
+\draw[draw=wine, line width=1.4mm] (610.39,746.78) -- (663.14,746.78);
+% rq3/far_near1/row3/near
+\filldraw[fill=wine, draw=white, line width=0.6mm] (636.13,746.78) circle (4.50);
+% rq3/far_near1/row3/near_value
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=20.76mm, align=flush center, text=wine, font=\fontsize{27}{32.4}\selectfont\bfseries] at (625.75,762.28) {64.7};
+% rq3/far_near1/row3/all
+\filldraw[fill=grey, draw=white, line width=0.6mm] (672.85,750.98) -- (668.65,746.78) -- (672.85,742.58) -- (677.05,746.78) -- cycle;
+% rq3/far_near1/row3/all_value
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=20.76mm, align=flush center, text=grey, font=\fontsize{27}{32.4}\selectfont\bfseries] at (662.47,762.28) {73.4};
+% rq3/far_near1/row3/far
+\filldraw[fill=blue, draw=white, line width=0.6mm] (705.96,743.18) rectangle (713.16,750.38);
+% rq3/far_near1/row3/far_value
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=20.76mm, align=flush center, text=blue, font=\fontsize{27}{32.4}\selectfont\bfseries] at (699.18,762.28) {82.1};
+% rq3/far_near1/row3/lost
+\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=45.00mm, align=flush right, text=ink, font=\fontsize{27}{32.4}\selectfont\bfseries] at (770.00,746.78) {–};
+% rq3/far_near1/row4/band
+\fill[fill=pale] (431.00,739.25) rectangle (816.00,716.18);
+% rq3/far_near1/row4/grid_50
+\draw[draw=rule, line width=0.3mm] (574.10,739.25) -- (574.10,716.18);
+% rq3/far_near1/row4/grid_60
+\draw[draw=rule, line width=0.3mm] (616.30,739.25) -- (616.30,716.18);
+% rq3/far_near1/row4/grid_70
+\draw[draw=rule, line width=0.3mm] (658.50,739.25) -- (658.50,716.18);
+% rq3/far_near1/row4/grid_80
+\draw[draw=rule, line width=0.3mm] (700.70,739.25) -- (700.70,716.18);
+% rq3/far_near1/row4/grid_90
+\draw[draw=rule, line width=0.3mm] (742.90,739.25) -- (742.90,716.18);
+% rq3/far_near1/row4/ref
+\draw[draw=grey, line width=0.7mm, dashed, dash pattern=on 3mm off 2mm] (574.10,739.25) -- (574.10,716.18);
+% rq3/far_near1/row4/label
+\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=118.00mm, align=flush left, text=ink, font=\fontsize{28}{33.6}\selectfont] at (432.00,723.71) {Rule: total path};
+% rq3/far_near1/row4/link
+\draw[draw=rule, line width=1.4mm] (589.71,723.71) -- (738.26,723.71);
+% rq3/far_near1/row4/ci
+\draw[draw=wine, line width=1.4mm] (562.71,723.71) -- (618.41,723.71);
+% rq3/far_near1/row4/near
+\filldraw[fill=wine, draw=white, line width=0.6mm] (589.71,723.71) circle (4.50);
+% rq3/far_near1/row4/near_value
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=20.76mm, align=flush center, text=wine, font=\fontsize{27}{32.4}\selectfont\bfseries] at (579.33,739.21) {53.7};
+% rq3/far_near1/row4/all
+\filldraw[fill=grey, draw=white, line width=0.6mm] (663.99,727.91) -- (659.79,723.71) -- (663.99,719.51) -- (668.19,723.71) -- cycle;
+% rq3/far_near1/row4/all_value
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=20.76mm, align=flush center, text=grey, font=\fontsize{27}{32.4}\selectfont\bfseries] at (653.61,739.21) {71.3};
+% rq3/far_near1/row4/far
+\filldraw[fill=blue, draw=white, line width=0.6mm] (734.66,720.11) rectangle (741.86,727.31);
+% rq3/far_near1/row4/far_value
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=20.76mm, align=flush center, text=blue, font=\fontsize{27}{32.4}\selectfont\bfseries] at (727.88,739.21) {88.9};
+% rq3/far_near1/row4/lost
+\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=45.00mm, align=flush right, text=ink, font=\fontsize{27}{32.4}\selectfont\bfseries] at (770.00,723.71) {–};
+% rq3/bullets2/dot0
+\filldraw[fill=wine, draw=white, line width=0.6mm] (432.38,672.97) rectangle (435.62,676.21);
+% rq3/bullets2/item0
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=376.00mm, align=flush left, text=ink, font=\fontsize{29}{34.8}\selectfont] at (440.00,680.22) {\textbf{\color{wine}High scores come from the easy pairs.} Three detectors show the same drop. Early in the run, none is distinguishable from chance on matched pairs.};
+% rq3/bullets2/dot1
+\filldraw[fill=wine, draw=white, line width=0.6mm] (432.38,646.01) rectangle (435.62,649.25);
+% rq3/bullets2/item1
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=376.00mm, align=flush left, text=ink, font=\fontsize{29}{34.8}\selectfont] at (440.00,653.25) {\textbf{\color{wine}A training-free rule on proprioception keeps up.} “Less recent motion, higher risk” minus ActProbe is −0.6 [−5.5, +4.2] on all pairs: no distinguishable difference.};
+% rq3/bullets2/dot2
+\filldraw[fill=wine, draw=white, line width=0.6mm] (432.38,619.05) rectangle (435.62,622.29);
+% rq3/bullets2/item2
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=376.00mm, align=flush left, text=ink, font=\fontsize{29}{34.8}\selectfont] at (440.00,626.29) {\textbf{\color{wine}Motion is not everything.} With total path and recent motion both similar (348 pairs), ActProbe still reaches 57.2 [52.8, 61.7].};
+% rq3/note3/text
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=385.00mm, align=flush left, text=grey, font=\fontsize{26}{31.2}\selectfont] at (431.00,595.83) {Post hoc, descriptive; matching can also remove real failure signal.};
 % ===================================================== rq4
 % rq4/bar
-\fill[fill=pink] (431.00,494.00) rectangle (816.00,462.00);
+\fill[fill=pink] (431.00,573.87) rectangle (816.00,549.87);
 % rq4/bar_text
-\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=365.00mm, align=flush left, text=ink, font=\fontsize{48}{57.6}\selectfont\bfseries] at (441.00,478.00) {04  Do images add anything?};
+\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=369.00mm, align=flush left, text=ink, font=\fontsize{46}{55.2}\selectfont\bfseries] at (439.00,561.87) {04  Vision as an added modality};
 % rq4/question
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=385.00mm, align=flush left, text=ink, font=\fontsize{34}{40.8}\selectfont\bfseries] at (431.00,454.00) {Given actions and arm state, do images add predictive value?};
-% rq4/chart/grid_-10
-\draw[draw=rule, line width=0.3mm] (601.90,415.66) -- (601.90,253.93);
-% rq4/chart/grid_-5
-\draw[draw=rule, line width=0.3mm] (659.15,415.66) -- (659.15,253.93);
-% rq4/chart/grid_0
-\draw[draw=rule, line width=0.3mm] (716.40,415.66) -- (716.40,253.93);
-% rq4/chart/grid_5
-\draw[draw=rule, line width=0.3mm] (773.65,415.66) -- (773.65,253.93);
-% rq4/chart/axis
-\draw[draw=ink, line width=0.5mm] (579.00,253.93) -- (808.00,253.93);
-% rq4/chart/tick_-10
-\draw[draw=ink, line width=0.5mm] (601.90,253.93) -- (601.90,250.93);
-% rq4/chart/ticklabel_-10
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=40.00mm, align=flush center, text=ink, font=\fontsize{28}{33.6}\selectfont] at (581.90,249.43) {−10};
-% rq4/chart/tick_-5
-\draw[draw=ink, line width=0.5mm] (659.15,253.93) -- (659.15,250.93);
-% rq4/chart/ticklabel_-5
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=40.00mm, align=flush center, text=ink, font=\fontsize{28}{33.6}\selectfont] at (639.15,249.43) {−5};
-% rq4/chart/tick_0
-\draw[draw=ink, line width=0.5mm] (716.40,253.93) -- (716.40,250.93);
-% rq4/chart/ticklabel_0
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=40.00mm, align=flush center, text=ink, font=\fontsize{28}{33.6}\selectfont] at (696.40,249.43) {0};
-% rq4/chart/tick_5
-\draw[draw=ink, line width=0.5mm] (773.65,253.93) -- (773.65,250.93);
-% rq4/chart/ticklabel_5
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=40.00mm, align=flush center, text=ink, font=\fontsize{28}{33.6}\selectfont] at (753.65,249.43) {+5};
-% rq4/chart/ref_line
-\draw[draw=grey, line width=0.7mm, dashed, dash pattern=on 3mm off 2mm] (716.40,417.66) -- (716.40,253.93);
-% rq4/chart/hint_left
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=110.00mm, align=flush right, text=grey, font=\fontsize{26}{31.2}\selectfont] at (603.40,427.66) {$\leftarrow$ lower with images};
-% rq4/chart/hint_right
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=110.00mm, align=flush left, text=grey, font=\fontsize{26}{31.2}\selectfont] at (719.40,427.66) {higher with images $\rightarrow$};
-% rq4/chart/axis_title
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=229.00mm, align=flush center, text=ink, font=\fontsize{26}{31.2}\selectfont] at (579.00,236.93) {Image minus no image, AUROC difference ×100, 815 same-scene pairs, step 250};
-% rq4/chart/row0/label
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=140.00mm, align=flush left, text=ink, font=\fontsize{30}{36.0}\selectfont\bfseries] at (431.00,401.44) {M7 − M4};
-% rq4/chart/row0/note
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=140.00mm, align=flush left, text=grey, font=\fontsize{26}{31.2}\selectfont] at (431.00,388.79) {LSTM monitor; exploratory};
-% rq4/chart/row0/ci
-\draw[draw=wine, line width=1.4mm] (627.67,395.44) -- (731.17,395.44);
-% rq4/chart/row0/ci_cap_lo
-\draw[draw=wine, line width=1.4mm] (627.67,398.94) -- (627.67,391.94);
-% rq4/chart/row0/ci_cap_hi
-\draw[draw=wine, line width=1.4mm] (731.17,398.94) -- (731.17,391.94);
-% rq4/chart/row0/point
-\filldraw[fill=wine, draw=white, line width=0.6mm] (680.34,395.44) circle (4.50);
-% rq4/chart/row0/value_bg
-\fill[fill=white] (639.04,413.24) rectangle (721.63,400.78);
-% rq4/chart/row0/value
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=80.99mm, align=flush left, text=wine, font=\fontsize{28}{33.6}\selectfont] at (639.84,412.44) {\textbf{−3.1} [−7.7, +1.3]};
-% rq4/chart/row1/label
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=140.00mm, align=flush left, text=ink, font=\fontsize{30}{36.0}\selectfont\bfseries] at (431.00,361.01) {GF7 − GF4};
-% rq4/chart/row1/note
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=140.00mm, align=flush left, text=grey, font=\fontsize{26}{31.2}\selectfont] at (431.00,348.36) {gated fusion; exploratory, added after the freeze};
-% rq4/chart/row1/ci
-\draw[draw=blue, line width=1.4mm] (632.38,355.01) -- (722.97,355.01);
-% rq4/chart/row1/ci_cap_lo
-\draw[draw=blue, line width=1.4mm] (632.38,358.51) -- (632.38,351.51);
-% rq4/chart/row1/ci_cap_hi
-\draw[draw=blue, line width=1.4mm] (722.97,358.51) -- (722.97,351.51);
-% rq4/chart/row1/point
-\filldraw[fill=blue, draw=white, line width=0.6mm] (678.94,360.41) -- (673.54,355.01) -- (678.94,349.61) -- (684.34,355.01) -- cycle;
-% rq4/chart/row1/value_bg
-\fill[fill=white] (637.64,372.81) rectangle (720.23,360.35);
-% rq4/chart/row1/value
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=80.99mm, align=flush left, text=blue, font=\fontsize{28}{33.6}\selectfont] at (638.44,372.01) {\textbf{−3.3} [−7.3, +0.6]};
-% rq4/chart/row2/label
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=140.00mm, align=flush left, text=ink, font=\fontsize{30}{36.0}\selectfont\bfseries] at (431.00,320.58) {GF7 − GF4, long training};
-% rq4/chart/row2/note
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=140.00mm, align=flush left, text=grey, font=\fontsize{26}{31.2}\selectfont] at (431.00,307.93) {100 epochs; exploratory, added later; control unstable};
-% rq4/chart/row2/ci
-\draw[draw=blue, line width=1.4mm] (638.02,314.58) -- (727.80,314.58);
-% rq4/chart/row2/ci_cap_lo
-\draw[draw=blue, line width=1.4mm] (638.02,318.08) -- (638.02,311.08);
-% rq4/chart/row2/ci_cap_hi
-\draw[draw=blue, line width=1.4mm] (727.80,318.08) -- (727.80,311.08);
-% rq4/chart/row2/point
-\filldraw[fill=blue, draw=white, line width=0.6mm] (680.04,310.53) rectangle (688.14,318.63);
-% rq4/chart/row2/value_bg
-\fill[fill=white] (642.79,332.38) rectangle (725.38,319.92);
-% rq4/chart/row2/value
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=80.99mm, align=flush left, text=blue, font=\fontsize{28}{33.6}\selectfont] at (643.59,331.58) {\textbf{−2.8} [−6.8, +1.0]};
-% rq4/chart/row3/label
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=140.00mm, align=flush left, text=ink, font=\fontsize{30}{36.0}\selectfont\bfseries] at (431.00,280.15) {GF7 − GF4, fewer scenes};
-% rq4/chart/row3/note
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=140.00mm, align=flush left, text=grey, font=\fontsize{26}{31.2}\selectfont] at (431.00,267.49) {100 epochs, 25 \% of scenes; exploratory, added later};
-% rq4/chart/row3/ci
-\draw[draw=blue, line width=1.4mm] (631.02,274.15) -- (735.85,274.15);
-% rq4/chart/row3/ci_cap_lo
-\draw[draw=blue, line width=1.4mm] (631.02,277.65) -- (631.02,270.65);
-% rq4/chart/row3/ci_cap_hi
-\draw[draw=blue, line width=1.4mm] (735.85,277.65) -- (735.85,270.65);
-% rq4/chart/row3/point
-\filldraw[fill=blue, draw=white, line width=0.6mm] (683.62,279.32) -- (679.12,271.56) -- (688.12,271.56) -- cycle;
-% rq4/chart/row3/value_bg
-\fill[fill=white] (642.32,291.95) rectangle (724.91,279.49);
-% rq4/chart/row3/value
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=80.99mm, align=flush left, text=blue, font=\fontsize{28}{33.6}\selectfont] at (643.12,291.15) {\textbf{−2.9} [−7.5, +1.7]};
-% rq4/answer_rule
-\draw[draw=rule, line width=0.4mm] (431.00,204.00) -- (816.00,204.00);
-% rq4/answer
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=385.00mm, align=flush left, text=ink, font=\fontsize{33}{39.6}\selectfont] at (431.00,200.00) {No difference can be distinguished from zero, also with long training or fewer training scenes (exploratory, added later): we could not show that images improve the ranking given actions and arm state.};
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=385.00mm, align=flush left, text=blue, font=\fontsize{32}{38.4}\selectfont\bfseries] at (431.00,544.87) {Does vision add value beyond action and proprioception?};
+% rq4/hero0/takeaway
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=385.00mm, align=flush left, text=ink, font=\fontsize{32}{38.4}\selectfont\bfseries] at (431.00,525.37) {Vision predicts failure, but \textbf{\color{wine}fusing it brings no confirmed gain}.};
+% rq4/cards1/card0/box
+\fill[fill=pale, rounded corners=2.5mm] (431.00,505.87) rectangle (620.50,461.87);
+% rq4/cards1/card0/head
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=179.50mm, align=flush left, text=ink, font=\fontsize{30}{36.0}\selectfont\bfseries] at (436.00,502.87) {Signal in vision?};
+% rq4/cards1/card0/verdict
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=21.44mm, align=flush right, text=wine, font=\fontsize{30}{36.0}\selectfont\bfseries] at (594.06,502.87) {Yes};
+% rq4/cards1/card0/text
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=179.50mm, align=flush left, text=ink, font=\fontsize{27}{32.4}\selectfont] at (436.00,489.22) {Vision alone ranks failures at \textbf{66.2} [61.4, 70.7]; a probe spots a lifted object at \textbf{96.4}.};
+% rq4/cards1/card1/box
+\fill[fill=pale, rounded corners=2.5mm] (626.50,505.87) rectangle (816.00,461.87);
+% rq4/cards1/card1/head
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=179.50mm, align=flush left, text=ink, font=\fontsize{30}{36.0}\selectfont\bfseries] at (631.50,502.87) {Used by M7?};
+% rq4/cards1/card1/verdict
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=21.44mm, align=flush right, text=wine, font=\fontsize{30}{36.0}\selectfont\bfseries] at (789.56,502.87) {Yes};
+% rq4/cards1/card1/text
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=179.50mm, align=flush left, text=ink, font=\fontsize{27}{32.4}\selectfont] at (631.50,489.22) {With mismatched frames, M7 falls from \textbf{66.4} to \textbf{54.6}: −11.8 [−16.3, −7.3].};
+% rq4/cards1/card2/box
+\fill[fill=pale, rounded corners=2.5mm] (431.00,455.87) rectangle (620.50,411.87);
+% rq4/cards1/card2/head
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=179.50mm, align=flush left, text=ink, font=\fontsize{30}{36.0}\selectfont\bfseries] at (436.00,452.87) {Better when fused?};
+% rq4/cards1/card2/verdict
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=55.30mm, align=flush right, text=wine, font=\fontsize{30}{36.0}\selectfont\bfseries] at (560.20,452.87) {Not shown};
+% rq4/cards1/card2/text
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=179.50mm, align=flush left, text=ink, font=\fontsize{27}{32.4}\selectfont] at (436.00,439.22) {Fusing vision with the other modalities: \textbf{−3.1} [−7.7, +1.3] at mid-episode.};
+% rq4/cards1/card3/box
+\fill[fill=pale, rounded corners=2.5mm] (626.50,455.87) rectangle (816.00,411.87);
+% rq4/cards1/card3/head
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=179.50mm, align=flush left, text=ink, font=\fontsize{30}{36.0}\selectfont\bfseries] at (631.50,452.87) {Why not?};
+% rq4/cards1/card3/verdict
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=92.92mm, align=flush right, text=wine, font=\fontsize{30}{36.0}\selectfont\bfseries] at (718.08,452.87) {Likely redundancy};
+% rq4/cards1/card3/text
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=179.50mm, align=flush left, text=ink, font=\fontsize{27}{32.4}\selectfont] at (631.50,439.22) {Proprioception, task and time spot the lift at \textbf{95.7}; vision adds only +1.0.};
+% rq4/diff_rows2/threshold_band
+\fill[fill=pale] (632.19,391.87) rectangle (700.07,297.51);
+% rq4/diff_rows2/grid_-10
+\draw[draw=rule, line width=0.3mm] (553.00,391.87) -- (553.00,297.51);
+% rq4/diff_rows2/tick_-10
+\draw[draw=ink, line width=0.5mm] (553.00,297.51) -- (553.00,294.51);
+% rq4/diff_rows2/ticklabel_-10
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=40.00mm, align=flush center, text=ink, font=\fontsize{26}{31.2}\selectfont] at (533.00,293.01) {−10};
+% rq4/diff_rows2/grid_-5
+\draw[draw=rule, line width=0.3mm] (609.56,391.87) -- (609.56,297.51);
+% rq4/diff_rows2/tick_-5
+\draw[draw=ink, line width=0.5mm] (609.56,297.51) -- (609.56,294.51);
+% rq4/diff_rows2/ticklabel_-5
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=40.00mm, align=flush center, text=ink, font=\fontsize{26}{31.2}\selectfont] at (589.56,293.01) {−5};
+% rq4/diff_rows2/grid_0
+\draw[draw=rule, line width=0.3mm] (666.12,391.87) -- (666.12,297.51);
+% rq4/diff_rows2/tick_0
+\draw[draw=ink, line width=0.5mm] (666.12,297.51) -- (666.12,294.51);
+% rq4/diff_rows2/ticklabel_0
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=40.00mm, align=flush center, text=ink, font=\fontsize{26}{31.2}\selectfont] at (646.12,293.01) {0};
+% rq4/diff_rows2/grid_5
+\draw[draw=rule, line width=0.3mm] (722.69,391.87) -- (722.69,297.51);
+% rq4/diff_rows2/tick_5
+\draw[draw=ink, line width=0.5mm] (722.69,297.51) -- (722.69,294.51);
+% rq4/diff_rows2/ticklabel_5
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=40.00mm, align=flush center, text=ink, font=\fontsize{26}{31.2}\selectfont] at (702.69,293.01) {+5};
+% rq4/diff_rows2/axis
+\draw[draw=ink, line width=0.5mm] (553.00,297.51) -- (734.00,297.51);
+% rq4/diff_rows2/ref_line
+\draw[draw=grey, line width=0.7mm, dashed, dash pattern=on 3mm off 2mm] (666.12,393.87) -- (666.12,297.51);
+% rq4/diff_rows2/hint_left
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=110.00mm, align=flush right, text=grey, font=\fontsize{26}{31.2}\selectfont] at (553.12,403.87) {$\leftarrow$ lower};
+% rq4/diff_rows2/hint_right
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=110.00mm, align=flush left, text=grey, font=\fontsize{26}{31.2}\selectfont] at (669.12,403.87) {higher with vision $\rightarrow$};
+% rq4/diff_rows2/axis_title
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=385.00mm, align=flush center, text=ink, font=\fontsize{26}{31.2}\selectfont] at (431.00,280.51) {With minus without vision, AUROC ×100, same scene; shaded: within 3 points};
+% rq4/diff_rows2/note
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=385.00mm, align=flush center, text=grey, font=\fontsize{26}{31.2}\selectfont] at (431.00,269.54) {M7 concatenates modalities; in GF7, action and proprioception gate the visual features.};
+% rq4/diff_rows2/row0/label
+\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=120.00mm, align=flush left, text=ink, font=\fontsize{28}{33.6}\selectfont] at (431.00,382.44) {M7 − M4, early};
+% rq4/diff_rows2/row0/ci
+\draw[draw=wine, line width=1.4mm] (605.04,382.44) -- (689.88,382.44);
+% rq4/diff_rows2/row0/ci_cap_lo
+\draw[draw=wine, line width=1.4mm] (605.04,385.44) -- (605.04,379.44);
+% rq4/diff_rows2/row0/ci_cap_hi
+\draw[draw=wine, line width=1.4mm] (689.88,385.44) -- (689.88,379.44);
+% rq4/diff_rows2/row0/point
+\filldraw[fill=wine, draw=white, line width=0.6mm] (646.89,382.44) circle (4.25);
+% rq4/diff_rows2/row0/value
+\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=79.00mm, align=flush right, text=wine, font=\fontsize{27}{32.4}\selectfont] at (736.00,382.44) {\textbf{−1.7} [−5.4, +2.1]};
+% rq4/diff_rows2/row1/label
+\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=120.00mm, align=flush left, text=ink, font=\fontsize{28}{33.6}\selectfont] at (431.00,363.56) {M7 − M4, mid-episode};
+% rq4/diff_rows2/row1/ci
+\draw[draw=wine, line width=1.4mm] (579.02,363.56) -- (680.83,363.56);
+% rq4/diff_rows2/row1/ci_cap_lo
+\draw[draw=wine, line width=1.4mm] (579.02,366.56) -- (579.02,360.56);
+% rq4/diff_rows2/row1/ci_cap_hi
+\draw[draw=wine, line width=1.4mm] (680.83,366.56) -- (680.83,360.56);
+% rq4/diff_rows2/row1/point
+\filldraw[fill=wine, draw=white, line width=0.6mm] (631.06,363.56) circle (4.25);
+% rq4/diff_rows2/row1/value
+\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=79.00mm, align=flush right, text=wine, font=\fontsize{27}{32.4}\selectfont] at (736.00,363.56) {\textbf{−3.1} [−7.7, +1.3]};
+% rq4/diff_rows2/row2/label
+\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=120.00mm, align=flush left, text=ink, font=\fontsize{28}{33.6}\selectfont] at (431.00,344.69) {GF7 − GF4, mid-episode};
+% rq4/diff_rows2/row2/ci
+\draw[draw=blue, line width=1.4mm] (583.54,344.69) -- (672.91,344.69);
+% rq4/diff_rows2/row2/ci_cap_lo
+\draw[draw=blue, line width=1.4mm] (583.54,347.69) -- (583.54,341.69);
+% rq4/diff_rows2/row2/ci_cap_hi
+\draw[draw=blue, line width=1.4mm] (672.91,347.69) -- (672.91,341.69);
+% rq4/diff_rows2/row2/point
+\filldraw[fill=blue, draw=white, line width=0.6mm] (628.79,349.79) -- (623.69,344.69) -- (628.79,339.59) -- (633.89,344.69) -- cycle;
+% rq4/diff_rows2/row2/value
+\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=79.00mm, align=flush right, text=blue, font=\fontsize{27}{32.4}\selectfont] at (736.00,344.69) {\textbf{−3.3} [−7.3, +0.6]};
+% rq4/diff_rows2/row3/label
+\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=120.00mm, align=flush left, text=ink, font=\fontsize{28}{33.6}\selectfont] at (431.00,325.82) {GF7 − GF4, 100 epochs};
+% rq4/diff_rows2/row3/ci
+\draw[draw=blue, line width=1.4mm] (589.20,325.82) -- (677.44,325.82);
+% rq4/diff_rows2/row3/ci_cap_lo
+\draw[draw=blue, line width=1.4mm] (589.20,328.82) -- (589.20,322.82);
+% rq4/diff_rows2/row3/ci_cap_hi
+\draw[draw=blue, line width=1.4mm] (677.44,328.82) -- (677.44,322.82);
+% rq4/diff_rows2/row3/point
+\filldraw[fill=blue, draw=white, line width=0.6mm] (634.45,330.92) -- (629.35,325.82) -- (634.45,320.72) -- (639.55,325.82) -- cycle;
+% rq4/diff_rows2/row3/value
+\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=79.00mm, align=flush right, text=blue, font=\fontsize{27}{32.4}\selectfont] at (736.00,325.82) {\textbf{−2.8} [−6.8, +1.0]};
+% rq4/diff_rows2/row4/label
+\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=120.00mm, align=flush left, text=ink, font=\fontsize{28}{33.6}\selectfont] at (431.00,306.94) {GF7 − GF4, 25\% data};
+% rq4/diff_rows2/row4/ci
+\draw[draw=blue, line width=1.4mm] (581.28,306.94) -- (685.36,306.94);
+% rq4/diff_rows2/row4/ci_cap_lo
+\draw[draw=blue, line width=1.4mm] (581.28,309.94) -- (581.28,303.94);
+% rq4/diff_rows2/row4/ci_cap_hi
+\draw[draw=blue, line width=1.4mm] (685.36,309.94) -- (685.36,303.94);
+% rq4/diff_rows2/row4/point
+\filldraw[fill=blue, draw=white, line width=0.6mm] (633.32,312.04) -- (628.22,306.94) -- (633.32,301.84) -- (638.42,306.94) -- cycle;
+% rq4/diff_rows2/row4/value
+\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=79.00mm, align=flush right, text=blue, font=\fontsize{27}{32.4}\selectfont] at (736.00,306.94) {\textbf{−2.9} [−7.5, +1.7]};
+% rq4/bullets3/dot0
+\filldraw[fill=wine, draw=white, line width=0.6mm] (432.38,243.33) rectangle (435.62,246.57);
+% rq4/bullets3/item0
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=376.00mm, align=flush left, text=ink, font=\fontsize{29}{34.8}\selectfont] at (440.00,250.58) {\textbf{\color{wine}Two ways of fusing, no confirmed gain.} Every estimate is negative and every interval ends below 3 points, our practical threshold. All include zero, so they do not show harm; the last four share the same pairs.};
+% rq4/bullets3/dot1
+\filldraw[fill=wine, draw=white, line width=0.6mm] (432.38,204.14) rectangle (435.62,207.38);
+% rq4/bullets3/item1
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=376.00mm, align=flush left, text=ink, font=\fontsize{29}{34.8}\selectfont] at (440.00,211.38) {\textbf{\color{wine}More data lifts both alike.} From 25\% to 100\% of the training scenes, GF4 and GF7 both gain +7.2; their difference changes by +0.0 [−4.8, +4.9].};
+% rq4/bullets3/dot2
+\filldraw[fill=wine, draw=white, line width=0.6mm] (432.38,177.18) rectangle (435.62,180.42);
+% rq4/bullets3/item2
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=376.00mm, align=flush left, text=ink, font=\fontsize{29}{34.8}\selectfont] at (440.00,184.42) {\textbf{\color{wine}Redundant rather than complementary?} The best fit, not tested causally: logistic regression scores 73.6 (vision), 75.7 (action + proprioception), 76.1 (all).};
+% rq4/bullets3/dot3
+\filldraw[fill=wine, draw=white, line width=0.6mm] (432.38,150.22) rectangle (435.62,153.46);
+% rq4/bullets3/item3
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=376.00mm, align=flush left, text=ink, font=\fontsize{29}{34.8}\selectfont] at (440.00,157.46) {\textbf{\color{wine}No stable gain on a second policy.} $\pi_{0.5}$, M7 − M4: +3.6 [−4.8, +12.0] early, −11.0 [−19.2, −2.3] at mid-episode (127 pairs).};
 % ===================================================== conclusion
 % conclusion/band
-\fill[fill=yellow, rounded corners=3mm] (25.00,119.00) rectangle (816.00,51.00);
+\fill[fill=yellow, rounded corners=3mm] (25.00,126.00) rectangle (816.00,64.00);
 % conclusion/sentence
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=761.00mm, align=flush left, text=ink, font=\fontsize{36}{43.2}\selectfont\bfseries] at (40.00,113.00) {Much of a failure detector's score can come from knowing the task and the starting scene; fix both, compare with simple motion rules, and test camera images against the same model without them.};
-% conclusion/limit
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=761.00mm, align=flush left, text=ink, font=\fontsize{30}{36.0}\selectfont] at (40.00,79.63) {Limits: simulation only; one policy (SmolVLA) in 02–04, $\pi_{0.5}$ for M7 − M4 in the report; training checks only for 100 epochs, one gate model, 25–100 \% of the scenes; runs re-used after earlier results were seen, not an independent validation; image comparisons exploratory.};
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=771.00mm, align=flush left, text=ink, font=\fontsize{34}{40.8}\selectfont\bfseries] at (35.00,121.00) {Task difficulty, starting scene and arm motion all lift a failure detector's score. A new modality must add complementary information, not only carry a signal of its own.};
+% conclusion/check0
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=247.67mm, align=flush left, text=ink, font=\fontsize{29}{34.8}\selectfont] at (35.00,89.32) {\textbf{\color{wine}Fix the setting.} Compare runs of the same task and starting scene at the same step.};
+% conclusion/check1
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=247.67mm, align=flush left, text=ink, font=\fontsize{29}{34.8}\selectfont] at (296.67,89.32) {\textbf{\color{wine}Beat a simple rule.} Report a motion rule and motion-matched pairs next to every detector.};
+% conclusion/check2
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=247.67mm, align=flush left, text=ink, font=\fontsize{29}{34.8}\selectfont] at (558.33,89.32) {\textbf{\color{wine}Test complementarity.} Compare the multimodal model with the same model without the new modality.};
 % ===================================================== footer
+% footer/limit
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=791.00mm, align=flush left, text=ink, font=\fontsize{26}{31.2}\selectfont] at (25.00,61.00) {Limits: simulation only; 02–04 rest on one policy (SmolVLA), with few usable pairs for $\pi_{0.5}$. Motion analysis post hoc; vision comparisons exploratory on re-used runs; gated fusion and training checks added after earlier results, with label-permutation controls that were partly unstable. An interval that includes zero does not prove that there is no effect.};
 % footer/footer
-\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=791.00mm, align=flush center, text=grey, font=\fontsize{26}{31.2}\selectfont] at (25.00,45.00) {Code, result tables and the full report: github.com/gclinian/actprobe-revisited   ·   Run with AI research agents under the authors' direction.};
+\node[anchor=north west, inner sep=0pt, outer sep=0pt, text width=791.00mm, align=flush center, text=grey, font=\fontsize{26}{31.2}\selectfont] at (25.00,37.57) {Code, result tables and the full report: github.com/gclinian/actprobe-revisited   ·   Run with AI research agents under the authors' direction.};
 \end{tikzpicture}
 \end{document}

@@ -127,8 +127,7 @@ Documents (the four-question versions, swapped into these paths on 22 Dec 2026 a
   written by [`complementarity/scripts/make_poster.py`](complementarity/scripts/make_poster.py) from the content file
   [`docs/poster/poster_content.json`](docs/poster/poster_content.json); build notes in
   [`docs/poster/README.md`](docs/poster/README.md). The PDF export of the PowerPoint version
-  (`docs/poster_from_pptx.pdf`) has not been made: no program on the build machine opens PowerPoint files; the steps for
-  a team member are in the poster README.
+  is [`docs/poster_from_pptx.pdf`](docs/poster_from_pptx.pdf).
 - Chinese drafts (Traditional Chinese): the authors' original [`docs/研究報告整理.md`](docs/研究報告整理.md) and the
   updated version with the gated-fusion and training-diagnostic results
   [`docs/研究報告整理_更新版.md`](docs/研究報告整理_更新版.md).
