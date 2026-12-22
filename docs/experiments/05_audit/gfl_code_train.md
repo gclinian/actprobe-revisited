@@ -145,3 +145,92 @@
 ## 8. 判定
 
 未通過：3 項重大（都是測試缺口，現有程式經我重算確認正確）。補上第 7 節的三個測試、重跑 `--synthetic` 與 `--real` 產生新的 `unit_tests.json` 之後，再做一次查核，通過了才開始正式訓練。本次查核沒有計算任何 test 指標，也沒有更動 producer 的檔案。
+
+## 第 2 輪（2026-12-22 14:57，台北時間）
+
+- 查核者：gflexamtrain（同一位獨立查核者；沒有改 producer 的檔案）
+- 對象：commit `37c4a42`（改了 `gf_learning.py`、`gf_learning_tests.py`、`gf_learning_driver.sh`；`gfl.py` 沒有改，`code_sha` 仍是 `00f050b3…`）。server 鏡像在 `1fe847d`，四個檔案的 sha256 與 repo 相同，也與 `unit_tests.json` 記錄的 `code_sha`、`runner_sha` `60c8fdde…`、`tests_sha` `b8e7c1a0…` 相同。
+- 做法：14:47 跑 `gpu_status.sh`，它推薦 server B 的 index 1（RTX 3090）；依規則 6 改用最空的 RTX 4090，也就是 server D index 0（被排除的那張卡沒用）。所有工作在 server D 的 tmux 裡跑，scratch 只在 `$COMP_WORK/audit_tmp/gflexamtrain/r2/`。本輪沒有讀 test 分數，也沒有計算任何 test 指標。
+
+### 結論
+
+**通過（pass）：0 項重大、0 項次要、3 項細節。**
+
+第 1 輪的 3 項重大、3 項次要都已修正，修正我逐一核對過。之前存活的變異現在全部被抓到。我另外加了 7 個針對這次修正的新變異，也全部被抓到。我重算的結果與第 1 輪相同，同機回歸換兩個新格子，也逐位元相同。修正沒有帶進新的錯誤。可以開始正式訓練。
+
+### R2.1 逐項核對第 1 輪的問題
+
+| 第 1 輪問題 | 修正內容（我讀過的程式） | 我的核對 | 判定 |
+|---|---|---|---|
+| 重大 1：測試 1 沒有 GF6 | `t1s`、`t1_real` 改跑 `("GF7", "GF4", "GF6")`；real 模式記錄 `slot_group` | `unit_tests.json`：GF6 的 `slot_group` 是 `M6`；25 輪時 `fit_gf` 第 12 輪停、A10 第 2 輪、sha1 `bb89277b…` 相同，而且等於 `gf25_v1` 的檔案；5 輪也相同。變異 M13 被 1s 與 1 抓到 | 已修正 |
+| 重大 2：置換訓練裡的 validation 配對 | 新測試 3f：fold 0 的兩個短 GF4 置換訓練（perm0 25 % 子集 1 seed 0；perm2 100 % seed 1），檢查 `n_val_pairs`、hist 第 4 欄等於 `val_pairs(置換標籤)`，且不等於真實標籤的配對數；最後一輪的 validation AUROC 等於回傳權重在置換配對上的值 | 結果：288、266 對（真實標籤 121 對），AUROC 逐位元相同。只用 validation episode。變異 M10 被 3f 抓到 | 已修正 |
+| 重大 3：runner 的 `Ctx.for_job` | 新測試 2r：2,460 個正式工作都經過同一個 `GR.Ctx`，和直接呼叫的 split、子集列與場景、列數、`y_fit_sha`、有限列、四種 part 代碼、`subset_seed`、`perm_rep` 比較；同一 (fold, 比例, 子集) 在所有訓練 seed 與組別下只有一個子集 | 結果：錯 0 / 2,460，300 組標籤，50 個子集。part 是測試裡自己算的，不是呼叫 `part_array`。變異 M08、M12a 被 2r 抓到；新變異 M21–M23 也被 2r 抓到 | 已修正 |
+| 次要 1：一致性檢查沒有測試 | 新測試 6u：用手做的 meta，四個鍵各自不同或缺少時判為不一致，空清單不一致，commit 不同時仍一致；另外檢查 `UNIFORM_KEYS` 剛好是這四個 | 變異 M15 被 6u 抓到 | 已修正 |
+| 次要 2：DONE 只看單一批次 | driver 改用整個 run 的 `--status`，要求 `BATCH <B>` 完整且一致，**而且** `STATUS ... uniform=yes`；DONE 檔多記一行 `uniform_all_batches` | `cmd_status` 的 `STATUS` 行，是用全部批次中已完成 fit 的 meta 算一致性（第 717–718 行）。我把 driver 的判斷原樣抄出來，用三份假的 status 文字測過：全部一致時寫 DONE；K2 自己一致但跨批次 `uniform=no` 時拒絕；239/240 時拒絕。shell 腳本沒有自動測試（見細節 2） | 已修正 |
+| 次要 3：worker 可繞過開跑門檻 | 正式 run 的每次開跑都呼叫 `check_formal_gates`，包含 `--worker-id`；另外要求 `tests_sha` 等於目前檔案、兩種模式都用同一個 `tests_sha` 並且全部通過、real 模式的裝置是 cuda | 新測試 6g 用 stub 走 `cmd_train --worker-id`：正常的檔案會走到 worker；10 種損壞的檔案，直接呼叫門檻與走 worker 兩條路都被擋下。新變異 M18（worker 不檢查）、M19（不比 `tests_sha`）、M20（不查 cuda）、M24（不查各模式）全部被 6g 抓到 | 已修正 |
+| 細節 1：沒有工作的 worker summary 檔名是空的 | 改用要求的批次或試跑階段命名 | 新試跑目錄只有 `worker_summary_short_w0.json`、`worker_summary_full_w0.json` | 已修正 |
+
+### R2.2 變異測試（第 2 輪，全部重跑）
+
+做法和第 1 輪相同：用 scratch 複製的 `gfl.py`、`gf_learning.py` 與 `37c4a42` 的測試檔，一次只改一處。由我自己的呼叫程式逐項執行 producer 的 16 項測試（8 項 synthetic、8 項 real；RTX 4090，cuda）。沒有改動的基準版本 16 項全部通過。
+
+| 變異 | 抓到的測試 | 結果 |
+|---|---|---|
+| M01 保留早停 | 1s、4u、1、1u | 抓到 |
+| M02a A10 用最後一輪 | 1s、1 | 抓到 |
+| M02b A10 用停止那一輪 | 1s、4、1 | 抓到 |
+| M03 A100 同值取最晚 | 4 | 抓到 |
+| M04 ARANK 取 AUROC 最低 | 4 | 抓到 |
+| M05 更新檢查在 51、101、… | 4、4u、1u | 抓到 |
+| M06 25 % 時統計量用全部 train | 2 | 抓到 |
+| M07 子集從 train 加 val 場景中抽 | 1u、2、2r、3f、5 | 抓到 |
+| **M08 子集隨訓練 seed 改變（`Ctx`）** | 2r | **抓到（第 1 輪存活）** |
+| M09 train 與 val 一起置換 | 5 | 抓到 |
+| **M10 置換訓練的配對用真實標籤** | 3f | **抓到（第 1 輪存活）** |
+| M11 候選權重存參照 | 1s、1 | 抓到 |
+| **M12a 25 % 用全部 train（`Ctx`）** | 2r | **抓到（第 1 輪存活）** |
+| M12b 未用列不設 NaN | 1u、2、2r、3f、5 | 抓到 |
+| **M13 GF6 用 GF7 的欄位** | 1s、1 | **抓到（第 1 輪存活）** |
+| M14 紀錄途中抽亂數 | 1 | 抓到 |
+| **M15 一致性不看 GPU 型號** | 6u | **抓到（第 1 輪存活）** |
+| M16 續跑不檢查 `code_sha` | 6s、6r | 抓到 |
+| M17 更新檢查早一次 | 4u | 抓到 |
+| M18（新）worker 跳過開跑門檻 | 6g | 抓到 |
+| M19（新）門檻不比 `tests_sha` | 6g | 抓到 |
+| M20（新）門檻不查 real 模式是 cuda | 6g | 抓到 |
+| M21（新）`Ctx.labels` 快取鍵沒有 seed | 2r | 抓到 |
+| M22（新）`Ctx.part` 不看子集 | 2r | 抓到 |
+| M23（新）`Ctx.labels` 用完整 split | 2r | 抓到 |
+| M24（新）門檻不查各模式的通過與 `tests_sha` | 6g | 抓到 |
+
+結果：24 個變異（另有 M02、M12 各兩種寫法，共 26 個）全部被抓到，沒有存活。
+
+### R2.3 重算（`gfl.py` 沒有改，重新跑一次確認）
+
+- 試跑目錄已經從空目錄重跑過。我用第 1 輪自己的程式重算新的試跑檔案：兩個 100 輪 fit（GF7 100 %；GF4 25 % 子集 1）的四種候選、part、`subset_sha`、`y_fit_sha`、`n_val_pairs`（121）、ucheck、hist 的更新次數、`overfit_sign`，以及存檔候選權重的 sha1 與 validation AUROC，全部和第 1 輪相同。只有一處不同：我在 CPU 上自己算的 validation BCE，與 hist 差 4.2e-8（這次在 server D 的 CPU 上算，第 1 輪在 server B，CPU 不同造成）。AUROC 仍然逐位元相同。
+- 子集 50 / 50、`splits.csv` 500 列、標籤 300 / 300、工作清單（540 / 240 / 720 / 960，沒有重複，批次之間不重疊）、真實標籤的 validation 配對（121、157、111、124、144）：全部和第 1 輪相同。`splits.csv`、`plan.json`、`timing.json` 與第 1 輪的檔案逐位元相同；`precheck.json` 只有時間、commit 與秒數不同。
+- 2,460 個正式工作經過 `Ctx.for_job`：0 個不符。兩個置換短訓練（perm0 25 % fold 1 seed 2；perm2 100 % fold 3 seed 0）：`n_val_pairs` 224、256，等於我依置換標籤自己建的配對數（真實標籤 157、124）；validation AUROC 與 hist 逐位元相同。
+
+### R2.4 同機回歸（RTX 4090，server D index 0；換兩個新格子）
+
+| 格子 | `gf25_v1` | 本次 A10 | 權重 sha1 | 歷史前段 | val loss、初始 sha1、`y_fit_sha` | 逐次分數陣列位元組 sha1 |
+|---|---|---|---|---|---|---|
+| GF7 fold 3 seed 2 `lr0.0003_wd0.0001` | 最佳第 1 輪，共 11 輪 | 第 1 輪，第 11 輪停 | `3ce161b3…` 相同 | 11 輪逐位元相同 | 相同 | 相同 |
+| GF6 fold 1 seed 0 `lr0.0003_wd0.01` | 最佳第 2 輪，共 12 輪 | 第 2 輪，第 12 輪停 | `3232c9fc…` 相同 | 12 輪逐位元相同 | 相同 | 相同 |
+
+### R2.5 洩漏、規則與隱私
+
+- 新測試 3f 只用 validation 配對的 episode；2r、6u、6g 不訓練模型。runner、driver 與新的試跑 log 都沒有任何 test 量（log 裡搜尋 test、auroc，0 個檔案）。
+- `6e9746a` 之後被修改的既有檔案仍然只有 `PLAN_GF_LEARNING.md` 與 `STATUS.md`（協調者的檔案）。`37c4a42` 只改了本工作新增的三個檔案。
+- 四個檔案：私有 pattern 檔 0 筆；沒有主機名、絕對路徑、使用者名稱、e-mail 或 GPU UUID（6u 裡的 GPU 型號名稱可以出現）。
+- 正式 run 目錄只有 `plan.json`，正式訓練還沒有開始。
+
+### R2.6 細節（不影響結果）
+
+1. `code_dirty()`（`gf_learning.py` 第 131–133 行）只檢查 `gfl.py` 與 `gf_learning.py`，不檢查 `gf_learning_tests.py`。如果在鏡像裡用沒有提交的測試檔跑出 `unit_tests.json`，門檻仍會通過，因為它只比較 `tests_sha` 與目前的檔案。這不會改變 fit 的結果。目前的 `tests_sha` 等於已提交的檔案。
+2. driver 的 DONE 判斷（shell）沒有自動測試。我用假的 status 文字測過，三種情況都正確（R2.1）。
+3. commit `37c4a42` 的訊息裡，結尾的署名區塊出現了兩次。只影響外觀。
+
+### R2.7 判定
+
+**通過**：重大問題 0 項，第 1 輪的問題都已關閉。可以依計畫第 6 節開始正式訓練（driver 會先跑 precheck；開跑門檻要求目前的 `unit_tests.json`）。本輪沒有計算任何 test 指標，也沒有更動 producer 的檔案。
