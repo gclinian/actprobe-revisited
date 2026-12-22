@@ -169,7 +169,7 @@ def main():
         print(f"tracked but deleted in the working tree, left out: {f}")
     if (dangling or empty) and not a.force:
         for rel, t in sorted(set(dangling)):
-            print(f"missing in the repository: {rel} -> {t}", file=sys.stderr)
+            print(f"missing (not tracked, or deleted in the working tree): {rel} -> {t}", file=sys.stderr)
         for r in empty:
             print(f"entry of the fixed list matched nothing: {r}", file=sys.stderr)
         print("no zip written; fix the above or pass --force", file=sys.stderr)
@@ -231,7 +231,7 @@ def main():
           f"bundle: {len(unresolved)}; links to paths that do not exist in the repository: {len(set(dangling))}; "
           f"entries of the fixed list that matched nothing: {len(empty)}")
     for rel, t in sorted(set(dangling)):
-        print(f"  missing in the repository: {rel} -> {t}")
+        print(f"  missing (not tracked, or deleted in the working tree): {rel} -> {t}")
     for r in empty:
         print(f"  matched nothing: {r}")
     return 1 if (dangling or empty) else 0
