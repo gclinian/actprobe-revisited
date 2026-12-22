@@ -15,7 +15,8 @@ Sources (read only; every one is tracked in the repository):
     audit/results/audit_CV/bootstrap.csv           ActProbe - lookup table, ensemble, intervals (seen settings)
     audit/results/review_tables/T1_means.csv       ActProbe - STAC-Single over the nine published cells
     audit/results/final_1223_v3/safe/run_info.json number of SAFE rollouts
-    audit/results/final_1223_v3/main_table.csv     number of SAFE splits (rows S-SEEN-POOL-S0..S2)
+    audit/results/final_1223_v3/main_table.csv     number of SAFE splits (rows S-SEEN-POOL-S0..S2), resamples of the
+                                                   SmolVLA scene bootstrap (column interval)
     audit/results/perturb/S0_status.csv, S1_rerun_floor.csv, S2_same_noise.csv   displaced-object reruns
     audit/results/method/eval/means.csv            LEVELS (stack_shrunk) - ActProbe
     complementarity/results/02_rq2/decision.json   practical threshold delta of phase 1
@@ -262,10 +263,19 @@ def entries() -> list:
     assert len(nse) == 1
     add("QA-RQ1-N-SEEDS", "count", f"training seeds averaged for ActProbe in the five-setting table [{F['CV']}: column "
         f"n_seeds, equal on all full rows = {min(nse)}; {ST_DESC}]", v=min(nse))
-    nb = {r["ep_n"] for r in boot} | {r["task_n"] for r in boot}
+    # Resamples of the SmolVLA scene bootstrap: the interval column of the v3 main table, rows whose interval resamples
+    # whole scenes within task (the replicated-scene study, the displaced-object reruns and the scene decomposition
+    # state the same 2000 in audit/results/rep/summary.md, perturb/summary.md and rep_decomp/summary.md).
+    nb = set()
+    for r in rd("MAIN"):
+        m = re.search(r"([0-9][0-9,]*) resamples", r["interval"])
+        if m and "scenes resampled within task" in r["interval"]:
+            nb.add(int(m.group(1).replace(",", "")))
     assert len(nb) == 1
-    add("QA-N-BOOT", "count", f"bootstrap resamples per interval [{F['BOOT']}: columns ep_n, task_n, equal on all rows = "
-        f"{min(nb)}; the same number is used by every interval of this file; {ST_DESC}]", v=min(nb))
+    add("QA-N-BOOT", "count", f"bootstrap resamples of the SmolVLA scene bootstrap [{F['MAIN']}: column interval, all "
+        f"rows that resample whole scenes within task = {min(nb)} resamples; the same number is stated in "
+        f"audit/results/rep/summary.md, audit/results/perturb/summary.md, audit/results/rep_decomp/summary.md; "
+        f"{ST_DESC}]", v=min(nb))
     add("QA-RQ1-N-SEEN", "count", f"seen settings of the cross-validated audit [{F['CV']}: benchmarks; {ST_DESC}]",
         v=len(SETTINGS))
     t1 = rd("T1M")
@@ -605,7 +615,10 @@ def independent() -> dict:
     put("QA-RQ1-LOOKUP-NWITHIN", v=cnt(len(ag) - 1))
     put("QA-RQ1-N-FOLDS", v=cnt(max(int(r["fold"].split("_")[1]) for r in table("FOLD") if r["fold"].startswith("seen")) + 1))
     put("QA-RQ1-N-SEEDS", v=cnt(sum(1 for c in ("seed0", "seed1", "seed2", "seed3") if c in cv[0] and cv[0][c] != "")))
-    put("QA-N-BOOT", v=cnt(boot[0]["ep_n"]))
+    nbc = [int(x.split(" resamples")[0].split()[-1].replace(",", "")) for x in
+           (r["interval"] for r in table("MAIN") if r) if "scenes resampled within task" in x]
+    assert nbc and min(nbc) == max(nbc)
+    put("QA-N-BOOT", v=cnt(nbc[0]))
     put("QA-RQ1-N-SEEN", v=cnt(len({r["benchmark"] for r in cv})))
     t1 = [r for r in table("T1M") if r]
     for i, grp, met in (("QA-RQ1-NINE-POOL", "nine (original table: all but pi0.5-L unseen)", "PAPER"),
