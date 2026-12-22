@@ -494,7 +494,7 @@ A-D10 -3.3 [-7.3, 0.6]、A-D100 -2.8 [-6.8, 1.0]、B-D25 -2.9 [-7.5, 1.7] 的讀
 | [`gfl_final_numbers.md`](05_audit/gfl_final_numbers.md) | 新結果寫進報告、海報、結果文件與繁中整理稿更新版之後：數字與編譯 | 第一輪未通過（2 個 major：附錄一句關於大檔的敘述已不成立；本檔一句仍說 `tables_zh.md` 寫錯）；已修正 |
 | [`gfl_final_text.md`](05_audit/gfl_final_text.md) | 同上：判讀、用語與四份文件之間的一致性 | 第一輪未通過（1 個 major：A-DD、B-DD 有幾處沒有與兩組各自的變化並列）；已修正 |
 | [`gfl_final_round2.md`](05_audit/gfl_final_round2.md) | 上面兩份查核的第二輪 | 通過（0 major，2 minor） |
-| [`gfl_swap.md`](05_audit/gfl_swap.md) | 草稿換到交付路徑之後的獨立檢查 | 換稿本身正確；第一輪另找到 1 個 major（報告摘要與第 7 節的 A-DD、B-DD 旁沒有「對照不穩定」的註記），已補上並重建。第二輪確認第一輪的問題都已解決，另找到 1 個 major（`summary_zh.md` 三處讀法旁沒有「對照不穩定」），已補上；第三輪見該檔最後一節 |
+| [`gfl_swap.md`](05_audit/gfl_swap.md) | 草稿換到交付路徑之後的獨立檢查 | 換稿本身正確；第一輪另找到 1 個 major（報告摘要與第 7 節的 A-DD、B-DD 旁沒有「對照不穩定」的註記），已補上並重建。第二輪確認第一輪的問題都已解決，另找到 1 個 major（`summary_zh.md` 三處讀法旁沒有「對照不穩定」），已補上（`210862d`）。第三輪（`346c93f`）確認已補好，另找到同一類的 1 個 major（`14_gf_learning/README.md` 一句 A-OWN4 的讀法旁缺註記），已補上 |
 | [`rq4_report_text.md`](05_audit/rq4_report_text.md)、[`rq4_report_numbers.md`](05_audit/rq4_report_numbers.md) | 四題改寫的英文報告草稿（新實驗結果寫入之前） | 文字第一輪未通過（1 個 major），修正後通過；數字與編譯兩輪都通過 |
 | [`rq4_poster.md`](05_audit/rq4_poster.md)、[`rq4_poster_pptx.md`](05_audit/rq4_poster_pptx.md) | A0 海報的 LaTeX 版與 PowerPoint 版（PowerPoint 版只有結構檢查，沒有實際開啟） | LaTeX 版第一輪未通過（3 個 major），修正後通過；PowerPoint 版兩輪都通過 |
 

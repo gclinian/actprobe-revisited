@@ -164,7 +164,7 @@
 1. 在 `\input{qb_numbers}` 之後加 `\input{gfl_numbers}`。
 2. Sec. 6.1 設計段：選模規則由三種改為四種（加上 U700），寫出 A-DD、B-DD、置換第 0 組決定對照、只有 8 項比較有讀法；其餘設計事實不變。
 3. `%%% GL-RESULTS-BEGIN/END` 之間：換成圖 4（訓練輪次）、圖 5（資料量）與結果段（8 項的對照都成立、讀法都是 cannot be distinguished from zero；A-DD 與 A-D10、A-D100、A-OWN7、A-OWN4 並列，說明 A-DD 的點估計只來自 GF4 自己的變化、不是影像模型進步；B-DD 與 B-D25、B-D100、兩組在 25% 與 100% 的水準及各自的變化並列；7 項的「control unstable」註記；過度擬合跡象的比例；限制；指向附錄 O）。占位句已刪。
-4. 摘要最後一句、Sec. 7 的 RQ4 答案（新增一句）與 Limitations（一個子句）：各用一個子句寫兩個實驗的結果（A-DD、B-DD 無法與 0 區分，限於測過的設定）。AI 協助說明原本沒有提到這兩個實驗，沒有改。
+4. 摘要最後一句、Sec. 7 的 RQ4 答案（新增一句）與 Limitations（一個子句）：各用一個子句寫兩個實驗的結果（A-DD、B-DD 無法與 0 區分，限於測過的設定；`f80b592` 在摘要與 Sec. 7 這兩處補上 control unstable across permutation sets 的註記）。AI 協助說明原本沒有提到這兩個實驗，沒有改。
 5. `tab:status`：原本合在一列的 gated fusion 與兩個訓練實驗拆成兩列；新列寫明地位與結果。`tab:notjudged` 沒有新增列（8 項都已判讀）。
 6. `tab:timeline`：新增 22 Dec 14:58 / 17:01（2,460 次訓練開始 / 結束）與 17:12（評估執行一次）兩列；13:46 計畫列原本就有。
 7. 附錄總覽段：加一個子句指向附錄 O。

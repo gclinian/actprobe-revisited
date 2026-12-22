@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Submission bundle: one zip with the report, the poster and what is needed to rebuild them.
 
-    python3 complementarity/tools/make_bundle.py [--out DIR] [--name NAME] [--allow-dirty]
+    python3 complementarity/tools/make_bundle.py [--out DIR] [--name NAME] [--allow-dirty] [--force]
 
 Writes DIR/NAME.zip (default DIR: complementarity/local/bundle, which is not tracked; default NAME:
 actprobe_submission) and prints what went in. Paths inside the zip are the repository paths under one top folder, so
@@ -18,7 +18,9 @@ BUNDLE_CONTENTS.txt. The files added in step 2 are there as link targets only: t
 
 The working tree must have no uncommitted change to a tracked file (so that the zip is what the named commit holds);
 otherwise the script stops with return code 2, unless --allow-dirty is given, in which case the listing says so.
-Return code 1: an entry of ROOTS matched no file, or a document links to a path that does not exist.
+Return code 1: an entry of ROOTS matched no file, or a document links to a path that does not exist; in that case no
+zip is written (an existing one is left as it is) unless --force is given. An optional entry that matches nothing
+(the export of the PowerPoint poster) is only reported: such files get in once they are committed.
 
 Python standard library only. For a clean tree the zip is deterministic for a given commit (sorted entries, entry time
 = commit time).
@@ -114,6 +116,7 @@ def main():
     ap.add_argument("--out", default=str(REPO / "complementarity/local/bundle"))
     ap.add_argument("--name", default="actprobe_submission")
     ap.add_argument("--allow-dirty", action="store_true")
+    ap.add_argument("--force", action="store_true")
     a = ap.parse_args()
 
     dirty = git("status", "--porcelain", "--untracked-files=no").decode().strip()
@@ -123,12 +126,14 @@ def main():
         return 2
 
     files = sorted(p for p in git("ls-files", "-z").decode("utf-8").split("\0") if p)
+    gone = [f for f in files if not (REPO / f).is_file()]     # possible only with --allow-dirty
+    files = [f for f in files if f not in set(gone)]
     fileset = set(files)
-    chosen, empty = set(), []
+    chosen, empty, absent = set(), [], []
     for r in ROOTS:
         hit = match(r, files)
-        if not hit and r not in OPTIONAL:
-            empty.append(r)
+        if not hit:
+            (absent if r in OPTIONAL else empty).append(r)
         chosen.update(f for f in hit if not SKIP.search(f))
     step1 = set(chosen)
 
@@ -158,6 +163,18 @@ def main():
     unresolved = sorted({(rel, t) for rel in sorted(f for f in step1 if f.endswith(".md"))
                          for t in links_of(rel) if not inside(t)})
 
+    for r in absent:
+        print(f"optional entry matched nothing (not committed yet?): {r}")
+    for f in gone:
+        print(f"tracked but deleted in the working tree, left out: {f}")
+    if (dangling or empty) and not a.force:
+        for rel, t in sorted(set(dangling)):
+            print(f"missing in the repository: {rel} -> {t}", file=sys.stderr)
+        for r in empty:
+            print(f"entry of the fixed list matched nothing: {r}", file=sys.stderr)
+        print("no zip written; fix the above or pass --force", file=sys.stderr)
+        return 1
+
     commit = git("rev-parse", "HEAD").decode().strip()
     stamp = tuple(int(x) for x in git("log", "-1", "--format=%cd", "--date=format:%Y %m %d %H %M %S").decode().split())
     lines = ["Submission bundle of the repository actprobe-revisited",
@@ -174,6 +191,14 @@ def main():
              "Not in the bundle: the byte parts of history.csv.gz and oof_scores.csv.gz.",
              "Files that are here only because a document links to them are link targets: their own links may point "
              "outside the bundle.", ""]
+    if absent:
+        lines += ["Not in the bundle because no such file is committed: " + ", ".join(absent), ""]
+    if gone:
+        lines += ["Tracked but deleted in the working tree, left out:"] + [f"  {f}" for f in gone] + [""]
+    if dangling or empty:
+        lines += ["Built with --force although the fixed list or a link is incomplete:"]
+        lines += [f"  link to a missing path: {rel} -> {t}" for rel, t in sorted(set(dangling))]
+        lines += [f"  entry matched nothing: {r}" for r in empty] + [""]
     if too_big:
         lines += ["Linked but left out (large file or byte part):"] + [f"  {t}" for t in sorted({t for _, t in too_big})] + [""]
     if unresolved:

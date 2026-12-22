@@ -10,7 +10,7 @@
 | `../../complementarity/scripts/make_poster.py` | 產生器（只用 Python 標準函式庫）。`layout()` 把內容檔轉成一串以毫米為單位的基本圖形（文字框、矩形、線、標記），各自帶區塊名稱；LaTeX 輸出只是把這串圖形翻譯成 TikZ。 |
 | `poster.tex` | 由產生器寫出的 LaTeX 版（`make_poster.py --tex` 的預設輸出）：一個 TikZ 圖、單位毫米，每個圖形一行並附註解名稱，可以手改後直接編譯。 |
 | `../poster.pdf`、`../poster_preview.png` | 交付用的 PDF（由 `poster.tex` 編譯）與整頁預覽（36 dpi）。 |
-| `../poster_preview_detail_top.png`、`../poster_preview_detail_bottom.png` | 局部放大圖（100 dpi，上半與下半），用來檢查重疊、截字與過小的字。PowerPoint 版的預覽要等匯出 PDF 之後才能做。 |
+| `../poster_preview_detail_top.png`、`../poster_preview_detail_bottom.png` | 局部放大圖（100 dpi，上半與下半，中間重疊約 120 px，免得剛好切在一行字上），用來檢查重疊、截字與過小的字。PowerPoint 版的預覽要等匯出 PDF 之後才能做。 |
 | `../poster.pptx` | 由產生器寫出的 PowerPoint 版（`make_poster.py --pptx` 的預設輸出）：單張 841 × 1189 mm 投影片，內容與版面和 `poster.tex` 來自同一串基本圖形（說明見下面「PowerPoint 版」）。 |
 | `fonts/` | 作者姓名用的 Noto Sans CJK TC 子集字型（說明見 `fonts/README.md`）。 |
 
@@ -25,8 +25,8 @@ export TECTONIC_CACHE_DIR=complementarity/local/tex/cache
 complementarity/local/tex/bin/tectonic -X compile --keep-logs --outdir <暫存目錄> docs/poster/poster.tex
 cp <暫存目錄>/poster.pdf docs/poster.pdf
 pdftoppm -r 36 -png -singlefile docs/poster.pdf docs/poster_preview
-pdftoppm -r 100 -x 0 -y 0    -W 3311 -H 2341 -png -singlefile docs/poster.pdf docs/poster_preview_detail_top
-pdftoppm -r 100 -x 0 -y 2340 -W 3311 -H 2341 -png -singlefile docs/poster.pdf docs/poster_preview_detail_bottom
+pdftoppm -r 100 -x 0 -y 0    -W 3311 -H 2400 -png -singlefile docs/poster.pdf docs/poster_preview_detail_top
+pdftoppm -r 100 -x 0 -y 2281 -W 3311 -H 2400 -png -singlefile docs/poster.pdf docs/poster_preview_detail_bottom
 ```
 
 編譯的中間產物（log 等）不要寫進 `docs/`，只複製 PDF。輸出應為單頁、2383.94 × 3370.39 pt（A0 直式）。
