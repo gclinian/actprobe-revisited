@@ -708,11 +708,20 @@ def layout(content):
     s = meta["sizes_pt"]
     w = W - 2 * mg
     bh = b["conclusion_band"]
-    lay.rect("conclusion", "band", mg, cy, w, bh, fill="yellow", radius=3)
-    hh = lay.text("conclusion", "sentence", mg + 10, cy + 5, w - 20, subst(c["sentence"], nums), "conclusion", weight="bold")
-    cw = (w - 20 - 2 * 14) / 3
+    # same look as the other blocks: pink bar, one-line finding, three tinted cards
+    lay.rect("conclusion", "bar", mg, cy, w, 16, fill="pink")
+    lay.text("conclusion", "bar_label", mg + 8, cy + 8, 400, c["head"], "question", weight="bold", valign="middle",
+             lines=1, h=line_h(s["question"]))
+    lay.text("conclusion", "sentence", mg, cy + 20, w, subst(c["sentence"], nums), "conclusion", weight="bold", lines=1)
+    yc = cy + 20 + line_h(s["conclusion"]) + 3
+    cw, ch = (w - 2 * 8) / 3, cy + bh - yc
     for i, t in enumerate(c["checks"]):
-        lay.text("conclusion", f"check{i}", mg + 10 + i * (cw + 14), cy + 5 + hh + 3, cw, t, "check")
+        cx = mg + i * (cw + 8)
+        lay.rect("conclusion", f"card{i}", cx, yc, cw, ch, fill="pale", radius=2)
+        lay.text("conclusion", f"check{i}_head", cx + 6, yc + 3, cw - 12, t["head"], "card_head", weight="bold", lines=1)
+        yt = yc + 3 + line_h(s["card_head"]) + 0.5
+        if yt + lay.text("conclusion", f"check{i}", cx + 6, yt, cw - 12, t["text"], "card") > cy + bh:
+            lay.overfull.append(f"conclusion/check{i}: runs below its card")
     lh = lay.text("footer", "limit", mg, cy + bh + 3, w, subst(c["limit"], nums), "limit")
     lay.text("footer", "footer", mg, cy + bh + 3 + lh + 1.5, w, c["footer"], "footer", color="grey", align="center")
     nums.overfull = lay.overfull
@@ -864,12 +873,13 @@ def check(content, items, nums):
             x0, y0, x1, y1 = it["x"] - it["d"], it["y"] - it["d"], it["x"] + it["d"], it["y"] + it["d"]
         if x0 < 0 or y0 < 0 or x1 > W or y1 > H:
             errors.append(f"{it['name']}: outside the page")
-    band = next(it for it in items if it["name"] == "conclusion/band")
+    # the cards end where the conclusion block ends
+    band = next(it for it in items if it["name"] == "conclusion/card0")
     for it in items:
         if it["kind"] == "text" and it["group"] == "conclusion":
             k = n_lines(it["text"], it["w"], it["size"], it["weight"] == "bold")
             if it["y"] + k * it["lead"] * PT > band["y"] + band["h"] + 0.5:
-                errors.append(f"{it['name']}: runs below the conclusion band")
+                errors.append(f"{it['name']}: runs below the conclusion cards")
     boxes = []
     for it in items:
         if it["kind"] == "text":

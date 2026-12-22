@@ -11,8 +11,8 @@
     "bands_mm": {
       "header": 90,
       "method": 153,
-      "conclusion": 101,
-      "conclusion_band": 62,
+      "conclusion": 110,
+      "conclusion_band": 71,
       "gap": 7
     },
     "colors": {
@@ -48,7 +48,7 @@
       "tick": 26,
       "axis_title": 26,
       "chart_note": 26,
-      "conclusion": 34,
+      "conclusion": 32,
       "limit": 26,
       "footer": 26,
       "hero": 32,
@@ -143,7 +143,10 @@
         "arXiv 2026",
         "100 = perfect",
         "01: released",
-        "Group 9"
+        "Group 9",
+        "==1== ",
+        "==2== ",
+        "==3== "
       ],
       "whole_strings": [
         "0.1 mm",
@@ -657,7 +660,7 @@
         },
         {
           "kind": "diff_rows",
-          "h": 112,
+          "h": 106,
           "threshold": "m:QA-DELTA",
           "axis": {
             "min": -10,
@@ -721,14 +724,24 @@
     }
   ],
   "conclusion": {
-    "sentence": "Task difficulty, starting scene and arm motion all lift a failure detector's score. A new modality must add complementary information, not only carry a signal of its own.",
+    "sentence": "Task difficulty, scene and arm motion all lift a detector’s score; ==a new modality must add what the others lack==.",
     "checks": [
-      "==Fix the setting.== Compare runs of the same task and starting scene at the same step.",
-      "==Beat a simple rule.== Report a motion rule and motion-matched pairs next to every detector.",
-      "==Test complementarity.== Compare the multimodal model with the same model without the new modality."
+      {
+        "head": "==1== Fix the setting",
+        "text": "Compare the same task, scene and step."
+      },
+      {
+        "head": "==2== Beat a simple rule",
+        "text": "Report a motion rule and matched pairs."
+      },
+      {
+        "head": "==3== Test what a modality adds",
+        "text": "Same model, with and without it."
+      }
     ],
     "limit": "Limits: simulation only; 02–04 rest on one policy (SmolVLA), with few usable pairs for π_{0.5}. Motion analysis post hoc; vision comparisons exploratory on re-used runs; gated fusion and training checks added after earlier results, with label-permutation controls that were partly unstable. An interval that includes zero does not prove that there is no effect.",
-    "footer": "Code, result tables and the full report: github.com/gclinian/actprobe-revisited"
+    "footer": "Code, result tables and the full report: github.com/gclinian/actprobe-revisited",
+    "head": "Conclusion and advice for future evaluations"
   },
   "numbers": {
     "rq1_ap_pi0": {
