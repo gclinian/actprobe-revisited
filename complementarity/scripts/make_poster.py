@@ -11,7 +11,8 @@ Layout: layout(content) turns the content into a flat list of primitives in mill
           text   x, y, w, h (box), size (pt), lead (pt), weight, color, align, valign, role, text (inline marks)
           rect   x, y, w, h, fill, stroke, stroke_w, radius
           line   pts [[x, y], ...], color, width (mm), dash, arrow
-          marker x, y (centre), shape (circle, square, triangle, diamond, cross), d (mm), color
+          marker x, y (centre), shape (circle, square, triangle, diamond, cross), d (mm), color, open (outline only)
+        Chart labels sit on a white rect (name .../*_bg) drawn after the grid and reference lines.
         Every primitive has a group (header, method, rq1..rq4, conclusion, footer; chart parts as rq1/chart, ...)
         and a unique name. Renderers only translate primitives; a second renderer (for example PowerPoint)
         consumes the same list (--dump-layout) and needs no layout code.
@@ -36,8 +37,12 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 CONTENT = REPO / "docs/poster/poster_content.json"
 MACRO_FILES = ["docs/report/v3_numbers.tex", "docs/report/v3_progress_numbers.tex", "docs/report/v4_numbers.tex",
-               "docs/report/v4d_numbers.tex", "docs/report/gf_numbers.tex"]
+               "docs/report/v4d_numbers.tex", "docs/report/gf_numbers.tex", "docs/report/qa_numbers.tex",
+               "docs/report/qb_numbers.tex"]
 PT = 25.4 / 72.27  # mm per TeX point
+NUMBER_WORDS = (r"\b(zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|"
+                r"sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|hundred|thousand|half|halves|"
+                r"third|thirds|quarter|quarters|dozen|twice)\b")
 MINUS = "\u2212"
 
 # ------------------------------------------------------------------------------------------------ numbers
@@ -78,6 +83,12 @@ class Numbers:
                 v = max(abs(self.scaled(i)) for i in d["of"])
             elif d["op"] == "sum":
                 v = sum(self.scaled(i) for i in d["of"])
+            elif d["op"] == "kth_smallest_abs":
+                v = sorted(abs(self.scaled(i)) for i in d["of"])[d["k"] - 1]
+            elif d["op"] == "count_abs_le":
+                v = sum(1 for i in d["of"] if abs(self.scaled(i)) <= self.scaled(d["bound"]))
+            elif d["op"] == "count":
+                v = len(d["of"])
             else:
                 raise ValueError(d["op"])
         else:
@@ -110,6 +121,18 @@ class Numbers:
         if field == "ns":
             return f"{int(e['n_scenes']):,}"
         raise KeyError(field)
+
+
+def resolve_sets(content):
+    """Derived numbers over a figure's rows take their set from the rows ('of_rows': [panel id, row field]),
+    so a count or a bound cannot be computed over a hand-picked subset."""
+    panels = {p["id"]: p for p in content["panels"]}
+    for nid, e in content["numbers"].items():
+        d = e.get("derived")
+        if d and "of_rows" in d:
+            assert "of" not in d, f"{nid}: give either 'of' or 'of_rows'"
+            pid, key = d["of_rows"]
+            d["of"] = [r[key] for r in panels[pid]["figure"]["rows"]]
 
 
 def subst(text, nums):
@@ -198,8 +221,12 @@ class L:
         self._add("line", group, name, pts=[[round(a, 2), round(b, 2)] for a, b in pts], color=color, width=width,
                   dash=dash, arrow=arrow)
 
-    def marker(self, group, name, x, y, shape, d, color):
-        self._add("marker", group, name, x=round(x, 2), y=round(y, 2), shape=shape, d=d, color=color)
+    def marker(self, group, name, x, y, shape, d, color, open_=False):
+        self._add("marker", group, name, x=round(x, 2), y=round(y, 2), shape=shape, d=d, color=color, open=open_)
+
+    def label_bg(self, group, name, x, y, w, h, pad=1.2):
+        """White box under a chart label, so grid and reference lines drawn earlier do not run through the text."""
+        self.rect(group, name, x - pad, y - pad, w + 2 * pad, h + 2 * pad, fill="white")
 
 
 def axis_x(ax, x0, x1):
@@ -227,9 +254,9 @@ def draw_axis(lay, g, ax, X, x0, x1, y_top, y_axis, nums, hints=None):
                  color="grey", align="right", lines=1)
         lay.text(g, "hint_right", X(ax["ref"]) + 3, y_top - 12, w, ax["right_hint"] + " \u2192", "chart_note",
                  color="grey", lines=1)
-    th = lay.text(g, "axis_title", x0, y_axis + 16, x1 - x0, subst(ax["title"], nums), "axis_title", color="ink",
+    th = lay.text(g, "axis_title", x0, y_axis + 17, x1 - x0, subst(ax["title"], nums), "axis_title", color="ink",
                   align="center")
-    return y_axis + 16 + th
+    return y_axis + 17 + th
 
 
 def fig_dumbbell(lay, g, fig, x, y, w, h, nums):
@@ -239,9 +266,11 @@ def fig_dumbbell(lay, g, fig, x, y, w, h, nums):
     ax = fig["axis"]
     X = axis_x(ax, x0, x1)
     note_h = n_lines(fig["note"], w, m["chart_note"]) * m["chart_note"] * 1.2 * PT
+    status = fig.get("status")
+    status_h = n_lines(status, w, m["chart_note"]) * m["chart_note"] * 1.2 * PT if status else 0
     title_h = n_lines(subst(ax["title"], nums), x1 - x0, m["axis_title"]) * m["axis_title"] * 1.2 * PT
     y_top = y + 24
-    y_axis = y + h - note_h - title_h - 22
+    y_axis = y + h - note_h - status_h - title_h - 22
     rows = fig["rows"]
     pitch = (y_axis - y_top) / len(rows)
     ser = {s["key"]: s for s in fig["series"]}
@@ -255,19 +284,27 @@ def fig_dumbbell(lay, g, fig, x, y, w, h, nums):
                  h=m["row_label"] * 1.2 * PT)
         va, vb = nums.scaled(r["lookup"]), nums.scaled(r["actprobe"])
         lay.line(g, f"row{i}_link", [(X(va), cy), (X(vb), cy)], color="grey", width=1.6)
-        for key in ("lookup", "actprobe"):
+        for key in ("actprobe", "lookup"):  # the lookup is an open marker drawn on top: both stay visible
             s = ser[key]
-            lay.marker(g, f"row{i}_{key}", X(nums.scaled(r[key])), cy, s["shape"], 8.5, s["color"])
+            lay.marker(g, f"row{i}_{key}", X(nums.scaled(r[key])), cy, s["shape"], 8.5, s["color"],
+                       open_=s.get("open", False))
         lay.text(g, f"row{i}_gap", x + w - right_w, cy, right_w, nums.disp(r[rc["key"]]), "value",
                  align="right", valign="middle", lines=1, h=m["value"] * 1.2 * PT)
         if i == fig["direct_label_row"]:
+            lh = m["chart_note"] * 1.2 * PT
             s = ser["lookup"]
-            lay.text(g, "direct_lookup", X(va) - 7 - 70, cy - 13, 70, s["label"], "chart_note", weight="bold",
+            tw = width_mm(s["label"], m["chart_note"], True) + 1
+            lay.label_bg(g, "direct_lookup_bg", X(va) - 7 - tw, cy - 16, tw, lh)
+            lay.text(g, "direct_lookup", X(va) - 7 - tw, cy - 16, tw, s["label"], "chart_note", weight="bold",
                      color=s["color"], align="right", lines=1)
             s = ser["actprobe"]
-            lay.text(g, "direct_actprobe", X(vb) + 6, cy - 13, 70, s["label"], "chart_note", weight="bold",
+            tw = width_mm(s["label"], m["chart_note"], True) + 1
+            lay.label_bg(g, "direct_actprobe_bg", X(vb) + 6, cy - 16, tw, lh)
+            lay.text(g, "direct_actprobe", X(vb) + 6, cy - 16, tw, s["label"], "chart_note", weight="bold",
                      color=s["color"], lines=1)
-    lay.text(g, "note", x, y + h - note_h, w, fig["note"], "chart_note", color="grey")
+    lay.text(g, "note", x, y + h - note_h - status_h, w, fig["note"], "chart_note", color="grey")
+    if status:
+        lay.text(g, "status", x, y + h - status_h, w, status, "chart_note", color="grey")
 
 
 def sketch_pair(lay, g, kind, x, y):
@@ -321,6 +358,7 @@ def fig_ci_rows(lay, g, fig, x, y, w, h, nums, diff=False):
         txt = f"**{nums.disp(nid)}** [{nums.disp(nid, 'ci')}]"
         tw = width_mm(plain(txt), m["value"], True) + 4
         tx = min(max(X(v) - tw / 2, x0), x1 - tw)
+        lay.label_bg(gi, "value_bg", tx, cy - 17, tw, m["value"] * 1.2 * PT * 0.92, pad=0.8)
         lay.text(gi, "value", tx, cy - 17, tw, txt, "value", color=r["color"], lines=1)
     if status:
         lay.text(g, "status", x, y + h - status_h, w, status, "chart_note", color="grey")
@@ -349,7 +387,7 @@ def panel(lay, p, px, py, nums):
         k = p["key"]
         kw = 100
         lay.text(g, "key_number", px, ay, kw, nums.disp(k["number"]), "key", weight="bold", color="wine", lines=1)
-        lay.text(g, "key_caption", px, ay + s["key"] * 1.15 * PT, kw, subst(k["caption"], nums), "key_caption",
+        lay.text(g, "key_caption", px, ay + s["key"] * 1.2 * PT, kw, subst(k["caption"], nums), "key_caption",
                  color="ink")
         lay.text(g, "answer", px + kw + 10, ay, W - kw - 10, subst(p["answer"], nums), "body", h=ah)
     else:
@@ -398,13 +436,14 @@ def method(lay, c, nums):
     C = c["auroc"]
     xc, wc = 620, 196
     lay.text(g, "auroc_key", xc, top - 4, wc, C["key"], "key", weight="bold", color="wine", lines=1)
-    lay.text(g, "auroc_text", xc, top + 22, wc, C["text"], "method")
+    lay.text(g, "auroc_text", xc, top + 23, wc, C["text"], "method")
     # data scope line under cells B and C
     lay.text(g, "scope", xb, top + 100, 816 - xb, subst(c["scope"], nums), "chart_note", color="ink")
 
 
 def layout(content):
     meta = content["meta"]
+    resolve_sets(content)
     nums = Numbers(content["numbers"])
     lay = L(meta)
     hd = content["header"]
@@ -462,9 +501,30 @@ def macros():
 def check(content, items, nums):
     errors, notes = [], []
     mac = macros()
+
+    def cmp_macro(nid, e, macro_id):
+        for fld in ("v", "lo", "hi", "np", "ns"):
+            if (macro_id, fld) not in mac:
+                if fld == "v":
+                    errors.append(f"{nid}: macro {macro_id} not found")
+                continue
+            if fld in ("lo", "hi") and "ci_lo" not in e:
+                continue
+            if fld in ("np", "ns") and ("n_pairs" if fld == "np" else "n_scenes") not in e:
+                continue
+            mine = nums.disp(nid, fld)
+            theirs, f = mac[(macro_id, fld)]
+            if mine != theirs:
+                errors.append(f"{nid}: display {mine} != macro {macro_id}.{fld} {theirs} ({f})")
+        notes.append(f"{nid}: equals macro {macro_id} ({nums.disp(nid)})")
+
     for nid, e in content["numbers"].items():
         if "source" not in e:
-            notes.append(f"{nid}: derived ({e['derived']['op']}) = {nums.disp(nid)}")
+            d = e["derived"]
+            notes.append(f"{nid}: derived ({d['op']} over {', '.join(d.get('of', [d.get('a'), d.get('b')]))}) "
+                         f"= {nums.disp(nid)}")
+            if "macro" in e:
+                cmp_macro(nid, e, e["macro"])
             continue
         src = e["source"]
         try:
@@ -472,7 +532,11 @@ def check(content, items, nums):
         except Exception as ex:  # noqa: BLE001
             errors.append(f"{nid}: {ex}")
             continue
-        cell = float(r[src["column"]])
+        if "regex" in src:  # a design constant written inside a text cell (e.g. 'm_last5')
+            mt = re.search(src["regex"], r[src["column"]])
+            cell = float(mt.group(1)) if mt else float("nan")
+        else:
+            cell = float(r[src["column"]])
         if cell != e["value"]:
             errors.append(f"{nid}: content {e['value']!r} != table {cell!r} ({src['file']} {src['column']})")
         if "ci_column" in src:
@@ -493,20 +557,37 @@ def check(content, items, nums):
             else:
                 notes.append(f"{nid}: cross-check {cc['file']} agrees ({cv!r})")
         if "macro" in src:
-            for fld, key in (("v", "v"), ("lo", "lo"), ("hi", "hi"), ("np", "np"), ("ns", "ns")):
-                if (src["macro"], fld) not in mac:
-                    if fld == "v":
-                        errors.append(f"{nid}: macro {src['macro']} not found")
+            cmp_macro(nid, e, src["macro"])
+    # numbers typed into the copy: every digit in a copy string must come from {n:...} or an allowed literal
+    lit = content["meta"]["literal_numbers"]
+    allowed = sorted(lit["substrings"], key=len, reverse=True)
+
+    def copy_strings(o, path):
+        if isinstance(o, str):
+            yield path, o
+        elif isinstance(o, list):
+            for i, v in enumerate(o):
+                yield from copy_strings(v, f"{path}[{i}]")
+        elif isinstance(o, dict):
+            for k, v in o.items():
+                if k.startswith("_") or k in lit["id_fields"]:
                     continue
-                if fld in ("lo", "hi") and "ci_lo" not in e:
-                    continue
-                if fld in ("np", "ns") and ("n_pairs" if fld == "np" else "n_scenes") not in e:
-                    continue
-                mine = nums.disp(nid, key)
-                theirs, f = mac[(src["macro"], fld)]
-                if mine != theirs:
-                    errors.append(f"{nid}: display {mine} != macro {src['macro']}.{fld} {theirs} ({f})")
-            notes.append(f"{nid}: equals macro {src['macro']} ({nums.disp(nid)})")
+                yield from copy_strings(v, f"{path}.{k}")
+
+    for part in ("header", "method", "panels", "conclusion"):
+        for path, t in copy_strings(content[part], part):
+            if t in lit["whole_strings"]:
+                continue
+            t2 = re.sub(r"\{n:[^}]*\}", " ", t)
+            for a in allowed:
+                t2 = t2.replace(a, " ")
+            if re.search(r"\d", t2):
+                errors.append(f"{path}: digits typed into the copy ({t!r}); use {{n:ID}} or meta.literal_numbers")
+            t3 = t2
+            for a in lit["number_word_phrases"]:
+                t3 = t3.replace(a, " ")
+            if re.search(NUMBER_WORDS, t3, re.I):
+                errors.append(f"{path}: number word typed into the copy ({t!r}); use {{n:ID}} or meta.literal_numbers")
     # type sizes, fit, page
     rules = content["meta"]["size_rules_pt"]
     W, H = content["meta"]["page_mm"]
@@ -534,6 +615,12 @@ def check(content, items, nums):
             x0, y0, x1, y1 = it["x"] - it["d"], it["y"] - it["d"], it["x"] + it["d"], it["y"] + it["d"]
         if x0 < 0 or y0 < 0 or x1 > W or y1 > H:
             errors.append(f"{it['name']}: outside the page")
+    band = next(it for it in items if it["name"] == "conclusion/band")
+    for it in items:
+        if it["kind"] == "text" and it["group"] == "conclusion":
+            k = n_lines(it["text"], it["w"], it["size"], it["weight"] == "bold")
+            if it["y"] + k * it["lead"] * PT > band["y"] + band["h"] + 0.5:
+                errors.append(f"{it['name']}: runs below the conclusion band")
     boxes = []
     for it in items:
         if it["kind"] == "text":
@@ -663,7 +750,13 @@ def tex_render(items, content, src_rel):
         elif k == "marker":
             x, y, r, c = it["x"], float(Y(it["y"])), it["d"] / 2, it["color"]
             sh = it["shape"]
-            if sh == "circle":
+            if it.get("open") and sh == "square":
+                r *= 0.9
+                L_.append(rf"\draw[draw={c}, line width=1.1mm] ({x - r + 0.55:.2f},{y - r + 0.55:.2f}) rectangle "
+                          rf"({x + r - 0.55:.2f},{y + r - 0.55:.2f});")
+            elif it.get("open"):
+                raise ValueError(f"open marker shape {sh} not implemented")
+            elif sh == "circle":
                 L_.append(rf"\filldraw[fill={c}, draw=white, line width=0.6mm] ({x:.2f},{y:.2f}) circle ({r:.2f});")
             elif sh == "square":
                 r *= 0.9
