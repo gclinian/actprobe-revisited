@@ -4,7 +4,7 @@
 
 規則：[`docs/plan/PLAN_GF_LEARNING.md`](../../../docs/plan/PLAN_GF_LEARNING.md)。版本、指令與檔案：[`README.md`](README.md)。說明文件：[`docs/experiments/14_gf_learning/README.md`](../../../docs/experiments/14_gf_learning/README.md)。
 
-本檔的 AUROC 與差值都 ×100（50 = 隨機排序），一位小數，各自由未四捨五入的值四捨五入一次；方括號是 95% percentile 區間（任務內以場景為單位重抽 2,000 次，所有比較共用同一組權重）。每一列都是 815 對、151 個場景、10 個任務。表中的數字由程式從 `metrics.csv`、`contrasts.csv`、`perm_replicates.csv`、`training_summary.csv`、`selected.csv` 產生，與 `tables_zh.md` 的對應列一致；**唯一的例外是 `tables_zh.md` 表 3、表 4 寫錯的 4 列**（印成置換第 0 組的值，見 [`README.md`](README.md) 開頭），本檔用 `contrasts.csv` 的真實標籤值。
+本檔的 AUROC 與差值都 ×100（50 = 隨機排序），一位小數，各自由未四捨五入的值四捨五入一次；方括號是 95% percentile 區間（任務內以場景為單位重抽 2,000 次，所有比較共用同一組權重）。每一列都是 815 對、151 個場景、10 個任務。表中的數字由程式從 `metrics.csv`、`contrasts.csv`、`perm_replicates.csv`、`training_summary.csv`、`selected.csv` 產生，與 `tables_zh.md` 的對應列一致。正式評估原本寫出的 `tables_zh.md` 在表 3、表 4 有 4 行印成置換第 0 組的值；這 4 行已用 `--tables-only` 從同樣的 csv 重寫（沒有第二次評估），原本的檔案保留在 `superseded_tables/`，見 [`README.md`](README.md)「tables_zh.md 的更正」。本檔的數字一直取自 `contrasts.csv` 的真實標籤列。
 
 ## 1. 兩個問題
 
@@ -255,12 +255,12 @@ A-D10 = -3.3 [-7.3, 0.6]、A-D100 = -2.8 [-6.8, 1.0]，讀法都是無法區分�
 - 額外的訓練 seed（仍是 0、1、2）、更小的學習率（仍是原本的 4 格）、GF6 的資料量曲線、GF6 的新置換對照（計畫第 3 節）。
 - π₀.₅：新實驗只用 SmolVLA。
 - 置換標籤之下的 50% 與 75%：計畫只在 25% 與 100% 兩個端點放置換對照。
-- `history.csv.gz` 與 `oof_scores.csv.gz` 沒有提交（超過 3 MB 的上限），留在 server，sha256 在 `manifest.json`。
-- `tables_zh.md` 表 3、表 4 寫錯的 4 列沒有重新產生（見 [`README.md`](README.md)）。
+- `history.csv.gz` 與 `oof_scores.csv.gz` 超過 3 MB 的上限，以分段提交（`*.part-aa` 起），用 `bash complementarity/tools/gf_learning_bigfiles.sh join` 合併、`verify` 比對 `manifest.json` 的 sha256。
+- 置換第 1–4 組的逐筆分數 `oof_scores_perm_reps.csv.gz` 依設計留在 server，所以 `perm_replicates.csv` 與「對照不穩定」的組數只能在 server 上重算。
 
 ## 8. 細節在哪裡
 
 - 版本、實際指令、續跑、檔案、不連 server 重算：[`README.md`](README.md)
-- 全部的表（含五組置換與 41 個條件的訓練紀錄）：[`tables_zh.md`](tables_zh.md)（表 3、表 4 的 4 列見上）
+- 全部的表（含五組置換與 41 個條件的訓練紀錄）：[`tables_zh.md`](tables_zh.md)（表 3、表 4 的 4 行已更正，見 [`README.md`](README.md)「tables_zh.md 的更正」）
 - 說明文件、查核與給組員的人工核對：[`docs/experiments/14_gf_learning/README.md`](../../../docs/experiments/14_gf_learning/README.md)
 - 程式查核：[`gfl_code_train.md`](../../../docs/experiments/05_audit/gfl_code_train.md)、[`gfl_code_eval.md`](../../../docs/experiments/05_audit/gfl_code_eval.md)；結果的獨立重算記錄在 `docs/experiments/05_audit/gfl_results.md`。

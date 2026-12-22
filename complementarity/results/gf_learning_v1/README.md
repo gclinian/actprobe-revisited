@@ -8,14 +8,24 @@
 
 （本檔寫於 2026-12-22 17:25，台北時間。）
 
-**注意：`tables_zh.md` 表 3 與表 4 有 4 列寫錯（評估程式輸出時的錯誤，正式評估之後才發現）。** 表 3「規則 A100」的 25% 與 100% 兩列的 GF7 − GF4、表 3 的 B-DD、表 4 的 25% 子集 1 那一列，印出的是置換第 0 組（對照）的值，不是真實標籤的值。原因：`tables_zh()` 以比較代號建索引，而置換第 0 組的對照列與判讀列共用同一個代號，後讀到的對照列蓋掉了判讀列。正確的值在 `contrasts.csv`（`labels = true`）、`tables_zh.md` 的表 2 與表 7，以及 [`summary_zh.md`](summary_zh.md) 的表 B1。`contrasts.csv`、`metrics.csv`、圖 B 與 `tables_zh.md` 的其餘各表不受影響（表 2 依地位篩選，表 7 的代號沒有重複，圖 B 只讀 `labels = true`）。結果檔沒有重算或改寫；是否修正 `tables_zh.md` 由協調者決定。
+（2026-12-22 18:01 更新：`tables_zh.md` 的更正、大檔分段提交、置換第 1–4 組逐筆分數的位置、計畫文件雜湊的說明。）
 
-| `tables_zh.md` 的位置 | 印出的值（置換第 0 組） | 應為（真實標籤，`contrasts.csv`） |
-|---|---|---|
-| 表 3 規則 A100，25% 的 GF7 − GF4 | 1.2 [-3.2, 5.8] | -2.9 [-7.5, 1.7] |
-| 表 3 規則 A100，100% 的 GF7 − GF4 | 2.2 [-2.8, 7.0] | -2.8 [-6.8, 1.0] |
-| 表 3 規則 A100 的 B-DD | 1.0 [-5.4, 7.2] | 0.0 [-4.8, 4.9] |
-| 表 4，25% 子集 1 的 GF7 − GF4 | 1.2 [-3.2, 5.8] | -2.9 [-7.5, 1.7] |
+## tables_zh.md 的更正
+
+- **錯在哪裡。** 正式評估（17:12）寫出的 `tables_zh.md` 有 4 行印成置換第 0 組（對照）的值，而不是真實標籤的值：第 58 行（表 3 規則 A100，25% 的 GF7 − GF4，即 B-D25）、第 61 行（表 3 規則 A100，100% 的 GF7 − GF4，即 B-D100）、第 63 行（表 3 的 B-DD）、第 102 行（表 4，25% 子集 1 的 GF7 − GF4）。`contrasts.csv`、`metrics.csv`、`checks.json`、圖 B 與同一檔的表 2、表 7 都正確。
+- **原因。** 寫表的函式 `tables_zh()` 為表 3、表 4 以比較代號（`id`）建索引；置換第 0 組的對照列與判讀列共用同一個代號，後讀到的對照列蓋掉了真實標籤列。
+- **誰、何時發現。** 評估步驟在結果提交（`822ae03`）之後自己發現並回報；結果的獨立重算（`docs/experiments/05_audit/gfl_results.md`，`8b63a72`）逐格比對 `tables_zh.md` 時也找到同樣的 4 格。
+- **如何更正（沒有第二次評估）。** 協調者決定（計畫第 13 節 17:48）只改寫表函式並重寫這一個檔案。`gf_learning_eval.py` 在 `40b0de2` 有三處改動：(1) 表 3、表 4 只在 `labels = true` 的列裡查代號；(2) 新的模式 `--tables-only --reason`：要求輸出目錄已有一次完成的正式評估（`eval_log.txt`），只讀評估寫出的 `metrics.csv`、`contrasts.csv`、`perm_replicates.csv`、`training_summary.csv`、`checks.json`、`manifest.json`，不開任何訓練結果檔或分數檔，不寫 `eval_log.txt`，不算是一次評估；(3) 自我測試加 3 項（共 59 項，在 `40b0de2` 的鏡像上全部通過）。之後在 server D 的 CPU 上執行一次（17:59）：
+
+```bash
+CUDA_VISIBLE_DEVICES="" nice -n 10 $COMP_PY -B complementarity/scripts/gf_learning_eval.py --run gf_learning_v1 \
+    --tables-only --reason "<一句原因，原文在 tables_fix.json>"
+```
+
+- **如何確認。** 執行前後各列一次輸出目錄所有檔案的 sha256：只有 `tables_zh.md` 改變，另外多了 `superseded_tables/tables_zh.md` 與 `tables_fix.json`；`eval_log.txt`（仍是兩行）、`manifest.json`、`checks.json` 與每個 csv 的位元組都沒變。`manifest.json` 列的 19 個檔案，除了 `tables_zh.md` 之外都與它記錄的 sha256 相同，舊檔在 `superseded_tables/` 的 sha256 就是 `manifest.json` 記錄的 `tables_zh.md`（`b13b1d0d…`）。新舊兩檔 `diff` 只有第 58、61、63、102 行。表 3、表 4 的 35 個差值格（每個 GF7 − GF4 與每個差中之差）都等於 `contrasts.csv` 真實標籤列四捨五入一次的值。另外，把舊的索引放回去的程式，從同樣的 csv 產生的檔案與原本寫錯的檔案逐位元相同，表示這次重寫只改了索引這一件事。
+- **新的 4 格**（表的數字格式）：第 58、102 行 -2.9 [-7.5, 1.7]；第 61 行 -2.8 [-6.8, 1.0]；第 63 行 0.0 [-4.8, 4.9]。
+- **檔案。** 原本寫錯的檔案原樣保留在 [`superseded_tables/tables_zh.md`](superseded_tables/tables_zh.md)；紀錄在 [`tables_fix.json`](tables_fix.json)（時間、原因、新舊兩檔的 sha256、寫出各檔的程式 sha256 與 commit、改動的行）。
+- 這次更正沒有重新讀取任何 test 分數，沒有重算任何指標；所有數字都來自正式評估已寫出的 csv。
 
 ## 1. 環境
 
@@ -108,7 +118,7 @@ bash complementarity/tools/fetch_gf_learning.sh
 
 **為什麼 fit 記錄了三個 commit。** 每個 fit 的 meta 記錄的是它開始時 server 鏡像的 commit。訓練期間其他工作線（報告、海報、查核紀錄、計畫紀錄）持續 commit，`sync.sh` 每次都把鏡像往前推，所以 K1 開始時是 `fa02f4c`，K2、K3 是 `71d6575`，K4 是 `a046e45`。這三個 commit 之間，訓練用到的檔案（`gfl.py`、`gf_learning.py` 與它們 import 的模組）沒有改動；2,460 個 fit 的 `code_sha` 與 `runner_sha` 都只有一個值（`checks.json` → `uniformity`）。`DONE_<B>` 檔裡的 `commit` 是寫 DONE 那一刻的鏡像版本，所以 `DONE_K1` 寫的是 `71d6575`，不是 K1 的 fit 記錄的 `fa02f4c`。
 
-**計畫文件的雜湊。** `plan.json` 記錄的 `plan_doc_sha256` 是 14:05 的計畫文件（`3de2ffcc…`）；之後計畫第 13 節陸續加入執行紀錄，現在的檔案雜湊是另一個值（`0cefa8e8…`，`checks.json` → `completeness_gate.plan_json`）。閘門記錄這個差異但不檢查它；第 0–12 節在 `6e9746a` 之後沒有改。
+**計畫文件的雜湊。** `plan.json` 記錄的 `plan_doc_sha256` 是 12/22 14:00 前後的計畫文件（`3de2ffcc…`，`f838656` 的版本；`plan.json` 寫於 14:05:29）。之後計畫文件只在第 13 節追加有日期的紀錄，所以檔案雜湊跟著改變：正式評估時是 `0cefa8e8…`（`checks.json` → `completeness_gate.plan_json`），之後又追加了紀錄。閘門記錄這個差異但不檢查它。第 0–12 節（設計、選模、比較、判讀規則）在 `6e9746a` 之後沒有任何改動，可用 `git diff 6e9746a -- docs/plan/PLAN_GF_LEARNING.md` 核對：只有一段從第 191 行（第 13 節）開始的新增，沒有刪除的行。
 
 ## 5. 資料識別
 
@@ -144,7 +154,9 @@ bash complementarity/tools/fetch_gf_learning.sh
 |---|---|
 | `README.md` | 本檔 |
 | `summary_zh.md` | 繁中摘要：首行狀態、實驗 A 與 B 的表、判讀、對照、可以說與不能說的話、沒有做的事 |
-| `tables_zh.md` | 評估程式產生的 7 張表（×100、一位小數）；**表 3、表 4 有 4 列寫錯**，見本檔開頭 |
+| `tables_zh.md` | 評估程式產生的 7 張表（×100、一位小數）；表 3、表 4 的 4 行在 17:59 以 `--tables-only` 更正，見本檔開頭「tables_zh.md 的更正」 |
+| `superseded_tables/tables_zh.md` | 正式評估原本寫出的 `tables_zh.md`（有 4 行寫錯），原樣保留供對照 |
+| `tables_fix.json` | `--tables-only` 的紀錄：時間、原因、新舊兩檔與兩個程式的 sha256、commit、改動的行、35 個差值格的核對 |
 | `metrics.csv` | 每個模型組（標籤、組別、比例、子集、規則）的同場景 AUROC、95% 區間、各 seed 的值與標準差；另含 6 列參考值（`gf25_v1` 的 GF4、GF6、GF7，第一階段的 M4、M6、M7）；0–1 尺度 |
 | `contrasts.csv` | 8 項判讀比較（真實標籤）、同樣 8 項在置換第 0 組之下的對照列，與 45 項描述性比較：差值、區間、水準條件、差值條件、負對照、五組置換中不符合的組數、判讀；0–1 尺度 |
 | `perm_replicates.csv` | 五組置換（第 0–4 組）各自的 8 項比較與 16 個模型組的水準、水準條件與差值條件 |
@@ -155,7 +167,7 @@ bash complementarity/tools/fetch_gf_learning.sh
 | `ucheck.csv.gz` | 每次訓練在累積更新 50、100、…、700 的 validation BCE（U700 用） |
 | `by_pair.csv.gz` | 815 對的逐對得分：每個模型組一欄，值是三個 seed 的配對值（1、0.5、0）的平均；另有 `pair_id`、`scene`（500 個（任務、init）cell 依排序的索引，0–499）、`task`、`f_row`、`s_row` |
 | `checks.json` | 完整性閘門、開工前檢查與單元測試的摘要、分數結構與 validation AUROC 的重算、配對、切分與標籤、候選與選模、OOF 覆蓋、與 `gf25_v1` 的同機回歸、參考列、負對照與五組置換 |
-| `manifest.json` | 版本、程式與輸入檔雜湊、設定、次數、各輸出檔的 sha256（含沒有提交的大檔） |
+| `manifest.json` | 版本、程式與輸入檔雜湊、設定、次數、各輸出檔的 sha256（含分段提交的兩個大檔與留在 server 的 `oof_scores_perm_reps.csv.gz`）；`tables_zh.md` 那一項是正式評估原本寫出的檔案（現在在 `superseded_tables/`） |
 | `eval_log.txt` | 評估程式的執行紀錄（只增不改）：兩行 |
 | `plan.json` | 寫定的設定、種子、工作清單與批次、預定比較、評估規則（14:05:29） |
 | `precheck.json` | 開工前的資料檢查（13 項，全部通過） |
@@ -164,8 +176,8 @@ bash complementarity/tools/fetch_gf_learning.sh
 | `timing.json`、`timing_runs.json` | 試跑的時間量測與據此的估計（估計，不是量測結果；只用來決定 worker 數） |
 | `fig_A.pdf`、`fig_A.png` | 圖 A：100% 資料、真實標籤；三組各一欄；train BCE、validation BCE、validation 同場景 AUROC 隨輪次的變化（四格設定各一條線，15 個 fold × seed 的中位數與四分位帶），最下列是 A10 停止輪次與四種規則選中權重的輪次 |
 | `fig_B.pdf`、`fig_B.png` | 圖 B：左格是 A100 規則下 GF4、GF7 的 test 同場景 AUROC 對每折訓練場景數（80、160、240、320），右格是 GF7 − GF4 與 95% 區間；空心記號是子集 2、3 |
-| `history.csv.gz`、`oof_scores.csv.gz` | **沒有提交**（6.8 MB、11.1 MB，超過 `leak_check.sh` 的 3 MB 上限）。留在 server 的 `$COMP_WORK/out/gf_learning/gf_learning_v1/`，sha256 在 `manifest.json`。前者是每次訓練每一輪的紀錄（圖 A 用），後者是每個模型組、每個 seed、每筆 episode 的 OOF 風險分數（真實標籤與置換第 0 組） |
-| `oof_scores_perm_reps.csv.gz` | 依設計留在 server（置換第 1–4 組的 OOF 分數）；sha256 在 `manifest.json` |
+| `history.csv.gz.part-aa`–`-ac`、`oof_scores.csv.gz.part-aa`–`-ae` | `history.csv.gz`（6,752,851 bytes）與 `oof_scores.csv.gz`（11,120,527 bytes）超過 `leak_check.sh` 的 3 MB 上限，所以切成每份最多 2,500,000 bytes 的分段提交（3 份與 5 份）。合併：`bash complementarity/tools/gf_learning_bigfiles.sh join`；比對：`bash complementarity/tools/gf_learning_bigfiles.sh verify`（合併到暫存目錄，sha256 與 `manifest.json` 不同時以代碼 1 結束）。合併後的 sha256 與 `manifest.json`、server 上的檔案相同（`df71c2fc…`、`f9868ae7…`）。前者是每次訓練每一輪的紀錄（圖 A 用），後者是每個模型組、每個 seed、每筆 episode 的 OOF 風險分數（真實標籤與置換第 0 組）。合併出的整檔不提交；`fetch_gf_learning.sh` 取回後會自動切段、比對並刪掉整檔 |
+| `oof_scores_perm_reps.csv.gz` | 依設計留在 server 的 `$COMP_WORK/out/gf_learning/gf_learning_v1/`（置換第 1–4 組的 OOF 分數）；sha256 在 `manifest.json`。`by_pair.csv.gz` 只有真實標籤與置換第 0 組的欄，所以 `perm_replicates.csv` 與「對照不穩定」背後的組數只能在 server 上從這個檔（或原始 fit 檔）重算，不能只靠 repo 裡的檔案 |
 
 server 上的 run 目錄 `$COMP_WORK/gated_fusion/gf_learning_v1/`（約 31 GB）有 `plan.json`、`DONE_K1`–`DONE_K4`、`logs/`，以及每次訓練的 `fits/<id>.npz`（meta、四種候選對 3,000 筆 episode 的逐次分數、part、hist、ucheck、keys_sha）與 `fits/<id>.pt`（候選權重，同一份權重只存一次）。id 的格式是 `gl-<labels>-<group>-p<PCT>-u<U>-f<fold>-s<seed>-<cfg>`。
 

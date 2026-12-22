@@ -4,7 +4,7 @@
 
 - 一頁摘要：[`summary_zh.md`](../../../complementarity/results/gf_learning_v1/summary_zh.md)
 - 結果資料夾說明（環境、實際指令、版本、續跑、檔案、不連 server 重算）：[`README.md`](../../../complementarity/results/gf_learning_v1/README.md)
-- 評估程式產生的表：[`tables_zh.md`](../../../complementarity/results/gf_learning_v1/tables_zh.md)（**表 3、表 4 有 4 列寫錯**，印成置換第 0 組的值；正確值在 [`contrasts.csv`](../../../complementarity/results/gf_learning_v1/contrasts.csv) 與本檔第 3 節，細節見結果資料夾的 README 開頭）
+- 評估程式產生的表：[`tables_zh.md`](../../../complementarity/results/gf_learning_v1/tables_zh.md)（正式評估原本寫出的檔案在表 3、表 4 有 4 行印成置換第 0 組的值；已用 `--tables-only` 從同樣的 csv 重寫，沒有第二次評估；原本的檔案在 [`superseded_tables/`](../../../complementarity/results/gf_learning_v1/superseded_tables/tables_zh.md)，經過見結果資料夾 README 的「tables_zh.md 的更正」）
 - 本檔的數字由程式從結果檔產生（×100、一位小數、由未四捨五入的值四捨五入一次；方括號是 95% percentile 區間；每一列都是 815 對、151 個場景、10 個任務）。
 
 （本檔寫於 2026-12-22 17:25，台北時間。）
@@ -428,12 +428,12 @@ PDF 版：[`fig_A.pdf`](../../../complementarity/results/gf_learning_v1/fig_A.pd
 
 - 實際指令、版本、續跑與完整性檢查：[`complementarity/results/gf_learning_v1/README.md`](../../../complementarity/results/gf_learning_v1/README.md) 第 2–6 節；也見 [`complementarity/README.md`](../../../complementarity/README.md)〈Training-length and data-amount supplement〉。
 - 不連 server 重算任一比較（點估計只需標準函式庫，區間需要 numpy）：同一份 README 第 8 節。
-- 訓練的大型檔案（每次訓練的 npz 與 .pt，約 31 GB）與 `history.csv.gz`、`oof_scores.csv.gz`、`oof_scores_perm_reps.csv.gz` 留在 server，sha256 在 `manifest.json`。
+- 訓練的大型檔案（每次訓練的 npz 與 .pt，約 31 GB）與 `oof_scores_perm_reps.csv.gz` 留在 server，sha256 在 `manifest.json`；所以 `perm_replicates.csv` 與「對照不穩定」的組數只能在 server 上重算。`history.csv.gz`、`oof_scores.csv.gz` 以分段提交，用 `bash complementarity/tools/gf_learning_bigfiles.sh join` 合併、`verify` 比對 sha256。
 
 ## 10. 給組員的人工核對
 
 1. 打開 [`contrasts.csv`](../../../complementarity/results/gf_learning_v1/contrasts.csv)，找 `id = A-DD`、`labels = true` 與 `id = B-DD`、`labels = true` 兩列，把 `estimate`、`ci_lo`、`ci_hi` 乘以 100 取一位小數，對照第 5 節；`reading_zh` 應是「無法區分」，`control_unstable` 應是 True。
-2. 同一個檔案裡 `labels = perm0` 的同名列是對照；確認報告與海報沒有把它當成真實標籤的值（`tables_zh.md` 表 3、表 4 就是這樣寫錯的 4 列）。
+2. 同一個檔案裡 `labels = perm0` 的同名列是對照；確認報告與海報沒有把它當成真實標籤的值（正式評估原本寫出的 `tables_zh.md` 表 3、表 4 就是這樣寫錯 4 行，現已更正）。
 3. 執行結果資料夾 README 第 8 節的第一段程式（不需要 numpy），確認 A-DD、B-DD 的點估計。
 4. 在 [`fits.csv`](../../../complementarity/results/gf_learning_v1/fits.csv) 篩 `labels = true`、`group = GF7`、`fraction = 100`、`selected_A100 = 1`，比較 `a10_epoch` 與 `a100_epoch`，確認 GF7 的 A10 與 A100 選到同一輪（A-OWN7 = 0 的原因）。
 5. 看圖 A 的 validation BCE：大多數設定在前幾輪之後上升，而 train BCE 持續下降（過度擬合跡象的定義）；看圖 B 右格，每個比例的區間都跨過 0（子集 1）。
@@ -446,7 +446,7 @@ PDF 版：[`fig_A.pdf`](../../../complementarity/results/gf_learning_v1/fig_A.pd
 | [`PLAN_GF_LEARNING.md`](../../plan/PLAN_GF_LEARNING.md) | 計畫、規則與執行紀錄（第 13 節） |
 | [`summary_zh.md`](../../../complementarity/results/gf_learning_v1/summary_zh.md) | 結果摘要 |
 | [`README.md`](../../../complementarity/results/gf_learning_v1/README.md)（結果資料夾） | 環境、指令、版本、續跑、檔案、重算 |
-| [`tables_zh.md`](../../../complementarity/results/gf_learning_v1/tables_zh.md) | 評估程式產生的表（表 3、表 4 有 4 列寫錯） |
+| [`tables_zh.md`](../../../complementarity/results/gf_learning_v1/tables_zh.md) | 評估程式產生的表（表 3、表 4 的 4 行已用 `--tables-only` 更正；原檔在 `superseded_tables/`，紀錄 `tables_fix.json`） |
 | [`metrics.csv`](../../../complementarity/results/gf_learning_v1/metrics.csv)、[`contrasts.csv`](../../../complementarity/results/gf_learning_v1/contrasts.csv)、[`perm_replicates.csv`](../../../complementarity/results/gf_learning_v1/perm_replicates.csv) | 數字的來源（0–1 尺度、未四捨五入） |
 | [`checks.json`](../../../complementarity/results/gf_learning_v1/checks.json)、[`manifest.json`](../../../complementarity/results/gf_learning_v1/manifest.json)、[`eval_log.txt`](../../../complementarity/results/gf_learning_v1/eval_log.txt) | 檢查、版本與評估紀錄 |
 | [`gfl_code_train.md`](../05_audit/gfl_code_train.md)、[`gfl_code_eval.md`](../05_audit/gfl_code_eval.md) | 程式的獨立查核 |
