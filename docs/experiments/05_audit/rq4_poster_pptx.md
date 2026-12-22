@@ -121,3 +121,89 @@
 ## 交給組員在 PowerPoint 中確認
 
 和 README「還要在 PowerPoint 裡確認的事」相同：開檔時不應出現修復提示；每個文字框的換行與溢出（題條、RQ1／RQ4 的列名、結論帶）；第一行的位置；π 的下標、箭頭與減號；作者那一行的中文字型；虛線與箭頭的外觀；匯出單頁 A0 PDF。另外請看一下題條與 footer 的空格寬度（次要問題 2）。
+
+## 第 2 輪（2026-12-22 15:20，台北時間）
+
+查核者：exampptx。查核對象：commit `f1a4382`（`make_poster.py`、`poster_v5.pptx`、`README.md`）。新的 `poster_v5.pptx`：15,749 bytes，sha256 `d51af424…3cbdc3`。
+
+### 結論
+
+**判定：通過（pass）。主要問題 0 項、次要問題 0 項、細節 2 項。** 第 1 輪的兩個次要問題與細節 1–3 都已修好，我用自己的程式重新確認過；細節 4 照製作者的說明，留給組員在 PowerPoint 中目視確認。這次修改沒有帶進新的錯誤。
+
+### 重新做的檢查（都用我自己的程式，不 import `make_poster`）
+
+- **產生與 rule 1。** 重新產生 `poster_v5.tex`，和 repo 中的檔案逐位元組相同；`--dump-layout` 的輸出和第 1 輪的版面清單逐位元組相同；`--pptx` 重新產生的檔案和 repo 中的 `poster_v5.pptx` 逐位元組相同。`--check` 與 `--verify-pptx docs/poster/poster_v5.pptx` 都通過。`b0d392c..HEAD` 只有 `f1a4382` 這一個 commit，只改了上面三個檔案；`poster_content.json` 與 `poster_v5.tex` 從 `9e8f9f7^` 到 HEAD 都沒有改動。
+- **套件。** 16 個部件、13 條 relationship，每個目標都存在、每個部件都有被連到、每個部件都有 content type。和第 1 輪的檔案逐部件比較，只有 `ppt/slides/slide1.xml` 不同；theme、母片、版面配置、presentation、rels 與 docProps 都沒變（theme 仍是完整的：12 色、major／minor 字型、填色、線條、效果、背景填色樣式各 3 個）。
+- **Schema 順序與屬性值。** 用第 1 輪的 schema 表重跑全部部件：不認得的元素 0 個，順序、必要子元素、必要屬性、屬性值錯誤 0 個。
+- **與版面比對。** 230 個基本圖形全部對上（257 個具名物件：149 個 `p:sp`、85 個 `p:cxnSp`、23 個 `p:grpSp`；文字框位置誤差 0 EMU）。第 1 輪的比對程式直接拿版面原文比，所以有 7 個文字框不同：四個題條、RQ1 的註記、結論句、footer。我在比對程式中加上自己寫的 TeX 排版規則（逐字元處理：`'` → U+2019、連續空格合成一個、去掉行首行尾空格，保留每個字元原本的粗體、顏色、斜體與下標）後，102 個文字框的文字與逐字元樣式全部相同，錯誤 0 個。內容檔沒有換行字元，所以沒有多行文字框受影響。
+- **數字與文字。** 投影片上的 110 個數字（64 種）與 LaTeX 版 PDF 的數字是同一個多重集合；英文單字的多重集合也相同。非 ASCII 字元比第 1 輪多了 U+2019 ’（3 次），和 PDF 相同；Arial 有這個字。在 `.tex` 中，題條寫成 `01  Task difficulty`、撇號寫成 `'`，PDF 中則是一個空格與 ’，所以 PowerPoint 版現在和 TeX 排出的結果一致。
+- **目視。** 我用自己的繪圖程式重畫新的 `slide1.xml`，和 LaTeX 版整頁並排看：各區塊、圖表與文字的位置都相同，沒有缺東西。題條是「01 Task difficulty」。Limits 那一行，π0.5 後面的 run 開頭有空格（`<a:t> for 04…`），我的圖中也有這個空格，所以製作者預覽中的「π0.5for」是他預覽程式的問題，不是投影片的問題。我的圖用 base-14 Helvetica，’ 畫成「#」，字距也比較粗略，這是我的繪圖程式的限制，不是投影片的問題。
+
+### 第 1 輪問題的處理
+
+| 第 1 輪 | 處理 | 我的確認 |
+|---|---|---|
+| 次要 1：沒有要求必要的 relationship | `REQUIRED_RELS`，依 content type 列出 | 刪 slide→slideLayout、slideLayout→slideMaster、slideMaster→theme、presentation→theme，`--verify-pptx` 都抓到，訊息是「0 … relationship(s), needs exactly 1」；slide 多一條 slideLayout 也抓到 |
+| 次要 2：連續空格 | `pptx_typeset()` 合併空格、去掉行首行尾空格 | 投影片文字中沒有連續空格，也沒有行首行尾空格（用我自己的 parser 確認）；改回兩個空格、在段首加空格、在 run 交界處造成兩個空格，都被抓到 |
+| 細節 1：直撇號 | 同一函式，和 fontspec Ligatures=TeX 的對應相同 | 三處都是 U+2019；改回 `'` 會被抓到 |
+| 細節 2：屬性值 | `OOXML_VALUES`，套用到所有部件 | 母片 `sz=99`、投影片 `sz=400001`、小寫顏色、`anchor="middle"`、`ln w=-1`、無效箭頭種類、`lang="english"` 都抓到 |
+| 細節 3：只能查固定路徑 | `--verify-pptx FILE` | 下面的變異測試全部用它直接查變異檔 |
+| 細節 4：網址中的帳號、箭頭與轉角 | 不改程式；README 加上在 PowerPoint 中目視確認 | 同意。網址是內容檔裡的公開 repo 地址，LaTeX 版也一樣 |
+
+### 變異測試（第 2 輪）
+
+每個變異都在新檔案的暫存副本上做。「--check」欄：在鏡像目錄中跑未修改的 `--check`。「--verify-pptx」欄：只做結構查核，不和產生器的輸出比對。
+
+| 變異 | --check | --verify-pptx 單獨 |
+|---|---|---|
+| (f) 物件移動 1 mm（rq2/key_number x + 36000） | 抓到 | 抓到（box） |
+| (f) 改一段文字（71.0 → 71.1） | 抓到 | 抓到（text） |
+| (f) 改字級（標題 9564 → 9500） | 抓到 | 抓到（size） |
+| (f) 刪 relationship：slide → slideLayout | 抓到 | 抓到（0 slideLayout） |
+| (f) shape id 重複 | 抓到 | 抓到 |
+| (f) a:rPr 兩個子元素對調（solidFill ↔ latin） | 抓到 | 抓到（順序） |
+| (f) 投影片大小 cy + 1 | 抓到 | 抓到 |
+| 刪 slideLayout → slideMaster | 抓到 | 抓到 |
+| 刪 slideMaster → theme | 抓到 | 抓到 |
+| 刪 presentation → theme | 抓到 | 抓到 |
+| 刪 slideMaster → slideLayout | 抓到 | 抓到（r:id 指不到） |
+| 刪 package → officeDocument | 抓到 | 抓到（presentation 沒被連到） |
+| slide 多一條 slideLayout relationship | 抓到 | 抓到（2 條） |
+| `p:sldId` 的 r:id 指到 theme | 抓到 | 抓到（類型錯） |
+| `p:sldLayoutId` 的 r:id 指到 theme | 抓到 | 抓到（類型錯） |
+| 題條改回兩個空格 | 抓到 | 抓到 |
+| 撇號改回 `'` | 抓到 | 抓到 |
+| 段首加空格 | 抓到 | 抓到 |
+| run 交界處兩個空格（π0.5 之後） | 抓到 | 抓到 |
+| en dash 改成 `--` | 抓到 | 抓到 |
+| `sz=400001` | 抓到 | 抓到 |
+| 投影片顏色改小寫 | 抓到 | 抓到 |
+| `anchor="middle"` | 抓到 | 抓到 |
+| `a:ln w="-1"` | 抓到 | 抓到 |
+| `tailEnd` 種類無效 | 抓到 | 抓到 |
+| `lang="english"` | 抓到 | 抓到 |
+| theme 少一個填色樣式（剩 2 個） | 抓到 | 抓到（需要 3 個） |
+| theme 少一個效果樣式 | 抓到 | 抓到 |
+| theme 少 majorFont | 抓到 | 抓到 |
+| theme 少 accent6 | 抓到 | 抓到 |
+| 母片文字樣式 `sz=99` | 抓到 | 抓到 |
+| 刪 slide 的 content type override | 抓到 | 抓到 |
+| 兩個物件同名 | 抓到 | 抓到 |
+| 加一個 p:pic | 抓到 | 抓到 |
+| docProps 加 dc:creator | 抓到 | 抓到 |
+
+35 個變異全部被抓到，而且每一個單靠結構查核就抓得到。另有兩個變異是我做壞的：一個多加了屬性，一個讓 XML 不 well-formed。它們也被抓到，但不是因為原本要測的原因，所以不列入上表，已改成上表中正確的版本。
+
+### 細節（第 2 輪）
+
+1. `TEX_LIGATURES` 只列了 `'`、`` ` ``、`--`、`---` 和雙引號組合。TeX 的 tex-text 對應據我所知還包括 `"` → ” 與 `` !` ``／`` ?` ``，但我沒有拿本機編譯過的對應表核對。投影片文字的檢查也不擋 `"`。目前內容檔沒有這些字元，所以這次的檔案不受影響。
+2. `pptx_typeset()` 是在還帶著行內標記的原文上做替換。如果日後在 `π_{…}` 這類下標中出現 `'`，TeX 會在數學模式中把它排成 prime，PowerPoint 版則會變成 ’。目前沒有這種文字。製作者自己列出的換行問題（`\n` 在 TeX 中印成空格，在 PowerPoint 中變成新段落）也屬於同一類：目前不受影響，日後改內容檔時要留意。
+
+### 隱私與 rule 1
+
+- docProps 只有 `dc:title`（海報標題），沒有 creator；app.xml 只有投影片數。整個套件 grep 找不到主機名稱、`/home/`、`/tmp/`、e-mail、GPU 型號或 UUID；唯一的帳號字串是 footer 的公開 repo 網址（見第 1 輪細節 4）。`f1a4382` 的 commit message 中也沒有私人識別資訊。
+- 本輪我只在這份筆記後面加上這一節，沒有改動製作者的檔案。
+
+### 這次查核無法保證的事
+
+和第 1 輪相同：本機沒有 PowerPoint 或 LibreOffice，所以無法確認開檔時不會跳出修復提示、實際換行與溢出、第一行的位置、字型替代、箭頭與虛線的外觀，以及匯出的 PDF。schema 與屬性值表是我依照自己對 ECMA-376 的了解寫的，沒有拿 .xsd 檔做正式驗證。能保證的是：套件結構、relationship、子元素順序、屬性與屬性值都符合我自己的獨立表，而且和製作者的表各自檢查都是零錯誤；投影片內容和版面清單逐一相符，數字和 LaTeX 版相同。
