@@ -1,0 +1,262 @@
+{
+  "_about": "Content of the A0 poster (draft v5). All copy text and every plotted number. Renderers: complementarity/scripts/make_poster.py (--tex; a PowerPoint renderer can consume the same primitive list, see --dump-layout). Numbers are stored UNROUNDED as they stand in the result table named in 'source'; the renderer rounds once (half to even, as docs/report/v3_numbers.tex). Inline marks in text: **bold**, ==wine-red bold==, _{x} subscript, {n:ID} value of number ID, {n:ID:ci} its 95% interval, {n:ID:np} its pair count, {n:ID:ns} its scene count. Check: python3 -B complementarity/scripts/make_poster.py --check",
+  "meta": {
+    "page_mm": [841, 1189],
+    "margin_mm": 25,
+    "column_mm": 385,
+    "gutter_mm": 21,
+    "bands_mm": {"header": 135, "method": 130, "row": 360, "conclusion": 94, "gap": 15},
+    "colors": {
+      "wine": "980D2B",
+      "pink": "EF9999",
+      "yellow": "FFF2A8",
+      "ink": "1A1A1A",
+      "blue": "1F3A68",
+      "grey": "6B6B6B",
+      "rule": "C8C8C8",
+      "white": "FFFFFF"
+    },
+    "fonts": {
+      "latin": "TeX Gyre Heros (texgyreheros-*.otf)",
+      "cjk": "NotoSansCJKtc-Regular-subset.otf (docs/poster/fonts/, the nine glyphs of the authors' names)",
+      "math": "Latin Modern Math (Greek letters only)"
+    },
+    "sizes_pt": {
+      "title": 96, "subtitle": 44, "authors": 40,
+      "bar": 48, "question": 34, "body": 33, "method_head": 33, "method": 32,
+      "key": 62, "key_caption": 26,
+      "row_label": 30, "row_note": 26, "value": 28, "tick": 28, "axis_title": 26, "chart_note": 26,
+      "conclusion": 36, "limit": 30, "footer": 26
+    },
+    "size_rules_pt": {
+      "title": [86, 102], "authors": [38, 44], "bar": [44, 52], "question": [32, 36], "body": [32, 36],
+      "method": [32, 36], "method_head": [32, 36], "conclusion": [32, 36], "key": [54, 70], "floor": 26
+    },
+    "body_words_target": [160, 220],
+    "body_roles": ["question", "body", "method", "method_head", "conclusion"]
+  },
+
+  "header": {
+    "title": "What Do Robot Failure Detectors Learn?",
+    "subtitle": "From task difficulty and starting scenes to camera images: an experimental analysis",
+    "authors": ["林冠辰", "邱品諺", "蔡承恩"],
+    "course": "Course Final Project, 2026"
+  },
+
+  "method": {
+    "runs": {
+      "head": "Same task, same starting scene, several runs",
+      "legend_success": "success",
+      "legend_failure": "failure",
+      "scene_label": "one starting scene",
+      "outcomes": ["S", "F", "S", "S", "F"],
+      "caption": "Schematic. Real case: one task, {n:moka_scenes} scenes × 5 runs: {n:moka_never} always succeed, {n:moka_always} always fail, {n:moka_mixed} mixed."
+    },
+    "pair": {
+      "head": "Score each failure–success pair",
+      "text": "Failure gets the higher risk score: 1. Tie: ½. Reversed: 0.",
+      "bar_failure": "failed run",
+      "bar_success": "successful run",
+      "axis": "risk score (schematic)"
+    },
+    "auroc": {
+      "key": "50",
+      "text": "**AUROC** (×100) is the mean over all pairs. ==50 = random ordering==, not a success rate."
+    },
+    "scope": "Data for 02–04: SmolVLA on LIBERO-10 (simulation), {n:data_scenes} starting scenes, {n:data_runs} runs, {n:data_fail} failures; {n:mid_pairs} same-scene pairs in {n:mid_scenes} scenes at mid-episode (step 250). 01 uses the released ActProbe data."
+  },
+
+  "panels": [
+    {
+      "id": "rq1",
+      "bar": "01  Task difficulty",
+      "question": "How far does knowing only the task get you?",
+      "figure": {
+        "kind": "dumbbell",
+        "axis": {"min": 50, "max": 90, "ticks": [50, 60, 70, 80, 90], "ref": 50, "ref_label": "50 = random",
+                 "title": "AUROC ×100, seen tasks, all pairs pooled (most pairs compare different tasks)"},
+        "series": [
+          {"key": "lookup", "label": "Task lookup", "shape": "square", "color": "blue"},
+          {"key": "actprobe", "label": "ActProbe", "shape": "circle", "color": "wine"}
+        ],
+        "direct_label_row": 1,
+        "right_column": {"head": "ActProbe − lookup", "key": "gap"},
+        "rows": [
+          {"label": "π_{0}", "actprobe": "rq1_ap_pi0", "lookup": "rq1_lu_pi0", "gap": "rq1_gap_pi0"},
+          {"label": "OpenVLA", "actprobe": "rq1_ap_openvla", "lookup": "rq1_lu_openvla", "gap": "rq1_gap_openvla"},
+          {"label": "GR00T", "actprobe": "rq1_ap_groot", "lookup": "rq1_lu_groot", "gap": "rq1_gap_groot"},
+          {"label": "π_{0.5} single-stage", "actprobe": "rq1_ap_pi05s", "lookup": "rq1_lu_pi05s", "gap": "rq1_gap_pi05s"},
+          {"label": "π_{0.5} multi-stage", "actprobe": "rq1_ap_pi05l", "lookup": "rq1_lu_pi05l", "gap": "rq1_gap_pi05l"}
+        ],
+        "note": "Task lookup: each task's failure rate in the training split; it never watches the robot."
+      },
+      "key": {"number": "rq1_maxgap4", "caption": "points or less in 4 of 5 settings"},
+      "answer": "A table of per-task failure rates is within {n:rq1_maxgap4} points of ActProbe in four of five settings, and most pooled pairs compare different tasks."
+    },
+    {
+      "id": "rq2",
+      "bar": "02  Starting scene",
+      "question": "With the task fixed, how much does the starting scene matter?",
+      "figure": {
+        "kind": "ci_rows",
+        "axis": {"min": 50, "max": 80, "ticks": [50, 60, 70, 80], "ref": 50, "ref_label": "50 = random",
+                 "title": "AUROC ×100, STAC-Single, same task, step 130"},
+        "sketch": "pairing",
+        "rows": [
+          {"label": "Different scenes", "number": "rq2_diff_scene", "shape": "square", "color": "blue", "sketch": "different",
+           "note": "{n:rq2_diff_scene:np} pairs"},
+          {"label": "Same scene", "number": "rq2_same_scene", "shape": "circle", "color": "wine", "sketch": "same",
+           "note": "{n:rq2_same_scene:np} pairs, {n:rq2_same_scene:ns} scenes"}
+        ]
+      },
+      "key": {"number": "rq2_drop", "caption": "points [{n:rq2_drop:ci}], same scene minus different scenes"},
+      "answer": "Scored only on runs that share a starting scene, the same detector falls from {n:rq2_diff_scene} to {n:rq2_same_scene}: part of the score comes from recognising hard scenes."
+    },
+    {
+      "id": "rq3",
+      "bar": "03  A stalled arm?",
+      "question": "Does the detector only see that the arm has stopped moving?",
+      "figure": {
+        "kind": "ci_rows",
+        "axis": {"min": 40, "max": 80, "ticks": [40, 50, 60, 70, 80], "ref": 50, "ref_label": "50 = random",
+                 "title": "AUROC ×100, {n:rq3_actprobe:np} same-scene pairs with similar path length, step 250"},
+        "rows": [
+          {"label": "Total path length", "number": "rq3_path", "shape": "square", "color": "blue", "note": "rule, no training"},
+          {"label": "Recent motion", "number": "rq3_recent", "shape": "triangle", "color": "blue", "note": "rule: last 5 policy calls"},
+          {"label": "ActProbe", "number": "rq3_actprobe", "shape": "circle", "color": "wine", "note": "learned detector"}
+        ],
+        "status": "Added after the main results were seen; descriptive."
+      },
+      "key": {"number": "rq3_recent", "caption": "recent motion alone"},
+      "answer": "ActProbe stays above chance, but a rule that only checks recent motion reaches {n:rq3_recent}, so we cannot rule out that it relies on recent stalls."
+    },
+    {
+      "id": "rq4",
+      "bar": "04  Do images add anything?",
+      "question": "Once actions and arm state are known, do camera images add predictive value?",
+      "figure": {
+        "kind": "diff_rows",
+        "axis": {"min": -12, "max": 8, "ticks": [-10, -5, 0, 5], "ref": 0, "ref_label": "0 = no difference",
+                 "title": "Image minus no image, AUROC difference ×100, {n:rq4_m7m4:np} same-scene pairs, step 250",
+                 "left_hint": "lower with images", "right_hint": "higher with images"},
+        "max_rows": 4,
+        "rows": [
+          {"label": "M7 − M4", "number": "rq4_m7m4", "shape": "circle", "color": "wine",
+           "note": "LSTM monitor; exploratory"},
+          {"label": "GF7 − GF4", "number": "rq4_gf7gf4", "shape": "diamond", "color": "blue",
+           "note": "gated fusion; exploratory, added after the freeze"}
+        ],
+        "_rows_pending": "COORDINATOR BLOCK, not rendered: rows from the training-length (A) and data-amount (B) experiments are added here as further entries of 'rows' (same fields; numbers in 'numbers' with their source) once their results exist. Up to max_rows rows fit without a layout change."
+      },
+      "key": null,
+      "answer": "Neither difference can be distinguished from zero. On these data we could not show that images improve the ranking once actions and arm state are known."
+    }
+  ],
+
+  "conclusion": {
+    "sentence": "Much of a failure detector's score can come from knowing the task and the starting scene; fix both, compare with simple motion rules, and test camera images against the same model without them.",
+    "limit": "Limits: simulation only; 02–04 use one policy (SmolVLA) and re-use the same runs; the image comparisons are exploratory.",
+    "footer": "Code, result tables and the full report: github.com/gclinian/actprobe-revisited   ·   Run with AI research agents under the authors' direction."
+  },
+
+  "numbers": {
+    "rq1_ap_pi0": {"label": "ActProbe (full), pi0 LIBERO seen, paper metric, seed mean", "value": 83.25170068027211, "scale": 1, "decimals": 1,
+      "n_pairs": 9800, "status": "earlier audit of the released data (re-analysis)",
+      "source": {"file": "audit/results/review_tables/T1_cells.csv", "key": {"benchmark": "pi0_libero", "protocol": "seen", "metric": "PAPER", "window": "cohort"}, "column": "full_mean", "n_pairs_column": "n_pairs"}},
+    "rq1_ap_openvla": {"label": "ActProbe (full), OpenVLA LIBERO seen, paper metric, seed mean", "value": 75.13385783751298, "scale": 1, "decimals": 1,
+      "n_pairs": 12202, "status": "earlier audit of the released data (re-analysis)",
+      "source": {"file": "audit/results/review_tables/T1_cells.csv", "key": {"benchmark": "openvla_libero", "protocol": "seen", "metric": "PAPER", "window": "cohort"}, "column": "full_mean", "n_pairs_column": "n_pairs"}},
+    "rq1_ap_groot": {"label": "ActProbe (full), GR00T RoboCasa seen, paper metric, seed mean", "value": 83.39840694996704, "scale": 1, "decimals": 1,
+      "n_pairs": 890786, "status": "earlier audit of the released data (re-analysis)",
+      "source": {"file": "audit/results/review_tables/T1_cells.csv", "key": {"benchmark": "groot_robocasa", "protocol": "seen", "metric": "PAPER", "window": "cohort"}, "column": "full_mean", "n_pairs_column": "n_pairs"}},
+    "rq1_ap_pi05s": {"label": "ActProbe (full), pi0.5 RoboCasa single-stage seen, paper metric, seed mean", "value": 76.62049158217101, "scale": 1, "decimals": 1,
+      "n_pairs": 42014, "status": "earlier audit of the released data (re-analysis)",
+      "source": {"file": "audit/results/review_tables/T1_cells.csv", "key": {"benchmark": "pi05_robocasa", "protocol": "seen", "metric": "PAPER", "window": "cohort"}, "column": "full_mean", "n_pairs_column": "n_pairs"}},
+    "rq1_ap_pi05l": {"label": "ActProbe (full), pi0.5 RoboCasa multi-stage seen, paper metric, seed mean", "value": 76.84176809737347, "scale": 1, "decimals": 1,
+      "n_pairs": 3122, "status": "earlier audit of the released data (re-analysis)",
+      "source": {"file": "audit/results/review_tables/T1_cells.csv", "key": {"benchmark": "pi05_robocasa_multistage", "protocol": "seen", "metric": "PAPER", "window": "cohort"}, "column": "full_mean", "n_pairs_column": "n_pairs"}},
+    "rq1_lu_pi0": {"label": "lookup table (task_prior), pi0 LIBERO seen, paper metric", "value": 0.8341836734693877, "scale": 100, "decimals": 1,
+      "n_pairs": 9800, "status": "earlier audit of the released data (re-analysis)",
+      "source": {"file": "audit/results/audit_CV/bootstrap.csv", "key": {"benchmark": "pi0_libero", "protocol": "seen", "metric": "PAPER", "seedset": "ens", "kind": "single", "detector": "task_prior"}, "column": "point", "n_pairs_column": "n_pairs"}},
+    "rq1_lu_openvla": {"label": "lookup table (task_prior), OpenVLA LIBERO seen, paper metric", "value": 0.6938206851335846, "scale": 100, "decimals": 1,
+      "n_pairs": 12202, "status": "earlier audit of the released data (re-analysis)",
+      "source": {"file": "audit/results/audit_CV/bootstrap.csv", "key": {"benchmark": "openvla_libero", "protocol": "seen", "metric": "PAPER", "seedset": "ens", "kind": "single", "detector": "task_prior"}, "column": "point", "n_pairs_column": "n_pairs"}},
+    "rq1_lu_groot": {"label": "lookup table (task_prior), GR00T RoboCasa seen, paper metric", "value": 0.8022499231016204, "scale": 100, "decimals": 1,
+      "n_pairs": 890786, "status": "earlier audit of the released data (re-analysis)",
+      "source": {"file": "audit/results/audit_CV/bootstrap.csv", "key": {"benchmark": "groot_robocasa", "protocol": "seen", "metric": "PAPER", "seedset": "ens", "kind": "single", "detector": "task_prior"}, "column": "point", "n_pairs_column": "n_pairs"}},
+    "rq1_lu_pi05s": {"label": "lookup table (task_prior), pi0.5 RoboCasa single-stage seen, paper metric", "value": 0.7498690912552959, "scale": 100, "decimals": 1,
+      "n_pairs": 42014, "status": "earlier audit of the released data (re-analysis)",
+      "source": {"file": "audit/results/audit_CV/bootstrap.csv", "key": {"benchmark": "pi05_robocasa", "protocol": "seen", "metric": "PAPER", "seedset": "ens", "kind": "single", "detector": "task_prior"}, "column": "point", "n_pairs_column": "n_pairs"}},
+    "rq1_lu_pi05l": {"label": "lookup table (task_prior), pi0.5 RoboCasa multi-stage seen, paper metric", "value": 0.732222934016656, "scale": 100, "decimals": 1,
+      "n_pairs": 3122, "status": "earlier audit of the released data (re-analysis)",
+      "source": {"file": "audit/results/audit_CV/bootstrap.csv", "key": {"benchmark": "pi05_robocasa_multistage", "protocol": "seen", "metric": "PAPER", "seedset": "ens", "kind": "single", "detector": "task_prior"}, "column": "point", "n_pairs_column": "n_pairs"}},
+    "rq1_gap_pi0": {"label": "ActProbe seed mean minus lookup table, pi0", "decimals": 1, "signed": true, "derived": {"op": "diff", "a": "rq1_ap_pi0", "b": "rq1_lu_pi0"}},
+    "rq1_gap_openvla": {"label": "ActProbe seed mean minus lookup table, OpenVLA", "decimals": 1, "signed": true, "derived": {"op": "diff", "a": "rq1_ap_openvla", "b": "rq1_lu_openvla"}},
+    "rq1_gap_groot": {"label": "ActProbe seed mean minus lookup table, GR00T", "decimals": 1, "signed": true, "derived": {"op": "diff", "a": "rq1_ap_groot", "b": "rq1_lu_groot"}},
+    "rq1_gap_pi05s": {"label": "ActProbe seed mean minus lookup table, pi0.5 single-stage", "decimals": 1, "signed": true, "derived": {"op": "diff", "a": "rq1_ap_pi05s", "b": "rq1_lu_pi05s"}},
+    "rq1_gap_pi05l": {"label": "ActProbe seed mean minus lookup table, pi0.5 multi-stage", "decimals": 1, "signed": true, "derived": {"op": "diff", "a": "rq1_ap_pi05l", "b": "rq1_lu_pi05l"}},
+    "rq1_maxgap4": {"label": "largest absolute ActProbe - lookup gap over the four settings other than OpenVLA", "decimals": 1, "derived": {"op": "max_abs", "of": ["rq1_gap_pi0", "rq1_gap_groot", "rq1_gap_pi05s", "rq1_gap_pi05l"]}},
+
+    "rq2_diff_scene": {"label": "STAC-Single, same-task pairs between different scenes, q = 0.25 (step 130)", "value": 70.96415489272631, "scale": 1, "decimals": 1,
+      "ci_lo": 67.0, "ci_hi": 74.6, "ci_note": "the table stores the interval already rounded to 1 decimal; transcribed, not rounded again", "n_pairs": 137592,
+      "status": "replicated-scene decomposition (earlier phase)",
+      "source": {"file": "audit/results/rep_decomp/reviewer_compare.csv", "key": {"item": "between scenes", "q": "0.25"}, "column": "mine", "ci_column": "mine_ci", "n_pairs_column": "mine_pairs"}},
+    "rq2_same_scene": {"label": "STAC-Single, same-scene pairs, q = 0.25 (step 130)", "value": 0.6067226890756302, "scale": 100, "decimals": 1,
+      "ci_lo": 0.5613294102852409, "ci_hi": 0.6499567847882455, "n_pairs": 1190, "n_scenes": 188,
+      "status": "replicated-scene decomposition (earlier phase); same value in the progress table",
+      "source": {"file": "audit/results/final_1223_v3/progress/progress_table.csv", "key": {"id": "PG-b-c13-STAC-ALL"}, "column": "value", "ci_lo_column": "lo95", "ci_hi_column": "hi95", "n_pairs_column": "n_pairs", "n_scenes_column": "n_scenes", "macro": "PG-b-c13-STAC-ALL"},
+      "cross_check": {"file": "audit/results/rep_decomp/reviewer_compare.csv", "key": {"item": "inside one scene", "q": "0.25"}, "column": "mine", "scale": 1}},
+    "rq2_drop": {"label": "STAC-Single, between-scene minus same-scene AUROC, q = 0.25; displayed negated (same - different)", "value": 10.291885985163296, "scale": 1, "decimals": 1, "negate": true, "signed": true,
+      "ci_lo": 5.2, "ci_hi": 15.6, "ci_note": "the table stores the interval already rounded to 1 decimal; transcribed, not rounded again",
+      "status": "replicated-scene decomposition (earlier phase)",
+      "source": {"file": "audit/results/rep_decomp/reviewer_compare.csv", "key": {"item": "between - within", "q": "0.25"}, "column": "mine", "ci_column": "mine_ci"}},
+
+    "rq3_path": {"label": "minus total path length (motion score -m_path), NEAR pairs, c = 25", "value": 0.5367647058823529, "scale": 100, "decimals": 1,
+      "ci_lo": 0.47343857365955233, "ci_hi": 0.6052671211160431, "n_pairs": 408, "n_scenes": 110,
+      "status": "not pre-specified; proposed after the v3 results were seen; descriptive",
+      "source": {"file": "audit/results/final_1223_v3/progress/progress_table.csv", "key": {"id": "PG-b-c25-MOTION-NEAR"}, "column": "value", "ci_lo_column": "lo95", "ci_hi_column": "hi95", "n_pairs_column": "n_pairs", "n_scenes_column": "n_scenes", "macro": "PG-b-c25-MOTION-NEAR"}},
+    "rq3_recent": {"label": "minus recent motion (last 5 calls, -m_last5), NEAR pairs, c = 25", "value": 0.6470588235294118, "scale": 100, "decimals": 1,
+      "ci_lo": 0.5863009152624561, "ci_hi": 0.7106251377562265, "n_pairs": 408, "n_scenes": 110,
+      "status": "not pre-specified; proposed after the v3 results were seen; descriptive",
+      "source": {"file": "audit/results/final_1223_v3/progress/progress_table.csv", "key": {"id": "PG-b-c25-MOTIONL5-NEAR"}, "column": "value", "ci_lo_column": "lo95", "ci_hi_column": "hi95", "n_pairs_column": "n_pairs", "n_scenes_column": "n_scenes", "macro": "PG-b-c25-MOTIONL5-NEAR"}},
+    "rq3_actprobe": {"label": "ActProbe (full), NEAR pairs, c = 25", "value": 0.5906862745098039, "scale": 100, "decimals": 1,
+      "ci_lo": 0.5474965639568359, "ci_hi": 0.6355953691709842, "n_pairs": 408, "n_scenes": 110,
+      "status": "not pre-specified; proposed after the v3 results were seen; descriptive",
+      "source": {"file": "audit/results/final_1223_v3/progress/progress_table.csv", "key": {"id": "PG-b-c25-ACTPROBE-NEAR"}, "column": "value", "ci_lo_column": "lo95", "ci_hi_column": "hi95", "n_pairs_column": "n_pairs", "n_scenes_column": "n_scenes", "macro": "PG-b-c25-ACTPROBE-NEAR"}},
+
+    "rq4_m7m4": {"label": "M7 - M4, within-scene, c = 25 (step 250), SmolVLA", "value": -0.0314928425357874, "scale": 100, "decimals": 1, "signed": true,
+      "ci_lo": -0.0774936982394656, "ci_hi": 0.0128973525148601, "n_pairs": 815, "n_scenes": 151,
+      "status": "exploratory, fixed in the phase-2 addendum before its number; reading: cannot be distinguished",
+      "source": {"file": "complementarity/results/09_phase2_summary/official_table.csv", "key": {"id": "A-25-wi-M7mM4"}, "column": "point", "ci_lo_column": "lo95", "ci_hi_column": "hi95", "n_pairs_column": "n_pairs", "n_scenes_column": "n_scenes", "macro": "P2:A-25-wi-M7mM4"}},
+    "rq4_gf7gf4": {"label": "GF7 - GF4, true labels, within-scene, c = 25 (step 250), SmolVLA", "value": -0.032719836400817999, "scale": 100, "decimals": 1, "signed": true,
+      "ci_lo": -0.073383297028807068, "ci_hi": 0.0057392296497251498, "n_pairs": 815, "n_scenes": 151,
+      "status": "exploratory supplement added after the freeze (gf25_v1); permuted-label control passed; reading: cannot be distinguished",
+      "source": {"file": "complementarity/results/gated_fusion/contrasts.csv", "key": {"id": "C2", "labels": "true"}, "column": "estimate", "ci_lo_column": "ci_lo", "ci_hi_column": "ci_hi", "n_pairs_column": "n_pairs", "n_scenes_column": "n_cells", "macro": "GF-C2-TRUE"}},
+
+    "data_scenes": {"label": "starting scenes in the exact-replicate set E", "value": 500, "integer": true,
+      "source": {"file": "audit/results/rep/A1_icc.csv", "key": {"task": "pooled"}, "column": "n_inits"}},
+    "data_runs": {"label": "runs (episodes) in the exact-replicate set E", "value": 2750, "integer": true,
+      "source": {"file": "audit/results/rep/A1_icc.csv", "key": {"task": "pooled"}, "column": "n_episodes"}},
+    "data_fail": {"label": "failures in the exact-replicate set E", "value": 902, "integer": true,
+      "source": {"file": "audit/results/rep/A1_icc.csv", "key": {"task": "pooled"}, "column": "n_fail"}},
+    "mid_pairs": {"label": "same-scene failure-success pairs at c = 25 (step 250)", "value": 815, "integer": true,
+      "source": {"file": "audit/results/final_1223_v3/progress/progress_table.csv", "key": {"id": "PG-b-c25-ALL-NPAIRS"}, "column": "value", "macro": "PG-b-c25-ALL-NPAIRS"}},
+    "mid_scenes": {"label": "scenes with a same-scene pair at c = 25 (step 250)", "value": 151, "integer": true,
+      "source": {"file": "audit/results/final_1223_v3/progress/progress_table.csv", "key": {"id": "PG-b-c25-ALL-NSCENES"}, "column": "value", "macro": "PG-b-c25-ALL-NSCENES"}},
+    "moka_scenes": {"label": "scenes of the task 'put both moka pots on the stove' (5 runs each)", "value": 50, "integer": true,
+      "source": {"file": "audit/results/rep/A1_k_distribution.csv", "key": {"scope": "nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove", "k": "0"}, "column": "n_inits"}},
+    "moka_never": {"label": "moka-pot scenes with 0 of 5 runs failing", "value": 9, "integer": true,
+      "source": {"file": "audit/results/rep/A1_k_distribution.csv", "key": {"scope": "nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove", "k": "0"}, "column": "observed"}},
+    "moka_always": {"label": "moka-pot scenes with 5 of 5 runs failing", "value": 12, "integer": true,
+      "source": {"file": "audit/results/rep/A1_k_distribution.csv", "key": {"scope": "nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove", "k": "5"}, "column": "observed"}},
+    "moka_k1": {"label": "moka-pot scenes with 1 of 5 runs failing", "value": 8, "integer": true,
+      "source": {"file": "audit/results/rep/A1_k_distribution.csv", "key": {"scope": "nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove", "k": "1"}, "column": "observed"}},
+    "moka_k2": {"label": "moka-pot scenes with 2 of 5 runs failing", "value": 4, "integer": true,
+      "source": {"file": "audit/results/rep/A1_k_distribution.csv", "key": {"scope": "nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove", "k": "2"}, "column": "observed"}},
+    "moka_k3": {"label": "moka-pot scenes with 3 of 5 runs failing", "value": 9, "integer": true,
+      "source": {"file": "audit/results/rep/A1_k_distribution.csv", "key": {"scope": "nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove", "k": "3"}, "column": "observed"}},
+    "moka_k4": {"label": "moka-pot scenes with 4 of 5 runs failing", "value": 8, "integer": true,
+      "source": {"file": "audit/results/rep/A1_k_distribution.csv", "key": {"scope": "nom_long/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove", "k": "4"}, "column": "observed"}},
+    "moka_mixed": {"label": "moka-pot scenes with mixed outcomes (1 to 4 of 5 runs failing)", "integer": true, "derived": {"op": "sum", "of": ["moka_k1", "moka_k2", "moka_k3", "moka_k4"]}}
+  }
+}
