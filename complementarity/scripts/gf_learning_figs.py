@@ -178,7 +178,7 @@ def fig_b(dirp: Path) -> None:
     note = "dashed line: chance (50)"
     if any(k.endswith(("-u2", "-u3")) for k in cm.index):
         note += "; open markers: subsets 2 and 3"
-    a1.text(0.99, 0.02, note, transform=a1.transAxes, ha="right", fontsize=7, color="#555555")
+    a1.text(0.0, -0.36, note, transform=a1.transAxes, ha="left", va="top", fontsize=7, color="#555555")
     for e in ("pdf", "png"):
         fig.savefig(dirp / f"fig_B.{e}", bbox_inches="tight", dpi=200)
     plt.close(fig)
