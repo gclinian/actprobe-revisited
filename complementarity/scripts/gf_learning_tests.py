@@ -5,13 +5,16 @@ items 1-6 (training side: comp/gfl.py and scripts/gf_learning.py).
                 constructed example (true and permuted labels), 3v the validation AUROC on artificial scores, 4 the
                 candidate tracker on hand-made sequences (and mutants of it), 4u the update checks of a synthetic fit
                 with 700+ updates, 6 fit files (atomic write, read-back, resume rejects other config / code / runner
-                sha and damaged files) and bit-identical repeat of a short fit
-  --real        real data (server; --device cuda for the fits): 1 fit_long = comp.gf.fit_gf (GF7, GF4; fold 0, seed 0,
-                first grid cell, full train; 25 epochs with the patience stop inside the window, and 5 epochs without
-                it; record off = record on), 1u update checks of real short fits at 100 and 25 percent, 2 subsets and
-                standardisation statistics, 3 validation pairs = build_pairs(25) restricted to the fold's validation
+                sha and damaged files) and bit-identical repeat of a short fit, 6u the uniformity check behind the
+                DONE files, 6g the start gates of the formal run (also for a worker started with --worker-id)
+  --real        real data (server; --device cuda for the fits): 1 fit_long = comp.gf.fit_gf (GF7, GF4, GF6; fold 0,
+                seed 0, first grid cell, full train; 25 epochs with the patience stop inside the window, and 5 epochs
+                without it; record off = record on), 1u update checks of real short fits at 100 and 25 percent, 2
+                subsets and standardisation statistics, 3 validation pairs = build_pairs(25) restricted to the fold's validation
                 episodes (five folds) and under permuted labels, 5 labels (perm0 = fit_labels_v4 and the y_fit_sha of
-                gf25_v1, NaN rows, perm1-4, counts), 6r a real short fit twice = bit-identical, file read-back
+                gf25_v1, NaN rows, perm1-4, counts), 6r a real short fit twice = bit-identical, file read-back,
+                2r the runner's Ctx.for_job for all 2,460 formal jobs = direct subsets / labels / part, 3f validation
+                pairs inside permuted fit_long fits come from the permuted labels
 No test computes or reads a quantity of TEST episodes of a trained model: the fits are compared with each other and with
 fit_gf (training and validation records, weights); the metric code uses artificial scores. Every test also runs on a
 deliberately wrong input on which it must fail ("fails_on_bad_input" must be true).
@@ -52,9 +55,10 @@ import gf_learning as GR  # noqa: E402
 from gf_tests import np_slot_stats, synth_data, synth_labels, synth_split  # noqa: E402
 
 SYNTHETIC = ("1s_fit_long_equals_fit_gf_synthetic", "3s_val_pairs_constructed", "3v_val_auroc_artificial",
-             "4_candidates_hand_made", "4u_update_checks_synthetic", "6s_files_resume_repeat")
-REAL = ("1_fit_long_equals_fit_gf_real", "1u_update_checks_real", "2_subsets_statistics", "3_val_pairs_real",
-        "5_labels", "6r_repeat_and_files_real")
+             "4_candidates_hand_made", "4u_update_checks_synthetic", "6s_files_resume_repeat", "6u_uniformity",
+             "6g_formal_gates")
+REAL = ("1_fit_long_equals_fit_gf_real", "1u_update_checks_real", "2_subsets_statistics", "2r_runner_ctx_wiring",
+        "3_val_pairs_real", "3f_fit_long_perm_val_pairs_real", "5_labels", "6r_repeat_and_files_real")
 C = GL.C
 GC0 = RT.grid_configs()[0]
 
@@ -70,14 +74,14 @@ def hist_losses(h: np.ndarray) -> np.ndarray:
 # ----------------------------------------------------------------------------------------------------------------
 # synthetic tests
 def t1s() -> dict:
-    """Item 1 on synthetic data (CPU, GF7 and GF4, 30 epochs, patience stop expected inside the window or not): the A10
-    state sha1 and the history up to fit_gf's last epoch equal comp.gf.fit_gf; record=False gives the same per-epoch
-    BCE and the same final weights. Must fail: fit_long with another seed."""
+    """Item 1 on synthetic data (CPU, GF7, GF4 and GF6, 30 epochs, patience stop expected inside the window or not):
+    the A10 state sha1 and the history up to fit_gf's last epoch equal comp.gf.fit_gf; record=False gives the same
+    per-epoch BCE and the same final weights. Must fail: fit_long with another seed."""
     d = synth_data(21)
     sp = synth_split(d)
     y = synth_labels(d, sp)
     out, ok, bad = {}, True, True
-    for g in ("GF7", "GF4"):
+    for g in ("GF7", "GF4", "GF6"):
         dd = RT.DevData(d, "cpu", True)
         m0, i0 = GF.fit_gf(dd, d, sp, y, g, C, GC0["lr"], GC0["wd"], 0, max_epochs=30)
         m1, st1, i1 = GL.fit_long(dd, d, sp, y, g, C, GC0["lr"], GC0["wd"], 0, max_epochs=30)
@@ -390,9 +394,132 @@ def t6s(tmp_base: Path) -> dict:
                 fails_on_bad_input=bool(rejected and seed_differs))
 
 
+def uniformity_cases() -> dict:
+    """{case: (got uniform, expected uniform)} of gf_learning.uniformity on hand-made metas."""
+    base = dict(gpu_name="NVIDIA GeForce RTX 4090", code_sha="a" * 64, runner_sha="b" * 64,
+                torch_version="2.10.0+cu128", commit="c" * 40)
+    cases = {"all_equal": ([dict(base) for _ in range(3)], True), "empty": ([], False),
+             "commit_differs": ([dict(base), dict(base, commit="d" * 40)], True)}
+    for k in ("gpu_name", "code_sha", "runner_sha", "torch_version"):
+        cases[f"{k}_differs"] = ([dict(base), dict(base), dict(base, **{k: "other"})], False)
+        miss = dict(base)
+        del miss[k]
+        cases[f"{k}_missing"] = ([dict(base), miss], False)
+    return {k: (bool(GR.uniformity(m)["uniform"]), e) for k, (m, e) in cases.items()}
+
+
+def t6u() -> dict:
+    """Uniformity check of the runner (gf_learning.uniformity, used by --status and therefore by the driver's DONE
+    files): uniform only if every meta has the same gpu_name, code_sha, runner_sha and torch_version (a different
+    commit is allowed); a difference or a missing value in any of the four, or no meta, gives not uniform.
+    Must fail: the same cases with gpu_name dropped from UNIFORM_KEYS (examiner's mutant M15)."""
+    got = uniformity_cases()
+    ok = all(g == e for g, e in got.values()) and set(GR.UNIFORM_KEYS) == {"gpu_name", "code_sha", "runner_sha",
+                                                                           "torch_version"}
+    keep = GR.UNIFORM_KEYS
+    try:
+        GR.UNIFORM_KEYS = tuple(k for k in keep if k != "gpu_name")
+        got_bad = uniformity_cases()
+    finally:
+        GR.UNIFORM_KEYS = keep
+    bad = any(g != e for g, e in got_bad.values())
+    return dict(expected="uniform only with one gpu_name, code_sha, runner_sha and torch_version",
+                cases={k: dict(got=g, expected=e) for k, (g, e) in got.items()}, uniform_keys=list(GR.UNIFORM_KEYS),
+                passed=bool(ok), bad_input="UNIFORM_KEYS without gpu_name", fails_on_bad_input=bool(bad))
+
+
+class _Reached(Exception):
+    pass
+
+
+def t6g(tmp_base: Path) -> dict:
+    """Start gates of the formal run (gf_learning.check_formal_gates): a passing precheck.json with the run's data
+    sha256 and a complete, passing unit_tests.json with the current code_sha, runner_sha and tests_sha whose real
+    mode ran on cuda are accepted; every damaged copy is rejected (precheck failed / other data; unit tests
+    incomplete / failed / other code_sha / runner_sha / tests_sha / a mode with another tests_sha / real mode on cpu).
+    The gate is also applied to a worker started directly with --worker-id: cmd_train (data loading, plan and the
+    worker itself replaced by stubs) stops at the gate with damaged files and reaches the worker with good files.
+    Must fail: every damaged copy is rejected, also through the worker path."""
+    tmp = tmp_base / f".gfl_tests_gates_{os.getpid()}"
+    shutil.rmtree(tmp, ignore_errors=True)
+    settings = GR.make_settings(False, "d" * 64, "v" * 64, "k" * 40, GR.N_EPISODES)
+    tsha = GR.tests_sha()
+    pre = dict(passed=True, dataset_sha256="d" * 64, vis_sha256="v" * 64)
+    mode = dict(all_passed=True, tests_sha=tsha)
+    ut = dict(all_passed=True, complete=True, code_sha=GL.code_sha(), runner_sha=GR.runner_sha(), tests_sha=tsha,
+              modes=dict(synthetic=dict(mode, device="cpu"), real=dict(mode, device="cuda")))
+    variants = {
+        "precheck_failed": (dict(pre, passed=False), ut),
+        "precheck_other_data": (dict(pre, vis_sha256="w" * 64), ut),
+        "tests_incomplete": (pre, dict(ut, complete=False)),
+        "tests_failed": (pre, dict(ut, all_passed=False)),
+        "other_code_sha": (pre, dict(ut, code_sha="0" * 64)),
+        "other_runner_sha": (pre, dict(ut, runner_sha="0" * 64)),
+        "other_tests_sha": (pre, dict(ut, tests_sha="0" * 64)),
+        "mode_other_tests_sha": (pre, dict(ut, modes=dict(ut["modes"], synthetic=dict(mode, tests_sha="0" * 64)))),
+        "all_other_tests_sha": (pre, dict(ut, tests_sha="0" * 64,
+                                          modes={k: dict(v, tests_sha="0" * 64) for k, v in ut["modes"].items()})),
+        "real_mode_on_cpu": (pre, dict(ut, modes=dict(ut["modes"], real=dict(mode, device="cpu")))),
+    }
+
+    def write(name, p, u):
+        od = tmp / name
+        od.mkdir(parents=True)
+        (od / "precheck.json").write_text(json.dumps(p))
+        (od / "unit_tests.json").write_text(json.dumps(u))
+        return od
+
+    def gate(od):
+        try:
+            GR.check_formal_gates(GL.FORMAL, settings, od)
+            return True
+        except SystemExit:
+            return False
+
+    saved = {k: getattr(GR, k) for k in ("current_settings", "load_plan", "code_dirty", "do_worker", "out_dir")}
+
+    def via_worker(od):
+        """'reached' if cmd_train with --worker-id passes the gate, 'stopped' if it exits before the worker."""
+        GR.current_settings = lambda run: (None, settings)
+        GR.load_plan = lambda run, st: dict(config_sha="c" * 40)
+        GR.code_dirty = lambda: False
+        GR.out_dir = lambda run: od
+
+        def stub(*a, **k):
+            raise _Reached()
+        GR.do_worker = stub
+        a = argparse.Namespace(run=GL.FORMAL, batch="K1", worker_id=0, workers=2, resume=True, smoke=False)
+        try:
+            GR.cmd_train(a)
+            return "returned"
+        except _Reached:
+            return "reached"
+        except SystemExit:
+            return "stopped"
+        finally:
+            for k, v in saved.items():
+                setattr(GR, k, v)
+
+    try:
+        good = write("good", pre, ut)
+        good_ok, good_worker = gate(good), via_worker(good)
+        bad = {}
+        for name, (p, u) in variants.items():
+            od = write(name, p, u)
+            bad[name] = dict(accepted=gate(od), worker=via_worker(od))
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    rejected = all(not v["accepted"] and v["worker"] == "stopped" for v in bad.values())
+    ok = good_ok and good_worker == "reached"
+    return dict(expected="good gate files accepted (also by a worker started with --worker-id); damaged copies "
+                         "rejected", good=dict(accepted=good_ok, worker=good_worker), damaged=bad, passed=bool(ok),
+                bad_input="damaged / mismatching precheck.json and unit_tests.json", fails_on_bad_input=bool(rejected))
+
+
 # ----------------------------------------------------------------------------------------------------------------
 # real-data tests
 OLD_GF7_F0S0 = "gf-true-GF7-c25-f0-s0-" + GC0["cfg"]
+OLD_GF6_F0S0 = "gf-true-GF6-c25-f0-s0-" + GC0["cfg"]
 
 
 def old_meta(fid: str):
@@ -404,12 +531,13 @@ def old_meta(fid: str):
 
 
 def t1_real(dd, d, sp, y) -> tuple:
-    """Item 1 on the real data (fold 0, seed 0, first grid cell, full train, true labels): for GF7 and GF4, fit_gf and
+    """Item 1 on the real data (fold 0, seed 0, first grid cell, full train, true labels): for GF7, GF4 and GF6 (GF6
+    feeds the first image twice: M6 slots, not the M7 slots of GF7), fit_gf and
     fit_long with max_epochs 25 (patience stop inside the window if fit_gf runs fewer than 25 epochs) and 5 (no stop);
     A10 sha1, A10 epoch, A10 val BCE and the history up to fit_gf's last epoch equal; record=False (25 epochs) gives
     the same per-epoch BCE, final weights and A10 / A100. Must fail: fit_long with one training label flipped."""
     out, ok, keep = {}, True, {}
-    for g in ("GF7", "GF4"):
+    for g in ("GF7", "GF4", "GF6"):
         r = {}
         for E in (25, 5):
             m0, i0 = GF.fit_gf(dd, d, sp, y, g, C, GC0["lr"], GC0["wd"], 0, max_epochs=E)
@@ -435,8 +563,9 @@ def t1_real(dd, d, sp, y) -> tuple:
                                                      for k in ("A10", "A100")))
                 cok &= c["record_off_equal"]
                 keep[g] = i1
-                if g == "GF7":
-                    om = old_meta(OLD_GF7_F0S0)
+                c["slot_group"] = i1["slot_group"]
+                if g in ("GF7", "GF6"):
+                    om = old_meta(OLD_GF7_F0S0 if g == "GF7" else OLD_GF6_F0S0)
                     c["info_gf25_v1_state_sha1"] = None if om is None else om["state_sha1"]
                     c["info_equal_to_gf25_v1_file"] = None if om is None else (om["state_sha1"]
                                                                                == i1["cand_state_sha1"]["A10"])
@@ -588,6 +717,129 @@ def t3_real(d) -> dict:
                 fails_on_bad_input=bool(bad))
 
 
+ROWS_EXP = {25: 480, 50: 960, 75: 1440, 100: 1920}
+
+
+def check_ctx_wiring(ctx_cls, d, settings: dict, jobs: list) -> dict:
+    """Every job through ctx_cls(d, folds).for_job (one context for all jobs, as a worker uses it) against the
+    direct computation: RD.make_split, GL.subset_split(fraction, subset_seed_of(subset)), GL.fit_labels_l and an
+    independent part array; the subset rows of one (fold, fraction, subset) must be the same for every training seed
+    and both groups."""
+    ctx = ctx_cls(d, settings["folds"])
+    sps, subs, ys = {}, {}, {}
+    sub_sha = {}
+    n_bad, first_bad = 0, []
+    for j in jobs:
+        f, fr, u, s, lab = j["fold"], j["fraction"], j["subset"], j["seed"], j["labels"]
+        if f not in sps:
+            sps[f] = RD.make_split(d, f)
+        sp = sps[f]
+        if (f, fr, u) not in subs:
+            subs[(f, fr, u)] = GL.subset_split(d, sp, fr, GL.subset_seed_of(u))
+        sub = subs[(f, fr, u)]
+        if (lab, f, fr, u, s) not in ys:
+            ys[(lab, f, fr, u, s)] = GL.y_fit_sha(GL.fit_labels_l(d, sp, sub, lab, s))
+        sp_full, sp_sub, y, part = ctx.for_job(j)
+        unused = np.setdiff1d(sp.train, sub.train)
+        chk = dict(
+            job_fields=j["subset_seed"] == GL.subset_seed_of(u) and (u == 0) == (fr == 100)
+            and j["perm_rep"] == GL.perm_rep_of(lab),
+            full_split=np.array_equal(sp_full.train, sp.train) and np.array_equal(sp_full.val, sp.val)
+            and np.array_equal(sp_full.test, sp.test),
+            subset_rows=np.array_equal(sp_sub.train, sub.train) and np.array_equal(sp_sub.train_cells, sub.train_cells)
+            and len(sp_sub.train) == ROWS_EXP[fr],
+            subset_val_test=np.array_equal(sp_sub.val, sp.val) and np.array_equal(sp_sub.test, sp.test),
+            labels=GL.y_fit_sha(y) == ys[(lab, f, fr, u, s)]
+            and np.array_equal(np.flatnonzero(np.isfinite(y)), np.sort(np.concatenate([sub.train, sp.val]))),
+            part=np.array_equal(np.flatnonzero(part == GL.PART_TRAIN), np.sort(sub.train))
+            and np.array_equal(np.flatnonzero(part == GL.PART_VAL), np.sort(sp.val))
+            and np.array_equal(np.flatnonzero(part == GL.PART_TEST), np.sort(sp.test))
+            and np.array_equal(np.flatnonzero(part == GL.PART_UNUSED), np.sort(unused)) and part.dtype == np.int8)
+        sub_sha.setdefault((f, fr, u), set()).add(GL.rows_sha(sp_sub.train))
+        if not all(chk.values()):
+            n_bad += 1
+            if len(first_bad) < 5:
+                first_bad.append(dict(id=j["id"], failed=[k for k, v in chk.items() if not v]))
+    same_subset = all(len(v) == 1 for v in sub_sha.values())
+    return dict(n_jobs=len(jobs), n_jobs_wrong=n_bad, first_wrong=first_bad, n_label_sets=len(ys),
+                n_subsets=len(sub_sha), subset_same_for_all_seeds_and_groups=bool(same_subset),
+                ok=bool(n_bad == 0 and same_subset and len(jobs) > 0))
+
+
+class _CtxFullTrain(GR.Ctx):
+    """Mutant (examiner's M12a): every fraction trains on all training rows."""
+
+    def sub(self, fold, fraction, u):
+        return self.splits[fold]
+
+
+class _CtxSeedSubset(GR.Ctx):
+    """Mutant (examiner's M08): the subset changes with the training seed."""
+
+    def for_job(self, j):
+        sp_full = self.splits[j["fold"]]
+        sub = GL.subset_split(self.d, sp_full, j["fraction"], GL.subset_seed_of(j["subset"]) + j["seed"])
+        y = GL.fit_labels_l(self.d, sp_full, sub, j["labels"], j["seed"])
+        return sp_full, sub, y, GL.part_array(self.d.N, sp_full, sub)
+
+
+def t2r_ctx(d) -> dict:
+    """Items 2 and 5 through the runner's own wiring: all 2,460 formal jobs (K1-K4, the job list of plan.json) through
+    gf_learning.Ctx.for_job, which run_one uses for every fit: full split, subset rows and scenes, labels (y_fit_sha
+    and the finite rows = used train + validation rows) and the part array equal the direct computation; one subset
+    per (fold, fraction, subset) for all three training seeds and both groups; job fields subset_seed / perm_rep
+    consistent. Must fail: two mutant contexts (all training rows at every fraction; subset seed plus training seed)
+    on the jobs of the first grid configuration."""
+    settings = GR.make_settings(False, "-", "-", RD.keys_sha(d.keys), d.N)
+    jobs = GR.all_jobs(settings, False)
+    res = check_ctx_wiring(GR.Ctx, d, settings, jobs)
+    ok = res["ok"] and len(jobs) == sum(GL.BATCH_SIZES.values())
+    sel = [j for j in jobs if j["cfg"] == GC0["cfg"]]
+    mut = {name: check_ctx_wiring(cls, d, settings, sel) for name, cls in (("all_train_rows", _CtxFullTrain),
+                                                                           ("subset_seed_plus_seed", _CtxSeedSubset))}
+    caught = {k: not v["ok"] for k, v in mut.items()}
+    return dict(expected="Ctx.for_job = direct subset_split / fit_labels_l / part for every formal job; one subset for "
+                         "all seeds", formal=res, n_formal_jobs=len(jobs), passed=bool(ok),
+                bad_input="mutant contexts (all train rows; subset seed + training seed)",
+                mutants={k: dict(n_jobs_wrong=v["n_jobs_wrong"], same_subset=v["subset_same_for_all_seeds_and_groups"],
+                                 caught=caught[k]) for k, v in mut.items()},
+                fails_on_bad_input=bool(all(caught.values())))
+
+
+def t3f_real(dd, d) -> dict:
+    """Item 3 inside fit_long: short GF4 fits (2 epochs, first grid cell) with permuted labels (perm0 at 25 % subset
+    1 seed 0; perm2 at 100 % seed 1; fold 0): n_val_pairs and hist column n_val_pairs equal the number of
+    val_pairs(permuted labels), which differs from the true-label count; the validation AUROC of the last epoch (hist)
+    equals, bit for bit, val_auroc of the returned final weights on the permuted pairs (episode_scores on the same
+    rows). Must fail: the true-label pairs against the fit's record (count and last-epoch AUROC)."""
+    sp = RD.make_split(d, 0)
+    sg = GF.slot_group_of("GF4")
+    out, ok, bad = {}, True, True
+    for lab, fr, u, s in (("perm0", 25, 1, 0), ("perm2", 100, 0, 1)):
+        sub = GL.subset_split(d, sp, fr, GL.subset_seed_of(u))
+        yp = GL.fit_labels_l(d, sp, sub, lab, s)
+        yt = GL.fit_labels_l(d, sp, sub, "true", s)
+        fp, spp = GL.val_pairs(d, sub, yp)
+        ft, st = GL.val_pairs(d, sub, yt)
+        m, _, info = GL.fit_long(dd, d, sub, yp, "GF4", C, GC0["lr"], GC0["wd"], s, max_epochs=2)
+        h = info["hist"]
+        rows_p = np.unique(np.concatenate([fp, spp]))
+        auc_p = GL.val_auroc(GL.episode_scores(m, dd, sg, rows_p, C, d.N), fp, spp)
+        rows_t = np.unique(np.concatenate([ft, st]))
+        auc_t = GL.val_auroc(GL.episode_scores(m, dd, sg, rows_t, C, d.N), ft, st)
+        r = dict(n_val_pairs_fit=info["n_val_pairs"], hist_n_val_pairs=sorted(set(h[:, 4].tolist())),
+                 n_pairs_permuted=int(len(fp)), n_pairs_true=int(len(ft)), hist_last_val_auroc=float(h[-1, 3]),
+                 val_auroc_permuted_pairs=auc_p, val_auroc_true_pairs=auc_t)
+        good = info["n_val_pairs"] == len(fp) and bool((h[:, 4] == len(fp)).all()) and len(fp) != len(ft) \
+            and len(fp) > 0 and float(h[-1, 3]) == auc_p
+        r["ok"] = bool(good)
+        ok &= good
+        bad &= info["n_val_pairs"] != len(ft) and float(h[-1, 3]) != auc_t
+        out[f"{lab}_p{fr:03d}_s{s}"] = r
+    return dict(expected="fit_long builds its validation pairs from the permuted fit labels", fits=out,
+                passed=bool(ok), bad_input="true-label pairs against the fit's record", fails_on_bad_input=bool(bad))
+
+
 def t5_labels(d) -> dict:
     """Item 5: perm0 at 100 % = v4_train.fit_labels_v4(perm) and its y_fit_sha = the perm y_fit_sha of gf25_v1
     (complementarity/results/gated_fusion/fits.csv) for every (fold, seed); the generic loop of perm r >= 1 with the
@@ -701,7 +953,7 @@ def run_synthetic(tmp_base: Path) -> dict:
     RT.setup_torch(1)
     return {"1s_fit_long_equals_fit_gf_synthetic": t1s(), "3s_val_pairs_constructed": t3s(),
             "3v_val_auroc_artificial": t3v(), "4_candidates_hand_made": t4(), "4u_update_checks_synthetic": t4u(),
-            "6s_files_resume_repeat": t6s(tmp_base)}
+            "6s_files_resume_repeat": t6s(tmp_base), "6u_uniformity": t6u(), "6g_formal_gates": t6g(tmp_base)}
 
 
 def run_real(device: str, tmp_base: Path) -> dict:
@@ -717,7 +969,9 @@ def run_real(device: str, tmp_base: Path) -> dict:
     y25 = GL.fit_labels_l(d, sp, sub25, "true", 0)
     tests["1u_update_checks_real"], _ = t1u_real(dd, d, sp, y, keep["GF7"], sub25, y25)
     tests["2_subsets_statistics"] = t2_subsets(d, None, dd, y25)
+    tests["2r_runner_ctx_wiring"] = t2r_ctx(d)
     tests["3_val_pairs_real"] = t3_real(d)
+    tests["3f_fit_long_perm_val_pairs_real"] = t3f_real(dd, d)
     tests["5_labels"] = t5_labels(d)
     tests["6r_repeat_and_files_real"] = t6_real(dd, d, sp, y, tmp_base)
     return tests

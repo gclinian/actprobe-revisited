@@ -9,7 +9,9 @@
 #   1. gf_learning.py --precheck (CPU)
 #   2. for each batch in the given order: --batch <B> --resume --workers <workers>; then --status; DONE_<B> (counts,
 #      times, commit) is written only if every fit of that batch is complete and the batch is uniform (one GPU
-#      model, one code_sha, one runner_sha, one torch version: "BATCH <B> complete=n expected=n uniform=yes").
+#      model, one code_sha, one runner_sha, one torch version: "BATCH <B> complete=n expected=n uniform=yes") AND
+#      every complete fit of the run so far (all batches) is uniform in the same sense ("STATUS ... uniform=yes"), so
+#      two batches run on different GPU models cannot both get a DONE file.
 # A failed step stops the driver with a line "FAILED step ..." in the log; later batches are not started then.
 # A STOP file in the run directory ends every worker after its current fit (the step then fails).
 # This driver only trains; it never evaluates test episodes.
@@ -50,14 +52,15 @@ for B in "${BL[@]}"; do
   case "$B" in K1|K2|K3|K4) ;; *) say "FAILED: unknown batch $B"; exit 1;; esac
   BSTART=$(ts)
   step "train_$B" "${P[@]}" --batch "$B" --resume --workers "$WORKERS"
-  STATUS_OUT=$(env CUDA_VISIBLE_DEVICES= "${P[@]}" --status --batch "$B" 2>>"$LOG")
+  STATUS_OUT=$(env CUDA_VISIBLE_DEVICES= "${P[@]}" --status 2>>"$LOG")
   echo "$STATUS_OUT" >>"$LOG"
   line=$(echo "$STATUS_OUT" | grep "^BATCH $B ")
   n_ok=$(echo "$line" | sed -n 's/.*complete=\([0-9]*\).*/\1/p')
   n_exp=$(echo "$line" | sed -n 's/.*expected=\([0-9]*\).*/\1/p')
   uni=$(echo "$line" | sed -n 's/.*uniform=\([a-z]*\).*/\1/p')
-  say "status $B: complete ${n_ok:-?} of ${n_exp:-?}; uniform ${uni:-?}"
-  if [ -n "$n_ok" ] && [ "$n_ok" = "$n_exp" ] && [ "$n_exp" -gt 0 ] && [ "$uni" = yes ]; then
+  uni_run=$(echo "$STATUS_OUT" | grep "^STATUS " | sed -n 's/.*uniform=\([a-z]*\).*/\1/p')
+  say "status $B: complete ${n_ok:-?} of ${n_exp:-?}; uniform ${uni:-?}; uniform over all batches ${uni_run:-?}"
+  if [ -n "$n_ok" ] && [ "$n_ok" = "$n_exp" ] && [ "$n_exp" -gt 0 ] && [ "$uni" = yes ] && [ "$uni_run" = yes ]; then
     {
       echo "run: $RUN"
       echo "batch: $B"
@@ -66,6 +69,7 @@ for B in "${BL[@]}"; do
       echo "complete: $n_ok"
       echo "expected: $n_exp"
       echo "uniform: $uni"
+      echo "uniform_all_batches: $uni_run"
       echo "workers: $WORKERS"
       echo "commit: $(git rev-parse HEAD)"
       echo "log: logs/$(basename "$LOG")"
@@ -73,7 +77,7 @@ for B in "${BL[@]}"; do
     } > "$ROOT/.DONE_$B.tmp" && mv "$ROOT/.DONE_$B.tmp" "$ROOT/DONE_$B"
     say "DONE_$B written: $n_ok of $n_exp fits complete"
   else
-    say "FAILED step status_$B: ${n_ok:-?} of ${n_exp:-?} fits complete, uniform ${uni:-?}; DONE_$B not written"
+    say "FAILED step status_$B: ${n_ok:-?} of ${n_exp:-?} fits complete, uniform ${uni:-?}, uniform over all batches ${uni_run:-?}; DONE_$B not written"
     exit 1
   fi
 done

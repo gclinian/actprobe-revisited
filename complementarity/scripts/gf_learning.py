@@ -22,7 +22,8 @@ Workers partition the jobs by (fold, seed); each worker loads the data once. Res
 back completely with the run's config_sha, the current code_sha (comp/gfl.py) and runner_sha (this file), and its .pt
 reads back with states whose sha1 equal meta cand_state_sha1. A STOP file in the run directory ends every worker after
 its current fit. The formal run starts only with a passing precheck.json and a unit_tests.json in which every test
-passed for the current gfl.py and gf_learning.py.
+passed for the current gfl.py, gf_learning.py and gf_learning_tests.py (real mode on cuda); every worker checks this
+too.
 """
 from __future__ import annotations
 
@@ -56,6 +57,7 @@ REPO = Path(__file__).resolve().parents[2]
 PLAN_DOC = "docs/plan/PLAN_GF_LEARNING.md"
 MANIFEST_V4 = REPO / "audit" / "results" / "final_1223_v4" / "e1" / "manifest.json"
 CODE_FILES = ("complementarity/src/comp/gfl.py", "complementarity/scripts/gf_learning.py")
+TESTS_FILE = "complementarity/scripts/gf_learning_tests.py"
 N_EPISODES = 3000
 SPLIT_SIZES = (1920, 480, 600)
 OLD_RUN = "gf25_v1"
@@ -496,8 +498,16 @@ def current_settings(run: str) -> tuple:
     return d, make_settings(run == GL.SMOKE, ds, vs, ks, d.N)
 
 
-def check_formal_gates(run: str, settings: dict) -> None:
-    od = out_dir(run)
+def tests_sha() -> str:
+    """sha256 of complementarity/scripts/gf_learning_tests.py (recorded in unit_tests.json as tests_sha)."""
+    return GL.sha256_file(REPO / TESTS_FILE)
+
+
+def check_formal_gates(run: str, settings: dict, od: Path | None = None) -> None:
+    """Exit unless the output directory holds a passing precheck.json made with the run's data files and a complete,
+    passing unit_tests.json made with the current gfl.py, gf_learning.py and gf_learning_tests.py, whose real mode ran
+    on cuda. Checked by every formal start, also by a worker started with --worker-id."""
+    od = out_dir(run) if od is None else od
     pc, ut = od / "precheck.json", od / "unit_tests.json"
     if not pc.exists():
         sys.exit(f"missing {pc}: run --precheck first")
@@ -515,6 +525,14 @@ def check_formal_gates(run: str, settings: dict) -> None:
         sys.exit("unit_tests.json was made with another version of comp/gfl.py")
     if u.get("runner_sha") != runner_sha():
         sys.exit("unit_tests.json was made with another version of scripts/gf_learning.py")
+    if u.get("tests_sha") != tests_sha():
+        sys.exit("unit_tests.json was made with another version of scripts/gf_learning_tests.py")
+    modes = u.get("modes", {})
+    if any(modes.get(m, {}).get("tests_sha") != u.get("tests_sha") or not modes.get(m, {}).get("all_passed")
+           for m in ("synthetic", "real")):
+        sys.exit("unit_tests.json: a mode did not pass or was made with another test file")
+    if modes["real"].get("device") != "cuda":
+        sys.exit("unit_tests.json: the real mode did not run on cuda")
 
 
 def cmd_write_plan(a) -> None:
@@ -543,19 +561,18 @@ def cmd_train(a, phases=None) -> int:
         for b in sel:
             if b not in GL.BATCHES:
                 sys.exit(f"unknown batch {b!r}")
-        if a.worker_id is None:
-            check_formal_gates(a.run, settings)
+        check_formal_gates(a.run, settings)                       # also in a worker started with --worker-id
     cfg_sha = pl["config_sha"]
     jobs = all_jobs(settings, smoke, sel)
+    tag = "-".join(sel)
     if a.worker_id is not None:
-        return do_worker(a, partition(jobs, a.worker_id, a.workers), d, settings, cfg_sha)
+        return do_worker(a, partition(jobs, a.worker_id, a.workers), d, settings, cfg_sha, tag)
     global LOG_FILE
     fits_dir(a.run, "full").mkdir(parents=True, exist_ok=True)
     if smoke:
         fits_dir(a.run, "short").mkdir(parents=True, exist_ok=True)
     (run_dir(a.run) / "logs").mkdir(parents=True, exist_ok=True)
     stamp = time.strftime("%Y%m%d_%H%M%S")
-    tag = "-".join(sel)
     LOG_FILE = run_dir(a.run) / "logs" / f"{stamp}_{tag}_main.log"
     csha, rsha, ks = GL.code_sha(), runner_sha(), settings["keys_sha"]
     ctx = Ctx(d, settings["folds"])
@@ -573,7 +590,7 @@ def cmd_train(a, phases=None) -> int:
         f"commit {git_commit()}; code_sha {csha}; runner_sha {rsha}")
     if a.workers <= 1:
         a.worker_id, a.workers = 0, 1
-        n_todo = do_worker(a, jobs, d, settings, cfg_sha)
+        n_todo = do_worker(a, jobs, d, settings, cfg_sha, tag)
     else:
         procs, files = [], []
         for i in range(a.workers):
@@ -599,7 +616,9 @@ def cmd_train(a, phases=None) -> int:
     return n_todo
 
 
-def do_worker(a, jobs: list, d: RD.Data, settings: dict, cfg_sha: str) -> int:
+def do_worker(a, jobs: list, d: RD.Data, settings: dict, cfg_sha: str, tag: str) -> int:
+    """Fit the jobs of one worker that are not complete; writes logs/worker_summary_<tag>_w<id>.json (tag = the
+    requested batches or smoke phases, also when the worker has no job)."""
     import torch
     RT.setup_torch(1)
     ks = settings["keys_sha"]
@@ -644,8 +663,7 @@ def do_worker(a, jobs: list, d: RD.Data, settings: dict, cfg_sha: str) -> int:
             log(f"{j['id']}: A10 ep {cm['A10']['epoch']} (stop {cm['A10']['stop_epoch']}) A100 ep "
                 f"{cm['A100']['epoch']} ARANK ep {cm['ARANK']['epoch']} U700 upd {cm['U700']['updates']}; "
                 f"{meta['train_time_s']:.1f} s train, {sec:.1f} s job")
-    GF.write_json_atomic(run_dir(a.run) / "logs" / f"worker_summary_{'-'.join(sorted({j['batch'] for j in jobs}))}"
-                         f"_w{a.worker_id}.json", summ)
+    GF.write_json_atomic(run_dir(a.run) / "logs" / f"worker_summary_{tag}_w{a.worker_id}.json", summ)
     return len(todo)
 
 
