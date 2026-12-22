@@ -10,6 +10,7 @@
 | `../../complementarity/scripts/make_poster.py` | 產生器（只用 Python 標準函式庫）。`layout()` 把內容檔轉成一串以毫米為單位的基本圖形（文字框、矩形、線、標記），各自帶區塊名稱；LaTeX 輸出只是把這串圖形翻譯成 TikZ。 |
 | `poster_v5.tex` | 由產生器寫出的 LaTeX 版：一個 TikZ 圖、單位毫米，每個圖形一行並附註解名稱，可以手改後直接編譯。 |
 | `poster_v5_preview.png` | 整頁預覽（36 dpi）。 |
+| `poster_v5.pptx` | 由產生器寫出的 PowerPoint 版：單張 841 × 1189 mm 投影片，內容與版面和 `poster_v5.tex` 來自同一串基本圖形（說明見下面「PowerPoint 版」）。 |
 | `fonts/` | 作者姓名用的 Noto Sans CJK TC 子集字型（說明見 `fonts/README.md`）。 |
 
 ## 重建
@@ -26,7 +27,48 @@ pdftoppm -r 36 -png -singlefile <暫存目錄>/poster_v5.pdf docs/poster/poster_
 
 編譯產物不要寫進 `docs/`。輸出應為單頁、2383.94 × 3370.39 pt（A0 直式）。
 
-`--check` 會：(1) 從結果表重新讀出每個有出處的數字，與內容檔逐位比對（含區間端點、配對數、場景數），有報告巨集的再比對 `docs/report/*_numbers.tex`（含 `qa_numbers.tex`、`qb_numbers.tex`）印出的字串；derived 數字（差值、第 k 小、計數、加總）也比對巨集；(2) 文案中的手打數字：每個文案字串去掉 `{n:ID}` 和 `meta.literal_numbers` 列出的名稱／定義後，若還有阿拉伯數字或數字英文字（one、four、five…），就不通過；(3) 計算英文正文字數（目標 160–220）；(4) 檢查每個文字框的字級不低於 26 pt，且在各角色的字級範圍內；(5) 以 Helvetica 字寬估計每個文字框的行數是否放得下、文字框之間是否重疊、結論帶的文字是否超出色帶；(6) 所有圖形都在頁面內。任一項不通過就以狀態碼 1 結束。`--dump-layout OUT.json` 輸出基本圖形清單，供之後的 PowerPoint 產生器使用；圖表上的數值標籤與直接標籤下面各有一個白色矩形（名稱 `…_bg`），畫在格線與參考線之後，線不會穿過文字。
+PowerPoint 版：
+
+```bash
+python3 -B complementarity/scripts/make_poster.py --pptx docs/poster/poster_v5.pptx
+```
+
+`--check` 會：(1) 從結果表重新讀出每個有出處的數字，與內容檔逐位比對（含區間端點、配對數、場景數），有報告巨集的再比對 `docs/report/*_numbers.tex`（含 `qa_numbers.tex`、`qb_numbers.tex`）印出的字串；derived 數字（差值、第 k 小、計數、加總）也比對巨集；(2) 文案中的手打數字：每個文案字串去掉 `{n:ID}` 和 `meta.literal_numbers` 列出的名稱／定義後，若還有阿拉伯數字或數字英文字（one、four、five…），就不通過；(3) 計算英文正文字數（目標 160–220）；(4) 檢查每個文字框的字級不低於 26 pt，且在各角色的字級範圍內；(5) 以 Helvetica 字寬估計每個文字框的行數是否放得下、文字框之間是否重疊、結論帶的文字是否超出色帶；(6) 所有圖形都在頁面內；(7) 在記憶體裡產生 PowerPoint 套件並做結構查核（見下面「PowerPoint 版」），repo 裡的 `poster_v5.pptx` 必須與它逐部件相同。任一項不通過就以狀態碼 1 結束。`--dump-layout OUT.json` 輸出基本圖形清單（`--tex` 與 `--pptx` 用的就是這一串）；圖表上的數值標籤與直接標籤下面各有一個白色矩形（名稱 `…_bg`），畫在格線與參考線之後，線不會穿過文字。
+
+## PowerPoint 版（`poster_v5.pptx`）
+
+2026-12-22 15:02（台北時間）加入。
+
+**怎麼寫出來的。** 本機沒有 PowerPoint、LibreOffice 或 python-pptx，也不下載安裝，所以 `make_poster.py --pptx` 只用 Python 標準函式庫（`zipfile` 與字串）直接寫出 Office Open XML 套件，沒有用任何 office 程式庫或範本。投影片內容來自和 `--tex` 相同的基本圖形清單，renderer 裡沒有手打的文字或數字。重新產生的檔案每次都一樣（zip 內的時間固定）；`--check` 會比對 repo 裡的 `poster_v5.pptx` 與產生器的輸出，兩者不同就不通過，所以改了內容檔之後要重跑 `--pptx`。
+
+**套件內容。** `[Content_Types].xml`、`_rels/.rels`、`docProps/core.xml`（只有標題，沒有作者欄、路徑或時間）、`docProps/app.xml`、`ppt/presentation.xml`（投影片 30,276,000 × 42,804,000 EMU）、`ppt/_rels/presentation.xml.rels`、`ppt/presProps.xml`、`ppt/viewProps.xml`、`ppt/tableStyles.xml`、`ppt/theme/theme1.xml`（色彩配置用海報的顏色，字型配置為 Arial）、一個空白母片與一個空白版面配置（各帶 rels）、`ppt/slides/slide1.xml` 與它的 rels。沒有圖片、內嵌物件或巨集。
+
+**圖形對應。**
+- 文字框：每個 `text` 一個文字框（無填色、無框線、內距 0、不自動調整大小），位置與大小等於版面的框。行距設為固定值，等於 LaTeX 的 baselineskip，換行與 LaTeX 版應該接近。`**粗體**`、`==酒紅粗體==` 拆成獨立的 run；`π_{0.5}` 的下標是基線下移的 run（`baseline=-25000`），π 本身用斜體（和 TeX 的數學斜體一致）。
+- 字級：LaTeX 用 TeX point（1/72.27 吋），PowerPoint 用 1/72 吋，所以產生器乘上 72/72.27，保持實體大小相同。因此 PowerPoint 裡看到的數字比內容檔小約 0.4%：96 pt 的標題顯示 95.64 pt，26 pt 的圖註顯示 25.9 pt。這不是字級低於 26 pt 的下限。
+- 矩形：`rect` → 矩形；有圓角的用圓角矩形（`roundRect`，調整值換算成同樣的圓角半徑）。
+- 線：兩點的線 → 直線接點（connector），右到左或下到上的線用 flipH / flipV；虛線用自訂虛線（3 mm 實、2 mm 空，同 TikZ）。方法帶裡的五條三點折線（`method/run0`…`run4`）各是一個開放的手繪多邊形（freeform），箭頭在終點。
+- 標記：圓、方塊、三角形、菱形用 PowerPoint 的內建圖形，尺寸與 TikZ 版相同，實心標記有 0.6 mm 白邊；叉號是兩條短線組成的群組。RQ1 的「Task lookup」空心方塊**沒有填白**，只有外框，和 LaTeX 版一樣：π0 那一列的兩個標記幾乎重疊，填白會把底下的 ActProbe 圓點蓋掉。
+- 群組：每個區塊一個群組（`header`、`method`、`rq1`…`rq4`、`conclusion`、`footer`），圖表與各列再分子群組（例如 `rq2/chart/row0`）；群組不縮放子物件。每個物件的名稱就是基本圖形的名稱（例如 `rq2/key_number`），在「選取範圍」窗格裡可以照名稱找到。共 257 個具名物件：149 個 `p:sp`（102 個文字框、20 個矩形、22 個標記、5 條折線）、85 條直線接點（77 條線加 4 個叉號各兩條）、23 個群組（19 個區塊群組加 4 個叉號）。
+
+**字型。** 拉丁字母用 Arial（與 LaTeX 版的 TeX Gyre Heros 字寬相同）；作者姓名的中文 run 標成 zh-TW，東亞字型設為 Noto Sans CJK TC。海報上的非 ASCII 字元：中間點 ·、乘號 ×、en dash –、減號 −、左右箭頭 ← →、½、π，都在 Arial 的 WGL4 字集內，直接用 Arial 顯示，沒有用特殊符號字型；中文只有九個姓名字。
+- 電腦上沒有 Arial（一般 Windows 與 macOS 都有）：PowerPoint 會換成系統的無襯線字型，LibreOffice 通常換成字寬相同的 Liberation Sans。
+- 電腦上沒有 Noto Sans CJK TC：PowerPoint 會用系統的繁體中文字型代替，實際用哪一個看系統（Windows 多為微軟正黑體或新細明體，macOS 多為蘋方）。字形會和 LaTeX 版不同，作者那一行的寬度也可能改變，**開檔後請看一下作者那一行**（有沒有缺字、是否仍置中在一行內）。想和 LaTeX 版一致，可以先安裝 Noto Sans CJK TC（SIL OFL）。
+
+**已經用程式確認的事（`--check`，沒有用 office 程式）。**
+- zip 能打開，每個 XML 部件都是 well-formed、UTF-8、宣告 `standalone="yes"`；每個部件都有自己的 content type；每個 relationship 的目標都存在、每個部件都由 relationship 連到；XML 裡的 `r:id` 都有對應的 relationship。
+- 投影片大小是 30,276,000 × 42,804,000 EMU。
+- 每個元素的子元素順序符合程式裡的順序表 `OOXML_ORDER`（依 ECMA-376 的 schema 序列寫成），沒有出現表外的元素或屬性，所以沒有圖片（`p:pic`）或物件（`p:graphicFrame`）。
+- 版面的 230 個基本圖形在投影片上各出現一次、順序（前後疊放）相同；位置與大小誤差在 1 EMU 以內；文字框的字級、行距、粗體、顏色、對齊、下標、字型與文字都和基本圖形一致；物件 id 不重複；群組範圍等於子物件範圍、不縮放；沒有物件超出投影片。
+- 用 27 種故意改壞的檔案（例如調換子元素順序、改字級、刪物件、拿掉 content type、改投影片大小）測過，`--check` 全部抓到。
+- 另用暫存的小程式把 `slide1.xml` 畫成 PDF（不經過版面程式，直接讀 XML），和 LaTeX 版的整頁與局部放大圖並排比對：各區塊、位置、圖表與文字都對得上，沒有缺物件，沒有物件超出頁面。這張圖是 TeX 排的字，不代表 PowerPoint 的實際換行。
+
+**還要在 PowerPoint 裡確認的事（本機無法驗證）。**
+1. 開檔時沒有出現「PowerPoint 發現內容有問題，要修復嗎」之類的提示。若出現，請記下訊息，不要按修復後直接存檔蓋掉。
+2. 每個文字框的換行與 LaTeX 版相同、沒有字超出框（PowerPoint 與 TeX 的字距與斷行規則不完全一樣；固定行距下第一行基線的位置也可能差 1–2 mm）。特別看標題、題條、RQ1 與 RQ4 的列名、結論帶。
+3. 下標（π0、π0.5）、箭頭與減號顯示正常；作者那一行（見上面字型）。
+4. 匯出 PDF：檔案 > 匯出 > 建立 PDF/XPS（Mac：檔案 > 匯出，格式選 PDF），存成 `docs/poster_from_pptx.pdf`。確認只有一頁、A0 直式（約 2384 × 3370 pt），再和 `poster_v5.tex` 編出的 PDF 比對。
+5. 若需要舊式 `.ppt`，另存後要重新檢查，不能只改副檔名。
 
 ## 如何修改內容
 
@@ -68,5 +110,5 @@ AUROC 一律 × 100；區間為 95%。所有列都由 `--check` 對結果表與�
 
 ## 待辦
 
-- **PowerPoint 版尚未製作**（需要的工具目前沒有安裝，由協調者另行處理）。它應讀取 `--dump-layout` 的基本圖形清單，不另寫版面。
+- PowerPoint 版還沒有人用 PowerPoint 開過（見上一節「還要在 PowerPoint 裡確認的事」）；`docs/poster_from_pptx.pdf` 尚未產生。
 - 訓練輪次（A）與資料量（B）兩個新實驗還沒有結果，海報上沒有它們的任何數字；結果出來後依上面的方法在 RQ4 圖加列。

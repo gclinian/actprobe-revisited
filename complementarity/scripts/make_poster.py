@@ -4,6 +4,7 @@
     python3 -B complementarity/scripts/make_poster.py --check                 # sources, words, type sizes, fit
     python3 -B complementarity/scripts/make_poster.py --dump-layout OUT.json  # the primitive list as JSON
     python3 -B complementarity/scripts/make_poster.py --tex docs/poster/poster_v5.tex
+    python3 -B complementarity/scripts/make_poster.py --pptx docs/poster/poster_v5.pptx
 
 Input:  docs/poster/poster_content.json (all copy text and every plotted number with its source).
 Layout: layout(content) turns the content into a flat list of primitives in millimetres, measured from the
@@ -23,19 +24,28 @@ Numbers: stored unrounded in the content file with their source; rounded once he
         (also interval ends and counts); cross-checks and report macros (docs/report/*_numbers.tex) where given;
         (2) English body words counted; (3) every text primitive at or above the type-size floor and inside the
         role's range; (4) estimated line count of every text box fits its height (Helvetica metrics); (5) every
-        primitive inside the page. Exit status 1 on any failure.
+        primitive inside the page; (6) the PowerPoint package built in memory (see verify_pptx: parts, content types,
+        relationships, slide size, child order and attributes against OOXML_ORDER, every primitive once with its
+        geometry, size, weight, colour and text), and docs/poster/poster_v5.pptx, if present, equal to it part by
+        part. Exit status 1 on any failure.
+--pptx:  a single-slide .pptx (Office Open XML written with zipfile; no office library): text boxes, preset shapes,
+        connectors and one freeform per polyline, grouped by the layout's group paths, named by primitive.
 Python standard library only; deterministic.
 """
 import argparse
 import csv
+import io
 import json
 import re
 import sys
+import xml.etree.ElementTree as ET
+import zipfile
 from decimal import ROUND_HALF_EVEN, Decimal
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 CONTENT = REPO / "docs/poster/poster_content.json"
+PPTX_OUT = REPO / "docs/poster/poster_v5.pptx"
 MACRO_FILES = ["docs/report/v3_numbers.tex", "docs/report/v3_progress_numbers.tex", "docs/report/v4_numbers.tex",
                "docs/report/v4d_numbers.tex", "docs/report/gf_numbers.tex", "docs/report/qa_numbers.tex",
                "docs/report/qb_numbers.tex"]
@@ -786,6 +796,1010 @@ def tex_render(items, content, src_rel):
     return "\n".join(L_)
 
 
+# ------------------------------------------------------------------------------------------------ PowerPoint renderer
+# Office Open XML (ECMA-376, transitional) written with the standard library: no office library, no template.
+# The slide is built from the same primitive list as the LaTeX file. Units: 1 mm = 36,000 EMU; font sizes and
+# line spacing in hundredths of a PostScript point (1/72 in). LaTeX sizes are TeX points (1/72.27 in), so they are
+# converted (x 72/72.27) to keep the physical size: a 96 pt TeX title is 95.64 pt in PowerPoint, 26 pt is 25.91 pt.
+
+EMU_MM = 36000
+BP_PER_PT = 72 / 72.27
+PPTX_LATIN = "Arial"
+PPTX_EA = "Noto Sans CJK TC"
+NSURI = {
+    "a": "http://schemas.openxmlformats.org/drawingml/2006/main",
+    "p": "http://schemas.openxmlformats.org/presentationml/2006/main",
+    "r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships",
+    "ct": "http://schemas.openxmlformats.org/package/2006/content-types",
+    "pr": "http://schemas.openxmlformats.org/package/2006/relationships",
+    "cp": "http://schemas.openxmlformats.org/package/2006/metadata/core-properties",
+    "dc": "http://purl.org/dc/elements/1.1/",
+    "ep": "http://schemas.openxmlformats.org/officeDocument/2006/extended-properties",
+}
+RT = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/"
+CT = "application/vnd.openxmlformats-officedocument."
+XML_DECL = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
+# Every non-ASCII character the slide may carry, and how PowerPoint renders it. All are in Arial's WGL4 set except
+# the CJK name characters, which sit in their own runs with the East Asian font.
+PPTX_CHARS = {
+    "·": "middle dot, Arial", "×": "multiplication sign, Arial", "–": "en dash, Arial",
+    "−": "minus sign, Arial", "←": "leftwards arrow, Arial", "→": "rightwards arrow, Arial",
+    "½": "vulgar fraction one half, Arial", "π": "Greek pi, Arial, italic run (as TeX math italic)",
+    "CJK": f"U+4E00-U+9FFF, runs with lang zh-TW and ea font {PPTX_EA} (authors' names)",
+}
+
+# Child order of every element emitted, from the ECMA-376 Part 1 schemas (pml.xsd, dml-main.xsd, opc-*.xsd,
+# shared-documentPropertiesExtended.xsd). seq: slots in schema order, each (alternatives, occurrence) with
+# occurrence 1 (required), ? (optional), * (any number), + (one or more); "all" = xsd:all (any order, each once).
+# attrs: the attributes this renderer may write (a subset of the schema's); req: required ones. A key
+# "tag@parent" overrides "tag" where the same tag has a different type (a:xfrm in a group). Only the elements
+# listed here may occur in the package (no p:pic, no p:graphicFrame, no p:oleObj: no picture or object).
+FILL = ("a:noFill", "a:solidFill")
+TXLIST = [(("a:defPPr",), "?"), (("a:lvl1pPr",), "?"), (("a:extLst",), "?")]  # lvl2pPr..lvl9pPr not written
+RPR = dict(seq=[(("a:ln",), "?"), (FILL, "?"), (("a:effectLst",), "?"), (("a:highlight",), "?"),
+                (("a:uLnTx", "a:uLn"), "?"), (("a:uFillTx", "a:uFill"), "?"), (("a:latin",), "?"), (("a:ea",), "?"),
+                (("a:cs",), "?"), (("a:sym",), "?"), (("a:hlinkClick",), "?"), (("a:hlinkMouseOver",), "?"),
+                (("a:rtl",), "?"), (("a:extLst",), "?")],
+           attrs="lang altLang sz b i kern baseline")
+PPR = dict(seq=[(("a:lnSpc",), "?"), (("a:spcBef",), "?"), (("a:spcAft",), "?"), (("a:buClrTx", "a:buClr"), "?"),
+                (("a:buSzTx", "a:buSzPct", "a:buSzPts"), "?"), (("a:buFontTx", "a:buFont"), "?"),
+                (("a:buNone", "a:buAutoNum", "a:buChar", "a:buBlip"), "?"), (("a:tabLst",), "?"),
+                (("a:defRPr",), "?"), (("a:extLst",), "?")],
+           attrs="marL indent algn defTabSz rtl eaLnBrk latinLnBrk hangingPunct")
+SHAPES = ("p:sp", "p:grpSp", "p:cxnSp")
+NVPR3 = lambda c: dict(seq=[(("p:cNvPr",), "1"), ((c,), "1"), (("p:nvPr",), "1")])  # noqa: E731
+OOXML_ORDER = {
+    # package (OPC, Part 2)
+    "ct:Types": dict(seq=[(("ct:Default", "ct:Override"), "*")]),
+    "ct:Default": dict(attrs="Extension ContentType", req="Extension ContentType"),
+    "ct:Override": dict(attrs="PartName ContentType", req="PartName ContentType"),
+    "pr:Relationships": dict(seq=[(("pr:Relationship",), "*")]),
+    "pr:Relationship": dict(attrs="Id Type Target", req="Id Type Target"),
+    "cp:coreProperties": dict(all=["dc:title", "dc:creator"]),
+    "dc:title": dict(text=True), "dc:creator": dict(text=True),
+    "ep:Properties": dict(all=["ep:Slides", "ep:Notes", "ep:HiddenSlides"]),
+    "ep:Slides": dict(text=True), "ep:Notes": dict(text=True), "ep:HiddenSlides": dict(text=True),
+    # presentation.xml (pml.xsd CT_Presentation)
+    "p:presentation": dict(seq=[(("p:sldMasterIdLst",), "?"), (("p:notesMasterIdLst",), "?"),
+                                (("p:handoutMasterIdLst",), "?"), (("p:sldIdLst",), "?"), (("p:sldSz",), "?"),
+                                (("p:notesSz",), "1"), (("p:smartTags",), "?"), (("p:embeddedFontLst",), "?"),
+                                (("p:custShowLst",), "?"), (("p:photoAlbum",), "?"), (("p:custDataLst",), "?"),
+                                (("p:kinsoku",), "?"), (("p:defaultTextStyle",), "?"), (("p:modifyVerifier",), "?"),
+                                (("p:extLst",), "?")], attrs="saveSubsetFonts"),
+    "p:sldMasterIdLst": dict(seq=[(("p:sldMasterId",), "*")]),
+    "p:sldMasterId": dict(seq=[(("p:extLst",), "?")], attrs="id r:id", req="id r:id"),
+    "p:sldIdLst": dict(seq=[(("p:sldId",), "*")]),
+    "p:sldId": dict(seq=[(("p:extLst",), "?")], attrs="id r:id", req="id r:id"),
+    "p:sldSz": dict(attrs="cx cy type", req="cx cy"),
+    "p:notesSz": dict(attrs="cx cy", req="cx cy"),
+    "p:presentationPr": dict(seq=[(("p:htmlPubPr",), "?"), (("p:webPr",), "?"), (("p:prnPr",), "?"),
+                                  (("p:showPr",), "?"), (("p:clrMru",), "?"), (("p:extLst",), "?")]),
+    "p:viewPr": dict(seq=[(("p:normalViewPr",), "?"), (("p:slideViewPr",), "?"), (("p:outlineViewPr",), "?"),
+                          (("p:notesTextViewPr",), "?"), (("p:sorterViewPr",), "?"), (("p:notesViewPr",), "?"),
+                          (("p:gridSpacing",), "?"), (("p:extLst",), "?")]),
+    "a:tblStyleLst": dict(seq=[(("a:tblStyle",), "*")], attrs="def", req="def"),
+    # theme (dml-main.xsd CT_OfficeStyleSheet)
+    "a:theme": dict(seq=[(("a:themeElements",), "1"), (("a:objectDefaults",), "?"), (("a:extraClrSchemeLst",), "?"),
+                         (("a:custClrLst",), "?"), (("a:extLst",), "?")], attrs="name"),
+    "a:themeElements": dict(seq=[(("a:clrScheme",), "1"), (("a:fontScheme",), "1"), (("a:fmtScheme",), "1"),
+                                 (("a:extLst",), "?")]),
+    "a:clrScheme": dict(seq=[((k,), "1") for k in ("a:dk1", "a:lt1", "a:dk2", "a:lt2", "a:accent1", "a:accent2",
+                                                   "a:accent3", "a:accent4", "a:accent5", "a:accent6", "a:hlink",
+                                                   "a:folHlink")] + [(("a:extLst",), "?")], attrs="name", req="name"),
+    **{k: dict(seq=[(("a:srgbClr",), "1")]) for k in ("a:dk1", "a:lt1", "a:dk2", "a:lt2", "a:accent1", "a:accent2",
+                                                      "a:accent3", "a:accent4", "a:accent5", "a:accent6", "a:hlink",
+                                                      "a:folHlink")},
+    "a:srgbClr": dict(attrs="val", req="val"),
+    "a:schemeClr": dict(attrs="val", req="val"),
+    "a:fontScheme": dict(seq=[(("a:majorFont",), "1"), (("a:minorFont",), "1"), (("a:extLst",), "?")], attrs="name",
+                         req="name"),
+    "a:majorFont": dict(seq=[(("a:latin",), "1"), (("a:ea",), "1"), (("a:cs",), "1"), (("a:font",), "*"),
+                             (("a:extLst",), "?")]),
+    "a:minorFont": dict(seq=[(("a:latin",), "1"), (("a:ea",), "1"), (("a:cs",), "1"), (("a:font",), "*"),
+                             (("a:extLst",), "?")]),
+    "a:latin": dict(attrs="typeface", req="typeface"), "a:ea": dict(attrs="typeface", req="typeface"),
+    "a:cs": dict(attrs="typeface", req="typeface"),
+    "a:fmtScheme": dict(seq=[(("a:fillStyleLst",), "1"), (("a:lnStyleLst",), "1"), (("a:effectStyleLst",), "1"),
+                             (("a:bgFillStyleLst",), "1")], attrs="name"),
+    "a:fillStyleLst": dict(seq=[(FILL, "+")], min_children=3),
+    "a:lnStyleLst": dict(seq=[(("a:ln",), "+")], min_children=3),
+    "a:effectStyleLst": dict(seq=[(("a:effectStyle",), "+")], min_children=3),
+    "a:effectStyle": dict(seq=[(("a:effectLst", "a:effectDag"), "1"), (("a:scene3d",), "?"), (("a:sp3d",), "?"),
+                               (("a:extLst",), "?")]),
+    "a:effectLst": dict(seq=[((k,), "?") for k in ("a:blur", "a:fillOverlay", "a:glow", "a:innerShdw", "a:outerShdw",
+                                                   "a:prstShdw", "a:reflection", "a:softEdge")]),
+    "a:bgFillStyleLst": dict(seq=[(FILL, "+")], min_children=3),
+    "a:objectDefaults": dict(seq=[(("a:spDef",), "?"), (("a:lnDef",), "?"), (("a:txDef",), "?"), (("a:extLst",), "?")]),
+    "a:extraClrSchemeLst": dict(seq=[(("a:extraClrScheme",), "*")]),
+    # master, layout, slide (pml.xsd)
+    "p:sldMaster": dict(seq=[(("p:cSld",), "1"), (("p:clrMap",), "1"), (("p:sldLayoutIdLst",), "?"),
+                             (("p:transition",), "?"), (("p:timing",), "?"), (("p:hf",), "?"), (("p:txStyles",), "?"),
+                             (("p:extLst",), "?")]),
+    "p:sldLayout": dict(seq=[(("p:cSld",), "1"), (("p:clrMapOvr",), "?"), (("p:transition",), "?"),
+                             (("p:timing",), "?"), (("p:hf",), "?"), (("p:extLst",), "?")], attrs="type preserve"),
+    "p:sld": dict(seq=[(("p:cSld",), "1"), (("p:clrMapOvr",), "?"), (("p:transition",), "?"), (("p:timing",), "?"),
+                       (("p:extLst",), "?")]),
+    "p:cSld": dict(seq=[(("p:bg",), "?"), (("p:spTree",), "1"), (("p:custDataLst",), "?"), (("p:controls",), "?"),
+                        (("p:extLst",), "?")], attrs="name"),
+    "p:bg": dict(seq=[(("p:bgPr", "p:bgRef"), "1"), (("p:extLst",), "?")]),
+    "p:bgPr": dict(seq=[(FILL, "1"), (("a:effectLst", "a:effectDag"), "1"), (("p:extLst",), "?")]),
+    "p:clrMap": dict(attrs="bg1 tx1 bg2 tx2 accent1 accent2 accent3 accent4 accent5 accent6 hlink folHlink",
+                     req="bg1 tx1 bg2 tx2 accent1 accent2 accent3 accent4 accent5 accent6 hlink folHlink"),
+    "p:sldLayoutIdLst": dict(seq=[(("p:sldLayoutId",), "*")]),
+    "p:sldLayoutId": dict(seq=[(("p:extLst",), "?")], attrs="id r:id", req="id r:id"),
+    "p:txStyles": dict(seq=[(("p:titleStyle",), "?"), (("p:bodyStyle",), "?"), (("p:otherStyle",), "?"),
+                            (("p:extLst",), "?")]),
+    "p:titleStyle": dict(seq=TXLIST), "p:bodyStyle": dict(seq=TXLIST), "p:otherStyle": dict(seq=TXLIST),
+    "a:lstStyle": dict(seq=TXLIST),
+    "a:defPPr": PPR, "a:lvl1pPr": PPR, "a:pPr": PPR,
+    "a:defRPr": RPR, "a:rPr": RPR,
+    "p:clrMapOvr": dict(seq=[(("a:masterClrMapping", "a:overrideClrMapping"), "1")]),
+    "a:masterClrMapping": dict(),
+    "p:spTree": dict(seq=[(("p:nvGrpSpPr",), "1"), (("p:grpSpPr",), "1"), (SHAPES, "*"), (("p:extLst",), "?")]),
+    "p:grpSp": dict(seq=[(("p:nvGrpSpPr",), "1"), (("p:grpSpPr",), "1"), (SHAPES, "*"), (("p:extLst",), "?")]),
+    "p:nvGrpSpPr": NVPR3("p:cNvGrpSpPr"),
+    "p:nvSpPr": NVPR3("p:cNvSpPr"),
+    "p:nvCxnSpPr": NVPR3("p:cNvCxnSpPr"),
+    "p:cNvPr": dict(seq=[(("a:hlinkClick",), "?"), (("a:hlinkHover",), "?"), (("a:extLst",), "?")], attrs="id name",
+                    req="id name"),
+    "p:cNvGrpSpPr": dict(seq=[(("a:grpSpLocks",), "?"), (("a:extLst",), "?")]),
+    "p:cNvSpPr": dict(seq=[(("a:spLocks",), "?"), (("a:extLst",), "?")], attrs="txBox"),
+    "p:cNvCxnSpPr": dict(seq=[(("a:cxnSpLocks",), "?"), (("a:stCxn",), "?"), (("a:endCxn",), "?"),
+                              (("a:extLst",), "?")]),
+    "p:nvPr": dict(seq=[(("p:ph",), "?"), (("p:custDataLst",), "?"), (("p:extLst",), "?")]),
+    "p:grpSpPr": dict(seq=[(("a:xfrm",), "?"), (FILL, "?"), (("a:effectLst", "a:effectDag"), "?"),
+                           (("a:scene3d",), "?"), (("a:extLst",), "?")]),
+    "a:xfrm@p:grpSpPr": dict(seq=[(("a:off",), "?"), (("a:ext",), "?"), (("a:chOff",), "?"), (("a:chExt",), "?")],
+                             attrs="rot flipH flipV"),
+    "a:xfrm": dict(seq=[(("a:off",), "?"), (("a:ext",), "?")], attrs="rot flipH flipV"),
+    "a:off": dict(attrs="x y", req="x y"), "a:chOff": dict(attrs="x y", req="x y"),
+    "a:ext": dict(attrs="cx cy", req="cx cy"), "a:chExt": dict(attrs="cx cy", req="cx cy"),
+    "p:sp": dict(seq=[(("p:nvSpPr",), "1"), (("p:spPr",), "1"), (("p:style",), "?"), (("p:txBody",), "?"),
+                      (("p:extLst",), "?")]),
+    "p:cxnSp": dict(seq=[(("p:nvCxnSpPr",), "1"), (("p:spPr",), "1"), (("p:style",), "?"), (("p:extLst",), "?")]),
+    "p:spPr": dict(seq=[(("a:xfrm",), "?"), (("a:custGeom", "a:prstGeom"), "?"), (FILL, "?"), (("a:ln",), "?"),
+                        (("a:effectLst", "a:effectDag"), "?"), (("a:scene3d",), "?"), (("a:sp3d",), "?"),
+                        (("a:extLst",), "?")]),
+    "a:prstGeom": dict(seq=[(("a:avLst",), "?")], attrs="prst", req="prst"),
+    "a:avLst": dict(seq=[(("a:gd",), "*")]),
+    "a:gd": dict(attrs="name fmla", req="name fmla"),
+    "a:custGeom": dict(seq=[(("a:avLst",), "?"), (("a:gdLst",), "?"), (("a:ahLst",), "?"), (("a:cxnLst",), "?"),
+                            (("a:rect",), "?"), (("a:pathLst",), "1")]),
+    "a:pathLst": dict(seq=[(("a:path",), "*")]),
+    "a:path": dict(seq=[(("a:close", "a:moveTo", "a:lnTo", "a:arcTo", "a:quadBezTo", "a:cubicBezTo"), "*")],
+                   attrs="w h fill stroke"),
+    "a:moveTo": dict(seq=[(("a:pt",), "1")]), "a:lnTo": dict(seq=[(("a:pt",), "1")]),
+    "a:pt": dict(attrs="x y", req="x y"),
+    "a:noFill": dict(),
+    "a:solidFill": dict(seq=[(("a:srgbClr", "a:schemeClr"), "?")]),
+    "a:ln": dict(seq=[(FILL, "?"), (("a:prstDash", "a:custDash"), "?"), (("a:round", "a:bevel", "a:miter"), "?"),
+                      (("a:headEnd",), "?"), (("a:tailEnd",), "?"), (("a:extLst",), "?")], attrs="w cap"),
+    "a:prstDash": dict(attrs="val"),
+    "a:custDash": dict(seq=[(("a:ds",), "*")]),
+    "a:ds": dict(attrs="d sp", req="d sp"),
+    "a:miter": dict(attrs="lim"),
+    "a:headEnd": dict(attrs="type w len"), "a:tailEnd": dict(attrs="type w len"),
+    "p:txBody": dict(seq=[(("a:bodyPr",), "1"), (("a:lstStyle",), "?"), (("a:p",), "+")]),
+    "a:bodyPr": dict(seq=[(("a:prstTxWarp",), "?"), (("a:noAutofit", "a:normAutofit", "a:spAutoFit"), "?"),
+                          (("a:scene3d",), "?"), (("a:sp3d",), "?"), (("a:flatTx",), "?"), (("a:extLst",), "?")],
+                     attrs="wrap lIns tIns rIns bIns anchor rtlCol"),
+    "a:noAutofit": dict(),
+    "a:p": dict(seq=[(("a:pPr",), "?"), (("a:r", "a:br", "a:fld"), "*"), (("a:endParaRPr",), "?")]),
+    "a:lnSpc": dict(seq=[(("a:spcPct", "a:spcPts"), "1")]),
+    "a:spcPts": dict(attrs="val", req="val"), "a:spcPct": dict(attrs="val", req="val"),
+    "a:buNone": dict(),
+    "a:r": dict(seq=[(("a:rPr",), "?"), (("a:t",), "1")]),
+    "a:t": dict(text=True),
+}
+# How sure each entry is (reported with the build; nothing here was checked against the .xsd files, which are not
+# on this machine): the CT_Shape / CT_ShapeProperties / CT_TextBody / CT_TextParagraphProperties /
+# CT_TextCharacterProperties / CT_LineProperties / CT_GroupShape / CT_Presentation sequences are written from the
+# published schema and match every file PowerPoint itself writes; less sure: whether p:bgPr requires the effect
+# group (it is written anyway), and the full slot lists of p:nvPr and p:presentationPr (only empty elements are
+# written there, so the order inside them is not exercised).
+
+
+def _ser(e):
+    tag, at, ch, tx = e
+    s = "<" + tag + "".join(f' {k}="{_xesc(str(v), True)}"' for k, v in at.items())
+    if not ch and tx is None:
+        return s + "/>"
+    return s + ">" + (_xesc(tx) if tx is not None else "") + "".join(_ser(c) for c in ch) + "</" + tag + ">"
+
+
+def _xesc(s, attr=False):
+    s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    return s.replace('"', "&quot;") if attr else s
+
+
+def E(tag, attrs=None, *children, text=None):
+    return [tag, dict(attrs or {}), [c for c in children if c is not None], text]
+
+
+def emu(mm):
+    return int(round(mm * EMU_MM))
+
+
+def pt100(size_pt):
+    """TeX points -> hundredths of a PostScript point."""
+    return int(round(size_pt * 100 * BP_PER_PT))
+
+
+def _xml(root, ns):
+    root[1] = {**{f"xmlns:{k}" if k else "xmlns": v for k, v in ns.items()}, **root[1]}
+    return (XML_DECL + _ser(root)).encode("utf-8")
+
+
+def pptx_runs(line, base_bold, base_color):
+    """One text line -> runs (text, bold, color, italic, sub, cjk). Inline marks as in tex_inline()."""
+    out = []
+
+    def plain_runs(s, bold, color):
+        for seg in re.findall(r"[一-鿿]+|[^一-鿿]+", s):
+            out.append((seg, bold, color, False, False, "一" <= seg[0] <= "鿿"))
+
+    def walk(s, bold, color):
+        for p in re.split(r"(\*\*.+?\*\*|==.+?==|π_\{[^}]*\}|π)", s):
+            if not p:
+                continue
+            if p.startswith("**") and p.endswith("**") and len(p) > 4:
+                walk(p[2:-2], True, color)
+            elif p.startswith("==") and p.endswith("==") and len(p) > 4:
+                walk(p[2:-2], True, "wine")
+            elif p.startswith("π_{"):
+                out.append(("π", bold, color, True, False, False))
+                out.append((p[3:-1], bold, color, False, True, False))
+            elif p == "π":
+                out.append(("π", bold, color, True, False, False))
+            else:
+                plain_runs(p, bold, color)
+    walk(line, base_bold, base_color)
+    return out
+
+
+class _Ids:
+    def __init__(self):
+        self.n = 1
+
+    def __call__(self):
+        self.n += 1
+        return self.n
+
+
+def _nv(kind, sid, name, txbox=False):
+    c = {"sp": "p:cNvSpPr", "cxn": "p:cNvCxnSpPr", "grp": "p:cNvGrpSpPr"}[kind]
+    nv = {"sp": "p:nvSpPr", "cxn": "p:nvCxnSpPr", "grp": "p:nvGrpSpPr"}[kind]
+    return E(nv, None, E("p:cNvPr", {"id": sid, "name": name}), E(c, {"txBox": "1"} if txbox else None),
+             E("p:nvPr"))
+
+
+def _xfrm(x, y, cx, cy, flipH=False, flipV=False):
+    at = {}
+    if flipH:
+        at["flipH"] = "1"
+    if flipV:
+        at["flipV"] = "1"
+    return E("a:xfrm", at, E("a:off", {"x": x, "y": y}), E("a:ext", {"cx": cx, "cy": cy}))
+
+
+def _fill(color, cols):
+    return E("a:solidFill", None, E("a:srgbClr", {"val": cols[color]})) if color else E("a:noFill")
+
+
+def _ln(color, width_mm, cols, dash=None, arrow=None, miter=False):
+    if not color:
+        return E("a:ln", None, E("a:noFill"))
+    kids = [_fill(color, cols)]
+    if dash:  # TikZ: on 3 mm off 2 mm; a:ds in 1/1000 % of the line width
+        kids.append(E("a:custDash", None, E("a:ds", {"d": int(round(3 / width_mm * 100000)),
+                                                     "sp": int(round(2 / width_mm * 100000))})))
+    if miter:
+        kids.append(E("a:miter", {"lim": "800000"}))
+    if arrow in ("start", "both"):
+        kids.append(E("a:headEnd", {"type": "stealth", "w": "lg", "len": "lg"}))
+    if arrow in ("end", "both"):
+        kids.append(E("a:tailEnd", {"type": "stealth", "w": "lg", "len": "lg"}))
+    return E("a:ln", {"w": emu(width_mm), "cap": "flat"}, *kids)
+
+
+def _box_shape(sid, name, x, y, cx, cy, prst, fill, line, cols, adj=None):
+    av = E("a:avLst", None, *([E("a:gd", {"name": "adj", "fmla": f"val {adj}"})] if adj is not None else []))
+    sp = E("p:sp", None, _nv("sp", sid, name),
+           E("p:spPr", None, _xfrm(x, y, cx, cy), E("a:prstGeom", {"prst": prst}, av), _fill(fill, cols), line))
+    return sp, (x, y, x + cx, y + cy)
+
+
+def _connector(sid, name, p0, p1, color, width, cols, dash=None, arrow=None):
+    (x0, y0), (x1, y1) = p0, p1
+    X0, Y0, X1, Y1 = emu(x0), emu(y0), emu(x1), emu(y1)
+    x, y = min(X0, X1), min(Y0, Y1)
+    cx, cy = abs(X1 - X0), abs(Y1 - Y0)
+    el = E("p:cxnSp", None, _nv("cxn", sid, name),
+           E("p:spPr", None, _xfrm(x, y, cx, cy, flipH=X1 < X0, flipV=Y1 < Y0),
+             E("a:prstGeom", {"prst": "line"}, E("a:avLst")), _ln(color, width, cols, dash, arrow)))
+    return el, (x, y, x + cx, y + cy)
+
+
+def _group(sid, name, children):
+    kids = [c for c, _ in children]
+    bb = [b for _, b in children]
+    x0, y0 = min(b[0] for b in bb), min(b[1] for b in bb)
+    x1, y1 = max(b[2] for b in bb), max(b[3] for b in bb)
+    xf = E("a:xfrm", None, E("a:off", {"x": x0, "y": y0}), E("a:ext", {"cx": x1 - x0, "cy": y1 - y0}),
+           E("a:chOff", {"x": x0, "y": y0}), E("a:chExt", {"cx": x1 - x0, "cy": y1 - y0}))
+    return E("p:grpSp", None, _nv("grp", sid, name), E("p:grpSpPr", None, xf), *kids), (x0, y0, x1, y1)
+
+
+def marker_box(it):
+    """Marker -> (preset, x0, y0, x1, y1 in mm, line width) following the TikZ marker geometry of tex_render()."""
+    x, y, r, sh = it["x"], it["y"], it["d"] / 2, it["shape"]
+    if sh == "square" and it.get("open"):
+        r = r * 0.9 - 0.55
+        return "rect", x - r, y - r, x + r, y + r, 1.1
+    if sh == "circle":
+        return "ellipse", x - r, y - r, x + r, y + r, 0.6
+    if sh == "square":
+        r *= 0.9
+        return "rect", x - r, y - r, x + r, y + r, 0.6
+    if sh == "triangle":
+        r *= 1.15
+        return "triangle", x - 0.87 * r, y - r, x + 0.87 * r, y + 0.5 * r, 0.6
+    if sh == "diamond":
+        r *= 1.2
+        return "diamond", x - r, y - r, x + r, y + r, 0.6
+    if sh == "cross":
+        return "cross", x - r, y - r, x + r, y + r, 1.6
+    raise ValueError(sh)
+
+
+def text_box_mm(it):
+    y0 = it["y"] - it["h"] / 2 if it["valign"] == "middle" else it["y"]
+    return it["x"], y0, it["w"], it["h"]
+
+
+def _text_shape(sid, it, cols):
+    x, y, w, h = (emu(v) for v in text_box_mm(it))
+    paras = []
+    for line in it["text"].split("\n"):
+        runs = []
+        for txt, bold, color, ital, sub, cjk in pptx_runs(line, it["weight"] == "bold", it["color"]):
+            at = {"lang": "zh-TW" if cjk else "en-US"}
+            if cjk:
+                at["altLang"] = "en-US"
+            at.update({"sz": pt100(it["size"]), "b": "1" if bold else "0", "i": "1" if ital else "0",
+                       "kern": "1200"})
+            if sub:
+                at["baseline"] = "-25000"
+            fonts = [E("a:latin", {"typeface": PPTX_LATIN})] + ([E("a:ea", {"typeface": PPTX_EA})] if cjk else [])
+            runs.append(E("a:r", None, E("a:rPr", at, _fill(color, cols), *fonts), E("a:t", text=txt)))
+        ppr = E("a:pPr", {"algn": {"left": "l", "center": "ctr", "right": "r"}[it["align"]]},
+                E("a:lnSpc", None, E("a:spcPts", {"val": pt100(it["lead"])})), E("a:buNone"))
+        paras.append(E("a:p", None, ppr, *runs))
+    body = E("p:txBody", None,
+             E("a:bodyPr", {"wrap": "square", "lIns": 0, "tIns": 0, "rIns": 0, "bIns": 0,
+                            "anchor": "ctr" if it["valign"] == "middle" else "t", "rtlCol": "0"}, E("a:noAutofit")),
+             E("a:lstStyle"), *paras)
+    sp = E("p:sp", None, _nv("sp", sid, it["name"], txbox=True),
+           E("p:spPr", None, _xfrm(x, y, w, h), E("a:prstGeom", {"prst": "rect"}, E("a:avLst")), E("a:noFill"),
+             E("a:ln", None, E("a:noFill"))), body)
+    return sp, (x, y, x + w, y + h)
+
+
+def _primitive_shape(ids, it, cols):
+    k = it["kind"]
+    if k == "text":
+        return _text_shape(ids(), it, cols)
+    if k == "rect":
+        x, y, w, h = emu(it["x"]), emu(it["y"]), emu(it["w"]), emu(it["h"])
+        line = _ln(it["stroke"], it["stroke_w"], cols, miter=not it["radius"])
+        if it["radius"]:
+            adj = int(round(it["radius"] / min(it["w"], it["h"]) * 100000))
+            return _box_shape(ids(), it["name"], x, y, w, h, "roundRect", it["fill"], line, cols, adj)
+        return _box_shape(ids(), it["name"], x, y, w, h, "rect", it["fill"], line, cols)
+    if k == "line":
+        pts = it["pts"]
+        if len(pts) == 2:
+            return _connector(ids(), it["name"], pts[0], pts[1], it["color"], it["width"], cols, it["dash"],
+                              it["arrow"])
+        P = [(emu(a), emu(b)) for a, b in pts]  # open polyline: one freeform, no fill
+        x0, y0 = min(p[0] for p in P), min(p[1] for p in P)
+        x1, y1 = max(p[0] for p in P), max(p[1] for p in P)
+        steps = [E("a:moveTo" if i == 0 else "a:lnTo", None, E("a:pt", {"x": px - x0, "y": py - y0}))
+                 for i, (px, py) in enumerate(P)]
+        geom = E("a:custGeom", None, E("a:avLst"), E("a:pathLst", None,
+                                                    E("a:path", {"w": x1 - x0, "h": y1 - y0, "fill": "none"}, *steps)))
+        sp = E("p:sp", None, _nv("sp", ids(), it["name"]),
+               E("p:spPr", None, _xfrm(x0, y0, x1 - x0, y1 - y0), geom, E("a:noFill"),
+                 _ln(it["color"], it["width"], cols, it["dash"], it["arrow"])))
+        return sp, (x0, y0, x1, y1)
+    if k == "marker":
+        prst, a, b, c, d, lw = marker_box(it)
+        if prst == "cross":
+            gid = ids()
+            s1 = _connector(ids(), it["name"] + "/stroke1", (a, b), (c, d), it["color"], lw, cols)
+            s2 = _connector(ids(), it["name"] + "/stroke2", (a, d), (c, b), it["color"], lw, cols)
+            return _group(gid, it["name"], [s1, s2])
+        X0, Y0, X1, Y1 = emu(a), emu(b), emu(c), emu(d)
+        if it.get("open"):  # outline only, as in the LaTeX version (the filled marker under it stays visible)
+            return _box_shape(ids(), it["name"], X0, Y0, X1 - X0, Y1 - Y0, prst, None,
+                              _ln(it["color"], lw, cols, miter=True), cols)
+        return _box_shape(ids(), it["name"], X0, Y0, X1 - X0, Y1 - Y0, prst, it["color"], _ln("white", lw, cols), cols)
+    raise ValueError(k)
+
+
+def group_tree(items):
+    """Nested groups from the primitives' group paths; a subgroup sits where its first primitive sits."""
+    root = {"name": "", "kids": []}
+    nodes = {"": root}
+    for it in items:
+        parts = it["group"].split("/")
+        for i in range(1, len(parts) + 1):
+            path = "/".join(parts[:i])
+            if path not in nodes:
+                nodes[path] = {"name": path, "kids": []}
+                nodes["/".join(parts[:i - 1])]["kids"].append(nodes[path])
+        nodes[it["group"]]["kids"].append(it)
+    return root
+
+
+def slide_xml(items, cols):
+    ids = _Ids()
+
+    def build(node):
+        gid = ids()
+        kids = [build(k) if "kids" in k else _primitive_shape(ids, k, cols) for k in node["kids"]]
+        return _group(gid, node["name"], kids)
+    tree = [build(n) for n in group_tree(items)["kids"]]
+    sptree = E("p:spTree", None, _nv("grp", 1, ""),
+               E("p:grpSpPr", None, E("a:xfrm", None, E("a:off", {"x": 0, "y": 0}), E("a:ext", {"cx": 0, "cy": 0}),
+                                      E("a:chOff", {"x": 0, "y": 0}), E("a:chExt", {"cx": 0, "cy": 0}))),
+               *[t for t, _ in tree])
+    sld = E("p:sld", None, E("p:cSld", None, sptree), E("p:clrMapOvr", None, E("a:masterClrMapping")))
+    return _xml(sld, {"a": NSURI["a"], "r": NSURI["r"], "p": NSURI["p"]})
+
+
+def _empty_tree():
+    return E("p:spTree", None, _nv("grp", 1, ""),
+             E("p:grpSpPr", None, E("a:xfrm", None, E("a:off", {"x": 0, "y": 0}), E("a:ext", {"cx": 0, "cy": 0}),
+                                    E("a:chOff", {"x": 0, "y": 0}), E("a:chExt", {"cx": 0, "cy": 0}))))
+
+
+def _lvl1(sz):
+    return E("a:lvl1pPr", {"marL": 0, "algn": "l", "rtl": "0"}, E("a:buNone"),
+             E("a:defRPr", {"sz": sz, "kern": "1200"}, E("a:solidFill", None, E("a:schemeClr", {"val": "tx1"})),
+               E("a:latin", {"typeface": "+mn-lt"}), E("a:ea", {"typeface": "+mn-ea"}),
+               E("a:cs", {"typeface": "+mn-cs"})))
+
+
+def _rels(rels):
+    return _xml(E("Relationships", None, *[E("Relationship", {"Id": i, "Type": t, "Target": g}) for i, t, g in rels]),
+                {"": NSURI["pr"]})
+
+
+def pptx_parts(items, content):
+    """All parts of the package, in zip order: name -> bytes."""
+    meta = content["meta"]
+    cols = meta["colors"]
+    W, H = meta["page_mm"]
+    A, P = NSURI["a"], NSURI["p"]
+    parts = {}
+    over = [("/ppt/presentation.xml", CT + "presentationml.presentation.main+xml"),
+            ("/ppt/slides/slide1.xml", CT + "presentationml.slide+xml"),
+            ("/ppt/slideMasters/slideMaster1.xml", CT + "presentationml.slideMaster+xml"),
+            ("/ppt/slideLayouts/slideLayout1.xml", CT + "presentationml.slideLayout+xml"),
+            ("/ppt/theme/theme1.xml", CT + "theme+xml"),
+            ("/ppt/presProps.xml", CT + "presentationml.presProps+xml"),
+            ("/ppt/viewProps.xml", CT + "presentationml.viewProps+xml"),
+            ("/ppt/tableStyles.xml", CT + "presentationml.tableStyles+xml"),
+            ("/docProps/core.xml", "application/vnd.openxmlformats-package.core-properties+xml"),
+            ("/docProps/app.xml", CT + "extended-properties+xml")]
+    parts["[Content_Types].xml"] = _xml(E("Types", None,
+                                          E("Default", {"Extension": "rels", "ContentType":
+                                                        "application/vnd.openxmlformats-package.relationships+xml"}),
+                                          E("Default", {"Extension": "xml", "ContentType": "application/xml"}),
+                                          *[E("Override", {"PartName": n, "ContentType": t}) for n, t in over]),
+                                        {"": NSURI["ct"]})
+    parts["_rels/.rels"] = _rels([
+        ("rId1", RT + "officeDocument", "ppt/presentation.xml"),
+        ("rId2", "http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties",
+         "docProps/core.xml"),
+        ("rId3", RT + "extended-properties", "docProps/app.xml")])
+    parts["docProps/core.xml"] = _xml(E("cp:coreProperties", None, E("dc:title", text=content["header"]["title"])),
+                                      {"cp": NSURI["cp"], "dc": NSURI["dc"]})
+    parts["docProps/app.xml"] = _xml(E("Properties", None, E("Slides", text="1"), E("Notes", text="0"),
+                                       E("HiddenSlides", text="0")), {"": NSURI["ep"]})
+    parts["ppt/presentation.xml"] = _xml(E(
+        "p:presentation", {"saveSubsetFonts": "1"},
+        E("p:sldMasterIdLst", None, E("p:sldMasterId", {"id": "2147483648", "r:id": "rId1"})),
+        E("p:sldIdLst", None, E("p:sldId", {"id": "256", "r:id": "rId2"})),
+        E("p:sldSz", {"cx": emu(W), "cy": emu(H)}),
+        E("p:notesSz", {"cx": "6858000", "cy": "9144000"})), {"a": A, "r": NSURI["r"], "p": P})
+    parts["ppt/_rels/presentation.xml.rels"] = _rels([
+        ("rId1", RT + "slideMaster", "slideMasters/slideMaster1.xml"), ("rId2", RT + "slide", "slides/slide1.xml"),
+        ("rId3", RT + "presProps", "presProps.xml"), ("rId4", RT + "viewProps", "viewProps.xml"),
+        ("rId5", RT + "theme", "theme/theme1.xml"), ("rId6", RT + "tableStyles", "tableStyles.xml")])
+    parts["ppt/presProps.xml"] = _xml(E("p:presentationPr"), {"a": A, "r": NSURI["r"], "p": P})
+    parts["ppt/viewProps.xml"] = _xml(E("p:viewPr"), {"a": A, "r": NSURI["r"], "p": P})
+    parts["ppt/tableStyles.xml"] = _xml(E("a:tblStyleLst", {"def": "{5C22544A-7EE6-4342-B048-85BDC9FD1C3A}"}),
+                                        {"a": A})
+    clr = [("a:dk1", "000000"), ("a:lt1", "FFFFFF"), ("a:dk2", cols["ink"]), ("a:lt2", "F2F2F2"),
+           ("a:accent1", cols["wine"]), ("a:accent2", cols["blue"]), ("a:accent3", cols["pink"]),
+           ("a:accent4", cols["yellow"]), ("a:accent5", cols["grey"]), ("a:accent6", cols["rule"]),
+           ("a:hlink", cols["blue"]), ("a:folHlink", cols["wine"])]
+    ph = lambda: E("a:solidFill", None, E("a:schemeClr", {"val": "phClr"}))  # noqa: E731
+    font = lambda tag: E(tag, None, E("a:latin", {"typeface": PPTX_LATIN}), E("a:ea", {"typeface": ""}),  # noqa: E731
+                         E("a:cs", {"typeface": ""}))
+    parts["ppt/theme/theme1.xml"] = _xml(E(
+        "a:theme", {"name": "Poster"},
+        E("a:themeElements", None,
+          E("a:clrScheme", {"name": "Poster"}, *[E(k, None, E("a:srgbClr", {"val": v})) for k, v in clr]),
+          E("a:fontScheme", {"name": "Poster"}, font("a:majorFont"), font("a:minorFont")),
+          E("a:fmtScheme", {"name": "Poster"},
+            E("a:fillStyleLst", None, ph(), ph(), ph()),
+            E("a:lnStyleLst", None, *[E("a:ln", {"w": w, "cap": "flat"}, ph()) for w in (6350, 12700, 19050)]),
+            E("a:effectStyleLst", None, *[E("a:effectStyle", None, E("a:effectLst")) for _ in range(3)]),
+            E("a:bgFillStyleLst", None, ph(), ph(), ph()))),
+        E("a:objectDefaults"), E("a:extraClrSchemeLst")), {"a": A})
+    parts["ppt/slideMasters/slideMaster1.xml"] = _xml(E(
+        "p:sldMaster", None,
+        E("p:cSld", None, E("p:bg", None, E("p:bgPr", None, E("a:solidFill", None, E("a:srgbClr", {"val": "FFFFFF"})),
+                                            E("a:effectLst"))), _empty_tree()),
+        E("p:clrMap", {"bg1": "lt1", "tx1": "dk1", "bg2": "lt2", "tx2": "dk2", "accent1": "accent1",
+                       "accent2": "accent2", "accent3": "accent3", "accent4": "accent4", "accent5": "accent5",
+                       "accent6": "accent6", "hlink": "hlink", "folHlink": "folHlink"}),
+        E("p:sldLayoutIdLst", None, E("p:sldLayoutId", {"id": "2147483649", "r:id": "rId1"})),
+        E("p:txStyles", None, E("p:titleStyle", None, _lvl1(4400)), E("p:bodyStyle", None, _lvl1(2800)),
+          E("p:otherStyle", None, E("a:defPPr"), _lvl1(1800)))), {"a": A, "r": NSURI["r"], "p": P})
+    parts["ppt/slideMasters/_rels/slideMaster1.xml.rels"] = _rels([
+        ("rId1", RT + "slideLayout", "../slideLayouts/slideLayout1.xml"),
+        ("rId2", RT + "theme", "../theme/theme1.xml")])
+    parts["ppt/slideLayouts/slideLayout1.xml"] = _xml(E(
+        "p:sldLayout", {"type": "blank", "preserve": "1"}, E("p:cSld", {"name": "Blank"}, _empty_tree()),
+        E("p:clrMapOvr", None, E("a:masterClrMapping"))), {"a": A, "r": NSURI["r"], "p": P})
+    parts["ppt/slideLayouts/_rels/slideLayout1.xml.rels"] = _rels([
+        ("rId1", RT + "slideMaster", "../slideMasters/slideMaster1.xml")])
+    parts["ppt/slides/slide1.xml"] = slide_xml(items, cols)
+    parts["ppt/slides/_rels/slide1.xml.rels"] = _rels([
+        ("rId1", RT + "slideLayout", "../slideLayouts/slideLayout1.xml")])
+    return parts
+
+
+def pptx_bytes(parts):
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        for name, data in parts.items():
+            zi = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+            zi.compress_type = zipfile.ZIP_DEFLATED
+            zi.external_attr = 0o644 << 16
+            z.writestr(zi, data)
+    return buf.getvalue()
+
+
+# ------------------------------------------------------------------------------------------------ PowerPoint check
+
+def _qn(tag):
+    """'{uri}local' -> 'prefix:local' with the prefixes of NSURI."""
+    if tag.startswith("{"):
+        uri, loc = tag[1:].split("}")
+        for k, v in NSURI.items():
+            if v == uri:
+                return f"{k}:{loc}"
+        return f"?{uri}:{loc}"
+    return tag
+
+
+def _check_order(root, part, errors):
+    def visit(el, parent):
+        tag = _qn(el.tag)
+        spec = OOXML_ORDER.get(f"{tag}@{parent}", OOXML_ORDER.get(tag))
+        if spec is None:
+            errors.append(f"{part}: element {tag} (in {parent}) not in the declared set")
+            return
+        allowed = set(spec.get("attrs", "").split())
+        for k in el.attrib:
+            ka = _qn(k)
+            if ka not in allowed:
+                errors.append(f"{part}: {tag} has undeclared attribute {ka}")
+        for k in spec.get("req", "").split():
+            if not any(_qn(a) == k for a in el.attrib):
+                errors.append(f"{part}: {tag} lacks required attribute {k}")
+        if (el.text or "").strip() and not spec.get("text"):
+            errors.append(f"{part}: {tag} carries text")
+        kids = [_qn(c.tag) for c in el]
+        if "all" in spec:
+            for c in kids:
+                if c not in spec["all"] or kids.count(c) > 1:
+                    errors.append(f"{part}: {tag} child {c} not allowed or repeated")
+        else:
+            seq = spec.get("seq", [])
+            slot_of = {}
+            for i, (alts, _) in enumerate(seq):
+                for a in alts:
+                    slot_of.setdefault(a, i)
+            last, count = -1, {}
+            for c in kids:
+                if c not in slot_of:
+                    errors.append(f"{part}: {tag} has child {c} outside its declared sequence")
+                    continue
+                i = slot_of[c]
+                if i < last:
+                    errors.append(f"{part}: {tag} child {c} out of order (after slot {seq[last][0]})")
+                last = max(last, i)
+                count[i] = count.get(i, 0) + 1
+            for i, (alts, occ) in enumerate(seq):
+                n = count.get(i, 0)
+                if occ in ("1", "+") and n == 0:
+                    errors.append(f"{part}: {tag} lacks required child {'|'.join(alts)}")
+                if occ in ("1", "?") and n > 1:
+                    errors.append(f"{part}: {tag} has {n} x {'|'.join(alts)} (at most one)")
+            if len(kids) < spec.get("min_children", 0):
+                errors.append(f"{part}: {tag} has {len(kids)} children, schema needs {spec['min_children']}")
+        for c in el:
+            visit(c, tag)
+    visit(root, "")
+
+
+def _resolve(src, target):
+    base = src.rsplit("/", 1)[0] if "/" in src else ""
+    out = []
+    for seg in (base + "/" + target if base else target).split("/"):
+        if seg == "..":
+            out.pop()
+        elif seg and seg != ".":
+            out.append(seg)
+    return "/".join(out)
+
+
+REL_CT = {"officeDocument": CT + "presentationml.presentation.main+xml", "slide": CT + "presentationml.slide+xml",
+          "slideMaster": CT + "presentationml.slideMaster+xml", "slideLayout": CT + "presentationml.slideLayout+xml",
+          "theme": CT + "theme+xml", "presProps": CT + "presentationml.presProps+xml",
+          "viewProps": CT + "presentationml.viewProps+xml", "tableStyles": CT + "presentationml.tableStyles+xml",
+          "core-properties": "application/vnd.openxmlformats-package.core-properties+xml",
+          "extended-properties": CT + "extended-properties+xml"}
+IMPLICIT_RELS = {"officeDocument", "core-properties", "extended-properties", "presProps", "viewProps", "theme",
+                 "tableStyles", "slideLayout@slide", "slideMaster@slideLayout"}
+
+
+def verify_pptx(data, items, content):
+    """Structural check of a .pptx (bytes) against the layout primitives. Returns (errors, notes)."""
+    errors, notes = [], []
+    try:
+        z = zipfile.ZipFile(io.BytesIO(data))
+    except zipfile.BadZipFile as ex:
+        return [f"pptx: not a zip ({ex})"], notes
+    names = z.namelist()
+    if len(set(names)) != len(names):
+        errors.append("pptx: duplicate zip entries")
+    if names[0] != "[Content_Types].xml":
+        errors.append("pptx: [Content_Types].xml is not the first entry")
+    roots = {}
+    for n in names:
+        raw = z.read(n)
+        if not raw.startswith(XML_DECL.encode()):
+            errors.append(f"{n}: XML declaration is not UTF-8 standalone=yes")
+        try:
+            raw.decode("utf-8")
+            roots[n] = ET.fromstring(raw)
+        except Exception as ex:  # noqa: BLE001
+            errors.append(f"{n}: not well-formed ({ex})")
+    for n, r in roots.items():
+        _check_order(r, n, errors)
+    for n in names:
+        if re.search(r"(media|embeddings|activeX|vbaProject|oleObject)", n, re.I) or n.endswith(".bin"):
+            errors.append(f"pptx: picture / object / macro part {n}")
+    # content types
+    ct = roots.get("[Content_Types].xml")
+    ovr = {}
+    if ct is not None:
+        dflt = {e.get("Extension"): e.get("ContentType") for e in ct if _qn(e.tag) == "ct:Default"}
+        ovr = {e.get("PartName"): e.get("ContentType") for e in ct if _qn(e.tag) == "ct:Override"}
+        for p in ovr:
+            if p.lstrip("/") not in names:
+                errors.append(f"content types: override for missing part {p}")
+        for n in names:
+            if n == "[Content_Types].xml":
+                continue
+            if n.endswith(".rels"):
+                if dflt.get("rels") != "application/vnd.openxmlformats-package.relationships+xml":
+                    errors.append(f"content types: no relationships type for {n}")
+            elif "/" + n not in ovr:  # every XML part needs its specific type, not the application/xml default
+                errors.append(f"content types: no override for {n}")
+        if "macroEnabled" in "".join(ovr.values()):
+            errors.append("content types: macro-enabled type")
+    # relationships: every target exists, every part is reached, every explicit r:id resolves and every rel is used
+    reached = set()
+    for n in names:
+        if not n.endswith(".rels"):
+            continue
+        d, f = n.rsplit("_rels/", 1)
+        src = d + f[:-5]
+        ids = {}
+        for e in roots.get(n, []):
+            rid, typ, tgt = e.get("Id"), e.get("Type").rsplit("/", 1)[-1], e.get("Target")
+            if rid in ids:
+                errors.append(f"{n}: duplicate Id {rid}")
+            dst = _resolve(src, tgt)
+            ids[rid] = (typ, dst)
+            want = REL_CT.get(typ)
+            if ct is not None and want and ovr.get("/" + dst) != want:
+                errors.append(f"content types: {dst} is {ovr.get('/' + dst)}, its relationship ({typ}) needs {want}")
+            if dst not in names:
+                errors.append(f"{n}: {rid} -> {tgt} does not resolve")
+            reached.add(dst)
+        used = set()
+        if src in roots:
+            for el in roots[src].iter():
+                for k, v in el.attrib.items():
+                    if _qn(k) == "r:id":
+                        used.add(v)
+                        if v not in ids:
+                            errors.append(f"{src}: r:id {v} has no relationship")
+        stype = re.sub(r"\d*\.xml$", "", src.rsplit("/", 1)[-1])
+        for rid, (typ, dst) in ids.items():
+            if rid not in used and typ not in IMPLICIT_RELS and f"{typ}@{stype}" not in IMPLICIT_RELS:
+                errors.append(f"{n}: relationship {rid} ({typ}) is never used")
+    for n in names:
+        if n != "[Content_Types].xml" and not n.endswith(".rels") and n not in reached:
+            errors.append(f"pptx: part {n} is not reached by any relationship")
+    # docProps: no path, no person other than the printed authors
+    for n in ("docProps/core.xml", "docProps/app.xml"):
+        txt = z.read(n).decode("utf-8") if n in names else ""
+        if re.search(r"(/home/|/Users/|[A-Za-z]:\\|@)", txt) or "creator>" in txt and "<dc:creator/>" not in txt:
+            errors.append(f"{n}: carries a path, an address or a creator")
+    # slide size
+    pres = roots.get("ppt/presentation.xml")
+    sz = pres.find(f"{{{NSURI['p']}}}sldSz") if pres is not None else None
+    W, H = content["meta"]["page_mm"]
+    if sz is None or (int(sz.get("cx")), int(sz.get("cy"))) != (30276000, 42804000) or \
+            (emu(W), emu(H)) != (30276000, 42804000):
+        errors.append("presentation: slide size is not 30,276,000 x 42,804,000 EMU")
+    sld = roots.get("ppt/slides/slide1.xml")
+    if sld is None:
+        return errors + ["pptx: no slide1.xml"], notes
+    try:
+        errors_s, notes_s = _verify_slide(sld, items, content)
+    except Exception as ex:  # noqa: BLE001  (a damaged slide must fail the check, not crash it)
+        errors_s, notes_s = [f"slide: check could not complete ({ex!r})"], []
+    return errors + errors_s, notes + notes_s
+
+
+def _verify_slide(sld, items, content):
+    A, P = NSURI["a"], NSURI["p"]
+    errors, notes = [], []
+    cols = content["meta"]["colors"]
+    a_, p_ = (lambda t: f"{{{A}}}{t}"), (lambda t: f"{{{P}}}{t}")
+    tree = sld.find(f"{p_('cSld')}/{p_('spTree')}")
+    shapes = {}  # name -> element (shapes and groups)
+    order = []
+    ids = []
+
+    def box(el):
+        x = el.find(f".//{a_('xfrm')}")
+        o, e = x.find(a_("off")), x.find(a_("ext"))
+        return (int(o.get("x")), int(o.get("y")), int(e.get("cx")), int(e.get("cy")),
+                x.get("flipH") == "1", x.get("flipV") == "1")
+
+    def walk(el, depth):
+        for c in el:
+            t = _qn(c.tag)
+            if t not in ("p:sp", "p:cxnSp", "p:grpSp"):
+                continue
+            nv = c.find(f"./*/{p_('cNvPr')}")
+            name = nv.get("name")
+            ids.append(int(nv.get("id")))
+            if name in shapes:
+                errors.append(f"slide: shape name {name} occurs twice")
+            shapes[name] = c
+            order.append(name)
+            if t != "p:grpSp":
+                x, y, w, h, _, _ = box(c)
+                if x < 0 or y < 0 or x + w > 30276000 or y + h > 42804000:
+                    errors.append(f"slide: {name} lies outside the slide")
+            if t == "p:grpSp":
+                xf = c.find(f"{p_('grpSpPr')}/{a_('xfrm')}")
+                v = {k: tuple(int(xf.find(a_(k)).get(a)) for a in (("x", "y") if "ff" in k else ("cx", "cy")))
+                     for k in ("off", "ext", "chOff", "chExt")}
+                if v["off"] != v["chOff"] or v["ext"] != v["chExt"]:
+                    errors.append(f"slide: group {name} scales its children (chOff/chExt differ from off/ext)")
+                bb = []
+                for k in c:
+                    if _qn(k.tag) in ("p:sp", "p:cxnSp"):
+                        x, y, w, h, _, _ = box(k)
+                        bb.append((x, y, x + w, y + h))
+                    elif _qn(k.tag) == "p:grpSp":
+                        xk = k.find(f"{p_('grpSpPr')}/{a_('xfrm')}")
+                        o, e = xk.find(a_("off")), xk.find(a_("ext"))
+                        bb.append((int(o.get("x")), int(o.get("y")), int(o.get("x")) + int(e.get("cx")),
+                                   int(o.get("y")) + int(e.get("cy"))))
+                if not bb:
+                    errors.append(f"slide: group {name} is empty")
+                    continue
+                ext = (min(b[0] for b in bb), min(b[1] for b in bb), max(b[2] for b in bb), max(b[3] for b in bb))
+                if ext != (v["off"][0], v["off"][1], v["off"][0] + v["ext"][0], v["off"][1] + v["ext"][1]):
+                    errors.append(f"slide: group {name} extent differs from its children's extent")
+                walk(c, depth + 1)
+    walk(tree, 0)
+    if len(set(ids)) != len(ids) or min(ids) < 2:
+        errors.append("slide: shape ids not unique positive integers")
+    # groups follow the layout's group paths
+    gnames = {n for n in shapes if _qn(shapes[n].tag) == "p:grpSp"}
+    want_groups = set()
+    for it in items:
+        parts = it["group"].split("/")
+        want_groups |= {"/".join(parts[:i]) for i in range(1, len(parts) + 1)}
+    cross = {it["name"] for it in items if it["kind"] == "marker" and it["shape"] == "cross"}
+    if gnames != want_groups | cross:
+        errors.append(f"slide: groups {sorted(gnames ^ (want_groups | cross))[:5]} differ from the layout")
+    # every primitive exactly once, in layout order, with its geometry and style
+    prim_names = [it["name"] for it in items]
+    in_slide = [n for n in order if n in set(prim_names)]
+    if in_slide != prim_names:
+        errors.append("slide: primitives missing, repeated or not in layout (z) order")
+    extra = [n for n in order if n not in set(prim_names) and n not in gnames and not re.search(r"/stroke[12]$", n)]
+    if extra:
+        errors.append(f"slide: shapes that are not primitives: {extra[:5]}")
+
+    def srgb(el):
+        f = el.find(a_("solidFill"))
+        return None if f is None else f.find(a_("srgbClr")).get("val")
+
+    def line_of(sp):
+        ln = sp.find(f"{p_('spPr')}/{a_('ln')}")
+        if ln is None or ln.find(a_("noFill")) is not None:
+            return None, 0
+        return srgb(ln), int(ln.get("w"))
+
+    marks_re = r"\*\*(.+?)\*\*|==(.+?)=="
+    n_checked = {"text": 0, "rect": 0, "line": 0, "marker": 0}
+    for it in items:
+        el = shapes.get(it["name"])
+        if el is None:
+            errors.append(f"slide: {it['name']} missing")
+            continue
+        k, nm = it["kind"], it["name"]
+        tag = _qn(el.tag)
+        bad = []
+        if k == "text":
+            x, y, w, h = text_box_mm(it)
+            if tag != "p:sp" or box(el)[:4] != (emu(x), emu(y), emu(w), emu(h)):
+                bad.append("box")
+            if el.find(f"{p_('nvSpPr')}/{p_('cNvSpPr')}").get("txBox") != "1":
+                bad.append("not a text box")
+            bp = el.find(f"{p_('txBody')}/{a_('bodyPr')}")
+            if [bp.get(a) for a in ("wrap", "lIns", "tIns", "rIns", "bIns", "anchor")] != \
+                    ["square", "0", "0", "0", "0", "ctr" if it["valign"] == "middle" else "t"] or \
+                    bp.find(a_("noAutofit")) is None:
+                bad.append("bodyPr")
+            paras = el.findall(f"{p_('txBody')}/{a_('p')}")
+            lines = it["text"].split("\n")
+            if len(paras) != len(lines):
+                bad.append("paragraph count")
+            for para, line in zip(paras, lines):
+                runs = para.findall(a_("r"))
+                txt = "".join(r.find(a_("t")).text or "" for r in runs)
+                if txt != plain(line):
+                    bad.append(f"text {txt!r} != {plain(line)!r}")
+                ppr = para.find(a_("pPr"))
+                if ppr.get("algn") != {"left": "l", "center": "ctr", "right": "r"}[it["align"]]:
+                    bad.append("align")
+                sp = ppr.find(f"{a_('lnSpc')}/{a_('spcPts')}")
+                if sp is None or int(sp.get("val")) != pt100(it["lead"]):
+                    bad.append("line spacing")
+                marked = [plain(m1 or m2) for m1, m2 in re.findall(marks_re, line)]
+                wine_marked = "".join(plain(m2) for m1, m2 in re.findall(marks_re, line) if m2)
+                subs = "".join(re.findall(r"π_\{([^}]*)\}", line))
+                got_bold, got_wine, got_sub = "", "", ""
+                for r in runs:
+                    rp, t = r.find(a_("rPr")), r.find(a_("t")).text or ""
+                    if int(rp.get("sz")) != pt100(it["size"]):
+                        bad.append("size")
+                    if rp.get("b") == "1":
+                        got_bold += t
+                    c = srgb(rp)
+                    if c != cols[it["color"]]:
+                        if c == cols["wine"]:
+                            got_wine += t
+                        else:
+                            bad.append(f"colour {c}")
+                    if rp.get("baseline"):
+                        got_sub += t
+                    lat = rp.find(a_("latin"))
+                    if lat is None or lat.get("typeface") != PPTX_LATIN:
+                        bad.append("latin font")
+                    cjk = any("一" <= ch <= "鿿" for ch in t)
+                    ea = rp.find(a_("ea"))
+                    if cjk != (ea is not None and ea.get("typeface") == PPTX_EA) or \
+                            (cjk and not all("一" <= ch <= "鿿" for ch in t)):
+                        bad.append("East Asian font / run split")
+                    for ch in t:
+                        if ord(ch) > 127 and ch not in PPTX_CHARS and not "一" <= ch <= "鿿":
+                            bad.append(f"undeclared character U+{ord(ch):04X}")
+                if it["weight"] == "bold":
+                    if got_bold != txt:
+                        bad.append("weight")
+                elif got_bold != "".join(marked):
+                    bad.append("inline bold")
+                if it["color"] != "wine" and got_wine != wine_marked:
+                    bad.append("inline colour")
+                if got_sub != subs:
+                    bad.append("subscript")
+        elif k == "rect":
+            if tag != "p:sp" or box(el)[:4] != (emu(it["x"]), emu(it["y"]), emu(it["w"]), emu(it["h"])):
+                bad.append("box")
+            g = el.find(f"{p_('spPr')}/{a_('prstGeom')}")
+            if g.get("prst") != ("roundRect" if it["radius"] else "rect"):
+                bad.append("geometry")
+            if it["radius"]:
+                gd = g.find(f"{a_('avLst')}/{a_('gd')}")
+                r_mm = int(gd.get("fmla").split()[1]) / 100000 * min(it["w"], it["h"])
+                if abs(r_mm - it["radius"]) > 0.01:
+                    bad.append("corner radius")
+            if srgb(el.find(p_("spPr"))) != (cols[it["fill"]] if it["fill"] else None):
+                bad.append("fill")
+            if line_of(el) != ((cols[it["stroke"]], emu(it["stroke_w"])) if it["stroke"] else (None, 0)):
+                bad.append("line")
+        elif k == "line":
+            pts = [(emu(a), emu(b)) for a, b in it["pts"]]
+            if len(pts) == 2:
+                x, y, w, h, fh, fv = box(el)
+                p0 = (x + (w if fh else 0), y + (h if fv else 0))
+                p1 = (x + (0 if fh else w), y + (0 if fv else h))
+                if tag != "p:cxnSp" or [p0, p1] != pts:
+                    bad.append("end points")
+            else:
+                x, y, w, h, _, _ = box(el)
+                got = [(x + int(q.get("x")), y + int(q.get("y"))) for q in el.iter(a_("pt"))]
+                if got != pts:
+                    bad.append("polyline points")
+            ln = el.find(f"{p_('spPr')}/{a_('ln')}")
+            if line_of(el) != (cols[it["color"]], emu(it["width"])):
+                bad.append("line colour / width")
+            if (ln.find(a_("custDash")) is not None) != bool(it["dash"]):
+                bad.append("dash")
+            if (ln.find(a_("tailEnd")) is not None) != (it["arrow"] in ("end", "both")):
+                bad.append("arrow")
+        else:
+            prst, a, b, c, d, lw = marker_box(it)
+            if prst == "cross":
+                ss = [s for s in el if _qn(s.tag) == "p:cxnSp"]
+                ends = []
+                for s in ss:
+                    x, y, w, h, fh, fv = box(s)
+                    ends.append(((x, y + (h if fv else 0)), (x + w, y + (0 if fv else h))))
+                    if line_of(s) != (cols[it["color"]], emu(lw)):
+                        bad.append("cross stroke")
+                if sorted(ends) != sorted([((emu(a), emu(b)), (emu(c), emu(d))), ((emu(a), emu(d)), (emu(c), emu(b)))]):
+                    bad.append("cross end points")
+            else:
+                if box(el)[:4] != (emu(a), emu(b), emu(c) - emu(a), emu(d) - emu(b)):
+                    bad.append("box")
+                if el.find(f"{p_('spPr')}/{a_('prstGeom')}").get("prst") != prst:
+                    bad.append("geometry")
+                if it.get("open"):
+                    if srgb(el.find(p_("spPr"))) is not None or line_of(el) != (cols[it["color"]], emu(lw)):
+                        bad.append("open marker style")
+                elif srgb(el.find(p_("spPr"))) != cols[it["color"]] or line_of(el) != (cols["white"], emu(lw)):
+                    bad.append("marker style")
+                cx_, cy_ = (emu(a) + emu(c)) / 2, (emu(b) + emu(d)) / 2
+                if prst != "triangle" and (abs(cx_ - emu(it["x"])) > 1 or abs(cy_ - emu(it["y"])) > 1):
+                    bad.append("not centred on the point")
+        n_checked[k] += 1
+        if bad:
+            errors.append(f"slide: {nm}: {', '.join(sorted(set(bad)))}")
+    slide_text = ["".join(t.text or "" for t in sp.iter(a_("t"))) for n, sp in
+                  ((n, shapes[n]) for n in order) if _qn(sp.tag) == "p:sp" and sp.find(p_("txBody")) is not None]
+    want_text = [plain(it["text"]).replace("\n", "") for it in items if it["kind"] == "text"]
+    if slide_text != want_text:
+        errors.append("slide: text of the slide differs from the layout's text primitives (or their order)")
+    kinds = {}
+    for n in order:
+        t = _qn(shapes[n].tag)
+        kinds[t] = kinds.get(t, 0) + 1
+    notes.append(f"pptx slide: {len(order)} named shapes ({', '.join(f'{k} {v}' for k, v in sorted(kinds.items()))}); "
+                 f"primitives checked: {n_checked}; groups {len(gnames)}")
+    return errors, notes
+
+
 # ------------------------------------------------------------------------------------------------ main
 
 
@@ -795,12 +1809,24 @@ def main():
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--dump-layout")
     ap.add_argument("--tex")
+    ap.add_argument("--pptx")
     a = ap.parse_args()
     content = json.loads(Path(a.content).read_text())
     items, nums = layout(content)
     rc = 0
     if a.check:
         errors, notes, words, smallest = check(content, items, nums)
+        parts = pptx_parts(items, content)
+        perr, pnotes = verify_pptx(pptx_bytes(parts), items, content)
+        errors += perr
+        notes += pnotes
+        if PPTX_OUT.exists():  # the committed file must be what the generator writes now (part by part)
+            with zipfile.ZipFile(PPTX_OUT) as z:
+                old = {n: z.read(n) for n in z.namelist()}
+            if old != parts:
+                errors.append(f"{PPTX_OUT.relative_to(REPO)} is stale: run --pptx to regenerate it")
+            else:
+                notes.append(f"{PPTX_OUT.relative_to(REPO)}: every part equals the generator's output")
         for n in notes:
             print("ok   ", n)
         print(f"body words: {words}; smallest type size: {smallest} pt; primitives: {len(items)}")
@@ -816,6 +1842,14 @@ def main():
         except ValueError:
             rel = Path(a.content).name
         Path(a.tex).write_text(tex_render(items, content, rel))
+    if a.pptx:
+        data = pptx_bytes(pptx_parts(items, content))
+        perr, _ = verify_pptx(data, items, content)
+        for e in perr:
+            print("FAIL ", e)
+        Path(a.pptx).write_bytes(data)
+        print(f"wrote {a.pptx} ({len(data):,} bytes); structural check {'FAILED' if perr else 'passed'}")
+        rc = rc or (1 if perr else 0)
     return rc
 
 
