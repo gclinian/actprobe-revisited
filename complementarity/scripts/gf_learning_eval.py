@@ -952,7 +952,7 @@ def gate(run: str, rdir: Path, odir: Path, T: Truth, mode: str, require_selftest
 
 def gf25_perm_hashes() -> dict:
     p = repo_root() / "complementarity" / "results" / "gated_fusion" / "fits.csv"
-    fz = pd.read_csv(p)
+    fz = pd.read_csv(p, dtype={"labels": str})
     fz = fz[fz.labels == "perm"]
     out = {}
     for (f, s), df in fz.groupby(["fold", "seed"]):
@@ -1313,9 +1313,9 @@ def gf25_reference(T: Truth, PR: Pairs) -> dict:
     """gf25_v1 true-label GF4, GF6, GF7 recomputed from its fit files with the selection of
     complementarity/results/gated_fusion/selected.csv; compared with complementarity/results/gated_fusion/metrics.csv."""
     res_dir = repo_root() / "complementarity" / "results" / "gated_fusion"
-    sel = pd.read_csv(res_dir / "selected.csv")
+    sel = pd.read_csv(res_dir / "selected.csv", dtype={"labels": str})
     sel = sel[sel.labels == "true"]
-    off = pd.read_csv(res_dir / "metrics.csv", float_precision="round_trip")
+    off = pd.read_csv(res_dir / "metrics.csv", float_precision="round_trip", dtype={"labels": str})
     fdir = run_dir_of(REF_RUN) / "fits"
     out = {}
     worst = 0.0
@@ -1351,7 +1351,7 @@ def phase1_reference(T: Truth, PR: Pairs) -> dict:
     ep = v3.episodes()
     assert np.array_equal(ep.key.to_numpy().astype(str), T.d.keys.astype(str)), "phase-1 episode order differs"
     off = pd.read_csv(repo_root() / "complementarity" / "results" / "gated_fusion" / "metrics.csv",
-                      float_precision="round_trip")
+                      float_precision="round_trip", dtype={"labels": str})
     out, rows, worst = {}, {}, 0.0
     for g in PHASE1:
         sc = v3.oof(g, C)
@@ -1653,7 +1653,7 @@ def _evaluate_after_gate(run, mode, G, rmax, sinfo, reg, T: Truth, odir: Path) -
         if parts:
             oof = pd.concat(parts, ignore_index=True)
             oof.to_csv(odir / name, index=False, float_format=FF, compression=gz)
-            o2 = pd.read_csv(odir / name, float_precision="round_trip")
+            o2 = pd.read_csv(odir / name, float_precision="round_trip", dtype={"labels": str})
             assert np.array_equal(o2.score.to_numpy(), oof.score.to_numpy()), f"{name} round trip"
     bcols = {k: M[k] for k in M if k.startswith(("true-", "perm0-", "ref-"))}
     bp = pd.DataFrame(dict(pair_id=[CP.pair_id(f, s) for f, s in zip(PR.P.f_key, PR.P.s_key)], scene=PR.P.gi,
@@ -2308,7 +2308,7 @@ class Independent:
         self.ref_oof = {}
         for g in PHASE1:
             self.pv[P1_ARM[g]] = self.pair_vals(v3.oof(g, C))
-        sel = pd.read_csv(repo_root() / "complementarity" / "results" / "gated_fusion" / "selected.csv")
+        sel = pd.read_csv(repo_root() / "complementarity" / "results" / "gated_fusion" / "selected.csv", dtype={"labels": str})
         for g in GROUPS:
             sc = np.zeros((3, d.N))
             for r in sel[(sel.labels == "true") & (sel.group == g)].itertuples():
@@ -2517,9 +2517,9 @@ def _selftest_body(tests: dict) -> None:
     c1 = mk(base_vb)
     t_stop = (c1["A10"]["epoch"] == 3 and c1["A10"]["stopped"] and c1["A10"]["stop_epoch"] == 13
               and c1["A100"]["epoch"] == 14)
-    vb2 = [0.9, 0.8, 0.7] + [0.7] * 9 + [0.69] + [0.75] * 87          # equal values are no new minimum
+    vb2 = [0.9, 0.8, 0.7] + [0.7] * 10 + [0.69] + [0.75] * 86         # equal values are no new minimum
     c2 = mk(vb2)
-    t_strict = c2["A10"]["epoch"] == 3 and c2["A10"]["stop_epoch"] == 12
+    t_strict = c2["A10"]["epoch"] == 3 and c2["A10"]["stop_epoch"] == 13 and c2["A100"]["epoch"] == 14
     vb3 = list(np.linspace(1, 0.5, 100))
     c3 = mk(vb3)
     t_nostop = (not c3["A10"]["stopped"] and c3["A10"]["stop_epoch"] is None and c3["A10"]["epoch"] == 100
@@ -2547,7 +2547,7 @@ def _selftest_body(tests: dict) -> None:
     def cc(v10, v100, vu, rk):
         return {"A10": dict(val_bce=v10), "A100": dict(val_bce=v100), "U700": dict(val_bce=vu),
                 "ARANK": (dict(epoch=rk[2], val_auroc=rk[0], val_bce=rk[1]) if rk else dict(epoch=None))}
-    c_ = CFGS
+    c_ = sorted(CFGS)                                                 # name order (not the grid order)
     by = {c_[0]: cc(0.5, 0.4, 0.3, (0.7, 0.5, 9)), c_[1]: cc(0.4, 0.4, 0.3, (0.8, 0.6, 9)),
           c_[2]: cc(0.4, 0.3, 0.2, (0.8, 0.5, 12)), c_[3]: cc(0.6, 0.3, 0.2, (0.8, 0.5, 10))}
     s1 = select_cells(by)
@@ -2679,15 +2679,16 @@ def _selftest_body(tests: dict) -> None:
         seconds=round(time.time() - t1_, 1))
     if res is None:
         return
-    met = pd.read_csv(o_main / "metrics.csv", float_precision="round_trip")
-    con = pd.read_csv(o_main / "contrasts.csv", float_precision="round_trip", keep_default_na=False, na_values=[""])
+    met = pd.read_csv(o_main / "metrics.csv", float_precision="round_trip", dtype={"labels": str})
+    con = pd.read_csv(o_main / "contrasts.csv", float_precision="round_trip", keep_default_na=False, na_values=[""],
+                      dtype={"labels": str})
     mrow = {r.arm_id: r for r in met.itertuples()}
     crow = {(r.id, r.labels): r for r in con.itertuples()}
     chk = json.loads((o_main / "checks.json").read_text())
     rec("all_batches_included", chk["batches"]["included"] == list(BATCH_NAMES), included=chk["batches"]["included"])
 
     # candidates: the gate recomputed them and compared with meta cand; here against the planted values directly
-    fits_ = pd.read_csv(o_main / "fits.csv")
+    fits_ = pd.read_csv(o_main / "fits.csv", dtype={"labels": str})
     badc = 0
     for r in fits_.itertuples():
         pc_ = plant["cand"][r.id]
@@ -2697,7 +2698,7 @@ def _selftest_body(tests: dict) -> None:
     rec("candidates_planted", badc == 0 and len(fits_) == 2460, n_mismatch=badc, n_fits=len(fits_))
 
     # selection
-    sel = pd.read_csv(o_main / "selected.csv")
+    sel = pd.read_csv(o_main / "selected.csv", dtype={"labels": str})
     got = {(r.labels, r.group, r.fraction, r.subset, r.fold, r.seed, r.rule): r.cfg for r in sel.itertuples()}
     nm = sum(got.get(k) != v for k, v in plant["selected"].items())
     rec("selection_planted", nm == 0 and len(got) == len(plant["selected"]), n_mismatch=nm, n=len(got))
@@ -2708,8 +2709,8 @@ def _selftest_body(tests: dict) -> None:
         seconds=round(time.time() - t1_, 1))
 
     # out-of-fold assembly
-    oof = pd.read_csv(o_main / "oof_scores.csv.gz", float_precision="round_trip")
-    oofr = pd.read_csv(o_main / "oof_scores_perm_reps.csv.gz", float_precision="round_trip")
+    oof = pd.read_csv(o_main / "oof_scores.csv.gz", float_precision="round_trip", dtype={"labels": str})
+    oofr = pd.read_csv(o_main / "oof_scores_perm_reps.csv.gz", float_precision="round_trip", dtype={"labels": str})
     allo = pd.concat([oof, oofr], ignore_index=True)
     ok, n_arms = True, 0
     for (lab, g, p, u, rule), df in allo.groupby(["labels", "group", "fraction", "subset", "rule"]):
@@ -2753,7 +2754,7 @@ def _selftest_body(tests: dict) -> None:
             reg_[i] = np.array(z["percall"][0])
     jj = np.argwhere(T.valid)[0]
     reg_[rids[1]][jj[0], jj[1]] += np.float32(1e-4)
-    rsel = pd.read_csv(repo_root() / "complementarity" / "results" / "gated_fusion" / "selected.csv")
+    rsel = pd.read_csv(repo_root() / "complementarity" / "results" / "gated_fusion" / "selected.csv", dtype={"labels": str})
     rsel = rsel[rsel.labels == "true"]
     ref_sel = {g: {(int(r.fold), int(r.seed)): r.cfg for r in rsel[rsel.group == g].itertuples()} for g in GROUPS}
     rg2 = regression_check(reg_, recs_, sel, ref_sel)
@@ -2818,8 +2819,9 @@ def _selftest_body(tests: dict) -> None:
         return f
 
     def same_k12(o):
-        m2 = pd.read_csv(o / "metrics.csv", float_precision="round_trip")
-        c2 = pd.read_csv(o / "contrasts.csv", float_precision="round_trip", keep_default_na=False, na_values=[""])
+        m2 = pd.read_csv(o / "metrics.csv", float_precision="round_trip", dtype={"labels": str})
+        c2 = pd.read_csv(o / "contrasts.csv", float_precision="round_trip", keep_default_na=False, na_values=[""],
+                         dtype={"labels": str})
         a1 = met[met.batch.isin(["K1", "K2", REF_RUN, "phase1"])].set_index("arm_id")
         a2 = m2.set_index("arm_id")
         ok_ = set(a1.index) <= set(a2.index) and all(
@@ -2988,8 +2990,9 @@ def _selftest_body(tests: dict) -> None:
     ok = c_i == 0
     first = ""
     if ok:
-        ci = pd.read_csv(o_i / "contrasts.csv", keep_default_na=False, na_values=[""], float_precision="round_trip")
-        mi = pd.read_csv(o_i / "metrics.csv")
+        ci = pd.read_csv(o_i / "contrasts.csv", keep_default_na=False, na_values=[""], float_precision="round_trip",
+                         dtype={"labels": str})
+        mi = pd.read_csv(o_i / "metrics.csv", dtype={"labels": str})
         first = (o_i / "tables_zh.md").read_text().splitlines()[0]
         jt = ci[ci.role.isin(["main", "judged"])].set_index("id")
         ok = (all(jt.loc[c_, "reading_en"] == "not judged" and "control not complete" in jt.loc[c_, "note"]
