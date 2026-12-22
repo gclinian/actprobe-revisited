@@ -363,7 +363,7 @@ steps of these pipelines, number audits (`audit*`, `lead_check*`) or one-off che
 ```bibtex
 @misc{actprobe_revisited_2026,
   title  = {What Do Multimodal Robot Failure Detectors Actually Learn? Disentangling Task Priors, Scene Difficulty, and Visual Evidence},
-  author = {林冠辰 and 邱品諺 and 蔡承恩},
+  author = {Lin, Guan-Chen and Chiu, Pin-Yen and Tsai, Cheng-en},
   year   = {2026},
   note   = {Course project report. \url{https://github.com/gclinian/actprobe-revisited}}
 }

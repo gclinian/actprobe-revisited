@@ -14,7 +14,7 @@
 | `../poster.pdf`、`../poster_preview.png` | 交付用的 PDF（由 `poster.tex` 編譯）與整頁預覽（36 dpi）。 |
 | `../poster_preview_detail_top.png`、`../poster_preview_detail_bottom.png` | 局部放大圖（100 dpi，上半與下半，中間重疊約 120 px，免得剛好切在一行字上），用來檢查重疊、截字與過小的字。PowerPoint 版的預覽要等匯出 PDF 之後才能做。 |
 | `../poster.pptx` | 由產生器寫出的 PowerPoint 版（`make_poster.py --pptx` 的預設輸出）：單張 841 × 1189 mm 投影片，內容與版面和 `poster.tex` 來自同一串基本圖形（說明見下面「PowerPoint 版」）。 |
-| `fonts/` | 作者姓名用的 Noto Sans CJK TC 子集字型（說明見 `fonts/README.md`）。 |
+| `fonts/` | 中文作者姓名用的 Noto Sans CJK TC 子集字型；2026-12-23 起海報改用英文姓名，目前沒有用到（說明見 `fonts/README.md`）。 |
 
 ## 重建
 

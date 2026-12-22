@@ -1,4 +1,4 @@
-% CVPR-template report. Built with: tectonic main.tex (XeLaTeX; the Chinese author names use the subset font in fonts/).
+% CVPR-template report. Built with: tectonic main.tex (XeLaTeX).
 % Under pdfLaTeX the document stops with an error, because the author names cannot be typeset there.
 % Four-question version (RQ1 task difficulty, RQ2 starting scene, RQ3 stuck arm, RQ4 images), written from the
 % authors' draft docs/研究報告整理.md. Every number is printed from the generated macro files below; the numbers of the
@@ -16,13 +16,6 @@
   \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
   \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
   \setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.95]
-  % CJK font for the author names: subset of Noto Serif CJK TC (SIL OFL 1.1), see fonts/README.md.
-  \newfontfamily\cjkfont{NotoSerifCJKtc-Regular-subset.otf}[Path=fonts/]
-  % The authors' names are typeset in Chinese by the authors' choice.
-  \newcommand{\authornames}{{\cjkfont 林冠辰\qquad 邱品諺\qquad 蔡承恩}}
-\else
-  \PackageError{main}{The author names are typeset in Chinese: build this report with XeLaTeX (e.g. tectonic main.tex)}{The authors' names are typeset in Chinese by the authors' choice; see the macro authornames in the XeTeX branch.}
-  \newcommand{\authornames}{}
 \fi
 
 \usepackage{booktabs}
@@ -72,7 +65,7 @@
 
 \title{What Do Robot Failure Detectors Learn?\\From Task Difficulty and Scene Differences to Multimodal Information}
 
-\author{\authornames}
+\author{Guan-Chen Lin\qquad Pin-Yen Chiu\qquad Cheng-en Tsai}
 
 \begin{document}
 \maketitle

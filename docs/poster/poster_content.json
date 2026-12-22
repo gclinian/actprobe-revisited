@@ -102,7 +102,7 @@
   "header": {
     "title": "What Do Robot Failure Detectors Learn?",
     "subtitle": "From Task Difficulty and Scene Differences to Multimodal Information: An Experimental Analysis",
-    "authors": ["林冠辰", "邱品諺", "蔡承恩"],
+    "authors": ["Guan-Chen Lin", "Pin-Yen Chiu", "Cheng-en Tsai"],
     "course": "Multimodal Artificial Intelligence, Course Final Project, 2026"
   },
   "method": {
@@ -353,7 +353,7 @@
       "==Test complementarity.== Compare the multimodal model with the same model without the new modality."
     ],
     "limit": "Limits: simulation only; 02–04 rest on one policy (SmolVLA), with few usable pairs for π_{0.5}. Motion analysis post hoc; vision comparisons exploratory on re-used runs; gated fusion and training checks added after earlier results, with label-permutation controls that were partly unstable. An interval that includes zero does not prove that there is no effect.",
-    "footer": "Code, result tables and the full report: github.com/gclinian/actprobe-revisited   ·   Run with AI research agents under the authors' direction."
+    "footer": "Code, result tables and the full report: github.com/gclinian/actprobe-revisited"
   },
   "numbers": {
     "rq1_ap_pi0": {
