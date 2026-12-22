@@ -7,7 +7,7 @@
 - 評估程式產生的表：[`tables_zh.md`](../../../complementarity/results/gf_learning_v1/tables_zh.md)（正式評估原本寫出的檔案在表 3、表 4 有 4 行印成置換第 0 組的值；已用 `--tables-only` 從同樣的 csv 重寫，沒有第二次評估；原本的檔案在 [`superseded_tables/`](../../../complementarity/results/gf_learning_v1/superseded_tables/tables_zh.md)，經過見結果資料夾 README 的「tables_zh.md 的更正」）
 - 本檔的數字由程式從結果檔產生（×100、一位小數、由未四捨五入的值四捨五入一次；方括號是 95% percentile 區間；每一列都是 815 對、151 個場景、10 個任務）。
 
-（本檔寫於 2026-12-22 17:25，台北時間。）
+（本檔寫於 2026-12-22 17:25，台北時間。2026-12-22 18:17 更新：獨立重算兩輪的結果、開工前檢查的項數、「一張 GPU」的出處。）
 
 ## 1. 問題與設計
 
@@ -67,7 +67,7 @@
 
 - 12/22 13:46 計畫寫定；14:04 訓練端程式（`1d29931`），14:11–14:19 評估端程式與圖；兩端各由另一個 agent 獨立查核（第 6 節）。
 - 14:09–14:10 量時間（worker 數 1、4、8），14:43 試跑（三組各一次 3 輪短訓練、中斷恢復與重啟，以及 2 次跑滿 100 輪核對候選）。
-- **正式訓練**：14:58:51–17:01:51，server D 的一張 NVIDIA GeForce RTX 4090，5 個 worker（試跑建議 8 個；當時兩張 RTX 4090 都有別人的工作，所以用 5 個），在 tmux 裡由 `gf_learning_driver.sh` 依序跑 K1 → K2 → K3 → K4。完成 2,460 / 2,460 次，`status = ok` 的 2,460 次，缺 0、失敗 0；四批都整批完成且一致（一種 GPU 型號、一個 `code_sha`、一個 `runner_sha`、一個 torch 版本 2.10.0+cu128）。`train_time_s` 合計 32,974.7 秒，每次 3.0 / 12.4 / 30.5 秒（最小 / 中位數 / 最大）。訓練期間沒有計算或讀取任何 test 表現。
+- **正式訓練**：14:58:51–17:01:51，server D 的一張 NVIDIA GeForce RTX 4090（結果檔只記錄型號；「一張」的出處是 server 上 run 目錄的 driver log：整個 run 只有一次 `driver start`，一個 `CUDA_VISIBLE_DEVICES` 值），5 個 worker（試跑建議 8 個；當時兩張 RTX 4090 都有別人的工作，所以用 5 個），在 tmux 裡由 `gf_learning_driver.sh` 依序跑 K1 → K2 → K3 → K4。完成 2,460 / 2,460 次，`status = ok` 的 2,460 次，缺 0、失敗 0；四批都整批完成且一致（一種 GPU 型號、一個 `code_sha`、一個 `runner_sha`、一個 torch 版本 2.10.0+cu128）。`train_time_s` 合計 32,974.7 秒，每次 3.0 / 12.4 / 30.5 秒（最小 / 中位數 / 最大）。訓練期間沒有計算或讀取任何 test 表現。
 - fit 記錄的 commit 有三個（K1 `fa02f4c`；K2、K3 `71d6575`；K4 `a046e45`），因為訓練期間其他工作線持續 commit，server 的鏡像跟著前進；這三個 commit 之間訓練用到的檔案沒有改動，所有 fit 的程式雜湊都只有一個值。
 - **正式評估**：17:12:08–17:12:34，server D 的 CPU，鏡像在 `a71fd74`，`gf_learning_eval.py` sha256 `7f4b901d…`（與通過查核的 `6325b23` 是同一個檔案），只執行一次；閘門通過（0 個問題），K1–K4 全部納入。圖在 `9090d51` 畫（只改了圖 B 的橫軸範圍），結果在 `822ae03` 提交。
 - 實際指令與時間：結果資料夾的 [`README.md`](../../../complementarity/results/gf_learning_v1/README.md) 第 2 節。
@@ -406,13 +406,13 @@ PDF 版：[`fig_A.pdf`](../../../complementarity/results/gf_learning_v1/fig_A.pd
 
 ## 7. 檢查
 
-- **單元測試**（計畫第 4 節）：16 項（合成資料 8 項在 CPU、真實資料 8 項在 RTX 4090），全部通過；每項都另外確認放進錯的輸入時會失敗（`unit_tests.json`，`37c4a42`）。開工前的資料檢查 13 項全部通過（`precheck.json`：3,000 筆、815 對 / 151 場景 / 10 任務、每折 1,920 / 480 / 600、資料檔雜湊與 V4 manifest 一致）。
+- **單元測試**（計畫第 4 節）：16 項（合成資料 8 項在 CPU、真實資料 8 項在 RTX 4090），全部通過；每項都另外確認放進錯的輸入時會失敗（`unit_tests.json`，`37c4a42`）。開工前的資料檢查 12 項全部通過（`precheck.json` 的 `checks`；`checks.json` → `precheck.n_flags` = 13 是另把整體的 `passed` 也算一個旗標）：3,000 筆、815 對 / 151 場景 / 10 任務、每折 1,920 / 480 / 600、資料檔雜湊與 V4 manifest 一致）。
 - **訓練端的獨立查核**（[`gfl_code_train.md`](../05_audit/gfl_code_train.md)）：第一輪未通過，3 項 major 都是測試缺口（程式本身經查核者重算確認正確）：測試 1 沒有涵蓋 GF6；置換訓練裡 validation 配對的來源沒有測試；runner 的子集與標籤接線（`Ctx.for_job`）沒有測試。修正（`37c4a42`，`gfl.py` 沒有改）後第二輪通過（0 major、0 minor、3 nit），變異測試與同機回歸都重做。
 - **評估端的獨立查核**（[`gfl_code_eval.md`](../05_audit/gfl_code_eval.md)）：第一輪未通過，1 項 major：`--allow-incomplete` 不受單次評估的防護（可能在訓練未完成時多次計算 test 指標）。修正（`6325b23`）後第二輪通過（0 major、2 minor、3 nit）。**兩個已知的測試缺口**（不是程式錯誤，查核者讀過程式確認現行寫法正確）：(1) 「通過閘門之後才失敗的評估也算一次」沒有測試（變異 n04 沒被抓到）；(2) validation AUROC 一致性檢查的測試只用真實標籤、只改 A100（變異 n09、n11 沒被抓到）。計畫第 13 節 17:10 的決定是不為補測試而再改評估程式。正式評估時這兩條路徑都沒有走到：閘門通過、評估完成；validation AUROC 的檢查對 A10、A100、A-rank 三種候選都做了，各用該次訓練自己的標籤（7,380 次，5 個差異高於 1e-9，都在分數取整的容許範圍內，都在置換標籤的訓練）。
 - **單次評估**：`eval_log.txt` 只有一次正式評估的兩行（閘門通過、完成）。之前一次啟動失敗（工作目錄錯誤，Python 找不到程式檔），評估程式沒有執行、沒有讀任何分數。
 - **評估時的檢查**（`checks.json`）：閘門 0 個問題；2,460 個 fit 讀取無誤；標籤 300 組都正確（置換與真實不同、各置換彼此不同、第 0 組 100% 與 `gf25_v1` 一致）；配對 815 / 151 / 10，失敗端失敗、成功端成功、同場景、成功端跑到 c；OOF 每筆 episode 每個 seed 恰一個分數；與 `gf25_v1` 的同機回歸逐位元一致；參考列與先前的結果檔差 0。
 - **圖**：`check_drawn` 把畫上的內容與表對照，兩次出圖都通過。
-- **結果的獨立重算**（計畫第 6 節第 7 步）記錄在 `docs/experiments/05_audit/gfl_results.md`。
+- **結果的獨立重算**（計畫第 6 節第 7 步）：[`gfl_results.md`](../05_audit/gfl_results.md)。第 1 輪（12/22 17:31，`8b63a72`）與每一個結果檔都一致（`metrics.csv`、`contrasts.csv`、`perm_replicates.csv`、各 seed、選模、逐筆分數，以及 129 個入選模型的前向計算），只找到一個錯：`tables_zh.md` 有 4 格印成置換對照列的值；寫表函式修正後只重寫這一個檔，沒有第二次評估。第 2 輪（18:12，`30c5859`）通過（0 major、1 minor、4 nit）。
 - **本檔的數字**：由程式從 `metrics.csv`、`contrasts.csv`、`perm_replicates.csv`、`training_summary.csv`、`selected.csv`、`per_seed.csv` 產生，另用一支小程式把三份結果文件裡每一個「估計 [下界, 上界]」對回這些檔案（四捨五入一次）。
 
 ## 8. 限制

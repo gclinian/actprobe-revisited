@@ -104,6 +104,7 @@ AUROC 一律 × 100；區間為 95%。所有列都由 `--check` 對結果表與�
 | 04 GF7 − GF4, fewer scenes（第 250 步） | −2.9 [−7.5, +1.7]，815 對 | 同上檔；id=B-D25, labels=true（規則 A100，25% 訓練場景、子集 1）；同上欄。判讀比較；置換第 0 組對照成立；讀法「無法區分」；沒有對照不穩定的註記（0 / 5） | GL-B-D25 |
 | 04 列註「100 epochs」 | 100 | `complementarity/results/gf_learning_v1/plan.json`；`settings.max_epochs`（設計常數） | GL-N-EPOCHS |
 | 04 列註「25 %」 | 25 | `contrasts.csv`；id=B-D25, labels=true；`contrast` 欄的「25 %」（正則 `(\d+) %`；設計常數） | 無 |
+| 限制句「100 epochs」「25–100 %」 | 100、25、100 | `gl_epochs`（`plan.json` 的 `settings.max_epochs`）；`gl_pct_low`（同上列）；`gl_pct_high`：`contrasts.csv`；id=B-D100, labels=true；`contrast` 欄的「100 %」（正則；設計常數） | GL-N-EPOCHS／無／無 |
 | 切點（第 130 步、第 250 步） | 130 / 250 | `audit/results/rep/A4_matched_pairs.csv`；detector=stac_single, window=q=0.25／q=0.50, fail_type=ALL, pairs=E；`cut_steps` | QA-CUT-EARLY-STEPS / QA-CUT-MID-STEPS |
 | 方法帶資料範圍 | 500 場景、2,750 次、902 次失敗 | `audit/results/rep/A1_icc.csv`；task=pooled；`n_inits`、`n_episodes`、`n_fail` | QA-N-SCENES-E / QA-N-RUNS-E / QA-N-FAIL-E |
 | 方法帶中段配對 | 815 對、151 場景 | `progress_table.csv`；id=PG-b-c25-ALL-NPAIRS / PG-b-c25-ALL-NSCENES | 同 id |
@@ -116,7 +117,8 @@ AUROC 一律 × 100；區間為 95%。所有列都由 `--check` 對結果表與�
 - 03：Added after the main results were seen; descriptive.
 - 04：各列列註（M7 − M4 exploratory；GF7 − GF4 exploratory, added after the freeze；兩個訓練診斷列 exploratory, added later，long training 那一列另註 control unstable）。答案句也寫「exploratory, added later」。
 - 第 4 題新增的兩列（2026-12-22 17:44）是 `gf_learning_v1` 的判讀比較 A-D100 與 B-D25（追加的探索性訓練診斷，在所有先前結果之後才做）。兩者置換第 0 組的對照都成立，讀法都是「無法區分」，所以都畫出來；答案句只說這些列都無法與零區分，不寫效果動詞。主要讀法 A-DD（+0.4 [−0.4, +1.3]）與 B-DD（+0.0 [−4.8, +4.9]）是差中之差，放不進這個座標軸，海報不畫也不寫；報告把它們與兩組各自的變化並列。結論帶沒有改。
-- 限制句：02–04 只呈現一個策略（SmolVLA），報告另有 π0.5（04，配對較少）；全部重用同一批 runs、在看過先前結果之後提出，不是獨立驗證。
+- 限制句：02–04 只呈現一個策略（SmolVLA），報告另有 π0.5 的 M7 − M4（配對較少；兩個訓練診斷列只有 SmolVLA）；訓練診斷只測了 100 輪、一個 gate 模型、25–100% 的訓練場景；全部重用同一批 runs、在看過先前結果之後提出，不是獨立驗證。
+- 2026-12-22 18:20 修訂（依 `docs/experiments/05_audit/gfl_final_text.md` 的 minor 3、4 與 nit 4）：限制句補上訓練診斷的範圍（數字由 `{n:…}` 印出；`make_poster.py` 的限制句現在也代入數字，`--check` 另外拒絕任何沒有代入的 `{n:…}`），π0.5 只指 M7 − M4；第 4 列列註加「100 epochs」，讓第 3、4 列（都是 A100，全部與 25% 的訓練場景）一起呈現問題 B。4 格設定（lr × weight decay）放不進限制句，寫在報告。
 
 ## 待辦
 

@@ -9,8 +9,9 @@ lettering is at least 6.5 pt.
 
 <result dir> holds the tables of the single formal evaluation: history.csv.gz, selected.csv, fits.csv, metrics.csv,
 contrasts.csv and manifest.json (complementarity/results/gf_learning_v1/ or the run's output directory on the
-server; history.csv.gz is above the size limit of the repository and stays on the server, so the script checks the
-sha256 of every input that manifest.json lists before reading it). Nothing else is read; no test score is computed.
+server; in the repository history.csv.gz is committed as byte parts, to be joined first with
+"bash complementarity/tools/gf_learning_bigfiles.sh join"; the script checks the sha256 of every input that
+manifest.json lists before reading it). Nothing else is read; no test score is computed.
 
 Figure A (fig_gfl_A_main.pdf): for each group (GF4, GF6, GF7; true labels, all training scenes) the 15 fits whose
 weights rule A100 selected (one per fold and seed; selected.csv), with their whole 100-epoch histories: median over

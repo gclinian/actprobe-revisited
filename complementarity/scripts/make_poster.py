@@ -482,7 +482,7 @@ def layout(content):
     lay.rect("conclusion", "band", mg, cy, W - 2 * mg, 68, fill="yellow", radius=3)
     hh = lay.text("conclusion", "sentence", mg + 15, cy + 6, W - 2 * mg - 30, c["sentence"], "conclusion",
                   weight="bold")
-    lay.text("conclusion", "limit", mg + 15, cy + 6 + hh + 3, W - 2 * mg - 30, c["limit"], "limit")
+    lay.text("conclusion", "limit", mg + 15, cy + 6 + hh + 3, W - 2 * mg - 30, subst(c["limit"], nums), "limit")
     lay.text("footer", "footer", mg, cy + 74, W - 2 * mg, c["footer"], "footer", color="grey", align="center")
     return lay.items, nums
 
@@ -651,6 +651,9 @@ def check(content, items, nums):
         for b_ in boxes[i + 1:]:
             if a_[1] < b_[3] and b_[1] < a_[3] and a_[2] < b_[4] and b_[2] < a_[4]:
                 errors.append(f"text boxes overlap (estimate): {a_[0]} and {b_[0]}")
+    for it in items:  # a {n:ID} reference that a layout call did not substitute would be printed as it stands
+        if it["kind"] == "text" and "{n:" in it["text"]:
+            errors.append(f"{it['name']}: unsubstituted number reference in the printed text ({it['text']!r})")
     words = 0
     for it in items:
         if it["kind"] == "text" and it["role"] in content["meta"]["body_roles"]:

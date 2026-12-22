@@ -468,9 +468,9 @@ C1 為「高於」只支持：在這個 gate 模型下，更新影像比重複�
 
 **地位：追加的探索性訓練診斷。** 本實驗在所有先前結果（含 Gated Fusion 補充實驗 `gf25_v1`）都已看過之後才提出，是 RQ4 的追加；設定、比較、負對照與讀法寫在 [`../plan/PLAN_GF_LEARNING.md`](../plan/PLAN_GF_LEARNING.md)（2026-12-22 13:46 寫定，早於任何程式與數字）與它第 13 節的執行紀錄。沿用同一批 rollout 與 test 場景，沒有獨立的新測試集。**它不改變先前任何數字或結論**：V4 的判定與 `gf25_v1` 的判定都不變。
 
-**從這裡開始讀**：一頁摘要 [`summary_zh.md`](../../complementarity/results/gf_learning_v1/summary_zh.md)、說明文件 [`14_gf_learning/README.md`](14_gf_learning/README.md)、結果資料夾的說明 [`README.md`](../../complementarity/results/gf_learning_v1/README.md)（結果檔都在 `complementarity/results/gf_learning_v1/`；其中 `tables_zh.md` 表 3、表 4 有 4 列寫錯，印成置換第 0 組的值，正確值在 `contrasts.csv`）。
+**從這裡開始讀**：一頁摘要 [`summary_zh.md`](../../complementarity/results/gf_learning_v1/summary_zh.md)、說明文件 [`14_gf_learning/README.md`](14_gf_learning/README.md)、結果資料夾的說明 [`README.md`](../../complementarity/results/gf_learning_v1/README.md)（結果檔都在 `complementarity/results/gf_learning_v1/`；正式評估原本寫出的 `tables_zh.md` 在表 3、表 4 有 4 格印成置換第 0 組的值，已用 `--tables-only` 從同樣的 csv 重寫、更正（沒有第二次評估），原本的檔案保留在 `superseded_tables/`，見結果資料夾 README「tables_zh.md 的更正」）。
 
-**做法**：GF4、GF6、GF7 三組 gate 模型在 c = 25 關掉提前停止、固定訓練 100 輪，同一次訓練依四種規則各取一份權重（A10 重現原本的 patience 10；A100；A-rank；U700）。A 問訓練輪次（100% 資料），B 問資料量（GF4、GF7 用每折 25%、50%、75%、100% 的訓練場景）；GF4、GF7 在 25% 與 100% 另有置換標籤的對照（第 0 組判定，第 1–4 組重複）。共 2,460 次訓練（K1 540、K2 240、K3 720、K4 960），全部在 server D 的同一張 RTX 4090 上完成；正式評估 2026-12-22 17:12 只執行一次，四批全部納入。
+**做法**：GF4、GF6、GF7 三組 gate 模型在 c = 25 關掉提前停止、固定訓練 100 輪，同一次訓練依四種規則各取一份權重（A10 重現原本的 patience 10；A100；A-rank；U700）。A 問訓練輪次（100% 資料），B 問資料量（GF4、GF7 用每折 25%、50%、75%、100% 的訓練場景）；GF4、GF7 在 25% 與 100% 另有置換標籤的對照（第 0 組判定，第 1–4 組重複）。共 2,460 次訓練（K1 540、K2 240、K3 720、K4 960），全部在 server D 的同一張 RTX 4090 上完成（結果檔記錄型號；「同一張」的出處是 server 上 run 目錄的 driver log：整個 run 只有一次 `driver start`、一個 `CUDA_VISIBLE_DEVICES` 值）；正式評估 2026-12-22 17:12 只執行一次，四批全部納入。
 
 **主要數字**（×100；815 對、151 個場景、10 個任務；方括號是 95% 區間）：
 
@@ -490,6 +490,6 @@ A-D10 -3.3 [-7.3, 0.6]、A-D100 -2.8 [-6.8, 1.0]、B-D25 -2.9 [-7.5, 1.7] 的讀
 |---|---|---|
 | [`gfl_code_train.md`](05_audit/gfl_code_train.md) | 訓練端程式（`comp/gfl.py`、`gf_learning.py`、`gf_learning_tests.py`、`gf_learning_driver.sh`） | 第一輪不通過（3 個 major，都是測試缺口；程式本身正確）；修正後第二輪通過 |
 | [`gfl_code_eval.md`](05_audit/gfl_code_eval.md) | 評估端程式（`gf_learning_eval.py`、`gf_learning_figs.py`、`fetch_gf_learning.sh`） | 第一輪不通過（1 個 major：單次評估的防護）；修正後第二輪通過，留下 2 個已知的測試缺口（不是程式錯誤） |
-| `gfl_results.md` | 結果的獨立重算（計畫第 6 節第 7 步） | 紀錄在 `05_audit/gfl_results.md` |
+| [`gfl_results.md`](05_audit/gfl_results.md) | 結果的獨立重算（計畫第 6 節第 7 步） | 第一輪未通過（1 個 major：`tables_zh.md` 有 4 格印成置換對照列的值；其餘每一個結果檔都與重算一致）；寫表函式修正、只重寫這一個檔（沒有第二次評估）後，第二輪通過（0 個 major、1 個 minor、4 個 nit） |
 
 重跑方式見 [`../../complementarity/results/gf_learning_v1/README.md`](../../complementarity/results/gf_learning_v1/README.md) 與 [`../../complementarity/README.md`](../../complementarity/README.md)〈Training-length and data-amount supplement〉。

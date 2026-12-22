@@ -237,8 +237,8 @@ A-D10 = -3.3 [-7.3, 0.6]、A-D100 = -2.8 [-6.8, 1.0]，讀法都是無法區分�
 
 可以說（都限於測過的設定）：
 
-- 在 100% 訓練資料下，把訓練拉長到 100 輪並改用 100 輪中 validation BCE 最低的權重（A100），GF7 − GF4 的差距變化 A-DD = 0.4 [-0.4, 1.3]，無法區分；GF7 的 A100 與 A10 在 15 個 (fold, seed) 中都選到同一份權重，所以這個量只反映 GF4 的變化。
-- 把訓練場景從每折 80 個增加到 320 個（25% → 100%），GF7 − GF4 的差距變化 B-DD = 0.0 [-4.8, 4.9]，無法區分。
+- 在 100% 訓練資料下，把訓練拉長到 100 輪並改用 100 輪中 validation BCE 最低的權重（A100），GF7 − GF4 的差距變化 A-DD = 0.4 [-0.4, 1.3]，無法區分；並列兩組各自的變化：GF7 的 A100 − A10（A-OWN7）是 0.0 [0.0, 0.0]，因為兩種規則在 15 個 (fold, seed) 中都選到同一份權重；GF4 的（A-OWN4）是 -0.4 [-1.3, 0.4]；兩者都無法區分。所以這個量只反映 GF4 的變化。
+- 把訓練場景從每折 80 個增加到 320 個（25% → 100%），GF7 − GF4 的差距變化 B-DD = 0.0 [-4.8, 4.9]，無法區分。並列兩組各自的變化（僅描述）：GF7 的 100% − 25%（B-OWN7）是 7.2 [3.4, 10.9]，GF4 的（B-OWN4）是 7.2 [3.6, 10.9]。
 - 兩項主要讀法的負對照（置換第 0 組）都成立，但五組置換中有 3 組不符合條件（對照不穩定）。
 
 不能說：
@@ -263,4 +263,4 @@ A-D10 = -3.3 [-7.3, 0.6]、A-D100 = -2.8 [-6.8, 1.0]，讀法都是無法區分�
 - 版本、實際指令、續跑、檔案、不連 server 重算：[`README.md`](README.md)
 - 全部的表（含五組置換與 41 個條件的訓練紀錄）：[`tables_zh.md`](tables_zh.md)（表 3、表 4 的 4 行已更正，見 [`README.md`](README.md)「tables_zh.md 的更正」）
 - 說明文件、查核與給組員的人工核對：[`docs/experiments/14_gf_learning/README.md`](../../../docs/experiments/14_gf_learning/README.md)
-- 程式查核：[`gfl_code_train.md`](../../../docs/experiments/05_audit/gfl_code_train.md)、[`gfl_code_eval.md`](../../../docs/experiments/05_audit/gfl_code_eval.md)；結果的獨立重算記錄在 `docs/experiments/05_audit/gfl_results.md`。
+- 程式查核：[`gfl_code_train.md`](../../../docs/experiments/05_audit/gfl_code_train.md)、[`gfl_code_eval.md`](../../../docs/experiments/05_audit/gfl_code_eval.md)；結果的獨立重算：[`gfl_results.md`](../../../docs/experiments/05_audit/gfl_results.md)。第 1 輪（12/22 17:31）與每一個結果檔都一致，只找到一個錯：`tables_zh.md` 有 4 格印成置換對照列的值；寫表函式修正後只重寫這一個檔，沒有第二次評估；第 2 輪（18:12）通過。

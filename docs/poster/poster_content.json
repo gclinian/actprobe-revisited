@@ -39,7 +39,7 @@
       "substrings": ["LIBERO-10", "GR00T", "M7", "M4", "GF7", "GF4", "π_{0.5}", "π_{0}", "×100", "Course Final Project, 2026",
                      "50 = random", "risk score: 1.", "Reversed: 0.", "01  ", "02  ", "03  ", "04  ", "02–04", "01 uses", "for 04"],
       "whole_strings": ["50"],
-      "number_word_phrases": ["one starting scene", "one task,", "one policy (SmolVLA)", "from zero"],
+      "number_word_phrases": ["one starting scene", "one task,", "one policy (SmolVLA)", "from zero", "one gate model"],
       "id_fields": ["id", "kind", "number", "actprobe", "lookup", "gap", "key", "shape", "color", "sketch", "outcomes", "of_rows"]
     }
   },
@@ -158,9 +158,9 @@
           {"label": "GF7 − GF4, long training", "number": "rq4_gfl_a_d100", "shape": "square", "color": "blue",
            "note": "{n:gl_epochs} epochs; exploratory, added later; control unstable"},
           {"label": "GF7 − GF4, fewer scenes", "number": "rq4_gfl_b_d25", "shape": "triangle", "color": "blue",
-           "note": "{n:gl_pct_low} % of training scenes; exploratory, added later"}
+           "note": "{n:gl_epochs} epochs, {n:gl_pct_low} % of scenes; exploratory, added later"}
         ],
-        "_rows_note": "Rows 3 and 4 are the judged contrasts A-D100 and B-D25 of gf_learning_v1 (PLAN_GF_LEARNING.md section 5; rule A100; exploratory training diagnostic added after all earlier results). Both have a passed permutation-0 control and read 'cannot be distinguished from zero'; A-D100 carries the note 'control unstable across permutation sets' (3 of 5 sets violate), B-D25 does not (0 of 5). The main readings A-DD and B-DD are not plotted (a difference of differences does not fit this axis) and are given in the report next to each group's own change."
+        "_rows_note": "Rows 3 and 4 are the judged contrasts A-D100 and B-D25 of gf_learning_v1 (PLAN_GF_LEARNING.md section 5; rule A100; exploratory training diagnostic added after all earlier results). Both have a passed permutation-0 control and read 'cannot be distinguished from zero'; A-D100 carries the note 'control unstable across permutation sets' (3 of 5 sets violate), B-D25 does not (0 of 5). The main readings A-DD and B-DD are not plotted (a difference of differences does not fit this axis) and are given in the report next to each group's own change. Rows 3 (all training scenes) and 4 (25 % of them) are both read under rule A100 after 100 epochs, so together they show question B; B-DD is row 3 minus row 4, computed pair by pair. The limit line names the tested settings of rows 3 and 4 (100 epochs, one gate model, 25-100 % of the training scenes; the four grid cells are in the report)."
       },
       "key": null,
       "answer": "No difference can be distinguished from zero, also with long training or fewer training scenes (exploratory, added later): we could not show that images improve the ranking given actions and arm state."
@@ -169,7 +169,7 @@
 
   "conclusion": {
     "sentence": "Much of a failure detector's score can come from knowing the task and the starting scene; fix both, compare with simple motion rules, and test camera images against the same model without them.",
-    "limit": "Limits: simulation only; 02–04 show one policy (SmolVLA), the report adds π_{0.5} for 04 on fewer pairs; all re-use the same runs after earlier results were seen: not an independent validation; the image comparisons are exploratory.",
+    "limit": "Limits: simulation only; one policy (SmolVLA) in 02–04, π_{0.5} for M7 − M4 in the report; training checks only for {n:gl_epochs} epochs, one gate model, {n:gl_pct_low}–{n:gl_pct_high} % of the scenes; runs re-used after earlier results were seen, not an independent validation; image comparisons exploratory.",
     "footer": "Code, result tables and the full report: github.com/gclinian/actprobe-revisited   ·   Run with AI research agents under the authors' direction."
   },
 
@@ -267,6 +267,8 @@
       "source": {"file": "complementarity/results/gf_learning_v1/contrasts.csv", "key": {"id": "B-D25", "labels": "true"}, "column": "estimate", "ci_lo_column": "ci_lo", "ci_hi_column": "ci_hi", "n_pairs_column": "n_pairs", "n_scenes_column": "n_cells", "macro": "GL-B-D25"}},
     "gl_epochs": {"label": "epochs of every fit of gf_learning_v1 (no early stopping); design constant", "value": 100, "integer": true,
       "source": {"file": "complementarity/results/gf_learning_v1/plan.json", "json_path": ["settings", "max_epochs"], "column": "max_epochs", "macro": "GL-N-EPOCHS"}},
+    "gl_pct_high": {"label": "largest share of the training scenes (percent) in the data-amount experiment; the fraction of the B-D100 (= A-D100) row; design constant", "value": 100, "integer": true,
+      "source": {"file": "complementarity/results/gf_learning_v1/contrasts.csv", "key": {"id": "B-D100", "labels": "true"}, "column": "contrast", "regex": "(\\d+) %"}},
     "gl_pct_low": {"label": "smallest share of the training scenes (percent) in the data-amount experiment; the fraction of the B-D25 row; design constant", "value": 25, "integer": true,
       "source": {"file": "complementarity/results/gf_learning_v1/contrasts.csv", "key": {"id": "B-D25", "labels": "true"}, "column": "contrast", "regex": "(\\d+) %"}},
 
