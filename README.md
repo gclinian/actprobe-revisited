@@ -162,6 +162,9 @@ wam/                   part 4: files to overlay on the ActProbe repository (see 
 complementarity/       part 5: library, scripts, small result tables and figures (see complementarity/README.md)
                        results/gated_fusion/: gated fusion supplement (exploratory, added after the V4 freeze;
                        summary_zh.md, tables_zh.md, metrics.csv, contrasts.csv)
+                       results/gf_learning_v1/: training-length and data-amount supplement (RQ4, exploratory
+                       training diagnostic added after all earlier results; summary_zh.md, README.md, metrics.csv,
+                       contrasts.csv, figures A and B)
 docs/                  report (CVPR template) and poster (A0), PDFs and LaTeX sources; archive/: earlier versions
   plan/                part 5: plan and pre-registration (sample, primary comparisons, decision rules, change log);
                        phase 2: PLAN_1223.md and PREREGISTRATION_ADDENDUM.md (exploratory analyses, change log 1-5);
@@ -170,11 +173,17 @@ docs/                  report (CVPR template) and poster (A0), PDFs and LaTeX so
                        PLAN_1223_V4_DIAG.md (post hoc diagnostics before submission)
                        PLAN_GATED_FUSION.md (gated fusion supplement GF4/GF6/GF7, exploratory, added after
                        the V4 freeze; changes no earlier number or conclusion)
+                       PLAN_GF_LEARNING.md (training-length and data-amount supplement of RQ4: GF4/GF6/GF7 trained
+                       100 epochs under four selection rules, GF4/GF7 on 25-100 % of the training scenes;
+                       exploratory training diagnostic added after all earlier results; changes no earlier number
+                       or conclusion)
   experiments/         part 5: one result document per work item, audit notes, results index (Traditional Chinese);
                        phase 2 in 06_pairing/, 07_one_update/, 08_second_policy/; start at 09_phase2_summary/summary.md;
                        phase 3 in 10_final_v3/ (start at 10_final_v3/README.md); phase 4 in 11_final_v4/;
                        post hoc diagnostics in 12_v4_diagnostics/
                        gated fusion supplement (exploratory, after the freeze) in 13_gated_fusion/
+                       training-length and data-amount supplement (exploratory training diagnostic) in
+                       14_gf_learning/
   progress/            part 5: progress log (STATUS.md)
   proposal/            part 5: the project proposal
 LICENSES/              full text of third-party licenses

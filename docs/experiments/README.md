@@ -432,6 +432,7 @@
 | `11_final_v4/` | 第四階段（V4，探索性）：E1、E2 的文件和索引（從 `audit/results/final_1223_v4/summary.md` 與 `11_final_v4/README.md` 開始讀；結果檔在 `audit/results/final_1223_v4/`） |
 | `12_v4_diagnostics/` | V4 交件前的診斷（事後，探索性）：配對分解、評分聚合、置換標籤的重複、未訓練模型的參考值、ReAP 的驗證（從 `audit/results/final_1223_v4/diagnostics/summary.md` 與 `12_v4_diagnostics/README.md` 開始讀；結果檔在 `audit/results/final_1223_v4/diagnostics/`；查核紀錄是 `05_audit/v4d_*.md`） |
 | `13_gated_fusion/` | Gated Fusion 補充實驗（凍結後追加，探索性）：GF4、GF6、GF7 三組 gate 模型（從 `complementarity/results/gated_fusion/summary_zh.md` 與 `13_gated_fusion/README.md` 開始讀；結果檔在 `complementarity/results/gated_fusion/`；查核紀錄是 `05_audit/gf_*.md`） |
+| `14_gf_learning/` | 訓練輪次與資料量的補充實驗（RQ4，追加的探索性訓練診斷）：GF4、GF6、GF7 跑滿 100 輪的四種選模規則、GF4 與 GF7 的資料量曲線、五組置換標籤的對照（從 `complementarity/results/gf_learning_v1/summary_zh.md` 與 `14_gf_learning/README.md` 開始讀；結果檔在 `complementarity/results/gf_learning_v1/`；查核紀錄是 `05_audit/gfl_*.md`） |
 
 ## Gated Fusion 補充實驗（凍結後追加，探索性）
 
@@ -462,3 +463,33 @@ C1 為「高於」只支持：在這個 gate 模型下，更新影像比重複�
 | [`gf_final.md`](05_audit/gf_final.md) | 結果文字、報告附錄 L 與海報的一句 | 通過（0 個 major、5 個 minor、6 個 nit）：數字與判讀都相符；minor 是紀錄的缺漏，已補上 |
 
 重跑方式見 [`../../complementarity/results/gated_fusion/README.md`](../../complementarity/results/gated_fusion/README.md) 與 [`../../complementarity/README.md`](../../complementarity/README.md)〈Gated fusion supplement〉。
+
+## 訓練輪次與資料量的補充實驗（RQ4，追加的探索性訓練診斷）
+
+**地位：追加的探索性訓練診斷。** 本實驗在所有先前結果（含 Gated Fusion 補充實驗 `gf25_v1`）都已看過之後才提出，是 RQ4 的追加；設定、比較、負對照與讀法寫在 [`../plan/PLAN_GF_LEARNING.md`](../plan/PLAN_GF_LEARNING.md)（2026-12-22 13:46 寫定，早於任何程式與數字）與它第 13 節的執行紀錄。沿用同一批 rollout 與 test 場景，沒有獨立的新測試集。**它不改變先前任何數字或結論**：V4 的判定與 `gf25_v1` 的判定都不變。
+
+**從這裡開始讀**：一頁摘要 [`summary_zh.md`](../../complementarity/results/gf_learning_v1/summary_zh.md)、說明文件 [`14_gf_learning/README.md`](14_gf_learning/README.md)、結果資料夾的說明 [`README.md`](../../complementarity/results/gf_learning_v1/README.md)（結果檔都在 `complementarity/results/gf_learning_v1/`；其中 `tables_zh.md` 表 3、表 4 有 4 列寫錯，印成置換第 0 組的值，正確值在 `contrasts.csv`）。
+
+**做法**：GF4、GF6、GF7 三組 gate 模型在 c = 25 關掉提前停止、固定訓練 100 輪，同一次訓練依四種規則各取一份權重（A10 重現原本的 patience 10；A100；A-rank；U700）。A 問訓練輪次（100% 資料），B 問資料量（GF4、GF7 用每折 25%、50%、75%、100% 的訓練場景）；GF4、GF7 在 25% 與 100% 另有置換標籤的對照（第 0 組判定，第 1–4 組重複）。共 2,460 次訓練（K1 540、K2 240、K3 720、K4 960），全部在 server D 的同一張 RTX 4090 上完成；正式評估 2026-12-22 17:12 只執行一次，四批全部納入。
+
+**主要數字**（×100；815 對、151 個場景、10 個任務；方括號是 95% 區間）：
+
+| 代號 | 比較 | 差值 | 負對照（置換第 0 組） | 判讀 |
+|---|---|---|---|---|
+| **A-DD（A 的主要讀法）** | (GF7 − GF4)，A100 減 A10，100% | 0.4 [-0.4, 1.3] | 成立；對照不穩定（五組中 3 組不符合） | 無法區分 |
+| A-OWN7 | GF7 的 A100 − A10 | 0.0 [0.0, 0.0] | 成立；對照不穩定（2 組） | 無法區分 |
+| A-OWN4 | GF4 的 A100 − A10 | -0.4 [-1.3, 0.4] | 成立；對照不穩定（3 組） | 無法區分 |
+| **B-DD（B 的主要讀法）** | (GF7 − GF4)，100% 減 25% | 0.0 [-4.8, 4.9] | 成立；對照不穩定（3 組） | 無法區分 |
+| B-OWN7、B-OWN4 | GF7、GF4 各自的 100% − 25% | 7.2 [3.4, 10.9]、7.2 [3.6, 10.9] | — | 僅描述 |
+
+A-D10 -3.3 [-7.3, 0.6]、A-D100 -2.8 [-6.8, 1.0]、B-D25 -2.9 [-7.5, 1.7] 的讀法也都是無法區分。GF7 的 A10 與 A100 在每個 (fold, seed) 都選到同一份權重，所以 A-DD 的點估計全部來自 GF4 的變化，不是影像模型的進步。結論限於測過的設定（100 輪、這 4 格設定、這個 gate 模型、每折 25%–100% 的訓練場景、SmolVLA、第 250 步），不外推到更多資料。
+
+### 查核紀錄
+
+| 檔案 | 對象 | 結果 |
+|---|---|---|
+| [`gfl_code_train.md`](05_audit/gfl_code_train.md) | 訓練端程式（`comp/gfl.py`、`gf_learning.py`、`gf_learning_tests.py`、`gf_learning_driver.sh`） | 第一輪不通過（3 個 major，都是測試缺口；程式本身正確）；修正後第二輪通過 |
+| [`gfl_code_eval.md`](05_audit/gfl_code_eval.md) | 評估端程式（`gf_learning_eval.py`、`gf_learning_figs.py`、`fetch_gf_learning.sh`） | 第一輪不通過（1 個 major：單次評估的防護）；修正後第二輪通過，留下 2 個已知的測試缺口（不是程式錯誤） |
+| `gfl_results.md` | 結果的獨立重算（計畫第 6 節第 7 步） | 紀錄在 `05_audit/gfl_results.md` |
+
+重跑方式見 [`../../complementarity/results/gf_learning_v1/README.md`](../../complementarity/results/gf_learning_v1/README.md) 與 [`../../complementarity/README.md`](../../complementarity/README.md)〈Training-length and data-amount supplement〉。

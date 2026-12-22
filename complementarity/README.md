@@ -73,6 +73,17 @@ changes no earlier number or conclusion. Start with
 [`results/gated_fusion/summary_zh.md`](results/gated_fusion/summary_zh.md) (Traditional Chinese) and
 [`docs/experiments/13_gated_fusion/README.md`](../docs/experiments/13_gated_fusion/README.md).
 
+**Training-length and data-amount supplement (RQ4, exploratory training diagnostic).** Proposed on 22 Dec after all
+earlier results (including the gated fusion supplement) were seen, with the rules fixed in
+[`docs/plan/PLAN_GF_LEARNING.md`](../docs/plan/PLAN_GF_LEARNING.md) before any code or number, on the same rollouts and
+test scenes: GF4, GF6, GF7 at c = 25 trained for 100 epochs without early stopping and read under four selection
+rules (A10 reproduces the earlier patience-10 training, A100, A-rank, U700); GF4 and GF7 on 25, 50, 75 and 100 % of
+the training scenes; label-permutation controls for GF4 and GF7 at 25 and 100 % (five permutation sets). 2,460 fits,
+evaluated once. It changes no earlier number or conclusion. Start with
+[`results/gf_learning_v1/summary_zh.md`](results/gf_learning_v1/summary_zh.md) (Traditional Chinese),
+[`results/gf_learning_v1/README.md`](results/gf_learning_v1/README.md) and
+[`docs/experiments/14_gf_learning/README.md`](../docs/experiments/14_gf_learning/README.md).
+
 ## Layout
 
 ```
@@ -107,6 +118,7 @@ local/            machine-specific settings (gitignored, never committed)
 | `v4_train.py` | phase 4, E1: the training function `fit_v4` (BCE plus the same-scene ranking term; weight 0 reproduces `rq3_train.fit_lstm` bit for bit), the training pair pools, the pair draws, the same-task re-pairing of the control, and the permuted and Bernoulli labels |
 | `v4_diag.py` | phase 4, post hoc diagnostics: out-of-fold per-call risks of the selected E1 configurations, the aggregations max (the original metric), last, mean and last5, and `replicate_estimates` (values, seed, fold and bootstrap values of one label-permutation replicate); used by the aggregation, the untrained reference and the replicate evaluation |
 | `gf.py` | gated fusion supplement (exploratory): `GatedMonitorLSTM` (MonitorLSTM with sigmoid gates on the two image projections, driven by the action and proprioception projections; GF4 reads no image), `fit_gf` (the operations of `rq3_train.fit_lstm` in the same order), validation-only gate statistics, ids and the fit-file format |
+| `gfl.py` | training-length and data-amount supplement (exploratory): nested training-scene subsets drawn within task, true and permuted labels (`fit_labels_l`), validation same-scene pairs, the candidate tracker (A10, A100, A-rank, U700) and `fit_long` (the operations of `gf.fit_gf` in the same order, 100 epochs, no early stop); shared fit-file format |
 
 The interface of `data` and `pairs` is documented in
 [`docs/experiments/00_foundation/api.md`](../docs/experiments/00_foundation/api.md).
@@ -143,6 +155,7 @@ The interface of `data` and `pairs` is documented in
 | D5 ReAP checks (post hoc diagnostics) | `v4_diag_reap.py` (`facts`, `aggregate`, `perm_eval`; CPU), `v4_diag_reap_perm.py` (wrapper of `v4_reap_perm.py` that writes outside the E2 work area) | `audit/results/final_1223_v4/diagnostics/reap/` | | `12_v4_diagnostics/reap.md` |
 | D6 report macros and replicate table (post hoc diagnostics) | `v4d_report_numbers.py` | `docs/report/v4d_numbers.tex` (poster copy `docs/poster/v4d_numbers.tex`), `docs/report/v4d_perm_table.tex` | | `12_v4_diagnostics/README.md`, `audit/results/final_1223_v4/diagnostics/summary.md` |
 | G1 gated fusion supplement (exploratory, after the V4 freeze) | `gf_tests.py` (unit tests), `gf_run.py` (precheck, training runner, status), `gf_eval.py` (single formal evaluation and self-test), `tools/gf_driver.sh`, `tools/fetch_gf.sh` | `gated_fusion/` (`summary_zh.md`, `tables_zh.md`, `metrics.csv`, `contrasts.csv`, ...; see its `README.md`) | | `13_gated_fusion/README.md` |
+| G2 training-length and data-amount supplement (exploratory training diagnostic) | `gf_learning_tests.py` (unit tests), `gf_learning.py` (plan file, precheck, smoke, timing, training runner, status), `gf_learning_eval.py` (single formal evaluation and self-test), `gf_learning_figs.py` (figures A and B with `check_drawn`), `tools/gf_learning_driver.sh`, `tools/fetch_gf_learning.sh` | `gf_learning_v1/` (`summary_zh.md`, `tables_zh.md`, `metrics.csv`, `contrasts.csv`, `perm_replicates.csv`, ...; see its `README.md`) | `gf_learning_v1/fig_A.*`, `fig_B.*` | `14_gf_learning/README.md` |
 
 Independent audits of every item: `docs/experiments/05_audit/`.
 
@@ -158,6 +171,8 @@ Independent audits of every item: `docs/experiments/05_audit/`.
 | `v4_diag_perm_driver.sh FIRST LAST "<deadline>"` | post hoc diagnostics: trains the label-permutation replicates FIRST..LAST one after another on the GPU in `CUDA_VISIBLE_DEVICES` (a replicate counts when its 240 files exist); starts no new replicate after the deadline (Taipei time) or when a STOP file exists; writes `DONE`; never evaluates test pairs |
 | `gf_driver.sh <run> <gpu_index> <workers>` | gated fusion supplement: formal training driver (precheck, true, then perm and bern, status); writes `DONE` only when all 540 fits are complete on one GPU model with one code version; never evaluates test episodes |
 | `fetch_gf.sh` | gated fusion supplement: copy the small output files of `work/out/gated_fusion/gf25_v1/` from the mirror to `results/gated_fusion/`; deletes nothing; exits 1 when an expected file is missing |
+| `gf_learning_driver.sh <run> <gpu_index> <workers> [K1,K2,K3,K4]` | training-length and data-amount supplement: formal training driver (precheck, then each batch with `--resume`, then `--status`); writes `DONE_<batch>` only when the batch is complete and the run so far is uniform (one GPU model, one code_sha, one runner_sha, one torch version); never evaluates test episodes |
+| `fetch_gf_learning.sh` | training-length and data-amount supplement: copy the small output files of `work/out/gf_learning/gf_learning_v1/` from the mirror to `results/gf_learning_v1/` (files above 25 MB and `oof_scores_perm_reps.csv.gz` stay on the server); deletes nothing; exits 1 when an expected file is missing |
 | `leak_check.sh` | refuses staged changes that contain private identifiers, large files or data files (called by `sync.sh`) |
 
 ## Setup
@@ -360,3 +375,20 @@ after `source complementarity/env.sh`:
     `CUDA_VISIBLE_DEVICES="" nice -n 10 $COMP_PY -B complementarity/scripts/gf_eval.py --run gf25_v1 --require-complete`
     (it has been run; a second run needs `--rerun-reason`, which is logged); on the local machine
     `bash complementarity/tools/fetch_gf.sh`.
+
+### Training-length and data-amount supplement (exploratory training diagnostic)
+
+Plan `docs/plan/PLAN_GF_LEARNING.md`. The exact commands, in the order they were run, with versions, times, the resume
+procedure and the completeness check, are in [`results/gf_learning_v1/README.md`](results/gf_learning_v1/README.md)
+sections 2-6; section 8 shows how to recompute any contrast from `by_pair.csv.gz` without the servers. On a server, in
+the mirror, after `source complementarity/env.sh` and with `P="nice -n 10 $COMP_PY -B complementarity/scripts/gf_learning.py"`:
+
+25. `CUDA_VISIBLE_DEVICES="" $P --write-plan --run gf_learning_v1`; `$P --timing --workers W --epochs 20` and
+    `$P --timing-report` (GPU); `gf_learning_tests.py --synthetic` (CPU) and `--real --device cuda` (GPU);
+    `$P --smoke` (GPU); `gf_learning_eval.py --selftest` (CPU); then, in tmux on the GPU picked by
+    `tools/gpu_status.sh`, `bash complementarity/tools/gf_learning_driver.sh gf_learning_v1 <gpu_index> 5` (it runs
+    `--precheck` and K1, K2, K3, K4 with `--resume`; `$P --run gf_learning_v1 --status` shows completeness); after the
+    training, once, `CUDA_VISIBLE_DEVICES="" nice -n 10 $COMP_PY -B complementarity/scripts/gf_learning_eval.py --run
+    gf_learning_v1 --formal` (it has been run; a second run needs `--rerun-reason`, which is logged), then
+    `gf_learning_figs.py --dir $COMP_WORK/out/gf_learning/gf_learning_v1`; on the local machine
+    `bash complementarity/tools/fetch_gf_learning.sh`.
